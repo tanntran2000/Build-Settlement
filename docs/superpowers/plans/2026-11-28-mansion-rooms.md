@@ -713,3 +713,38 @@ Owner (Tân), verbatim: "Sửa theo A". Astra round 2 (thread `mcp:ef4f71fd`, `a
 3. **City-only check, report only.** State whether the city-only forecast has the same zero-penalty omission of law terms. Do not change it in R3; the orchestrator logs it in the playtest risk register.
 
 No other product change, no loosened assertion, no catalog, golden or approved-expectation change; any changed expectation is listed with this item. The fix is UI-only; if it changes End Week work, re-run the correction 8 item 3 paired rule and report. Then quiet-machine gates 1–7 and `CI=1` full smoke at the exact head and a regular push.
+
+### Correction 19 (R4 furniture prices and room upkeep, 2026-11-29)
+
+Owner (Tân), verbatim: "Duyệt cả hai". His rules for this decision, verbatim: "nên để giá tăng theo số buff ví dụ / với các nội thất chỉ +1 chỉ số buff thì giá thấp / với nội thất +3 chỉ số buff thì giá cao hơn / tối đa chỉ +5 chỉ số / Ngoài ra các chỉ số cần có số BUFF tăng đều tránh tình trạng lạm phát buff", and "Ngoài ra nếu update phòng càng cao thì upkeep sẽ càng lớn nhưng đừng để nó quá gây khó khăn cho Player / Điều này cùng sẽ tăng dựa trên độ khó trò chơi". This replaces the R1 placeholder furniture prices (1 Money each) and the R2 room upkeep `[0, 100, 200]`. The values below are owner-approved starting values (still TRIAL in the catalog); R4 implements them as data only.
+
+1. **Buff points and price.** One buff point (BP) is ±1 on one stat per week, or +1 skill growth per week. A piece has 1–5 BP. Price = 2 Money per BP (`priceMoneyMilli` = 2000 × BP). Exceptions counted as BP: Single Bed (+1 bed) = 5 BP; role effect +10 % (`roleBonusBps` 11000) = 1 BP. `furnitureResaleBps` 5000, move free, one of each piece per room (Single Bed up to 3 per Bedroom) stay as the spec says.
+2. **Catalog values** (signs follow the existing effect kinds; Mind toward Light keeps today's `npcMind` sign):
+
+   | Piece | Effects | BP | Price (Money) |
+   |---|---|---:|---:|
+   | Lute | Joy +1 (hobby music) | 1 | 2 |
+   | Game Table | Joy +1 (hobby board_games) | 1 | 2 |
+   | Telescope | Joy +1 (hobby stargazing) | 1 | 2 |
+   | Bookshelf | Management growth +1 (hobby reading) | 1 | 2 |
+   | Weapon Rack | Combat growth +1 | 1 | 2 |
+   | Tool Bench | Technical growth +1 | 1 | 2 |
+   | Armchair | NPC stress −2 | 2 | 4 |
+   | Mini Shrine | Mind 1 toward Light, Hope +1 | 2 | 4 |
+   | Incense Jar | NPC stress −1, Shame −1 | 2 | 4 |
+   | Shackles | Obedience +2 | 2 | 4 |
+   | Medicine Cabinet | Medical growth +1, Player regen +1 | 2 | 4 |
+   | Sofa | NPC stress −2, Joy +1 | 3 | 6 |
+   | Cooking Tools | Nutrition +1, Comfort +2 (hobby cooking) | 3 | 6 |
+   | Pen and Quill | Negotiation growth +2, role effect +10 % | 3 | 6 |
+   | Sex Toys | sexExp growth +2, Player Arousal relief 2 | 4 | 8 |
+   | Single Bed | +1 bed (Bedrooms only) | 5 | 10 |
+
+   Fit rooms and hobbies stay as in the catalog today. Basis (from the shipped catalog): no piece beats the room level or role that gives the same stat (Dungeon Obedience +1 per level, Training Yard +1 per week, Head Maid/Captain/Wife +10 %, Bedroom level 2 stress −2, one Maid Comfort +2, Concubine regen +1).
+3. **No buff inflation (cap).** For each resident, furniture adds at most 5 (absolute) to one stat per week, after the × `furnitureFitMultiplierBps` fit bonus and the hobby bonus, in integer math with one final floor (correction 8). The same cap applies to the room's total on one Player stat (Arousal relief, regen). Room and role effects are not part of this cap.
+4. **Room upkeep by level.** Every room type's `upkeepMilli` becomes `[0, 200, 400]` (0 / 0.2 / 0.4 Gold a week; +0.2 per level). The existing Mansion upkeep order is unchanged: building upkeep + rooms, then the difficulty `upkeepBps` (Normal 10000, Easy 8160), Maids' Quarters level 2, the Accountant and the Comfort-short × 1.5. No new difficulty field; a later Grimdark difficulty sets its own `upkeepBps`.
+5. **Calibration (R4).** Extend `scripts/mansion-calibration.ts` with the Money §5 styles × Normal and Easy × 3 seeds, 40 weeks:
+   - Good Normal (every room built by its script) keeps net Gold ≥ +2.0 a week; Good Easy ≥ +6.0; the Average and Bad cells R2 met stay in their Money §5 ranges.
+   - Report only (no pass/fail): the week a Good Normal 5 % levy city can first afford a 2-Money and a 10-Money piece, and the pieces bought by week 40 under the script.
+   - A miss is a HOLD for the owner with the row-level table. Do not retune the upkeep or furniture values on your own.
+6. **Step 0 (Task R4.0) adds:** every test, golden, fixture, digest, calibration JSON or hash pin that fixes room upkeep, Mansion upkeep totals, furniture prices or amounts, with before → after bytes under the correction 3 hash rule; the accepted R3 calibration JSON (`40859627…`, correction 12) is expected to change and must be listed. R4 perf measures against R3's merged head `3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9` with the correction 8 item 3 paired rule and the isolated `runMansionWeek` ≤ 0.05 ms rule.
