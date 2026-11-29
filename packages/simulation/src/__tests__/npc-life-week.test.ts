@@ -223,8 +223,10 @@ describe('item context and Character Life integration', () => {
     const raw = { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 };
     const old = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: [] }, raw, buildItemWeekContext(s));
     expect(old.success).toBe(true); if (!old.success) throw Error(old.error.message);
-    const expected = { ...old, next: { ...old.next, player: structuredClone(s.player), profiles: [] },
-      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0 }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
+    const player = structuredClone(s.player);
+    player.character.emotions.stress = 19;
+    const expected = { ...old, next: { ...old.next, player, profiles: [] },
+      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
     const actual = executeCharacterLifeCommand(s, raw);
     expect(JSON.stringify(actual)).toBe(JSON.stringify(expected)); expect(run([]).report).toEqual(empty);
   });

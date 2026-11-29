@@ -79,6 +79,15 @@ function matchesEarlierDeparture({ id, name, kind }: Departure, seed: number, we
   return false;
 }
 
+function isImportedDeath({ kind, id, name }: Departure, week: number): boolean {
+  if (kind !== 'died' || week <= 1 || id === 'player' || !id || id.length > 64 || id.trim() !== id || name.length > 64) return false;
+  // The portable reader also accepts custom identities and earlier acquisitions
+  // whose display names cannot be reproduced from the current offer seed.
+  if (!id.startsWith('npc_w')) return true;
+  const boughtWeek = acquisitionKey(id)?.boughtWeek;
+  return boughtWeek !== undefined && boughtWeek < week;
+}
+
 export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly WorldNpc[]): boolean {
   const state = city.society!.acquisition;
   const { week, worldMetadata: { worldSeed: seed } } = city.world;
@@ -115,8 +124,13 @@ export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly W
     } else reserved.add(name);
   }
   const hasSlaveMarket = state.stock.some(offer => offer.source === 'slave-market');
+  let wifeDeath = false;
   for (const departure of state.departures) {
     const { id, name, kind } = departure;
+    if (kind === 'died') {
+      if (wifeDeath) return false;
+      wifeDeath = true;
+    }
     if (occupiedIds.has(id) || reserved.has(name) || (kind === 'sold' && !hasSlaveMarket)) return false;
     occupiedIds.add(id);
     const offer = byId.get(id);
@@ -124,7 +138,7 @@ export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly W
       if (!offer.taken || offer.name !== name || (kind === 'sold' && offer.source === 'guild')) return false;
       taken.add(id);
     } else {
-      if (!matchesEarlierDeparture(departure, seed, state.week)) return false;
+      if (!matchesEarlierDeparture(departure, seed, state.week) && !isImportedDeath(departure, state.week)) return false;
       reserved.add(name);
     }
   }

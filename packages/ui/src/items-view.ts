@@ -1,5 +1,5 @@
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { CRAFT_TRIAL, RECIPES, type WorldNpc } from '@haven/core';
+import { CRAFT_TRIAL, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 
@@ -52,7 +52,9 @@ export function healthLine(session:CharacterLifeSessionState):string {
   const hospitals = session.city.tiles.filter(t => t.building?.enabled && t.building.typeId === 'hospital');
   const operation = hospitals.length ? forecastWorkshopOperation(session.city, session) : undefined;
   const hospital = hospitals.some(t => operation?.byTile[t.id]?.operating);
-  return `Health ${session.player.character.health} / 100 · Regen +${characterTotals(session,session.player.character.id).regen!+Number(hospital)}/week`;
+  const concubines = session.npcs.filter(({ household }) => household.home === MANSION_TILE_ID && mansionResidentRole(household) === 'concubine').length;
+  const regen = characterTotals(session,session.player.character.id).regen! + Number(hospital) + concubines * MANSION_CATALOG.concubineRegen;
+  return `Health ${session.player.character.health} / 100 · Regen +${regen}/week`;
 }
 export const ITEM_GOAL_LABELS={calm:'Calm city',authority:'Authority 90+ for 4 weeks',week52:'Week 52',research:'Research complete'} as const;
 export const WORKSHOP_IDLE_COPY='No orders completed. Check workers, supplies and upkeep.';

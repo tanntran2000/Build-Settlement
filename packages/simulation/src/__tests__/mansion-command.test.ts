@@ -135,7 +135,7 @@ it('processes a loaded died departure when resolving the week', () => {
   expect(command(state, 'END_WEEK', { expectedWeek: 2 }).success).toBe(true);
 });
 
-it('refuses a loaded Concubine entering the Master Suite through either move command', () => {
+it('admits a loaded Concubine entering the Master Suite through either move command', () => {
   const state = household(), npcId = state.npcs[0].character.id;
   const placed = success(state, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: 'room-3' });
   placed.npcs[0].household.role = 'concubine';
@@ -145,7 +145,12 @@ it('refuses a loaded Concubine entering the Master Suite through either move com
   if (!result.success) throw Error(result.error.message);
   const loaded = result.state;
   const suite = loaded.city.society!.mansion.rooms[0];
-  expect(canMoveToMansionRoom(loaded.city, loaded.npcs, loaded.npcs[0], suite)).toBe('SUITE_ROLE_ONLY');
-  refuses(loaded, 'MOVE_TO_ROOM', { npcId, roomId: suite.id }, 'SUITE_ROLE_ONLY');
-  refuses(loaded, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: suite.id }, 'SUITE_ROLE_ONLY');
+  const before = JSON.stringify(loaded);
+  const expected = structuredClone(loaded);
+  expected.city.revision += 1;
+  expected.npcs[0].household.room = suite.id;
+  expect(canMoveToMansionRoom(loaded.city, loaded.npcs, loaded.npcs[0], suite)).toBeNull();
+  expect(success(loaded, 'MOVE_TO_ROOM', { npcId, roomId: suite.id })).toStrictEqual(expected);
+  expect(success(loaded, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: suite.id })).toStrictEqual(expected);
+  expect(JSON.stringify(loaded)).toBe(before);
 });

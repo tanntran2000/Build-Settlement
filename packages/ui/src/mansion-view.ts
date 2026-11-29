@@ -1,39 +1,40 @@
 import {
-  canMoveToMansionRoom, isMansionStaffRole, mansionLevel, mansionPlanningEffects, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
-  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROOM_TYPES, MANSION_STAFF_ROLES, roomBeds, safeAmountMilli,
-  type TileTrialState, type WorldNpc,
+  canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
+  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
+  type PlayerCharacter, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { formatMilli } from './milli-format.js';
 
 type Cost = { gold: number; wood: number; iron: number };
 const costLabel = ({ gold, wood, iron }: Cost) => formatMilli(gold) + ' Gold · ' + formatMilli(wood) + ' Wood · ' + formatMilli(iron) + ' Iron';
 const moveMessages = {
-  SUITE_ROLE_ONLY: 'This room is closed to moves.',
+  SUITE_ROLE_ONLY: SUITE_MOVE_REFUSAL,
   MANSION_FULL: 'The Mansion has no free bed.',
   ROOM_FULL: 'That room has no free bed.',
 };
 
 export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
-  const roles = [null, ...MANSION_STAFF_ROLES];
-  const current = npc.household.role;
-  const options = roles.map(role => {
+  return [null, ...MANSION_ROLES].map(role => {
     const definition = role === null ? undefined : MANSION_CATALOG.roles[role];
     const refusal = mansionRoleRefusal(city, npcs, npc, role);
     return {
-      role: role as typeof current,
+      role,
       name: definition?.name ?? 'None',
       fitRoom: definition ? MANSION_CATALOG.roomTypes[definition.fitRoom].name : null,
       reason: refusal ? MANSION_ROLE_REFUSALS[refusal] : '',
     };
   });
-  if (current !== null && !isMansionStaffRole(current)) {
-    const role = MANSION_CATALOG.roles[current];
-    options.unshift({
-      role: current, name: role.name, fitRoom: MANSION_CATALOG.roomTypes[role.fitRoom].name,
-      reason: 'This role is unavailable for assignment.',
-    });
+}
+
+export function mansionNeedsView(player: PlayerCharacter, npcs: readonly WorldNpc[], week: number) {
+  const { lust, arousal, graceEndsWeek } = player.needs;
+  let points = 0;
+  for (const { household } of npcs) {
+    if (household.home !== MANSION_TILE_ID) continue;
+    const role = mansionResidentRole(household);
+    if (isIntimateMansionRole(role)) points += MANSION_CATALOG.lustPoints[role];
   }
-  return options;
+  return { stress: player.character.emotions.stress, lust, arousal, points, requirement: lustRequirement(lust), graceWeeks: Math.max(0, graceEndsWeek - week) };
 }
 
 function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[]) {

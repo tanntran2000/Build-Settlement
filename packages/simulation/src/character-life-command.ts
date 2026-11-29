@@ -1,4 +1,4 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, levySatisfactionCost, donationGoldMilli, mansionTerms, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
 import { executeWorldNpcCityCommand, executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
 import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
@@ -64,7 +64,9 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     const opening = wages?.session ?? session;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
-    const mansion: MansionWeekCharge | undefined = terms ? { terms } : undefined;
+    const mansion: MansionWeekCharge | undefined = terms
+      ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+      : undefined;
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
       ? executeWorldNpcCommand(world, raw)
       : type === 'END_WEEK' ? executeWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
@@ -87,12 +89,25 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     const lordHealthLoss=report?.crimeEvent?.lordHealthLoss??0;
     if(type==='END_WEEK'){
       if(!report)throw Error('End Week did not produce a report.');
+      const wifeSaved = report.crimeEvent?.wifeSaved;
       const health=next.player.character.health-lordHealthLoss;
-      if(health<=0){
+      const householdOpening = wifeSaved ? session.npcs.filter(npc => npc.character.id !== wifeSaved.id) : session.npcs;
+      if(wifeSaved){
+        next.player.character.health = Math.min(100, health + MANSION_CATALOG.wifeSaveHealth);
+        report.items.regen = 0;
+        const index = next.npcs.findIndex(npc => npc.character.id === wifeSaved.id);
+        if (index < 0) throw Error('The Wife was absent from the roster.');
+        next.npcs.splice(index, 1);
+        next.profiles.splice(index, 1);
+        settleDepartingEquipment(next, new Set([wifeSaved.id]));
+      }else if(health<=0){
         next.player.character.health=0;
         next.city.society!.crisis.stage='fallen';next.city.society!.crisis.fallCause='wounds';next.city.society!.pendingCard=null;
         report.items.regen=0;
-      }else next.player.character.health=Math.min(100,health+report.items.regen);
+      }else{
+        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += mansion?.terms.plain.playerRegen ?? 0;
+        next.player.character.health=Math.min(100,health+report.items.regen);
+      }
       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
@@ -100,7 +115,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         report = Object.freeze({ ...report, npcLife: Object.freeze(lifeWeek.report) });
       }
       const { week, worldMetadata: { worldSeed } } = next.city.world;
-      const householdWeek = runHouseholdWeek(next.npcs, { week, opening: session.npcs });
+      const householdWeek = runHouseholdWeek(next.npcs, { week, opening: householdOpening });
       next.npcs = householdWeek.npcs;
       if (householdWeek.leftIds.size) {
         next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
@@ -119,17 +134,19 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         Object.freeze(report.household!.bought); Object.freeze(report.household!.sold);
         Object.freeze(report.household!.released); Object.freeze(report.household!.lotsToRivals);
       } else if (market) report = Object.freeze({ ...report, household: market });
-      if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, mansion) });
-      const purse = runLevyWeek(next, report.taxMilli + report.goods.revenueMilli + (report.laws?.incomeMilli ?? 0));
-      const rosterChanged = householdWeek.leftIds.size > 0 ||
+      const rosterChanged = wifeSaved || householdWeek.leftIds.size > 0 ||
         next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);
       const closingTerms = rosterChanged ? mansionTerms(next) : mansion?.terms;
+      if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion, closingTerms) });
+      const purse = runLevyWeek(next, report.taxMilli + report.goods.revenueMilli + (report.laws?.incomeMilli ?? 0));
       const robbery = runHomeRobberyCheck(next, report.week, mansion?.paid ? closingTerms?.paid : closingTerms?.plain);
       next.player.purse.donatedThisWeekMilli = 0;
       const after = purse.levyPaidMilli > 0
         ? Object.freeze({ ...report.after, gold: report.after.gold - purse.levyPaidMilli }) : report.after;
       report = Object.freeze({ ...report, after, purse: robbery ? Object.freeze({ ...purse, robbery }) : purse });
-      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs);
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs,
+        wifeSaved ? { kind: 'died', id: wifeSaved.id, name: wifeSaved.name } : undefined);
+      if (wifeSaved && !hasAcquisitionRosterProof(next.city, next.npcs)) throw Error('The Wife departure could not be recorded.');
     } else if (type === 'BUILD' || type === 'REPLACE' || type === 'SET_ENABLED') {
       const { week, worldMetadata: { worldSeed } } = next.city.world;
       next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs);

@@ -43,7 +43,7 @@ export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<str
 
 export function resolveCrimeWeek(
  s:TileTrialState, fundedTileIds:ReadonlySet<string>, rng?:()=>number, ctx?:ItemWeekContext,
- mansionReductionBps=0, prepared?:PreparedCrime,
+ mansionReductionBps=0, prepared?:PreparedCrime, wife?:CrimeEventReport['wifeSaved'],
 ):CrimeEventReport {
  const society=s.society!,order=society.order,standingBefore=society.standing;
  const clamp=(n:number)=>Math.max(0,Math.min(100,n));
@@ -70,7 +70,8 @@ export function resolveCrimeWeek(
   releaseSocietyWorkers(s);event.soldiersKilled=deaths;
  }else if(plan.foiled){event.outcome='foiled';}
  else if(plan.fatalRoll!==undefined&&plan.fatalRoll<fatalChance){
-  event.outcome='killed';society.crisis.stage='fallen';society.crisis.fallCause='assassination';society.pendingCard=null;
+  if(wife){event.outcome='saved';report.wifeSaved=wife;}
+  else{event.outcome='killed';society.crisis.stage='fallen';society.crisis.fallCause='assassination';society.pendingCard=null;}
  }else{
   const medicalWoundReduction=ctx?Math.floor(Math.max(0,ctx.playerSkills.medical-effects.threshold)/effects.woundStep):0;
   const ironhideWoundReduction=ctx?.playerTraits.includes('ironhide')?effects.ironhideWoundReduction:0;

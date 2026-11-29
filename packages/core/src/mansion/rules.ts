@@ -12,34 +12,48 @@ export function isMansionStaffRole(value: unknown): value is MansionStaffRole {
   return (MANSION_STAFF_ROLES as readonly unknown[]).includes(value);
 }
 
-function staffContractEnded({ contract, notice }: WorldNpc['household']): boolean {
+function roleContractEnded({ contract, notice }: WorldNpc['household']): boolean {
   return notice === 'renewal' || contract?.weeksLeft === 0;
 }
 
 export function mansionResidentRole(household: WorldNpc['household']): MansionRole | null {
-  const { role } = household;
-  return isMansionStaffRole(role) && staffContractEnded(household) ? null : role;
+  return roleContractEnded(household) ? null : household.role;
 }
+
+export function isIntimateMansionRole(role: MansionRole | null): role is 'fucktoy' | 'concubine' | 'wife' {
+  return role === 'fucktoy' || role === 'concubine' || role === 'wife';
+}
+
+export const SUITE_MOVE_REFUSAL = 'Only a Fucktoy, Concubine or Wife can move into the Master Suite.';
 
 export const MANSION_ROLE_REFUSALS = {
   ROLE_NOT_RESIDENT: 'Choose a Mansion resident.',
   ROLE_CAP: 'That Mansion role is full.',
   INVALID_COMMAND: 'Renew the contract before assigning a role.',
   SUITE_ROLE_ONLY: 'Move the resident out of the Master Suite before changing her role.',
+  CONCUBINE_SOURCE: 'Only a Fucktoy can become a Concubine.',
+  WIFE_GATE: 'A Wife needs to be a Concubine with Affection 80 and 2 expert parts.',
 } as const;
 
 export function mansionRoleRefusal(
-  city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, role: MansionStaffRole | null,
+  city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, role: MansionRole | null,
 ): keyof typeof MANSION_ROLE_REFUSALS | null {
   const { household } = npc;
   if (household.home !== MANSION_TILE_ID) return 'ROLE_NOT_RESIDENT';
-  if (role !== null && staffContractEnded(household)) return 'INVALID_COMMAND';
+  if (role !== null && roleContractEnded(household)) return 'INVALID_COMMAND';
   const room = city.society?.mansion.rooms.find(row => row.id === household.room);
-  if (room && MANSION_CATALOG.roomTypes[room.typeId].suiteRoles !== null) return 'SUITE_ROLE_ONLY';
-  if (role !== null && household.role !== role) {
+  const suiteRoles = room && MANSION_CATALOG.roomTypes[room.typeId].suiteRoles;
+  if (suiteRoles && (role === null || !suiteRoles.includes(role))) return 'SUITE_ROLE_ONLY';
+  const current = mansionResidentRole(household);
+  if (role !== null && current !== role) {
+    if (role === 'concubine' && current !== 'fucktoy') return 'CONCUBINE_SOURCE';
     const cap = MANSION_CATALOG.roles[role].cap;
     if (cap !== null && npcs.filter(row => row.household.home === MANSION_TILE_ID && mansionResidentRole(row.household) === role).length >= cap)
       return 'ROLE_CAP';
+    if (role === 'wife' && (current !== 'concubine'
+      || npc.character.relationshipToPlayer.affection < MANSION_CATALOG.wifeAffectionMin
+      || Object.values(npc.life.sexExp).filter(part => part.level === 'expert').length < MANSION_CATALOG.wifeExpertParts))
+      return 'WIFE_GATE';
   }
   return null;
 }
@@ -83,7 +97,9 @@ export function roomOccupancy(npcs: readonly WorldNpc[], roomId: string): number
 }
 
 export function canMoveToMansionRoom(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, room: MansionRoom) {
-  if (MANSION_CATALOG.roomTypes[room.typeId].suiteRoles !== null) return 'SUITE_ROLE_ONLY';
+  const { suiteRoles } = MANSION_CATALOG.roomTypes[room.typeId];
+  const role = mansionResidentRole(npc.household);
+  if (suiteRoles && (role === null || !suiteRoles.includes(role))) return 'SUITE_ROLE_ONLY';
   if (npc.household.home !== MANSION_TILE_ID && mansionResidents({ npcs }).length >= homeBeds(city, MANSION_TILE_ID)) return 'MANSION_FULL';
   const occupiedByOthers = roomOccupancy(npcs, room.id) - Number(npc.household.room === room.id);
   return occupiedByOthers >= roomBeds(room) ? 'ROOM_FULL' : null;

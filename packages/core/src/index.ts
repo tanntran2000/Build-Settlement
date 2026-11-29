@@ -49,4 +49,5 @@ export * from './mansion/types.js';
 export * from './mansion/catalog.js';
 export * from './mansion/rules.js';
 export * from './mansion/effects.js';
+export * from './mansion/needs.js';
 export * from './mansion/invariants.js';

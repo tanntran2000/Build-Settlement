@@ -25,6 +25,9 @@ it('labels the fit rooms and derives the same capped role reason as dispatch', (
     { role: 'guard', name: 'Guard', fitRoom: 'Guard Quarters', reason: '' },
     { role: 'captain', name: 'Captain', fitRoom: 'Guard Quarters', reason: '' },
     { role: 'accountant', name: 'Accountant', fitRoom: 'Vault', reason: '' },
+    { role: 'fucktoy', name: 'Fucktoy', fitRoom: 'Master Suite', reason: '' },
+    { role: 'concubine', name: 'Concubine', fitRoom: 'Master Suite', reason: 'Only a Fucktoy can become a Concubine.' },
+    { role: 'wife', name: 'Wife', fitRoom: 'Master Suite', reason: 'A Wife needs to be a Concubine with Affection 80 and 2 expert parts.' },
   ]);
   expect(executeCharacterLifeCommand(s, {
     type: 'SET_ROLE', expectedRevision: s.city.revision, npcId: s.npcs[1].character.id, role: 'head-maid',

@@ -38,8 +38,9 @@ export interface CrisisReport {
 }
 export interface CrimeEventReport {
  standingBefore:number; standingAfter:number; chancePercent:number;
- event:null | {kind:'robbery'|'smear'|'raid'|'assassination';severity:'minor'|'serious'|'severe';target?:keyof OrderReport['theftMilli'];lossMilli?:number;soldiersKilled?:number;outcome?:'foiled'|'wounded'|'killed';standingLoss?:number;authorityLoss?:number};
+ event:null | {kind:'robbery'|'smear'|'raid'|'assassination';severity:'minor'|'serious'|'severe';target?:keyof OrderReport['theftMilli'];lossMilli?:number;soldiersKilled?:number;outcome?:'foiled'|'wounded'|'killed'|'saved';standingLoss?:number;authorityLoss?:number};
  lordHealthLoss:number;
+ wifeSaved?: { id: string; name: string };
 }
 export type HomeRobberyReport =
   | { outcome: 'pending'; excessMilli: number }

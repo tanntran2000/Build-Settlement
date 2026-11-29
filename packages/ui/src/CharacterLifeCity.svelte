@@ -8,12 +8,14 @@
   import InsideCity from './InsideCity.svelte';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import MansionPanel from './MansionPanel.svelte';
+  import NeedsPanel from './NeedsPanel.svelte';
   import { mansionRoomChoices } from './mansion-view.js';
   import { buildOptions } from './society-view.js';
   import { formatMilli as units } from './milli-format.js';
 
   export let state: TileTrialState;
-  export let purse: PlayerCharacter['purse'];
+  export let player: PlayerCharacter;
+  $: purse = player.purse;
   export let npcs: WorldNpc[];
   export let selectedId: string;
   export let uiEpoch: number;
@@ -156,6 +158,7 @@
           </section>
           {#if selectedId === MANSION_TILE_ID}
             {#key uiEpoch}<MansionPanel city={state} {npcs} {locked} {managementError} {oncommand} {onopenreports} />{/key}
+            <NeedsPanel {player} {npcs} week={state.world.week} />
           {/if}
         {:else}
         <p>Upkeep: {units(applyDifficulty(definition.upkeepMilli * selected.building.level, upkeepBps))} Gold/week. Farm batch Gold credits this Farm's upkeep.</p>
