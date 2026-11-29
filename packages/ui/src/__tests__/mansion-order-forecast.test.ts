@@ -1,6 +1,8 @@
 import { expect, it } from 'vitest';
-import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT } from '@haven/core';
+import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, mansionPlanningEffects } from '@haven/core';
 import { executeCharacterLifeCommand } from '@haven/simulation';
+import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+import { stock, succeeded, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
 import { orderRows, planningOrderCity } from '../society-view.js';
 
 const cityRows = [
@@ -31,4 +33,37 @@ it.each([
   ]);
   expect(orderRows(s.city)).toStrictEqual(cityRows);
   expect(JSON.stringify(s)).toBe(before);
+});
+
+it.each([
+  [40, { security: 20, crime: 0, authority: 50 }],
+  [45, { security: 20, crime: 0, authority: 50 }],
+  [46, { security: 19, crime: 0, authority: 49 }],
+  [100, { security: 10, crime: 0, authority: 40 }],
+] as const)('F3 forecasts enacted Curfew at Stress %i on the same imported state as End Week', (stress, targets) => {
+  const created = town(42);
+  Object.assign(stock(created), { wood: 100_000, iron: 100_000 });
+  const built = succeeded(created, 'BUILD', { tileId: 'service-1', typeId: 'town-hall' }).next;
+  const staffed = succeeded(built, 'SET_WORKERS', { tileId: 'service-1', workers: 1 }).next;
+  const enacted = succeeded(staffed, 'ENACT_LAW', { lawId: 'curfew', lobby: { free: 'pay' } }).next;
+  enacted.player.needs.graceEndsWeek = 1;
+  enacted.player.character.emotions.stress = stress;
+
+  const saved = serializeCharacterLifeSave(enacted);
+  if (!saved.success) throw Error(saved.error.message);
+  const imported = deserializeCharacterLifeSave(saved.text);
+  if (!imported.success) throw Error(imported.error.message);
+  const session = imported.state;
+  expect(session.city.society!.laws.active).toStrictEqual(['curfew']);
+
+  const planning = orderRows(planningOrderCity(session), mansionPlanningEffects(session)?.authority);
+  const closed = succeeded(session, 'END_WEEK', { expectedWeek: 1 });
+  expect(serializeCharacterLifeSave(session)).toStrictEqual(saved);
+  expect(closed.report!.laws!.inForce).toStrictEqual(['curfew']);
+  expect(closed.report!.order!.targets).toStrictEqual(targets);
+  expect(planning).toStrictEqual([
+    { ...cityRows[0], target: targets.security },
+    { ...cityRows[1], target: targets.crime },
+    { ...cityRows[2], target: targets.authority },
+  ]);
 });

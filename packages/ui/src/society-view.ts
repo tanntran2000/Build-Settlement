@@ -156,7 +156,6 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
   const { city, player } = session;
   if (city.phase !== 'planning') return city;
   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
-  if (penalty === 0) return city;
   try {
     const opening = payNpcWages(session).session;
     const terms = mansionTerms(opening);
