@@ -1,5 +1,30 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## Mansion R3 (Player needs, Concubine and Wife, Wife death save) — PR #112 G6 (2026-11-29 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** Mansion PR R3 of 4 is merged; the ruleset stays `tile-society-15` (no save upgrade). Before R4: the owner decides furniture price calibration, then R4 Step 0.
+
+- **Merge.** PR #112 (`Mansion R3: Player needs, Concubine and Wife, the Wife's death save`) was merged under G5 at 2026-11-29T10:54:15Z (GitHub account `tanntran2000`; the owner reported "Dot đã merg và xanh").
+  - Merge/main commit: `3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9` (parents `ac47c9c`, `2387124`).
+  - Accepted head: `238712456afa98c4cb9aff5925f264162e59ca58`. Base: `ac47c9c` (Mansion R2 #111 merged).
+- **Trees.** The merge tree `2809ad0ecab5d01de194ce1ee618cc97c5558f07` is identical to the accepted head tree `2809ad0ecab5d01de194ce1ee618cc97c5558f07`. Claude checked this locally.
+- **Main CI.** Quality Gate run [46254577308](https://github.com/tanntran2000/Build-Settlement/actions/runs/46254577308), job 141320182555 (push, checkout at the exact merge SHA), SUCCESS at 2026-11-29T11:13:02Z: 3,618 unit tests (169 files) and 459/459 Chromium smoke (16.5 min); the dependency audit passed on attempt 1/3.
+- **Pre-merge, at `2387124`:**
+  - Claude Tester gates 1–7 exit 0 (154 architecture, 3,618 unit), full smoke 459/459 with `CI=1` on the first run (2026-11-29T09:50Z–10:36Z, smoke 40.7 min, quiet machine).
+  - PR CI: quality-gate run 46249834631 SUCCESS (459 smoke, 18m43s); claude-review run 46249834663 pass.
+  - Astra 6.2 high: round 1 at `a47773e` FAIL (3 P2, 1 P3; thread `mcp:cadcd25e`) → correction 16; round 2 at `eda80e7` FAIL (1 P2, Planning forecast at the zero-penalty boundary; thread `mcp:ef4f71fd`) → correction 18; round 3 at `2387124` PASS, 0 findings (thread `mcp:2f4ddbcd`). Both AGENTS.md §4 fix rounds were used.
+  - Builder (Sol 6.2 xhigh, `mcp:8f8eb18b`): Step 0 HOLD → correction 11 (seven owner answers); two golden HOLDs → corrections 12–13 (approved golden SHA-256 `2c328369…`); R3.4 perf HOLD → correction 14 CPU profile (same simulation work, R3's own work about 0.03–0.07 ms) → correction 15 owner acceptance; fix round 1 perf re-run → correction 17 acceptance; each finding RED first.
+- **Evidence.** [`docs/verification/mansion-r3-pr112/`](https://github.com/tanntran2000/Build-Settlement/tree/38e24c93761c5b0583dc65d6fc36195a3ded2895/docs/verification/mansion-r3-pr112) on branch `docs/mansion-design`, at `38e24c9` (240 files, SHA-256 239/239 verified from git archive).
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - Step 0: "Giao R3 Step 0"; "Duyệt cả 7 theo A";
+  - Plan corrections: 12 "B: lệch mục tiêu"; 13 "Duyệt cả hai"; 14 "Đo nguyên nhân trước"; 15 "Chấp nhận, đi tiếp"; 16 "Duyệt sửa cả 4"; 17 "Chấp nhận, đi tiếp"; 18 "Sửa theo A";
+  - G5 handoff: "báo vô T3 cho dot đọc đi"; "Smoke xong thì gửi G5 cho dot luôn";
+  - Merge report: "Dot đã merg và xanh".
+- **Disclosed.**
+  - End Week perf: paired runs against R2's merged head `ac47c9c` show +0.57 ms median / +1.09 ms p95 Normal and +0.23 / +6.02 ms Easy at `eda80e7` (isolated `runMansionWeek` median 0.0046 / 0.0041 ms, owner rule ≤ 0.05 ms). The owner accepted this shift for R3 only; R-026 stays open (R2/R3 addendum `2ddda1a`), no threshold changed, and R4 measures against `3c956f7`.
+  - Calibration values are TRIAL. Furniture prices are still TRIAL placeholders until calibration before R4.
+  - Open playtest risks R-026, R-028, R-031 and new R-032 (the city-only Planning forecast ignores law terms; pre-existing, out of R3 scope). Smoke runs on Chromium only. 219 large files (CPU and heap profiles, traces, T3 settings backups) stay local, listed by SHA-256 in `builder/LOCAL-ONLY-ARTIFACTS.txt`.
+
 ## Mansion R2 (staff roles, Comfort, upkeep, room terms) — PR #111 G6 (2026-11-29 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** Mansion PR R2 of 4 is merged; the ruleset stays `tile-society-15` (no save-shape change). R3 waits for the owner.
