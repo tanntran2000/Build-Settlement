@@ -1,0 +1,120 @@
+﻿UTC start: 2026-11-29T04:30:44.4213096Z
+HEAD: 0a1b25429b101bfc79c33daf3830d97aec92868b
+Tree: 13e9ab5fc2e4abd0d12ed1569c26ee8ea75744b3
+npm test -- packages/simulation/src/__tests__/mansion-needs-week.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/mansion-needs-week.test.ts
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts (11 tests | 4 failed) 288ms
+   × preserves Order, crime draws and Gold bytes at zero penalty and threads opening stress into the targets 43ms
+   × moves toward targets offset by 46 stress and keeps the normal drift steps 5ms
+   × moves toward targets offset by 100 stress and keeps the normal drift steps 4ms
+   × settles at the offset targets under sustained stress and recovers by ordinary drift 4ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > preserves Order, crime draws and Gold bytes at zero penalty and threads opening stress into the targets
+AssertionError: expected 10 to be +0 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- 0
++ 10
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:59:52
+     57|   s.player.character.emotions.stress = 100;
+     58|   const pressure = end(s);
+     59|   expect(pressure.report!.order!.targets.security).toBe(0);
+       |                                                    ^
+     60|   expect(pressure.report!.order!.targets.authority).toBe(cityOnly.repo…
+     61|   expect(pressure.next.city.society!.order).toStrictEqual({ security: …
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > moves toward targets offset by 46 stress and keeps the normal drift steps
+AssertionError: expected { security: 15, crime: 3, …(1) } to strictly equal { security: 14, crime: 3, …(1) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+-   "authority": 38,
++   "authority": 39,
+    "crime": 3,
+-   "security": 14,
++   "security": 15,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:94:26
+     92|   expect(actualPenalty).toBe(penalty);
+     93|   const closed = closeOrder(s, actualPenalty);
+     94|   expect(closed.targets).toStrictEqual(targets);
+       |                          ^
+     95|   expect(closed.after).toStrictEqual(after);
+     96| });
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > moves toward targets offset by 100 stress and keeps the normal drift steps
+AssertionError: expected { security: 15, crime: 8, …(1) } to strictly equal { Object (security, crime, ...) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+-   "authority": 27,
+-   "crime": 5,
+-   "security": 5,
++   "authority": 35,
++   "crime": 8,
++   "security": 15,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:94:26
+     92|   expect(actualPenalty).toBe(penalty);
+     93|   const closed = closeOrder(s, actualPenalty);
+     94|   expect(closed.targets).toStrictEqual(targets);
+       |                          ^
+     95|   expect(closed.after).toStrictEqual(after);
+     96| });
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > settles at the offset targets under sustained stress and recovers by ordinary drift
+AssertionError: expected { security: +0, crime: 10, …(1) } to strictly equal { Object (security, crime, ...) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+-   "authority": 25,
+-   "crime": 8,
+-   "security": 5,
++   "authority": 0,
++   "crime": 10,
++   "security": 0,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:103:33
+    101|   for (let week = 1; week <= 60; week++) closeOrder(s, high);
+    102|   // Authority's unadjusted target is 35 when drifted Security is 5 an…
+    103|   expect(s.city.society!.order).toStrictEqual({ security: 5, crime: 8,…
+       |                                 ^
+    104|
+    105|   const recovered = stressPenalty(s.player.needs, 39, 61);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+System.Management.Automation.RemoteException
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 7 passed (11)
+   Start at  11:30:46
+   Duration  1.75s (transform 923ms, setup 0ms, import 1.17s, tests 288ms, environment 0ms)
+
+Exit: 1
+UTC end: 2026-11-29T04:30:48.1864816Z

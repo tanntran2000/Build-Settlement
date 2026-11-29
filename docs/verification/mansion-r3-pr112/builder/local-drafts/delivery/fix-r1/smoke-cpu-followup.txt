@@ -1,0 +1,18 @@
+Follow-up CPU sample during the start of full smoke
+Host CPU at gate start: 3%. Host CPU before smoke: 64%; the gate log contains the process list.
+Recheck command: Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'"
+Process command: Get-CimInstance Win32_PerfFormattedData_PerfProc_Process, sorted by PercentProcessorTime
+
+UTC 2026-11-29T08:02:40.2734053Z host CPU 32%
+Name                    IDProcess PercentProcessorTime
+chrome-headless-shell#3     35244                   82
+node#36                     27516                   58
+MsMpEng                      4084                   53
+chrome-headless-shell#1      3708                   33
+WmiPrvSE#2                  40652                   24
+chrome-headless-shell       14332                   19
+node#22                      8108                    0
+node#23                     28852                    0
+node#24                     37868                    0
+
+Node PID 27516 is the Playwright runner identified in the smoke log.

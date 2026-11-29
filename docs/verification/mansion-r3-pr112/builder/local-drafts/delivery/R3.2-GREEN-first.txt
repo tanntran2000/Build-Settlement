@@ -1,0 +1,81 @@
+﻿UTC start: 2026-11-29T03:46:23.5616840Z
+HEAD: f4fb51462ab698ef69e551815f6d9b366e289bd4
+Tree: e391ca4a6a351edaa85998f46f3f83d851bc8bf2
+npm test -- mansion-intimate-roles.test.ts mansion-command.test.ts mansion-roles.test.ts mansion-roles-view.test.ts mansion-week.test.ts mansion-needs-week.test.ts shape.test.ts lord-health.test.ts crime-fixtures.test.ts npc-acquisition.test.ts items-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run mansion-intimate-roles.test.ts mansion-command.test.ts mansion-roles.test.ts mansion-roles-view.test.ts mansion-week.test.ts mansion-needs-week.test.ts shape.test.ts lord-health.test.ts crime-fixtures.test.ts npc-acquisition.test.ts items-view.test.ts
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts (19 tests | 2 failed) 1841ms
+   × preserves exact denial diagnostics and input bytes at precursor, gate, and cap boundaries 58ms
+   × clears a Suite Concubine when her term reaches zero and counts her bed through Renew 85ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > preserves exact denial diagnostics and input bytes at precursor, gate, and cap boundaries
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+    "error": {
+-     "code": "INVALID_COMMAND",
+-     "message": "Only a Fucktoy can become a Concubine.",
++     "code": "ROLE_CAP",
++     "message": "That Mansion role is full.",
+    },
+    "success": false,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:55:6
+     53|   const before = JSON.stringify(s);
+     54|   expect(command(s, 'SET_ROLE', roleFields(s, 0, 'concubine')))
+     55|     .toStrictEqual(fail('INVALID_COMMAND', 'Only a Fucktoy can become …
+       |      ^
+     56|   expect(command(s, 'SET_ROLE', roleFields(s, 5, 'concubine'))).toStri…
+     57|   expect(JSON.stringify(s)).toBe(before);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > clears a Suite Concubine when her term reaches zero and counts her bed through Renew
+AssertionError: expected { home: 'estate-1', …(11) } to strictly equal { home: 'estate-1', …(11) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+@@ -7,11 +7,11 @@
+      "weeksLeft": 0,
+    },
+    "home": "estate-1",
+    "lifelongAskWeek": null,
+    "notice": "renewal",
+-   "obedience": 63,
++   "obedience": 64,
+    "role": null,
+    "room": "room-1",
+    "source": "guild",
+    "status": "servant",
+    "training": null,
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:119:38
+    117|   expect(result.report!.mansion!.lustPoints).toBe(0);
+    118|   const planning = checkpoint(nextWeek(result.next));
+    119|   expect(planning.npcs[0].household).toStrictEqual({
+       |                                      ^
+    120|     ...s.npcs[0].household, role: null, notice: 'renewal',
+    121|     contract: { ...s.npcs[0].household.contract!, weeksLeft: 0 },
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+System.Management.Automation.RemoteException
+
+ Test Files  1 failed | 11 passed (12)
+      Tests  2 failed | 156 passed (158)
+   Start at  10:46:25
+   Duration  6.77s (transform 5.78s, setup 0ms, import 11.86s, tests 18.74s, environment 4ms)
+
+Exit: 1
+UTC end: 2026-11-29T03:46:31.9393828Z

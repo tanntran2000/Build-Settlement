@@ -1,0 +1,396 @@
+﻿UTC start: 2026-11-29T03:43:53.3213977Z
+HEAD: f4fb51462ab698ef69e551815f6d9b366e289bd4
+Tree: e391ca4a6a351edaa85998f46f3f83d851bc8bf2
+npm test -- mansion-intimate-roles.test.ts mansion-command.test.ts mansion-roles.test.ts mansion-roles-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run mansion-intimate-roles.test.ts mansion-command.test.ts mansion-roles.test.ts mansion-roles-view.test.ts
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-roles-view.test.ts (5 tests | 1 failed) 103ms
+   × labels the fit rooms and derives the same capped role reason as dispatch 45ms
+ ❯ packages/simulation/src/__tests__/mansion-command.test.ts (13 tests | 1 failed) 468ms
+   × admits a loaded Concubine entering the Master Suite through either move command 28ms
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts (19 tests | 17 failed) 618ms
+   × promotes an active Fucktoy and makes a qualifying servant Wife lifelong atomically 42ms
+   × preserves exact denial diagnostics and input bytes at precursor, gate, and cap boundaries 31ms
+   × admits five eligible residents to the Suite and enforces capacity and role changes 19ms
+   × reads a codec-valid pending concubine as inactive and renews her in the Suite 31ms
+   × reads a codec-valid pending wife as inactive and renews her in the Suite 23ms
+   × clears a Suite Concubine when her term reaches zero and counts her bed through Renew 58ms
+   × frees the Wife cap through RELEASE_NPC 32ms
+   × frees the Wife cap through MOVE_NPC_HOME 41ms
+   × makes room for the next Concubine after a named slave sale 30ms
+   × adds exactly one regen per active Concubine (1) 15ms
+   × adds exactly one regen per active Concubine (4) 16ms
+   × uses Dungeon 1 effects only on active intimate residents 37ms
+   × uses Dungeon 2 effects only on active intimate residents 35ms
+   × uses Dungeon 3 effects only on active intimate residents 39ms
+   × raises R2 defensive bonuses with Wife bps and preserves Accountant terms 7ms
+   × intercepts the fatal roll and proves death after codec round trip (imported true) 53ms
+   × intercepts the fatal roll and proves death after codec round trip (imported false) 65ms
+ ❯ packages/simulation/src/__tests__/mansion-roles.test.ts (20 tests | 1 failed) 1145ms
+   × checks exact fields, revision, phase and role membership and the Wife gate 88ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-command.test.ts > admits a loaded Concubine entering the Master Suite through either move command
+AssertionError: expected 'SUITE_ROLE_ONLY' to be null
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+"SUITE_ROLE_ONLY"
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-command.test.ts:152:81
+    150|   expected.city.revision += 1;
+    151|   expected.npcs[0].household.room = suite.id;
+    152|   expect(canMoveToMansionRoom(loaded.city, loaded.npcs, loaded.npcs[0]…
+       |                                                                                 ^
+    153|   expect(success(loaded, 'MOVE_TO_ROOM', { npcId, roomId: suite.id }))…
+    154|   expect(success(loaded, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate…
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > promotes an active Fucktoy and makes a qualifying servant Wife lifelong atomically
+Error: SET_ROLE: INVALID_COMMAND: Choose a Mansion staff role.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ setRole packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:10:85
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:39:11
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > preserves exact denial diagnostics and input bytes at precursor, gate, and cap boundaries
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+    "error": {
+      "code": "INVALID_COMMAND",
+-     "message": "Only a Fucktoy can become a Concubine.",
++     "message": "Choose a Mansion staff role.",
+    },
+    "success": false,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:55:6
+     53|   const before = JSON.stringify(s);
+     54|   expect(command(s, 'SET_ROLE', roleFields(s, 0, 'concubine')))
+     55|     .toStrictEqual(fail('INVALID_COMMAND', 'Only a Fucktoy can become …
+       |      ^
+     56|   expect(command(s, 'SET_ROLE', roleFields(s, 5, 'concubine'))).toStri…
+     57|   expect(JSON.stringify(s)).toBe(before);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > admits five eligible residents to the Suite and enforces capacity and role changes
+Error: MOVE_TO_ROOM: SUITE_ROLE_ONLY: This room is closed to moves.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:78:9
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > reads a codec-valid pending concubine as inactive and renews her in the Suite
+AssertionError: expected 'concubine' to be null
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+"concubine"
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:99:57
+     97|   expect(incumbent.household.contract!.weeksLeft).toBeGreaterThan(0);
+     98|   const loaded = checkpoint(s);
+     99|   expect(mansionResidentRole(loaded.npcs[0].household)).toBeNull();
+       |                                                         ^
+    100|   const otherIndex = role === 'wife' ? 1 : 4;
+    101|   if (role === 'wife') qualifies(loaded, otherIndex);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > reads a codec-valid pending wife as inactive and renews her in the Suite
+AssertionError: expected 'wife' to be null
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+"wife"
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:99:57
+     97|   expect(incumbent.household.contract!.weeksLeft).toBeGreaterThan(0);
+     98|   const loaded = checkpoint(s);
+     99|   expect(mansionResidentRole(loaded.npcs[0].household)).toBeNull();
+       |                                                         ^
+    100|   const otherIndex = role === 'wife' ? 1 : 4;
+    101|   if (role === 'wife') qualifies(loaded, otherIndex);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > clears a Suite Concubine when her term reaches zero and counts her bed through Renew
+AssertionError: expected 2 to be +0 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- 0
++ 2
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:117:46
+    115|   s.npcs[0].household.contract!.weeksLeft = 1;
+    116|   const result = end(checkpoint(s));
+    117|   expect(result.report!.mansion!.lustPoints).toBe(0);
+       |                                              ^
+    118|   const planning = checkpoint(nextWeek(result.next));
+    119|   expect(planning.npcs[0].household).toStrictEqual({
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > frees the Wife cap through RELEASE_NPC
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > frees the Wife cap through MOVE_NPC_HOME
+Error: SET_ROLE: INVALID_COMMAND: Choose a Mansion staff role.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ setRole packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:10:85
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:137:10
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > makes room for the next Concubine after a named slave sale
+Error: SET_ROLE: INVALID_COMMAND: Choose a Mansion staff role.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ setRole packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:10:85
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:143:29
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > adds exactly one regen per active Concubine (1)
+AssertionError: expected 51 to be 52 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- 52
++ 51
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:156:47
+    154|   s.player.character.health = 50;
+    155|   const result = end(s);
+    156|   expect(result.next.player.character.health).toBe(health);
+       |                                               ^
+    157|   expect(result.report!.items.regen).toBe(1 + count);
+    158|   expect(result.report!.mansion!.lustPoints).toBe(2 * count);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > adds exactly one regen per active Concubine (4)
+AssertionError: expected 51 to be 55 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- 55
++ 51
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:156:47
+    154|   s.player.character.health = 50;
+    155|   const result = end(s);
+    156|   expect(result.next.player.character.health).toBe(health);
+       |                                               ^
+    157|   expect(result.report!.items.regen).toBe(1 + count);
+    158|   expect(result.report!.mansion!.lustPoints).toBe(2 * count);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > uses Dungeon 1 effects only on active intimate residents
+AssertionError: expected 41 to be 42 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- 42
++ 41
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:180:40
+    178|     .reduce((sum, row) => sum + row.amount, 0);
+    179|   expect(affected.next.player.needs.arousal).toBe(ordinary.next.player…
+    180|   expect(resident.household.obedience).toBe(ordinary.next.npcs[0].hous…
+       |                                        ^
+    181|   expect(resident.character.relationshipToPlayer).toStrictEqual({ ...o…
+    182|   expect(maid.character.relationshipToPlayer).toStrictEqual(ordinary.n…
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > uses Dungeon 2 effects only on active intimate residents
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > uses Dungeon 3 effects only on active intimate residents
+AssertionError: expected 41 to be 43 // Object.is equality
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- 43
++ 41
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:180:40
+    178|     .reduce((sum, row) => sum + row.amount, 0);
+    179|   expect(affected.next.player.needs.arousal).toBe(ordinary.next.player…
+    180|   expect(resident.household.obedience).toBe(ordinary.next.npcs[0].hous…
+       |                                        ^
+    181|   expect(resident.character.relationshipToPlayer).toStrictEqual({ ...o…
+    182|   expect(maid.character.relationshipToPlayer).toStrictEqual(ordinary.n…
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > raises R2 defensive bonuses with Wife bps and preserves Accountant terms
+AssertionError: expected { guard: 1000, captain: +0, …(2) } to strictly equal { guard: 817, captain: +0, …(2) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+    "accountant": 1000,
+    "captain": 0,
+-   "guard": 817,
++   "guard": 1000,
+    "vault": 0,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:194:35
+    192|   control.npcs[0].household.role = 'fucktoy';
+    193|   const ordinary = mansionTerms(control)!;
+    194|   expect(boosted.paid.safeAmount).toStrictEqual({ ...ordinary.paid.saf…
+       |                                   ^
+    195|   expect(boosted.paid.fatalChanceBps).toBe(183);
+    196|   expect(boosted.paid.authority).toBe(ordinary.paid.authority);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > intercepts the fatal roll and proves death after codec round trip (imported true)
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > intercepts the fatal roll and proves death after codec round trip (imported false)
+AssertionError: expected { kind: 'assassination', …(2) } to strictly equal { kind: 'assassination', …(2) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+    "kind": "assassination",
+-   "outcome": "saved",
++   "outcome": "killed",
+    "severity": "severe",
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:230:44
+    228|   const result = end(s);
+    229|   expect(end(checkpoint(s))).toStrictEqual(result);
+    230|   expect(result.report!.crimeEvent!.event).toStrictEqual({ kind: 'assa…
+       |                                            ^
+    231|   expect(result.report!.crimeEvent!.wifeSaved).toStrictEqual({ id, nam…
+    232|   expect(result.report!.crimeEvent!.lordHealthLoss).toBe(0);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-roles.test.ts > checks exact fields, revision, phase and role membership and the Wife gate
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+    "error": {
+-     "code": "WIFE_GATE",
+-     "message": "A Wife needs to be a Concubine with Affection 80 and 2 expert parts.",
++     "code": "INVALID_COMMAND",
++     "message": "Choose a Mansion staff role.",
+    },
+    "success": false,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-roles.test.ts:55:33
+     53|   expect(command(s, 'SET_ROLE', { npcId, role: 'maid', expectedRevisio…
+     54|   expect(command(s, 'SET_ROLE', { npcId, role: 'unknown-role' })).toSt…
+
+ Test Files  4 failed (4)
+      Tests  20 failed | 37 passed (57)
+   Start at  10:43:54
+   Duration  2.67s (transform 3.27s, setup 0ms, import 4.77s, tests 2.33s, environment 1ms)
+
+     55|   expect(setRole(s, 0, 'wife')).toStrictEqual(failure('WIFE_GATE', 'A …
+       |                                 ^
+     56|   expect(JSON.stringify(s)).toBe(before);
+     57|   const ended = succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.…
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/ui/src/__tests__/mansion-roles-view.test.ts > labels the fit rooms and derives the same capped role reason as dispatch
+AssertionError: expected [ …(6) ] to strictly equal [ …(9) ]
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+@@ -33,24 +33,6 @@
+      "fitRoom": "Vault",
+      "name": "Accountant",
+      "reason": "",
+      "role": "accountant",
+    },
+-   {
+-     "fitRoom": "Master Suite",
+-     "name": "Fucktoy",
+-     "reason": "",
+-     "role": "fucktoy",
+-   },
+-   {
+-     "fitRoom": "Master Suite",
+-     "name": "Concubine",
+-     "reason": "Only a Fucktoy can become a Concubine.",
+-     "role": "concubine",
+-   },
+-   {
+-     "fitRoom": "Master Suite",
+-     "name": "Wife",
+-     "reason": "A Wife needs to be a Concubine with Affection 80 and 2 expert parts.",
+-     "role": "wife",
+-   },
+  ]
+System.Management.Automation.RemoteException
+ ❯ packages/ui/src/__tests__/mansion-roles-view.test.ts:21:62
+     19|   s.npcs[0].household.role = 'head-maid';
+     20|   expect(view.mansionRoleOptions).toBeTypeOf('function');
+     21|   expect(view.mansionRoleOptions(s.city, s.npcs, s.npcs[1])).toStrictE…
+       |                                                              ^
+     22|     { role: null, name: 'None', fitRoom: null, reason: '' },
+     23|     { role: 'maid', name: 'Maid', fitRoom: "Maids' Quarters", reason: …
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+System.Management.Automation.RemoteException
+Exit: 1
+UTC end: 2026-11-29T03:43:57.5190399Z

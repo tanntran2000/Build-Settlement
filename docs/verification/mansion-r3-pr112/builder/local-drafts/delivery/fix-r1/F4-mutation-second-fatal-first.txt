@@ -1,0 +1,54 @@
+UTC start: 2026-11-29T07:45:08.179548+00:00
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361 (temporary standalone mutation on proposed fix)
+Mutation: packages/simulation/src/crime-week.ts
+Before: if(wife){event.outcome='saved';report.wifeSaved=wife;}
+After: if(wife||s.world.week===3){event.outcome='saved';report.wifeSaved=wife;}
+Command: node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-intimate-roles.test.ts -t "F4 a second fatal close falls normally"
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts (23 tests | 1 failed | 22 skipped) 114ms
+   × F4 a second fatal close falls normally after the saved Wife is gone 112ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > F4 a second fatal close falls normally after the saved Wife is gone
+AssertionError: expected { standingBefore: 50, …(5) } to strictly equal { standingBefore: 50, …(4) }
+
+- Expected
++ Received
+
+  {
+    "chancePercent": 50,
+    "event": {
+      "kind": "assassination",
+-     "outcome": "killed",
++     "outcome": "saved",
+      "severity": "severe",
+    },
+    "lordHealthLoss": 0,
+    "standingAfter": 50,
+    "standingBefore": 50,
++   "wifeSaved": undefined,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:348:37
+    346|   const second = end(planning);
+    347|   expect(second.report!.week).toBe(2);
+    348|   expect(second.report!.crimeEvent).toStrictEqual({
+       |                                     ^
+    349|     standingBefore: 50, standingAfter: 50, chancePercent: 50, lordHeal…
+    350|     event: { kind: 'assassination', severity: 'severe', outcome: 'kill…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  14:45:08
+   Duration  1.81s (transform 1.05s, setup 0ms, import 1.33s, tests 114ms, environment 0ms)
+
+
+Exit: 1
+UTC end: 2026-11-29T07:45:10.755651+00:00
+Verified 1 intended failure and restored packages/simulation/src/crime-week.ts, SHA-256 30542f1a3cd0729cc0d489d51920a51bbda1e39a9319bf55b40516d9d399ca23.

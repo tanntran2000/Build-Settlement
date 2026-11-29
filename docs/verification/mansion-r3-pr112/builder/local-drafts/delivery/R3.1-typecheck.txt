@@ -1,0 +1,14 @@
+﻿UTC start: 2026-11-29T03:41:51.5261667Z
+HEAD: ac47c9cb9957e37a8e0cb2466b54fbf79a8c57fb
+Tree: 1b9a6b1a892f188400379539a1806c31b90dc0d7
+npm run typecheck:core; if($LASTEXITCODE){exit $LASTEXITCODE}; npm run typecheck:simulation
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+Exit: 0
+UTC end: 2026-11-29T03:42:02.5033467Z

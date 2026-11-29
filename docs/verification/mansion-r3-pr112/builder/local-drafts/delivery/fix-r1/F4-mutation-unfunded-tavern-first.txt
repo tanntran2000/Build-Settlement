@@ -1,0 +1,18 @@
+UTC start: 2026-11-29T07:44:27.036728+00:00
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361 (temporary standalone mutation on proposed fix)
+Mutation: packages/simulation/src/tile-trial-week.ts
+Before: mansion.tavernOperated = facilities.tavernLevels.length > 0;
+After: mansion.tavernOperated = facilities.tavernLevels.length > 0 || s.tiles.some(({ building }) => building?.typeId === 'tavern' && building.enabled && building.workers === 2);
+Command: npx vitest run packages/simulation/src/__tests__/mansion-needs-week.test.ts -t "F4 denies Tavern relief"
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+
+ Test Files  1 skipped (1)
+      Tests  16 skipped (16)
+   Start at  14:44:29
+   Duration  1.40s (transform 878ms, setup 0ms, import 1.12s, tests 0ms, environment 0ms)
+
+
+Exit: 0
+UTC end: 2026-11-29T07:44:30.672579+00:00

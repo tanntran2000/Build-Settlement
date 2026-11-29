@@ -1,0 +1,168 @@
+﻿UTC start: 2026-11-29T03:40:08.3152896Z
+HEAD: ac47c9cb9957e37a8e0cb2466b54fbf79a8c57fb
+Tree: 1b9a6b1a892f188400379539a1806c31b90dc0d7
+npm test -- packages/core/src/mansion/__tests__/needs.test.ts packages/simulation/src/__tests__/mansion-needs-week.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/mansion/__tests__/needs.test.ts packages/simulation/src/__tests__/mansion-needs-week.test.ts
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/mansion/__tests__/needs.test.ts (0 test)
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts (6 tests | 6 failed) 233ms
+   × closes the last grace week with relief and the first unprotected week with pressure 47ms
+   × retains the grace boundary from the real v14 upgrade on a v15 round trip 58ms
+   × threads the opening penalty to Order while the city-only path and zero penalty agree 31ms
+   × counts Tavern relief only when enabled true and fully staffed (2) 30ms
+   × counts Tavern relief only when enabled true and fully staffed (1) 29ms
+   × counts Tavern relief only when enabled false and fully staffed (2) 36ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/core/src/mansion/__tests__/needs.test.ts [ packages/core/src/mansion/__tests__/needs.test.ts ]
+Error: Cannot find module '../needs.js' imported from C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/__tests__/needs.test.ts
+ ❯ packages/core/src/mansion/__tests__/needs.test.ts:2:1
+      1| import { expect, it } from 'vitest';
+      2| import { needsWeek, lustRequirement } from '../needs.js';
+       | ^
+      3|
+      4| const inputs = { week: 9, lustPoints: 0, stressRelief: 0, arousalRelie…
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+System.Management.Automation.RemoteException
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > closes the last grace week with relief and the first unprotected week with pressure
+AssertionError: expected { comfortSupply: +0, …(4) } to strictly equal { comfortSupply: +0, …(10) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+-   "arousal": {
+-     "after": 0,
+-     "before": 0,
+-   },
+    "authority": 0,
+    "comfortNeed": 0,
+    "comfortSupply": 0,
+-   "graceActive": true,
+-   "lust": 0,
+-   "lustPoints": 0,
+-   "lustRequirement": 1,
+-   "stress": {
+-     "after": 19,
+-     "before": 20,
+-   },
+    "upkeepMilli": 2000,
+    "upkeepPaid": true,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:14:33
+     12|   s.player.needs.graceEndsWeek = 2;
+     13|   const early = end(s);
+     14|   expect(early.report!.mansion).toStrictEqual({
+       |                                 ^
+     15|     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: t…
+     16|     stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 …
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > retains the grace boundary from the real v14 upgrade on a v15 round trip
+AssertionError: expected undefined to be true // Object.is equality
+System.Management.Automation.RemoteException
+- Expected:
+true
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:39:60
+     37|   if (!reloaded.success) throw Error(reloaded.error.message);
+     38|   expect(end(reloaded.state)).toStrictEqual(end(upgraded.state));
+     39|   expect(end(reloaded.state).report!.mansion?.graceActive).toBe(true);
+       |                                                            ^
+     40| });
+     41|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > threads the opening penalty to Order while the city-only path and zero penalty agree
+AssertionError: expected { security: 25, crime: 5, …(1) } to strictly equal { security: 15, crime: 5, …(1) }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+-   "authority": 37,
++   "authority": 47,
+    "crime": 5,
+-   "security": 15,
++   "security": 25,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:56:45
+     54|   s.player.character.emotions.stress = 100;
+     55|   const pressure = end(s);
+     56|   expect(pressure.next.city.society!.order).toStrictEqual({ security: …
+       |                                             ^
+     57|   expect(pressure.report!.order!.after).toStrictEqual({ security: 15, …
+     58| });
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > counts Tavern relief only when enabled true and fully staffed (2)
+AssertionError: expected undefined to strictly equal { before: 20, after: 18 }
+System.Management.Automation.RemoteException
+- Expected:
+{
+  "after": 18,
+  "before": 20,
+}
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:65:46
+     63|   const staffed = succeeded(planned, 'SET_WORKERS', { tileId: 'service…
+     64|   const ready = enabled ? staffed : succeeded(staffed, 'SET_ENABLED', …
+     65|   expect(end(ready).report!.mansion?.stress).toStrictEqual({ before: 2…
+       |                                              ^
+     66| });
+     67|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > counts Tavern relief only when enabled true and fully staffed (1)
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > counts Tavern relief only when enabled false and fully staffed (2)
+AssertionError: expected undefined to strictly equal { before: 20, after: 19 }
+System.Management.Automation.RemoteException
+- Expected:
+{
+  "after": 19,
+  "before": 20,
+}
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:65:46
+     63|   const staffed = succeeded(planned, 'SET_WORKERS', { tileId: 'service…
+     64|   const ready = enabled ? staffed : succeeded(staffed, 'SET_ENABLED', …
+     65|   expect(end(ready).report!.mansion?.stress).toStrictEqual({ before: 2…
+       |                                              ^
+     66| });
+     67|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+System.Management.Automation.RemoteException
+
+ Test Files  2 failed (2)
+      Tests  6 failed (6)
+   Start at  10:40:10
+   Duration  2.03s (transform 974ms, setup 0ms, import 1.19s, tests 233ms, environment 0ms)
+
+Exit: 1
+UTC end: 2026-11-29T03:40:12.8657634Z

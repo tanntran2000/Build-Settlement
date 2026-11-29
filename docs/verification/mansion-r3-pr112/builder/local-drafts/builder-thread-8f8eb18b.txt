@@ -1,0 +1,49 @@
+Mansion R3 Builder (Step 0)
+mcp:8f8eb18b-1e9c-43a3-b618-f3da6ba28127  completed  codex/gpt-6.2-sol
+
+[assistant]
+RED tái hiện đúng lỗi: với Curfew, tại Stress 40 và 45, Planning hiện Security 10 còn End Week dùng 20. Probe city-only cũng cho 10 so với 20 trên cùng thành phố có Curfew. Tôi sẽ giữ nguyên đường city-only và bỏ nhánh trả sớm khi phạt stress bằng 0 trong dự báo Character Life.
+
+[assistant]
+Commit `2387124` đã khớp cả bốn bộ mục tiêu Curfew với End Week. Đối chiếu Git xác nhận bản sửa chỉ chạm hai file UI, nên không cần đo lại perf của End Week. Sáu gate đầu đã qua và gate build đang chạy.
+
+[assistant]
+Cả bảy gate đã qua tại `2387124`, gồm 154 test kiến trúc và 3.618 unit test trong 169 file. Full smoke đang chạy đủ 459 test với `CI=1` và một worker. Hai cổng đều trống lúc kiểm tra trước smoke.
+
+[assistant]
+Smoke đã qua 17/459 test. Các ca nhập checkpoint và khôi phục phiên đã qua. Runner đang ở nhóm kiểm thử khả năng truy cập và chưa ghi nhận ca lỗi.
+
+[assistant]
+Smoke đã qua 80/459 test, gồm nhóm khả năng truy cập và các ca đối chiếu báo cáo với kết quả dispatch. Log chưa ghi nhận ca lỗi.
+
+[assistant]
+Smoke đã qua 184/459 test. Các nhóm Crafting, Crime và Goods Stock đã qua, gồm ca đối chiếu báo cáo qua năm tuần. Runner đang kiểm tra Items.
+
+[assistant]
+Smoke đã qua 272/459 test. Cả ba ca trình duyệt F3 hiện có đã qua tại head mới. Bốn ca Curfew bổ sung cũng đã qua trong bộ unit của lần kiểm tra này.
+
+[assistant]
+Smoke đã qua 380/459 test, gồm ca khôi phục checkpoint và đối chiếu tuần kế tiếp. Log chưa ghi nhận ca lỗi. Tôi sẽ kiểm tra đủ kết quả và mã thoát trước khi push.
+
+[assistant]
+Full smoke đã qua 459/459 test trong 38,7 phút. Đã đối chiếu log và mã thoát của cả bảy gate tại `2387124`. Tôi sẽ push thường và kiểm tra SHA trên remote.
+
+[assistant]
+**Mansion R3 fix round 2 hoàn tất theo Correction 18.** Đã push thường nhánh `feat/mansion-needs` và xác minh SHA trên `origin`.
+
+- **Head** `238712456afa98c4cb9aff5925f264162e59ca58`
+- **Tree** `2809ad0ecab5d01de194ce1ee618cc97c5558f07`
+
+Cả **7 gate** đều qua tại đúng head này.
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| Architecture | 154/154 |
+| Unit | 3.618/3.618 trong 169 file |
+| Full smoke với `CI=1` | 459/459 trong 38,7 phút |
+
+**Character Life Planning** khớp với End Week ở cả bốn mức Stress trên checkpoint Curfew đã import. Tại Stress 45 → 46, mục tiêu Security hiển thị đúng **20 → 19**. Bản sửa chỉ nằm trong UI, nên điều kiện chạy lại phép đo End Week không phát sinh.
+
+**City-only cũng bỏ sót hiệu ứng luật.** Trên cùng thành phố có Curfew, dự báo Security / Crime / Authority là **10 / 0 / 50**, còn city-only End Week dùng **20 / 0 / 50**. Đối chiếu trước và sau cho cùng kết quả theo phạm vi chỉ báo cáo của Correction 18. [Probe tại head đã push](C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/fix-r2/curfew-probe-exact-head.txt)
+
+[README bàn giao](C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/fix-r2/README.md) · [Log gates và smoke](C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/fix-r2/exact-head-gates-first.txt) · [Xác minh push](C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/fix-r2/regular-push-first.txt) · [SHA256SUMS.txt](C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/fix-r2/SHA256SUMS.txt)

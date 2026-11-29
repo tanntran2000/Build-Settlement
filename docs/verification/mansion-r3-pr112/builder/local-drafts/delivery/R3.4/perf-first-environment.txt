@@ -1,0 +1,65 @@
+UTC: 2026-11-29T04:49:26.2301609Z
+Base: ac47c9cb9957e37a8e0cb2466b54fbf79a8c57fb (1b9a6b1a892f188400379539a1806c31b90dc0d7)
+Base archive SHA-256: f55ed0d7dbd60ee8b1ac568f5ecd2befa7501a5173236f2f6e514103c3fefda6
+Base snapshot: D:\QI Technology\Temp\haven-mansion-r3-baseline-0e46768c62b6451aa0c69edbce171329\src
+Candidate: a47773e4ca7f01e3e61f3f33512e227d4e281361
+Candidate tree: dffc95743124881560bb4133089cd6cb5143d4f0
+Node: v24.19.0
+CPU model: Intel(R) Core(TM) i5-8250U CPU @ 1.60GHz
+Pre-run SHA-256 measure-mansion-week.mjs: 2c25508acd0f289b4df5781690307d1da0cb2a9513ccee6a2183c879679694f9
+Pre-run SHA-256 f3-rule.mjs: 86c323d2707249187ded1749d99b0f789c8b5d7686c18441997f83010acc4c36
+Pre-run SHA-256 instrument-mansion.mjs: 5632463131ed525be584d015516da47255a5769ab31d1b9a1429790cd1ca1de3
+Pre-run SHA-256 fixtures/normal-full-mansion-v15.json: b6bf70db416d67c1eb6f1b6240ce49b45760273bdb19a5ed6df01cec0a04094f
+Pre-run SHA-256 fixtures/easy-full-mansion-v15.json: a89defdce79b20884ea09c7b3158374bbb050869fbf99a9171e024e8cbc087b7
+Listener count on ports 4173/4174: 0
+Keep-awake enabled.
+Before CPU: 1%
+
+Name       IDProcess PercentProcessorTime
+----       --------- --------------------
+WmiPrvSE#2     37332                   16
+node#17        34568                    0
+node#16         1532                    0
+node#13        39988                    0
+node#14        10272                    0
+node#15        20176                    0
+node#21        32376                    0
+node#22         8108                    0
+node#23        39972                    0
+node#18         5076                    0
+
+
+
+Paired and isolated command: node C:\Users\Admin\.t3\local-drafts\mansion-r3\delivery\R3.4\perf\measure-mansion-week.mjs D:\QI Technology\Temp\haven-mansion-r3-baseline-0e46768c62b6451aa0c69edbce171329\src C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01 C:\Users\Admin\.t3\local-drafts\mansion-r3\delivery\R3.4\perf\measurement-first
+Paired and isolated UTC start: 2026-11-29T04:49:29.2824746Z
+{"difficulty":"normal","met":false,"pooled":{"baseMs":{"n":384,"median":44.5859,"p95":55.5813,"min":38.7976,"max":100.8338},"headMs":{"n":384,"median":45.3508,"p95":60.4137,"min":39.8817,"max":106.9784},"aa1":{"n":384,"median":44.777,"p95":58.6407,"min":38.9125,"max":88.3806},"aa2":{"n":384,"median":44.7641,"p95":57.3214,"min":38.8836,"max":99.314}},"metrics":{"median":{"pooledCandidate":0.7648999999999972,"pooledControl":-0.01290000000000191,"pooledBound":0.01290000000000191,"blockCandidate":1.2387000000000015,"controlBound":0.5205000000000055,"pooledMet":false,"blockMet":false},"p95":{"pooledCandidate":4.8324,"pooledControl":-1.3193000000000055,"pooledBound":1.3193000000000055,"blockCandidate":3.205299999999994,"controlBound":7.411300000000004,"pooledMet":false,"blockMet":true}}}
+{"difficulty":"easy","met":false,"pooled":{"baseMs":{"n":384,"median":44.7145,"p95":65.6276,"min":41.4352,"max":215.4133},"headMs":{"n":384,"median":45.1507,"p95":67.0098,"min":41.6498,"max":170.8464},"aa1":{"n":384,"median":44.7847,"p95":66.5449,"min":41.4988,"max":230.1722},"aa2":{"n":384,"median":44.907,"p95":64.9947,"min":41.4149,"max":334.7791}},"metrics":{"median":{"pooledCandidate":0.4361999999999995,"pooledControl":0.12229999999999563,"pooledBound":0.12229999999999563,"blockCandidate":0.7066999999999979,"controlBound":0.7760000000000034,"pooledMet":false,"blockMet":true},"p95":{"pooledCandidate":1.3821999999999974,"pooledControl":-1.5502000000000038,"pooledBound":1.5502000000000038,"blockCandidate":5.677400000000006,"controlBound":6.962800000000001,"pooledMet":true,"blockMet":true}}}
+{"isolated":[{"difficulty":"normal","fixtureSha256":"b6bf70db416d67c1eb6f1b6240ce49b45760273bdb19a5ed6df01cec0a04094f","ms":{"n":20000,"median":0.0046,"p95":0.0049,"min":0.0044,"max":0.0466},"thresholdMedianMs":0.05,"met":true},{"difficulty":"easy","fixtureSha256":"a89defdce79b20884ea09c7b3158374bbb050869fbf99a9171e024e8cbc087b7","ms":{"n":20000,"median":0.0046,"p95":0.0047,"min":0.0043,"max":0.0985},"thresholdMedianMs":0.05,"met":true}]}
+Paired and isolated exit: 1
+Paired and isolated UTC end: 2026-11-29T04:52:35.4450933Z
+Instrumentation command: node C:\Users\Admin\.t3\local-drafts\mansion-r3\delivery\R3.4\perf\measure-mansion-week.mjs D:\QI Technology\Temp\haven-mansion-r3-baseline-0e46768c62b6451aa0c69edbce171329\src C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01 C:\Users\Admin\.t3\local-drafts\mansion-r3\delivery\R3.4\perf\instrumentation-first --instrument
+Instrumentation UTC start: 2026-11-29T04:52:35.4680931Z
+{"difficulty":"normal","rebuilt":false,"ms":{"earlyFunding":{"n":128,"median":0.0054,"p95":0.0064,"min":0.0047,"max":0.0159},"openingQuote":{"n":128,"median":0.0689,"p95":0.0826,"min":0.0617,"max":0.1263},"crimeResolution":{"n":128,"median":0.0017,"p95":0.0021,"min":0.0015,"max":0.0034},"b1Receipt":{"n":128,"median":0.0004,"p95":0.0005,"min":0.0003,"max":0.0005},"closingTerms":{"n":128,"median":0.0142,"p95":0.0228,"min":0.0076,"max":0.0522},"reportAssembly":{"n":128,"median":0.0008,"p95":0.0012,"min":0.0006,"max":0.0017}}}
+{"difficulty":"normal","rebuilt":true,"ms":{"earlyFunding":{"n":128,"median":0.004,"p95":0.0048,"min":0.0033,"max":0.0089},"openingQuote":{"n":128,"median":0.0628,"p95":0.0743,"min":0.0553,"max":0.1223},"crimeResolution":{"n":128,"median":0.0018,"p95":0.0024,"min":0.0014,"max":0.0103},"b1Receipt":{"n":128,"median":0.0003,"p95":0.0005,"min":0.0002,"max":0.0007},"closingTerms":{"n":128,"median":0.0707,"p95":0.0907,"min":0.0595,"max":0.1509},"reportAssembly":{"n":128,"median":0.0008,"p95":0.0011,"min":0.0007,"max":0.0016}}}
+{"difficulty":"easy","rebuilt":false,"ms":{"earlyFunding":{"n":128,"median":0.0059,"p95":0.0067,"min":0.005,"max":0.0114},"openingQuote":{"n":128,"median":0.0662,"p95":0.0853,"min":0.0581,"max":0.1556},"crimeResolution":{"n":128,"median":0.0025,"p95":0.0032,"min":0.0016,"max":0.0056},"b1Receipt":{"n":128,"median":0.0003,"p95":0.0004,"min":0.0002,"max":0.0007},"closingTerms":{"n":128,"median":0.015,"p95":0.0217,"min":0.0067,"max":0.0246},"reportAssembly":{"n":128,"median":0.0007,"p95":0.0011,"min":0.0006,"max":0.0021}}}
+{"difficulty":"easy","rebuilt":true,"ms":{"earlyFunding":{"n":128,"median":0.0038,"p95":0.0043,"min":0.0033,"max":0.0048},"openingQuote":{"n":128,"median":0.065,"p95":0.0877,"min":0.0571,"max":0.1312},"crimeResolution":{"n":128,"median":0.003,"p95":0.0036,"min":0.0023,"max":0.0038},"b1Receipt":{"n":128,"median":0.0003,"p95":0.0004,"min":0.0002,"max":0.0005},"closingTerms":{"n":128,"median":0.0716,"p95":0.1072,"min":0.0615,"max":0.1328},"reportAssembly":{"n":128,"median":0.0007,"p95":0.001,"min":0.0005,"max":0.0013}}}
+Instrumentation exit: 0
+Instrumentation UTC end: 2026-11-29T04:53:36.1619739Z
+After CPU: 2%
+
+Name                  IDProcess PercentProcessorTime
+----                  --------- --------------------
+WmiPrvSE#2                16544                   15
+SearchProtocolHost        39004                    5
+codebase-memory-mcp#2      6864                    5
+node#16                    1532                    0
+node#17                   34568                    0
+node#14                   10272                    0
+node#15                   20176                    0
+node#21                   32376                    0
+node#22                    8108                    0
+node#23                   39972                    0
+
+
+
+Keep-awake released at 2026-11-29T04:53:37.5673114Z.

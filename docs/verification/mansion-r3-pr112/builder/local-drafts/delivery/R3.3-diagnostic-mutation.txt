@@ -1,0 +1,46 @@
+﻿UTC: 2026-11-29T03:55:36.0376575Z
+HEAD: 1dbe2f9acb86f474fc3e81a0cf6c556435d318cc
+Mutation: remove the Good stress rejection
+npm test -- mansion-calibration.test.ts -t 'requires the Good role deadlines'
+
+> build-settlement@0.1.0 test
+> vitest run mansion-calibration.test.ts -t requires the Good role deadlines
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts (2 tests | 1 failed | 1 skipped) 31ms
+   × requires the Good role deadlines and each weekly stress close 29ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > requires the Good role deadlines and each weekly stress close
+
+AssertionError: expected [ …(2) ] to strictly equal [ …(3) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 skipped (2)
+   Start at  10:55:37
+   Duration  2.09s (transform 1.07s, setup 0ms, import 1.75s, tests 31ms, environment 0ms)
+
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  [
+    "2026/normal/good: fucktoy-deadline",
+    "2026/normal/good: concubine-deadline",
+-   "2026/normal/good: good-stress",
+  ]
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts:34:48
+     32|   good[19].mansion.roles.concubine = 0;
+     33|   good[39].mansion.report.stress.after = 40;
+     34|   expect(scoreMansionCalibration(rows).misses).toStrictEqual([
+       |                                                ^
+     35|     '2026/normal/good: fucktoy-deadline', '2026/normal/good: concubine…
+     36|   ]);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+System.Management.Automation.RemoteException
+Test exit: 1
+Probe result: exact row diagnostics caught the missing rule.

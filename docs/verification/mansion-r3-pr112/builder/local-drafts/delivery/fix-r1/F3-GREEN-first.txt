@@ -1,0 +1,19 @@
+UTC start: 2026-11-29T07:42:37.6924848Z
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361
+npm run build --workspace=@haven/ui && npm run build:regression --workspace=@haven/ui && npx playwright test tests/e2e/mansion-needs.spec.ts --grep F3
+[WebServer] (node:12552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18964) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:16148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 40 and grace ending W1 (1.7s)
+  ok 2 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W2 (1.2s)
+  ok 3 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W1 (1.3s)
+
+  3 passed (16.3s)
+Exit: 0
+UTC end: 2026-11-29T07:43:26.3412794Z

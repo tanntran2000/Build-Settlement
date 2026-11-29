@@ -1,0 +1,58 @@
+UTC start: 2026-11-29T07:38:29.4338791Z
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361 (test additions in worktree)
+Tree: dffc95743124881560bb4133089cd6cb5143d4f0
+npm run build --workspace=@haven/ui && npm run build:regression --workspace=@haven/ui && npx playwright test tests/e2e/mansion-needs.spec.ts --grep F3
+[WebServer] (node:4824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21680) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 3 tests using 1 worker
+
+(node:17172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 40 and grace ending W1 (1.7s)
+  ok 2 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W2 (1.0s)
+  x  3 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W1 (5.7s)
+
+
+  1) [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W1 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByRole('dialog', { name: 'Information', exact: true }).getByTestId('trial-order-security')
+    Expected: "Security 30 → 0 · Low"
+    Received: "Security 30 → 10 · Low"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByRole('dialog', { name: 'Information', exact: true }).getByTestId('trial-order-security') with timeout 5000ms
+      - waiting for getByRole('dialog', { name: 'Information', exact: true }).getByTestId('trial-order-security')
+        14 × locator resolved to <p class="svelte-w9sbey" data-testid="trial-order-security">Security 30 → 10 · Low</p>
+           - unexpected value "Security 30 → 10 · Low"
+
+
+      76 |     await page.locator('#life-nav-information').click();
+      77 |     const info = page.getByRole('dialog', { name: 'Information', exact: true });
+    > 78 |     await expect(info.getByTestId('trial-order-security')).toHaveText('Security 30 → ' + security + ' · Low');
+         |                                                            ^
+      79 |     await expect(info.getByTestId('trial-order-crime')).toHaveText('Crime 10 → 0 · Low');
+      80 |     await expect(info.getByTestId('trial-order-authority')).toHaveText('Authority 50 → ' + authority + ' · Fair');
+      81 |   });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-needs.spec.ts:78:60
+
+    Error Context: test-results\mansion-needs-F3-Planning--7d17c-ess-100-and-grace-ending-W1-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-needs-F3-Planning--7d17c-ess-100-and-grace-ending-W1-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-needs-F3-Planning--7d17c-ess-100-and-grace-ending-W1-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W1 
+  2 passed (20.4s)
+Exit: 1
+UTC end: 2026-11-29T07:39:11.4348012Z

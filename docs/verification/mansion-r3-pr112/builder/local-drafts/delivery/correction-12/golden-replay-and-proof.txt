@@ -1,0 +1,14 @@
+﻿UTC start: 2026-11-29T04:34:00.7578903Z
+HEAD: 5c517bd42dd8403cbaefd4480d4aeb601aa8c85e
+Tree: f837426217a47e311ace84833bffe62dbf2c1536
+$out='C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/correction-12'; $root=(git rev-parse --show-toplevel).Trim(); $cases=[ordered]@{'after'='ship';'replica'='ship';'penalty-off'='penalty-off';'needs-off'='needs-off'}; foreach($name in $cases.Keys){ node "$out/replay-golden.mjs" $root $root "$out/catalog-golden.$name.json" $cases[$name]; if($LASTEXITCODE){exit $LASTEXITCODE} }; python "$out/golden-diff.py"
+{"mode":"ship","source":"C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01","output":"C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/correction-12/catalog-golden.after.json","sha256":"2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1","entries":[{"seed":0,"weeks":60,"crimeEvents":2,"crisisReports":60,"outsideReports":60},{"seed":42,"weeks":60,"crimeEvents":5,"crisisReports":60,"outsideReports":60},{"seed":20261028,"weeks":60,"crimeEvents":4,"crisisReports":60,"outsideReports":60}]}
+{"mode":"ship","source":"C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01","output":"C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/correction-12/catalog-golden.replica.json","sha256":"2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1","entries":[{"seed":0,"weeks":60,"crimeEvents":2,"crisisReports":60,"outsideReports":60},{"seed":42,"weeks":60,"crimeEvents":5,"crisisReports":60,"outsideReports":60},{"seed":20261028,"weeks":60,"crimeEvents":4,"crisisReports":60,"outsideReports":60}]}
+{"mode":"penalty-off","source":"C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01","output":"C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/correction-12/catalog-golden.penalty-off.json","sha256":"235fe8ad5fbdf2e9dc4412b5af19c95e2f52ea24e7f544d0344d009b36278e1c","entries":[{"seed":0,"weeks":60,"crimeEvents":2,"crisisReports":60,"outsideReports":60},{"seed":42,"weeks":60,"crimeEvents":5,"crisisReports":60,"outsideReports":60},{"seed":20261028,"weeks":60,"crimeEvents":4,"crisisReports":60,"outsideReports":60}]}
+{"mode":"needs-off","source":"C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01","output":"C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/correction-12/catalog-golden.needs-off.json","sha256":"249db351cb41ed547f7512837678f21f3c6c2ffd4fda41b898ce304b39f4c677","entries":[{"seed":0,"weeks":60,"crimeEvents":2,"crisisReports":60,"outsideReports":60},{"seed":42,"weeks":60,"crimeEvents":5,"crisisReports":60,"outsideReports":60},{"seed":20261028,"weeks":60,"crimeEvents":4,"crisisReports":60,"outsideReports":60}]}
+0 2 4 6
+42 2 4 6
+20261028 2 4 6
+Committed golden bytes reproduced by base replay and by candidate with Needs disabled.
+Exit: 0
+UTC end: 2026-11-29T04:34:39.8998096Z

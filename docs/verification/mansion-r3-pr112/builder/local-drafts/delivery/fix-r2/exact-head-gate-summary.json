@@ -1,0 +1,69 @@
+{
+  "head": "238712456afa98c4cb9aff5925f264162e59ca58",
+  "tree": "2809ad0ecab5d01de194ce1ee618cc97c5558f07",
+  "architecture": 154,
+  "unit": 3618,
+  "unitFiles": 169,
+  "smoke": 459,
+  "smokeDuration": "38.7m",
+  "smokeWorkers": 1,
+  "gateLog": "exact-head-gates-first.txt",
+  "commands": [
+    {
+      "name": "Gate 1",
+      "command": "git diff --check origin/main...HEAD",
+      "startUtc": "2026-11-29T09:06:14.6016528Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:06:14.6900209Z"
+    },
+    {
+      "name": "Gate 2",
+      "command": "npm run lint",
+      "startUtc": "2026-11-29T09:06:14.6950244Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:06:28.4827405Z"
+    },
+    {
+      "name": "Gate 3",
+      "command": "npm run typecheck",
+      "startUtc": "2026-11-29T09:06:28.4998942Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:07:02.9474131Z"
+    },
+    {
+      "name": "Gate 4",
+      "command": "npm run check:architecture",
+      "startUtc": "2026-11-29T09:07:02.9494157Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:07:10.2319814Z"
+    },
+    {
+      "name": "Gate 5",
+      "command": "npm run test:architecture",
+      "startUtc": "2026-11-29T09:07:10.2359805Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:07:50.6333462Z"
+    },
+    {
+      "name": "Gate 6",
+      "command": "npm test",
+      "startUtc": "2026-11-29T09:07:50.6353474Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:09:13.1297215Z"
+    },
+    {
+      "name": "Gate 7",
+      "command": "npm run build",
+      "startUtc": "2026-11-29T09:09:13.1317217Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:09:37.6154972Z"
+    },
+    {
+      "name": "Smoke",
+      "command": "npm run test:smoke",
+      "startUtc": "2026-11-29T09:09:48.9083711Z",
+      "exit": 0,
+      "endUtc": "2026-11-29T09:48:44.1032792Z"
+    }
+  ]
+}

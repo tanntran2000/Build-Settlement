@@ -1,0 +1,115 @@
+﻿UTC start: 2026-11-29T03:49:30.9724422Z
+HEAD: 1dbe2f9acb86f474fc3e81a0cf6c556435d318cc
+Tree: af17dd1d563066e628431510a3374952668cda6b
+npm test -- mansion-needs-view.test.ts mansion-calibration.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run mansion-needs-view.test.ts mansion-calibration.test.ts
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-needs-view.test.ts (1 test | 1 failed) 65ms
+   × reserves Needs and Mansion when four Steward rows are already competing 64ms
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts (2 tests | 2 failed) 35ms
+   × requires the Good role deadlines and each weekly stress close 25ms
+   × reports exact Bad failure diagnostics while preserving first-unpaid and literal zero separately 9ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > requires the Good role deadlines and each weekly stress close
+AssertionError: expected [] to strictly equal [ …(3) ]
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- [
+-   "2026/normal/good: fucktoy-deadline",
+-   "2026/normal/good: concubine-deadline",
+-   "2026/normal/good: good-stress",
+- ]
++ []
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts:34:48
+     32|   good[19].mansion.roles.concubine = 0;
+     33|   good[39].mansion.report.stress.after = 40;
+     34|   expect(scoreMansionCalibration(rows).misses).toStrictEqual([
+       |                                                ^
+     35|     '2026/normal/good: fucktoy-deadline', '2026/normal/good: concubine…
+     36|   ]);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > reports exact Bad failure diagnostics while preserving first-unpaid and literal zero separately
+AssertionError: expected [] to strictly equal [ …(2) ]
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+- [
+-   "2028/easy/bad: bad-intimate-roles",
+-   "2028/easy/bad: bad-stress",
+- ]
++ []
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts:44:48
+     42|   bad[6].mansion.roles.wife = 1;
+     43|   bad[10].mansion.report.stress.after = 40;
+     44|   expect(scoreMansionCalibration(rows).misses).toStrictEqual([
+       |                                                ^
+     45|     '2028/easy/bad: bad-intimate-roles', '2028/easy/bad: bad-stress',
+     46|   ]);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/ui/src/__tests__/mansion-needs-view.test.ts > reserves Needs and Mansion when four Steward rows are already competing
+AssertionError: expected [ { label: 'Gold', …(2) }, …(3) ] to strictly equal [ { label: 'Gold', …(2) }, …(3) ]
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+@@ -3,20 +3,20 @@
+      "label": "Gold",
+      "tone": "loss",
+      "value": "10 → 9",
+    },
+    {
++     "label": "Upkeep paid",
++     "tone": "loss",
++     "value": "−0.5",
++   },
++   {
+      "label": "Household upkeep",
+      "tone": "loss",
+      "value": "3 Gold paid",
+    },
+    {
+      "label": "Mansion",
+      "tone": "muted",
+      "value": "Comfort 0 / 0 · Upkeep 2 Gold paid · Authority +0",
+-   },
+-   {
+-     "label": "Needs",
+-     "tone": "gain",
+-     "value": "Stress 20 → 19 · Arousal 0 → 0 · Lust 0 · Points 0 / 1 · Grace active",
+    },
+  ]
+System.Management.Automation.RemoteException
+ ❯ packages/ui/src/__tests__/mansion-needs-view.test.ts:18:79
+
+ Test Files  2 failed (2)
+      Tests  3 failed (3)
+   Start at  10:49:32
+   Duration  1.65s (transform 1.59s, setup 0ms, import 2.47s, tests 101ms, environment 0ms)
+
+     16|     unpaidUpkeepMilli: 1000,
+     17|   };
+     18|   expect(reportLetters(report).find(letter => letter.id === 'steward')…
+       |                                                                               ^
+     19|     { label: 'Gold', value: '10 → 9', tone: 'loss' },
+     20|     { label: 'Household upkeep', value: '3 Gold paid', tone: 'loss' },
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+System.Management.Automation.RemoteException
+Exit: 1
+UTC end: 2026-11-29T03:49:34.1794996Z

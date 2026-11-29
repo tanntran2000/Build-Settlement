@@ -1,0 +1,54 @@
+UTC start: 2026-11-29T07:44:59.306319+00:00
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361 (temporary standalone mutation on proposed fix)
+Mutation: packages/simulation/src/mansion-week.ts
+Before: relationship.affection >= MANSION_CATALOG.calibration.lightReliefAffectionMin
+After: relationship.affection >= MANSION_CATALOG.calibration.lightReliefAffectionMin - 1
+Command: node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-needs-week.test.ts -t "F4 combines funded Tavern relief"
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts (16 tests | 1 failed | 14 skipped) 109ms
+   × F4 combines funded Tavern relief with the active Concubine affection boundary 79 73ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > F4 combines funded Tavern relief with the active Concubine affection boundary 79
+AssertionError: expected { comfortSupply: +0, …(10) } to strictly equal { comfortSupply: +0, …(10) }
+
+- Expected
++ Received
+
+@@ -9,11 +9,11 @@
+    "graceActive": true,
+    "lust": 0,
+    "lustPoints": 2,
+    "lustRequirement": 1,
+    "stress": {
+-     "after": 11,
++     "after": 10,
+      "before": 20,
+    },
+    "upkeepMilli": 9000,
+    "upkeepPaid": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:160:34
+    158|   const result = end(s);
+    159|   expect(result.next.npcs[0].character.relationshipToPlayer.affection)…
+    160|   expect(result.report!.mansion).toStrictEqual({
+       |                                  ^
+    161|     comfortSupply: 0, comfortNeed: 1, upkeepMilli: 9000, upkeepPaid: t…
+    162|     stress: { before: 20, after: stressAfter }, arousal: { before: 0, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 14 skipped (16)
+   Start at  14:44:59
+   Duration  1.54s (transform 881ms, setup 0ms, import 1.13s, tests 109ms, environment 0ms)
+
+
+Exit: 1
+UTC end: 2026-11-29T07:45:01.464406+00:00
+Verified 1 intended failure and restored packages/simulation/src/mansion-week.ts, SHA-256 1eb8edb7976aa273197929ecbd3c688ceead71efd0321cd2f651a9ca62a7cf6b.

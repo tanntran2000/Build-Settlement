@@ -1,0 +1,1844 @@
+{
+  "status": "HOLD",
+  "baseCommit": "ac47c9cb9957e37a8e0cb2466b54fbf79a8c57fb",
+  "baseTree": "1b9a6b1a892f188400379539a1806c31b90dc0d7",
+  "ruleset": "tile-society-15",
+  "lineEncoding": "Text replacements are exact UTF-8 content spans. The JSON \\n escapes represent logical line breaks; apply each replacement using the existing Git blob newline form and preserve the original final newline. Fixture offsets are zero-based bytes in the committed blobs.",
+  "decisionDependency": "Proposed exact after-bytes assume options 1A–7A, paid Master Suite L1 relief of 1 and the reported default grace. All existing expectation changes need approval. No existing literal is approved by this inventory.",
+  "existingByteChanges": [
+    {
+      "path": "packages/simulation/src/__tests__/character-life-command.test.ts",
+      "line": 55,
+      "endLine": 56,
+      "before": "    const household = { ...emptyHouseholdReport(), bought: recruited ? s.npcs.map(npc => npc.character.name) : [], wagesPaidMilli };\n    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0 }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "after": "    const household = { ...emptyHouseholdReport(), bought: recruited ? s.npcs.map(npc => npc.character.name) : [], wagesPaidMilli };\n    const stress = { before: s.player.character.emotions.stress, after: s.player.character.emotions.stress - 1 };\n    next.player.character.emotions.stress = stress.after;\n    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "reason": "Full parity for the two early paid closes. Stress transitions 20 → 19 and 19 → 18. Extend report and the next Player oracle."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-life-week.test.ts",
+      "line": 226,
+      "endLine": 227,
+      "before": "    const expected = { ...old, next: { ...old.next, player: structuredClone(s.player), profiles: [] },\n      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0 }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "after": "    const player = structuredClone(s.player);\n    player.character.emotions.stress = 19;\n    const expected = { ...old, next: { ...old.next, player, profiles: [] },\n      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "reason": "Full no-NPC report and state equality at W1 with the paid starter Suite."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-acquisition.test.ts",
+      "line": 115,
+      "endLine": 115,
+      "before": "    expect(JSON.stringify(result.report)).toBe(JSON.stringify({ ...baseline.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0 }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } }));",
+      "after": "    expect(JSON.stringify(result.report)).toBe(JSON.stringify({ ...baseline.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } }));",
+      "reason": "Full no-household report equality at the paid W1 close."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 47,
+      "endLine": 47,
+      "before": "  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority });",
+      "after": "  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true });",
+      "reason": "Shared whole report oracle; paid first week 20 → 19 and unpaid 20 → 20."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-command.test.ts",
+      "line": 138,
+      "endLine": 138,
+      "before": "it('refuses a loaded Concubine entering the Master Suite through either move command', () => {",
+      "after": "it('admits a loaded Concubine entering the Master Suite through either move command', () => {",
+      "reason": "R3 reopens the two move entry points to an active loaded Concubine."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-command.test.ts",
+      "line": 148,
+      "endLine": 150,
+      "before": "  expect(canMoveToMansionRoom(loaded.city, loaded.npcs, loaded.npcs[0], suite)).toBe('SUITE_ROLE_ONLY');\n  refuses(loaded, 'MOVE_TO_ROOM', { npcId, roomId: suite.id }, 'SUITE_ROLE_ONLY');\n  refuses(loaded, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: suite.id }, 'SUITE_ROLE_ONLY');",
+      "after": "  const before = JSON.stringify(loaded);\n  const expected = structuredClone(loaded);\n  expected.city.revision += 1;\n  expected.npcs[0].household.room = suite.id;\n  expect(canMoveToMansionRoom(loaded.city, loaded.npcs, loaded.npcs[0], suite)).toBeNull();\n  expect(success(loaded, 'MOVE_TO_ROOM', { npcId, roomId: suite.id })).toStrictEqual(expected);\n  expect(success(loaded, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: suite.id })).toStrictEqual(expected);\n  expect(JSON.stringify(loaded)).toBe(before);",
+      "reason": "Open eligibility and both commands. Keep real codec and compare the full successful result plus unchanged input bytes."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-roles.test.ts",
+      "line": 48,
+      "endLine": 48,
+      "before": "it('checks exact fields, revision, phase and R2 role membership', () => {",
+      "after": "it('checks exact fields, revision, phase and role membership and the Wife gate', () => {",
+      "reason": "The Wife ID is supported and promotion is gated."
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-roles.test.ts",
+      "line": 54,
+      "endLine": 54,
+      "before": "  expect(setRole(s, 0, 'wife')).toStrictEqual(failure('INVALID_COMMAND', 'Choose a Mansion staff role.'));",
+      "after": "  expect(command(s, 'SET_ROLE', { npcId, role: 'unknown-role' })).toStrictEqual(failure('INVALID_COMMAND', 'Choose a Mansion staff role.'));\n  expect(setRole(s, 0, 'wife')).toStrictEqual(failure('WIFE_GATE', 'A Wife needs to be a Concubine with Affection 80 and 2 expert parts.'));",
+      "reason": "Preserve the exact unknown-role diagnostic and keep raw command validation coverage while replacing the obsolete Wife refusal."
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-roles-view.test.ts",
+      "line": 27,
+      "endLine": 28,
+      "before": "    { role: 'accountant', name: 'Accountant', fitRoom: 'Vault', reason: '' },\n  ]);",
+      "after": "    { role: 'accountant', name: 'Accountant', fitRoom: 'Vault', reason: '' },\n    { role: 'fucktoy', name: 'Fucktoy', fitRoom: 'Master Suite', reason: '' },\n    { role: 'concubine', name: 'Concubine', fitRoom: 'Master Suite', reason: 'Only a Fucktoy can become a Concubine.' },\n    { role: 'wife', name: 'Wife', fitRoom: 'Master Suite', reason: 'A Wife needs to be a Concubine with Affection 80 and 2 expert parts.' },\n  ]);",
+      "reason": "Append exact promotion options. Keep all six existing rows and the capped staff result."
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.helpers.ts",
+      "line": 619,
+      "endLine": 632,
+      "before": "  const mansion = panel.locator('[data-letter=\"steward\"] .letter-rows dt:text-is(\"Mansion\") + dd');\n  await expect(mansion).toHaveCount(expected.mansion ? 1 : 0);\n  if (expected.mansion) {\n    const value = (await mansion.textContent()) ?? '';\n    const parts = /^Comfort ([\\d,]+) \\/ ([\\d,]+) · Upkeep ([\\d,.]+) Gold (paid|unpaid) · Authority \\+([\\d,]+)$/.exec(value);\n    if (!parts) throw Error('Invalid Mansion row: ' + value);\n    actual.mansion = {\n      comfortSupply: Number(parts[1].replaceAll(',', '')),\n      comfortNeed: Number(parts[2].replaceAll(',', '')),\n      upkeepMilli: milli(parts[3]),\n      upkeepPaid: parts[4] === 'paid',\n      authority: Number(parts[5].replaceAll(',', '')),\n    };\n  }",
+      "after": "  const mansion = panel.locator('[data-letter=\"steward\"] .letter-rows dt:text-is(\"Mansion\") + dd');\n  const needs = panel.locator('[data-letter=\"steward\"] .letter-rows dt:text-is(\"Needs\") + dd');\n  await expect(mansion).toHaveCount(expected.mansion ? 1 : 0);\n  await expect(needs).toHaveCount(expected.mansion ? 1 : 0);\n  if (expected.mansion) {\n    const value = (await mansion.textContent()) ?? '';\n    const parts = /^Comfort ([\\d,]+) \\/ ([\\d,]+) · Upkeep ([\\d,.]+) Gold (paid|unpaid) · Authority \\+([\\d,]+)$/.exec(value);\n    if (!parts) throw Error('Invalid Mansion row: ' + value);\n    const needsValue = (await needs.textContent()) ?? '';\n    const number = '(\\\\d+(?:\\\\.\\\\d+)?(?:e[+-]?\\\\d+)?)';\n    const needsParts = new RegExp(\n      '^Stress ' + number + ' → ' + number + ' · Arousal ' + number + ' → ' + number +\n      ' · Lust ' + number + ' · Points (\\\\d+) / (\\\\d+) · Grace (active|ended)$',\n    ).exec(needsValue);\n    if (!needsParts) throw Error('Invalid Needs row: ' + needsValue);\n    actual.mansion = {\n      comfortSupply: Number(parts[1].replaceAll(',', '')),\n      comfortNeed: Number(parts[2].replaceAll(',', '')),\n      upkeepMilli: milli(parts[3]),\n      upkeepPaid: parts[4] === 'paid',\n      authority: Number(parts[5].replaceAll(',', '')),\n      stress: { before: Number(needsParts[1]), after: Number(needsParts[2]) },\n      arousal: { before: Number(needsParts[3]), after: Number(needsParts[4]) },\n      lust: Number(needsParts[5]),\n      lustRequirement: Number(needsParts[7]),\n      lustPoints: Number(needsParts[6]),\n      graceActive: needsParts[8] === 'active',\n    };\n  }",
+      "reason": "Parse exact user-visible R3 row under decision 1A. Keep R2 text matching and the full expect(actual).toEqual(baseReport) assertion."
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "f0cccb6b6dd0819075443415dc453ec240e1b7ea40f77dbb9c36ed5407336e1d",
+      "offset": 16801,
+      "before": "\"stress\":20",
+      "after": "\"stress\":15",
+      "afterSha256": "cff71067c373f1629747110e9d62ca3d9c918f588977a486c7e46140acee4e55",
+      "jsonPointer": "/state/player/character/emotions/stress",
+      "reason": "exact trial projection, pending candidate replay and approval"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json",
+      "line": 1,
+      "beforeSha256": "f6db4b32a933b6b8a01471b9e81b29323daefba68f404a564ca7b1f4321d5869",
+      "offset": 16981,
+      "before": "\"stress\":20",
+      "after": "\"stress\":17",
+      "afterSha256": "7c5f2936e2fe3ae664620e8b19879a973dc53625e416c94cc1966ac7d20f806c",
+      "jsonPointer": "/state/player/character/emotions/stress",
+      "reason": "exact trial projection, pending candidate replay and approval"
+    }
+  ],
+  "unchangedExactDigestPins": [
+    {
+      "path": "packages/simulation/src/__tests__/craft-week.test.ts",
+      "line": 24,
+      "endLine": 26,
+      "current": "  0: {reports:'9393b71033175e5dc6c1da65ed116a574521672d2c1a3631141ba57e654d8a45',items:'cddabceee23c2746d4dd3408d05e71ee624dd800d8a0f761cb88f130122deb65',city:'e3b100fb8c08944508cf7b5c11370bb1633c0cb0bb4f046e7317475c64f547c4',priorCity:'cb607d6b5265d7785f66cc110ef489bf616c242efac0b965be55a09b75708693'},\n  42: {reports:'6238af7420c55fcf75acef911011bb4b50138231397853150d5433cf76fbb319',items:'283da6a1e4fed8fdc3a419e72e00827020ab1ace63f68277db0c1d7cee5616e8',city:'d78cc71ec051368389518846e3ed4af72cce714217f55cc690df89f61b943762',priorCity:'e648285ab2b75d05498b2a3fb6bf72c362a0c8a63b5beeef0ced78b4360e0577'},\n  20261028: {reports:'e7c96f5378373cc7108072dbda1dbb123d60dfd623c49c8a1f0f69368da7275d',items:'3ad4de4ea7c6a0687ac6d8481778a2513e841dd061e1712429d8bb2dacc31515',city:'37b386c5040d73d91181cfa9fd0e7725a8a7a53d2984b24a1c0593e2f05cb17a',priorCity:'a2bf676b0d60745f0350eb54ce1884b35151d541bf30d54b6deb3f2fb4e28af5'},",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/items-week.test.ts",
+      "line": 146,
+      "endLine": 148,
+      "current": "  0: '54a944aa5e3008d1a4837de1d04654b89a137a5bf44bd004c543f4f7b6b9a848',\n  42: 'eb453bfed2e46c2580cb69cc9747794ed2bf9e84a91f322e0e23e7c705e67926',\n  20261028: '8145e422ca8691852501facec33098d76bf33061b8196536b73fc64aa8522177',",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/world/__tests__/npc-generator.test.ts",
+      "line": 24,
+      "endLine": 27,
+      "current": "  [0, 1, 'guild', 0, 'npc_w1_guild_0', 'Adrel Brassmark', 40, 'workshop_district', 8000, '62ef6ef9bdffe9bb28e7b6b3b127837eac0fb1e1e641f9451f72e5749592bd19'],\n  [42, 3, 'auction-house', 2, 'npc_w3_auction-house_2', 'Neraya Dustlark', 19, 'caravan', 15000, '7def8e1daa7a494016aefaa7ebbda1a8678407290b68cde3de727ae61c306bd9'],\n  [2026, 4, 'slave-market', 'lot', 'npc_w4_slave-market_lot', 'Halla Ironbrook', 32, 'frontier', 63000, '4a2b44b7d0f7030ff41789452254b09afe7ee618d493c0ec62130f6eb2b4f5bf'],\n  [2026, 1, 'auction-house', 'lot', 'npc_w1_auction-house_lot', 'Orielle Seawick', 29, 'port_town', 60000, '636e1d72e36626fe8052f33f45ff3e99209c4640431b4dd69b1f0c94852f1184'],",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/npc-life-records.test.ts",
+      "line": 61,
+      "endLine": 61,
+      "current": "  expect(hash.digest('hex')).toBe('f21b183ab20596596c19357e620213b295bebd539e0ae19fa1f96652c78b8255');",
+      "disposition": "byte-identical"
+    }
+  ],
+  "unchangedDirectAssertions": [
+    {
+      "path": "packages/core/src/mansion/__tests__/shape.test.ts",
+      "line": 22,
+      "current": "  expect(state.player.needs).toEqual({ lust: 0, arousal: 0, graceEndsWeek: state.city.world.week + 8, trainingSkill: null });",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 8,
+      "current": " expect([security, crime, authorityTarget(f, security, crime)]).toEqual(slum ? [30, 2, 42] : [25, 5, 40]);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 18,
+      "current": "] satisfies [Partial<OrderFacts>, number][])('isolates Security source %j', (patch, expected) => expect(securityTarget(facts(patch))).toBe(expected));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 22,
+      "current": "] satisfies [Partial<OrderFacts>, number, number][])('isolates Crime term %j at Security %s', (patch, security, expected) => expect(crimeTarget(facts(patch), security)).toBe(expected));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 28,
+      "current": "] satisfies [Partial<OrderFacts>, number, number, number][])('isolates Authority term %j at %s/%s', (patch, security, crime, expected) => expect(authorityTarget(facts(patch), security, crime)).toBe(expected));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 34,
+      "current": " expect(s.society!.order).toEqual({ security: 30, crime: 10, authority: 50 });",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 38,
+      "current": " expect(createSocietyState().society!.order.security).toBe(30);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 40,
+      "current": " expect(Object.isFrozen(ORDER_TRIAL.security.watchHouseByLevel)).toBe(true);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 49,
+      "current": " for (const order of [{security:30,crime:10},{security:30,crime:10,authority:50,extra:0}]) expect(isOrderState(order)).toBe(false);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 67,
+      "current": "it.each([[0,30],[50,40],[54,40],[55,41],[100,50]])('applies Standing %s to Authority target',(standing,target)=>expect(authorityTarget(facts({standing}),50,0)).toBe(target));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/law.test.ts",
+      "line": 40,
+      "current": "  expect(LAW_TRIAL).toEqual({maxActive:3,eliteWeight:5,payMilliPerVote:200,force:{satisfaction:-10,tension:5,standing:-3,minSecurity:40},promise:{weeks:4,keptAuthority:3,brokenSatisfaction:-10,brokenTension:10},repeal:{authority:-5,cooldownWeeks:4},corruptionPerTag:10});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/law.test.ts",
+      "line": 102,
+      "current": "  expect(lawTerms([])).toEqual({securityTarget:0,crimeTarget:0,authorityTarget:0,taxBps:0,desperation:0,tension:0,corruptionTarget:0,satisfaction:{free:0,makers:0,luminaries:0,merchants:0}});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/law.test.ts",
+      "line": 103,
+      "current": "  expect(lawTerms(['curfew','war-tithe','free-assembly'])).toEqual({securityTarget:10,crimeTarget:0,authorityTarget:-5,taxBps:1000,desperation:0,tension:-3,corruptionTarget:-10,satisfaction:{free:-3,makers:-1,luminaries:-1,merchants:-1}});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/crime.spec.ts",
+      "line": 18,
+      "current": " if(kind==='wound'){expect(e.outcome).toBe('wounded');await expect(region.locator('p')).toHaveText('An assassin wounded you: health −20, Standing −5, Authority −5.');expect(result.next.player.character.health).toBe(81);}",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/crime.spec.ts",
+      "line": 21,
+      "current": " if(kind==='wound'){expect(actual.player.character.health).toBe(result.next.player.character.health);await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-standing')).toContainText(`Standing ${c.standingAfter} · `);await fit(page);}",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.spec.ts",
+      "line": 201,
+      "current": "    await expect(info.getByTestId('trial-order-security')).toContainText('Security 30 →');",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.helpers.ts",
+      "line": 279,
+      "current": "  await expect(steward).toBeVisible();",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/items.spec.ts",
+      "line": 127,
+      "current": "  expect(r.report.items.materials.some(m=>m.lost)).toBe(true);expect(r.report.items.found!.lost).toBe(true);expect(r.report.items.expired).toEqual(['rare-ring']);expect(r.report.items.legendary).not.toBeNull();expect(r.report.items.pendingLegendary).toEqual(['authority']);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/ledger.spec.ts",
+      "line": 72,
+      "current": "  await expect(reportRegion(page).locator('[data-letter=\"steward\"]')).toBeVisible();",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/ledger.spec.ts",
+      "line": 113,
+      "current": "      await expect(panel.locator(`[data-letter=\"${council ? 'council' : 'steward'}\"] [aria-label=\"Laws\"]`)).toHaveCount(1);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/mansion-rooms.spec.ts",
+      "line": 170,
+      "current": "  expect(loaded.player.needs.graceEndsWeek).toBe(state.city.world.week + 8);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/mansion-rooms.spec.ts",
+      "line": 192,
+      "current": "  expect(loaded.player.needs.graceEndsWeek).toBe(saved.city.world.week + 8);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/upgrade-v14.test.ts",
+      "line": 19,
+      "current": "  expect(loaded.state.player.needs.graceEndsWeek).toBe(old.state.city.world.week + 8);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/crisis-view.test.ts",
+      "line": 10,
+      "current": "it.each(['kept','broken','pending'] as const)('renders promise %s',result=>expect(lines({hungerStreak:0,stageBefore:'demand',promise:{stage:'demand',result,tensionDelta:result==='kept'?-15:result==='broken'?10:0,authorityDelta:result==='kept'?5:result==='broken'?-10:0}})).toEqual(result==='pending'?[]:[result==='kept'?'Promise kept: Tension −15, Authority +5.':'Promise broken: Tension +10, Authority −10.']));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/items-view.test.ts",
+      "line": 78,
+      "current": "    const v=await view(),s=session();expect(v.healthLine).toBeTypeOf('function');s.player.character.health=63;",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/items-view.test.ts",
+      "line": 98,
+      "current": "    expect(v.itemReportRows(itemReport,'steward')).toEqual([{label:'Legendary earned',value:\"Warden's Oath · Calm city\",tone:'gain'},{label:'Reward waiting',value:'Authority 90+ for 4 weeks · Make room in inventory or temporary storage.',tone:'loss'}]);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/items-view.test.ts",
+      "line": 99,
+      "current": "    expect(v.itemReportRows({...itemReport,legendary:null},'steward').some(r=>r.label==='Legendary earned')).toBe(false);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/items-view.test.ts",
+      "line": 104,
+      "current": "    expect(letters.find(l=>l.id==='steward')!.rows.some(row=>row.label==='Legendary earned')).toBe(true);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/items-view.test.ts",
+      "line": 135,
+      "current": "  expect(result.next.player.character.health).toBe(50 + regen);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/crime-view.test.ts",
+      "line": 11,
+      "current": "it('renders wound',()=>expect(line({kind:'assassination',severity:'severe',outcome:'wounded',standingLoss:5,authorityLoss:5},20)).toBe('An assassin wounded you: health −20, Standing −5, Authority −5.'));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/crafting-view.test.ts",
+      "line": 219,
+      "current": "    expect(view.itemReportRows(report, 'steward')).toEqual([]);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/npc-sheet.spec.ts",
+      "line": 107,
+      "current": "    await expect(player.getByText('Health ' + state.player.character.health, { exact: true })).toBeVisible();",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "tests/e2e/order.spec.ts",
+      "line": 16,
+      "current": " expect(result.report.order!.after.security).toBeGreaterThan(before.city.society!.order.security);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-life-week.test.ts",
+      "line": 58,
+      "current": "    expect(run([value], 2, authority).npcs[0].life.stress).toBe(want);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-life-week.test.ts",
+      "line": 171,
+      "current": "    expect(r.next.city.society!.order.authority >= 70).toBe(authority === 100);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-life-week.test.ts",
+      "line": 179,
+      "current": "    expect(r.next.npcs.map(n => n.character.health)).toEqual(health);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "line": 40,
+      "current": "  expect(r.next.player.character.health).toBe(50+regen);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "line": 44,
+      "current": "  expect(command(s,'END_WEEK',{expectedWeek:1}).next.player.character.health).toBe(100);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "line": 55,
+      "current": "    expect(r.report!.items.hospitalOperated).toBe(false); expect(r.next.player.character.health).toBe(52);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "line": 61,
+      "current": "  expect(r.report!.crimeEvent!.lordHealthLoss).toBe(20); expect(r.next.player.character.health).toBe(0);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "line": 68,
+      "current": "  expect(r.report!.crimeEvent!.lordHealthLoss).toBe(20); expect(r.next.player.character.health).toBe(4);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "line": 87,
+      "current": "    expect(r.report!.crimeEvent!.lordHealthLoss).toBe(0); expect(s.player.character.health).toBe(week+1);",
+      "disposition": "retain and verify calibrated replay"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/legendary-pending.test.ts",
+      "line": 50,
+      "current": "  expect(r.next.city.society!.items.goals.pending).toEqual(['authority']);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/legendary-pending.test.ts",
+      "line": 51,
+      "current": "  expect(r.report!.items.pendingLegendary).toEqual(['authority']);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 115,
+      "current": "    expectTypeOf<LetterId>().toEqualTypeOf<'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets'>();",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 135,
+      "current": "    expect(reportLetters(report({ immigration: immigration() })).map(letter => letter.id)).toEqual(['steward', 'quartermaster', 'census']);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 150,
+      "current": "    expectHeadline(input, 'steward', 'The treasury held', 'News');",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 165,
+      "current": "    expectHeadline(input, 'steward', headline, seal);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 242,
+      "current": "    expectHeadline(report({ order: order({ before: { security: 50, crime: 90, authority: 50 }, after: { security: 50, crime: crimeAfter, authority: 50 } }) }), 'captain', headline, seal);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 353,
+      "current": "    expect(rows(input, 'steward')[0]).toEqual({ label: 'Gold', value, tone });",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 356,
+      "current": "    expect(rows(report({ taxMilli }), 'steward')[1]).toEqual({ label: 'Tax', value, tone });",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 359,
+      "current": "    expect(rows(report({ upkeepPaidMilli }), 'steward')[2]).toEqual({ label: 'Upkeep paid', value, tone });",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 362,
+      "current": "    expect(rows(report({ unpaidUpkeepMilli }), 'steward').filter(row => row.label === 'Unpaid upkeep')).toEqual(unpaidUpkeepMilli ? [{ label: 'Unpaid upkeep', value: '0.001', tone: 'loss' }] : []);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 366,
+      "current": "    expect(rows(input, 'steward').filter(row => row.label === 'Gold stolen')).toEqual(amount ? [{ label: 'Gold stolen', value: '−0.001', tone: 'loss' }] : []);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 371,
+      "current": "    expect(rows(input, 'steward').map(row => row.label)).toEqual(['Gold', 'Upkeep paid', 'Unpaid upkeep', 'Gold stolen']);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 372,
+      "current": "    expect(rows(input, 'steward').every(row => row.tone === 'loss')).toBe(true);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "line": 563,
+      "current": "  expect(rows(report(), 'steward').filter(row => row.label === 'Household upkeep')).toStrictEqual([]);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/law-week.test.ts",
+      "line": 26,
+      "current": " expect(r.order!.targets.security).toBe(clamp(baseline.order!.targets.security+terms.securityTarget));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/law-week.test.ts",
+      "line": 29,
+      "current": " if(id==='free-assembly')expect(r.order!.targets.authority).toBe(baseline.order!.targets.authority-5);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/law-week.test.ts",
+      "line": 71,
+      "current": " expect(s.society!.order.authority).toBe(satisfaction===80?53:50);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/law-week.test.ts",
+      "line": 79,
+      "current": " expect(r.order!.after.authority).toBe(s.society!.order.authority);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 264,
+      "current": "    expect(result.order!.targets.authority).toBe(base + 2 * (level - 1));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 277,
+      "current": "  expect(result.order!.targets.authority).toBe(24);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 283,
+      "current": "  expect(funded.order!.targets.authority).toBe(26);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 28,
+      "current": " expect(r.before).toEqual({security:30,crime:10,authority:50});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 29,
+      "current": " expect(r.targets).toEqual({security:28,crime:3,authority:41});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 30,
+      "current": " expect(r.after).toEqual({security:28,crime:5,authority:47});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 49,
+      "current": " expect(r.order!.before).toEqual({security:30,crime:10,authority:50});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 50,
+      "current": " expect(r.order!.after).toEqual({security:25,crime:5,authority:47});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 51,
+      "current": " expect(r.order!.targets.security).toBe(10);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 59,
+      "current": " expect(r.order!.targets.security).toBe(22);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 97,
+      "current": "it.each([[0,-2000],[50,0],[100,2000]])('tax modifier at Authority %i',(authority,bps)=>expect(authorityTaxBps(authority)).toBe(bps));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 99,
+      "current": "it.each([[29,1,true,0],[29,5,true,2],[70,1,true,2],[70,3,false,3],[69,3,true,3]])('arrivals Authority %i budget %i room %s',(authority,budget,room,expected)=>expect(authorityArrivals(authority,budget,room)).toBe(expected));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 110,
+      "current": " const r=runTileTrialWeek(s),withCH=3333,expected=Math.floor(withCH*(10000+(authority-50)*40)/10000);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 111,
+      "current": " expect(r.taxMilli).toBe(expected);expect(r.order!.taxDeltaMilli).toBe(expected-withCH);expect(r.order!.taxModifierBps).toBe((authority-50)*40);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-week.test.ts",
+      "line": 151,
+      "current": " expect(r.order!.taxModifierBps).toBe((authority-50)*40);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/items-week.test.ts",
+      "line": 129,
+      "current": "    if (goal === 'authority' && i < 3) expect(r.items.legendary).toBeNull();",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/items-week.test.ts",
+      "line": 141,
+      "current": "  expect(s.society!.items.goals.authorityStreak).toBe(0);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-tax-week.test.ts",
+      "line": 16,
+      "current": " expect(r.order).toMatchObject({taxModifierBps:(authority-50)*40,taxDeltaMilli:delta});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 52,
+      "current": "    expect(order(s,['service-1'],context('service-1',skill)).targets.security).toBe(base.targets.security+bonus);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 58,
+      "current": "  expect(order(s,['service-1'],context('service-1',skill)).targets.authority).toBe(base.targets.authority+bonus);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 62,
+      "current": "  expect(order(s,[],ctx).targets.authority).toBe(base.targets.authority+bonus);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 88,
+      "current": "  expect(assassination(ctx,0.99,80).lordHealthLoss).toBe(damage);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 95,
+      "current": "    expect(order(s,['service-1'],ctx).targets.security).toBe(base.targets.security+(typeId==='watch-house'?3:0));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 100,
+      "current": "  expect(order(s,[],ctx).targets.authority).toBe(base.targets.authority+3);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 104,
+      "current": "  expect(assassination(ctx,0.99,80).lordHealthLoss).toBe(15);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 105,
+      "current": "  ctx.playerSkills.medical = 100; expect(assassination(ctx,0.99,80).lordHealthLoss).toBe(10);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 116,
+      "current": "  expect(assassination(undefined,0.51).lordHealthLoss).toBe(20);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 132,
+      "current": "  expect(r.report!.order!.targets.security).toBe(base.report!.order!.targets.security+5);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "line": 154,
+      "current": "  expect(r.report!.order!.targets.authority).toBe(base.report!.order!.targets.authority+4);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-commands.test.ts",
+      "line": 151,
+      "current": " expect(a.nextState.society!.order).toEqual({security:25,crime:5,authority:47});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-commands.test.ts",
+      "line": 152,
+      "current": " expect(b.nextState.society!.order).toEqual({security:94,crime:95,authority:3});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-commands.test.ts",
+      "line": 153,
+      "current": " expect(a.report.order).toMatchObject({before:{security:30,crime:10,authority:50},targets:{security:10,crime:0,authority:40},after:{security:25,crime:5,authority:47}});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-commands.test.ts",
+      "line": 154,
+      "current": " expect(b.report.order).toMatchObject({before:{security:99,crime:100,authority:0},targets:{security:10,crime:0,authority:31},after:{security:94,crime:95,authority:3}});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-commands.test.ts",
+      "line": 179,
+      "current": " expect(ar.crimeEvent).toEqual({standingBefore:50,standingAfter:50,chancePercent:7,event:null,lordHealthLoss:0});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-week.test.ts",
+      "line": 43,
+      "current": " const r=resolveCrisisWeek(s,calm);expect(r.promise).toEqual({stage,result:'kept',tensionDelta:stage==='demand'?-15:stage==='protest'?-20:-25,authorityDelta:5});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-week.test.ts",
+      "line": 44,
+      "current": " expect(s.society!.crisis.promise).toBeNull();expect(s.society!.order.authority).toBe(55);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-week.test.ts",
+      "line": 49,
+      "current": " expect(resolveCrisisWeek(s,hungry)).toMatchObject({promise:{result:'broken',tensionDelta:5,authorityDelta:-5},lastChoice:choice,tensionAfter:100});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-week.test.ts",
+      "line": 50,
+      "current": " expect(s.society!.crisis.lastChoice).toBeNull();expect(s.society!.order.authority).toBe(0);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-week.test.ts",
+      "line": 57,
+      "current": " expect(r.society!.tensionAfter).toBe(s.society!.tension);expect(r.order!.after.authority).toBe(s.society!.order.authority);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/home-robbery.test.ts",
+      "line": 51,
+      "current": "  expect(exact.next.city.society!.order.security).toBe(25);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/home-robbery.test.ts",
+      "line": 72,
+      "current": "  expect(result.next.city.society!.order.security).toBe(25);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/garrison-week.test.ts",
+      "line": 47,
+      "current": " expect(securityTarget(f)).toBe(15+Math.floor((value+(slum?5:0))*workers/2));",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/garrison-week.test.ts",
+      "line": 56,
+      "current": " expect(f.soldiers).toBe(7);const without=securityTarget({...f,soldiers:0});",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/garrison-week.test.ts",
+      "line": 57,
+      "current": " expect(securityTarget(f)).toBe(without+3);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/garrison-week.test.ts",
+      "line": 58,
+      "current": " expect(securityTarget({...f,soldiers:40,lawSecurity:100})).toBe(100);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-fixtures.test.ts",
+      "line": 16,
+      "current": " expect(crisisOptions('demand',{population:societyPopulation(s),goldMilli:gold,security:s.order.security,promisePending:false})[0].available).toBe(true);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crime-fixtures.test.ts",
+      "line": 31,
+      "current": " expect(resolved.report!.order!.after.authority).toBe(resolved.next.city.society!.order.authority);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crime-fixtures.test.ts",
+      "line": 37,
+      "current": " expect(r.report!.crimeEvent!.lordHealthLoss).toBe(20);expect(r.next.player.character.health).toBe(0);expect(s).toEqual(before);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crime-fixtures.test.ts",
+      "line": 59,
+      "current": " expect(assigned.next.player.character.health).toBe(0);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crime-fixtures.test.ts",
+      "line": 61,
+      "current": " expect(resolved.report!.crimeEvent!.lordHealthLoss).toBe(0);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crime-fixtures.test.ts",
+      "line": 62,
+      "current": " expect(resolved.next.player.character.health).toBe(0);expect(s.player.character.health).toBe(0);",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/character-life-observation.test.ts",
+      "line": 108,
+      "current": "  expect(c.stats).toEqual({ skills: view.character.skills, health: view.character.health,",
+      "disposition": "byte-identical"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crime-week.test.ts",
+      "line": 56,
+      "current": " if(outcome==='wounded'){expect(r.lordHealthLoss).toBe(20);expect(s.society!.order.authority).toBe(0);expect(r.standingAfter).toBe(0);}",
+      "disposition": "byte-identical"
+    }
+  ],
+  "deferredExistingByteChanges": [
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+      "gitBlob": "11b10127feb86055c73e4cf1e5001fc8fbb2e50b",
+      "beforeSha256": "249db351cb41ed547f7512837678f21f3c6c2ffd4fda41b898ce304b39f4c677",
+      "status": "pending approval and calibrated replay",
+      "afterSha256": null,
+      "entries": [
+        {
+          "seed": 0,
+          "line": 8,
+          "beforeSessionSha256": "979a6edea68824381330c6e37c375c44e561dd1f5250f510af6768b518af4c43",
+          "week": 61,
+          "stress": 20,
+          "needs": {
+            "lust": 0,
+            "arousal": 0,
+            "graceEndsWeek": 9,
+            "trainingSkill": null
+          },
+          "order": {
+            "security": 15,
+            "crime": 0,
+            "authority": 48
+          },
+          "health": 100,
+          "crimeEvents": 2,
+          "crisisReports": 60,
+          "outsideReports": 60,
+          "after": null
+        },
+        {
+          "seed": 42,
+          "line": 16,
+          "beforeSessionSha256": "c6cbf545e20ae48179c26735afc375faf9e4cc1844d4cfe30b244c11e7ac5f09",
+          "week": 61,
+          "stress": 20,
+          "needs": {
+            "lust": 0,
+            "arousal": 0,
+            "graceEndsWeek": 9,
+            "trainingSkill": null
+          },
+          "order": {
+            "security": 15,
+            "crime": 0,
+            "authority": 48
+          },
+          "health": 100,
+          "crimeEvents": 5,
+          "crisisReports": 60,
+          "outsideReports": 60,
+          "after": null
+        },
+        {
+          "seed": 20261028,
+          "line": 24,
+          "beforeSessionSha256": "7d4a239039283b180e68f001e8c8b79323dc16ad264bcfdd03449e7dfbf93b62",
+          "week": 61,
+          "stress": 20,
+          "needs": {
+            "lust": 0,
+            "arousal": 0,
+            "graceEndsWeek": 9,
+            "trainingSkill": null
+          },
+          "order": {
+            "security": 15,
+            "crime": 0,
+            "authority": 48
+          },
+          "health": 100,
+          "crimeEvents": 4,
+          "crisisReports": 60,
+          "outsideReports": 60,
+          "after": null
+        }
+      ]
+    }
+  ],
+  "persistenceFixturePins": [
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v1/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "e70b5bb137846b4b3accc2020d52daabe0d78746934945d7079ff33831f9d921",
+      "status": "byte-identical",
+      "afterSha256": "e70b5bb137846b4b3accc2020d52daabe0d78746934945d7079ff33831f9d921"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v1/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "e30b0c8cc7906d4df134633c07286e3c411bc035a43a245f3668b3914920e333",
+      "status": "byte-identical",
+      "afterSha256": "e30b0c8cc7906d4df134633c07286e3c411bc035a43a245f3668b3914920e333"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v1/new-game.json",
+      "line": 1,
+      "beforeSha256": "ca370a78f79ec75430e415f5a5007f866801c55a1c28ca79ef845713b6a35f9a",
+      "status": "byte-identical",
+      "afterSha256": "ca370a78f79ec75430e415f5a5007f866801c55a1c28ca79ef845713b6a35f9a"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "8a8b23a3969a963882663fb47585925e5b0d9f8d9f6cfae4bb75d1eb46d31c19",
+      "status": "byte-identical",
+      "afterSha256": "8a8b23a3969a963882663fb47585925e5b0d9f8d9f6cfae4bb75d1eb46d31c19"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "c81a0ec620b1e4884036bd14ca127c4295070d9cf7379fbfe4a57aed06fa970c",
+      "status": "byte-identical",
+      "afterSha256": "c81a0ec620b1e4884036bd14ca127c4295070d9cf7379fbfe4a57aed06fa970c"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "12070cf85f2107e2257eb4577638443a2c91cb0d6eaaae1b1f5f352288a17b67",
+      "status": "byte-identical",
+      "afterSha256": "12070cf85f2107e2257eb4577638443a2c91cb0d6eaaae1b1f5f352288a17b67"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "e5c7222544248c8c071697b6fbb7c4628d5fcfa315b777a06419aeacb17ad076",
+      "status": "byte-identical",
+      "afterSha256": "e5c7222544248c8c071697b6fbb7c4628d5fcfa315b777a06419aeacb17ad076"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "9cc1c8144415ce271d39ead18aa0b6afe0bbe4b4e7fbec41f0592067f074cd98",
+      "status": "byte-identical",
+      "afterSha256": "9cc1c8144415ce271d39ead18aa0b6afe0bbe4b4e7fbec41f0592067f074cd98"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "a83051f822bef0ec821eac62f1549c8aed0344efaca27021e22365240daf6117",
+      "status": "byte-identical",
+      "afterSha256": "a83051f822bef0ec821eac62f1549c8aed0344efaca27021e22365240daf6117"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-laws.json",
+      "line": 1,
+      "beforeSha256": "9307ddfcce17f2ab48f26b4e586def7d8a7661b93eee503f58e9497970d34db9",
+      "status": "byte-identical",
+      "afterSha256": "9307ddfcce17f2ab48f26b4e586def7d8a7661b93eee503f58e9497970d34db9"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "e3f5df5caba890e7e0388f6910e5bc7522e4525ad4da4ba52ddc76bb49f7156b",
+      "status": "byte-identical",
+      "afterSha256": "e3f5df5caba890e7e0388f6910e5bc7522e4525ad4da4ba52ddc76bb49f7156b"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "b28de9c4b7c6dea90a42f7af02b88e1c6164d8965c15fc388d18166830b40923",
+      "status": "byte-identical",
+      "afterSha256": "b28de9c4b7c6dea90a42f7af02b88e1c6164d8965c15fc388d18166830b40923"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v10/new-game.json",
+      "line": 1,
+      "beforeSha256": "2f47650177e24abdd31f70e30a88171ca786ac85666c5ac84a9d6ca6b6254919",
+      "status": "byte-identical",
+      "afterSha256": "2f47650177e24abdd31f70e30a88171ca786ac85666c5ac84a9d6ca6b6254919"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "ec9af45029416d09d2f2c216e7eb4e50c8643442199dd8ce1ab1a139b1c570e2",
+      "status": "byte-identical",
+      "afterSha256": "ec9af45029416d09d2f2c216e7eb4e50c8643442199dd8ce1ab1a139b1c570e2"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "eb1f9d5fe92f25dec4f161158b6e5dc728f718097ee1c84cec957c02212c69e4",
+      "status": "byte-identical",
+      "afterSha256": "eb1f9d5fe92f25dec4f161158b6e5dc728f718097ee1c84cec957c02212c69e4"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "6ed95b342a9af8ace0bed92993b10587deab966fc7dc6158e8a508df1f27ac15",
+      "status": "byte-identical",
+      "afterSha256": "6ed95b342a9af8ace0bed92993b10587deab966fc7dc6158e8a508df1f27ac15"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "8ccfe2b8b436fff0d4e0f8bdc7fc65c575bc765414aecc9791d6eb13c465505b",
+      "status": "byte-identical",
+      "afterSha256": "8ccfe2b8b436fff0d4e0f8bdc7fc65c575bc765414aecc9791d6eb13c465505b"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "ae500e2a3a2a902528a7269a9791f543254279bf2158116f4e329b340fbd860d",
+      "status": "byte-identical",
+      "afterSha256": "ae500e2a3a2a902528a7269a9791f543254279bf2158116f4e329b340fbd860d"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "236b349f54a0dba98cdcb78e186a334e5297a90c6908cacba2ddef385029e95e",
+      "status": "byte-identical",
+      "afterSha256": "236b349f54a0dba98cdcb78e186a334e5297a90c6908cacba2ddef385029e95e"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-laws.json",
+      "line": 1,
+      "beforeSha256": "3924aa12526fa78ced40ae362bae9190a8e312331fb9d0160b63f2f6abcdb1bf",
+      "status": "byte-identical",
+      "afterSha256": "3924aa12526fa78ced40ae362bae9190a8e312331fb9d0160b63f2f6abcdb1bf"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "4a54eeecd1a6e78dd9b99ffcfbb509cb2c77a5634ce2c60013d2fec0d8473ac0",
+      "status": "byte-identical",
+      "afterSha256": "4a54eeecd1a6e78dd9b99ffcfbb509cb2c77a5634ce2c60013d2fec0d8473ac0"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "fbe641a19a2c8a3ea2eb5884a7e333b11a339da9ee245823614592fd4b7c1726",
+      "status": "byte-identical",
+      "afterSha256": "fbe641a19a2c8a3ea2eb5884a7e333b11a339da9ee245823614592fd4b7c1726"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v11/new-game.json",
+      "line": 1,
+      "beforeSha256": "02fcf303655983bdb4c73a1ce9dd4474fc59292a755065b401f24ba68518abf1",
+      "status": "byte-identical",
+      "afterSha256": "02fcf303655983bdb4c73a1ce9dd4474fc59292a755065b401f24ba68518abf1"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "1b3d5c41867cb4035f6490b4b7faf0af7ebde99207d21e8d975e521778b87c91",
+      "status": "byte-identical",
+      "afterSha256": "1b3d5c41867cb4035f6490b4b7faf0af7ebde99207d21e8d975e521778b87c91"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "6d5f95e9f230d9f8b60a48fc4fe6610de44d85e5ded3c2f0b3b785d3079c7c70",
+      "status": "byte-identical",
+      "afterSha256": "6d5f95e9f230d9f8b60a48fc4fe6610de44d85e5ded3c2f0b3b785d3079c7c70"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "3e38f65177a4510b1ad83a889f01d78fa16704463730caf417cfff69afee9b01",
+      "status": "byte-identical",
+      "afterSha256": "3e38f65177a4510b1ad83a889f01d78fa16704463730caf417cfff69afee9b01"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "f8e87bd7756bf74f0e1a85024b75b4e02ae4931cf26df0b90645bbc9dd3cb141",
+      "status": "byte-identical",
+      "afterSha256": "f8e87bd7756bf74f0e1a85024b75b4e02ae4931cf26df0b90645bbc9dd3cb141"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "82b134804d1939585bc34c487f0c50fa9cbea08b0428e55a6733c1d0436397e4",
+      "status": "byte-identical",
+      "afterSha256": "82b134804d1939585bc34c487f0c50fa9cbea08b0428e55a6733c1d0436397e4"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "64a7238810c3b15c75d501998486a204426d30101fa3a853441bccab56f96e74",
+      "status": "byte-identical",
+      "afterSha256": "64a7238810c3b15c75d501998486a204426d30101fa3a853441bccab56f96e74"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-laws.json",
+      "line": 1,
+      "beforeSha256": "aac802441ea780600bb1e83a34d54afe9aec358855c132a204f00bf999e965a5",
+      "status": "byte-identical",
+      "afterSha256": "aac802441ea780600bb1e83a34d54afe9aec358855c132a204f00bf999e965a5"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "b0ee4aab91df2168ab86bc10c49d8aad6411ed3fc71f51b4216d1c97bb7e9732",
+      "status": "byte-identical",
+      "afterSha256": "b0ee4aab91df2168ab86bc10c49d8aad6411ed3fc71f51b4216d1c97bb7e9732"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "e5d63b08c4b1e7c737d90546a7fcf34a347ba11a0b2c72e6d481a3787cb1a06f",
+      "status": "byte-identical",
+      "afterSha256": "e5d63b08c4b1e7c737d90546a7fcf34a347ba11a0b2c72e6d481a3787cb1a06f"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v12/new-game.json",
+      "line": 1,
+      "beforeSha256": "e215b1e6b8f4e871443986cb5d80000339e4c221e372a0e068c8fb3f50a24f83",
+      "status": "byte-identical",
+      "afterSha256": "e215b1e6b8f4e871443986cb5d80000339e4c221e372a0e068c8fb3f50a24f83"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "2439d49cdd26c5f1d6ab8c083d1cf484e64a500357453b1d5fde49ec34a8ce17",
+      "status": "byte-identical",
+      "afterSha256": "2439d49cdd26c5f1d6ab8c083d1cf484e64a500357453b1d5fde49ec34a8ce17"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "9e506a97a11da524b5d94579027bc86a92370880fc894ab556c4d6e7b7be58ea",
+      "status": "byte-identical",
+      "afterSha256": "9e506a97a11da524b5d94579027bc86a92370880fc894ab556c4d6e7b7be58ea"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "b9e5c9990e497815e9ce12ee583221802b8b20e7448446482a09b0172f12ea4c",
+      "status": "byte-identical",
+      "afterSha256": "b9e5c9990e497815e9ce12ee583221802b8b20e7448446482a09b0172f12ea4c"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "c835e9ec6aaa38cc31f6116e84472f0fdf3651da621c3ee16e5597fc9299b147",
+      "status": "byte-identical",
+      "afterSha256": "c835e9ec6aaa38cc31f6116e84472f0fdf3651da621c3ee16e5597fc9299b147"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "ec35d953173c43d43eae322b9315fd63b9a50b580ea96d2d93b7e080ee54b054",
+      "status": "byte-identical",
+      "afterSha256": "ec35d953173c43d43eae322b9315fd63b9a50b580ea96d2d93b7e080ee54b054"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "dc238fee659f3abcebb4c438c2fe91212762d804751bd7da3be2a25e5f959f40",
+      "status": "byte-identical",
+      "afterSha256": "dc238fee659f3abcebb4c438c2fe91212762d804751bd7da3be2a25e5f959f40"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-laws.json",
+      "line": 1,
+      "beforeSha256": "59551d8f200c4bd3f29b89957cdc258ecda3524679a413eec9341b23753465d8",
+      "status": "byte-identical",
+      "afterSha256": "59551d8f200c4bd3f29b89957cdc258ecda3524679a413eec9341b23753465d8"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "835f61f3deb075a0542227e2810565a810fe18184b4fb8764c2913dd28149c97",
+      "status": "byte-identical",
+      "afterSha256": "835f61f3deb075a0542227e2810565a810fe18184b4fb8764c2913dd28149c97"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "be834d617fa1e958be1b62266a4ffbab7903829daa8e2178ba71f8d4eba7b090",
+      "status": "byte-identical",
+      "afterSha256": "be834d617fa1e958be1b62266a4ffbab7903829daa8e2178ba71f8d4eba7b090"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v13/new-game.json",
+      "line": 1,
+      "beforeSha256": "ada66902b8caf630839feccb40e643d59002724c76c3c5bcd968227f278fe54f",
+      "status": "byte-identical",
+      "afterSha256": "ada66902b8caf630839feccb40e643d59002724c76c3c5bcd968227f278fe54f"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "80c8b4bee6b657ab9d697848d9e2413a4f41c532596bf7f9e770f0d144616d13",
+      "status": "byte-identical",
+      "afterSha256": "80c8b4bee6b657ab9d697848d9e2413a4f41c532596bf7f9e770f0d144616d13"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "192dc94fa920239287b8cfb7e06ef6665179752dc6996de07ebcc916007c8b21",
+      "status": "byte-identical",
+      "afterSha256": "192dc94fa920239287b8cfb7e06ef6665179752dc6996de07ebcc916007c8b21"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "efe0de8280a345f7693311dc7f51cba57919f371726390de81ec63f69bd228ad",
+      "status": "byte-identical",
+      "afterSha256": "efe0de8280a345f7693311dc7f51cba57919f371726390de81ec63f69bd228ad"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "a1fe63c04e85853d671f2c4795536bc5dd126e45347ede80efcb2abfb5f6e7eb",
+      "status": "byte-identical",
+      "afterSha256": "a1fe63c04e85853d671f2c4795536bc5dd126e45347ede80efcb2abfb5f6e7eb"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "92bd357bc26bd76d0fb4954cd5c17addf71f9a9c7c6d5e082732daa6d1d6f7df",
+      "status": "byte-identical",
+      "afterSha256": "92bd357bc26bd76d0fb4954cd5c17addf71f9a9c7c6d5e082732daa6d1d6f7df"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "66fe6a11187c8ab3bcf6729c55ea3f6594a297508e1ff65603002d9b8c00d0af",
+      "status": "byte-identical",
+      "afterSha256": "66fe6a11187c8ab3bcf6729c55ea3f6594a297508e1ff65603002d9b8c00d0af"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-laws.json",
+      "line": 1,
+      "beforeSha256": "c2d998215439509424ed199ee6357d65b2b125969f3660ef7aa8abcf5baac25e",
+      "status": "byte-identical",
+      "afterSha256": "c2d998215439509424ed199ee6357d65b2b125969f3660ef7aa8abcf5baac25e"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "41ca7bbb86324f22029f09d418af927995c71c227e2289d1dbed1678a179657a",
+      "status": "byte-identical",
+      "afterSha256": "41ca7bbb86324f22029f09d418af927995c71c227e2289d1dbed1678a179657a"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "b039ca205740cfa1d5c3fa7521ef479748379533c65c9f6a6477063802c06758",
+      "status": "byte-identical",
+      "afterSha256": "b039ca205740cfa1d5c3fa7521ef479748379533c65c9f6a6477063802c06758"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v14/new-game.json",
+      "line": 1,
+      "beforeSha256": "a50b1d176d5fed499cbf2b36b7c66acd9021c341060e7f31ae7fd31312df9ebf",
+      "status": "byte-identical",
+      "afterSha256": "a50b1d176d5fed499cbf2b36b7c66acd9021c341060e7f31ae7fd31312df9ebf"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "71e08b2fb544240d55340526d978ae7bce8902f25e7738352536d90bf1766d50",
+      "status": "byte-identical",
+      "afterSha256": "71e08b2fb544240d55340526d978ae7bce8902f25e7738352536d90bf1766d50"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "d563e8b5473b90be9b51b91e27812603d2d982e651c46b66a773c9b429e0e76d",
+      "status": "byte-identical",
+      "afterSha256": "d563e8b5473b90be9b51b91e27812603d2d982e651c46b66a773c9b429e0e76d"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "d0c8ae045635e93df86bee6d8dfdb68656f532972a43ecfd98b637db84401118",
+      "status": "byte-identical",
+      "afterSha256": "d0c8ae045635e93df86bee6d8dfdb68656f532972a43ecfd98b637db84401118"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "153aa449c52599a4341bc4ad518e097b139c26607b55b775c80cd62e8b6f93e0",
+      "status": "byte-identical",
+      "afterSha256": "153aa449c52599a4341bc4ad518e097b139c26607b55b775c80cd62e8b6f93e0"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "46aecac82e637192df65dd2596044e7ae0cc57835ffc6910877769da6641c62d",
+      "status": "byte-identical",
+      "afterSha256": "46aecac82e637192df65dd2596044e7ae0cc57835ffc6910877769da6641c62d"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "b680de258594f395620d700c2f8d1a67c7ce680efbd7a367001f1067f1b413dc",
+      "status": "byte-identical",
+      "afterSha256": "b680de258594f395620d700c2f8d1a67c7ce680efbd7a367001f1067f1b413dc"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "9ab00825aef3f8496eb5c9e56eb87b1c5a24898e9b01a7ff9d0993ccfc794a21",
+      "status": "byte-identical",
+      "afterSha256": "9ab00825aef3f8496eb5c9e56eb87b1c5a24898e9b01a7ff9d0993ccfc794a21"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/new-game.json",
+      "line": 1,
+      "beforeSha256": "07ff7dc737f6fbaf482b556833a564850cbf2653b3b5f9638b50668c7b008d3b",
+      "status": "byte-identical",
+      "afterSha256": "07ff7dc737f6fbaf482b556833a564850cbf2653b3b5f9638b50668c7b008d3b"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v2/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "18a14dd3bc702ebb6e23a1313f18ee933a6dafd10f3c1d72f8a450171ca4f5d7",
+      "status": "byte-identical",
+      "afterSha256": "18a14dd3bc702ebb6e23a1313f18ee933a6dafd10f3c1d72f8a450171ca4f5d7"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v2/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "d3600023571e5073447c2921d75d78b4a9fdc7f2f46f8f59c7ddec54718cca29",
+      "status": "byte-identical",
+      "afterSha256": "d3600023571e5073447c2921d75d78b4a9fdc7f2f46f8f59c7ddec54718cca29"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v2/new-game.json",
+      "line": 1,
+      "beforeSha256": "b058599f7d1b9caa2a33259ae94dd0123c7f6d1012132447e9a675c64801ab21",
+      "status": "byte-identical",
+      "afterSha256": "b058599f7d1b9caa2a33259ae94dd0123c7f6d1012132447e9a675c64801ab21"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v3/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "e956e2a52632b94bc3424f1f6bf97a11c27fa5874bb09038f2f6d0e8bad95b66",
+      "status": "byte-identical",
+      "afterSha256": "e956e2a52632b94bc3424f1f6bf97a11c27fa5874bb09038f2f6d0e8bad95b66"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v3/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "90012ab645fea566584dcdebccc9c238381d005f0c59c0a11aad2d16d6ff09f0",
+      "status": "byte-identical",
+      "afterSha256": "90012ab645fea566584dcdebccc9c238381d005f0c59c0a11aad2d16d6ff09f0"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v3/new-game.json",
+      "line": 1,
+      "beforeSha256": "9bc7d7dc0d7613b1ca8b3f291841307bb941537b6a19aef76a5f121b2fa7e5c3",
+      "status": "byte-identical",
+      "afterSha256": "9bc7d7dc0d7613b1ca8b3f291841307bb941537b6a19aef76a5f121b2fa7e5c3"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v4/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "71ebc03892b807101874610951d92c6186c88509496b896cb776650ce109fb8e",
+      "status": "byte-identical",
+      "afterSha256": "71ebc03892b807101874610951d92c6186c88509496b896cb776650ce109fb8e"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v4/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "ad671d6fe321f9fa4f4155c6d5b8b88ebe2aa983d07d23f33c1babc01239c0e9",
+      "status": "byte-identical",
+      "afterSha256": "ad671d6fe321f9fa4f4155c6d5b8b88ebe2aa983d07d23f33c1babc01239c0e9"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v4/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "34a34c214bec38e6f8fa2d2e696432bd3d8387850370477b5d4d3b917e8f3772",
+      "status": "byte-identical",
+      "afterSha256": "34a34c214bec38e6f8fa2d2e696432bd3d8387850370477b5d4d3b917e8f3772"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v4/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "2ea365ffbfbafd0cfb0f3cfdddea96a41c456e7b2da04b9776a4c1244e01302e",
+      "status": "byte-identical",
+      "afterSha256": "2ea365ffbfbafd0cfb0f3cfdddea96a41c456e7b2da04b9776a4c1244e01302e"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v4/new-game.json",
+      "line": 1,
+      "beforeSha256": "d4070e55a9faa4b27754d3a6177a2e89d2a97cf8423222e1d53818fcf8498945",
+      "status": "byte-identical",
+      "afterSha256": "d4070e55a9faa4b27754d3a6177a2e89d2a97cf8423222e1d53818fcf8498945"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "a9e2312b7fc305cd7cbf62a0ae5f5fb13dce74626cd6936085b57167ffaa5312",
+      "status": "byte-identical",
+      "afterSha256": "a9e2312b7fc305cd7cbf62a0ae5f5fb13dce74626cd6936085b57167ffaa5312"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "8d2afc1d5d52057ab456050399cb7565f696194093840b2dbfeefdf1d2b82a27",
+      "status": "byte-identical",
+      "afterSha256": "8d2afc1d5d52057ab456050399cb7565f696194093840b2dbfeefdf1d2b82a27"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "e999318d66e60d11c219410e8ac90e115f383a7cd875ae85340eddd2dc5b126d",
+      "status": "byte-identical",
+      "afterSha256": "e999318d66e60d11c219410e8ac90e115f383a7cd875ae85340eddd2dc5b126d"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "f12cace0b43db46aa89bb728c5e0d367a44ee9c815b85906b653b0280e292695",
+      "status": "byte-identical",
+      "afterSha256": "f12cace0b43db46aa89bb728c5e0d367a44ee9c815b85906b653b0280e292695"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "3f8d44a4298f0162d9317bfe14f4f8d9ef43725404cea9ad7980e322fb306cb1",
+      "status": "byte-identical",
+      "afterSha256": "3f8d44a4298f0162d9317bfe14f4f8d9ef43725404cea9ad7980e322fb306cb1"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "d3f4916be5d2608a9939d153c28f0efb4dd63debc9788d03a52af92758e7d356",
+      "status": "byte-identical",
+      "afterSha256": "d3f4916be5d2608a9939d153c28f0efb4dd63debc9788d03a52af92758e7d356"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "22b612309cb6559549be84b9fba11d6a132362b6f4bf0c07507a6d5691f95d5c",
+      "status": "byte-identical",
+      "afterSha256": "22b612309cb6559549be84b9fba11d6a132362b6f4bf0c07507a6d5691f95d5c"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "c4baf215c2186e57c66f503e9168b5a89bb8383d00554187fc2f8c8b80853893",
+      "status": "byte-identical",
+      "afterSha256": "c4baf215c2186e57c66f503e9168b5a89bb8383d00554187fc2f8c8b80853893"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v5/new-game.json",
+      "line": 1,
+      "beforeSha256": "84180362b3376ee3b7bab05ab27821a8b9c701064f1887b64be8c07689751fd4",
+      "status": "byte-identical",
+      "afterSha256": "84180362b3376ee3b7bab05ab27821a8b9c701064f1887b64be8c07689751fd4"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "ab1cd918f6627fd2ec315d3fb6c14ecbfbf5c272d63beb953c6fc00d44248ec3",
+      "status": "byte-identical",
+      "afterSha256": "ab1cd918f6627fd2ec315d3fb6c14ecbfbf5c272d63beb953c6fc00d44248ec3"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "cda6ac17a309ea9d5b726672218dcc7a99f399406a9c67c7d989361409a38a6e",
+      "status": "byte-identical",
+      "afterSha256": "cda6ac17a309ea9d5b726672218dcc7a99f399406a9c67c7d989361409a38a6e"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "6319a60e2c89c5fe6aced78606bcd33277ca3674a972af426e829af04b738169",
+      "status": "byte-identical",
+      "afterSha256": "6319a60e2c89c5fe6aced78606bcd33277ca3674a972af426e829af04b738169"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "4e800727152a69105e55b6961dacaa60c4aec5c844eddc21e9f7ac43a00c8346",
+      "status": "byte-identical",
+      "afterSha256": "4e800727152a69105e55b6961dacaa60c4aec5c844eddc21e9f7ac43a00c8346"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "649c99969ce3d11c55b582ecb62bd5e7edfdb12d7a25938eeee625c42185859f",
+      "status": "byte-identical",
+      "afterSha256": "649c99969ce3d11c55b582ecb62bd5e7edfdb12d7a25938eeee625c42185859f"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "5f6cf57321ede5ab4784b9259e13fc5366c8db69402e64fa0381a1892a17a07a",
+      "status": "byte-identical",
+      "afterSha256": "5f6cf57321ede5ab4784b9259e13fc5366c8db69402e64fa0381a1892a17a07a"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-laws.json",
+      "line": 1,
+      "beforeSha256": "890936db4ad74c61740335cba0318ff4b2f1a34812a7bfe1a3648c2e9e438da0",
+      "status": "byte-identical",
+      "afterSha256": "890936db4ad74c61740335cba0318ff4b2f1a34812a7bfe1a3648c2e9e438da0"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "c6ea8ddfa68ddf4bdc0399bcbef297fecca594ef3647010f8304badb5ae48e17",
+      "status": "byte-identical",
+      "afterSha256": "c6ea8ddfa68ddf4bdc0399bcbef297fecca594ef3647010f8304badb5ae48e17"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "d12ebf1247eb33e258c8e1dc185decfce4fc18620044f005a1fd3f9f9a87db42",
+      "status": "byte-identical",
+      "afterSha256": "d12ebf1247eb33e258c8e1dc185decfce4fc18620044f005a1fd3f9f9a87db42"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v6/new-game.json",
+      "line": 1,
+      "beforeSha256": "95af9ed81e251471629f8cc31be22984d35a90fa3d3d32bdc2f455a04ccb457a",
+      "status": "byte-identical",
+      "afterSha256": "95af9ed81e251471629f8cc31be22984d35a90fa3d3d32bdc2f455a04ccb457a"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "c2417b06c6c65919790a5527c8999a5c5c21baa7caef7310f622568d1db00268",
+      "status": "byte-identical",
+      "afterSha256": "c2417b06c6c65919790a5527c8999a5c5c21baa7caef7310f622568d1db00268"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "e3a3c0a7f1653b8e91da3918b5aca6d1f07dd6d9f23cf360d94d722485a1441b",
+      "status": "byte-identical",
+      "afterSha256": "e3a3c0a7f1653b8e91da3918b5aca6d1f07dd6d9f23cf360d94d722485a1441b"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "cca73d949b19912efe34bf321b487e83a42a20df06d45d548a5a2110069609c2",
+      "status": "byte-identical",
+      "afterSha256": "cca73d949b19912efe34bf321b487e83a42a20df06d45d548a5a2110069609c2"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "b2bac5b3b0dc97ee77070a5ab8f783d4d80f983759be20fe820f1a3ea9d8d3c6",
+      "status": "byte-identical",
+      "afterSha256": "b2bac5b3b0dc97ee77070a5ab8f783d4d80f983759be20fe820f1a3ea9d8d3c6"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "74d581b92bdcf4f628463bf0abeea10954d3c8ada3614712fcf2e4f058309bde",
+      "status": "byte-identical",
+      "afterSha256": "74d581b92bdcf4f628463bf0abeea10954d3c8ada3614712fcf2e4f058309bde"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "b407a7adb81e65d3da918f1166d0d1e7b0a99b97158093fde8b5c8368cc905be",
+      "status": "byte-identical",
+      "afterSha256": "b407a7adb81e65d3da918f1166d0d1e7b0a99b97158093fde8b5c8368cc905be"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-laws.json",
+      "line": 1,
+      "beforeSha256": "6ac7754314bdde02ec86d301d9261bc78efe2e136da66dc9e56318e7dea0a98f",
+      "status": "byte-identical",
+      "afterSha256": "6ac7754314bdde02ec86d301d9261bc78efe2e136da66dc9e56318e7dea0a98f"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "dc3809f5ef80672611b06795ac5b1c630737f536f95c4709b4eb24d65e14962f",
+      "status": "byte-identical",
+      "afterSha256": "dc3809f5ef80672611b06795ac5b1c630737f536f95c4709b4eb24d65e14962f"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "0972d6e6847b943a36a35f8b30a1e4d6eb3157749e326c97fb8062819b2c70ed",
+      "status": "byte-identical",
+      "afterSha256": "0972d6e6847b943a36a35f8b30a1e4d6eb3157749e326c97fb8062819b2c70ed"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v7/new-game.json",
+      "line": 1,
+      "beforeSha256": "b7206e038ef1ca31abaae9a445067718adbd90591bbf283b11093091a6a080c4",
+      "status": "byte-identical",
+      "afterSha256": "b7206e038ef1ca31abaae9a445067718adbd90591bbf283b11093091a6a080c4"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "fc1085270a8627604ac467988a9b5f414d29cebfc0b49a04f59b642be908b546",
+      "status": "byte-identical",
+      "afterSha256": "fc1085270a8627604ac467988a9b5f414d29cebfc0b49a04f59b642be908b546"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "f3e6c6faea46ab7d9e0976c94bede189cd72566091c831112444a9d89e133c97",
+      "status": "byte-identical",
+      "afterSha256": "f3e6c6faea46ab7d9e0976c94bede189cd72566091c831112444a9d89e133c97"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "00849b1a7295cc2c842f6c870cda22294807d7f66515bf12b88a2c489a53da27",
+      "status": "byte-identical",
+      "afterSha256": "00849b1a7295cc2c842f6c870cda22294807d7f66515bf12b88a2c489a53da27"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "e7c800b3e8472a2f79a47ab1eb835608ae2f44bfee2a029fb63f695e8af48a38",
+      "status": "byte-identical",
+      "afterSha256": "e7c800b3e8472a2f79a47ab1eb835608ae2f44bfee2a029fb63f695e8af48a38"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "191f1f45ad029b9502fe60fe8d65bdf3e42d8f4b156b6ad61f01b5e5bd24a56b",
+      "status": "byte-identical",
+      "afterSha256": "191f1f45ad029b9502fe60fe8d65bdf3e42d8f4b156b6ad61f01b5e5bd24a56b"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "7a5b3327ab45124201057524f78c3b54610a65b1b2a2f037c44b587f88d249d7",
+      "status": "byte-identical",
+      "afterSha256": "7a5b3327ab45124201057524f78c3b54610a65b1b2a2f037c44b587f88d249d7"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-laws.json",
+      "line": 1,
+      "beforeSha256": "e6ece2312fd7f77d492a31deb683ebe28559f3b65c9939697d7ed67b3fa9b9e6",
+      "status": "byte-identical",
+      "afterSha256": "e6ece2312fd7f77d492a31deb683ebe28559f3b65c9939697d7ed67b3fa9b9e6"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "05e8a903f40fc71b3b8a62b62d80fbe642965abc8299941cfec2db9386be057c",
+      "status": "byte-identical",
+      "afterSha256": "05e8a903f40fc71b3b8a62b62d80fbe642965abc8299941cfec2db9386be057c"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "066bfd260b25f7a07a15aafdef89c87a52cb2363de7b43cf39a48ab74f5908a8",
+      "status": "byte-identical",
+      "afterSha256": "066bfd260b25f7a07a15aafdef89c87a52cb2363de7b43cf39a48ab74f5908a8"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v8/new-game.json",
+      "line": 1,
+      "beforeSha256": "3542e2e0c70ce5d74eb7228926913f1ff9d6e9772f0eb5dd0296ca4de343b4f3",
+      "status": "byte-identical",
+      "afterSha256": "3542e2e0c70ce5d74eb7228926913f1ff9d6e9772f0eb5dd0296ca4de343b4f3"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-5-weeks.json",
+      "line": 1,
+      "beforeSha256": "127c75ae30f0588194c3adcb3d60c80b7f55622f35422f080d83f395c5fb877e",
+      "status": "byte-identical",
+      "afterSha256": "127c75ae30f0588194c3adcb3d60c80b7f55622f35422f080d83f395c5fb877e"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-crime-death.json",
+      "line": 1,
+      "beforeSha256": "63be0f806c715809517744a8d249e05fbe09e68ebfb8ad19293e3f508156234b",
+      "status": "byte-identical",
+      "afterSha256": "63be0f806c715809517744a8d249e05fbe09e68ebfb8ad19293e3f508156234b"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-crime-raid.json",
+      "line": 1,
+      "beforeSha256": "2c0a968e164d1e3518c1b17812b8c61d8aa8788270a4049fbb9d7334dcef58da",
+      "status": "byte-identical",
+      "afterSha256": "2c0a968e164d1e3518c1b17812b8c61d8aa8788270a4049fbb9d7334dcef58da"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-crime-robbery.json",
+      "line": 1,
+      "beforeSha256": "c1cc74255ed39333fbba6362a9b7f25dce9ef194c73a74c05884e76f7b8cca67",
+      "status": "byte-identical",
+      "afterSha256": "c1cc74255ed39333fbba6362a9b7f25dce9ef194c73a74c05884e76f7b8cca67"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-crime-wound.json",
+      "line": 1,
+      "beforeSha256": "36f36c603cba9b1e5f03a9c481d86acc131090741f39c017f1cd0ade195523e2",
+      "status": "byte-identical",
+      "afterSha256": "36f36c603cba9b1e5f03a9c481d86acc131090741f39c017f1cd0ade195523e2"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-demand-card.json",
+      "line": 1,
+      "beforeSha256": "71ef9061c44fadf551f474cd888f924e7976a9a8a368a9def9a8706905d31ab0",
+      "status": "byte-identical",
+      "afterSha256": "71ef9061c44fadf551f474cd888f924e7976a9a8a368a9def9a8706905d31ab0"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-laws.json",
+      "line": 1,
+      "beforeSha256": "8daf63999e0d13e5956584f68ddf0adff53e423c832a3e73f86138fd9739c910",
+      "status": "byte-identical",
+      "afterSha256": "8daf63999e0d13e5956584f68ddf0adff53e423c832a3e73f86138fd9739c910"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-new-game.json",
+      "line": 1,
+      "beforeSha256": "695d8bd3ab198209ee2793d7c521caec6f2a9df167cb9c7826e8470ca64f24a7",
+      "status": "byte-identical",
+      "afterSha256": "695d8bd3ab198209ee2793d7c521caec6f2a9df167cb9c7826e8470ca64f24a7"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/life-rebellion-last-week.json",
+      "line": 1,
+      "beforeSha256": "fe87d1ed940e7ac748b43acb04f292b7de81390c710d620a790074e309e13729",
+      "status": "byte-identical",
+      "afterSha256": "fe87d1ed940e7ac748b43acb04f292b7de81390c710d620a790074e309e13729"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v9/new-game.json",
+      "line": 1,
+      "beforeSha256": "d3892eb83325414c24d3399f2042c1e2afcf852cde525ab6b57bb6f6740761fb",
+      "status": "byte-identical",
+      "afterSha256": "d3892eb83325414c24d3399f2042c1e2afcf852cde525ab6b57bb6f6740761fb"
+    }
+  ],
+  "replayNotes": [
+    {
+      "path": "packages/simulation/src/__tests__/catalog-golden.test.ts",
+      "lines": "5–13,15–31",
+      "current": "expect(actual).toEqual(golden.find(entry => entry.seed === seed)); expect(actual.session).not.toBe(golden[0].session);",
+      "disposition": "retain assertions, route, mutation and timeout; exact calibrated fixture bytes require approval"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-fixtures.test.ts",
+      "lines": "6–11",
+      "disposition": "retain full generated fixture equality. life-5-weeks fixture projected; life-demand-card and life-rebellion-last-week frozen"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/law-fixture.test.ts",
+      "lines": "13–36",
+      "current": "const bytes=readFileSync(url,'utf8');expect(bytes).toBe(encoded.text);",
+      "disposition": "retain full equality; live life-laws fixture projected"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/lord-health.test.ts",
+      "lines": "79–90",
+      "current": "expect(r.report!.crimeEvent!.lordHealthLoss).toBe(0); expect(s.player.character.health).toBe(week+1);",
+      "disposition": "retain unchanged and replay through 60 full weeks with stress active"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts",
+      "lines": "63–74",
+      "disposition": "historical proof remains bound to R1/R2 fixture; do not loosen or apply as an R3 semantic acceptance test"
+    },
+    {
+      "path": "tests/e2e/ledger.spec.ts",
+      "lines": "83–115",
+      "current": "expect(await region.locator('dl.letter-rows > div').count()).toBeLessThanOrEqual(4);",
+      "disposition": "retain dynamic full DOM/projection equality and four-row cap"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-roles-view.test.ts",
+      "lines": "51–58",
+      "current": "{ label: 'Mansion', value: 'Comfort 0 / 0 · Upkeep 2 Gold paid · Authority +0', tone: 'muted' }",
+      "disposition": "existing R2 row literal byte-identical; add separate complete R3 row tests"
+    },
+    {
+      "path": "tests/e2e/mansion-roles.spec.ts",
+      "lines": "47–48",
+      "current": "Comfort 0 / 2 · Upkeep 3 Gold paid · Authority +0",
+      "disposition": "retain existing R2 row literal and keyboard flows"
+    },
+    {
+      "path": "packages/ui/src/__tests__/report-letters.test.ts",
+      "lines": "345–372,556–563",
+      "disposition": "retain exact no-Mansion Steward expectations and Household upkeep rows"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-command.test.ts",
+      "lines": "75,94,130–136",
+      "disposition": "retain non-intimate Suite refusals and existing died-import End Week control"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "lines": "70,72,79,81,91,100,129,251,254,265,278,282",
+      "disposition": "exact report helper update covers whole report assertions; Comfort-only leaf stays exact"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/npc-life-records.test.ts",
+      "lines": "65–82",
+      "disposition": "retain full current round-trip and historical v14 compatibility assertions"
+    },
+    {
+      "path": "tests/e2e/items.spec.ts",
+      "lines": "133–137",
+      "disposition": "retain Hospital/gear +4 forecast and fatal wound outcome"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/order-tax-week.test.ts",
+      "lines": "16,29,57",
+      "disposition": "retain city-only Authority-tax and arrival checks"
+    }
+  ],
+  "baseAudit": {
+    "treeStatus": "detached and clean",
+    "docs": {
+      "planSha256": "cf493dc60f242ce1424b95267c0a5acab300df82cb97fa89894c9193d9c0d5e9",
+      "specSha256": "b9c9cdd81e018def94c03cbfc186398df5cb8c25c3e2dd663a0602469d86af76"
+    },
+    "premise": "Static trace, exact committed-byte inspection and reverse projection only. Gameplay, gates, calibration and performance at R3 await implementation.",
+    "runtimeProbe": "Researcher attempted two in-memory baseline TS-loader probes. The unsupported TypeScript syntax and missing Memory runtime export stopped that probe; no replay result claimed."
+  }
+}

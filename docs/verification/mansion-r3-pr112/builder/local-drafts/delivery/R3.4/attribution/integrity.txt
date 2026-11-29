@@ -1,0 +1,9 @@
+Correction 14
+Head a47773e4ca7f01e3e61f3f33512e227d4e281361
+Tree dffc95743124881560bb4133089cd6cb5143d4f0
+Working tree clean.
+Golden SHA-256 2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1
+Master Suite test SHA-256 221ef6159d6479809a402cdd5eb2dd8efcdf40c9b30c2aa687f45ee0383f4ca9
+The previous seal attempt wrote the README before the new R3.4 manifest existed. This seal writes the manifests before checking links.
+The allocation analyzer now records the raw samples with missing heap-tree node IDs as unassigned.
+The optional term dump stopped after exit 1 twice: missing originalBench at line 48 and missing apis at line 56.

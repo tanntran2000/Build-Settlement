@@ -1,0 +1,51 @@
+UTC start: 2026-11-29T09:04:26.5200740Z
+HEAD: eda80e703862a8b38eb4936526c9ba82ef7c52bf (tests only in worktree)
+Tree: 1adada14a1fa96ba494246f04c7297db99fce6db
+node node_modules/vitest/vitest.mjs run packages/ui/src/__tests__/mansion-order-forecast.test.ts
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-order-forecast.test.ts (7 tests | 2 failed) 291ms
+   × F3 forecasts enacted Curfew at Stress 40 on the same imported state as End Week 69ms
+   × F3 forecasts enacted Curfew at Stress 45 on the same imported state as End Week 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-order-forecast.test.ts > F3 forecasts enacted Curfew at Stress 40 on the same imported state as End Week
+ FAIL  packages/ui/src/__tests__/mansion-order-forecast.test.ts > F3 forecasts enacted Curfew at Stress 45 on the same imported state as End Week
+AssertionError: expected [ { label: 'Security', …(3) }, …(2) ] to strictly equal [ { label: 'Security', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "band": "Low",
+      "label": "Security",
+-     "target": 20,
++     "target": 10,
+      "value": 30,
+    },
+    {
+      "band": "Low",
+      "label": "Crime",
+
+ ❯ packages/ui/src/__tests__/mansion-order-forecast.test.ts:64:20
+     62|   expect(closed.report!.laws!.inForce).toStrictEqual(['curfew']);
+     63|   expect(closed.report!.order!.targets).toStrictEqual(targets);
+     64|   expect(planning).toStrictEqual([
+       |                    ^
+     65|     { ...cityRows[0], target: targets.security },
+     66|     { ...cityRows[1], target: targets.crime },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  16:04:27
+   Duration  1.79s (transform 915ms, setup 0ms, import 1.17s, tests 291ms, environment 0ms)
+
+Exit: 1
+UTC end: 2026-11-29T09:04:29.2449565Z

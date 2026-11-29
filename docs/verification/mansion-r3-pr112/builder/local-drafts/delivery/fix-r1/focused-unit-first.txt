@@ -1,0 +1,32 @@
+UTC start: 2026-11-29T07:42:39.7745892Z
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361
+npx vitest run packages/simulation/src/__tests__/mansion-intimate-roles.test.ts packages/simulation/src/__tests__/mansion-needs-week.test.ts packages/ui/src/__tests__/mansion-order-forecast.test.ts packages/ui/src/__tests__/society-view.test.ts
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts (23 tests | 1 failed) 3749ms
+   × F1 accepts the lifelong offer of a renewed roleless Suite resident 304ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > F1 accepts the lifelong offer of a renewed roleless Suite resident
+Error: MOVE_TO_ROOM: ROOM_FULL: That room has no free bed.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:285:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 49 passed (50)
+   Start at  14:42:43
+   Duration  8.26s (transform 9.49s, setup 0ms, import 13.59s, tests 6.00s, environment 2ms)
+
+Exit: 1
+UTC end: 2026-11-29T07:42:51.7092944Z

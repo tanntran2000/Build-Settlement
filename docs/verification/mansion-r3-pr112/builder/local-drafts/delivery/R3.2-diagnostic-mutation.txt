@@ -1,0 +1,50 @@
+﻿UTC: 2026-11-29T03:47:30.9029466Z
+HEAD: f4fb51462ab698ef69e551815f6d9b366e289bd4
+Tree: e391ca4a6a351edaa85998f46f3f83d851bc8bf2
+Mutation: append ' Retry.' to WIFE_GATE only
+npm test -- mansion-intimate-roles.test.ts -t 'preserves exact denial diagnostics'
+
+> build-settlement@0.1.0 test
+> vitest run mansion-intimate-roles.test.ts -t preserves exact denial diagnostics
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts (19 tests | 1 failed | 18 skipped) 52ms
+   × preserves exact denial diagnostics and input bytes at precursor, gate, and cap boundaries 50ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  packages/simulation/src/__tests__/mansion-intimate-roles.test.ts > preserves exact denial diagnostics and input bytes at precursor, gate, and cap boundaries
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+System.Management.Automation.RemoteException
+- Expected
++ Received
+System.Management.Automation.RemoteException
+  {
+    "error": {
+      "code": "WIFE_GATE",
+-     "message": "A Wife needs to be a Concubine with Affection 80 and 2 expert parts.",
++     "message": "A Wife needs to be a Concubine with Affection 80 and 2 expert parts. Retry.",
+    },
+    "success": false,
+  }
+System.Management.Automation.RemoteException
+ ❯ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:61:60
+     59|   s.npcs[1].character.relationshipToPlayer.affection = 79;
+     60|   const underAffection = JSON.stringify(s);
+     61|   expect(command(s, 'SET_ROLE', roleFields(s, 1, 'wife'))).toStrictEqu…
+       |                                                            ^
+     62|   expect(JSON.stringify(s)).toBe(underAffection);
+     63|   s.npcs[1].character.relationshipToPlayer.affection = 80;
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+System.Management.Automation.RemoteException
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  10:47:32
+   Duration  1.54s (transform 946ms, setup 0ms, import 1.19s, tests 52ms, environment 0ms)
+
+Test exit: 1
+Probe result: exact assertion caught the mutation.

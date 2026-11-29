@@ -1,0 +1,52 @@
+UTC start: 2026-11-29T07:45:05.095532+00:00
+HEAD: a47773e4ca7f01e3e61f3f33512e227d4e281361 (temporary standalone mutation on proposed fix)
+Mutation: packages/simulation/src/character-life-command.ts
+Before: runHomeRobberyCheck(next, report.week,
+After: runHomeRobberyCheck({ ...next, city: { ...next.city, society: { ...next.city.society!, order: { ...next.city.society!.order, security: session.city.society!.order.security } } } }, report.week,
+Command: node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-needs-week.test.ts -t "F4 uses stressed closing Security"
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts (16 tests | 1 failed | 15 skipped) 81ms
+   × F4 uses stressed closing Security when crossing the safe Money threshold 79ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > F4 uses stressed closing Security when crossing the safe Money threshold
+AssertionError: expected { levyPercent: +0, …(5) } to strictly equal { levyPercent: +0, …(6) }
+
+- Expected
++ Received
+
+@@ -3,10 +3,6 @@
+    "donationsMilli": 0,
+    "levyDueMilli": 0,
+    "levyPaidMilli": 0,
+    "levyPercent": 0,
+    "moneyAfterMilli": 17500,
+-   "robbery": {
+-     "excessMilli": 1250,
+-     "outcome": "pending",
+-   },
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:208:32
+    206|   const purse = { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, d…
+    207|   expect(safe.report!.purse).toStrictEqual(purse);
+    208|   expect(unsafe.report!.purse).toStrictEqual({ ...purse, robbery: { ou…
+       |                                ^
+    209|   expect(unsafe.next.player.purse.robbery).toStrictEqual({ id: 'home-r…
+    210| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 skipped (16)
+   Start at  14:45:06
+   Duration  1.89s (transform 1.10s, setup 0ms, import 1.41s, tests 81ms, environment 0ms)
+
+
+Exit: 1
+UTC end: 2026-11-29T07:45:07.986196+00:00
+Verified 1 intended failure and restored packages/simulation/src/character-life-command.ts, SHA-256 a0cddcc13e707d62ac63a23269c73e3c6326d6d7676a8e5374c205624d4ef749.
