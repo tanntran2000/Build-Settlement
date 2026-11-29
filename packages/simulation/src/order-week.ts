@@ -37,8 +37,8 @@ export function resolveOrderWeek(s:TileTrialState,fundedTileIds:ReadonlySet<stri
  const crownAuthority=ctx?.playerTraits.includes('crown')?effects.crownAuthority:0;
  facts.lawSecurity+=postCombatSecurity+wardenSecurity;
  facts.lawAuthority+=townHallNegotiationAuthority+playerManagementAuthority+crownAuthority;
- const security=securityTarget(facts); order.security=driftToward(order.security,security,O.drift.security);
- if(stressPenalty)order.security=Math.max(0,order.security-stressPenalty);
+ const security=Math.max(0,securityTarget(facts)-stressPenalty);
+ order.security=driftToward(order.security,security,O.drift.security);
  const crime=crimeTarget(facts,order.security); order.crime=driftToward(order.crime,crime,O.drift.crime);
  const society=s.society!,stocks=s.world.settlements[s.world.activeSettlementId!].inventory;
  const theftMilli:OrderReport['theftMilli']={};
@@ -53,8 +53,8 @@ export function resolveOrderWeek(s:TileTrialState,fundedTileIds:ReadonlySet<stri
  s.goodsStock!.amountMilli=steal('goods',s.goodsStock!.amountMilli);
  society.luxuryStockMilli=steal('luxury',society.luxuryStockMilli);
  facts.lawAuthority+=mansionAuthority?.()??0;
- const authority=authorityTarget(facts,order.security,order.crime); order.authority=driftToward(order.authority,authority,O.drift.authority);
- if(stressPenalty)order.authority=Math.max(0,order.authority-stressPenalty);
+ const authority=Math.max(0,authorityTarget(facts,order.security,order.crime)-stressPenalty);
+ order.authority=driftToward(order.authority,authority,O.drift.authority);
  const tensionAdded=Math.min(100-society.tension,Math.trunc(order.crime/O.tensionDivisor));society.tension+=tensionAdded;
  const satisfactionLost=O.satisfactionLoss.find(entry=>order.crime>=entry.crime)?.loss??0;
  for(const key of classes)society.satisfaction[key]=Math.max(0,society.satisfaction[key]-satisfactionLost);
