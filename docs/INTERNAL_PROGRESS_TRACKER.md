@@ -1,5 +1,29 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## Mansion R2 (staff roles, Comfort, upkeep, room terms) — PR #111 G6 (2026-11-29 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** Mansion PR R2 of 4 is merged; the ruleset stays `tile-society-15` (no save-shape change). R3 waits for the owner.
+
+- **Merge.** PR #111 (`Mansion R2: staff roles, Comfort, upkeep and room terms`) was merged under G5 at 2026-11-28T17:44:38Z (GitHub account `tanntran2000`; the owner reported "Dot đã merg và xanh").
+  - Merge/main commit: `ac47c9cb9957e37a8e0cb2466b54fbf79a8c57fb` (parents `13cf5b1`, `bded79d`).
+  - Accepted head: `bded79d6ccd0e4e97c11d3e98f22370485e827fd`. Base: `13cf5b1` (Mansion R1 #110 merged).
+- **Trees.** The merge tree `1b9a6b1a892f188400379539a1806c31b90dc0d7` is identical to the accepted head tree `1b9a6b1a892f188400379539a1806c31b90dc0d7`. Claude checked this locally.
+- **Main CI.** Quality Gate run [46172103364](https://github.com/tanntran2000/Build-Settlement/actions/runs/46172103364), job 141062597683 (push, checkout at the exact merge SHA), SUCCESS at 2026-11-28T18:02:55Z: 3,554 unit tests (163 files) and 452/452 Chromium smoke (16.2 min); the dependency audit reported 0 vulnerabilities.
+- **Pre-merge, at `bded79d`:**
+  - Claude Tester gates 1–7 exit 0 (154 architecture, 3,554 unit), full smoke 452/452 with `CI=1` on the first run (2026-11-28T16:25Z–17:08Z, smoke 38.9 min, quiet machine).
+  - PR CI: quality-gate run 46169598146 SUCCESS (452 smoke, 19.7 min); claude-review pass.
+  - Astra 6.2 high: round 1 at `a601047` FAIL (4 P2, 2 P3; thread `mcp:22f00934`) → correction 8; round 2 at `bded79d` PASS, 0 findings (thread `mcp:16ddc9f8`).
+  - Builder (Sol 6.2 xhigh, `mcp:c544949a`): Step 0 HOLD → correction 7 (five owner answers); one fix round, each finding RED first; F3 perf HOLD → correction 9 CPU profile (same simulation work on base and head) → correction 10 owner acceptance.
+- **Evidence.** [`docs/verification/mansion-r2-pr111/`](https://github.com/tanntran2000/Build-Settlement/tree/43d8dd602cc953397e2370f7fe95a25d719f77f0/docs/verification/mansion-r2-pr111) on branch `docs/mansion-design`, at `43d8dd6` (177 files, SHA-256 verified from git).
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - Step 0: "Giao R2 Step 0"; "Luôn hiện (Recommended)"; "Giữ giảm Combat (Recommended)"; "Phòng tự tác dụng (Recommended)"; "Gỡ ngay (Recommended)"; "Đo đủ 8 vai trò (Recommended)";
+  - Plan corrections: 8 "Duyệt sửa cả 6"; 9 "Đo nguyên nhân trước"; 10 "Chấp nhận, đi tiếp";
+  - Merge report: "Dot đã merg và xanh".
+- **Disclosed.**
+  - End Week perf: paired runs show +1.46 ms median / +4.98 ms p95 (Normal) against R1; the profile found no avoidable R2 overhead. The owner accepted this shift for R2 only; R-026 stays open, no threshold changed, and later PRs measure against `ac47c9c`.
+  - Calibration: one retune (Accountant upkeep 9,500 → 6,400 bps); values are TRIAL. Furniture prices are still TRIAL placeholders until calibration before R4.
+  - Open playtest risks R-026, R-028, R-031. Smoke runs on Chromium only. 148 large files (CPU profiles, traces, T3 settings backups) stay local, listed by SHA-256 in `builder/LOCAL-ONLY-ARTIFACTS.txt`.
+
 ## Mansion R1 (rooms core, first save upgrade v14 → v15) — PR #110 G6 (2026-11-28 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** Mansion PR R1 of 4 is merged; the ruleset is now `tile-society-15`. R2 waits for the owner.
