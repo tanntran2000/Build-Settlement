@@ -1,4 +1,4 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, levySatisfactionCost, donationGoldMilli, mansionTerms, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, levySatisfactionCost, donationGoldMilli, mansionTerms, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
 import { executeWorldNpcCityCommand, executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
 import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
@@ -64,7 +64,9 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     const opening = wages?.session ?? session;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
-    const mansion: MansionWeekCharge | undefined = terms ? { terms } : undefined;
+    const mansion: MansionWeekCharge | undefined = terms
+      ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+      : undefined;
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
       ? executeWorldNpcCommand(world, raw)
       : type === 'END_WEEK' ? executeWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
@@ -119,7 +121,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         Object.freeze(report.household!.bought); Object.freeze(report.household!.sold);
         Object.freeze(report.household!.released); Object.freeze(report.household!.lotsToRivals);
       } else if (market) report = Object.freeze({ ...report, household: market });
-      if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, mansion) });
+      if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion) });
       const purse = runLevyWeek(next, report.taxMilli + report.goods.revenueMilli + (report.laws?.incomeMilli ?? 0));
       const rosterChanged = householdWeek.leftIds.size > 0 ||
         next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);

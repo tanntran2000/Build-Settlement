@@ -33,6 +33,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
   const craftTiles=s.society.items.workshops?s.tiles.map(t=>({...t,building:t.building?{...t.building}:null})):[];
   const materialPosts=s.tiles.flatMap(tile=>tile.building&&ctx?.postSkills[tile.id]?[{tileId:tile.id,typeId:tile.building.typeId}]:[]);
   const facilities = societyFacilities(s, operatingIds);
+  if (mansion) mansion.tavernOperated = facilities.tavernLevels.length > 0;
   const withCHTaxMilli=scaled(baseTaxMilli,100+10*facilities.countingHouseLevels,100);
   const taxMilli=applyDifficulty(scaled(withCHTaxMilli,10000+taxModifierBps,10000),profile.taxBps);
   const taxDeltaMilli=taxMilli-applyDifficulty(withCHTaxMilli,profile.taxBps);
@@ -128,7 +129,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
     fatalReduction = effects.fatalChanceBps;
     return effects.authority;
   });
-  const order = resolveOrderWeek(s,operatingIds,{before:orderBefore,taxModifierBps,taxDeltaMilli,arrivalsBudgetBefore,arrivalsBudgetAfter},terms,ctx,mansionAuthority);
+  const order = resolveOrderWeek(s,operatingIds,{before:orderBefore,taxModifierBps,taxDeltaMilli,arrivalsBudgetBefore,arrivalsBudgetAfter},terms,ctx,mansionAuthority,mansion?.stressPenalty);
   if(order.tensionAdded>0)societyReport.tensionAfter=s.society.tension;
   if(order.satisfactionLost>0){
     s.happiness=cityHappiness(s.society.satisfaction,societyCounts(s.society),happinessBefore);

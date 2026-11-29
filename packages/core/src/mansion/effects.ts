@@ -5,6 +5,7 @@ import { MANSION_CATALOG, type EffectKind } from './catalog.js';
 import { isMansionStaffRole, mansionLevel, mansionResidentRole, MANSION_STAFF_ROLES, MANSION_TILE_ID, type MansionStaffRole } from './rules.js';
 import type { MansionRoom } from './types.js';
 import type { WorldNpc } from '../world/npc.js';
+import type { MansionNeedsReport } from './needs.js';
 
 const fullBps = 10_000;
 type EffectAmounts = Partial<Record<EffectKind, number>>;
@@ -21,7 +22,7 @@ const roomLevels = new Map(Object.entries(MANSION_CATALOG.roomTypes).map(([id, t
 const staffEffects = new Map(MANSION_STAFF_ROLES.map(role => [role, sumEffects(MANSION_CATALOG.roles[role].effects, 1)]));
 const fitRatio = MANSION_CATALOG.fitMultiplierBps / fullBps;
 
-export interface MansionWeekReport {
+export interface MansionWeekReport extends MansionNeedsReport {
   comfortSupply: number;
   comfortNeed: number;
   upkeepMilli: number;
@@ -51,6 +52,8 @@ interface MansionEffects extends MansionPurseTerms {
   comfortSupply: number;
   fatalChanceBps: number;
   authority: number;
+  playerStressRelief: number;
+  playerArousalRelief: number;
 }
 
 type MansionHousehold = { city: TileTrialState; npcs: readonly WorldNpc[] };
@@ -121,6 +124,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   if (difficultyBps !== fullBps) upkeepFactors.push({ source: 'Difficulty', bps: difficultyBps });
   let roomUpkeepMilli = 0, roomComfort = 0, roomAuthority = 0, roomSafe = 0;
   let chaseSuccessBps = 0, robberyChanceBps = 0, roomFatal = 0;
+  let roomStressRelief = 0, roomArousalRelief = 0;
   let vaultLossCapBps: number | undefined;
   for (const room of city.society.mansion.rooms) {
     const effects = roomLevels.get(room.typeId)![room.level - 1];
@@ -132,6 +136,8 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
     roomAuthority += effects.authority ?? 0;
     roomSafe += effects.safeAmountMilli ?? 0;
     roomFatal += effects.fatalChanceBps ?? 0;
+    roomStressRelief += effects.playerStressRelief ?? 0;
+    roomArousalRelief += effects.playerArousalRelief ?? 0;
     chaseSuccessBps += effects.chaseSuccessBps ?? 0;
     robberyChanceBps += effects.robberyChanceBps ?? 0;
     if (effects.vaultLossCapBps !== undefined)
@@ -168,6 +174,8 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
     return {
       comfortSupply, fatalChanceBps,
       authority: Math.floor(staffValue(staff.accountant, accountant.authority ?? 0, paid)) + (paid ? roomAuthority : 0),
+      playerStressRelief: paid ? roomStressRelief : 0,
+      playerArousalRelief: paid ? roomArousalRelief : 0,
       safeAmount: {
         guard: defense.guardSafe,
         captain: defense.captainSafe,
