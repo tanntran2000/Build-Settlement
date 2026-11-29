@@ -703,3 +703,13 @@ Owner (Tân), verbatim: "Chấp nhận, đi tiếp". Fix round 1 head `eda80e7` 
 
 1. The owner accepts this measured End Week shift for `eda80e7` on the same terms as correction 15: R-026 records the correction 16 paired result with its numbers and stays open; no threshold changes; the isolated `runMansionWeek` ≤ 0.05 ms rule still binds.
 2. R3 proceeds at `eda80e7` (or a later head that changes only evidence): gates 1–7 and `CI=1` full smoke at the exact head on a quiet machine, regular push of `feat/mansion-needs`, no PR.
+
+### Correction 18 (R3 Astra round 2, 2026-11-29)
+
+Owner (Tân), verbatim: "Sửa theo A". Astra round 2 (thread `mcp:ef4f71fd`, `astra-review/astra-round2.md`) failed pushed head `eda80e7` with 0 P0, 0 P1, 1 P2, 0 P3: F1, F2 and F4 are closed; F3 stays open. The Character Life Planning forecast returns the original city when the stress penalty rounds to zero (`packages/ui/src/society-view.ts:159`, whose fallback calls `orderFacts` without law terms), and runs the weekly calculation, law terms included, once the penalty is at least 1. On a save with Curfew enacted, opening stress 45 → 46 shows the Security target 10 → 19 while End Week uses 20 → 19. This is R3's review fix round 2 of 2 under AGENTS.md §4; a further failure is a HOLD for the owner.
+
+1. **F3 — one forecast input set.** The Character Life Planning view computes Security and Authority targets from the same weekly target inputs End Week uses (law terms included), with the closing-week grace test and the correction 12 target offset, at every stress value, zero penalty included. Planning equals the End Week targets for the same imported state. This replaces correction 16 item 3's "stress 40 control unchanged" for saves with active law terms: there the zero-penalty Planning value now shows the true target (for example 20, not 10). The seed-42 no-law control (10 / 0 / 40 at stress 40, 0 / 0 / 30 at stress 100 after grace) and the city-only forecast keep their values.
+2. **Tests.** RED first on `eda80e7` with Astra's Curfew save (opening stress 40, 45, 46 and 100 against End Week dispatched on the same imported state), plus the existing seed-42 and city-only controls, exact values.
+3. **City-only check, report only.** State whether the city-only forecast has the same zero-penalty omission of law terms. Do not change it in R3; the orchestrator logs it in the playtest risk register.
+
+No other product change, no loosened assertion, no catalog, golden or approved-expectation change; any changed expectation is listed with this item. The fix is UI-only; if it changes End Week work, re-run the correction 8 item 3 paired rule and report. Then quiet-machine gates 1–7 and `CI=1` full smoke at the exact head and a regular push.
