@@ -45,6 +45,7 @@ function censusHeadline(report: Readonly<TileTrialReport>): Headline {
 function captainHeadline(report: Readonly<TileTrialReport>): Headline {
   const event = report.crimeEvent?.event;
   const order = report.order;
+  if (report.crimeEvent?.wifeSaved) return ['The Wife saved the Lord', 'Bad'];
   if (event?.kind === 'assassination' && event.outcome === 'wounded') return ['An assassin struck the Lord', 'Bad'];
   if (event?.kind === 'raid') return ['The garrison was attacked', 'Bad'];
   if (order && order.after.crime >= 67) return ['Crime rules the streets', 'Bad'];

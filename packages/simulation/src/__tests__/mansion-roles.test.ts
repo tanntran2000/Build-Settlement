@@ -45,13 +45,14 @@ it('refuses a Hall resident without changing the roster', () => {
   expect(JSON.stringify(s)).toBe(before);
 });
 
-it('checks exact fields, revision, phase and R2 role membership', () => {
+it('checks exact fields, revision, phase and role membership and the Wife gate', () => {
   const s = buy(market(), 'guild', 0);
   const npcId = s.npcs[0].character.id;
   const before = JSON.stringify(s);
   expect(command(s, 'SET_ROLE', { npcId, role: 'maid', extra: 1 })).toStrictEqual(failure('INVALID_COMMAND', 'Unknown Mansion command fields.'));
   expect(command(s, 'SET_ROLE', { npcId, role: 'maid', expectedRevision: -1 })).toStrictEqual(failure('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.'));
-  expect(setRole(s, 0, 'wife')).toStrictEqual(failure('INVALID_COMMAND', 'Choose a Mansion staff role.'));
+  expect(command(s, 'SET_ROLE', { npcId, role: 'unknown-role' })).toStrictEqual(failure('INVALID_COMMAND', 'Choose a Mansion staff role.'));
+  expect(setRole(s, 0, 'wife')).toStrictEqual(failure('WIFE_GATE', 'A Wife needs to be a Concubine with Affection 80 and 2 expert parts.'));
   expect(JSON.stringify(s)).toBe(before);
   const ended = succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next;
   const reportBytes = JSON.stringify(ended);

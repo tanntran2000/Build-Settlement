@@ -205,6 +205,7 @@ export const END_SCREEN_COPY:Record<'rebellion'|'assassination'|'wounds',{title:
 export function crimeReportLine(report:Readonly<TileTrialReport>):string {
  const c=report.crimeEvent,e=c?.event;
  if(!e)return 'A quiet week on the streets.';
+ if(c?.wifeSaved)return `The Wife saved the Lord. ${c.wifeSaved.name} died.`;
  switch(e.kind){
  case 'robbery':
   if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;

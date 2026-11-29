@@ -4,7 +4,7 @@
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
   import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS,
-    type CharacterLifeSessionState, type CharacterView, type MansionStaffRole } from '@haven/core';
+    type CharacterLifeSessionState, type CharacterView, type MansionRole } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
   import RolePicker from './RolePicker.svelte';
@@ -58,7 +58,7 @@
   const rosterButtons: Record<string, HTMLButtonElement> = {};
   let noticeError: { npcId: string; message: string } | null = null;
 
-  function assignRole(npcId: string, role: MansionStaffRole | null): string | null {
+  function assignRole(npcId: string, role: MansionRole | null): string | null {
     const result = executeCharacterLifeCommand(session, { type: 'SET_ROLE', expectedRevision: session.city.revision, npcId, role });
     if (!result.success) return result.error.message;
     onapply(result.next);

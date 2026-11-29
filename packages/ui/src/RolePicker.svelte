@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { isMansionStaffRole, mansionResidentRole, type MansionStaffRole, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { isMansionRole, mansionResidentRole, type MansionRole, type TileTrialState, type WorldNpc } from '@haven/core';
   import { mansionRoleOptions } from './mansion-view.js';
 
   export let city: TileTrialState;
   export let npcs: readonly WorldNpc[];
   export let npc: WorldNpc;
   export let locked: boolean;
-  export let onassign: (role: MansionStaffRole | null) => string | null;
+  export let onassign: (role: MansionRole | null) => string | null;
   let error: string | null = null;
   $: choices = mansionRoleOptions(city, npcs, npc);
   $: selected = mansionResidentRole(npc.household) ?? '';
@@ -14,7 +14,7 @@
 
   function change(select: HTMLSelectElement) {
     const role = select.value || null;
-    if (role !== null && !isMansionStaffRole(role)) return;
+    if (role !== null && !isMansionRole(role)) return;
     error = onassign(role);
     if (error) select.value = selected;
   }

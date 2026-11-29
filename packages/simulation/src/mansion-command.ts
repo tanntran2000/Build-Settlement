@@ -1,6 +1,6 @@
 import {
-  canMoveToMansionRoom, hasWeeklyKeys, isMansionRoomType, isMansionStaffRole, mansionLevel, mansionResidentRole, mansionRoleRefusal,
-  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID,
+  canMoveToMansionRoom, hasWeeklyKeys, isMansionRoomType, isMansionRole, mansionLevel, mansionResidentRole, mansionRoleRefusal,
+  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -10,7 +10,7 @@ export const MANSION_COMMAND_TYPES = ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROO
 export type MansionCommandType = typeof MANSION_COMMAND_TYPES[number];
 export type RoomMoveErrorCode = 'INVALID_COMMAND' | 'SUITE_ROLE_ONLY' | 'MANSION_FULL' | 'ROOM_FULL';
 const moveMessages = {
-  SUITE_ROLE_ONLY: 'This room is closed to moves.',
+  SUITE_ROLE_ONLY: SUITE_MOVE_REFUSAL,
   MANSION_FULL: 'The Mansion has no free bed.',
   ROOM_FULL: 'That room has no free bed.',
 };
@@ -38,15 +38,20 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
     const { city } = next, mansion = city.society!.mansion;
     if (type === 'SET_ROLE') {
       const { npcId, role } = raw;
-      if (typeof npcId !== 'string' || (role !== null && !isMansionStaffRole(role)))
+      if (typeof npcId !== 'string' || (role !== null && !isMansionRole(role)))
         return fail('INVALID_COMMAND', 'Choose a Mansion staff role.');
       const npc = next.npcs.find(row => row.character.id === npcId);
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
       const refusal = mansionRoleRefusal(city, next.npcs, npc, role);
-      if (refusal) return fail(refusal, MANSION_ROLE_REFUSALS[refusal]);
+      if (refusal) return fail(refusal === 'CONCUBINE_SOURCE' ? 'INVALID_COMMAND' : refusal, MANSION_ROLE_REFUSALS[refusal]);
       // A v15 checkpoint can carry an expired role until the next household action.
       for (const { household } of next.npcs) household.role = mansionResidentRole(household);
       npc.household.role = role;
+      if (role === 'wife' && npc.household.status === 'servant') {
+        npc.household.status = 'lifelong';
+        npc.household.contract = null;
+        npc.household.notice = null;
+      }
     } else if (type === 'MOVE_TO_ROOM') {
       const npc = next.npcs.find(row => row.character.id === raw.npcId);
       if (typeof raw.roomId !== 'string' || typeof raw.npcId !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and Mansion room.');

@@ -39,11 +39,13 @@ function chooseName(seed: number, week: number, source: AcquisitionSource, slot:
   }
 }
 
-export function drawAcquisition(seed: number, week: number, city: TileTrialState, npcs: readonly WorldNpc[] = []): AcquisitionState {
+export function drawAcquisition(seed: number, week: number, city: TileTrialState, npcs: readonly WorldNpc[] = [],
+  died?: AcquisitionState['departures'][number]): AcquisitionState {
   const previous = city.society!.acquisition;
   const sources = ACQUISITION_SOURCES.filter(source => acquisitionEnabled(city, source));
-  if (previous.week !== week && !sources.length) return previous.week === 0 ? previous : emptyAcquisition();
+  if (previous.week !== week && !sources.length && !died) return previous.week === 0 ? previous : emptyAcquisition();
   const next = previous.week === week ? structuredClone(previous) : { ...emptyAcquisition(), week };
+  if (died) next.departures.push(died);
   const added = sources.filter(source => !next.stock.some(offer => offer.source === source));
   if (!added.length) return next;
   const used = new Set(npcs.map(npc => npc.character.name));

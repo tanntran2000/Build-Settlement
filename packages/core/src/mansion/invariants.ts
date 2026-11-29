@@ -3,7 +3,7 @@ import type { TileTrialState } from '../trial/types.js';
 import { readDenseArray } from '../world/arrays.js';
 import type { WorldNpc } from '../world/npc.js';
 import { isMansionFurniture, isMansionRoomType, isRoomLevel, isSkillKey, MANSION_CATALOG } from './catalog.js';
-import { isMansionBedForRoom, MANSION_TILE_ID, mansionLevel, roomBeds } from './rules.js';
+import { isMansionBedForRoom, MANSION_TILE_ID, mansionLevel, mansionResidentRole, roomBeds } from './rules.js';
 import type { MansionRole, MansionRoom, MansionRoomTypeId, MansionState, PlayerNeeds } from './types.js';
 
 export function isPlayerNeeds(raw: unknown): raw is PlayerNeeds {
@@ -64,9 +64,10 @@ export function isMansionState(raw: unknown, city: TileTrialState, npcs: readonl
     const used = (occupants.get(room.id) ?? 0) + 1;
     if (used > roomBeds(room)) return false;
     occupants.set(room.id, used);
-    const role = household.role;
     const { suiteRoles } = MANSION_CATALOG.roomTypes[room.typeId];
-    if (suiteRoles !== null && (role === null || !suiteRoles.includes(role))) return false;
+    // An expired servant keeps her bed through the notice and through renewal.
+    if (suiteRoles !== null && (household.role === null ? household.status !== 'servant' : !suiteRoles.includes(household.role))) return false;
+    const role = mansionResidentRole(household);
     if (role !== null) {
       const count = (roles.get(role) ?? 0) + 1, cap = MANSION_CATALOG.roles[role].cap;
       if (cap !== null && count > cap) return false;
