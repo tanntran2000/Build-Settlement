@@ -1,9 +1,9 @@
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import type { CharacterLifeSessionState, MansionWeekReport } from '@haven/core';
+import type { CharacterLifeSessionState, MansionWeekReport, TileTrialReport } from '@haven/core';
 import { runCalibration, type CalibrationPlanContext, type CalibrationRow } from './money-calibration.ts';
 
-const { acquisitionNpc, MANSION_ROOM_TYPES, MANSION_TILE_ID, mansionTerms, npcValueMilli } = await import('@haven/core');
+const { acquisitionNpc, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_ROOM_TYPES, MANSION_TILE_ID, npcValueMilli, stressPenalty } = await import('@haven/core');
 const seeds = [2026, 2027, 2028];
 const difficulties = ['normal', 'easy'] as const;
 const styles = ['good', 'average', 'bad'] as const;
@@ -13,33 +13,51 @@ type MansionRow = CalibrationRow & {
     roomTypes: string[];
     residents: number;
     report: Readonly<MansionWeekReport>;
+    roles: { fucktoy: number; concubine: number; wife: number };
+    penalty: number;
+    order: Pick<NonNullable<TileTrialReport['order']>, 'before' | 'after'>;
   };
 };
 type Cell = Pick<CalibrationRow, 'seed' | 'difficulty' | 'style'>;
 const key = ({ seed, difficulty, style }: Cell) => [seed, difficulty, style].join('/');
 const gold = (s: Readonly<CharacterLifeSessionState>) => s.city.world.settlements[s.city.world.activeSettlementId!].inventory.gold;
 
-function planWeek({ week, style, read, act }: CalibrationPlanContext) {
+function recruit({ read, act }: CalibrationPlanContext, count: number) {
+  act('BUILD', { tileId: 'slum-1', typeId: 'slave-market' });
+  const { city, outside } = read(), market = city.society!.acquisition;
+  const offers = market.stock.filter(offer => offer.source === 'slave-market' && offer.status === 'open').map(offer => ({
+    slot: offer.slot,
+    price: npcValueMilli(acquisitionNpc(outside.seed, market.week, offer.source, offer.slot, offer.nameSalt).npc, offer.source, false),
+  })).sort((a, b) => a.price - b.price || a.slot - b.slot);
+  if (offers.length < count) throw Error('Mansion route needs ' + count + ' open slave-market offers.');
+  for (const { slot } of offers.slice(0, count)) act('BUY_NPC', { source: 'slave-market', slot, homeTileId: MANSION_TILE_ID });
+  act('SET_ENABLED', { tileId: 'slum-1', enabled: false });
+}
+
+function planWeek(context: CalibrationPlanContext) {
+  const { week, style, read, act } = context;
   if (style === 'bad') return;
   const milestone = style === 'good' ? week : week / 2;
   const buildRoom = (typeId: string) => act('BUILD_ROOM', { typeId });
   if (milestone === 8) {
     buildRoom('maids-quarters');
     if (style === 'good') {
-      act('BUILD', { tileId: 'slum-1', typeId: 'slave-market' });
-      const { city, outside } = read(), market = city.society!.acquisition;
-      const offers = market.stock.filter(offer => offer.source === 'slave-market' && offer.status === 'open').map(offer => ({
-        slot: offer.slot,
-        price: npcValueMilli(acquisitionNpc(outside.seed, market.week, offer.source, offer.slot, offer.nameSalt).npc, offer.source, false),
-      })).sort((a, b) => a.price - b.price || a.slot - b.slot);
-      if (offers.length < 2) throw Error('Mansion route needs two open slave-market offers.');
-      for (const { slot } of offers.slice(0, 2)) act('BUY_NPC', { source: 'slave-market', slot, homeTileId: MANSION_TILE_ID });
-      act('SET_ENABLED', { tileId: 'slum-1', enabled: false });
+      recruit(context, 3);
     } else {
       const npc = read().npcs[0];
       const quarters = read().city.society!.mansion.rooms.find(room => room.typeId === 'maids-quarters')!;
       act('MOVE_NPC_HOME', { npcId: npc.character.id, homeTileId: MANSION_TILE_ID, roomId: quarters.id });
+      recruit(context, 1);
     }
+    const npcId = read().npcs.at(-1)!.character.id;
+    const suite = read().city.society!.mansion.rooms.find(room => room.typeId === 'master-suite')!;
+    act('SET_ROLE', { npcId, role: 'fucktoy' });
+    act('MOVE_TO_ROOM', { npcId, roomId: suite.id });
+    if (style === 'average') act('SET_ROLE', { npcId, role: 'concubine' });
+  }
+  if (style === 'good' && week === 20) {
+    const npcId = read().npcs.find(npc => mansionResidentRole(npc.household) === 'fucktoy')!.character.id;
+    act('SET_ROLE', { npcId, role: 'concubine' });
   }
   if (milestone === 14) buildRoom('vault');
   if (milestone === 18) buildRoom('bedroom');
@@ -72,6 +90,12 @@ export function scoreMansionCalibration(rows: readonly MansionRow[]) {
     const everyRoom = run.find(row => MANSION_ROOM_TYPES.every(type => row.mansion.roomTypes.includes(type)))?.week ?? null;
     const comfortWindow = style === 'good' ? run.filter(row => row.week > 12) : window;
     const comfortShort = comfortWindow.filter(row => row.mansion.report.comfortSupply < row.mansion.report.comfortNeed).map(row => row.week);
+    const firstFucktoy = run.find(row => row.mansion.roles.fucktoy > 0)?.week ?? null;
+    const firstConcubine = run.find(row => row.mansion.roles.concubine > 0)?.week ?? null;
+    const threshold = MANSION_CATALOG.stressPenaltyFrom;
+    const stressWeeks = run.filter(row => row.mansion.report.stress.after >= threshold).map(row => row.week);
+    const firstStress40 = stressWeeks[0] ?? null;
+    const maxStress9to40 = run.length === 40 ? Math.max(...run.filter(row => row.week >= 9).map(row => row.mansion.report.stress.after)) : null;
     const within = (value: number | null, lo: number, hi: number) => value !== null && value >= lo && value <= hi;
     const misses: string[] = [];
     if (run.length !== 40 || run.some((row, index) => row.week !== index + 1 || row.failure !== null || row.fallen)) misses.push('complete-route');
@@ -80,6 +104,9 @@ export function scoreMansionCalibration(rows: readonly MansionRow[]) {
       if (difficulty === 'normal' && !within(grossGold, 20, 30)) misses.push('gross-gold');
       if (!within(quarters, 1, 10) || !within(everyRoom, 1, 30)) misses.push('room-deadlines');
       if (comfortShort.length || !comfortWindow.every(row => row.mansion.residents > 0)) misses.push('good-comfort');
+      if (!within(firstFucktoy, 1, 8)) misses.push('fucktoy-deadline');
+      if (!within(firstConcubine, 1, 20)) misses.push('concubine-deadline');
+      if (stressWeeks.some(week => week >= 9)) misses.push('good-stress');
     } else if (style === 'average') {
       if (!within(netGold, difficulty === 'normal' ? -1 : 2, difficulty === 'normal' ? 1 : 4)) misses.push('net-gold');
       if (!within(quarters, 1, 20)) misses.push('room-deadlines');
@@ -87,9 +114,12 @@ export function scoreMansionCalibration(rows: readonly MansionRow[]) {
     } else {
       if (!within(firstUnpaid, difficulty === 'normal' ? 8 : 18, difficulty === 'normal' ? 12 : 22)) misses.push('first-unpaid');
       if (run.some(row => row.mansion.roomTypes.length !== 2)) misses.push('built-bad-rooms');
+      if (run.some(row => Object.values(row.mansion.roles).some(count => count > 0))) misses.push('bad-intimate-roles');
+      if (!within(firstStress40, 12, 20)) misses.push('bad-stress');
     }
     return {
       ...id, closedWeeks: run.length, netGold, grossGold, firstUnpaid, firstZero, quarters, everyRoom, comfortShort,
+      firstFucktoy, firstConcubine, firstStress40, maxStress9to40, stressWeeks,
       firstFailure: run.find(row => row.failure !== null)?.failure ?? null, misses,
     };
   })));
@@ -113,16 +143,24 @@ export function runMansionCalibration() {
     observe(row, state, report) {
       const mansion = report.mansion;
       if (!mansion) throw Error('Missing Mansion report for ' + key(row) + '/W' + row.week + '.');
-      const terms = mansionTerms(state);
-      if (!terms) throw Error('Missing Mansion terms for ' + key(row) + '/W' + row.week + '.');
+      const residents = state.npcs.filter(npc => npc.household.home === MANSION_TILE_ID);
+      const roles = { fucktoy: 0, concubine: 0, wife: 0 };
+      for (const { household } of residents) {
+        const role = mansionResidentRole(household);
+        if (isIntimateMansionRole(role)) roles[role]++;
+      }
+      const { before, after } = report.order!;
       rows.push({ ...row, mansion: {
         roomTypes: state.city.society!.mansion.rooms.map(room => room.typeId),
-        residents: state.npcs.filter(npc => npc.household.home === MANSION_TILE_ID).length,
+        residents: residents.length,
         report: mansion,
+        roles,
+        penalty: stressPenalty(state.player.needs, mansion.stress.before, row.week),
+        order: { before, after },
       } });
     },
   } });
-  return { schemaVersion: 1, rows, commands, ...scoreMansionCalibration(rows) };
+  return { schemaVersion: 2, rows, commands, ...scoreMansionCalibration(rows) };
 }
 
 export function runMansionMoneyPace() {

@@ -1,7 +1,7 @@
 import {
-  canMoveToMansionRoom, mansionLevel, mansionPlanningEffects, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
-  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
-  type TileTrialState, type WorldNpc,
+  canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
+  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
+  type PlayerCharacter, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { formatMilli } from './milli-format.js';
 
@@ -24,6 +24,17 @@ export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc
       reason: refusal ? MANSION_ROLE_REFUSALS[refusal] : '',
     };
   });
+}
+
+export function mansionNeedsView(player: PlayerCharacter, npcs: readonly WorldNpc[], week: number) {
+  const { lust, arousal, graceEndsWeek } = player.needs;
+  let points = 0;
+  for (const { household } of npcs) {
+    if (household.home !== MANSION_TILE_ID) continue;
+    const role = mansionResidentRole(household);
+    if (isIntimateMansionRole(role)) points += MANSION_CATALOG.lustPoints[role];
+  }
+  return { stress: player.character.emotions.stress, lust, arousal, points, requirement: lustRequirement(lust), graceWeeks: Math.max(0, graceEndsWeek - week) };
 }
 
 function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[]) {

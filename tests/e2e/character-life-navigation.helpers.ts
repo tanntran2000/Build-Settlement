@@ -617,17 +617,32 @@ export async function expectReport(
     expect(levy[5] ? milli(levy[5]) : 0).toBe(shortfall);
   } else await expect(purse).toHaveCount(0);
   const mansion = panel.locator('[data-letter="steward"] .letter-rows dt:text-is("Mansion") + dd');
+  const needs = panel.locator('[data-letter="steward"] .letter-rows dt:text-is("Needs") + dd');
   await expect(mansion).toHaveCount(expected.mansion ? 1 : 0);
+  await expect(needs).toHaveCount(expected.mansion ? 1 : 0);
   if (expected.mansion) {
     const value = (await mansion.textContent()) ?? '';
     const parts = /^Comfort ([\d,]+) \/ ([\d,]+) · Upkeep ([\d,.]+) Gold (paid|unpaid) · Authority \+([\d,]+)$/.exec(value);
     if (!parts) throw Error('Invalid Mansion row: ' + value);
+    const needsValue = (await needs.textContent()) ?? '';
+    const number = '(\\d+(?:\\.\\d+)?(?:e[+-]?\\d+)?)';
+    const needsParts = new RegExp(
+      '^Stress ' + number + ' → ' + number + ' · Arousal ' + number + ' → ' + number +
+      ' · Lust ' + number + ' · Points (\\d+) / (\\d+) · Grace (active|ended)$',
+    ).exec(needsValue);
+    if (!needsParts) throw Error('Invalid Needs row: ' + needsValue);
     actual.mansion = {
       comfortSupply: Number(parts[1].replaceAll(',', '')),
       comfortNeed: Number(parts[2].replaceAll(',', '')),
       upkeepMilli: milli(parts[3]),
       upkeepPaid: parts[4] === 'paid',
       authority: Number(parts[5].replaceAll(',', '')),
+      stress: { before: Number(needsParts[1]), after: Number(needsParts[2]) },
+      arousal: { before: Number(needsParts[3]), after: Number(needsParts[4]) },
+      lust: Number(needsParts[5]),
+      lustRequirement: Number(needsParts[7]),
+      lustPoints: Number(needsParts[6]),
+      graceActive: needsParts[8] === 'active',
     };
   }
   const { society, luxuryImportedMilli, trainingGoldMilli, ...baseReport } = expected;

@@ -109,10 +109,12 @@ function letterRows(report: Readonly<TileTrialReport>, id: LetterId): LetterRow[
         value('Household upkeep', `${formatMilli(paidMilli)} Gold paid${unpaid}`, paidMilli || unpaidMilli ? 'loss' : 'muted');
       }
       if (report.mansion) {
-        const { comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority } = report.mansion;
+        const { comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress, arousal, lust, lustPoints, lustRequirement, graceActive } = report.mansion;
         const upkeep = formatMilli(upkeepMilli) + ' Gold ' + (upkeepPaid ? 'paid' : 'unpaid');
         value('Mansion', `Comfort ${comfortSupply} / ${comfortNeed} · Upkeep ${upkeep} · Authority +${authority}`,
           !upkeepPaid || comfortSupply < comfortNeed ? 'loss' : authority ? 'gain' : 'muted');
+        value('Needs', `Stress ${stress.before} → ${stress.after} · Arousal ${arousal.before} → ${arousal.after} · Lust ${lust} · Points ${lustPoints} / ${lustRequirement} · Grace ${graceActive ? 'active' : 'ended'}`,
+          direction(stress.before, stress.after, true));
       }
       const stolen = report.order?.theftMilli.gold;
       if (stolen !== undefined && stolen > 0) value('Gold stolen', signedMilli(-stolen), 'loss');
@@ -210,7 +212,7 @@ export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterVi
     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
     if (item.id === 'steward') {
       candidates.forEach((row, index) => {
-        if (row.label === 'Household upkeep' || row.label === 'Mansion') selected.add(index);
+        if (row.label === 'Household upkeep' || row.label === 'Mansion' || row.label === 'Needs') selected.add(index);
       });
     }
     for (const tone of ['loss', 'gain', 'muted'] as const) {
