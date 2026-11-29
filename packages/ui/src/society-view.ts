@@ -145,13 +145,43 @@ export function outsideReportLines(report:Readonly<TileTrialReport>):string[] {
  ...o.cleared.map(id=>`${id} cleared.`),...o.researchCompleted.map(topic=>`Research completed: ${RESEARCH_LABELS[topic]}.`),...o.hospitalsIdle.map(id=>`${id}: Hospital idle, no Herbs.`)];
 }
 
-import {securityTarget,crimeTarget,authorityTarget,orderBand,type ResearchTopic} from '@haven/core';
+import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty, mansionTerms,
+  donationGoldMilli, levySatisfactionCost, type ResearchTopic, type OrderReport } from '@haven/core';
 import {orderFacts} from '@haven/simulation';
 export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
-export function orderRows(city:TileTrialState,mansionAuthority=0):{label:'Security'|'Crime'|'Authority';value:number;target:number;band:'Low'|'Fair'|'High'}[]{
- const facts=orderFacts(city,new Set(city.tiles.filter(t=>t.building?.enabled).map(t=>t.id))),order=city.society!.order;
- facts.lawAuthority+=mansionAuthority;
- const targets={security:securityTarget(facts),crime:crimeTarget(facts,order.security),authority:authorityTarget(facts,order.security,order.crime)};
+const planningOrderTargets = Symbol('planning Order targets');
+type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] };
+
+export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
+  const { city, player } = session;
+  if (city.phase !== 'planning') return city;
+  const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
+  if (penalty === 0) return city;
+  try {
+    const opening = payNpcWages(session).session;
+    const terms = mansionTerms(opening);
+    if (!terms) return city;
+    const { levyPercent, donatedThisWeekMilli } = player.purse;
+    const donation = donationGoldMilli(donatedThisWeekMilli, city.society!.difficulty);
+    const draft = structuredClone(opening.city);
+    const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),
+      { terms, stressPenalty: penalty });
+    // Keep projected targets on the view copy. Commands and checkpoints use the original city.
+    return report.order ? { ...city, [planningOrderTargets]: report.order.targets } : city;
+  } catch {
+    // Match the other planning forecasts when a week exceeds safe arithmetic.
+    return city;
+  }
+}
+
+export function orderRows(city:PlanningOrderCity,mansionAuthority=0):{label:'Security'|'Crime'|'Authority';value:number;target:number;band:'Low'|'Fair'|'High'}[]{
+ const order=city.society!.order;
+ let targets=city[planningOrderTargets];
+ if(!targets){
+  const facts=orderFacts(city,new Set(city.tiles.filter(t=>t.building?.enabled).map(t=>t.id)));
+  facts.lawAuthority+=mansionAuthority;
+  targets={security:securityTarget(facts),crime:crimeTarget(facts,order.security),authority:authorityTarget(facts,order.security,order.crime)};
+ }
  return (['security','crime','authority'] as const).map(key=>({label:({security:'Security',crime:'Crime',authority:'Authority'} as const)[key],value:order[key],target:targets[key],band:orderBand(order[key])}));
 }
 export const ORDER_GOODS=['gold','food','wheat','wood','iron','stone','wool','cloth','herbs','goods','luxury'] as const;

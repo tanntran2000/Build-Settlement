@@ -124,8 +124,13 @@ export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly W
     } else reserved.add(name);
   }
   const hasSlaveMarket = state.stock.some(offer => offer.source === 'slave-market');
+  let wifeDeath = false;
   for (const departure of state.departures) {
     const { id, name, kind } = departure;
+    if (kind === 'died') {
+      if (wifeDeath) return false;
+      wifeDeath = true;
+    }
     if (occupiedIds.has(id) || reserved.has(name) || (kind === 'sold' && !hasSlaveMarket)) return false;
     occupiedIds.add(id);
     const offer = byId.get(id);

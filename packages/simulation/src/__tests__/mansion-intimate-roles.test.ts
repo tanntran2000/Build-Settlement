@@ -250,3 +250,108 @@ it('does not spend a Wife on a roll that only wounds or avert a lethal wound', (
   expect(result.next.city.society!.crisis.fallCause).toBe('wounds');
   expect(result.next.npcs.map(npc => npc.character.id)).toStrictEqual([s.npcs[0].character.id]);
 });
+
+it('F1 accepts the lifelong offer of a renewed roleless Suite resident', () => {
+  const s = household('concubine');
+  Object.assign(s.npcs[0].household, { room: 'room-1', obedience: 100 });
+  s.npcs[0].character.relationshipToPlayer.affection = 100;
+  s.npcs[0].household.contract!.weeksLeft = 1;
+  const npcId = s.npcs[0].character.id;
+
+  const expired = nextWeek(end(checkpoint(s)).next);
+  const expiredHousehold = expired.npcs[0].household;
+  expect([expiredHousehold.room, expiredHousehold.role, expiredHousehold.notice, expiredHousehold.contract!.weeksLeft])
+    .toStrictEqual(['room-1', null, 'renewal', 0]);
+  const renewed = succeeded(expired, 'ANSWER_NOTICE', { npcId, choice: 'renew' }).next;
+  const renewedHousehold = renewed.npcs[0].household;
+  expect([renewedHousehold.room, renewedHousehold.role, renewedHousehold.notice, renewedHousehold.contract!.weeksLeft])
+    .toStrictEqual(['room-1', null, null, 20]);
+  const offer = checkpoint(nextWeek(end(renewed).next));
+  const offered = offer.npcs[0].household;
+  expect([offered.status, offered.room, offered.role, offered.notice, offered.contract!.weeksLeft])
+    .toStrictEqual(['servant', 'room-1', null, 'lifelong', 19]);
+
+  const before = serializeCharacterLifeSave(offer);
+  const accepted = command(offer, 'ANSWER_NOTICE', { npcId, choice: 'accept' });
+  expect(serializeCharacterLifeSave(offer)).toStrictEqual(before);
+  expect(accepted.success, accepted.success ? '' : JSON.stringify(accepted.error)).toBe(true);
+  if (!accepted.success) throw Error(accepted.error.message);
+  const expected = structuredClone(offer);
+  Object.assign(expected.npcs[0].household, { status: 'lifelong', notice: null, contract: null });
+  expected.city.revision++;
+  expect(accepted).toStrictEqual({ success: true, next: expected });
+  expect(checkpoint(accepted.next)).toStrictEqual(expected);
+
+  const suiteEntry = fail('SUITE_ROLE_ONLY', 'Only a Fucktoy, Concubine or Wife can move into the Master Suite.');
+  const bedroom = succeeded(accepted.next, 'MOVE_TO_ROOM', { npcId, roomId: 'room-3' }).next;
+  expect(command(bedroom, 'MOVE_TO_ROOM', { npcId, roomId: 'room-1' })).toStrictEqual(suiteEntry);
+  const hall = succeeded(accepted.next, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-2' }).next;
+  expect(command(hall, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: 'room-1' })).toStrictEqual(suiteEntry);
+  expect(command(accepted.next, 'SET_ROLE', { npcId, role: 'guard' }))
+    .toStrictEqual(fail('SUITE_ROLE_ONLY', 'Move the resident out of the Master Suite before changing her role.'));
+});
+
+it('F2 rejects two Wife deaths in one acquisition week, including imported identities', () => {
+  const opening = fatalWife(true, 53);
+  const { id, name } = opening.npcs[0].character;
+  const savedWife = nextWeek(end(opening).next);
+  const portable = serializeCharacterLifeSave(savedWife);
+  if (!portable.success) throw Error(portable.error.message);
+  const single = deserializeCharacterLifeSave(portable.text);
+  expect(single).toStrictEqual({ success: true, state: savedWife });
+  expect(checkpoint(savedWife).city.society!.acquisition.departures)
+    .toStrictEqual([{ kind: 'died', id, name }]);
+
+  const invalid = JSON.parse(portable.text);
+  invalid.state.city.society.acquisition.departures.push({ kind: 'died', id: 'another-retainer', name: 'Other Retainer' });
+  const expected = fail('INVALID_SAVE_STATE', 'Checkpoint must contain a valid complete Character Life session in Planning.');
+  expect(deserializeCharacterLifeSave(JSON.stringify(invalid))).toStrictEqual(expected);
+  expect(serializeCharacterLifeSave(invalid.state)).toStrictEqual(expected);
+});
+
+it('F2 retains exact sold and released roster proof through the portable codec', () => {
+  const market = succeeded(town(), 'BUILD', { tileId: 'slum-1', typeId: 'slave-market' }).next;
+  const one = succeeded(market, 'BUY_NPC', { source: 'slave-market', slot: 0, homeTileId: 'estate-1' }).next;
+  const both = succeeded(one, 'BUY_NPC', { source: 'slave-market', slot: 1, homeTileId: 'estate-1' }).next;
+  const [first, second] = both.npcs.map(({ character: { id, name } }) => ({ id, name }));
+  const sold = succeeded(both, 'SELL_NPC', { npcId: first.id }).next;
+  const released = succeeded(sold, 'RELEASE_NPC', { npcId: second.id }).next;
+  expect(checkpoint(released).city.society!.acquisition.departures).toStrictEqual([
+    { kind: 'sold', ...first }, { kind: 'released', ...second },
+  ]);
+});
+
+it('F4 a second fatal close falls normally after the saved Wife is gone', () => {
+  const s = town(310);
+  s.city.society!.order = { security: 0, crime: 100, authority: 50 };
+  s.player.character.health = 53;
+  const { npc, profile } = acquisitionNpc(310, 1, 'guild', 0, 0);
+  npc.character.id = profile.id = 'adopted-retainer';
+  Object.assign(npc.household, { home: 'estate-1', room: 'room-1', role: 'wife', status: 'lifelong', contract: null });
+  s.npcs.push(npc);
+  s.profiles.push(profile);
+
+  const first = end(checkpoint(s));
+  const wife = { id: 'adopted-retainer', name: 'Belva Ironbrook' };
+  expect(first.report!.crimeEvent).toStrictEqual({
+    standingBefore: 50, standingAfter: 50, chancePercent: 52, lordHealthLoss: 0,
+    event: { kind: 'assassination', severity: 'severe', outcome: 'saved' }, wifeSaved: wife,
+  });
+  expect(first.next.player.character.health).toBe(73);
+  const planning = checkpoint(nextWeek(first.next));
+  expect(planning.city.society!.acquisition.departures).toStrictEqual([{ kind: 'died', ...wife }]);
+  expect(planning.npcs).toStrictEqual([]);
+  expect(planning.profiles).toStrictEqual([]);
+
+  const second = end(planning);
+  expect(second.report!.week).toBe(2);
+  expect(second.report!.crimeEvent).toStrictEqual({
+    standingBefore: 50, standingAfter: 50, chancePercent: 50, lordHealthLoss: 0,
+    event: { kind: 'assassination', severity: 'severe', outcome: 'killed' },
+  });
+  expect(second.next.city.society!.crisis.stage).toBe('fallen');
+  expect(second.next.city.society!.crisis.fallCause).toBe('assassination');
+  expect(second.next.npcs).toStrictEqual([]);
+  expect(second.next.profiles).toStrictEqual([]);
+  expect(second.next.city.society!.acquisition).toStrictEqual({ week: 0, stock: [], lots: [], departures: [] });
+});

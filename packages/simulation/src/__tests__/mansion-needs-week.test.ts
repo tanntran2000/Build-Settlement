@@ -4,7 +4,7 @@ import { buildItemWeekContext, stressPenalty, type CharacterLifeSessionState } f
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import { resolveOrderWeek } from '../order-week.js';
 import { executeWorldNpcCityCommand } from '../world-npc.js';
-import { succeeded, town } from './acquisition-fixture.js';
+import { populate, stock, succeeded, town } from './acquisition-fixture.js';
 
 const end = (s: CharacterLifeSessionState) => succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week });
 
@@ -116,4 +116,95 @@ it.each([[true, 2, 18], [true, 1, 19], [false, 2, 19]])('counts Tavern relief on
   const staffed = succeeded(planned, 'SET_WORKERS', { tileId: 'service-1', workers }).next;
   const ready = enabled ? staffed : succeeded(staffed, 'SET_ENABLED', { tileId: 'service-1', enabled }).next;
   expect(end(ready).report!.mansion?.stress).toStrictEqual({ before: 20, after });
+});
+
+function staffedTavern(s: CharacterLifeSessionState, tileId = 'service-1') {
+  const built = succeeded(s, 'BUILD', { tileId, typeId: 'tavern' }).next;
+  return succeeded(built, 'SET_WORKERS', { tileId, workers: 2 }).next;
+}
+
+it('F4 denies Tavern relief when full staffing has no funded upkeep', () => {
+  const s = town();
+  Object.assign(stock(s), { wood: 100_000, iron: 10_000 });
+  const hospital = succeeded(s, 'BUILD', { tileId: 'service-1', typeId: 'hospital' }).next;
+  const upgraded = succeeded(hospital, 'UPGRADE', { tileId: 'service-1' }).next;
+  const ready = staffedTavern(upgraded, 'service-2');
+  stock(ready).gold = 0;
+  const { society, world } = ready.city;
+  const { cohorts } = world.settlements[world.activeSettlementId!];
+  const graduates = { common: 0, elite: 0 };
+  Object.assign(society!.classes, { free: 20, makers: { ...graduates }, luminaries: { ...graduates }, merchants: { ...graduates } });
+  cohorts.find(cohort => cohort.id === 'weekly_middle')!.count = 20;
+  society!.order.authority = 0;
+  for (const id of ['field-1', 'plain-1']) ready.city.tiles.find(tile => tile.id === id)!.building!.workers = 0;
+  expect(ready.city.tiles.find(tile => tile.id === 'service-2')!.building)
+    .toStrictEqual({ typeId: 'tavern', enabled: true, level: 1, workers: 2 });
+
+  const result = end(ready);
+  expect(result.report!.activities.filter(activity => activity.startsWith('service-2:')))
+    .toStrictEqual(['service-2: Tavern idle; upkeep unfunded.']);
+  expect(result.report!.mansion).toStrictEqual({
+    comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: false, authority: 0,
+    stress: { before: 20, after: 20 }, arousal: { before: 0, after: 0 },
+    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,
+  });
+});
+
+it.each([[79,11], [80,10]] as const)('F4 combines funded Tavern relief with the active Concubine affection boundary %i', (affection, stressAfter) => {
+  const s = staffedTavern(town());
+  populate(s, ['estate-1']);
+  s.npcs[0].household.role = 'concubine';
+  s.npcs[0].character.relationshipToPlayer.affection = affection;
+  const result = end(s);
+  expect(result.next.npcs[0].character.relationshipToPlayer.affection).toBe(affection);
+  expect(result.report!.mansion).toStrictEqual({
+    comfortSupply: 0, comfortNeed: 1, upkeepMilli: 9000, upkeepPaid: true, authority: 1,
+    stress: { before: 20, after: stressAfter }, arousal: { before: 0, after: 0 },
+    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true,
+  });
+});
+
+it('F4 derives all qualifying intimate roles from the closing roster after a pending departure', () => {
+  const s = staffedTavern(town());
+  const roles = ['concubine', 'concubine', 'wife', 'concubine'] as const;
+  populate(s, roles.map(() => 'estate-1'));
+  s.player.character.emotions.stress = 60;
+  for (const [i, role] of roles.entries()) {
+    s.npcs[i].household.role = role;
+    s.npcs[i].character.relationshipToPlayer.affection = 80;
+  }
+  const pending = s.npcs[3];
+  pending.household.notice = 'renewal';
+  const encoded = serializeCharacterLifeSave(s);
+  if (!encoded.success) throw Error(encoded.error.message);
+  const loaded = deserializeCharacterLifeSave(encoded.text);
+  if (!loaded.success) throw Error(loaded.error.message);
+  expect(loaded.state.npcs[3].household.contract!.weeksLeft).toBe(20);
+  const result = end(loaded.state);
+  expect(result.next.npcs.map(npc => ({ id: npc.character.id, role: npc.household.role }))).toStrictEqual(
+    s.npcs.slice(0, 3).map(npc => ({ id: npc.character.id, role: npc.household.role })),
+  );
+  expect(result.report!.household!.left).toStrictEqual([pending.character.name]);
+  expect(result.report!.mansion).toStrictEqual({
+    comfortSupply: 0, comfortNeed: 4, upkeepMilli: 9000, upkeepPaid: true, authority: 2,
+    stress: { before: 60, after: 37 }, arousal: { before: 0, after: 0 },
+    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true,
+  });
+});
+
+it('F4 uses stressed closing Security when crossing the safe Money threshold', () => {
+  const s = town(40);
+  s.city.society!.order.security = 10;
+  s.player.needs.graceEndsWeek = 1;
+  s.player.purse.moneyMilli = 17_500;
+  s.player.character.emotions.stress = 40;
+  const safe = end(s);
+  s.player.character.emotions.stress = 100;
+  const unsafe = end(s);
+  expect(safe.report!.order!.targets).toStrictEqual({ security: 10, crime: 5, authority: 37 });
+  expect(unsafe.report!.order!.targets).toStrictEqual({ security: 0, crime: 8, authority: 25 });
+  const purse = { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 17_500 };
+  expect(safe.report!.purse).toStrictEqual(purse);
+  expect(unsafe.report!.purse).toStrictEqual({ ...purse, robbery: { outcome: 'pending', excessMilli: 1250 } });
+  expect(unsafe.next.player.purse.robbery).toStrictEqual({ id: 'home-robbery-w1', week: 1, excessMilli: 1250 });
 });

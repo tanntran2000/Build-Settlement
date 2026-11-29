@@ -63,3 +63,20 @@ for (const width of [1280, 1600]) {
     await expect(needs.locator('dd')).toHaveText(['20', '0', '0', '2 / 1']);
   });
 }
+
+for (const [stress, graceEndsWeek, security, authority] of [
+  [40, 1, 10, 40], [100, 2, 10, 40], [100, 1, 0, 30],
+] as const) {
+  test('F3 Planning Order targets with stress ' + stress + ' and grace ending W' + graceEndsWeek, async ({ page }) => {
+    const state = makeLife(42);
+    state.player.character.emotions.stress = stress;
+    state.player.needs.graceEndsWeek = graceEndsWeek;
+    await page.goto('/');
+    await importLife(page, state);
+    await page.locator('#life-nav-information').click();
+    const info = page.getByRole('dialog', { name: 'Information', exact: true });
+    await expect(info.getByTestId('trial-order-security')).toHaveText('Security 30 → ' + security + ' · Low');
+    await expect(info.getByTestId('trial-order-crime')).toHaveText('Crime 10 → 0 · Low');
+    await expect(info.getByTestId('trial-order-authority')).toHaveText('Authority 50 → ' + authority + ' · Fair');
+  });
+}

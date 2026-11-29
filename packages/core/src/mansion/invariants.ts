@@ -65,8 +65,10 @@ export function isMansionState(raw: unknown, city: TileTrialState, npcs: readonl
     if (used > roomBeds(room)) return false;
     occupants.set(room.id, used);
     const { suiteRoles } = MANSION_CATALOG.roomTypes[room.typeId];
-    // An expired servant keeps her bed through the notice and through renewal.
-    if (suiteRoles !== null && (household.role === null ? household.status !== 'servant' : !suiteRoles.includes(household.role))) return false;
+    // A roleless incumbent keeps her bed through renewal and lifelong acceptance.
+    if (suiteRoles !== null && (household.role === null
+      ? household.status !== 'servant' && household.status !== 'lifelong'
+      : !suiteRoles.includes(household.role))) return false;
     const role = mansionResidentRole(household);
     if (role !== null) {
       const count = (roles.get(role) ?? 0) + 1, cap = MANSION_CATALOG.roles[role].cap;
