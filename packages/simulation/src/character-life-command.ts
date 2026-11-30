@@ -38,7 +38,8 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executePurseCommand(session, type as PurseCommandType, raw);
   }
-  if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType)) {
+  if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType) &&
+      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
     if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeMansionCommand(session, type as MansionCommandType, raw);
   }

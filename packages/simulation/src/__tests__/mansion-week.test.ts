@@ -44,7 +44,7 @@ function household(...roles: (MansionRole | null)[]) {
 const end = (s: CharacterLifeSessionState) => succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week });
 const mansion = (s: CharacterLifeSessionState) => s.city.society!.mansion;
 const report = (comfortSupply: number, comfortNeed: number, upkeepMilli: number, upkeepPaid: boolean, authority = 0) =>
-  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true });
+  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] });
 
 function addRoom(s: CharacterLifeSessionState, typeId: string, level: 1 | 2 | 3) {
   const room = { id: 'room-' + mansion(s).nextRoomSeq++, typeId, level, furniture: [] };

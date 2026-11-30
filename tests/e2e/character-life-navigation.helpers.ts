@@ -631,6 +631,7 @@ export async function expectReport(
       ' · Lust ' + number + ' · Points (\\d+) / (\\d+) · Grace (active|ended)$',
     ).exec(needsValue);
     if (!needsParts) throw Error('Invalid Needs row: ' + needsValue);
+    expect(expected.mansion!.training).toEqual([]);
     actual.mansion = {
       comfortSupply: Number(parts[1].replaceAll(',', '')),
       comfortNeed: Number(parts[2].replaceAll(',', '')),
@@ -643,6 +644,7 @@ export async function expectReport(
       lustRequirement: Number(needsParts[7]),
       lustPoints: Number(needsParts[6]),
       graceActive: needsParts[8] === 'active',
+      training: [],
     };
   }
   const { society, luxuryImportedMilli, trainingGoldMilli, ...baseReport } = expected;

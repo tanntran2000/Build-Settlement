@@ -1,5 +1,5 @@
 import {
-  hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+  roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -68,6 +68,7 @@ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; openin
     contract.weeksLeft = Math.max(0, contract.weeksLeft - 1);
     if (contract.weeksLeft === 0) {
       household.role = mansionResidentRole(household);
+      household.training = null;
       if (contract.unpaidWeeks >= rules.unpaidRefusalWeeks || contract.stressHits >= rules.stressRefusalHits) {
         leftIds.add(character.id);
         report.left.push(character.name);
@@ -113,6 +114,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
   try {
     const next = structuredClone(session), household = next.npcs[index].household;
     household.role = mansionResidentRole(household);
+    if (roleContractEnded(household)) household.training = null;
     household.notice = null;
     if (raw.choice === 'renew') {
       const step = rules.renewalWageStepMilli;

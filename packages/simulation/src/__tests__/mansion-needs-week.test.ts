@@ -15,13 +15,13 @@ it('closes the last grace week with relief and the first unprotected week with p
   expect(early.report!.mansion).toStrictEqual({
     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0,
     stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 },
-    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,
+    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [],
   });
   const later = end(succeeded(early.next, 'NEXT_WEEK').next);
   expect(later.report!.mansion).toStrictEqual({
     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0,
     stress: { before: 19, after: 23 }, arousal: { before: 0, after: 35 },
-    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: false,
+    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: false, training: [],
   });
   expect(later.next.player.character.emotions.stress).toBe(23);
   expect(later.next.player.needs).toStrictEqual({ lust: 0, arousal: 35, graceEndsWeek: 2, trainingSkill: null });
@@ -146,7 +146,7 @@ it('F4 denies Tavern relief when full staffing has no funded upkeep', () => {
   expect(result.report!.mansion).toStrictEqual({
     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: false, authority: 0,
     stress: { before: 20, after: 20 }, arousal: { before: 0, after: 0 },
-    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,
+    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [],
   });
 });
 
@@ -160,7 +160,7 @@ it.each([[79,11], [80,10]] as const)('F4 combines funded Tavern relief with the 
   expect(result.report!.mansion).toStrictEqual({
     comfortSupply: 0, comfortNeed: 1, upkeepMilli: 9000, upkeepPaid: true, authority: 1,
     stress: { before: 20, after: stressAfter }, arousal: { before: 0, after: 0 },
-    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true,
+    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true, training: [],
   });
 });
 
@@ -188,7 +188,7 @@ it('F4 derives all qualifying intimate roles from the closing roster after a pen
   expect(result.report!.mansion).toStrictEqual({
     comfortSupply: 0, comfortNeed: 4, upkeepMilli: 9000, upkeepPaid: true, authority: 2,
     stress: { before: 60, after: 37 }, arousal: { before: 0, after: 0 },
-    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true,
+    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true, training: [],
   });
 });
 

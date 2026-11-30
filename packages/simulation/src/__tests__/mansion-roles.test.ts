@@ -81,6 +81,9 @@ it.each([
 
 it('leaves the role and training with neither room nor NPC slot when moving to the Hall', () => {
   const s = buy(buy(market(), 'guild', 0), 'guild', 1);
+  s.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = 2;
+  const mansion = s.city.society!.mansion;
+  mansion.rooms.push({ id: 'room-' + mansion.nextRoomSeq++, typeId: 'training-yard', level: 1, furniture: [] });
   const npc = s.npcs[0];
   Object.assign(npc.household, { role: 'accountant', training: 'management' });
   const next = succeeded(s, 'MOVE_NPC_HOME', { npcId: npc.character.id, homeTileId: 'estate-2' }).next;

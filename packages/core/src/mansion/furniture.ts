@@ -1,5 +1,5 @@
 import { MANSION_CATALOG, type EffectKind } from './catalog.js';
-import { isIntimateMansionRole, isMansionBedForRoom, mansionResidentRole, roomBeds, roomOccupancy } from './rules.js';
+import { npcTrainingSkill, isIntimateMansionRole, isMansionBedForRoom, mansionResidentRole, roomBeds, roomOccupancy } from './rules.js';
 import type { MansionRoom, SkillKey } from './types.js';
 import type { WorldNpc } from '../world/npc.js';
 import { P7A_TRIAL, type NpcLife, type SexPart } from '../world/npc-life.js';
@@ -63,7 +63,7 @@ export function compileFurniture(rooms: readonly MansionRoom[]): RoomFurniture[]
 export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNpc): FurnitureAmounts {
   const total: FurnitureAmounts = {}, role = mansionResidentRole(npc.household);
   for (const row of compiled) {
-    if (npc.household.room !== row.room.id && !(row.trainees && npc.household.training !== null)
+    if (npc.household.room !== row.room.id && !(row.trainees && npcTrainingSkill(npc) !== null)
       && !(row.intimate && isIntimateMansionRole(role)) && !(role && row.roles.includes(role))) continue;
     for (const [key, value] of Object.entries(row.amounts)) {
       const kind = key as EffectKind;

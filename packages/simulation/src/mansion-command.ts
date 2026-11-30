@@ -1,13 +1,13 @@
 import {
   canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
-  furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
+  isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
 
-export const MANSION_COMMAND_TYPES = ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'] as const;
+export const MANSION_COMMAND_TYPES = ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE', 'SET_TRAINING'] as const;
 export type MansionCommandType = typeof MANSION_COMMAND_TYPES[number];
 export type RoomMoveErrorCode = 'INVALID_COMMAND' | 'SUITE_ROLE_ONLY' | 'MANSION_FULL' | 'ROOM_FULL';
 const moveMessages = {
@@ -22,6 +22,7 @@ export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc,
   if (!room) return { code: 'INVALID_COMMAND', message: 'Select a Mansion room.' };
   const code = canMoveToMansionRoom(state.city, state.npcs, npc, room);
   if (code) return { code, message: moveMessages[code] };
+  if (npc.household.home !== MANSION_TILE_ID) npc.household.training = null;
   npc.household.home = MANSION_TILE_ID;
   npc.household.room = room.id;
   npc.postTileId = null;
@@ -29,7 +30,7 @@ export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc,
 }
 
 const fields = { BUILD_ROOM: ['typeId'], UPGRADE_ROOM: ['roomId'], MOVE_TO_ROOM: ['npcId', 'roomId'], SET_ROLE: ['npcId', 'role'],
-  BUY_FURNITURE: ['roomId', 'furnitureId'], MOVE_FURNITURE: ['fromRoomId', 'furnitureId', 'toRoomId'], SELL_FURNITURE: ['roomId', 'furnitureId'] };
+  BUY_FURNITURE: ['roomId', 'furnitureId'], MOVE_FURNITURE: ['fromRoomId', 'furnitureId', 'toRoomId'], SELL_FURNITURE: ['roomId', 'furnitureId'], SET_TRAINING: ['npcId', 'skill'] };
 
 export function executeMansionCommand(state: CharacterLifeSessionState, type: MansionCommandType, raw: unknown): CharacterLifeCommandResult {
   if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown Mansion command fields.');
@@ -38,7 +39,16 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
   try {
     const next = structuredClone(state);
     const { city } = next, mansion = city.society!.mansion;
-    if (type === 'BUY_FURNITURE' || type === 'MOVE_FURNITURE' || type === 'SELL_FURNITURE') {
+    if (type === 'SET_TRAINING') {
+      const { npcId, skill } = raw;
+      if (typeof npcId !== 'string' || (skill !== null && !isSkillKey(skill))) return fail('INVALID_COMMAND', 'Choose a known trainee and skill.');
+      const npc = npcId === 'player' ? null : next.npcs.find(row => row.character.id === npcId);
+      if (npc === undefined) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+      const code = trainingRefusal(city, next.npcs, next.player.needs.trainingSkill, npc, skill);
+      if (code) return fail(code, TRAINING_REFUSALS[code]);
+      if (npc) npc.household.training = skill;
+      else next.player.needs.trainingSkill = skill;
+    } else if (type === 'BUY_FURNITURE' || type === 'MOVE_FURNITURE' || type === 'SELL_FURNITURE') {
       const { furnitureId } = raw;
       const source = mansion.rooms.find(row => row.id === (type === 'MOVE_FURNITURE' ? raw.fromRoomId : raw.roomId));
       if (!source || !isMansionFurniture(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);

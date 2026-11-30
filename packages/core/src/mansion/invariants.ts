@@ -3,7 +3,7 @@ import type { TileTrialState } from '../trial/types.js';
 import { readDenseArray } from '../world/arrays.js';
 import type { WorldNpc } from '../world/npc.js';
 import { isMansionFurniture, isMansionRoomType, isRoomLevel, isSkillKey, MANSION_CATALOG } from './catalog.js';
-import { isMansionBedForRoom, MANSION_TILE_ID, mansionLevel, mansionResidentRole, roomBeds } from './rules.js';
+import { isMansionBedForRoom, MANSION_TILE_ID, mansionLevel, mansionResidentRole, roomBeds, validTrainingCount } from './rules.js';
 import type { MansionRole, MansionRoom, MansionRoomTypeId, MansionState, PlayerNeeds } from './types.js';
 
 export function isPlayerNeeds(raw: unknown): raw is PlayerNeeds {
@@ -76,5 +76,5 @@ export function isMansionState(raw: unknown, city: TileTrialState, npcs: readonl
       roles.set(role, count);
     }
   }
-  return true;
+  return validTrainingCount(city, npcs);
 }

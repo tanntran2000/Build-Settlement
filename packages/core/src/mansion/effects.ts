@@ -2,9 +2,10 @@ import { npcBeds, trialBuilding } from '../trial/catalog.js';
 import { applyDifficulty, difficultyProfile } from '../trial/difficulty.js';
 import type { TileTrialState } from '../trial/types.js';
 import { MANSION_CATALOG, type EffectKind } from './catalog.js';
-import { mansionLevel, mansionResidentRole, MANSION_TILE_ID } from './rules.js';
+import { mansionLevel, mansionResidentRole, trainingYard, MANSION_TILE_ID } from './rules.js';
 import { MANSION_ROLES, type MansionRole, type MansionRoom } from './types.js';
 import type { WorldNpc } from '../world/npc.js';
+import type { SkillKey } from './types.js';
 import type { MansionNeedsReport } from './needs.js';
 import { compileFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
 
@@ -23,6 +24,7 @@ const roomLevels = new Map(Object.entries(MANSION_CATALOG.roomTypes).map(([id, t
 const roleEffects = new Map(MANSION_ROLES.map(role => [role, sumEffects(MANSION_CATALOG.roles[role].effects, 1)]));
 
 export interface MansionWeekReport extends MansionNeedsReport {
+  training: { id: string; skill: SkillKey; gain: number }[];
   comfortSupply: number;
   comfortNeed: number;
   upkeepMilli: number;
@@ -32,6 +34,7 @@ export interface MansionWeekReport extends MansionNeedsReport {
 
 export interface MansionTerms {
   furniture: readonly RoomFurniture[];
+  trainingRoom?: MansionRoom;
   comfortNeed: number;
   plain: MansionEffects;
   paid: MansionEffects;
@@ -216,7 +219,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   return {
     comfortNeed, plain, paid, buildingUpkeepMilli, roomUpkeepMilli, upkeepFactors,
     upkeepMilli: upkeepWithFactors(buildingUpkeepMilli + roomUpkeepMilli, upkeepFactors.map(factor => factor.bps)),
-    effectsByRoom, intimateNpcEffects, wife, furniture,
+    effectsByRoom, intimateNpcEffects, wife, furniture, trainingRoom: trainingYard(city),
   };
 }
 
