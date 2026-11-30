@@ -7,7 +7,8 @@ import { MANSION_ROLES, type MansionRole, type MansionRoom } from './types.js';
 import type { WorldNpc } from '../world/npc.js';
 import type { SkillKey } from './types.js';
 import type { MansionNeedsReport } from './needs.js';
-import { compileFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
+import { compileFurniture, compileNpcFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
+import { REQUIRED_SKILLS } from '../domain/gamestate.js';
 
 const fullBps = 10_000;
 type EffectAmounts = Partial<Record<EffectKind, number>>;
@@ -34,6 +35,8 @@ export interface MansionWeekReport extends MansionNeedsReport {
 
 export interface MansionTerms {
   furniture: readonly RoomFurniture[];
+  npcFurniture: ReturnType<typeof compileNpcFurniture>;
+  playerFurnitureSkills: readonly number[];
   trainingRoom?: MansionRoom;
   comfortNeed: number;
   plain: MansionEffects;
@@ -124,6 +127,9 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   const intimateNpcEffects = { obedience: 0, fear: 0, resentment: 0 };
   let vaultLossCapBps: number | undefined;
   const furniture = compileFurniture(city.society.mansion.rooms);
+  const npcFurniture = compileNpcFurniture(furniture, npcs);
+  const playerFurnitureSkills = REQUIRED_SKILLS.map(skill => furnitureDelta(furniture.reduce((sum, row) =>
+    sum + (row.trainees ? row.amounts[`skillGrowth:${skill}`] ?? 0n : 0n), 0n)));
   let furnitureRegen = 0;
   for (const row of furniture) {
     roomComfort += furnitureDelta(row.amounts.comfort);
@@ -219,7 +225,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   return {
     comfortNeed, plain, paid, buildingUpkeepMilli, roomUpkeepMilli, upkeepFactors,
     upkeepMilli: upkeepWithFactors(buildingUpkeepMilli + roomUpkeepMilli, upkeepFactors.map(factor => factor.bps)),
-    effectsByRoom, intimateNpcEffects, wife, furniture, trainingRoom: trainingYard(city),
+    effectsByRoom, intimateNpcEffects, wife, furniture, npcFurniture, playerFurnitureSkills, trainingRoom: trainingYard(city),
   };
 }
 

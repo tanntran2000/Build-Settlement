@@ -1,10 +1,14 @@
 import { MANSION_CATALOG, type EffectKind } from './catalog.js';
-import { npcTrainingSkill, isIntimateMansionRole, isMansionBedForRoom, mansionResidentRole, roomBeds, roomOccupancy } from './rules.js';
-import type { MansionRoom, SkillKey } from './types.js';
+import { npcTrainingSkill, isIntimateMansionRole, isMansionBedForRoom, mansionResidentRole, MANSION_TILE_ID, roomBeds, roomOccupancy } from './rules.js';
+import type { MansionRoom } from './types.js';
 import type { WorldNpc } from '../world/npc.js';
 import { P7A_TRIAL, type NpcLife, type SexPart } from '../world/npc-life.js';
 
 const scale = 10000n;
+const statKinds = ['npcStress','npcMind','npcObedience','npcJoy','npcHope','npcShame','nutrition',
+  'skillGrowth:management','skillGrowth:technical','skillGrowth:medical','skillGrowth:combat','skillGrowth:negotiation','sexExpGrowth'] as const;
+export type FurnitureDeltas = readonly number[];
+const deltas = (amounts: FurnitureAmounts): FurnitureDeltas => statKinds.map(kind => furnitureDelta(amounts[kind]));
 export type FurnitureAmounts = Partial<Record<EffectKind, bigint>>;
 export interface RoomFurniture {
   room: MansionRoom;
@@ -79,6 +83,53 @@ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNp
   return total;
 }
 
+// Dispatch-local plan: shared room/recipient sums and hobby variants never enter a save.
+export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: readonly WorldNpc[]) {
+  const byRoom = new Map(compiled.map(row => [row.room.id, row]));
+  const groups = new Map<string, { rows: readonly RoomFurniture[]; key: string }>();
+  const combinations = new Map<string, { amounts: FurnitureAmounts; hobbies: Map<string, number>; variants: Map<number, FurnitureDeltas> }>();
+  const lookup = (npc: WorldNpc, training = npcTrainingSkill(npc) !== null): FurnitureDeltas => {
+    const role = mansionResidentRole(npc.household), groupKey = (role ?? '') + '/' + Number(training);
+    let group = groups.get(groupKey);
+    if (!group) {
+      const rows = compiled.filter(row => (row.trainees && training) || (row.intimate && isIntimateMansionRole(role)) || (role !== null && row.roles.includes(role)));
+      group = { rows, key: rows.map(row => row.room.id).join('/') };
+      groups.set(groupKey, group);
+    }
+    const common = group.rows;
+    const key = (npc.household.room ?? '') + '/' + group.key;
+    let combination = combinations.get(key);
+    if (!combination) {
+      const own = npc.household.room === null ? undefined : byRoom.get(npc.household.room);
+      const rows = own && !common.includes(own) ? [own, ...common] : common;
+      const amounts: FurnitureAmounts = {}, hobbies = new Map<string, number>();
+      for (const row of rows) {
+        for (const kind of statKinds) if (row.amounts[kind]) amounts[kind] = (amounts[kind] ?? 0n) + row.amounts[kind]!;
+        for (const [hobby, count] of row.hobbies) hobbies.set(hobby, (hobbies.get(hobby) ?? 0) + count);
+      }
+      combination = { amounts, hobbies, variants: new Map() };
+      combinations.set(key, combination);
+    }
+    const matches = npc.life.hobbies.reduce((sum, hobby) => sum + (combination!.hobbies.get(hobby) ?? 0), 0);
+    let result = combination.variants.get(matches);
+    if (!result) {
+      const bonus = BigInt(matches);
+      result = deltas({ ...combination.amounts,
+        npcJoy: (combination.amounts.npcJoy ?? 0n) + bonus * BigInt(MANSION_CATALOG.calibration.hobbyJoy) * scale,
+        npcStress: (combination.amounts.npcStress ?? 0n) - bonus * BigInt(MANSION_CATALOG.calibration.hobbyStressRelief) * scale });
+      combination.variants.set(matches, result);
+    }
+    return result;
+  };
+  for (const npc of npcs) {
+    if (npc.household.home !== MANSION_TILE_ID && npcTrainingSkill(npc) === null) continue;
+    lookup(npc);
+    // Expiry can clear training without changing a role; keep that closing variant ready.
+    if (npcTrainingSkill(npc) !== null) lookup(npc, false);
+  }
+  return (npc: WorldNpc) => lookup(npc);
+}
+
 const parts: readonly SexPart[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
 const tiers = ['novice', 'professional', 'expert'] as const;
 export function growFurnitureSexExp(life: NpcLife, gain: number): void {
@@ -95,14 +146,21 @@ export function growFurnitureSexExp(life: NpcLife, gain: number): void {
 }
 export const clampFurnitureStat = (value: number) => Math.min(100, Math.max(0, value));
 export function applyNpcFurniture(npc: WorldNpc, amounts: FurnitureAmounts): void {
-  const add = (value: number, kind: EffectKind) => clampFurnitureStat(value + furnitureDelta(amounts[kind]));
-  npc.life.stress = add(npc.life.stress, 'npcStress');
-  npc.life.mind = add(npc.life.mind, 'npcMind');
-  npc.household.obedience = add(npc.household.obedience, 'npcObedience');
-  for (const [key, kind] of [['joy', 'npcJoy'], ['hope', 'npcHope'], ['shame', 'npcShame']] as const)
-    npc.character.emotions[key] = add(npc.character.emotions[key], kind);
-  npc.character.needs.nutrition = add(npc.character.needs.nutrition, 'nutrition');
-  for (const key of Object.keys(npc.character.skills) as SkillKey[])
-    npc.character.skills[key] = add(npc.character.skills[key], `skillGrowth:${key}`);
-  growFurnitureSexExp(npc.life, furnitureDelta(amounts.sexExpGrowth));
+  applyNpcFurnitureDeltas(npc, deltas(amounts));
+}
+export function applyNpcFurnitureDeltas(npc: WorldNpc, values: FurnitureDeltas): void {
+  npc.life.stress = clampFurnitureStat(npc.life.stress + values[0]);
+  npc.life.mind = clampFurnitureStat(npc.life.mind + values[1]);
+  npc.household.obedience = clampFurnitureStat(npc.household.obedience + values[2]);
+  npc.character.emotions.joy = clampFurnitureStat(npc.character.emotions.joy + values[3]);
+  npc.character.emotions.hope = clampFurnitureStat(npc.character.emotions.hope + values[4]);
+  npc.character.emotions.shame = clampFurnitureStat(npc.character.emotions.shame + values[5]);
+  npc.character.needs.nutrition = clampFurnitureStat(npc.character.needs.nutrition + values[6]);
+  const skills = npc.character.skills;
+  skills.management = clampFurnitureStat(skills.management + values[7]);
+  skills.technical = clampFurnitureStat(skills.technical + values[8]);
+  skills.medical = clampFurnitureStat(skills.medical + values[9]);
+  skills.combat = clampFurnitureStat(skills.combat + values[10]);
+  skills.negotiation = clampFurnitureStat(skills.negotiation + values[11]);
+  growFurnitureSexExp(npc.life, values[12]);
 }

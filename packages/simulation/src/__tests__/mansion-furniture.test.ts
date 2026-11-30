@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { applyNpcFurniture, compileFurniture, furnitureForNpc, MANSION_CATALOG, mansionTerms, roomBeds, validateMansionCatalog, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import { command, populate, succeeded, town } from './acquisition-fixture.js';
+import * as mansionApi from '@haven/core';
 
 // Missing debit/limit/furniture weekly application must fail these public-boundary cases.
 function setup() {
@@ -164,4 +165,21 @@ it('does not promote an imported tier-cap record when furniture grants zero grow
   const npc=loaded.state.npcs[0],before=structuredClone(npc);
   applyNpcFurniture(npc,{});
   expect(npc).toStrictEqual(before);
+});
+
+it('prepares shared furniture deltas with identical full NPC writes and live renewal eligibility', () => {
+  const {s,room}=setup();room.level=3;room.furniture=['armchair','sofa','incense-jar','lute'];
+  const yard={id:'room-90',typeId:'training-yard',level:3 as const,furniture:['bookshelf','weapon-rack','tool-bench','cooking-tools']};
+  s.city.society!.mansion.rooms.push(yard);
+  s.npcs[0].life.hobbies=['music','reading'];s.npcs[0].household.training='technical';
+  const terms=mansionTerms(s)!;
+  expect(typeof terms.npcFurniture).toBe('function');
+  for(const renewal of [false,true]){
+    const before=structuredClone(s.npcs[0]);
+    if(renewal){before.household.notice='renewal';before.household.contract!.weeksLeft=90;before.household.training=null;}
+    const expected=structuredClone(before),actual=structuredClone(before);
+    applyNpcFurniture(expected,furnitureForNpc(compileFurniture(s.city.society!.mansion.rooms),expected));
+    mansionApi.applyNpcFurnitureDeltas(actual,terms.npcFurniture(actual));
+    expect(actual).toStrictEqual(expected);
+  }
 });
