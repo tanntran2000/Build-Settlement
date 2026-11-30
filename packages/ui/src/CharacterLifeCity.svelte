@@ -157,7 +157,7 @@
             {/if}
           </section>
           {#if selectedId === MANSION_TILE_ID}
-            {#key uiEpoch}<MansionPanel city={state} {npcs} {locked} {managementError} {oncommand} {onopenreports} />{/key}
+            {#key uiEpoch}<MansionPanel city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
             <NeedsPanel {player} {npcs} week={state.world.week} />
           {/if}
         {:else}

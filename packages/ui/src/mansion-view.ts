@@ -4,6 +4,61 @@ import {
   type PlayerCharacter, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { formatMilli } from './milli-format.js';
+import {
+  canSpendMoney, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, furnitureSlotsUsed, FURNITURE_REFUSALS,
+  npcTrainingSkill, REQUIRED_SKILLS, trainingCount, trainingLimit, trainingRefusal, TRAINING_REFUSALS,
+  type EffectKind,
+} from '@haven/core';
+
+const title = (value: string) => value[0].toUpperCase() + value.slice(1);
+function furnitureEffect(kind: EffectKind, amount: number): string {
+  if (kind.startsWith('skillGrowth:')) return title(kind.slice(12)) + ' growth +' + amount + '/week';
+  if (kind === 'roleBonusBps') return 'Accountant effects +' + (amount - 10000) / 100 + '%';
+  if (kind === 'npcMind') return 'Mind ' + Math.abs(amount) + ' toward ' + (amount < 0 ? 'Light' : 'Dark') + '/week';
+  if (kind === 'playerArousalRelief') return 'Player Arousal relief ' + amount + '/week';
+  if (kind === 'playerRegen') return 'Player regen +' + amount + '/week';
+  if (kind === 'sexExpGrowth') return 'sexExp growth +' + amount + '/week';
+  const names: Partial<Record<EffectKind, string>> = { npcStress: 'NPC Stress', npcJoy: 'Joy', npcHope: 'Hope', npcShame: 'Shame', npcObedience: 'Obedience', nutrition: 'Nutrition', comfort: 'Comfort' };
+  return (names[kind] ?? kind) + ' ' + (amount < 0 ? '−' : '+') + Math.abs(amount) + '/week';
+}
+
+export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, roomId: string, locked: boolean) {
+  const rooms = city.society!.mansion.rooms, room = rooms.find(row => row.id === roomId)!;
+  const lockReason = locked ? 'Plan next week to change furniture.' : '';
+  const placementReason = (target: typeof room, id: string) => {
+    const refusal = furniturePlacementRefusal(target, id);
+    return refusal ? FURNITURE_REFUSALS[refusal] : '';
+  };
+  return {
+    slots: { used: furnitureSlotsUsed(room), limit: MANSION_CATALOG.roomTypes[room.typeId].furnitureSlots[room.level - 1] },
+    catalog: Object.entries(MANSION_CATALOG.furniture).map(([id, piece]) => ({
+      id, name: piece.name, price: formatMilli(piece.priceMoneyMilli) + ' Money',
+      fitRooms: piece.fitRooms.map(type => MANSION_CATALOG.roomTypes[type].name).join(', '),
+      effects: piece.addsBed ? 'Adds 1 bed; no furniture slot.' : piece.effects.map(effect => furnitureEffect(effect.kind, effect.amount)).join('; ') + '.',
+      hobby: piece.hobby?.replaceAll('_', ' ') ?? null,
+      reason: lockReason || placementReason(room, id) || (canSpendMoney(player.purse, piece.priceMoneyMilli) ? '' :
+        'Not enough Money.' + (player.purse.robbery ? ' Held for robbery: ' + formatMilli(player.purse.robbery.excessMilli) + ' Money.' : '')),
+    })),
+    placed: room.furniture.map((id, index) => {
+      const reason = lockReason || (furnitureBedInUse(room, id, npcs) ? FURNITURE_REFUSALS.BED_IN_USE : '');
+      return { id, index, name: MANSION_CATALOG.furniture[id].name, reason, resale: formatMilli(furnitureResaleMilli(id)) + ' Money',
+        destinations: rooms.filter(target => target.id !== room.id).map(target => ({ id: target.id,
+          name: MANSION_CATALOG.roomTypes[target.typeId].name + ' · ' + target.id, reason: reason || placementReason(target, id) })) };
+    }),
+  };
+}
+
+export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean) {
+  return { limit: trainingLimit(city), used: trainingCount(npcs, player.needs.trainingSkill),
+    candidates: [...npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, skill: npcTrainingSkill(npc), npc,
+      tenure: npc.household.home === MANSION_TILE_ID ? 'Trains until changed, cleared or she leaves.' : 'Trains this closing week; her saved city post resumes next week.' })),
+    { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Uses no action.' }]
+      .map(candidate => ({ ...candidate, options: [null, ...REQUIRED_SKILLS].map(skill => {
+        const refusal = trainingRefusal(city, npcs, player.needs.trainingSkill, candidate.npc, skill);
+        return { skill, name: skill ? title(skill) : 'None', reason: locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '' };
+      }) })),
+  };
+}
 
 type Cost = { gold: number; wood: number; iron: number };
 const costLabel = ({ gold, wood, iron }: Cost) => formatMilli(gold) + ' Gold · ' + formatMilli(wood) + ' Wood · ' + formatMilli(iron) + ' Iron';

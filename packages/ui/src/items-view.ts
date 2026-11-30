@@ -1,7 +1,11 @@
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { CRAFT_TRIAL, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
+import { buildItemWeekContext, donationGoldMilli, levySatisfactionCost, mansionTerms, stressPenalty } from '@haven/core';
+import { payNpcWages } from '../../simulation/src/household-week.js';
+import { runTileTrialWeek } from '../../simulation/src/tile-trial-week.js';
+import type { MansionWeekCharge } from '../../simulation/src/mansion-week.js';
 
 export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
 const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
@@ -53,7 +57,16 @@ export function healthLine(session:CharacterLifeSessionState):string {
   const operation = hospitals.length ? forecastWorkshopOperation(session.city, session) : undefined;
   const hospital = hospitals.some(t => operation?.byTile[t.id]?.operating);
   const concubines = session.npcs.filter(({ household }) => household.home === MANSION_TILE_ID && mansionResidentRole(household) === 'concubine').length;
-  const regen = characterTotals(session,session.player.character.id).regen! + Number(hospital) + concubines * MANSION_CATALOG.concubineRegen;
+  let regen = characterTotals(session,session.player.character.id).regen! + Number(hospital) + concubines * MANSION_CATALOG.concubineRegen;
+  if (session.city.society!.mansion.rooms.some(room => room.furniture.some(id => MANSION_CATALOG.furniture[id].effects.some(effect => effect.kind === 'playerRegen')))) {
+    const opening = payNpcWages(session).session, terms = mansionTerms(opening)!;
+    const charge: MansionWeekCharge = { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) };
+    const { purse } = opening.player;
+    const report = runTileTrialWeek(structuredClone(opening.city), buildItemWeekContext(opening),
+      levySatisfactionCost(purse.levyPercent, donationGoldMilli(purse.donatedThisWeekMilli, opening.city.society!.difficulty)), charge);
+    const fatal = report.crimeEvent?.wifeSaved || opening.player.character.health - (report.crimeEvent?.lordHealthLoss ?? 0) <= 0;
+    regen = fatal ? 0 : report.items.regen + (report.crimeEvent?.event?.outcome === 'killed' ? 0 : (charge.paid ? terms.paid : terms.plain).playerRegen);
+  }
   return `Health ${session.player.character.health} / 100 · Regen +${regen}/week`;
 }
 export const ITEM_GOAL_LABELS={calm:'Calm city',authority:'Authority 90+ for 4 weeks',week52:'Week 52',research:'Research complete'} as const;
@@ -102,7 +115,7 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
 }
 
 function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
-  const npc=npcs.find(n=>n.postTileId===tileId),equipped=state.society!.items.equipped;
+  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)),equipped=state.society!.items.equipped;
   const worn=npc?Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]):[];
   return {npc,worn};
 }
