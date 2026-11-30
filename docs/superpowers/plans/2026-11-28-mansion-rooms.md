@@ -841,3 +841,14 @@ Owner (Tân), verbatim: "Chấp nhận, đi tiếp". Fix round 1 (correction 28)
 1. The owner accepts these measured values for R4. No threshold changes; R-026 records them and stays open.
 2. The local commit message lost its subject text (`fix(mansion):`). Reword it to `fix(mansion): resolve R4 round-one review findings` before pushing, keeping tree `ec67509af2477b8109bfdc4621877559249e2e76`; the evidence names both SHAs with the same tree.
 3. R4 proceeds at that head: quiet-machine gates 1–7 and `CI=1` full smoke at the exact head, bundle JS/CSS gzip against `3c956f7`, regular push of `feat/mansion-furniture`, no PR. Then Claude Tester and Astra round 2.
+
+### Correction 30 (R4 Astra round 2, 2026-11-30)
+
+Owner (Tân), verbatim: "Sửa cả 4". Astra round 2 (thread `mcp:73a62ed7`, `astra-review/astra-round2.md`, SHA-256 `ffa0d1a33be962990c82f1c835970d0343a52e46c7fe1b2648a432c2b836f77d`) failed pushed head `781cff8` with 0 P0, 0 P1, 1 P2, 3 P3: F1–F7, F9 and F10 are closed; F8 stays open on the Player path. Claude Tester at `781cff8`: gates 1–7 exit 0 (3,688 unit); the smoke was stopped as superseded. This is R4's review fix round 2 of 2 under AGENTS.md §4; a further failure is a HOLD for the owner.
+
+1. **R2-1 (P2) — workshop quote after wages.** The workshop capacity forecast passes the allocator the same post-wage city End Week uses (`payNpcWages` first, then the allocator), so the quote equals End Week on the same imported state. Cover Astra's return-week table (opening Gold 1,999 / 2,000 / 2,001 / 1,000,000 milli) with exact quote-versus-dispatch values. The pre-wage call predates R4; fix it in this view path only.
+2. **F8 (P3) — Player path.** With no placed furniture, `mansionTerms` prepares no Player furniture deltas and `runMansionWeek` writes no unchanged Player skills; training gain and reports stay byte-identical.
+3. **R2-2 (P3) — Comfort test boundary.** The Comfort regression test uses inputs that cross the real paid/unpaid boundary (as Astra's 9,999 / 10,000 / 10,001 milli control), so an always-paid implementation fails it.
+4. **R2-3 (P3) — repeated recipient check.** Remove the second recipient guard the direct furniture reader repeats after selection; results stay identical.
+
+RED first for items 1 and 3 on `781cff8`; items 2 and 4 prove no behavior change with digests or exact equality and a mutation probe where a test guards them. No existing assertion loosened, no catalog, golden or approved-expectation change; any changed existing expectation is a HOLD with the exact delta. Items 2 and 4 change End Week work: re-run the same perf fixtures, runner and rules; results at or below the correction 29 accepted values (paired median +1.1536 / +0.4425 ms, isolated 0.0617 / 0.0655 ms) proceed; anything above is a HOLD. Then quiet-machine gates 1–7 and `CI=1` full smoke at the exact head, bundle against `3c956f7`, and a regular push. Anything outside these four items is a HOLD.
