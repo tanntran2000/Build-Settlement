@@ -786,3 +786,11 @@ Owner (Tân), verbatim: "Cho sửa thêm 1 vòng". R4.2 is committed at `7042a4f
 
 1. The owner allows one more fix round for this setup only: before assigning the Smithy worker, add `s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;` (`delivery/R4.3-fixture-proposal.json`, SHA-256 `530068f6864dc0a80f493c0227746028684e227246f9f716b7943cfda7145307`). No rule, assertion, tuning value, threshold or timeout changes.
 2. If the case still fails after this round, HOLD at once with the output; no further attempt.
+
+### Correction 24 (R4.3 correction 23 result HOLD, 2026-11-30)
+
+Owner (Tân), verbatim: "Cho làm tiếp". The correction 23 setup round worked (`delivery/R4.3-C23-RESULT-HOLD.md`, SHA-256 `c5450714fdda24430fadd484d2bcf5184a4829aaee447fa3390b1f385d0e8c44`): the new workshop-forecast case now builds a valid state, its no-manager control passes with `{ capacity: 1, reason: null }`, and the Hall-trainee check fails with capacity 3 against the expected 1. That is the planned RED of R4.3, not a setup failure; correction 23 item 2 did not separate the two.
+
+1. Correction 23 item 2 is closed: no further setup change for this case.
+2. R4.3 continues with the planned forecast fix in `packages/ui/src/items-view.ts` (already approved in correction 20 item 6): use the existing `npcCityPostActive` predicate, as the weekly context does (`delivery/R4.3-c23-forecast-proposal.json`, SHA-256 `be888d86d24d6430d67a75a219bc42ca705c60047e362db6344ab997e585ed77`). The assertion stays capacity 1.
+3. The normal AGENTS.md §4 rule applies to every case from here: two failed fix rounds on one case is a HOLD for the owner.
