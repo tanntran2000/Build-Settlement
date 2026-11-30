@@ -1,4 +1,4 @@
-import { isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
+import { applyNpcFurniture, furnitureForNpc, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
 
 // This receipt is local to one dispatch and never enters the city or save.
 export interface MansionWeekCharge {
@@ -15,6 +15,7 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
   if (paid === undefined) throw Error('Mansion upkeep was not resolved.');
   let lustPoints = 0, lightRoles = 0;
   for (const npc of npcs) {
+    if (paid && (npc.household.home === MANSION_TILE_ID || npc.household.training !== null)) applyNpcFurniture(npc, furnitureForNpc(closingTerms.furniture, npc));
     if (npc.household.home !== MANSION_TILE_ID) continue;
     const effects = !paid || npc.household.room === null ? undefined : terms.effectsByRoom.get(npc.household.room);
     const relationship = npc.character.relationshipToPlayer;

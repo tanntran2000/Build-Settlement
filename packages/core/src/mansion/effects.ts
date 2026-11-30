@@ -6,6 +6,7 @@ import { mansionLevel, mansionResidentRole, MANSION_TILE_ID } from './rules.js';
 import { MANSION_ROLES, type MansionRole, type MansionRoom } from './types.js';
 import type { WorldNpc } from '../world/npc.js';
 import type { MansionNeedsReport } from './needs.js';
+import { compileFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
 
 const fullBps = 10_000;
 type EffectAmounts = Partial<Record<EffectKind, number>>;
@@ -30,6 +31,7 @@ export interface MansionWeekReport extends MansionNeedsReport {
 }
 
 export interface MansionTerms {
+  furniture: readonly RoomFurniture[];
   comfortNeed: number;
   plain: MansionEffects;
   paid: MansionEffects;
@@ -118,6 +120,13 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   let roomStressRelief = 0, roomArousalRelief = 0;
   const intimateNpcEffects = { obedience: 0, fear: 0, resentment: 0 };
   let vaultLossCapBps: number | undefined;
+  const furniture = compileFurniture(city.society.mansion.rooms);
+  let furnitureRegen = 0;
+  for (const row of furniture) {
+    roomComfort += furnitureDelta(row.amounts.comfort);
+    roomArousalRelief += furnitureDelta(row.amounts.playerArousalRelief);
+    furnitureRegen += furnitureDelta(row.amounts.playerRegen);
+  }
   for (const room of city.society.mansion.rooms) {
     const effects = roomLevels.get(room.typeId)![room.level - 1];
     presentTypes.add(room.typeId);
@@ -156,9 +165,13 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
     if (role === 'fucktoy' || functionFit || (household.room !== null && roomTypes.get(household.room) === fitRoom)) count.fit++;
   }
   const accountant = roleEffects.get('accountant')!;
+  const accountantNpc = npcs.find(npc => mansionResidentRole(npc.household) === 'accountant' && npc.household.home === MANSION_TILE_ID);
+  const penExtra = accountantNpc ? (furnitureForNpc(furniture, accountantNpc).roleBonusBps ?? 0n) / bps : 0n;
+  const accountantFurnitureBps = bps + penExtra;
   const discount = fullBps - (accountant.upkeepBps ?? fullBps);
   if (staff.accountant.count && discount)
-    upkeepFactors.push({ source: MANSION_CATALOG.roles.accountant.name, bps: Math.max(0, fullBps - Math.floor(staffWeightBps(staff.accountant, true) * discount / fullBps)) });
+    upkeepFactors.push({ source: MANSION_CATALOG.roles.accountant.name, bps: Math.max(0, fullBps - Number(
+      BigInt(staffWeightBps(staff.accountant, true)) * BigInt(discount) * accountantFurnitureBps / (bps * bps))) });
   const terms = (paid: boolean): MansionEffects => {
     const leadership = (role: MansionRole) => leadershipExtra(staff[role], role, roomBonuses.get(MANSION_CATALOG.roles[role].fitRoom), paid);
     const wifeBonus = leadershipScale + leadership('wife');
@@ -167,7 +180,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
       * wifeBonus * (boostedLeadershipScale + (leader ? leadership(leader) * wifeBonus : 0n));
     const guardWeight = staffWeight('guard', 'captain');
     const captainWeight = staffWeight('captain');
-    const accountantWeight = BigInt(staffWeightBps(staff.accountant, paid)) * plainRoleScale;
+    const accountantWeight = BigInt(staffWeightBps(staff.accountant, paid)) * plainRoleScale * (paid ? accountantFurnitureBps : bps) / bps;
     const concubineWeight = staffWeight('concubine');
     const fucktoyWeight = staffWeight('fucktoy');
     const wifeWeight = BigInt(staffWeightBps(staff.wife, paid)) * plainRoleScale;
@@ -183,7 +196,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
       authority: floorRoles(roleTerm('accountant', 'authority', accountantWeight) + roleTerm('concubine', 'authority', concubineWeight)) + (paid ? roomAuthority : 0),
       playerStressRelief: relief('playerStressRelief') + (paid ? roomStressRelief : 0),
       playerArousalRelief: relief('playerArousalRelief') + (paid ? roomArousalRelief : 0),
-      playerRegen: staff.concubine.count * MANSION_CATALOG.concubineRegen,
+      playerRegen: staff.concubine.count * MANSION_CATALOG.concubineRegen + (paid ? furnitureRegen : 0),
       safeAmount: {
         guard: floorRoles(roleTerm('guard', 'safeAmountMilli', guardWeight)),
         captain: floorRoles(roleTerm('captain', 'safeAmountMilli', captainWeight)),
@@ -203,7 +216,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   return {
     comfortNeed, plain, paid, buildingUpkeepMilli, roomUpkeepMilli, upkeepFactors,
     upkeepMilli: upkeepWithFactors(buildingUpkeepMilli + roomUpkeepMilli, upkeepFactors.map(factor => factor.bps)),
-    effectsByRoom, intimateNpcEffects, wife,
+    effectsByRoom, intimateNpcEffects, wife, furniture,
   };
 }
 
