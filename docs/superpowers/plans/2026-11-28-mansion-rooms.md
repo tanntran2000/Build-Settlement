@@ -852,3 +852,11 @@ Owner (Tân), verbatim: "Sửa cả 4". Astra round 2 (thread `mcp:73a62ed7`, `a
 4. **R2-3 (P3) — repeated recipient check.** Remove the second recipient guard the direct furniture reader repeats after selection; results stay identical.
 
 RED first for items 1 and 3 on `781cff8`; items 2 and 4 prove no behavior change with digests or exact equality and a mutation probe where a test guards them. No existing assertion loosened, no catalog, golden or approved-expectation change; any changed existing expectation is a HOLD with the exact delta. Items 2 and 4 change End Week work: re-run the same perf fixtures, runner and rules; results at or below the correction 29 accepted values (paired median +1.1536 / +0.4425 ms, isolated 0.0617 / 0.0655 ms) proceed; anything above is a HOLD. Then quiet-machine gates 1–7 and `CI=1` full smoke at the exact head, bundle against `3c956f7`, and a regular push. Anything outside these four items is a HOLD.
+
+### Correction 31 (R4 fix round 2 Comfort fixture HOLD, 2026-11-30)
+
+Owner (Tân), verbatim: "Cho sửa thêm". The Builder held fix round 2 under AGENTS.md §4 (`delivery/fix-r2/HOLD.md`, SHA-256 `8ece4585aa79df7f2238104907e9af1534760f5741866efc127a6da70d80112e`): the new setup for the correction 30 item 3 Comfort test failed twice (first the portable codec refused a reordered tile map; then all three rows at 9,999 / 10,000 / 10,001 milli Gold were unpaid). This is a test-fixture problem; Astra round 2 closed the product behavior with its own control. Nothing is committed; R2-1 has its RED (2,000 / 2,001 quote 1, End Week 0; controls pass).
+
+1. One more bounded setup round for the correction 30 item 3 Comfort test only, built from Astra's exact control (`astra-review/astra-round2-comfort-control.md`). Keep the 9,999 / 10,000 / 10,001 table, the expected unpaid 2 / 1 → paid 5 / 1 → paid 5 / 1 rows, the portable-codec path, catalog, rules and timeouts. Record the wages, operating and Mansion charges for each row.
+2. Success means the test reproduces that boundary with the current product (GREEN) and fails under an always-paid mutation probe. If the setup still does not reach the boundary, HOLD with the output; no further attempt.
+3. Correction 30 items 1, 2 and 4, its perf rule and its gates, smoke, bundle and push steps continue unchanged.
