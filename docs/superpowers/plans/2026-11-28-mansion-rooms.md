@@ -816,3 +816,20 @@ Owner (Tân), verbatim: "Chấp nhận, đi tiếp". After the one correction 26
 
 1. The owner accepts this measured End Week and isolated shift for R4. No threshold changes. R-026 records the R4 numbers and stays open; the later perf WP covers it. The next PR measures against R4's merged head.
 2. R4 proceeds at `9112b09` (or a later head that changes only evidence): quiet-machine gates 1–7 and full `CI=1` smoke at the exact head, bundle JS/CSS gzip against main `3c956f7` in the evidence (correction 25), regular push of `feat/mansion-furniture`, no PR.
+
+### Correction 28 (R4 Astra round 1, 2026-11-30)
+
+Owner (Tân), verbatim: "Sửa cả 10". Astra round 1 (thread `mcp:ffc11ea6`, `astra-review/astra-round1.md`, SHA-256 `82375e754592bf066d41f7dd5f04ad699f02e0efe56d78d3733abaaff2604c96`) failed pushed head `9112b09` with 0 P0, 0 P1, 5 P2, 5 P3. Claude Tester at the same head: gates 1–7 exit 0 (3,680 unit), `CI=1` smoke 461/461. This is R4's review fix round 1 of 2 under AGENTS.md §4.
+
+1. **F1 (P2) — Vault recipients.** Only the Vault's Pen and Quill reaches the active Accountant who sleeps elsewhere (correction 20 item 2). Any other piece in the Vault, a room without beds, has no NPC recipient. Keep the Pen's fitted growth and role multiplier and the once-per-room structural effects.
+2. **F2 (P2) — household Comfort quote.** The Mansion panel chooses paid or plain effects from the same projected funding receipt End Week uses for the closing week (wages, income, costs, crime and earlier home charges before the Mansion charge), not from the current treasury. Planning equals End Week for the same imported state, boundaries included. Correction 7's decision-time robbery quotes keep their own inputs.
+3. **F3 (P2) — workshop forecast.** The capacity forecast uses the same effective worker and equipment inputs as End Week, the manager's `life.working` included, also in the first week back from training.
+4. **F4 (P2) — health line.** An unavailable regen projection (safe-arithmetic failure) is handled in the view as the workshop projection already does; the session and its controls stay usable. End Week keeps its atomic `EXECUTION_ERROR`.
+5. **F5 (P2) — browser cases.** Add to `tests/e2e/mansion-furniture.spec.ts`, at 1280 and 1600 with real keys from the preceding control: clearing training; a level-1 Bedroom with three extra Single Beds plus two ordinary pieces (slot and bed counts rendered); the held-Money disabled reason and the one-milli boundary at Buy, with the associated text.
+6. **F6 (P3).** `MOVE_FURNITURE` validates the destination (same room or missing → `INVALID_COMMAND`) before the `BED_IN_USE` check.
+7. **F7 (P3).** Sell gets a disabled reason when the refund cannot be credited within safe Money; Move stays available.
+8. **F8 (P3).** A Mansion with no placed furniture skips furniture preparation and application; room effects and training are unchanged.
+9. **F9 (P3).** The training picker counts places and finds the limit once per view, then checks each candidate with the same eligibility rule as the command.
+10. **F10 (P3).** Furnish drafts are keyed by a stable identity or cleared when a move or sale changes the placed list; a following piece never inherits another piece's destination.
+
+RED first for each item on `9112b09`, recording the failure; P3 efficiency items (F8, F9) prove no behavior change with digests or exact equality and a mutation probe where a test guards them. No existing assertion loosened, no catalog, golden or approved-expectation change; any changed existing expectation is a HOLD with the exact delta. Because F1 and F8 change End Week work, re-run the same fixtures, runner, correction 8 item 3 paired rule against `3c956f7` and the isolated rule: results at or below the correction 27 accepted values (isolated median 0.0637 / 0.0656 ms, paired median +0.3874 / +0.2086 ms, Normal / Easy) proceed under correction 27; anything above them is a HOLD for the owner. Then quiet-machine gates 1–7 and `CI=1` full smoke at the exact head, bundle JS/CSS gzip against `3c956f7`, and a regular push. Anything outside these ten items is a HOLD.
