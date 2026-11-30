@@ -12,7 +12,7 @@ export type WorkshopTileOperation={operating:boolean;reason?:'upkeep'|'herbs'|'d
 function postContext(state:TileTrialState,context:ItemWeekContext|readonly WorldNpc[]|undefined):PostContext|undefined {
   if(!context||'postSkills' in context)return context;
   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
-  for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)){
+  for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
     postSkills[npc.postTileId]=effectiveSkills(npc.character.skills,worn,npc.character.socialClass);
     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);

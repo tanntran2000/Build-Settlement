@@ -50,10 +50,15 @@ export const TRAINING_REFUSALS = {
 
 export function trainingRefusal(city: TileTrialState, npcs: readonly WorldNpc[], playerSkill: SkillKey | null,
   npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
+  return trainingCandidateRefusal(trainingCount(npcs, playerSkill), trainingLimit(city), playerSkill, npc, skill);
+}
+
+export function trainingCandidateRefusal(used: number, limit: number, playerSkill: SkillKey | null,
+  npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
   if (skill === null) return null;
   if (npc && roleContractEnded(npc.household)) return 'INVALID_COMMAND';
   const current = npc ? npcTrainingSkill(npc) : playerSkill;
-  return trainingCount(npcs, playerSkill) + Number(current === null) > trainingLimit(city) ? 'TRAINEE_LIMIT' : null;
+  return used + Number(current === null) > limit ? 'TRAINEE_LIMIT' : null;
 }
 
 export function mansionResidentRole(household: WorldNpc['household']): MansionRole | null {

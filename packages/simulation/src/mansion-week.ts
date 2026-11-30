@@ -19,7 +19,7 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
   const gain = yard?.level === 3 ? MANSION_CATALOG.calibration.trainingLevelThreeGain : MANSION_CATALOG.calibration.trainingGainPerWeek;
   for (const npc of npcs) {
     const skill = npcTrainingSkill(npc), before = skill ? npc.character.skills[skill] : 0;
-    if (paid && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
+    if (paid && closingTerms.furniture.length && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
     if (paid && yard && skill) {
       npc.character.skills[skill] = clamp(npc.character.skills[skill] + gain);
       training.push({ id: npc.character.id, skill, gain: npc.character.skills[skill] - before });

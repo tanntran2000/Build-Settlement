@@ -303,8 +303,8 @@
           </div>
         </div>
       </section>
-      {#if npcs && outside}
-      <CharacterLifeCity bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
+      {#if npcs && outside && player && profiles}
+      <CharacterLifeCity session={{city:state,outside,npcs,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
         onselect={id => { selectTile(id); void openLifeCity(true); }} onworkersinput={() => { workforceError = ''; }} onworkersinvalid={() => errorLog.record('RUNTIME','INVALID_WORKFORCE_INPUT')} oncommand={command} onopenreports={() => { destination = 'reports'; activeWindow = null; void focusLifeReport(); }} />
       {/if}
     {/snippet}

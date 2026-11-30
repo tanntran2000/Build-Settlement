@@ -14,6 +14,7 @@
   import { formatMilli as units } from './milli-format.js';
 
   export let state: TileTrialState;
+  export let session: import('@haven/core').CharacterLifeSessionState;
   export let player: PlayerCharacter;
   $: purse = player.purse;
   export let npcs: WorldNpc[];
@@ -157,7 +158,7 @@
             {/if}
           </section>
           {#if selectedId === MANSION_TILE_ID}
-            {#key uiEpoch}<MansionPanel city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
+            {#key uiEpoch}<MansionPanel {session} city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
             <NeedsPanel {player} {npcs} week={state.world.week} />
           {/if}
         {:else}

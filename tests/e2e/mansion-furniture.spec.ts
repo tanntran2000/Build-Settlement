@@ -61,3 +61,56 @@ for(const width of [1280,1600]){
     await page.screenshot({path:testInfo.outputPath('mansion-furniture-'+width+'.png'),fullPage:true});
   });
 }
+
+for(const width of [1280,1600]){
+  test('F5 clears training with real preceding-control keys at '+width,async({page})=>{
+    await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);
+    s.city.tiles.find(t=>t.id==='estate-1')!.building!.level=2;
+    s.city.society!.mansion.rooms.push({id:'room-3',typeId:'training-yard',level:1,furniture:[]});s.city.society!.mansion.nextRoomSeq=4;
+    s.player.needs.trainingSkill='management';
+    await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
+    const yard=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Training Yard · Level 1',exact:true})});
+    const select=yard.getByRole('combobox',{name:'Training skill for Player',exact:true});
+    await fromPrevious(page,yard.getByRole('button',{name:'Furnish Training Yard',exact:true}),select);
+    await page.keyboard.press('Enter');await page.keyboard.press('Home');await page.keyboard.press('Enter');
+    await page.keyboard.press('Tab');await expect(yard.getByRole('button',{name:'Set training for Player',exact:true})).toBeFocused();await page.keyboard.press('Enter');
+    const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1},player:{...s.player,needs:{...s.player.needs,trainingSkill:null}}});
+  });
+  test('F5 renders three extra beds and two ordinary slots at '+width,async({page})=>{
+    await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);
+    s.city.society!.mansion.rooms.push({id:'room-3',typeId:'bedroom',level:1,furniture:['single-bed','single-bed','single-bed','bookshelf','armchair']});s.city.society!.mansion.nextRoomSeq=4;
+    await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
+    const room=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Bedrooms · Level 1',exact:true})});
+    await expect(room.getByText('Beds used: 0 / 4',{exact:true})).toHaveCount(1);
+    await expect(room.getByText('Furniture slots: 2 / 2',{exact:true})).toHaveCount(1);
+    await fromPrevious(page,room.getByRole('button',{name:'Upgrade Bedrooms',exact:true}),room.getByRole('button',{name:'Furnish Bedrooms',exact:true}));await page.keyboard.press('Enter');
+    const panel=room.getByRole('region',{name:'Furnish Bedrooms',exact:true});
+    await expect(panel.getByText('Furniture slots: 2 / 2. Single Beds use no slot.',{exact:true})).toHaveCount(1);
+    await expect(panel.getByRole('group',{name:'Placed Single Bed',exact:true})).toHaveCount(3);
+    const buy=panel.getByRole('button',{name:'Buy Single Bed',exact:true});await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('That piece has reached its room limit.');
+    expect(await exportLife(page)).toEqual(s);
+  });
+  test('F5 held Money Buy boundary and its accessible reason at '+width,async({page})=>{
+    await page.setViewportSize({width,height:900});
+    for(const money of [4999,5000]){
+      const s=makeLifeWithNpcs(42);s.player.purse.moneyMilli=money;s.player.purse.robbery={id:'home-robbery-w1',week:1,excessMilli:3000};
+      await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
+      const room=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Master Suite · Level 1',exact:true})});
+      await fromPrevious(page,room.getByRole('button',{name:'Upgrade Master Suite',exact:true}),room.getByRole('button',{name:'Furnish Master Suite',exact:true}));await page.keyboard.press('Enter');
+      const panel=room.getByRole('region',{name:'Furnish Master Suite',exact:true}),buy=panel.getByRole('button',{name:'Buy Bookshelf',exact:true});
+      if(money===4999){await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('Not enough Money. Held for robbery: 3 Money.');expect(await exportLife(page)).toEqual(s);}
+      else{await expect(buy).toBeEnabled();await fromPrevious(page,room.getByRole('button',{name:'Furnish Master Suite',exact:true}),buy);await page.keyboard.press('Enter');
+        expect(await exportLife(page)).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['bookshelf']}:r)}}},player:{...s.player,purse:{...s.player.purse,moneyMilli:3000}}});}
+    }
+  });
+  test('F10 following piece never inherits a moved piece destination at '+width,async({page})=>{
+    await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);s.city.society!.mansion.rooms[0].furniture=['bookshelf','armchair'];
+    await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
+    const room=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Master Suite · Level 1',exact:true})}),furnish=room.getByRole('button',{name:'Furnish Master Suite',exact:true});
+    await fromPrevious(page,room.getByRole('button',{name:'Upgrade Master Suite',exact:true}),furnish);await page.keyboard.press('Enter');
+    const shelf=room.getByRole('group',{name:'Placed Bookshelf',exact:true}),select=shelf.getByRole('combobox');
+    await fromPrevious(page,furnish,select);await chooseFirstOption(page);await page.keyboard.press('Tab');await expect(shelf.getByRole('button',{name:'Move Bookshelf',exact:true})).toBeFocused();await page.keyboard.press('Enter');
+    const chair=room.getByRole('group',{name:'Placed Armchair',exact:true});await expect(chair.getByRole('combobox')).toHaveValue('');await expect(chair.getByRole('button',{name:'Move Armchair',exact:true})).toBeDisabled();
+    const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['armchair']}:r.id==='room-2'?{...r,furniture:['bookshelf']}:r)}}}});
+  });
+}

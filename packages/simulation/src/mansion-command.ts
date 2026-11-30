@@ -53,9 +53,9 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       const source = mansion.rooms.find(row => row.id === (type === 'MOVE_FURNITURE' ? raw.fromRoomId : raw.roomId));
       if (!source || !isMansionFurniture(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
       if (type !== 'BUY_FURNITURE' && !source.furniture.includes(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
-      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, next.npcs)) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
       const destination = type === 'MOVE_FURNITURE' ? mansion.rooms.find(row => row.id === raw.toRoomId) : source;
       if (type === 'MOVE_FURNITURE' && (!destination || source === destination)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
+      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, next.npcs)) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
       if (type !== 'SELL_FURNITURE') {
         const refusal = furniturePlacementRefusal(destination!, furnitureId);
         if (refusal) return fail(refusal, FURNITURE_REFUSALS[refusal]);

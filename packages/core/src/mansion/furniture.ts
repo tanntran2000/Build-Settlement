@@ -17,6 +17,7 @@ export interface RoomFurniture {
   trainees: boolean;
   intimate: boolean;
   roles: readonly string[];
+  accountant?: RoomFurniture;
 }
 export const FURNITURE_REFUSALS = {
   FURNITURE_LIMIT: 'That piece has reached its room limit.',
@@ -46,27 +47,36 @@ export function furnitureDelta(value: bigint | undefined): number {
   const cap = BigInt(MANSION_CATALOG.furnitureStatCap) * scale;
   return sign * Number((magnitude > cap ? cap : magnitude) / scale);
 }
-export function compileFurniture(rooms: readonly MansionRoom[]): RoomFurniture[] {
-  return rooms.filter(room => room.furniture.length).map(room => {
+function sumFurniture(room: MansionRoom, ids: readonly string[]) {
     const amounts: FurnitureAmounts = {}, hobbies = new Map<string, number>();
-    for (const id of room.furniture) {
+    for (const id of ids) {
       const piece = MANSION_CATALOG.furniture[id];
       const fit = BigInt(piece.fitRooms.includes(room.typeId) ? MANSION_CATALOG.furnitureFitMultiplierBps : 10000);
       for (const effect of piece.effects) {
-        // A multiplier's neutral 10000 is never amplified by fit.
         const amount = effect.kind === 'roleBonusBps' ? Math.max(0, effect.amount - 10000) : effect.amount;
         amounts[effect.kind] = (amounts[effect.kind] ?? 0n) + BigInt(amount) * fit;
       }
       if (piece.hobby) hobbies.set(piece.hobby, (hobbies.get(piece.hobby) ?? 0) + 1);
     }
+    return { amounts, hobbies };
+}
+export function compileFurniture(rooms: readonly MansionRoom[]): RoomFurniture[] {
+  return rooms.filter(room => room.furniture.length).map(room => {
+    const { amounts, hobbies } = sumFurniture(room, room.furniture);
     const type = MANSION_CATALOG.roomTypes[room.typeId];
-    return { room, amounts, hobbies, trainees: type.effects.some(e => e.kind === 'trainees'),
-      intimate: type.effects.some(e => e.kind === 'npcObedience'), roles: type.kind === 'function' ? type.fitRoles : [] };
+    const accountant: RoomFurniture | undefined = room.typeId === 'vault' && room.furniture.includes('pen-and-quill')
+      ? { room: { ...room, id: room.id + ':pen' }, ...sumFurniture(room, ['pen-and-quill']), trainees: false, intimate: false, roles: ['accountant'] } : undefined;
+    return { room, amounts, hobbies, accountant, trainees: type.effects.some(e => e.kind === 'trainees'),
+      intimate: type.effects.some(e => e.kind === 'npcObedience'), roles: type.kind === 'function' && room.typeId !== 'vault' ? type.fitRoles : [] };
   });
 }
 export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNpc): FurnitureAmounts {
   const total: FurnitureAmounts = {}, role = mansionResidentRole(npc.household);
-  for (const row of compiled) {
+  for (const source of compiled) {
+    const own = npc.household.room === source.room.id || (source.trainees && npcTrainingSkill(npc) !== null)
+      || (source.intimate && isIntimateMansionRole(role)) || (role && source.roles.includes(role));
+    const row = own ? source : role === 'accountant' ? source.accountant : undefined;
+    if (!row) continue;
     if (npc.household.room !== row.room.id && !(row.trainees && npcTrainingSkill(npc) !== null)
       && !(row.intimate && isIntimateMansionRole(role)) && !(role && row.roles.includes(role))) continue;
     for (const [key, value] of Object.entries(row.amounts)) {
@@ -84,7 +94,9 @@ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNp
 }
 
 // Dispatch-local plan: shared room/recipient sums and hobby variants never enter a save.
+const emptyFurnitureDeltas: FurnitureDeltas = statKinds.map(() => 0);
 export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: readonly WorldNpc[]) {
+  if (!compiled.length) return () => emptyFurnitureDeltas;
   const byRoom = new Map(compiled.map(row => [row.room.id, row]));
   const groups = new Map<string, { rows: readonly RoomFurniture[]; key: string }>();
   const combinations = new Map<string, { amounts: FurnitureAmounts; hobbies: Map<string, number>; variants: Map<number, FurnitureDeltas> }>();
@@ -92,7 +104,8 @@ export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: re
     const role = mansionResidentRole(npc.household), groupKey = (role ?? '') + '/' + Number(training);
     let group = groups.get(groupKey);
     if (!group) {
-      const rows = compiled.filter(row => (row.trainees && training) || (row.intimate && isIntimateMansionRole(role)) || (role !== null && row.roles.includes(role)));
+      const rows = compiled.flatMap(row => (row.trainees && training) || (row.intimate && isIntimateMansionRole(role)) || (role !== null && row.roles.includes(role))
+        ? [row] : role === 'accountant' && row.accountant ? [row.accountant] : []);
       group = { rows, key: rows.map(row => row.room.id).join('/') };
       groups.set(groupKey, group);
     }

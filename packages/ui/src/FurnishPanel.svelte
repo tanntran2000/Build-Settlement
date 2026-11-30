@@ -8,6 +8,9 @@
   export let locked: boolean;
   export let oncommand: (type: string, fields: Record<string, unknown>) => boolean;
   let destinations: Record<number, string> = {};
+  function transfer(type: string, fields: Record<string, unknown>) {
+    if (oncommand(type, fields)) destinations = {};
+  }
   $: room = city.society!.mansion.rooms.find(row => row.id === roomId)!;
   $: name = MANSION_CATALOG.roomTypes[room.typeId].name;
   $: model = mansionFurnitureView(city, npcs, player, roomId, locked);
@@ -33,10 +36,10 @@
       </select>
       {#if reason}<p id={prefix + '-move-reason'}>{reason}</p>{/if}
       <button type="button" aria-label={'Move ' + piece.name} disabled={!!reason} aria-describedby={reason ? prefix + '-move-reason' : undefined}
-        onclick={() => oncommand('MOVE_FURNITURE', { fromRoomId: roomId, furnitureId: piece.id, toRoomId: selected })}>Move</button>
-      <button type="button" aria-label={'Sell ' + piece.name} disabled={!!piece.reason} aria-describedby={piece.reason ? prefix + '-sell-reason' : undefined}
-        onclick={() => oncommand('SELL_FURNITURE', { roomId, furnitureId: piece.id })}>Sell · {piece.resale}</button>
-      {#if piece.reason}<p id={prefix + '-sell-reason'}>{piece.reason}</p>{/if}
+        onclick={() => transfer('MOVE_FURNITURE', { fromRoomId: roomId, furnitureId: piece.id, toRoomId: selected })}>Move</button>
+      <button type="button" aria-label={'Sell ' + piece.name} disabled={!!piece.sellReason} aria-describedby={piece.sellReason ? prefix + '-sell-reason' : undefined}
+        onclick={() => transfer('SELL_FURNITURE', { roomId, furnitureId: piece.id })}>Sell · {piece.resale}</button>
+      {#if piece.sellReason}<p id={prefix + '-sell-reason'}>{piece.sellReason}</p>{/if}
     </div>
   {:else}<p>No furniture placed.</p>{/each}
   <p>Fit rooms multiply effects by {MANSION_CATALOG.furnitureFitMultiplierBps / 100}%. A matching hobby adds Joy and Stress relief.

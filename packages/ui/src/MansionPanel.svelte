@@ -1,9 +1,10 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type CharacterLifeSessionState, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
   import { mansionRoomChoices, mansionTrainingView, mansionView } from './mansion-view.js';
   import FurnishPanel from './FurnishPanel.svelte';
 
+  export let session: CharacterLifeSessionState | undefined = undefined;
   export let city: TileTrialState;
   export let npcs: WorldNpc[];
   export let player: PlayerCharacter;
@@ -17,7 +18,7 @@
   let openRoomId: string | null = null;
   let skills: Record<string, SkillKey | null> = {};
 
-  $: model = mansionView(city, npcs);
+  $: model = mansionView(city, npcs, session);
   $: build = model.builds.find(option => option.id === buildType)!;
   $: training = mansionTrainingView(city, npcs, player, locked);
   $: yard = trainingYard(city);
