@@ -779,3 +779,10 @@ Owner (Tân), verbatim: "Duyệt sửa 2 fixture". R4.1 is committed at `4a02ab3
    - `packages/simulation/src/__tests__/mansion-roles.test.ts:84` (before `5b7d9add…`, after `5f3fce03…`).
    No assertion, tuning value, threshold, timeout or random draw changes.
 2. The evidence README lists both with their diffs next to the correction 20 and 21 changes. Any further change outside these lists is a HOLD.
+
+### Correction 23 (R4.3 anti-loop HOLD, 2026-11-30)
+
+Owner (Tân), verbatim: "Cho sửa thêm 1 vòng". R4.2 is committed at `7042a4f0ac1ed7abf2064b046204bd22b0acd758` (tree `a308b7e206130d0bae0ec5373076b6e7d6f09629`). The Builder held R4.3 under AGENTS.md §4 (`delivery/R4.3-AntiLoop-HOLD.md`, SHA-256 `95a0e3d067fd1eb40a5a46e8a244fcce9f3c8d89e4adfb974ed74d6e633fde99`): the setup of the new workshop-forecast case in the new file `packages/ui/src/__tests__/mansion-furniture-view.test.ts` failed twice (first Iron was short, then `SET_WORKERS` on the Smithy was refused because both Makers still work at the Processor).
+
+1. The owner allows one more fix round for this setup only: before assigning the Smithy worker, add `s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;` (`delivery/R4.3-fixture-proposal.json`, SHA-256 `530068f6864dc0a80f493c0227746028684e227246f9f716b7943cfda7145307`). No rule, assertion, tuning value, threshold or timeout changes.
+2. If the case still fails after this round, HOLD at once with the output; no further attempt.
