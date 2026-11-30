@@ -769,3 +769,13 @@ Owner (Tân), verbatim: "Duyệt sửa 1 dòng". The Builder held R4.1 (`deliver
 
 1. Approved one extra existing byte change, in addition to correction 20 item 6: `packages/simulation/src/__tests__/mansion-week.test.ts:280` `  stock(s).gold = 2500;` → `  stock(s).gold = 2600;` (`delivery/HOLD-extra-byte-proposal.json`, SHA-256 `b7fa569cc8e0ca72655efe9c782690dada9c8f2155533cde31378fde24c9322f`). No assertion, tuning value, threshold, timeout or random draw changes.
 2. The evidence README lists it with its diff next to the 46 correction 20 substitutions. Any further change outside these lists is a HOLD.
+
+### Correction 22 (R4.2 fixture HOLD, 2026-11-30)
+
+Owner (Tân), verbatim: "Duyệt sửa 2 fixture". R4.1 is committed at `4a02ab3a2a94f03db610ef287815c76b4c2dcf20` (tree `f996f9d0328d6d2c3b22118979c90697001433b3`). The Builder held R4.2 (`delivery/R4.2-HOLD.md`, SHA-256 `a2e6215b1080c08b6772d3ebe9590920c368a0886322c08e0dd2692518350477`): two existing tests give an NPC `training` with no Training Yard, a state correction 20 item 4 now refuses as damaged, so the move command fails before the original "training clears on leaving the Mansion" assertions run. The Step 0 inventory missed both.
+
+1. Approved two extra existing byte changes, setup only (`delivery/R4.2-extra-byte-proposals.json`, SHA-256 `5481ae7a6ee9b5d1153e080d57c07f02fc128d88f3ca74cfbde51c9c1ebd6f62`), each adding a level-2 Mansion and a level-1 Training Yard before the training is assigned:
+   - `packages/simulation/src/__tests__/mansion-command.test.ts:79` (before SHA-256 `1bc8e85a…`, after `f7065e99…`);
+   - `packages/simulation/src/__tests__/mansion-roles.test.ts:84` (before `5b7d9add…`, after `5f3fce03…`).
+   No assertion, tuning value, threshold, timeout or random draw changes.
+2. The evidence README lists both with their diffs next to the correction 20 and 21 changes. Any further change outside these lists is a HOLD.
