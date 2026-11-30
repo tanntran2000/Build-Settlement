@@ -1,3 +1,5 @@
+import {payNpcWages} from '../../simulation/src/household-week.js';
+import {buildItemWeekContext} from '@haven/core';
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
 import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
@@ -115,10 +117,12 @@ function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:st
   return {npc,worn};
 }
 
-export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):{capacity:number;reason:string|null} {
-  const b=state.tiles.find(t=>t.id===tileId)?.building;
+export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null} {
+  const opening=session?payNpcWages(session).session:undefined;
+  const city=opening?.city??state,roster=opening?.npcs??npcs;
+  const b=city.tiles.find(t=>t.id===tileId)?.building;
   if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
-  const operation=resolveWorkshopOperation(state,npcs).byTile[tileId];
+  const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
   if(!operation.operating){
     const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
       operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
@@ -126,7 +130,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
       b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
     return {capacity:0,reason};
   }
-  const {npc,worn}=postedEquipment(state,npcs,tileId);
+  const {npc,worn}=postedEquipment(city,roster,tileId);
   const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
   return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
 }

@@ -53,8 +53,13 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
   player.character.emotions.stress = needs.stress;
   if (paid && yard && player.needs.trainingSkill) {
     const skill = player.needs.trainingSkill, before = player.character.skills[skill];
-    for (const [index, key] of REQUIRED_SKILLS.entries()) {
-      player.character.skills[key] = clamp(player.character.skills[key] + closingTerms.playerFurnitureSkills[index] + (key === skill ? gain : 0));
+    if (closingTerms.furniture.length) {
+      for (const [index, key] of REQUIRED_SKILLS.entries()) {
+        player.character.skills[key] = clamp(player.character.skills[key] + closingTerms.playerFurnitureSkills[index] + (key === skill ? gain : 0));
+      }
+    } else {
+      const next = clamp(before + gain);
+      if (next !== before) player.character.skills[skill] = next;
     }
     training.push({ id: 'player', skill, gain: player.character.skills[skill] - before });
   }

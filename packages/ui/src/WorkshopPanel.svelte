@@ -1,11 +1,12 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
   import { craftingRecipes, workshopForecast } from './items-view.js';
   import { heldMoneyNotice } from './purse-view.js';
   import { formatMilli } from './milli-format.js';
   import ItemCard from './ItemCard.svelte';
 
+  export let session:CharacterLifeSessionState;
   export let state:TileTrialState;
   export let npcs:WorldNpc[]=[];
   export let tileId:string;
@@ -22,7 +23,7 @@
   $: orders=workshop?.orders??[];
   $: recipes=craftingRecipes(state,tileId,purse.moneyMilli);
   $: holdNotice=heldMoneyNotice(purse);
-  $: forecast=workshopForecast(state,npcs,tileId);
+  $: forecast=workshopForecast(state,npcs,tileId,session);
   $: capacity=forecast.capacity;
   $: failure=managementError&&['PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'].includes(managementError.action)?managementError.message:'';
 

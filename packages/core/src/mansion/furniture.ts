@@ -77,8 +77,6 @@ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNp
       || (source.intimate && isIntimateMansionRole(role)) || (role && source.roles.includes(role));
     const row = own ? source : role === 'accountant' ? source.accountant : undefined;
     if (!row) continue;
-    if (npc.household.room !== row.room.id && !(row.trainees && npcTrainingSkill(npc) !== null)
-      && !(row.intimate && isIntimateMansionRole(role)) && !(role && row.roles.includes(role))) continue;
     for (const [key, value] of Object.entries(row.amounts)) {
       const kind = key as EffectKind;
       if (kind === 'roleBonusBps' && role !== 'accountant') continue;

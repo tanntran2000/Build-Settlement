@@ -1,19 +1,46 @@
 import {expect,it,vi} from 'vitest';
-import {mansionTerms,trainingRefusal,TRAINING_REFUSALS} from '@haven/core';
+import {difficultyProfile,homeUpkeepMilli,npcBeds,trainingRefusal,TRAINING_REFUSALS} from '@haven/core';
 import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
 import {command,populate,stock,succeeded,town} from '../../../simulation/src/__tests__/acquisition-fixture.js';
 import {healthLine,workshopForecast} from '../items-view.js';
 import {mansionFurnitureView,mansionTrainingView,mansionView} from '../mansion-view.js';
 function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
 it('F2 Comfort selects the closing funding receipt at treasury boundaries',()=>{
+  const funding: [boolean,number,number][]=[];
   for(const offset of [-1,0,1]){
     const s=town();populate(s,['estate-1']);s.npcs[0].household.role='maid';
     s.city.society!.mansion.rooms[0].furniture=['cooking-tools'];
-    stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
+    const classes=s.city.society!.classes;classes.free=0;
+    for(const group of [classes.makers,classes.luminaries,classes.merchants])Object.assign(group,{common:0,elite:0});
+    for(const key of ['free','makers','luminaries','merchants'] as const)classes.bound[key]=0;
+    s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=0;
+    for(const tile of s.city.tiles)if(tile.building&&!tile.id.startsWith('estate-'))Object.assign(tile.building,{workers:0,enabled:false});
+    stock(s).gold=10000+offset;
     const loaded=portable(s),before=JSON.stringify(loaded),r=succeeded(loaded,'END_WEEK',{expectedWeek:loaded.city.world.week});
     expect(mansionView(loaded.city,loaded.npcs,loaded).summary!.comfort).toBe(r.report!.mansion!.comfortSupply+' / '+r.report!.mansion!.comfortNeed);
     expect(JSON.stringify(loaded)).toBe(before);
+    funding.push([r.report!.mansion!.upkeepPaid,r.report!.mansion!.comfortSupply,r.report!.mansion!.comfortNeed]);
+    const report=r.report!,wages=report.household!.wagesPaidMilli,operating=report.upkeepPaidMilli;
+    expect(wages).toBe(2000);
+    expect([operating,report.unpaidUpkeepMilli,report.farmBatchGoldMilli,report.farmExtraUpkeepMilli,report.taxMilli,
+      report.goods.revenueMilli,report.laws!.incomeMilli,report.trainingGoldMilli,report.luxuryImportedMilli,report.order!.theftMilli.gold??0]).toStrictEqual(Array(10).fill(0));
+    expect(report.crimeEvent!.event).toBeNull();
+    const bps=difficultyProfile(loaded.city.society!.difficulty).upkeepBps;
+    let available=10000+offset-wages-operating;
+    const homes=loaded.city.tiles.flatMap((tile,index)=>{
+      const b=tile.building;if(!b||!npcBeds(b.typeId,b.level))return [];
+      const due=tile.id==='estate-1'?report.mansion!.upkeepMilli:homeUpkeepMilli(b,bps),before=available,paid=available>=due?due:0;
+      available-=paid;return [{index,id:tile.id,enabled:b.enabled,before,due,paid}];
+    });
+    expect(homes.map(h=>[h.index,h.id,h.enabled,h.due])).toStrictEqual([[34,'house-5',false,2000],[73,'estate-1',true,6000],[74,'estate-2',true,2000]]);
+    expect(homes.map(h=>h.paid)).toStrictEqual(offset<0?[2000,0,2000]:[2000,6000,0]);
+    expect(report.householdUpkeep).toStrictEqual(offset<0?{paidMilli:4000,unpaidMilli:6000}:{paidMilli:8000,unpaidMilli:2000});
+    expect(homes.reduce((n,h)=>n+h.paid,0)).toBe(report.householdUpkeep!.paidMilli);
+    expect(available).toBe(stock(r.next).gold);expect(available).toBe(offset<0?3999:offset);
+    console.info('Comfort receipt '+JSON.stringify({gold:10000+offset,wages,operating,homes,householdUpkeep:report.householdUpkeep,mansion:report.mansion,closingGold:available}));
+
   }
+  expect(funding).toStrictEqual([[false,2,1],[true,5,1],[true,5,1]]);
 });
 it('F3 exhausted returning Hall manager quotes the same one-worker capacity',()=>{
   let s=town();populate(s,['estate-2']);

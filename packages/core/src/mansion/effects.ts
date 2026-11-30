@@ -128,8 +128,8 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   let vaultLossCapBps: number | undefined;
   const furniture = compileFurniture(city.society.mansion.rooms);
   const npcFurniture = compileNpcFurniture(furniture, npcs);
-  const playerFurnitureSkills = REQUIRED_SKILLS.map(skill => furnitureDelta(furniture.reduce((sum, row) =>
-    sum + (row.trainees ? row.amounts[`skillGrowth:${skill}`] ?? 0n : 0n), 0n)));
+  const playerFurnitureSkills = furniture.length ? REQUIRED_SKILLS.map(skill => furnitureDelta(furniture.reduce((sum, row) =>
+    sum + (row.trainees ? row.amounts[`skillGrowth:${skill}`] ?? 0n : 0n), 0n))) : [];
   let furnitureRegen = 0;
   for (const row of furniture) {
     roomComfort += furnitureDelta(row.amounts.comfort);
