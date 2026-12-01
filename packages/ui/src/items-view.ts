@@ -117,21 +117,26 @@ function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:st
   return {npc,worn};
 }
 
-export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null} {
-  const opening=session?payNpcWages(session).session:undefined;
-  const city=opening?.city??state,roster=opening?.npcs??npcs;
-  const b=city.tiles.find(t=>t.id===tileId)?.building;
-  if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
-  const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
-  if(!operation.operating){
-    const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
-      operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
-      operation.reason==='herbs'?'Idle this week: not enough Herbs.':
-      b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
-    return {capacity:0,reason};
+export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null}|undefined {
+  try {
+    const opening=session?payNpcWages(session).session:undefined;
+    const city=opening?.city??state,roster=opening?.npcs??npcs;
+    const b=city.tiles.find(t=>t.id===tileId)?.building;
+    if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
+    const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
+    if(!operation.operating){
+      const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
+        operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
+        operation.reason==='herbs'?'Idle this week: not enough Herbs.':
+        b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
+      return {capacity:0,reason};
+    }
+    const {npc,worn}=postedEquipment(city,roster,tileId);
+    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
+    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+  } catch {
+    // Imported checkpoints can exceed safe arithmetic in the weekly projection.
+    return undefined;
   }
-  const {npc,worn}=postedEquipment(city,roster,tileId);
-  const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
-  return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
 }
-export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number=>workshopForecast(state,npcs,tileId).capacity;
+export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number|undefined=>workshopForecast(state,npcs,tileId)?.capacity;

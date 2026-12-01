@@ -24,7 +24,6 @@
   $: recipes=craftingRecipes(state,tileId,purse.moneyMilli);
   $: holdNotice=heldMoneyNotice(purse);
   $: forecast=workshopForecast(state,npcs,tileId,session);
-  $: capacity=forecast.capacity;
   $: failure=managementError&&['PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'].includes(managementError.action)?managementError.message:'';
 
   async function run(type:string,fields:Record<string,unknown>,opener:HTMLButtonElement) {
@@ -37,8 +36,8 @@
 
 <section bind:this={root} class="workshop" aria-label={building?.typeId==='smithy'?'Smithy workshop':`${name} brewing`}>
   <header><p class="eyebrow">Workshop ledger · {tileId}</p><h4>{name} · {building?.typeId==='smithy'?'Craft orders':'Brew orders'}</h4></header>
-  <p class="capacity">{Math.min(orders.length,capacity)} of {capacity} this week · {orders.length} / {CRAFT_TRIAL.queueCap} orders queued</p>
-  {#if forecast.reason}<p><strong>{forecast.reason}</strong></p>{/if}
+  <p class="capacity">{#if forecast}{Math.min(orders.length,forecast.capacity)} of {forecast.capacity} this week{:else}Capacity unavailable this week.{/if} · {orders.length} / {CRAFT_TRIAL.queueCap} orders queued</p>
+  {#if forecast?.reason}<p><strong>{forecast.reason}</strong></p>{/if}
   <p>Forecast includes this week's tax, upkeep and Herb production. Inputs and the fee are held when you place an order.</p>
   {#if !building?.enabled}<p>Workshop paused. Orders and ready outputs are kept.</p>{/if}
   {#if failure}<p role="alert" class="failure">{failure}</p>{/if}
