@@ -297,6 +297,7 @@ describe('F1 weekly workshop operation forecast', () => {
       s.city.tiles.find(t => t.id === 'field-1')!.building!.workers = 1;
     }
     const before = JSON.stringify(s), forecast = view.workshopForecast(s.city, s.npcs, tileId);
+    if (!forecast) throw Error('Parity fixture did not produce a forecast');
     expect(JSON.stringify(s)).toBe(before);
     const resolved = executeCharacterLifeCommand(s, { type: 'END_WEEK', expectedRevision: s.city.revision, expectedWeek: s.city.world.week });
     if (!resolved.success) throw Error(`Parity fixture: ${resolved.error.code}: ${resolved.error.message}`);
