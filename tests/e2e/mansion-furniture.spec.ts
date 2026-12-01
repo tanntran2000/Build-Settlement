@@ -53,6 +53,7 @@ for(const width of [1280,1600]){
     await page.keyboard.press('Tab');const set=yard.getByRole('button',{name:'Set training for Player',exact:true});await expect(set).toBeFocused();await page.keyboard.press('Enter');
     expect((await exportLife(page)).player.needs.trainingSkill).toBe('management');
     await go(page,'session');await page.getByRole('button',{name:'Save locally',exact:true}).click();
+    await expect(page.getByRole('region', { name: 'Planning checkpoints', exact: true }).getByRole('status')).toHaveText('Saved in this browser.');
     await page.reload();await page.getByRole('button',{name:'Continue',exact:true}).click();
     expect((await exportLife(page)).player.needs.trainingSkill).toBe('management');
     await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
