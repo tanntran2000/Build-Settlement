@@ -1,5 +1,25 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## DEPS-01 (cross-spawn security update, lockfile only) — PR #114 G6 (2026-12-01 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** The required `npm audit` step is green again on `main`. Next: Mansion plan correction 38 — PR #113 (Mansion R4) updates from `main`, then Claude Tester, Astra round 5 and G5.
+
+- **Merge.** PR #114 (`chore(deps): bump cross-spawn to 7.1.2 for GHSA-ghv9-86vm-4v8m`) was merged under G5 at 2026-12-01T13:31:59Z (GitHub account `tanntran2000`; the owner reported "Dot đã merg và xanh").
+  - Merge/main commit: `27ea1c99f37add27c1a33168bcf88e32891a7091` (parents `3c956f7`, `34db76e`).
+  - Accepted head: `34db76e2e20773d311e8976fbf29a429a62159d4`. Base: `3c956f7` (Mansion R3 #112 merged).
+- **Trees.** The merge tree `2445212c0a56a456802535ad4970924eebe7891d` is identical to the accepted head tree `2445212c0a56a456802535ad4970924eebe7891d`. Claude checked this locally.
+- **Main CI.** Quality Gate run [46657339183](https://github.com/tanntran2000/Build-Settlement/actions/runs/46657339183), job 142677231818 (push, at the merge SHA), SUCCESS at 2026-12-01T13:51:35Z: npm audit 0 vulnerabilities, 169 unit test files, 459/459 Chromium smoke (17.8 min).
+- **Pre-merge, at `34db76e`:**
+  - Claude Tester gates 1–7 exit 0 (154 architecture, 3,618 unit), full smoke 459/459 with `CI=1` on the first run (2026-12-01T12:30:59Z–13:18:05Z, 42.0 min); bundle byte-identical against the same head built with `main`'s lockfile.
+  - PR CI: quality-gate run 46646697511 SUCCESS; claude-review run 46646697590 pass.
+  - Astra 6.2 high: round 1 PASS, 0 findings (thread `mcp:7405157a`).
+  - Builder (Sol 6.1 xhigh, `mcp:fda26039`): four HOLDs before any push (CRLF commit, laptop sleep during smoke, event-query failure, baseline-loader failure), each released by the owner.
+- **Evidence.** [`docs/verification/deps-01-pr114/`](https://github.com/tanntran2000/Build-Settlement/tree/c70d9b8434eef8bf9f99fa6a56c7325c3dae149c/docs/verification/deps-01-pr114) on branch `docs/deps-01`, at `c70d9b8` (148 files, SHA-256 147/147 re-checked from git archive). WP `9f61335` on the same branch.
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - "Mở PR deps riêng"; "Cho làm lại"; "Chạy lại smoke"; "Cho so bundle, push"; "Push, Claude so bundle";
+  - Merge report: "Dot đã merg và xanh".
+- **Disclosed.** GHSA-ghv9-86vm-4v8m (critical, published 2026-12-01T02:58Z) affected `cross-spawn` 7.0.6, a dev-only dependency of `eslint`; the game bundle is unchanged. `cross-spawn` 7.1.2 was published 2026-11-29. Smoke runs on Chromium only.
+
 ## Mansion R3 (Player needs, Concubine and Wife, Wife death save) — PR #112 G6 (2026-11-29 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** Mansion PR R3 of 4 is merged; the ruleset stays `tile-society-15` (no save upgrade). Before R4: the owner decides furniture price calibration, then R4 Step 0.
