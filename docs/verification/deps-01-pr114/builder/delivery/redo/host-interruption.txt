@@ -1,0 +1,43 @@
+HEAD: 34db76e2e20773d311e8976fbf29a429a62159d4
+TREE: 2445212c0a56a456802535ad4970924eebe7891d
+UTC: 2026-12-01T10:39:15.1449249Z
+Observation: clock.sleep requested 25000 ms and returned elapsed 3993.8581 seconds; smoke log last completed test is 20, with no final exit recorded.
+
+Processes from the current smoke attempt:
+[
+    {
+        "Id":  21980,
+        "ProcessName":  "node",
+        "CPU":  17.390625,
+        "StartTime":  "\/Date(1796116821613)\/",
+        "Responding":  true
+    },
+    {
+        "Id":  38880,
+        "ProcessName":  "node",
+        "CPU":  0.296875,
+        "StartTime":  "\/Date(1796116546373)\/",
+        "Responding":  true
+    }
+]
+System sleep/resume events within the last two hours:
+[
+    {
+        "TimeCreated":  "\/Date(1796121498421)\/",
+        "Id":  1,
+        "ProviderName":  "Microsoft-Windows-Power-Troubleshooter",
+        "Message":  "The system has returned from a low power state.\r\n\r\nSleep Time: ‎2026‎-‎12‎-‎01T09:31:50.594393600Z\r\nWake Time: ‎2026‎-‎12‎-‎01T10:38:17.934097100Z\r\n\r\nWake Source: Power Button"
+    },
+    {
+        "TimeCreated":  "\/Date(1796117520446)\/",
+        "Id":  107,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "Message":  "The system has resumed from sleep."
+    },
+    {
+        "TimeCreated":  "\/Date(1796117518249)\/",
+        "Id":  42,
+        "ProviderName":  "Microsoft-Windows-Kernel-Power",
+        "Message":  "The system is entering sleep.\r\n\r\nSleep Reason: Button or Lid"
+    }
+]

@@ -1,0 +1,35 @@
+DEPS-01 Astra review round 1
+mcp:7405157a-f9e6-4a7f-8ff2-3048f60ae5ab  completed  codex/gpt-6.2-astra
+
+[user]
+DEPS-01 independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests. Use git object commands (git show / git diff on commits) and read-only network lookups only; the working tree may be in use by the Tester.
+
+PR: https://github.com/tanntran2000/Build-Settlement/pull/114, head 34db76e2e20773d311e8976fbf29a429a62159d4 (tree 2445212c0a56a456802535ad4970924eebe7891d), base main 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9.
+Binding WP: docs/superpowers/plans/2026-12-01-deps-01-cross-spawn.md at 9f613354491e438ab95719c7acf8d8375b527f32 (branch docs/deps-01). Read it first.
+Owner (Tân), verbatim: "Mở PR deps riêng"; "Cho làm lại"; "Chạy lại smoke"; "Cho so bundle, push"; "Push, Claude so bundle".
+
+Check and report:
+1. The diff main...head is exactly the three cross-spawn lines in package-lock.json (version/resolved/integrity 7.0.6 → 7.1.2); no other file, no line-ending change, commit message as in the WP.
+2. The new integrity equals the registry's `npm view cross-spawn@7.1.2 dist.integrity`; the resolved URL is the official registry tarball.
+3. cross-spawn 7.1.2's dependencies match the lockfile entry (which ^2.0.1, path-key ^3.1.0, shebang-command ^2.0.0) and eslint 10.12.0's declared range accepts it; no other lockfile entry needs to change.
+4. GHSA-ghv9-86vm-4v8m: still active, range covers 7.0.6, and 7.1.2 is patched. Note anything unusual about the 7.1.x releases (published 2026-11-29) from the public metadata.
+5. No CI weakening, no audit exception, nothing outside WP scope (LAW-01, LAW-08).
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/deps-01/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1/P2/P3) with evidence (commands and outputs). Reply with the verdict and the file's SHA-256.
+
+
+[assistant]
+I’ll read the binding WP first, then compare the pinned Git objects and check the release and advisory records. I’ll write the review to the requested local draft path.
+
+[assistant]
+The committed lockfile matches the base byte for byte after substituting the three approved values. I also confirmed the registry integrity and ESLint range. The upstream release notes explain why two patch releases followed 7.1.0 within hours, and I’ll include that context in the review.
+
+[assistant]
+**VERDICT: PASS** — No P1, P2, or P3 findings on [PR #114](https://github.com/tanntran2000/Build-Settlement/pull/114) at `34db76e2e20773d311e8976fbf29a429a62159d4`.
+
+Replacing the three approved `cross-spawn` values in the base lockfile reproduced the head lockfile byte for byte. The commit message matches the WP. The official tarball’s SHA-512 matches both `npm view` and the lockfile. ESLint’s range accepts 7.1.2, and all three transitive dependencies are satisfied by their existing pins. The diff contains no CI change or audit exception.
+
+The advisory remains active. It covers 7.0.6, and 7.1.2 carries the fix. The three 7.1.x releases appeared within roughly nine hours on November 29 Bangkok time. Version 7.1.1 fixed a separate Windows security issue, and 7.1.2 corrected a batch-file path regression introduced in 7.1.0. [GitHub advisory](https://github.com/advisories/GHSA-ghv9-86vm-4v8m) · [7.1.1 release](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.1) · [7.1.2 release](https://github.com/moxystudio/node-cross-spawn/releases/tag/v7.1.2)
+
+[Read the review and command evidence](C:/Users/Admin/.t3/local-drafts/deps-01/astra-review/astra-round1.md)  
+**File SHA-256** `DFB17FBF887E5FC941130319B61C7B23C95E4EDD13C773F9CDE662A5E68A5040`

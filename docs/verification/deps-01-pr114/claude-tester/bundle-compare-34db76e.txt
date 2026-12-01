@@ -1,0 +1,126 @@
+UTC start: 2026-12-01T13:18:05Z
+HEAD: 34db76e2e20773d311e8976fbf29a429a62159d4  tree: 2445212c0a56a456802535ad4970924eebe7891d
+
+===== npm run build =====
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 298 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/index-CrvT1An_.css                  [39m[1m[2m 41.99 kB[22m[1m[22m[2m │ gzip:   8.35 kB[22m
+[2mdist/[22m[36massets/index-DXSRPr6x.js                   [39m[1m[33m596.75 kB[39m[22m[2m │ gzip: 190.07 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 7.33s[39m
+===== exit=0 : npm run build =====
+    "node_modules/cross-spawn": {
+      "version": "7.0.6",
+
+===== npm ci --ignore-scripts =====
+
+added 190 packages, and audited 196 packages in 13s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+1 critical severity vulnerability
+
+To address all issues, run:
+  npm audit fix
+
+Run `npm audit` for details.
+===== exit=0 : npm ci --ignore-scripts =====
+
+===== npm run build =====
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 298 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/index-CrvT1An_.css                  [39m[1m[2m 41.99 kB[22m[1m[22m[2m │ gzip:   8.35 kB[22m
+[2mdist/[22m[36massets/index-DXSRPr6x.js                   [39m[1m[33m596.75 kB[39m[22m[2m │ gzip: 190.07 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.23s[39m
+===== exit=0 : npm run build =====
+
+===== npm ci =====
+
+added 190 packages, and audited 196 packages in 13s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+===== exit=0 : npm ci =====
+
+status after restore:
+(end status)
+
+head build:
+  index-DXSRPr6x.js gzip=189032
+  index-CrvT1An_.css gzip=8373
+  total gzip=197405
+main-lockfile build:
+  index-DXSRPr6x.js gzip=189032
+  index-CrvT1An_.css gzip=8373
+  total gzip=197405
+
+===== diff -r dist-head dist-main-lock =====
+===== exit=0 (0 = byte-identical) =====
+9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5 *dist-head/assets/PixelifySans-Variable-lrcDQVzA.ttf
+fd19b09d7b98767cecd00097e14dc9cd163508d241d0408135ad8873474e18c7 *dist-head/assets/index-CrvT1An_.css
+e4906f5c24f60b34695aaf15f8e488743561bd5103ba51e142569ab08a8dbefa *dist-head/assets/index-DXSRPr6x.js
+200bebd65602fd2eeb2dcb7e5529bc0452ffc8b12f49311eaadc8047e4acb427 *dist-head/index.html
+9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5 *dist-main-lock/assets/PixelifySans-Variable-lrcDQVzA.ttf
+fd19b09d7b98767cecd00097e14dc9cd163508d241d0408135ad8873474e18c7 *dist-main-lock/assets/index-CrvT1An_.css
+e4906f5c24f60b34695aaf15f8e488743561bd5103ba51e142569ab08a8dbefa *dist-main-lock/assets/index-DXSRPr6x.js
+200bebd65602fd2eeb2dcb7e5529bc0452ffc8b12f49311eaadc8047e4acb427 *dist-main-lock/index.html
+UTC end: 2026-12-01T13:19:42Z
+bundle exit 0

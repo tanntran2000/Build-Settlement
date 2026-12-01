@@ -1,0 +1,32 @@
+HEAD: 829e7efd2e4663736738d94d6421e3179e60b978
+TREE: 26e1b321bdf2def417a3ea5a06abbbde59965eff
+BASE: 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+UTC: 2026-12-01T09:09:31.476Z
+
+HOLD: post-commit scope validation failed. No repair, gates, smoke or push attempted.
+
+COMMAND: git show --format=fuller --stat --oneline HEAD
+829e7efd chore(deps):
+ package-lock.json | 8274 ++++++++++++++++++++++++++---------------------------
+ 1 file changed, 4137 insertions(+), 4137 deletions(-)
+EXIT CODE: 0
+
+COMMAND: git diff --numstat origin/main...HEAD
+4137	4137	package-lock.json
+EXIT CODE: 0
+
+COMMAND: git diff --ignore-space-at-eol --numstat origin/main...HEAD
+3	3	package-lock.json
+EXIT CODE: 0
+
+COMMAND: git status --short --branch
+## chore/deps-01-cross-spawn...origin/main [ahead 1]
+EXIT CODE: 0
+
+COMMAND: git rev-parse feat/mansion-furniture
+4f0c3935e365ab8d3f4ab607bb9719e170807fc7
+EXIT CODE: 0
+
+COMMAND: git diff --name-only origin/main...HEAD
+package-lock.json
+EXIT CODE: 0

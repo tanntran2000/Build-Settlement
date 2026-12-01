@@ -1,0 +1,14 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const cp=require('node:child_process');
+const {dir,cwd,base,header,git,sha}=require('./run.cjs');
+const relative='packages/ui/src/HomeRobberyCard.svelte';
+const original=cp.execFileSync('git',['show',base+':'+relative],{cwd,windowsHide:true});
+const filtered=cp.execFileSync('git',['cat-file','--filters',base+':'+relative],{cwd,windowsHide:true});
+const current=fs.readFileSync(path.join(cwd,relative));
+const measure=bytes=>({bytes:bytes.length,sha256:sha(bytes),crBytes:[...bytes].filter(byte=>byte===13).length,lfBytes:[...bytes].filter(byte=>byte===10).length});
+const normalized=bytes=>bytes.toString('utf8').replaceAll('\r\n','\n');
+const result={utc:new Date().toISOString(),file:relative,baseGitBlob:measure(original),baseThroughExistingCheckoutFilters:measure(filtered),currentWorktree:measure(current),rawBaseEqualsCurrent:original.equals(current),filteredBaseEqualsCurrent:filtered.equals(current),equalAfterCRLFNormalization:normalized(original)===normalized(current)&&normalized(filtered)===normalized(current),gitStatus:git('status','--porcelain=v1'),committedFileDiff:git('diff',base,'HEAD','--',relative),interpretation:'Read-only diagnosis after HOLD only. No source or loader edit and no build/measurement retry.'};
+fs.writeFileSync(path.join(dir,'source-byte-diagnosis.json'),JSON.stringify(result,null,2)+'\n','utf8');
+fs.writeFileSync(path.join(dir,'source-byte-diagnosis.txt'),header()+'COMMANDS: git show <base>:<file>; git cat-file --filters <base>:<file>; fs.readFileSync(<worktree file>); read-only byte/CR/LF counts\n'+JSON.stringify(result,null,2)+'\nEXIT CODE: 0\n','utf8');
+console.log(JSON.stringify(result,null,2));

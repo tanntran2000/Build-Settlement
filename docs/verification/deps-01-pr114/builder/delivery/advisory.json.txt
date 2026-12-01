@@ -1,0 +1,39 @@
+HEAD: 4f0c3935e365ab8d3f4ab607bb9719e170807fc7
+TREE: 70adfdb9233a7a4ea8381561082d9aed982a8306
+BASE: 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+UTC START: 2026-12-01T09:07:30.216Z
+COMMAND: gh api advisories/GHSA-ghv9-86vm-4v8m
+
+
+Extracted advisory fields; unrelated credits and profile metadata omitted.
+{
+  "ghsa_id": "GHSA-ghv9-86vm-4v8m",
+  "html_url": "https://github.com/advisories/GHSA-ghv9-86vm-4v8m",
+  "summary": "cross-spawn: Command injection on Windows when spawning batch files",
+  "severity": "critical",
+  "published_at": "2026-12-01T02:58:48Z",
+  "updated_at": "2026-12-01T02:58:49Z",
+  "withdrawn_at": null,
+  "vulnerabilities": [
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cross-spawn"
+      },
+      "vulnerable_version_range": ">= 7.0.0, < 7.1.0",
+      "first_patched_version": "7.1.0",
+      "vulnerable_functions": []
+    },
+    {
+      "package": {
+        "ecosystem": "npm",
+        "name": "cross-spawn"
+      },
+      "vulnerable_version_range": "< 6.0.7",
+      "first_patched_version": "6.0.7",
+      "vulnerable_functions": []
+    }
+  ]
+}
+
+EXIT CODE: 0 (original gh api retrieval)

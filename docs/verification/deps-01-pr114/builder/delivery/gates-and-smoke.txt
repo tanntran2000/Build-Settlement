@@ -1,0 +1,15 @@
+HEAD: 829e7efd2e4663736738d94d6421e3179e60b978
+TREE: 26e1b321bdf2def417a3ea5a06abbbde59965eff
+BASE: 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+UTC: 2026-12-01T09:09:31.476Z
+
+NOT RUN: HOLD occurred during commit step, before quiet-machine recording and gates.
+Gate 1: git diff --check origin/main...HEAD — NOT RUN; no exit code
+Gate 2: npm run lint — NOT RUN; no exit code
+Gate 3: npm run typecheck — NOT RUN; no exit code
+Gate 4: npm run check:architecture — NOT RUN; no exit code
+Gate 5: npm run test:architecture — NOT RUN; no exit code
+Gate 6: npm test — NOT RUN; no exit code; unit total unavailable
+Gate 7: npm run build — NOT RUN; no exit code; bundle comparison unavailable
+Full smoke: CI=1 npm run test:smoke — NOT RUN; no exit code; smoke total unavailable
+Push: NOT ATTEMPTED

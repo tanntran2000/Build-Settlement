@@ -1,0 +1,22 @@
+HEAD: 34db76e2e20773d311e8976fbf29a429a62159d4
+TREE: 2445212c0a56a456802535ad4970924eebe7891d
+BASE: 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+
+git diff --check origin/main...HEAD: exit 0
+npm run lint: exit 0
+npm run typecheck: exit 0
+npm run check:architecture: exit 0
+npm run test:architecture: exit 0
+npm test: exit 0
+npm run build: exit 0
+CI=1 npm run test:smoke: exit 1
+
+HOLD 2: Full smoke reported failure for test 21, 375px life shell accessibility baseline, after host sleep.
+Host sleep: 2026-12-01T09:31:50.594393600Z; wake: 2026-12-01T10:38:17.934097100Z.
+Windows System Power-Troubleshooter event 1 supplies these times; Kernel-Power event 42 records Button or Lid.
+Smoke progress before stopping: 22 observed passes, 1 observed failure, 436 not completed out of 459.
+The owned smoke process tree was stopped after failure was observed; wrapper exit 1 is from that stop, not a natural full-suite aggregate exit.
+No test retry, baseline build, bundle comparison or push followed.
+Working tree clean: true.
+
+Individual gate logs and smoke.txt contain full output and UTC start/end.

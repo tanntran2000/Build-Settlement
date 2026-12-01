@@ -1,0 +1,27 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const { cwd, dir, header, git } = require('./run.cjs');
+const smoke = fs.readFileSync(path.join(dir, 'smoke.txt'), 'utf8');
+const passed = (smoke.match(/^\s*ok\s+\d+\s+\[chromium\]/gm) || []).length;
+const failed = (smoke.match(/^\s*x\s+\d+\s+\[chromium\]/gm) || []).length;
+const total = Number(smoke.match(/Running (\d+) tests/)[1]);
+const source = path.join(cwd, 'test-results/character-life-navigation--c0613-hell-accessibility-baseline-chromium');
+const target = path.join(dir, 'smoke-failure-artifacts');
+fs.cpSync(source, target, { recursive: true, force: false, errorOnExist: true });
+fs.copyFileSync(path.join(cwd, 'packages/ui/dist/assets/index-DXSRPr6x.js'), path.join(dir, 'gate-7-index-DXSRPr6x.js'));
+fs.copyFileSync(path.join(cwd, 'packages/ui/dist/assets/index-CrvT1An_.css'), path.join(dir, 'gate-7-index-CrvT1An_.css'));
+const artifactRows = fs.readdirSync(target).map(name => {
+  const bytes = fs.readFileSync(path.join(target, name));
+  return { name, bytes: bytes.length, sha256: crypto.createHash('sha256').update(bytes).digest('hex') };
+});
+const summaryFile = path.join(dir, 'gate-summary.json');
+const summary = JSON.parse(fs.readFileSync(summaryFile, 'utf8'));
+summary.results.push({ gate: 'smoke', command: 'CI=1 npm run test:smoke', exit: 1, completed: false, observedPassed: passed, observedFailed: failed, remainingNotCompleted: total - passed - failed, stopReason: 'HOLD 2: failed test 21 after host sleep; owned smoke process tree stopped, no retry' });
+summary.status = 'HOLD 2';
+fs.writeFileSync(summaryFile, JSON.stringify(summary, null, 2) + '\n', 'utf8');
+const details = `HOLD 2: Full smoke reported failure for test 21, 375px life shell accessibility baseline, after host sleep.\nHost sleep: 2026-12-01T09:31:50.594393600Z; wake: 2026-12-01T10:38:17.934097100Z.\nWindows System Power-Troubleshooter event 1 supplies these times; Kernel-Power event 42 records Button or Lid.\nSmoke progress before stopping: ${passed} observed passes, ${failed} observed failure, ${total - passed - failed} not completed out of ${total}.\nThe owned smoke process tree was stopped after failure was observed; wrapper exit 1 is from that stop, not a natural full-suite aggregate exit.\nNo test retry, baseline build, bundle comparison or push followed.\nWorking tree clean: ${git('status', '--porcelain=v1') === ''}.\n`;
+fs.writeFileSync(path.join(dir, 'HOLD-2.txt'), header() + `UTC: ${new Date().toISOString()}\n` + details + '\nRaw failure artifacts:\n' + JSON.stringify(artifactRows, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(dir, 'gates-and-smoke.txt'), header() + '\n' + summary.results.map(row => `${row.command}: exit ${row.exit}`).join('\n') + '\n\n' + details + '\nIndividual gate logs and smoke.txt contain full output and UTC start/end.\n', 'utf8');
+console.log(details);
+console.log(JSON.stringify(artifactRows, null, 2));

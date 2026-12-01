@@ -1,0 +1,19 @@
+HEAD: 34db76e2e20773d311e8976fbf29a429a62159d4
+TREE: 2445212c0a56a456802535ad4970924eebe7891d
+BASE: 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+UTC START: 2026-12-01T11:59:28.332Z
+COMMAND: powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:\Users\Admin\.t3\local-drafts\deps-01\delivery\redo\smoke-rerun\sleep-events.ps1 -StartUtc 2026-12-01T11:16:22.441Z -EndUtc 2026-12-01T11:59:27.951Z
+ARGV: ["-NoProfile","-ExecutionPolicy","Bypass","-File","C:\\Users\\Admin\\.t3\\local-drafts\\deps-01\\delivery\\redo\\smoke-rerun\\sleep-events.ps1","-StartUtc","2026-12-01T11:16:22.441Z","-EndUtc","2026-12-01T11:59:27.951Z"]
+ENV OVERRIDES: {}
+
+Get-WinEvent : The description string for parameter reference (%1) could not be found
+At C:\Users\Admin\.t3\local-drafts\deps-01\delivery\redo\smoke-rerun\sleep-events.ps1:6 char:20
++ ... Records = @(Get-WinEvent -LogName System -MaxEvents 5000 -ErrorAction ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [Get-WinEvent], EventLogException
+    + FullyQualifiedErrorId : The description string for parameter reference (%1) could not be found,Microsoft.PowerSh 
+   ell.Commands.GetWinEventCommand
+ 
+
+UTC END: 2026-12-01T11:59:30.988Z
+EXIT CODE: 1
