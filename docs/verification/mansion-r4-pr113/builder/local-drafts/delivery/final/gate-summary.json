@@ -1,0 +1,66 @@
+{
+  "head": "9112b09d17d9edc95e788fd7d14ed7afefa0a3b6",
+  "tree": "1a44a197a11eb2b9a7fc2c1745cfe40b655b6848",
+  "base": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+  "unitTests": 3680,
+  "unitFiles": 172,
+  "smokeTests": 461,
+  "gates": [
+    {
+      "name": "gate-1-diff",
+      "command": "git diff --check origin/main...HEAD",
+      "exitCode": 0,
+      "sha256": "705fe3a408350cf14e7d05c6757691cf95b3b7d069cf2e95236fa962fd5e26f5",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-1-diff.txt"
+    },
+    {
+      "name": "gate-2-lint",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "sha256": "0fdfa39ab3bd86a0a8965442c7ee23d04c4a847d7f877770efcb75350c1baa78",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-2-lint.txt"
+    },
+    {
+      "name": "gate-3-typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "sha256": "405baee9f9150a4d9f69b01754e68b8a3165a98f569906995d9c68e57a0bbe06",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-3-typecheck.txt"
+    },
+    {
+      "name": "gate-4-architecture",
+      "command": "npm run check:architecture",
+      "exitCode": 0,
+      "sha256": "7dd02d00a44bd5a583c7ca9dd9226197e07ba8eb314a49045fc5ef598c49b20a",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-4-architecture.txt"
+    },
+    {
+      "name": "gate-5-architecture-tests",
+      "command": "npm run test:architecture",
+      "exitCode": 0,
+      "sha256": "1d558c2f0cdae542be78f73d0501950cfc5165afad34ab721f8aa516f9a470fc",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-5-architecture-tests.txt"
+    },
+    {
+      "name": "gate-6-unit",
+      "command": "npm test",
+      "exitCode": 0,
+      "sha256": "e053ed5e9fd2c06f0ad1d9d17261e58494a0726e378d17011be048dcd5dd8304",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-6-unit.txt"
+    },
+    {
+      "name": "gate-7-build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "sha256": "03f718b32235f24e693fa3ba58bcbcbc47b38437b8551109322c245a6163f4cd",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\gate-7-build.txt"
+    },
+    {
+      "name": "full-smoke",
+      "command": "set CI=1&& npm run test:smoke",
+      "exitCode": 0,
+      "sha256": "8a20cdf4a61c369d4c88ffe9a800fd96c1f401a889a7ef57d5f2c9a77086eb73",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\final\\full-smoke.txt"
+    }
+  ]
+}

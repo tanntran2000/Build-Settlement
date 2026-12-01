@@ -1,0 +1,165 @@
+UTC 2026-11-30T14:40:02.972Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-review-r2.test.ts -t F8 --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts (6 tests | 5 failed | 1 skipped) 102ms
+   × F8 Player management trains unfurnished without preparing furniture or writing unrelated skills 44ms
+   × F8 Player technical trains unfurnished without preparing furniture or writing unrelated skills 13ms
+   × F8 Player medical trains unfurnished without preparing furniture or writing unrelated skills 16ms
+   × F8 Player combat trains unfurnished without preparing furniture or writing unrelated skills 13ms
+   × F8 Player negotiation trains unfurnished without preparing furniture or writing unrelated skills 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player management trains unfurnished without preparing furniture or writing unrelated skills
+AssertionError: expected { management: 1, technical: 1, …(3) } to strictly equal { management: 1, technical: +0, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "combat": 0,
++   "combat": 1,
+    "management": 1,
+-   "medical": 0,
+-   "negotiation": 0,
+-   "technical": 0,
++   "medical": 1,
++   "negotiation": 1,
++   "technical": 1,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:16:20
+     14|     for(const key of REQUIRED_SKILLS)Object.defineProperty(player.char…
+     15|     const report=runMansionWeek(loaded.npcs,player,loaded.city.world.w…
+     16|     expect(writes).toStrictEqual(Object.fromEntries(REQUIRED_SKILLS.ma…
+       |                    ^
+     17|     expect(player.character.skills).toStrictEqual({...loaded.player.ch…
+     18|     expect(report.training).toStrictEqual([{id:'player',skill,gain:sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player technical trains unfurnished without preparing furniture or writing unrelated skills
+AssertionError: expected { management: 1, technical: 1, …(3) } to strictly equal { management: +0, technical: 1, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "combat": 0,
+-   "management": 0,
+-   "medical": 0,
+-   "negotiation": 0,
++   "combat": 1,
++   "management": 1,
++   "medical": 1,
++   "negotiation": 1,
+    "technical": 1,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:16:20
+     14|     for(const key of REQUIRED_SKILLS)Object.defineProperty(player.char…
+     15|     const report=runMansionWeek(loaded.npcs,player,loaded.city.world.w…
+     16|     expect(writes).toStrictEqual(Object.fromEntries(REQUIRED_SKILLS.ma…
+       |                    ^
+     17|     expect(player.character.skills).toStrictEqual({...loaded.player.ch…
+     18|     expect(report.training).toStrictEqual([{id:'player',skill,gain:sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player medical trains unfurnished without preparing furniture or writing unrelated skills
+AssertionError: expected { management: 1, technical: 1, …(3) } to strictly equal { management: +0, technical: +0, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "combat": 0,
+-   "management": 0,
++   "combat": 1,
++   "management": 1,
+    "medical": 1,
+-   "negotiation": 0,
+-   "technical": 0,
++   "negotiation": 1,
++   "technical": 1,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:16:20
+     14|     for(const key of REQUIRED_SKILLS)Object.defineProperty(player.char…
+     15|     const report=runMansionWeek(loaded.npcs,player,loaded.city.world.w…
+     16|     expect(writes).toStrictEqual(Object.fromEntries(REQUIRED_SKILLS.ma…
+       |                    ^
+     17|     expect(player.character.skills).toStrictEqual({...loaded.player.ch…
+     18|     expect(report.training).toStrictEqual([{id:'player',skill,gain:sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player combat trains unfurnished without preparing furniture or writing unrelated skills
+AssertionError: expected { management: 1, technical: 1, …(3) } to strictly equal { management: +0, technical: +0, …(3) }
+
+- Expected
++ Received
+
+  {
+    "combat": 1,
+-   "management": 0,
+-   "medical": 0,
+-   "negotiation": 0,
+-   "technical": 0,
++   "management": 1,
++   "medical": 1,
++   "negotiation": 1,
++   "technical": 1,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:16:20
+     14|     for(const key of REQUIRED_SKILLS)Object.defineProperty(player.char…
+     15|     const report=runMansionWeek(loaded.npcs,player,loaded.city.world.w…
+     16|     expect(writes).toStrictEqual(Object.fromEntries(REQUIRED_SKILLS.ma…
+       |                    ^
+     17|     expect(player.character.skills).toStrictEqual({...loaded.player.ch…
+     18|     expect(report.training).toStrictEqual([{id:'player',skill,gain:sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player negotiation trains unfurnished without preparing furniture or writing unrelated skills
+AssertionError: expected { management: 1, technical: 1, …(3) } to strictly equal { management: +0, technical: +0, …(3) }
+
+- Expected
++ Received
+
+  {
+-   "combat": 0,
+-   "management": 0,
+-   "medical": 0,
++   "combat": 1,
++   "management": 1,
++   "medical": 1,
+    "negotiation": 1,
+-   "technical": 0,
++   "technical": 1,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:16:20
+     14|     for(const key of REQUIRED_SKILLS)Object.defineProperty(player.char…
+     15|     const report=runMansionWeek(loaded.npcs,player,loaded.city.world.w…
+     16|     expect(writes).toStrictEqual(Object.fromEntries(REQUIRED_SKILLS.ma…
+       |                    ^
+     17|     expect(player.character.skills).toStrictEqual({...loaded.player.ch…
+     18|     expect(report.training).toStrictEqual([{id:'player',skill,gain:sta…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 skipped (6)
+   Start at  21:40:03
+   Duration  1.86s (transform 1.04s, setup 0ms, import 1.34s, tests 102ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:40:05.746Z

@@ -1,0 +1,70 @@
+diff --git a/packages/ui/src/WorkshopPanel.svelte b/packages/ui/src/WorkshopPanel.svelte
+index d17f804..aabe75c 100644
+--- a/packages/ui/src/WorkshopPanel.svelte
++++ b/packages/ui/src/WorkshopPanel.svelte
+@@ -24,7 +24,6 @@
+   $: recipes=craftingRecipes(state,tileId,purse.moneyMilli);
+   $: holdNotice=heldMoneyNotice(purse);
+   $: forecast=workshopForecast(state,npcs,tileId,session);
+-  $: capacity=forecast.capacity;
+   $: failure=managementError&&['PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'].includes(managementError.action)?managementError.message:'';
+ 
+   async function run(type:string,fields:Record<string,unknown>,opener:HTMLButtonElement) {
+@@ -37,8 +36,8 @@
+ 
+ <section bind:this={root} class="workshop" aria-label={building?.typeId==='smithy'?'Smithy workshop':`${name} brewing`}>
+   <header><p class="eyebrow">Workshop ledger · {tileId}</p><h4>{name} · {building?.typeId==='smithy'?'Craft orders':'Brew orders'}</h4></header>
+-  <p class="capacity">{Math.min(orders.length,capacity)} of {capacity} this week · {orders.length} / {CRAFT_TRIAL.queueCap} orders queued</p>
+-  {#if forecast.reason}<p><strong>{forecast.reason}</strong></p>{/if}
++  <p class="capacity">{#if forecast}{Math.min(orders.length,forecast.capacity)} of {forecast.capacity} this week{:else}Capacity unavailable this week.{/if} · {orders.length} / {CRAFT_TRIAL.queueCap} orders queued</p>
++  {#if forecast?.reason}<p><strong>{forecast.reason}</strong></p>{/if}
+   <p>Forecast includes this week's tax, upkeep and Herb production. Inputs and the fee are held when you place an order.</p>
+   {#if !building?.enabled}<p>Workshop paused. Orders and ready outputs are kept.</p>{/if}
+   {#if failure}<p role="alert" class="failure">{failure}</p>{/if}
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index e032d64..af14448 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -117,21 +117,26 @@ function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:st
+   return {npc,worn};
+ }
+ 
+-export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null} {
+-  const opening=session?payNpcWages(session).session:undefined;
+-  const city=opening?.city??state,roster=opening?.npcs??npcs;
+-  const b=city.tiles.find(t=>t.id===tileId)?.building;
+-  if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
+-  const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
+-  if(!operation.operating){
+-    const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
+-      operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
+-      operation.reason==='herbs'?'Idle this week: not enough Herbs.':
+-      b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
+-    return {capacity:0,reason};
++export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null}|undefined {
++  try {
++    const opening=session?payNpcWages(session).session:undefined;
++    const city=opening?.city??state,roster=opening?.npcs??npcs;
++    const b=city.tiles.find(t=>t.id===tileId)?.building;
++    if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
++    const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
++    if(!operation.operating){
++      const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
++        operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
++        operation.reason==='herbs'?'Idle this week: not enough Herbs.':
++        b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
++      return {capacity:0,reason};
++    }
++    const {npc,worn}=postedEquipment(city,roster,tileId);
++    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
++    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
++  } catch {
++    // Imported checkpoints can exceed safe arithmetic in the weekly projection.
++    return undefined;
+   }
+-  const {npc,worn}=postedEquipment(city,roster,tileId);
+-  const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
+-  return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+ }
+-export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number=>workshopForecast(state,npcs,tileId).capacity;
++export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number|undefined=>workshopForecast(state,npcs,tileId)?.capacity;

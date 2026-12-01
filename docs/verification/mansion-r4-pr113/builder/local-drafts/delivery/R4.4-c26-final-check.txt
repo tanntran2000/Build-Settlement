@@ -1,0 +1,28 @@
+UTC 2026-11-30T05:30:32.612Z
+HEAD d258eb88db2ac589423169f1ec18bf3f8b22cb66
+TREE 3764cd9a418584a7c7665a405f79b854a69d98ad
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-furniture.test.ts packages/simulation/src/__tests__/mansion-training.test.ts packages/simulation/src/__tests__/mansion-week.test.ts && npm run lint && npm run typecheck:core && npm run typecheck:simulation
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+
+ Test Files  3 passed (3)
+      Tests  78 passed (78)
+   Start at  12:30:34
+   Duration  2.43s (transform 2.23s, setup 0ms, import 3.21s, tests 2.11s, environment 1ms)
+
+
+> build-settlement@0.1.0 lint
+> eslint . --max-warnings=0
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+EXIT_CODE 0
+UTC_END 2026-11-30T05:31:03.321Z

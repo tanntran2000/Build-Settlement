@@ -1,0 +1,7 @@
+### Correction 35 (R4 fix round 3 GREEN message HOLD, 2026-12-01)
+
+Owner (Tân), verbatim: "Duyệt 1 dòng". The Builder held the correction 34 round at its first GREEN (`delivery/fix-r3/HOLD.md`, SHA-256 `1c6b188dd759e63bb0c12580ba9e10913fe62579f96dbbca907d780fe16d4107`). RED after the three approved test changes was as expected (controls pass, row 2 throws). With the uncommitted UI fix, row 2 renders `Capacity unavailable this week. · 1 / 6 orders queued` with no idle reason, but the new test expected the city executor's error message for End Week; the Character Life command returns its own shipped message `The action failed validation; the original session was preserved.` (`packages/simulation/src/character-life-command.ts:156`, checked by the orchestrator). The assertion stopped row 2 before its order, button and input-preservation checks.
+
+1. Apply exactly the one test-only change in `delivery/fix-r3/R3-1-atomic-message-proposal.json` (SHA-256 `513a9124d6239b7570bdad207a2b43519fac5e260d6c051113926cd3bfaf7774`): the expected message becomes `The action failed validation; the original session was preserved.`. The full `toStrictEqual`, the `EXECUTION_ERROR` code and every other assertion stay as they are; no product message changes.
+2. Re-run GREEN, then continue correction 33 items 1–4 unchanged.
+3. Correction 34 item 3 still binds: any further setup, product, gate or smoke failure is a HOLD with the output; no further attempt.

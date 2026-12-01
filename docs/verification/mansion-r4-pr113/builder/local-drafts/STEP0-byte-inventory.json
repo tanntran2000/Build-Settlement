@@ -1,0 +1,1596 @@
+{
+  "title": "MANSION R4 Step0 static byte inventory — proposals only, HOLD",
+  "schemaVersion": 1,
+  "createdUtc": "2026-11-29T12:45:50.415509+00:00",
+  "baseHead": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+  "baseTree": "2809ad0ecab5d01de194ce1ee618cc97c5558f07",
+  "repoEditsPerformed": false,
+  "productOrTestRunsPerformed": false,
+  "bindingInputs": [
+    {
+      "path": "binding-plan-10b0b8d.md",
+      "sha256": "9a9b96484cc4f3a398c7cea90aeb3c6340abc09b01e0cb62e87213acb8dd9cc4"
+    },
+    {
+      "path": "binding-spec-150131e.md",
+      "sha256": "b9c9cdd81e018def94c03cbfc186398df5cb8c25c3e2dd663a0602469d86af76"
+    }
+  ],
+  "hashRule": "Correction3 exception only shape additions plus projection proof; no R4 economics/hash bypass. Every unexpected pin change HOLD.",
+  "roomUpkeepChanges": [
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 50,
+      "jsonPath": "roomTypes.master-suite.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 119,
+      "jsonPath": "roomTypes.maids-quarters.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 183,
+      "jsonPath": "roomTypes.guard-quarters.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 247,
+      "jsonPath": "roomTypes.training-yard.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 308,
+      "jsonPath": "roomTypes.vault.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 371,
+      "jsonPath": "roomTypes.bedroom.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 427,
+      "jsonPath": "roomTypes.dungeon.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 513,
+      "jsonPath": "roomTypes.throne-room.upkeepMilli",
+      "before": "      \"upkeepMilli\": [\n        0,\n        100,\n        200\n      ],",
+      "after": "      \"upkeepMilli\": [\n        0,\n        200,\n        400\n      ],",
+      "afterValue": [
+        0,
+        200,
+        400
+      ],
+      "reason": "Correction19 item4"
+    }
+  ],
+  "furnitureCatalogBeforeAfter": [
+    {
+      "id": "single-bed",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 713,
+      "before": {
+        "name": "Single Bed",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": null,
+        "effects": [],
+        "addsBed": true
+      },
+      "after": {
+        "name": "Single Bed",
+        "priceMoneyMilli": 10000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": null,
+        "effects": [],
+        "addsBed": true
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Adds 1 bed; up to 3 per Bedroom; uses no furniture slot.",
+      "BP": 5,
+      "resaleMilli": 5000
+    },
+    {
+      "id": "bookshelf",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 723,
+      "before": {
+        "name": "Bookshelf",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "maids-quarters",
+          "bedroom"
+        ],
+        "hobby": "reading",
+        "effects": [
+          {
+            "kind": "skillGrowth:management",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Bookshelf",
+        "priceMoneyMilli": 2000,
+        "fitRooms": [
+          "maids-quarters",
+          "bedroom"
+        ],
+        "hobby": "reading",
+        "effects": [
+          {
+            "kind": "skillGrowth:management",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Management growth +1/week; Reading hobby bonus.",
+      "BP": 1,
+      "resaleMilli": 1000
+    },
+    {
+      "id": "armchair",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 740,
+      "before": {
+        "name": "Armchair",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcStress",
+            "level": 1,
+            "amount": -1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Armchair",
+        "priceMoneyMilli": 4000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcStress",
+            "level": 1,
+            "amount": -2
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "NPC Stress −2/week.",
+      "BP": 2,
+      "resaleMilli": 2000
+    },
+    {
+      "id": "sofa",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 756,
+      "before": {
+        "name": "Sofa",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom",
+          "master-suite"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcStress",
+            "level": 1,
+            "amount": -1
+          },
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Sofa",
+        "priceMoneyMilli": 6000,
+        "fitRooms": [
+          "bedroom",
+          "master-suite"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcStress",
+            "level": 1,
+            "amount": -2
+          },
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "NPC Stress −2/week; Joy +1/week.",
+      "BP": 3,
+      "resaleMilli": 3000
+    },
+    {
+      "id": "sex-toys",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 778,
+      "before": {
+        "name": "Sex Toys",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "master-suite",
+          "dungeon"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "sexExpGrowth",
+            "level": 1,
+            "amount": 1
+          },
+          {
+            "kind": "playerArousalRelief",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Sex Toys",
+        "priceMoneyMilli": 8000,
+        "fitRooms": [
+          "master-suite",
+          "dungeon"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "sexExpGrowth",
+            "level": 1,
+            "amount": 2
+          },
+          {
+            "kind": "playerArousalRelief",
+            "level": 1,
+            "amount": 2
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "sexExp growth +2/week; Player Arousal relief 2/week. Part and tier behavior awaits owner decision3.",
+      "BP": 4,
+      "resaleMilli": 4000
+    },
+    {
+      "id": "mini-shrine",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 800,
+      "before": {
+        "name": "Mini Shrine",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcMind",
+            "level": 1,
+            "amount": -1
+          },
+          {
+            "kind": "npcHope",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Mini Shrine",
+        "priceMoneyMilli": 4000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcMind",
+            "level": 1,
+            "amount": -1
+          },
+          {
+            "kind": "npcHope",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Mind 1 toward Light/week; Hope +1/week.",
+      "BP": 2,
+      "resaleMilli": 2000
+    },
+    {
+      "id": "cooking-tools",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 821,
+      "before": {
+        "name": "Cooking Tools",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "maids-quarters"
+        ],
+        "hobby": "cooking",
+        "effects": [
+          {
+            "kind": "nutrition",
+            "level": 1,
+            "amount": 1
+          },
+          {
+            "kind": "comfort",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Cooking Tools",
+        "priceMoneyMilli": 6000,
+        "fitRooms": [
+          "maids-quarters"
+        ],
+        "hobby": "cooking",
+        "effects": [
+          {
+            "kind": "nutrition",
+            "level": 1,
+            "amount": 1
+          },
+          {
+            "kind": "comfort",
+            "level": 1,
+            "amount": 2
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Nutrition +1/week; Comfort +2; Cooking hobby bonus.",
+      "BP": 3,
+      "resaleMilli": 3000
+    },
+    {
+      "id": "pen-and-quill",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 842,
+      "before": {
+        "name": "Pen and Quill",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "vault"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:negotiation",
+            "level": 1,
+            "amount": 1
+          },
+          {
+            "kind": "roleBonusBps",
+            "level": 1,
+            "amount": 11000
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Pen and Quill",
+        "priceMoneyMilli": 6000,
+        "fitRooms": [
+          "vault"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:negotiation",
+            "level": 1,
+            "amount": 2
+          },
+          {
+            "kind": "roleBonusBps",
+            "level": 1,
+            "amount": 11000
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Negotiation growth +2/week; role effect +10%. Recipient and cap await owner decisions2/5.",
+      "BP": 3,
+      "resaleMilli": 3000
+    },
+    {
+      "id": "incense-jar",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 863,
+      "before": {
+        "name": "Incense Jar",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "master-suite"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcStress",
+            "level": 1,
+            "amount": -1
+          },
+          {
+            "kind": "npcShame",
+            "level": 1,
+            "amount": -1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Incense Jar",
+        "priceMoneyMilli": 4000,
+        "fitRooms": [
+          "master-suite"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcStress",
+            "level": 1,
+            "amount": -1
+          },
+          {
+            "kind": "npcShame",
+            "level": 1,
+            "amount": -1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "NPC Stress −1/week; Shame −1/week.",
+      "BP": 2,
+      "resaleMilli": 2000
+    },
+    {
+      "id": "weapon-rack",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 884,
+      "before": {
+        "name": "Weapon Rack",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "guard-quarters",
+          "training-yard"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:combat",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Weapon Rack",
+        "priceMoneyMilli": 2000,
+        "fitRooms": [
+          "guard-quarters",
+          "training-yard"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:combat",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Combat growth +1/week.",
+      "BP": 1,
+      "resaleMilli": 1000
+    },
+    {
+      "id": "medicine-cabinet",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 901,
+      "before": {
+        "name": "Medicine Cabinet",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "master-suite"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:medical",
+            "level": 1,
+            "amount": 1
+          },
+          {
+            "kind": "playerRegen",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Medicine Cabinet",
+        "priceMoneyMilli": 4000,
+        "fitRooms": [
+          "master-suite"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:medical",
+            "level": 1,
+            "amount": 1
+          },
+          {
+            "kind": "playerRegen",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Medical growth +1/week; Player regen +1/week.",
+      "BP": 2,
+      "resaleMilli": 2000
+    },
+    {
+      "id": "tool-bench",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 922,
+      "before": {
+        "name": "Tool Bench",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "training-yard"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:technical",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Tool Bench",
+        "priceMoneyMilli": 2000,
+        "fitRooms": [
+          "training-yard"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "skillGrowth:technical",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Technical growth +1/week.",
+      "BP": 1,
+      "resaleMilli": 1000
+    },
+    {
+      "id": "lute",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 938,
+      "before": {
+        "name": "Lute",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": "music",
+        "effects": [
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Lute",
+        "priceMoneyMilli": 2000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": "music",
+        "effects": [
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Joy +1/week; Music hobby bonus.",
+      "BP": 1,
+      "resaleMilli": 1000
+    },
+    {
+      "id": "game-table",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 954,
+      "before": {
+        "name": "Game Table",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": "board_games",
+        "effects": [
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Game Table",
+        "priceMoneyMilli": 2000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": "board_games",
+        "effects": [
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Joy +1/week; Board Games hobby bonus.",
+      "BP": 1,
+      "resaleMilli": 1000
+    },
+    {
+      "id": "telescope",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 970,
+      "before": {
+        "name": "Telescope",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": "stargazing",
+        "effects": [
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Telescope",
+        "priceMoneyMilli": 2000,
+        "fitRooms": [
+          "bedroom"
+        ],
+        "hobby": "stargazing",
+        "effects": [
+          {
+            "kind": "npcJoy",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Joy +1/week; Stargazing hobby bonus.",
+      "BP": 1,
+      "resaleMilli": 1000
+    },
+    {
+      "id": "shackles",
+      "path": "packages/core/src/data/mansion.json",
+      "line": 986,
+      "before": {
+        "name": "Shackles",
+        "priceMoneyMilli": 1000,
+        "fitRooms": [
+          "dungeon"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcObedience",
+            "level": 1,
+            "amount": 1
+          }
+        ],
+        "addsBed": false
+      },
+      "after": {
+        "name": "Shackles",
+        "priceMoneyMilli": 4000,
+        "fitRooms": [
+          "dungeon"
+        ],
+        "hobby": null,
+        "effects": [
+          {
+            "kind": "npcObedience",
+            "level": 1,
+            "amount": 2
+          }
+        ],
+        "addsBed": false
+      },
+      "status": "price/amount fragments proposed; fitRooms/hobby/addsBed byte-identical",
+      "englishEffectText": "Obedience +2/week.",
+      "BP": 2,
+      "resaleMilli": 2000
+    }
+  ],
+  "existingByteChanges": [
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 715,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 10000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 725,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 2000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 742,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 4000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 751,
+      "before": "          \"amount\": -1",
+      "after": "          \"amount\": -2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 758,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 6000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 768,
+      "before": "          \"amount\": -1",
+      "after": "          \"amount\": -2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 780,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 8000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 790,
+      "before": "          \"amount\": 1",
+      "after": "          \"amount\": 2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 795,
+      "before": "          \"amount\": 1",
+      "after": "          \"amount\": 2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 802,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 4000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 823,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 6000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 837,
+      "before": "          \"amount\": 1",
+      "after": "          \"amount\": 2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 844,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 6000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 853,
+      "before": "          \"amount\": 1",
+      "after": "          \"amount\": 2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 865,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 4000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 886,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 2000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 903,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 4000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 924,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 2000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 940,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 2000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 956,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 2000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 972,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 2000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 988,
+      "before": "      \"priceMoneyMilli\": 1000,",
+      "after": "      \"priceMoneyMilli\": 4000,",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item1/2 price"
+    },
+    {
+      "path": "packages/core/src/data/mansion.json",
+      "line": 997,
+      "before": "          \"amount\": 1",
+      "after": "          \"amount\": 2",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 item2 amount"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 84,
+      "before": "it.each([[2835, true, 0], [2834, false, 1834]] as const)",
+      "after": "it.each([[2970, true, 0], [2969, false, 1969]] as const)",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 85,
+      "before": "('charges the entire 2835 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {",
+      "after": "('charges the entire 2970 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 91,
+      "before": "  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2835, paid));",
+      "after": "  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2970, paid));",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 92,
+      "before": "  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2835, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2835 });",
+      "after": "  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2970, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2970 });",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 100,
+      "before": "  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1890, true));",
+      "after": "  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1980, true));",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 265,
+      "before": "    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 100 * (level - 1), true, 2 * (level - 1)));",
+      "after": "    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 200 * (level - 1), true, 2 * (level - 1)));",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 278,
+      "before": "  expect(result.mansion).toStrictEqual(report(0, 0, 2100, false));",
+      "after": "  expect(result.mansion).toStrictEqual(report(0, 0, 2200, false));",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 282,
+      "before": "  expect(funded.mansion).toStrictEqual(report(0, 0, 2100, true, 2));",
+      "after": "  expect(funded.mansion).toStrictEqual(report(0, 0, 2200, true, 2));",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full assertion retained"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-roles-view.test.ts",
+      "line": 72,
+      "before": "    { label: 'Master Suite · Level 2 (room-1)', value: '0.1 Gold' },",
+      "after": "    { label: 'Master Suite · Level 2 (room-1)', value: '0.2 Gold' },",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full ledger equality retained"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-roles-view.test.ts",
+      "line": 73,
+      "before": "    { label: 'Throne Room · Level 3 (room-2)', value: '0.2 Gold' },",
+      "after": "    { label: 'Throne Room · Level 3 (room-2)', value: '0.4 Gold' },",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full ledger equality retained"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-roles-view.test.ts",
+      "line": 74,
+      "before": "    { label: 'Total due', value: '6.3 Gold' },",
+      "after": "    { label: 'Total due', value: '6.6 Gold' },",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 room upkeep; full ledger equality retained"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/character-life-command.test.ts",
+      "line": 58,
+      "before": "    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "after": "    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Decision7 report shape only; existing values unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-life-week.test.ts",
+      "line": 229,
+      "before": "      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "after": "      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Decision7 report shape only; existing values unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-acquisition.test.ts",
+      "line": 115,
+      "before": "    expect(JSON.stringify(result.report)).toBe(JSON.stringify({ ...baseline.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } }));",
+      "after": "    expect(JSON.stringify(result.report)).toBe(JSON.stringify({ ...baseline.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } }));",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Decision7 report shape only; existing values unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "line": 47,
+      "before": "  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true });",
+      "after": "  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] });",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Decision7 report shape only; existing values unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-needs-week.test.ts",
+      "line": 18,
+      "before": "    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,",
+      "after": "    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [],",
+      "reason": "Decision7 report shape only; all numeric fields unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-needs-week.test.ts",
+      "line": 24,
+      "before": "    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: false,",
+      "after": "    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: false, training: [],",
+      "reason": "Decision7 report shape only; all numeric fields unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-needs-week.test.ts",
+      "line": 149,
+      "before": "    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,",
+      "after": "    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [],",
+      "reason": "Decision7 report shape only; all numeric fields unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-needs-week.test.ts",
+      "line": 163,
+      "before": "    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true,",
+      "after": "    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true, training: [],",
+      "reason": "Decision7 report shape only; all numeric fields unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-needs-week.test.ts",
+      "line": 191,
+      "before": "    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true,",
+      "after": "    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true, training: [],",
+      "reason": "Decision7 report shape only; all numeric fields unchanged"
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.helpers.ts",
+      "line": 645,
+      "before": "      graceActive: needsParts[8] === 'active',",
+      "after": "      graceActive: needsParts[8] === 'active',\n      training: [],",
+      "reason": "Known empty-training legacy scenarios only; preserve complete report comparison"
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.helpers.ts",
+      "line": 634,
+      "before": "    actual.mansion = {",
+      "after": "    expect(expected.mansion!.training).toEqual([]);\n    actual.mansion = {",
+      "reason": "Explicitly restrict helper to empty-training reports; never silently use it to check a nonempty report"
+    },
+    {
+      "path": "scripts/mansion-calibration.ts",
+      "line": 103,
+      "before": "      if (!within(netGold, difficulty === 'normal' ? 4 : 9, difficulty === 'normal' ? 6 : 11)) misses.push('net-gold');",
+      "after": "      if (netGold === null || netGold < (difficulty === 'normal' ? 2 : 6)) misses.push('net-gold');",
+      "encoding": "UTF-8",
+      "newline": "preserve existing",
+      "reason": "Correction19 Good lower bound; preserve Average/Bad rules and diagnostics"
+    }
+  ],
+  "unchangedPins": [
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-5-weeks.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "cff71067c373f1629747110e9d62ca3d9c918f588977a486c7e46140acee4e55",
+      "afterSha256": "cff71067c373f1629747110e9d62ca3d9c918f588977a486c7e46140acee4e55",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-death.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "71e08b2fb544240d55340526d978ae7bce8902f25e7738352536d90bf1766d50",
+      "afterSha256": "71e08b2fb544240d55340526d978ae7bce8902f25e7738352536d90bf1766d50",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "d563e8b5473b90be9b51b91e27812603d2d982e651c46b66a773c9b429e0e76d",
+      "afterSha256": "d563e8b5473b90be9b51b91e27812603d2d982e651c46b66a773c9b429e0e76d",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-robbery.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "d0c8ae045635e93df86bee6d8dfdb68656f532972a43ecfd98b637db84401118",
+      "afterSha256": "d0c8ae045635e93df86bee6d8dfdb68656f532972a43ecfd98b637db84401118",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "153aa449c52599a4341bc4ad518e097b139c26607b55b775c80cd62e8b6f93e0",
+      "afterSha256": "153aa449c52599a4341bc4ad518e097b139c26607b55b775c80cd62e8b6f93e0",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-demand-card.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "46aecac82e637192df65dd2596044e7ae0cc57835ffc6910877769da6641c62d",
+      "afterSha256": "46aecac82e637192df65dd2596044e7ae0cc57835ffc6910877769da6641c62d",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "7c5f2936e2fe3ae664620e8b19879a973dc53625e416c94cc1966ac7d20f806c",
+      "afterSha256": "7c5f2936e2fe3ae664620e8b19879a973dc53625e416c94cc1966ac7d20f806c",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-new-game.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "b680de258594f395620d700c2f8d1a67c7ce680efbd7a367001f1067f1b413dc",
+      "afterSha256": "b680de258594f395620d700c2f8d1a67c7ce680efbd7a367001f1067f1b413dc",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-rebellion-last-week.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "9ab00825aef3f8496eb5c9e56eb87b1c5a24898e9b01a7ff9d0993ccfc794a21",
+      "afterSha256": "9ab00825aef3f8496eb5c9e56eb87b1c5a24898e9b01a7ff9d0993ccfc794a21",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/new-game.json",
+      "status": "byte-identical intended; verify replay after implementation",
+      "beforeSha256": "07ff7dc737f6fbaf482b556833a564850cbf2653b3b5f9638b50668c7b008d3b",
+      "afterSha256": "07ff7dc737f6fbaf482b556833a564850cbf2653b3b5f9638b50668c7b008d3b",
+      "reason": "Only starter level1 rooms, empty furniture/training; saved state contains no transient report"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+      "status": "byte-identical intended",
+      "beforeSha256": "2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1",
+      "afterSha256": "2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1",
+      "reason": "Starter level1 rooms, no furniture/training; generator/comparison/mutation guard frozen; any replay difference HOLD"
+    },
+    {
+      "path": "packages/core/src/world/__tests__/npc-generator.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "0dac199dcc120a9bad2f58cebba2708a75c18e081d5de38f23f5dbe28e1309fb",
+      "afterSha256": "0dac199dcc120a9bad2f58cebba2708a75c18e081d5de38f23f5dbe28e1309fb",
+      "reason": "No generator/schema edit; every digest literal frozen"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/craft-week.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "ad3b42077a6c6bdcea2e77d4d1b800687e1f58b5792500a5f10db4d6b21bcd97",
+      "afterSha256": "ad3b42077a6c6bdcea2e77d4d1b800687e1f58b5792500a5f10db4d6b21bcd97",
+      "reason": "City-only whole-state digests frozen"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/items-week.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "bd11df09c324018d31609afaf3138405ac68c810eee442016adec0ea0f3ec75b",
+      "afterSha256": "bd11df09c324018d31609afaf3138405ac68c810eee442016adec0ea0f3ec75b",
+      "reason": "City-only report digest frozen"
+    },
+    {
+      "path": "packages/core/src/mansion/__tests__/needs.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "c16dd3cafb2a7623e11c4f8288a1e4abf544838d0e26071f1ec55a93e85c5a53",
+      "afterSha256": "c16dd3cafb2a7623e11c4f8288a1e4abf544838d0e26071f1ec55a93e85c5a53",
+      "reason": "NeedsResult report is not MansionWeekReport"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/catalog-golden.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "3d9f3ddf7afe0d5993a18021f98a7ab8dc4143f7fcfd6f264f985e28a663547f",
+      "afterSha256": "3d9f3ddf7afe0d5993a18021f98a7ab8dc4143f7fcfd6f264f985e28a663547f",
+      "reason": "Full equality, generator and Hospital mutation guard frozen"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "3d9f4a5987770afe1a8deefdc963b0b5ebe5203fe11edc6a1b0d1e5d06754d2e",
+      "afterSha256": "3d9f4a5987770afe1a8deefdc963b0b5ebe5203fe11edc6a1b0d1e5d06754d2e",
+      "reason": "Golden generator unchanged"
+    },
+    {
+      "path": "packages/ui/src/report-letters.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "423cb45daca805ee4438a55cc67a03811fcb779727579fecc16bd79a55d0c3bb",
+      "afterSha256": "423cb45daca805ee4438a55cc67a03811fcb779727579fecc16bd79a55d0c3bb",
+      "reason": "Keep four-row rules and current Mansion/Needs copy exactly; no Furniture/Training row"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-needs-view.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "4b3383f79415f151e6d0c7eb16c1b8f2a9b4415256be7f203ac79de84bbe9e76",
+      "afterSha256": "4b3383f79415f151e6d0c7eb16c1b8f2a9b4415256be7f203ac79de84bbe9e76",
+      "reason": "Level1 no furniture; complete four-row expected array unchanged"
+    },
+    {
+      "path": "tests/e2e/mansion-roles.spec.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "c03c2fcf6239912935e1cae0cce166db04c0852d2ea970cabe197040f5058698",
+      "afterSha256": "c03c2fcf6239912935e1cae0cce166db04c0852d2ea970cabe197040f5058698",
+      "reason": "Level1 rooms; upkeep text3Gold unchanged"
+    },
+    {
+      "path": "tests/e2e/mansion-needs.spec.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "77f85c4bdf086236b6b91f4150cbe7723470c4f02f031a9cbee0fc4372153d07",
+      "afterSha256": "77f85c4bdf086236b6b91f4150cbe7723470c4f02f031a9cbee0fc4372153d07",
+      "reason": "Starter upkeep2Gold unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/difficulty-week.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "3090d0fb7029d187afab559c37b332a33cca72c54ee8b0e7dd82448553032b87",
+      "afterSha256": "3090d0fb7029d187afab559c37b332a33cca72c54ee8b0e7dd82448553032b87",
+      "reason": "Building upkeep pins unrelated to room upkeep"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-intimate-roles.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "7e3a067007ff2cff6f28fc61d87a554021f5499bae760ad86c0798f5e077ceb0",
+      "afterSha256": "7e3a067007ff2cff6f28fc61d87a554021f5499bae760ad86c0798f5e077ceb0",
+      "reason": "Existing upkeep equality and no-furniture effects unchanged"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "1c09cbf2f8a4f80c0528613d8a3bdb45fbfd36c3a868ecfea18b03593fdaecd9",
+      "afterSha256": "1c09cbf2f8a4f80c0528613d8a3bdb45fbfd36c3a868ecfea18b03593fdaecd9",
+      "reason": "Effective skill input tests unchanged without trainees/furniture"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/world-npc.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "e3b32f152a9ed07e267b8dc633924c5306357119d1bc562b28c7311043bbd89e",
+      "afterSha256": "e3b32f152a9ed07e267b8dc633924c5306357119d1bc562b28c7311043bbd89e",
+      "reason": "Posted NPC skill tests unchanged for untrained control"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/society-life.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "ddfa898a7c27c4df9fe215ffd5a8fb0f77caa5750f7512921d305b4c8e29ee6c",
+      "afterSha256": "ddfa898a7c27c4df9fe215ffd5a8fb0f77caa5750f7512921d305b4c8e29ee6c",
+      "reason": "Preserve SET_TRAINING target legacy payload behavior"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/society-plots.test.ts",
+      "status": "byte-identical intended",
+      "beforeSha256": "553bd64d087eaef90e5f40411cdf01c45a60ae98aaea3e7747d19fb8e93e6791",
+      "afterSha256": "553bd64d087eaef90e5f40411cdf01c45a60ae98aaea3e7747d19fb8e93e6791",
+      "reason": "Preserve city-only cohort command behavior"
+    }
+  ],
+  "deferredExistingByteChanges": [
+    {
+      "path": "C:/Users/Admin/.t3/local-drafts/mansion-r3/delivery/correction-12/calibration-retune-2.json",
+      "beforeSha256": "40859627bb07771471c31e65e0cd11a57c6b60581629b08aedc0d5dd309f8cc0",
+      "beforeBytes": 1708766,
+      "afterBytes": null,
+      "afterSha256": null,
+      "status": "Historical R3 original stays byte-identical. New R4 artifact expected to differ, cannot be generated under Step0 no-run restriction.",
+      "requiredProof": "After implementation record complete R4 output/raw rows, full hash, semantic path diff vs R3 and replay attribution. Unexpected changes require owner HOLD; no v15 projection exception for economics."
+    },
+    {
+      "path": "New R4 calibration/performance fixtures and results",
+      "before": null,
+      "after": null,
+      "status": "Not generated or measured. Freeze any adapted fixture bytes/hashes and pass-rule script before execution; no replacement of historical fixtures."
+    }
+  ],
+  "newCatalogScalarProposal": {
+    "path": "packages/core/src/data/mansion.json",
+    "jsonPath": "furnitureStatCap",
+    "before": null,
+    "after": 5,
+    "exactInsertionAfter": "  \"furnitureFitMultiplierBps\": 15000,",
+    "exactInsertedLine": "  \"furnitureStatCap\": 5,",
+    "status": "Owner decision5; catalog schema validator additions listed outside allowlist; no save field"
+  },
+  "outsideAllowlist": [
+    {
+      "path": "packages/core/src/mansion/effects.ts",
+      "reason": "Shared furniture Comfort/role/Player terms and Decision7 training report type; opening/closing quote consistency"
+    },
+    {
+      "path": "packages/core/src/mansion/rules.ts",
+      "reason": "Expose/reuse shared contract-ended/pending-renewal predicate"
+    },
+    {
+      "path": "packages/core/src/mansion/invariants.ts",
+      "reason": "NPC training legality and no-Yard boundary without new saved fields"
+    },
+    {
+      "path": "packages/core/src/character/validate.ts",
+      "reason": "Cross-state trainee count includes Player; real codec rejects over-cap"
+    },
+    {
+      "path": "packages/core/src/mansion/catalog.ts",
+      "reason": "Validate data-only furnitureStatCap scalar5; existing amounts remain data-driven"
+    },
+    {
+      "path": "packages/core/src/index.ts",
+      "reason": "Export pure furniture and shared training eligibility helpers"
+    },
+    {
+      "path": "packages/core/src/trial/items.ts",
+      "reason": "Shared active-post exclusion for Hall trainees at skill/trait context creation"
+    },
+    {
+      "path": "packages/simulation/src/character-life-command.ts",
+      "reason": "Exact payload overload routing, Hall weekly projection, early paid furniture regen and clear"
+    },
+    {
+      "path": "packages/simulation/src/household-week.ts",
+      "reason": "Training clears before expired/pending renewal notice is erased, departure exclusion"
+    },
+    {
+      "path": "packages/simulation/src/world-npc.ts",
+      "reason": "Clear training on home changes, same guard policy"
+    },
+    {
+      "path": "packages/simulation/src/npc-life-week.ts",
+      "reason": "City-post work stress respects shared training exclusion"
+    },
+    {
+      "path": "packages/simulation/src/workshop-operation.ts",
+      "reason": "Forecast uses same active-post input as End Week"
+    },
+    {
+      "path": "packages/ui/src/CharacterLifeCity.svelte",
+      "reason": "Pass Player to MansionPanel for Money and Player training"
+    },
+    {
+      "path": "packages/ui/src/TileManagement.svelte",
+      "reason": "Recognize R4 refusal codes and route inline furniture errors"
+    },
+    {
+      "path": "packages/ui/src/items-view.ts",
+      "reason": "Workshop/skill previews respect trainee post exclusion"
+    },
+    {
+      "path": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "reason": "Display reserved Hall post inactive for this training week"
+    },
+    {
+      "path": "scripts/mansion-calibration.ts",
+      "reason": "Correction19 route columns, Good lower bound, report-only affordability/purchases"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-calibration.test.ts",
+      "reason": "Add exact scorer boundary cases1999/2000 and5999/6000, preserve existing expectations"
+    },
+    {
+      "path": "future docs/verification/mansion-r4-pr<N>/perf scripts",
+      "reason": "New adapted accepted paired runner/rule, base3c956f7, reset all R4-mutated fields; no historical evidence edit"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-roles-view.test.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/character-life-command.test.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-life-week.test.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-acquisition.test.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-needs-week.test.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.helpers.ts",
+      "reason": "Exact existing expectation/helper substitutions listed in existingByteChanges; no blanket changes"
+    }
+  ],
+  "conditionalOutsideAllowlist": [
+    {
+      "path": "packages/simulation/src/character-life-observation.ts",
+      "reason": "Only if approved to expose new furniture commands; old Mansion actions already omitted, do not silently expand API"
+    },
+    {
+      "path": "scripts/money-calibration.ts",
+      "reason": "Only if existing opt-in hooks insufficient; default Money output must stay byte-identical"
+    }
+  ],
+  "researchFiles": [
+    "research-pins.md",
+    "research-effects.md",
+    "research-commands.md"
+  ],
+  "limitations": [
+    "Static proposed after-fragments, not implemented or executed.",
+    "No new R4 runtime/calibration/digest after-bytes can truthfully exist before product implementation and authorized runs.",
+    "New helper tests must prove diagnostics using mutations, existing controls not misreported as baseline RED.",
+    "All historical docs evidence and older v1-v14 fixtures stay immutable; manifests get new R4 entries only."
+  ]
+}

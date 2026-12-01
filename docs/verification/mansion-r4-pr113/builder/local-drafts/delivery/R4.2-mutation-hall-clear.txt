@@ -1,0 +1,40 @@
+UTC 2026-11-30T02:12:50.910346+00:00
+HEAD 4a02ab3a2a94f03db610ef287815c76b4c2dcf20
+TREE f996f9d0328d6d2c3b22118979c90697001433b3
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-training.test.ts -t suppresses
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts (19 tests | 1 failed | 18 skipped) 193ms
+   × suppresses a Hall post context for one closing week then resumes the saved post 189ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > suppresses a Hall post context for one closing week then resumes the saved post
+AssertionError: expected 'management' to be null
+
+- Expected:
+null
+
++ Received:
+"management"
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts:55:95
+     53|   expect(s.npcs[0].postTileId).toBe('field-1');expect(buildItemWeekCon…
+     54|   const r=end(s);
+     55|   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs…
+       |                                                                                               ^
+     56|   expect(r.next.npcs[0].character.skills.management).toBe(81);
+     57|   expect(r.next.npcs[0].life.stress).toBe(45);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  09:12:53
+   Duration  2.19s (transform 1.26s, setup 0ms, import 1.60s, tests 193ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T02:12:56.129696+00:00

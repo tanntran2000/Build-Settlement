@@ -1,0 +1,23 @@
+{
+  "utcPredeclared": "2026-11-30T08:43:19.904638+00:00",
+  "head": "8f0e27e3cd1438db90b7509e9c3a0d26f65dfbac",
+  "tree": "ec67509af2477b8109bfdc4621877559249e2e76",
+  "base": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+  "runnerSha256": "c6fc26466a05b7cb752349d8bfa8ff6871407b57d198ee8087abd9e82e62ea90",
+  "ruleSha256": "86c323d2707249187ded1749d99b0f789c8b5d7686c18441997f83010acc4c36",
+  "fixtures": {
+    "normal": "b6bf70db416d67c1eb6f1b6240ce49b45760273bdb19a5ed6df01cec0a04094f",
+    "easy": "a89defdce79b20884ea09c7b3158374bbb050869fbf99a9171e024e8cbc087b7"
+  },
+  "acceptedMaxMs": {
+    "normal": {
+      "isolatedMedian": 0.0637,
+      "pairedMedianDelta": 0.3874
+    },
+    "easy": {
+      "isolatedMedian": 0.0656,
+      "pairedMedianDelta": 0.2086
+    }
+  },
+  "rule": "Pinned correction8 rule and isolated0.05ms remain unchanged. Record original verdict. Correction28 permits continuing only when all four emitted medians are at/below correction27 accepted maxima; any miss is HOLD with no further edit/rerun/push. Compare medians at the runners emitted 0.0001ms precision, using integer subtraction for paired medians to avoid binary floating subtraction artifacts."
+}

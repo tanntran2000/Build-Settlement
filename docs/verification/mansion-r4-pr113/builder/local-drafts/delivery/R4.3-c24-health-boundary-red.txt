@@ -1,0 +1,54 @@
+UTC 2026-11-30T03:20:00.879291+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm exec -- vitest run packages/ui/src/__tests__/mansion-furniture-view.test.ts -t regen
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts (6 tests | 2 failed | 4 skipped) 109ms
+   × includes furniture regen in the same funded health quote the week applies 41ms
+   × quotes furniture regen at the exact paid/unpaid upkeep boundary 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > includes furniture regen in the same funded health quote the week applies
+AssertionError: expected 'Health 50 / 100 · Regen +1/week' to be 'Health 50 / 100 · Regen +2/week' // Object.is equality
+
+Expected: "Health 50 / 100 · Regen +2/week"
+Received: "Health 50 / 100 · Regen +1/week"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:53:25
+     51| it('includes furniture regen in the same funded health quote the week …
+     52|   const s=setup();s.city.society!.mansion.rooms[0].furniture=['medicin…
+     53|   expect(healthLine(s)).toBe('Health 50 / 100 · Regen +2/week');
+       |                         ^
+     54|   const result=executeCharacterLifeCommand(s,{type:'END_WEEK',expected…
+     55|   if(!result.success)throw Error(result.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > quotes furniture regen at the exact paid/unpaid upkeep boundary
+AssertionError: expected 'Health 50 / 100 · Regen +1/week' to be 'Health 50 / 100 · Regen +2/week' // Object.is equality
+
+Expected: "Health 50 / 100 · Regen +2/week"
+Received: "Health 50 / 100 · Regen +1/week"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:68:27
+     66|     stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
+     67|     const expected=offset<0?1:2;
+     68|     expect(healthLine(s)).toBe('Health 50 / 100 · Regen +'+expected+'/…
+       |                           ^
+     69|     const r=succeeded(s,'END_WEEK',{expectedWeek:s.city.world.week});
+     70|     expect(r.report!.mansion!.upkeepPaid).toBe(offset>=0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 skipped (6)
+   Start at  10:20:05
+   Duration  2.83s (transform 1.57s, setup 0ms, import 1.98s, tests 109ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:20:08.872247+00:00

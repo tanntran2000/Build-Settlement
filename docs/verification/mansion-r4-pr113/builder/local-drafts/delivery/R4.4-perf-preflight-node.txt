@@ -1,0 +1,57 @@
+UTC 2026-11-30T03:55:21.504Z
+HEAD d258eb88db2ac589423169f1ec18bf3f8b22cb66
+TREE 3764cd9a418584a7c7665a405f79b854a69d98ad
+COMMAND powershell.exe -NoProfile -ExecutionPolicy Bypass -File C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/quiet-preflight.ps1
+UTC 2026-11-30T03:55:22.0192567Z
+HEAD d258eb88db2ac589423169f1ec18bf3f8b22cb66
+TREE 3764cd9a418584a7c7665a405f79b854a69d98ad
+BASE 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+
+Timestamp                   CookedValue
+---------                   -----------
+11/30/2026 10:55:23 AM 15.5047646754674
+11/30/2026 10:55:24 AM 15.9139104223173
+11/30/2026 10:55:25 AM 17.1923675334236
+
+
+
+Name                  IDProcess PercentProcessorTime
+----                  --------- --------------------
+python#6                  27160                  101
+T3 Code (Nightly)#3       25044                   97
+WmiPrvSE#2                36320                   24
+T3 Code (Nightly)#4        7428                    4
+codebase-memory-mcp#5     18232                    4
+codebase-memory-mcp       32336                    4
+MsMpEng                    4084                    4
+codebase-memory-mcp#2      4124                    4
+codebase-memory-mcp#3     16116                    4
+codebase-memory-mcp#4     41496                    4
+
+
+Ports 4173 and 4174 free.
+
+   Id ProcessName StartTime             
+   -- ----------- ---------             
+28248 powershell  11/30/2026 10:44:58 AM
+
+
+UTC 2026-11-30T03:44:59.6843201Z keep-awake enabled; result=2147483648
+Pre-run SHA-256 measure-mansion-week.mjs: c6fc26466a05b7cb752349d8bfa8ff6871407b57d198ee8087abd9e82e62ea90
+Pre-run SHA-256 f3-rule.mjs: 86c323d2707249187ded1749d99b0f789c8b5d7686c18441997f83010acc4c36
+Pre-run SHA-256 instrument-mansion.mjs: 4607b2354e627f2eab839540b27e1c4ebe890261d4eb1477dc54f24341c2bc22
+Pre-run SHA-256 fixtures/normal-full-mansion-v15.json: b6bf70db416d67c1eb6f1b6240ce49b45760273bdb19a5ed6df01cec0a04094f
+Pre-run SHA-256 fixtures/easy-full-mansion-v15.json: a89defdce79b20884ea09c7b3158374bbb050869fbf99a9171e024e8cbc087b7
+CPU after process-sampling overhead and a 3-second cooldown:
+
+Timestamp                   CookedValue
+---------                   -----------
+11/30/2026 10:55:32 AM 18.8183022063448
+11/30/2026 10:55:33 AM 18.8426007833704
+11/30/2026 10:55:34 AM 14.8601235420144
+
+
+UTC_END 2026-11-30T03:55:34.2494716Z
+
+EXIT_CODE 0
+UTC_END 2026-11-30T03:55:34.281Z

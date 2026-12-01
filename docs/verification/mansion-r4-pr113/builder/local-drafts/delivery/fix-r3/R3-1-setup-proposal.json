@@ -1,0 +1,27 @@
+{
+  "status": "PROPOSED-NOT-APPLIED",
+  "option": "A",
+  "reason": "One setup attempt used; owner disposition required by correction33",
+  "changes": [
+    {
+      "before": "html.matchAll(/<li>\\s*<strong>(.*?)<\\/strong>/gs)",
+      "after": "html.matchAll(/<li\\b[^>]*>\\s*<strong\\b[^>]*>(.*?)<\\/strong>/gs)"
+    },
+    {
+      "before": "expect(model.capacity).toBe('Capacity unavailable this week. · 1 / 3 orders queued');",
+      "after": "expect(model.capacity).toBe('Capacity unavailable this week. · 1 / 6 orders queued');"
+    },
+    {
+      "before": "}else expect(model.capacity==='Capacity unavailable this week. · 1 / 3 orders queued').toBe(false);",
+      "after": "}else { expect(model.capacity).toBe('0 of 0 this week · 1 / 6 orders queued'); expect(model.reason).toBe('Idle this week: no workers.'); }"
+    }
+  ],
+  "unchanged": [
+    "town(42), populate estate-2, Smithy spec-2",
+    "three unpaidWeeks/Gold rows and real portable codec",
+    "actual in-memory WorkshopPanel + ItemCard rendering",
+    "full button and order assertions",
+    "atomic EXECUTION_ERROR assertion",
+    "all product files, catalog values, thresholds, timeouts, skips, retries"
+  ]
+}

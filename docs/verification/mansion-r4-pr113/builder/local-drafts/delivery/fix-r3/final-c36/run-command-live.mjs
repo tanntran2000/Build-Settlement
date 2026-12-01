@@ -1,0 +1,16 @@
+import { spawn, execFileSync } from 'node:child_process';
+import { openSync, writeSync, closeSync } from 'node:fs';
+const root = 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01';
+const [name, command] = process.argv.slice(2);
+const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const fd = openSync(new URL(name + '.txt', import.meta.url), 'w');
+writeSync(fd, `UTC ${new Date().toISOString()}\nHEAD ${git('rev-parse','HEAD')}\nTREE ${git('rev-parse','HEAD^{tree}')}\nCOMMAND ${command}\n`);
+const child = spawn('cmd.exe', ['/d','/s','/c',command], { cwd: root, env: { ...process.env, NO_COLOR:'1', FORCE_COLOR:'0' } });
+child.stdout.on('data', bytes => writeSync(fd, bytes));
+child.stderr.on('data', bytes => writeSync(fd, bytes));
+child.on('error', error => writeSync(fd, String(error)));
+const exit = await new Promise(resolve => child.on('close', code => resolve(code ?? 1)));
+writeSync(fd, `\nEXIT_CODE ${exit}\nUTC_END ${new Date().toISOString()}\n`);
+closeSync(fd);
+console.log(`${name}: exit ${exit}`);
+process.exitCode = exit;

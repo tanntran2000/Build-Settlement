@@ -1,0 +1,58 @@
+UTC 2026-11-30T14:27:04.239Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/ui/src/__tests__/mansion-review-r1.test.ts -t Comfort --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests | 1 failed | 4 skipped) 118ms
+   × F2 Comfort selects the closing funding receipt at treasury boundaries 117ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F2 Comfort selects the closing funding receipt at treasury boundaries
+AssertionError: expected [ [ false, 2, 1 ], …(2) ] to strictly equal [ [ false, 2, 1 ], …(2) ]
+
+- Expected
++ Received
+
+@@ -3,15 +3,15 @@
+      false,
+      2,
+      1,
+    ],
+    [
+-     true,
+-     5,
++     false,
++     2,
+      1,
+    ],
+    [
+-     true,
+-     5,
++     false,
++     2,
+      1,
+    ],
+  ]
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:25:19
+     23|     funding.push([r.report!.mansion!.upkeepPaid,r.report!.mansion!.com…
+     24|   }
+     25|   expect(funding).toStrictEqual([[false,2,1],[true,5,1],[true,5,1]]);
+       |                   ^
+     26| });
+     27| it('F3 exhausted returning Hall manager quotes the same one-worker cap…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  21:27:05
+   Duration  1.66s (transform 972ms, setup 0ms, import 1.23s, tests 118ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:27:06.828Z

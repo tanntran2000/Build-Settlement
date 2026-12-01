@@ -1,0 +1,68 @@
+UTC 2026-11-30T03:45:22.777676+00:00
+HEAD 6991b2c1ae9324ffbc46dec17a47149fa71d11ca
+TREE 26e6c5a69cc6673d1137e8b4520e9422dc3fd92c
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-calibration.test.ts
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts (8 tests | 4 failed) 117ms
+   × scores correction19 boundaries: 'normal' 2000 ('new lower boundary') 18ms
+   × scores correction19 boundaries: 'normal' 20000 ('no upper ceiling') 9ms
+   × scores correction19 boundaries: 'easy' 6000 ('new lower boundary') 8ms
+   × scores correction19 boundaries: 'easy' 20000 ('no upper ceiling') 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > scores correction19 boundaries: 'normal' 2000 ('new lower boundary')
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > scores correction19 boundaries: 'normal' 20000 ('no upper ceiling')
+AssertionError: expected [ '2026/normal/good: net-gold' ] to strictly equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "2026/normal/good: net-gold",
++ ]
+
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts:66:48
+     64|   const rows = routedRows();
+     65|   for (const row of rows) if (row.seed === 2026 && row.difficulty === …
+     66|   expect(scoreMansionCalibration(rows).misses).toStrictEqual(misses);
+       |                                                ^
+     67| });
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > scores correction19 boundaries: 'easy' 6000 ('new lower boundary')
+ FAIL  packages/simulation/src/__tests__/mansion-calibration.test.ts > scores correction19 boundaries: 'easy' 20000 ('no upper ceiling')
+AssertionError: expected [ '2026/easy/good: net-gold' ] to strictly equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "2026/easy/good: net-gold",
++ ]
+
+ ❯ packages/simulation/src/__tests__/mansion-calibration.test.ts:66:48
+     64|   const rows = routedRows();
+     65|   for (const row of rows) if (row.seed === 2026 && row.difficulty === …
+     66|   expect(scoreMansionCalibration(rows).misses).toStrictEqual(misses);
+       |                                                ^
+     67| });
+     68|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  10:45:26
+   Duration  2.97s (transform 1.51s, setup 0ms, import 2.36s, tests 117ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:45:29.682503+00:00

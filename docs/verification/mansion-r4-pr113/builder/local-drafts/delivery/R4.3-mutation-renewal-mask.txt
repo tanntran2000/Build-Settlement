@@ -1,0 +1,40 @@
+UTC 2026-11-30T03:24:56.372095+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm exec -- vitest run packages/ui/src/__tests__/mansion-furniture-view.test.ts -t shared
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts (6 tests | 1 failed | 5 skipped) 57ms
+   × uses the shared training limit, persistent assignment and pending-renewal eligibility 55ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > uses the shared training limit, persistent assignment and pending-renewal eligibility
+AssertionError: expected 'combat' to be null
+
+- Expected:
+null
+
++ Received:
+"combat"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:47:37
+     45|   const model=views.mansionTrainingView(s.city,s.npcs,s.player,false);
+     46|   expect({limit:model.limit,used:model.used}).toStrictEqual({limit:2,u…
+     47|   expect(model.candidates[0].skill).toBeNull();
+       |                                     ^
+     48|   expect(model.candidates[0].options.find(r=>r.skill==='combat')!.reas…
+     49|   expect(model.candidates.at(-1)!.skill).toBe('medical');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  10:24:59
+   Duration  2.78s (transform 1.59s, setup 0ms, import 2.01s, tests 57ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:25:02.745276+00:00

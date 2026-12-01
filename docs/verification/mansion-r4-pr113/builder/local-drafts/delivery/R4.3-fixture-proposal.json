@@ -1,0 +1,11 @@
+{
+  "path": "packages/ui/src/__tests__/mansion-furniture-view.test.ts",
+  "line": 63,
+  "before": "  s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;",
+  "after": "  s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;\n  s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;",
+  "beforeSha256": "91d1a11f03488b56f5dae80587d6f6515c7fedc0b0139f674a038781d4a937fa",
+  "afterSha256": "3d1c562eb0cd4de9ab431a7974ad47a66bb714edf059d6e7e4bb02d95285885b",
+  "applied": false,
+  "tested": false,
+  "reason": "Release the starting Processor workforce before staffing the new Smithy; one additional correction round requires owner authorization under anti-loop."
+}

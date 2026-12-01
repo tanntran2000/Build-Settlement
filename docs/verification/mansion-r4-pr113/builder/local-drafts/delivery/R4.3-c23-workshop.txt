@@ -1,0 +1,43 @@
+UTC 2026-11-30T02:48:40.561159+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm exec -- vitest run packages/ui/src/__tests__/mansion-furniture-view.test.ts -t removes
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts (5 tests | 1 failed | 4 skipped) 273ms
+   × removes a Hall trainee skill from the workshop capacity quote just as from the week context 269ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > removes a Hall trainee skill from the workshop capacity quote just as from the week context
+AssertionError: expected { capacity: 3, reason: null } to strictly equal { capacity: 1, reason: null }
+
+- Expected
++ Received
+
+  {
+-   "capacity": 1,
++   "capacity": 3,
+    "reason": null,
+  }
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:69:52
+     67|   s=succeeded(s,'SET_TRAINING',{npcId:id,skill:'technical'}).next;
+     68|   expect(workshopForecast(control.city,control.npcs,'spec-2')).toStric…
+     69|   expect(workshopForecast(s.city,s.npcs,'spec-2')).toStrictEqual({capa…
+       |                                                    ^
+     70| });
+     71|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  09:48:50
+   Duration  4.63s (transform 2.48s, setup 0ms, import 3.12s, tests 273ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T02:48:54.886633+00:00

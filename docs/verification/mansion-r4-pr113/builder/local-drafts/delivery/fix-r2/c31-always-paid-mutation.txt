@@ -1,0 +1,37 @@
+UTC 2026-11-30T14:37:47.107Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/ui/src/__tests__/mansion-review-r1.test.ts -t Comfort --no-cache --silent=false
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests | 1 failed | 4 skipped) 67ms
+   × F2 Comfort selects the closing funding receipt at treasury boundaries 65ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F2 Comfort selects the closing funding receipt at treasury boundaries
+AssertionError: expected '5 / 1' to be '2 / 1' // Object.is equality
+
+Expected: "2 / 1"
+Received: "5 / 1"
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:20:74
+     18|     stock(s).gold=10000+offset;
+     19|     const loaded=portable(s),before=JSON.stringify(loaded),r=succeeded…
+     20|     expect(mansionView(loaded.city,loaded.npcs,loaded).summary!.comfor…
+       |                                                                          ^
+     21|     expect(JSON.stringify(loaded)).toBe(before);
+     22|     funding.push([r.report!.mansion!.upkeepPaid,r.report!.mansion!.com…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  21:37:47
+   Duration  1.60s (transform 966ms, setup 0ms, import 1.24s, tests 67ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:37:49.461Z

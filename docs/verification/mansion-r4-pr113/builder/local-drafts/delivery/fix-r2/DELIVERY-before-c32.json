@@ -1,0 +1,59 @@
+{
+  "utc": "2026-11-30T14:53:52.866412+00:00",
+  "stage": "HOLD-correction30-perf",
+  "head": "39539437c15fece178b8a20032e6c0cb56d0df97",
+  "tree": "f82129b478cffad56f2657a56937f4ca8ce68f07",
+  "subject": "fix(mansion): resolve R4 round-two review findings",
+  "remote": "781cff895bc0b5aa82571a995e1e41963fc372bb\trefs/heads/feat/mansion-furniture",
+  "checkpointPushed": false,
+  "comfortSetupHoldReleased": true,
+  "comfortControlGreen": true,
+  "alwaysPaidMutationDetected": true,
+  "candidateUnit": {
+    "passed": 3698,
+    "files": 176,
+    "exit": 0,
+    "exactHeadFinalGate": false
+  },
+  "candidateFocused": 15,
+  "candidateTypecheck": 0,
+  "candidateLint": 0,
+  "behaviorRecordsEqual": 24,
+  "perf": {
+    "head": "39539437c15fece178b8a20032e6c0cb56d0df97",
+    "tree": "f82129b478cffad56f2657a56937f4ca8ce68f07",
+    "rows": [
+      {
+        "difficulty": "normal",
+        "pairedMedianDeltaMs": -0.1725,
+        "isolatedMedianMs": 0.0577,
+        "acceptedMaxMs": {
+          "isolatedMedian": 0.0617,
+          "pairedMedianDelta": 1.1536
+        },
+        "withinAcceptedValues": true,
+        "originalPairedMet": true,
+        "originalIsolatedMet": false
+      },
+      {
+        "difficulty": "easy",
+        "pairedMedianDeltaMs": 0.6165,
+        "isolatedMedianMs": 0.0732,
+        "acceptedMaxMs": {
+          "isolatedMedian": 0.0655,
+          "pairedMedianDelta": 0.4425
+        },
+        "withinAcceptedValues": false,
+        "originalPairedMet": false,
+        "originalIsolatedMet": false
+      }
+    ],
+    "disposition": "HOLD-correction30"
+  },
+  "finalGates": "pending-due-to-HOLD",
+  "fullSmoke": "pending-due-to-HOLD",
+  "newBundle": "not-built",
+  "noPR": true,
+  "noMerge": true,
+  "noFurtherBenchmark": true
+}

@@ -1,0 +1,85 @@
+Mansion R4 Builder 6.1 xhigh
+mcp:e542f240-b606-4719-90b6-d07235b08d73  completed  codex/gpt-6.1-sol
+
+[assistant]
+Smoke đã qua **388/469 cases**. Continue failure, checkpoint IO và same-mode save ordering trong population mode đều pass. Còn 81 cases.
+
+
+[assistant]
+Smoke hiện qua **393/469 cases**. Population growth/workforce round-trip ở 1280 và 390, cùng từ chối ruleset cũ, đã pass.
+
+
+[assistant]
+Smoke đã qua **399/469 cases**. Import ordering, file-read failure recovery và giữ Report qua cancel/invalid import đều pass. Chưa có failure.
+
+
+[assistant]
+Smoke hiện qua **404/469 cases**. Worker/replacement refusal và double-click Plan next week ở 1280/390 đều pass. Còn 65 cases.
+
+
+[assistant]
+Smoke đã qua **446/469 cases**. Options/Main menu và các đường save failure vừa chạy đều pass; còn 23 cases cuối về workforce/world/session.
+
+
+[assistant]
+Smoke hiện qua **460/469 cases**. World NPC save/continue/import và từ chối file sai mode đều pass. Còn 9 cases cuối, chưa có failure.
+
+
+[assistant]
+Smoke đã qua **468/469 cases**. Chỉ còn case khôi phục toàn bộ populated session và đối chiếu tuần kế tiếp. Tôi sẽ chờ exit code cuối rồi hoàn tất evidence và push.
+
+
+[assistant]
+**Full smoke đã exit 0, 469/469 cases pass.** Runner cũng xác nhận HEAD/tree không đổi và worktree sạch; keep-awake đã nhả. Tôi đang hoàn tất README, artifact và các manifest LF trước khi push thường cả hai commit.
+
+
+[assistant]
+Push thường đã exit **0**, đưa branch từ `3953943` tới `0163ec5` với cả hai commit. Full smoke hoàn tất **469/469 trong 49,3 phút**; unit **3.701/3.701**, mọi gate exit 0. Tôi đang xác minh remote và seal lại manifest sau khi ghi kết quả push.
+
+
+[assistant]
+Đã hoàn tất correction 36 và **push thường thành công** cả hai commit lên `feat/mansion-furniture`: `3953943 → 0163ec5`, exit **0**. Remote đã được xác minh đúng final HEAD; worktree sạch. Không force push, không PR, không merge.
+
+- **R3-1 fix:** `e0271d9fd63ce0b7963c3870bf2892fa8b20183b`  
+  `fix(mansion): keep the Workshop panel usable when its forecast is unavailable`
+- **Guard commit / final HEAD:** `0163ec5840a641beeeb32b4529195204845ef83f`  
+  `test(mansion): narrow the workshop parity forecast`
+- **Final tree:** `d3e9f1227903a0c7cae97446b29e41203930aebc`
+
+Guard commit chỉ thêm **1 dòng, không xóa dòng nào**. Các assertion và expected value hiện có giữ nguyên.
+
+Tất cả kiểm tra sau chạy từ gate 1 tại đúng final HEAD/tree:
+
+| Gate | Lệnh | Exit |
+|---|---|---:|
+| 1 | `git diff --check origin/main...HEAD` | 0 |
+| 2 | `npm run lint` | 0 |
+| 3 | `npm run typecheck` | 0 |
+| 4 | `npm run check:architecture` | 0 |
+| 5 | `npm run test:architecture` | 0 |
+| 6 | `npm test` | 0 |
+| 7 | `npm run build` | 0 |
+| Full smoke | `CI=1 npm run test:smoke` | 0 |
+
+**Unit: 3.701/3.701 trong 177 file. Full smoke: 469/469**, lần chạy đầu, **49,3 phút**; không thêm timeout, skip hoặc retry. Đủ **10/10 furniture browser cases** pass ở 1280/1600. CPU samples, top processes, cổng 4173/4174 trống và keep-awake được ghi trước execution; keep-awake đã nhả sau khi hoàn tất.
+
+R3-1 giữ đủ bằng chứng: qualified RED có hai control pass và row 2 throw; GREEN **3/3** gồm order/button, full atomic error và input-preservation; re-throw mutation bắt đúng regression và source được phục hồi byte-identical.
+
+| Bundle gzip | Main `3c956f7` | Final HEAD | Chênh lệch |
+|---|---:|---:|---:|
+| JS | 190.067 B | 197.292 B | +7.225 B |
+| CSS | 8.365 B | 8.513 B | +148 B |
+| **Tổng** | **198.432 B** | **205.805 B** | **+7.373 B** |
+
+Budget giữ nguyên **200.000 B**; overshoot thuộc chấp nhận R4 của correction 25, **R-033 vẫn mở**. Không chạy lại perf; **R-026 giữ nguyên**.
+
+Evidence tại **`C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r3/`**:
+
+- [README — corrections 33–36 nguyên văn, RED → fix → GREEN → gates](C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r3/README.md)
+- [Final exact-head summary](C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r3/final-c36/gate-summary.json)
+- [Push log](C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r3/final-c36/push.txt)
+- [Manifest cha — 241 entries](C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r3/SHA256SUMS.txt), gồm [manifest final — 150 entries](C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r3/final-c36/SHA256SUMS.txt) và các manifest lịch sử.
+
+Tất cả manifest hiện hành dùng **LF**; `sha256sum -c` đều exit **0**. Đã xác minh UTF-8, 114 smoke artifacts và **27 frozen pins không đổi**. Log gate-3 thất bại trước đó được giữ nguyên trong `final/`; kết quả hoàn tất nằm trong `final-c36/`.
+
+Worktree được giữ lại cho Claude Tester và Astra round 4; không cleanup, **0 byte** thu hồi.

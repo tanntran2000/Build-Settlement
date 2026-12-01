@@ -1,0 +1,219 @@
+UTC 2026-11-30T08:30:19.864Z
+HEAD 9112b09d17d9edc95e788fd7d14ed7afefa0a3b6
+TREE 1a44a197a11eb2b9a7fc2c1745cfe40b655b6848
+COMMAND node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-review-r1.test.ts packages/ui/src/__tests__/mansion-review-r1.test.ts --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r1.test.ts (3 tests | 3 failed) 73ms
+   × F1 only the Vault Pen reaches a remote Accountant, preserving structural effects 46ms
+   × F6 validates same or missing destination before occupied-bed transfer, with unchanged source bytes 20ms
+   × F8 empty furniture compilation reads no recipients and paid application writes no furniture stats 5ms
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests | 5 failed) 170ms
+   × F2 Comfort selects the closing funding receipt at treasury boundaries 58ms
+   × F3 exhausted returning Hall manager quotes the same one-worker capacity 84ms
+   × F4 safe-arithmetic projection failure leaves health display and command usable 12ms
+   × F7 sale credit boundary disables only Sell, preserving free Move 9ms
+   × F9 counts trainee places once while every option equals the command refusal 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r1.test.ts > F1 only the Vault Pen reaches a remote Accountant, preserving structural effects
+AssertionError: expected { character: { …(13) }, …(4) } to strictly equal { character: { …(13) }, …(4) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "emotions": {
+        "anger": 0,
+        "fear": 10,
+        "hope": 70,
+        "jealousy": 0,
+-       "joy": 50,
++       "joy": 51,
+        "sadness": 10,
+        "shame": 0,
+        "stress": 20,
+      },
+      "gender": "female",
+@@ -18,11 +18,11 @@
+      "memories": [],
+      "name": "Ardis Frostmere",
+      "needs": {
+        "autonomy": 60,
+        "intimacy": 40,
+-       "nutrition": 80,
++       "nutrition": 81,
+        "purpose": 50,
+        "recognition": 50,
+        "safety": 70,
+      },
+      "occupation": "worker",
+@@ -36,11 +36,11 @@
+        "respect": 30,
+        "trust": 30,
+      },
+      "skills": {
+        "combat": 22,
+-       "management": 36,
++       "management": 37,
+        "medical": 39,
+        "negotiation": 29,
+        "technical": 35,
+      },
+      "socialClass": "common",
+@@ -54,11 +54,11 @@
+        "weeksLeft": 20,
+      },
+      "home": "estate-1",
+      "lifelongAskWeek": null,
+      "notice": null,
+-     "obedience": 63,
++     "obedience": 65,
+      "role": "accountant",
+      "room": "room-3",
+      "source": "guild",
+      "status": "servant",
+      "training": null,
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r1.test.ts:18:18
+     16|   const terms=mansionTerms(loaded)!;terms.npcFurniture(actual).forEach…
+     17|   applyNpcFurniture(actual,furnitureForNpc(compileFurniture([vault]),a…
+     18|   expect(actual).toStrictEqual(expected);
+       |                  ^
+     19|   const prepared=structuredClone(before);const values=terms.npcFurnitu…
+     20|   expect(values).toStrictEqual([0,0,0,0,0,0,0,0,0,0,0,3,0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r1.test.ts > F6 validates same or missing destination before occupied-bed transfer, with unchanged source bytes
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INVALID_COMMAND",
+-     "message": "Select a placed piece and a different destination room.",
++     "code": "BED_IN_USE",
++     "message": "A resident is using that bed.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r1.test.ts:28:101
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r1.test.ts > F8 empty furniture compilation reads no recipients and paid application writes no furniture stats
+Error: Empty preparation visited recipient
+ ❯ Object.get packages/simulation/src/__tests__/mansion-review-r1.test.ts:37:67
+     35|   const s=setup();s.city.society!.mansion.rooms.push({id:'room-'+s.cit…
+     36|   s.npcs[0].household.training='technical';
+     37|   const hostile=Object.defineProperty({},'household',{get(){throw Erro…
+       |                                                                   ^
+     38|   expect(compileNpcFurniture([],[hostile])(s.npcs[0])).toStrictEqual(A…
+     39|   const terms=mansionTerms(s)!,before=structuredClone(s.npcs),player=s…
+ ❯ compileNpcFurniture packages/core/src/mansion/furniture.ts:125:13
+ ❯ packages/simulation/src/__tests__/mansion-review-r1.test.ts:38:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F2 Comfort selects the closing funding receipt at treasury boundaries
+AssertionError: expected '2 / 1' to be '5 / 1' // Object.is equality
+
+Expected: "5 / 1"
+Received: "2 / 1"
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:14:74
+     12|     stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
+     13|     const loaded=portable(s),before=JSON.stringify(loaded),r=succeeded…
+     14|     expect(mansionView(loaded.city,loaded.npcs,loaded).summary!.comfor…
+       |                                                                          ^
+     15|     expect(JSON.stringify(loaded)).toBe(before);
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F3 exhausted returning Hall manager quotes the same one-worker capacity
+AssertionError: expected { capacity: 3, reason: null } to strictly equal { capacity: 1, reason: null }
+
+- Expected
++ Received
+
+  {
+-   "capacity": 1,
++   "capacity": 3,
+    "reason": null,
+  }
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:30:62
+     28|   s=succeeded(s,'END_WEEK',{expectedWeek:s.city.world.week}).next;s=su…
+     29|   const loaded=portable(s);expect(loaded.npcs[0].household.training).t…
+     30|   expect(workshopForecast(loaded.city,loaded.npcs,'spec-2')).toStrictE…
+       |                                                              ^
+     31| });
+     32| it('F4 safe-arithmetic projection failure leaves health display and co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F4 safe-arithmetic projection failure leaves health display and command usable
+Error: Trial arithmetic exceeds safe nonnegative integer bounds.
+ ❯ trialSafe packages/simulation/src/workshop-operation.ts:24:48
+     22|
+     23| export function trialSafe(n: number): number {
+     24|   if (!Number.isSafeInteger(n) || n < 0) throw Error("Trial arithmetic…
+       |                                                ^
+     25|   return n;
+     26| }
+ ❯ add packages/simulation/src/workshop-operation.ts:52:72
+ ❯ resolveWorkshopOperation packages/simulation/src/workshop-operation.ts:59:3
+ ❯ runTileTrialWeek packages/simulation/src/tile-trial-week.ts:21:19
+ ❯ healthLine packages/ui/src/items-view.ts:65:20
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:35:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F7 sale credit boundary disables only Sell, preserving free Move
+AssertionError: expected undefined to be '' // Object.is equality
+
+- Expected:
+""
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:43:52
+     41|     const s=town();s.city.society!.mansion.rooms[0].furniture=['booksh…
+     42|     const loaded=portable(s),p=mansionFurnitureView(loaded.city,loaded…
+     43|     expect(p.reason).toBe('');expect(p.sellReason).toBe(offset?'The Mo…
+       |                                                    ^
+     44|     expect(p.destinations[0].reason).toBe('');
+     45|     expect(command(loaded,'SELL_FURNITURE',{roomId:'room-1',furnitureI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F9 counts trainee places once while every option equals the command refusal
+AssertionError: expected "filter" to be called 1 times, but got 51 times
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:52:18
+     50|   s.npcs[0].household.training='technical';s.player.needs.trainingSkil…
+     51|   const filter=vi.spyOn(s.npcs,'filter');const model=mansionTrainingVi…
+     52|   expect(filter).toHaveBeenCalledTimes(1);filter.mockRestore();
+       |                  ^
+     53|   expect({limit:model.limit,used:model.used}).toStrictEqual({limit:2,u…
+     54|   for(const candidate of model.candidates)for(const option of candidat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  8 failed (8)
+   Start at  15:30:20
+   Duration  1.77s (transform 1.81s, setup 0ms, import 2.40s, tests 243ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T08:30:22.399Z

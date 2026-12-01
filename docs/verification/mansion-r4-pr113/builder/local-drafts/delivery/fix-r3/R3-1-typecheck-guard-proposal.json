@@ -1,0 +1,16 @@
+{
+  "status": "PROPOSED-NOT-APPLIED",
+  "option": "A",
+  "path": "packages/ui/src/__tests__/crafting-view.test.ts",
+  "afterLine": 299,
+  "before": "    const before = JSON.stringify(s), forecast = view.workshopForecast(s.city, s.npcs, tileId);",
+  "after": "    const before = JSON.stringify(s), forecast = view.workshopForecast(s.city, s.npcs, tileId);\n    if (!forecast) throw Error('Parity fixture did not produce a forecast');",
+  "beforeFileSha256": "3d3dcaac638ecd47e870a7f9504d6f41553dfc3b9d83d7b7a2cceb5bc543fdd0",
+  "reason": "Existing six-scenario parity test expects an available forecast; explicit guard narrows the newly optional result before existing capacity reads. Full assertions and their expected values stay byte-for-text unchanged.",
+  "newFilesOutsideApprovedThreePaths": [
+    "packages/ui/src/__tests__/crafting-view.test.ts"
+  ],
+  "existingAssertionChanges": false,
+  "productChanges": false,
+  "coreSimulationChanges": false
+}

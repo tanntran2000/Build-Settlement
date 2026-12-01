@@ -1,0 +1,15 @@
+UTC 2026-11-30T02:02:28.802179+00:00
+HEAD 4a02ab3a2a94f03db610ef287815c76b4c2dcf20
+TREE f996f9d0328d6d2c3b22118979c90697001433b3
+COMMAND npm run typecheck:core && npm run typecheck:simulation
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+EXIT_CODE 0
+UTC_END 2026-11-30T02:02:55.567305+00:00

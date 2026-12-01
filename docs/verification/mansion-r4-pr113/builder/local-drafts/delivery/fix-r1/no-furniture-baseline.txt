@@ -1,0 +1,17 @@
+UTC 2026-11-30T08:37:25.816Z
+HEAD 9112b09d17d9edc95e788fd7d14ed7afefa0a3b6
+TREE 1a44a197a11eb2b9a7fc2c1745cfe40b655b6848
+COMMAND node C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r1/proof-no-furniture.mjs baseline
+file:///C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/acquisition-fixture.ts:3
+import { seedFixtureMansionBeds } from '@haven/core/testing/npcs';
+         ^^^^^^^^^^^^^^^^^^^^^^
+SyntaxError: The requested module '@haven/core/testing/npcs' does not provide an export named 'seedFixtureMansionBeds'
+    at #asyncInstantiate (node:internal/modules/esm/module_job:327:21)
+    at async ModuleJob.run (node:internal/modules/esm/module_job:431:5)
+    at async node:internal/modules/esm/loader:643:26
+    at async file:///C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/fix-r1/proof-no-furniture.mjs:11:97
+
+Node.js v24.19.0
+
+EXIT_CODE 1
+UTC_END 2026-11-30T08:37:29.552Z

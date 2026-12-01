@@ -1,0 +1,46 @@
+UTC 2026-11-30T01:54:40.316268+00:00
+HEAD 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+TREE 2809ad0ecab5d01de194ce1ee618cc97c5558f07
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-furniture.test.ts -t enforces
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts (30 tests | 1 failed | 29 skipped) 68ms
+   × enforces unique pieces, slot count and three beds independently at level1 66ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-furniture.test.ts > enforces unique pieces, slot count and three beds independently at level1
+AssertionError: expected [] to strictly equal [ 'single-bed', 'single-bed', …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "single-bed",
+-   "single-bed",
+-   "single-bed",
+-   "bookshelf",
+-   "armchair",
+- ]
++ []
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts:57:87
+     55|   refusal(s, 'BUY_FURNITURE', { roomId: room.id, furnitureId: 'sofa' }…
+     56|   const upgraded = succeeded(s, 'UPGRADE_ROOM', { roomId: room.id }).n…
+     57|   expect(upgraded.city.society!.mansion.rooms.find(r => r.id === room.…
+       |                                                                                       ^
+     58| });
+     59| it('moves free, sells one occurrence, and refuses removal of an occupi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 skipped (30)
+   Start at  08:54:42
+   Duration  2.03s (transform 1.27s, setup 0ms, import 1.59s, tests 68ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T01:54:45.060297+00:00

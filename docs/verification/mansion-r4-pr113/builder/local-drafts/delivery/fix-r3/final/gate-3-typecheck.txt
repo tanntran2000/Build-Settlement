@@ -1,0 +1,59 @@
+UTC 2026-12-01T00:41:29.027Z
+HEAD e0271d9fd63ce0b7963c3870bf2892fa8b20183b
+TREE 39dc4d3311dcbcb6e267ca401408dd96446058d8
+COMMAND npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+Getting Svelte diagnostics...
+
+c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui\src\__tests__\crafting-view.test.ts:304:98
+Error: 'forecast' is possibly 'undefined'. 
+    if (!resolved.report) throw Error('Parity fixture did not produce a report');
+    expect(resolved.report.items.crafted?.filter(row => row.tileId === tileId).length ?? 0).toBe(forecast.capacity);
+    expect(!!resolved.report.items.workshopsIdle?.includes(tileId)).toBe(forecast.capacity === 0);
+
+c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui\src\__tests__\crafting-view.test.ts:305:74
+Error: 'forecast' is possibly 'undefined'. 
+    expect(resolved.report.items.crafted?.filter(row => row.tileId === tileId).length ?? 0).toBe(forecast.capacity);
+    expect(!!resolved.report.items.workshopsIdle?.includes(tileId)).toBe(forecast.capacity === 0);
+  });
+
+====================================
+svelte-check found 2 errors and 0 warnings in 1 file
+npm error Lifecycle script `check` failed with error:
+npm error code 1
+npm error path C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+npm error workspace @haven/ui@0.1.0
+npm error location C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c svelte-check --tsconfig ./tsconfig.json
+
+EXIT_CODE 1
+UTC_END 2026-12-01T00:42:31.013Z

@@ -1,0 +1,33 @@
+UTC 2026-11-30T08:36:36.967Z
+HEAD 9112b09d17d9edc95e788fd7d14ed7afefa0a3b6
+TREE 1a44a197a11eb2b9a7fc2c1745cfe40b655b6848
+COMMAND node node_modules/vitest/vitest.mjs run packages/ui/src/__tests__/mansion-review-r1.test.ts -t F9 --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests | 1 failed | 4 skipped) 30ms
+   × F9 counts trainee places once while every option equals the command refusal 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F9 counts trainee places once while every option equals the command refusal
+AssertionError: expected "filter" to be called 1 times, but got 67 times
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:52:18
+     50|   s.npcs[0].household.training='technical';s.player.needs.trainingSkil…
+     51|   const filter=vi.spyOn(s.npcs,'filter');const model=mansionTrainingVi…
+     52|   expect(filter).toHaveBeenCalledTimes(1);filter.mockRestore();
+       |                  ^
+     53|   expect({limit:model.limit,used:model.used}).toStrictEqual({limit:2,u…
+     54|   for(const candidate of model.candidates)for(const option of candidat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  15:36:37
+   Duration  1.85s (transform 1.18s, setup 0ms, import 1.50s, tests 30ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T08:36:39.548Z

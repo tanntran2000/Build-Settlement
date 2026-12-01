@@ -1,0 +1,38 @@
+UTC 2026-11-30T03:38:58.129938+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm test
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/law-fixture.test.ts (33 tests | 1 failed) 92233ms
+   × matches preview on life-laws for 'guild-charters' with Free 'promise' and every remaining lobby combination 5371ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'guild-charters' with Free 'promise' and every remaining lobby combination
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/law-fixture.test.ts:39:67
+     37| });
+     38| const options=[undefined,'pay','promise','force'];
+     39| it.each(LAW_IDS.flatMap(lawId=>options.map(free=>({lawId,free}))))('ma…
+       |                                                                   ^
+     40|  const decoded=deserializeCharacterLifeSave(readFileSync(url,'utf8'));…
+     41|  const s=decoded.state;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 171 passed (172)
+      Tests  1 failed | 3672 passed (3673)
+   Start at  10:39:01
+   Duration  122.50s (transform 22.22s, setup 0ms, import 114.17s, tests 447.91s, environment 124ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:41:03.887494+00:00

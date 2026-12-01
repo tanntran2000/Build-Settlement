@@ -1,0 +1,257 @@
+UTC 2026-11-30T08:36:50.115Z
+HEAD 9112b09d17d9edc95e788fd7d14ed7afefa0a3b6
+TREE 1a44a197a11eb2b9a7fc2c1745cfe40b655b6848
+COMMAND set CI=1&& npx playwright test tests/e2e/mansion-furniture.spec.ts --grep F5
+
+Running 6 tests using 1 worker
+
+(node:29256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1280 (2.9s)
+(node:460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1280 (7.6s)
+(node:33300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1280 (6.7s)
+(node:21644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1600 (3.8s)
+(node:31224) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  5 [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1600 (7.3s)
+(node:32300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  6 [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1600 (6.3s)
+
+
+  1) [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1280 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -2000,11 +2000,11 @@
+          },
+          "needs": Object {
+            "arousal": 0,
+            "graceEndsWeek": 9,
+            "lust": 0,
+    -       "trainingSkill": null,
+    +       "trainingSkill": "management",
+          },
+          "profile": Object {
+            "appearance": Object {
+              "build": "average",
+              "eyeColor": "brown",
+
+      75 |     await page.keyboard.press('Enter');await page.keyboard.press('Home');await page.keyboard.press('Enter');
+      76 |     await page.keyboard.press('Tab');await expect(yard.getByRole('button',{name:'Set training for Player',exact:true})).toBeFocused();await page.keyboard.press('Enter');
+    > 77 |     const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1},player:{...s.player,needs:{...s.player.needs,trainingSkill:null}}});
+         |                                                        ^
+      78 |   });
+      79 |   test('F5 renders three extra beds and two ordinary slots at '+width,async({page})=>{
+      80 |     await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:77:56
+
+    Error Context: test-results\mansion-furniture-F5-clear-c6420-ceding-control-keys-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-clear-c6420-ceding-control-keys-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-clear-c6420-ceding-control-keys-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1280 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Bedrooms', exact: true }).getByText('Furniture slots: 2 / 2. Single Beds use no slot.', { exact: true })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Bedrooms', exact: true }).getByText('Furniture slots: 2 / 2. Single Beds use no slot.', { exact: true }) with timeout 5000ms
+      - waiting for getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Bedrooms', exact: true }).getByText('Furniture slots: 2 / 2. Single Beds use no slot.', { exact: true })
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      86 |     await fromPrevious(page,room.getByRole('button',{name:'Upgrade Bedrooms',exact:true}),room.getByRole('button',{name:'Furnish Bedrooms',exact:true}));await page.keyboard.press('Enter');
+      87 |     const panel=room.getByRole('region',{name:'Furnish Bedrooms',exact:true});
+    > 88 |     await expect(panel.getByText('Furniture slots: 2 / 2. Single Beds use no slot.',{exact:true})).toHaveCount(1);
+         |                                                                                                    ^
+      89 |     await expect(panel.getByRole('group',{name:'Placed Single Bed',exact:true})).toHaveCount(3);
+      90 |     const buy=panel.getByRole('button',{name:'Buy Single Bed',exact:true});await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('That piece has reached its room limit.');
+      91 |     expect(await exportLife(page)).toEqual(s);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:88:100
+
+    Error Context: test-results\mansion-furniture-F5-rende-b7805--two-ordinary-slots-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-rende-b7805--two-ordinary-slots-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-rende-b7805--two-ordinary-slots-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1280 
+
+    Error: expect(locator).toHaveAccessibleDescription(expected) failed
+
+    Locator:  getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('button', { name: 'Buy Bookshelf', exact: true })
+    Expected: "Not enough Money. Held for robbery: 3 Money."
+    Received: "Not enough Money. Held mutation: 3 Money."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleDescription" getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('button', { name: 'Buy Bookshelf', exact: true }) with timeout 5000ms
+      - waiting for getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('button', { name: 'Buy Bookshelf', exact: true })
+        14 × locator resolved to <button disabled type="button" class="svelte-1ggw37k" aria-label="Buy Bookshelf" aria-describedby="room-1-buy-bookshelf">Buy · 2 Money</button>
+           - unexpected value "Not enough Money. Held mutation: 3 Money."
+
+
+       99 |       await fromPrevious(page,room.getByRole('button',{name:'Upgrade Master Suite',exact:true}),room.getByRole('button',{name:'Furnish Master Suite',exact:true}));await page.keyboard.press('Enter');
+      100 |       const panel=room.getByRole('region',{name:'Furnish Master Suite',exact:true}),buy=panel.getByRole('button',{name:'Buy Bookshelf',exact:true});
+    > 101 |       if(money===4999){await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('Not enough Money. Held for robbery: 3 Money.');expect(await exportLife(page)).toEqual(s);}
+          |                                                                           ^
+      102 |       else{await expect(buy).toBeEnabled();await fromPrevious(page,room.getByRole('button',{name:'Furnish Master Suite',exact:true}),buy);await page.keyboard.press('Enter');
+      103 |         expect(await exportLife(page)).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['bookshelf']}:r)}}},player:{...s.player,purse:{...s.player.purse,moneyMilli:3000}}});}
+      104 |     }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:101:75
+
+    Error Context: test-results\mansion-furniture-F5-held--499dd-s-accessible-reason-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-held--499dd-s-accessible-reason-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-held--499dd-s-accessible-reason-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1600 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+    @@ -2000,11 +2000,11 @@
+          },
+          "needs": Object {
+            "arousal": 0,
+            "graceEndsWeek": 9,
+            "lust": 0,
+    -       "trainingSkill": null,
+    +       "trainingSkill": "management",
+          },
+          "profile": Object {
+            "appearance": Object {
+              "build": "average",
+              "eyeColor": "brown",
+
+      75 |     await page.keyboard.press('Enter');await page.keyboard.press('Home');await page.keyboard.press('Enter');
+      76 |     await page.keyboard.press('Tab');await expect(yard.getByRole('button',{name:'Set training for Player',exact:true})).toBeFocused();await page.keyboard.press('Enter');
+    > 77 |     const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1},player:{...s.player,needs:{...s.player.needs,trainingSkill:null}}});
+         |                                                        ^
+      78 |   });
+      79 |   test('F5 renders three extra beds and two ordinary slots at '+width,async({page})=>{
+      80 |     await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:77:56
+
+    Error Context: test-results\mansion-furniture-F5-clear-ebfb9-ceding-control-keys-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-clear-ebfb9-ceding-control-keys-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-clear-ebfb9-ceding-control-keys-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1600 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Bedrooms', exact: true }).getByText('Furniture slots: 2 / 2. Single Beds use no slot.', { exact: true })
+    Expected: 1
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Bedrooms', exact: true }).getByText('Furniture slots: 2 / 2. Single Beds use no slot.', { exact: true }) with timeout 5000ms
+      - waiting for getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Bedrooms', exact: true }).getByText('Furniture slots: 2 / 2. Single Beds use no slot.', { exact: true })
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      86 |     await fromPrevious(page,room.getByRole('button',{name:'Upgrade Bedrooms',exact:true}),room.getByRole('button',{name:'Furnish Bedrooms',exact:true}));await page.keyboard.press('Enter');
+      87 |     const panel=room.getByRole('region',{name:'Furnish Bedrooms',exact:true});
+    > 88 |     await expect(panel.getByText('Furniture slots: 2 / 2. Single Beds use no slot.',{exact:true})).toHaveCount(1);
+         |                                                                                                    ^
+      89 |     await expect(panel.getByRole('group',{name:'Placed Single Bed',exact:true})).toHaveCount(3);
+      90 |     const buy=panel.getByRole('button',{name:'Buy Single Bed',exact:true});await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('That piece has reached its room limit.');
+      91 |     expect(await exportLife(page)).toEqual(s);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:88:100
+
+    Error Context: test-results\mansion-furniture-F5-rende-f1016--two-ordinary-slots-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-rende-f1016--two-ordinary-slots-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-rende-f1016--two-ordinary-slots-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1600 
+
+    Error: expect(locator).toHaveAccessibleDescription(expected) failed
+
+    Locator:  getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('button', { name: 'Buy Bookshelf', exact: true })
+    Expected: "Not enough Money. Held for robbery: 3 Money."
+    Received: "Not enough Money. Held mutation: 3 Money."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAccessibleDescription" getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('button', { name: 'Buy Bookshelf', exact: true }) with timeout 5000ms
+      - waiting for getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('button', { name: 'Buy Bookshelf', exact: true })
+        14 × locator resolved to <button disabled type="button" class="svelte-1ggw37k" aria-label="Buy Bookshelf" aria-describedby="room-1-buy-bookshelf">Buy · 2 Money</button>
+           - unexpected value "Not enough Money. Held mutation: 3 Money."
+
+
+       99 |       await fromPrevious(page,room.getByRole('button',{name:'Upgrade Master Suite',exact:true}),room.getByRole('button',{name:'Furnish Master Suite',exact:true}));await page.keyboard.press('Enter');
+      100 |       const panel=room.getByRole('region',{name:'Furnish Master Suite',exact:true}),buy=panel.getByRole('button',{name:'Buy Bookshelf',exact:true});
+    > 101 |       if(money===4999){await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('Not enough Money. Held for robbery: 3 Money.');expect(await exportLife(page)).toEqual(s);}
+          |                                                                           ^
+      102 |       else{await expect(buy).toBeEnabled();await fromPrevious(page,room.getByRole('button',{name:'Furnish Master Suite',exact:true}),buy);await page.keyboard.press('Enter');
+      103 |         expect(await exportLife(page)).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['bookshelf']}:r)}}},player:{...s.player,purse:{...s.player.purse,moneyMilli:3000}}});}
+      104 |     }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:101:75
+
+    Error Context: test-results\mansion-furniture-F5-held--6f2ac-s-accessible-reason-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-held--6f2ac-s-accessible-reason-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-held--6f2ac-s-accessible-reason-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1280 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1280 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1280 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1600 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1600 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1600 
+
+EXIT_CODE 1
+UTC_END 2026-11-30T08:37:50.486Z

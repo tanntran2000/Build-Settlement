@@ -1,0 +1,122 @@
+{
+  "workforce": {
+    "free": 5,
+    "makers": 2,
+    "luminaries": 1,
+    "merchants": 1,
+    "bound": 0
+  },
+  "classes": {
+    "free": 55,
+    "makers": {
+      "common": 20,
+      "elite": 0
+    },
+    "luminaries": {
+      "common": 12,
+      "elite": 0
+    },
+    "merchants": {
+      "common": 13,
+      "elite": 0
+    },
+    "bound": {
+      "free": 0,
+      "makers": 0,
+      "luminaries": 0,
+      "merchants": 0
+    }
+  },
+  "smithyCapacity": 1,
+  "buildings": [
+    {
+      "id": "field-1",
+      "typeId": "farm",
+      "level": 1,
+      "workers": 2,
+      "enabled": true
+    },
+    {
+      "id": "plain-1",
+      "typeId": "processor",
+      "level": 1,
+      "workers": 2,
+      "enabled": true
+    },
+    {
+      "id": "house-1",
+      "typeId": "common-housing",
+      "level": 3,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-2",
+      "typeId": "makers-rowhouses",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-3",
+      "typeId": "scholars-quarters",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-4",
+      "typeId": "merchant-townhouses",
+      "level": 1,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-5",
+      "typeId": "retainers-hall",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "spec-1",
+      "typeId": "town-market",
+      "level": 1,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "spec-2",
+      "typeId": "smithy",
+      "level": 1,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "estate-1",
+      "typeId": "mansion",
+      "level": 3,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "estate-2",
+      "typeId": "retainers-hall",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    }
+  ],
+  "attempted": {
+    "type": "SET_WORKERS",
+    "tileId": "spec-2",
+    "workers": 1
+  },
+  "result": {
+    "success": false,
+    "error": {
+      "code": "INVALID_PLAN",
+      "message": "The action exceeds building capacity or the shared workforce pool."
+    }
+  }
+}

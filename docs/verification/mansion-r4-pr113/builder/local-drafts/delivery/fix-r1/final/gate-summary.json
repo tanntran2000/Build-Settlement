@@ -1,0 +1,65 @@
+{
+  "head": "781cff895bc0b5aa82571a995e1e41963fc372bb",
+  "tree": "ec67509af2477b8109bfdc4621877559249e2e76",
+  "unitTests": 3688,
+  "unitFiles": 174,
+  "smokeTests": 469,
+  "gates": [
+    {
+      "name": "gate-1-diff",
+      "command": "git diff --check origin/main...HEAD",
+      "exitCode": 0,
+      "sha256": "b666616a15007025312b0cc85f05dc69ee57ef4ef69710bcf3035c3725526d3e",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-1-diff.txt"
+    },
+    {
+      "name": "gate-2-lint",
+      "command": "npm run lint",
+      "exitCode": 0,
+      "sha256": "36be1a180497a0f97170081a79d661a81876c23e59738fb744d79820a0082d61",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-2-lint.txt"
+    },
+    {
+      "name": "gate-3-typecheck",
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "sha256": "ee080b7863d5fa52df4d8a11c83aaf7fa11278f45581dc95cb88382e65ca9197",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-3-typecheck.txt"
+    },
+    {
+      "name": "gate-4-architecture",
+      "command": "npm run check:architecture",
+      "exitCode": 0,
+      "sha256": "91c20503b6816bbb6949c656a6c86e615a1449d359203c46c2efe171a2c55509",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-4-architecture.txt"
+    },
+    {
+      "name": "gate-5-architecture-tests",
+      "command": "npm run test:architecture",
+      "exitCode": 0,
+      "sha256": "e41b5aa47c365add5ce76a6fd84cdcb9b976233ca3cd6347ec137bf4278188df",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-5-architecture-tests.txt"
+    },
+    {
+      "name": "gate-6-unit",
+      "command": "npm test",
+      "exitCode": 0,
+      "sha256": "4dc8be3230bc3e50c3224ad8fcd528db568f02d51f999a207fd7ee84102c7aa4",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-6-unit.txt"
+    },
+    {
+      "name": "gate-7-build",
+      "command": "npm run build",
+      "exitCode": 0,
+      "sha256": "99088548506bed40bb90dc1849af209033db438f6ab264803eddd2dd5e9e8a4e",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\gate-7-build.txt"
+    },
+    {
+      "name": "full-smoke",
+      "command": "set CI=1&& npm run test:smoke",
+      "exitCode": 0,
+      "sha256": "9cae33f12a4f9ea682032fde839dd3d167129951e335998d68ce5ce5df1905b5",
+      "log": "C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\fix-r1\\final\\full-smoke.txt"
+    }
+  ]
+}

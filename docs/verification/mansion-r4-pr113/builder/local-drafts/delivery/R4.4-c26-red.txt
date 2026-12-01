@@ -1,0 +1,37 @@
+UTC 2026-11-30T05:24:01.343Z
+HEAD d258eb88db2ac589423169f1ec18bf3f8b22cb66
+TREE 3764cd9a418584a7c7665a405f79b854a69d98ad
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-furniture.test.ts -t prepares
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts (31 tests | 1 failed | 30 skipped) 48ms
+   × prepares shared furniture deltas with identical full NPC writes and live renewal eligibility 45ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  12:24:06
+   Duration  3.37s (transform 1.73s, setup 0ms, import 2.22s, tests 48ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-furniture.test.ts > prepares shared furniture deltas with identical full NPC writes and live renewal eligibility
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts:176:37
+    174|   s.npcs[0].life.hobbies=['music','reading'];s.npcs[0].household.train…
+    175|   const terms=mansionTerms(s)!;
+    176|   expect(typeof terms.npcFurniture).toBe('function');
+       |                                     ^
+    177|   for(const renewal of [false,true]){
+    178|     const before=structuredClone(s.npcs[0]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T05:24:09.624Z

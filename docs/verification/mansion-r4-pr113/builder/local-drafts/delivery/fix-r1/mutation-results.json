@@ -1,0 +1,18 @@
+[
+  {
+    "finding": "F8",
+    "exit": 1,
+    "diagnostic": true,
+    "restoredSha256": "b050375515d79f6b631b1f9786354c37d012492590ff46325fde7fa13b101fd7",
+    "before": "  if (!compiled.length) return () => emptyFurnitureDeltas;",
+    "mutation": "  if (!compiled.length && npcs.length === -1) return () => emptyFurnitureDeltas;"
+  },
+  {
+    "finding": "F9",
+    "exit": 1,
+    "diagnostic": true,
+    "restoredSha256": "077a4a19774efdc8dbd31d1b6160385665d1c1855833f1d46565576cd48b3f9c",
+    "before": "trainingCandidateRefusal(used, limit, player.needs.trainingSkill, candidate.npc, skill)",
+    "mutation": "trainingCandidateRefusal(trainingCount(npcs, player.needs.trainingSkill), limit, player.needs.trainingSkill, candidate.npc, skill)"
+  }
+]

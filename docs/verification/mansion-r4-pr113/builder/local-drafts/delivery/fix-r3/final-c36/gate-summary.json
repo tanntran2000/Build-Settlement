@@ -1,0 +1,150 @@
+{
+  "utc": "2026-12-01T01:57:56.875034+00:00",
+  "head": "0163ec5840a641beeeb32b4529195204845ef83f",
+  "tree": "d3e9f1227903a0c7cae97446b29e41203930aebc",
+  "subject": "test(mansion): narrow the workshop parity forecast",
+  "parent": "e0271d9fd63ce0b7963c3870bf2892fa8b20183b",
+  "r31Commit": "e0271d9fd63ce0b7963c3870bf2892fa8b20183b",
+  "pushBase": "39539437c15fece178b8a20032e6c0cb56d0df97",
+  "branch": "feat/mansion-furniture",
+  "clean": true,
+  "gates": {
+    "gate-1-diff": {
+      "command": "git diff --check origin/main...HEAD",
+      "exit": 0,
+      "sha256": "917a90abef16ca5876b35d1896204dbe750c87541e6754899e7f2ce12b3bd5b5",
+      "utcStart": "2026-12-01T01:02:44.818Z",
+      "utcEnd": "2026-12-01T01:02:44.975Z"
+    },
+    "gate-2-lint": {
+      "command": "npm run lint",
+      "exit": 0,
+      "sha256": "8b866623872c45afed985f004458ef8f4c89dbeabd90e2ca164dbab45e4f1c3f",
+      "utcStart": "2026-12-01T01:02:45.238Z",
+      "utcEnd": "2026-12-01T01:03:00.465Z"
+    },
+    "gate-3-typecheck": {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "sha256": "5f988290c3bb102c5a2ac2c7ea637a089fad77c9d930002fac1226db98b35a28",
+      "utcStart": "2026-12-01T01:03:00.862Z",
+      "utcEnd": "2026-12-01T01:03:39.064Z"
+    },
+    "gate-4-architecture": {
+      "command": "npm run check:architecture",
+      "exit": 0,
+      "sha256": "0071311f7247ef05fc965ff8cc87b896f5c5416e29f5e559709d0b1b64c48dc4",
+      "utcStart": "2026-12-01T01:03:39.374Z",
+      "utcEnd": "2026-12-01T01:03:46.539Z"
+    },
+    "gate-5-architecture-tests": {
+      "command": "npm run test:architecture",
+      "exit": 0,
+      "sha256": "31fb86d61416682d9228dc64bbafca6ee8aaa5d1999f1a79042caf258625f68b",
+      "utcStart": "2026-12-01T01:03:46.858Z",
+      "utcEnd": "2026-12-01T01:04:26.290Z"
+    },
+    "gate-6-unit": {
+      "command": "npm test",
+      "exit": 0,
+      "sha256": "a8486af7f6f5519f88dad9803f407a213cb1eddb9903232682f4c09d90401391",
+      "utcStart": "2026-12-01T01:04:26.598Z",
+      "utcEnd": "2026-12-01T01:06:04.217Z"
+    },
+    "gate-7-build": {
+      "command": "npm run build",
+      "exit": 0,
+      "sha256": "e22d0ffeef003216354d4f6260b19596983b35bc5b819af503f715d1633cdaa1",
+      "utcStart": "2026-12-01T01:06:04.562Z",
+      "utcEnd": "2026-12-01T01:06:31.763Z"
+    },
+    "full-smoke": {
+      "command": "set CI=1&& npm run test:smoke",
+      "exit": 0,
+      "sha256": "01eb0325300792a57643854383f0bdd4b7ffbe925c8af7793d84afdf461e1592",
+      "utcStart": "2026-12-01T01:07:03.728Z",
+      "utcEnd": "2026-12-01T01:56:30.590Z"
+    }
+  },
+  "unit": {
+    "passed": 3701,
+    "total": 3701,
+    "files": 177
+  },
+  "smoke": {
+    "passed": 469,
+    "total": 469,
+    "duration": "49.3m",
+    "firstRun": true
+  },
+  "bundle": {
+    "utc": "2026-12-01T01:06:32.701Z",
+    "node": "v24.19.0",
+    "zlib": "1.3.2.1-motley-3246f1b",
+    "method": "node:zlib gzipSync default options; JS+CSS, no font/html; same installed build tools for both sources",
+    "base": {
+      "sha": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+      "tree": "2809ad0ecab5d01de194ce1ee618cc97c5558f07",
+      "files": [
+        {
+          "name": "index-BxVer2z7.css",
+          "bytes": 42011,
+          "gzipBytes": 8365,
+          "sha256": "476f76d72217333d51c78cf1c5db768c58eade1f0f065951dd7c62c566d639bd"
+        },
+        {
+          "name": "index-BzTowmXx.js",
+          "bytes": 596902,
+          "gzipBytes": 190067,
+          "sha256": "3d1e347ab8bb91fcd4367451b7cad380ff70645b344ba10e41ea6214069512ac"
+        }
+      ],
+      "jsGzipBytes": 190067,
+      "cssGzipBytes": 8365,
+      "totalGzipBytes": 198432
+    },
+    "head": {
+      "sha": "0163ec5840a641beeeb32b4529195204845ef83f",
+      "tree": "d3e9f1227903a0c7cae97446b29e41203930aebc",
+      "files": [
+        {
+          "name": "index-CTXB5WU3.css",
+          "bytes": 43102,
+          "gzipBytes": 8513,
+          "sha256": "c4ef33f428235c4ef5b25c079a313c03e125c00e0deae0bd468f43060869071b"
+        },
+        {
+          "name": "index-F3U4L1n2.js",
+          "bytes": 618593,
+          "gzipBytes": 197292,
+          "sha256": "795371421ac46d386a3683ec21460178d988d228179494b446595e5566dbec0d"
+        }
+      ],
+      "jsGzipBytes": 197292,
+      "cssGzipBytes": 8513,
+      "totalGzipBytes": 205805
+    },
+    "deltaGzipBytes": 7373,
+    "budgetBytes": 200000,
+    "disposition": "Above budget; accepted for R4 only by correction25. Budget unchanged. R-033 remains open."
+  },
+  "mutation": {
+    "utc": "2026-12-01T00:38:32.160396+00:00",
+    "exit": 1,
+    "detected": true,
+    "sourceRestoredByteIdentically": true,
+    "restoredSha256": "9401be58e5d8030aebf8b526775c622664eced2c0798cb7fbad0cabc450f2eba",
+    "before": "  } catch {\n    // Imported checkpoints can exceed safe arithmetic in the weekly projection.\n    return undefined;\n  }",
+    "mutation": "  } catch (error) {\n    throw error;\n  }"
+  },
+  "frozenPinsUnchanged": 27,
+  "existingTestAssertionChanges": false,
+  "approvedExistingTestGuard": true,
+  "coreSimulationChanges": false,
+  "perfRerun": false,
+  "pushed": true,
+  "remote": "0163ec5840a641beeeb32b4529195204845ef83f",
+  "pr": false,
+  "merge": false,
+  "stage": "DELIVERED"
+}

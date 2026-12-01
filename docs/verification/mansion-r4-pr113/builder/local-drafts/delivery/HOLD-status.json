@@ -1,0 +1,38 @@
+{
+  "status": "HOLD",
+  "reason": "New existing-test fixture byte not in approved 46 substitutions",
+  "utc": "2026-11-30T01:13:14.576353+00:00",
+  "head": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+  "tree": "2809ad0ecab5d01de194ce1ee618cc97c5558f07",
+  "branch": "feat/mansion-furniture",
+  "workingStatus": " M packages/core/src/data/mansion.json\n M packages/core/src/index.ts\n M packages/core/src/mansion/catalog.ts\n M packages/core/src/mansion/effects.ts\n M packages/simulation/src/__tests__/mansion-week.test.ts\n M packages/simulation/src/character-life-command.ts\n M packages/simulation/src/mansion-command.ts\n M packages/simulation/src/mansion-week.ts\n M packages/ui/src/__tests__/mansion-roles-view.test.ts\n?? packages/core/src/mansion/furniture.ts\n?? packages/simulation/src/__tests__/mansion-furniture.test.ts\n",
+  "commitsMade": 0,
+  "pushed": false,
+  "prCreated": false,
+  "testTotals": {
+    "initialRed": {
+      "passed": 3,
+      "failed": 23,
+      "total": 26
+    },
+    "latestFocused": {
+      "passed": 61,
+      "failed": 1,
+      "total": 62
+    },
+    "fullUnit": null,
+    "smoke": null
+  },
+  "calibration": "not run",
+  "perf": "not run",
+  "gates": "not run",
+  "attribution": "Every replay input byte-identical; replacing only current room upkeep with base values reproduces entire base replay exactly.",
+  "proposal": {
+    "path": "packages/simulation/src/__tests__/mansion-week.test.ts",
+    "line": 280,
+    "before": "  stock(s).gold = 2500;",
+    "after": "  stock(s).gold = 2600;",
+    "applied": false,
+    "reason": "Preserve original unfunded/funded pair at new room upkeep. No changed assertion, tuning, threshold, timeout or RNG."
+  }
+}

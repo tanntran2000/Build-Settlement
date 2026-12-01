@@ -1,0 +1,60 @@
+UTC 2026-11-30T01:59:55.290605+00:00
+HEAD 4a02ab3a2a94f03db610ef287815c76b4c2dcf20
+TREE f996f9d0328d6d2c3b22118979c90697001433b3
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-training.test.ts
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts (16 tests | 2 failed) 1449ms
+   × suppresses a Hall post context for one closing week then resumes the saved post 123ms
+   × keeps Mansion/Player training but grants no gain while Mansion upkeep is unpaid 57ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > suppresses a Hall post context for one closing week then resumes the saved post
+AssertionError: expected 49 to be 48 // Object.is equality
+
+- Expected
++ Received
+
+- 48
++ 49
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts:62:41
+     60|   const next=end(succeeded(r.next,'NEXT_WEEK').next);
+     61|   expect(next.next.npcs[0].character.skills.management).toBe(81);
+     62|   expect(next.next.npcs[0].life.stress).toBe(48);
+       |                                         ^
+     63| });
+     64| it('keeps Mansion/Player training but grants no gain while Mansion upk…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > keeps Mansion/Player training but grants no gain while Mansion upkeep is unpaid
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts:68:41
+     66|   s=assign(assign(s,id,'combat'),'player','combat');stock(s).gold=0;
+     67|   const r=end(s);
+     68|   expect(r.report!.mansion!.upkeepPaid).toBe(false);expect(r.report!.m…
+       |                                         ^
+     69|   expect(r.next.npcs[0].character.skills).toStrictEqual(s.npcs[0].char…
+     70|   expect(r.next.player.character.skills).toStrictEqual(s.player.charac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 14 passed (16)
+   Start at  08:59:57
+   Duration  3.62s (transform 1.41s, setup 0ms, import 1.78s, tests 1.45s, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T02:00:01.558997+00:00

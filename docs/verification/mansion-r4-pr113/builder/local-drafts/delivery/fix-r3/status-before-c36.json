@@ -1,0 +1,64 @@
+{
+  "utc": "2026-12-01T00:40:29.871533+00:00",
+  "stage": "HOLD-gate-3-typecheck",
+  "head": "e0271d9fd63ce0b7963c3870bf2892fa8b20183b",
+  "tree": "39dc4d3311dcbcb6e267ca401408dd96446058d8",
+  "parent": "39539437c15fece178b8a20032e6c0cb56d0df97",
+  "subject": "fix(mansion): keep the Workshop panel usable when its forecast is unavailable",
+  "branch": "feat/mansion-furniture",
+  "clean": true,
+  "qualifiedRed": {
+    "controlsPassed": 2,
+    "row2Throws": true,
+    "exit": 1
+  },
+  "green": {
+    "passed": 3,
+    "total": 3,
+    "exit": 0
+  },
+  "mutation": {
+    "utc": "2026-12-01T00:38:32.160396+00:00",
+    "exit": 1,
+    "detected": true,
+    "sourceRestoredByteIdentically": true,
+    "restoredSha256": "9401be58e5d8030aebf8b526775c622664eced2c0798cb7fbad0cabc450f2eba",
+    "before": "  } catch {\n    // Imported checkpoints can exceed safe arithmetic in the weekly projection.\n    return undefined;\n  }",
+    "mutation": "  } catch (error) {\n    throw error;\n  }"
+  },
+  "candidateUnit": {
+    "passed": 3701,
+    "files": 177,
+    "exit": 0,
+    "beforeCommit": true,
+    "exactHeadGate": false
+  },
+  "gateExits": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": "not-run-HOLD",
+    "5": "not-run-HOLD",
+    "6": "not-run-HOLD",
+    "7": "not-run-HOLD"
+  },
+  "typecheckErrors": [
+    {
+      "path": "packages/ui/src/__tests__/crafting-view.test.ts",
+      "line": 304,
+      "message": "'forecast' is possibly 'undefined'."
+    },
+    {
+      "path": "packages/ui/src/__tests__/crafting-view.test.ts",
+      "line": 305,
+      "message": "'forecast' is possibly 'undefined'."
+    }
+  ],
+  "smoke": "not-run-HOLD",
+  "newBundle": "not-run-HOLD",
+  "perfRerun": false,
+  "pushed": false,
+  "pr": false,
+  "merge": false,
+  "frozenPinsUnchanged": 27
+}

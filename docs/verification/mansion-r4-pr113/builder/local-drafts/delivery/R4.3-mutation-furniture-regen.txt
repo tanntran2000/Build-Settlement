@@ -1,0 +1,37 @@
+UTC 2026-11-30T03:25:02.922320+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm exec -- vitest run packages/ui/src/__tests__/mansion-furniture-view.test.ts -t boundary
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts (6 tests | 1 failed | 4 skipped) 143ms
+   × quotes furniture regen at the exact paid/unpaid upkeep boundary 89ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > quotes furniture regen at the exact paid/unpaid upkeep boundary
+AssertionError: expected 'Health 50 / 100 · Regen +1/week' to be 'Health 50 / 100 · Regen +2/week' // Object.is equality
+
+Expected: "Health 50 / 100 · Regen +2/week"
+Received: "Health 50 / 100 · Regen +1/week"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:68:27
+     66|     stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
+     67|     const expected=offset<0?1:2;
+     68|     expect(healthLine(s)).toBe('Health 50 / 100 · Regen +'+expected+'/…
+       |                           ^
+     69|     const r=succeeded(s,'END_WEEK',{expectedWeek:s.city.world.week});
+     70|     expect(r.report!.mansion!.upkeepPaid).toBe(offset>=0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 4 skipped (6)
+   Start at  10:25:09
+   Duration  2.60s (transform 1.51s, setup 0ms, import 1.91s, tests 143ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:25:11.932520+00:00

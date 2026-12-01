@@ -1,0 +1,561 @@
+diff --git a/packages/core/src/data/mansion.json b/packages/core/src/data/mansion.json
+index c76ef68..acf6616 100644
+--- a/packages/core/src/data/mansion.json
++++ b/packages/core/src/data/mansion.json
+@@ -3,6 +3,7 @@
+   "calibrationNote": "TRIAL. R2 staff and room amounts are calibrated with seeded runs. R3 needs amounts use seeded calibration. R4 amounts are placeholders.",
+   "fitMultiplierBps": 15000,
+   "furnitureFitMultiplierBps": 15000,
++  "furnitureStatCap": 5,
+   "wifeAffectionMin": 80,
+   "wifeExpertParts": 2,
+   "wifeSaveHealth": 20,
+@@ -49,8 +50,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 5,
+       "maxSingleBeds": 0,
+@@ -118,8 +119,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 10,
+       "maxSingleBeds": 0,
+@@ -182,8 +183,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 10,
+       "maxSingleBeds": 0,
+@@ -246,8 +247,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 0,
+       "maxSingleBeds": 0,
+@@ -307,8 +308,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 0,
+       "maxSingleBeds": 0,
+@@ -370,8 +371,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 1,
+       "maxSingleBeds": 3,
+@@ -426,8 +427,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 0,
+       "maxSingleBeds": 0,
+@@ -512,8 +513,8 @@
+       ],
+       "upkeepMilli": [
+         0,
+-        100,
+-        200
++        200,
++        400
+       ],
+       "beds": 0,
+       "maxSingleBeds": 0,
+@@ -712,7 +713,7 @@
+   "furniture": {
+     "single-bed": {
+       "name": "Single Bed",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 10000,
+       "fitRooms": [
+         "bedroom"
+       ],
+@@ -722,7 +723,7 @@
+     },
+     "bookshelf": {
+       "name": "Bookshelf",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 2000,
+       "fitRooms": [
+         "maids-quarters",
+         "bedroom"
+@@ -739,7 +740,7 @@
+     },
+     "armchair": {
+       "name": "Armchair",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 4000,
+       "fitRooms": [
+         "bedroom"
+       ],
+@@ -748,14 +749,14 @@
+         {
+           "kind": "npcStress",
+           "level": 1,
+-          "amount": -1
++          "amount": -2
+         }
+       ],
+       "addsBed": false
+     },
+     "sofa": {
+       "name": "Sofa",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 6000,
+       "fitRooms": [
+         "bedroom",
+         "master-suite"
+@@ -765,7 +766,7 @@
+         {
+           "kind": "npcStress",
+           "level": 1,
+-          "amount": -1
++          "amount": -2
+         },
+         {
+           "kind": "npcJoy",
+@@ -777,7 +778,7 @@
+     },
+     "sex-toys": {
+       "name": "Sex Toys",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 8000,
+       "fitRooms": [
+         "master-suite",
+         "dungeon"
+@@ -787,19 +788,19 @@
+         {
+           "kind": "sexExpGrowth",
+           "level": 1,
+-          "amount": 1
++          "amount": 2
+         },
+         {
+           "kind": "playerArousalRelief",
+           "level": 1,
+-          "amount": 1
++          "amount": 2
+         }
+       ],
+       "addsBed": false
+     },
+     "mini-shrine": {
+       "name": "Mini Shrine",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 4000,
+       "fitRooms": [
+         "bedroom"
+       ],
+@@ -820,7 +821,7 @@
+     },
+     "cooking-tools": {
+       "name": "Cooking Tools",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 6000,
+       "fitRooms": [
+         "maids-quarters"
+       ],
+@@ -834,14 +835,14 @@
+         {
+           "kind": "comfort",
+           "level": 1,
+-          "amount": 1
++          "amount": 2
+         }
+       ],
+       "addsBed": false
+     },
+     "pen-and-quill": {
+       "name": "Pen and Quill",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 6000,
+       "fitRooms": [
+         "vault"
+       ],
+@@ -850,7 +851,7 @@
+         {
+           "kind": "skillGrowth:negotiation",
+           "level": 1,
+-          "amount": 1
++          "amount": 2
+         },
+         {
+           "kind": "roleBonusBps",
+@@ -862,7 +863,7 @@
+     },
+     "incense-jar": {
+       "name": "Incense Jar",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 4000,
+       "fitRooms": [
+         "master-suite"
+       ],
+@@ -883,7 +884,7 @@
+     },
+     "weapon-rack": {
+       "name": "Weapon Rack",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 2000,
+       "fitRooms": [
+         "guard-quarters",
+         "training-yard"
+@@ -900,7 +901,7 @@
+     },
+     "medicine-cabinet": {
+       "name": "Medicine Cabinet",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 4000,
+       "fitRooms": [
+         "master-suite"
+       ],
+@@ -921,7 +922,7 @@
+     },
+     "tool-bench": {
+       "name": "Tool Bench",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 2000,
+       "fitRooms": [
+         "training-yard"
+       ],
+@@ -937,7 +938,7 @@
+     },
+     "lute": {
+       "name": "Lute",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 2000,
+       "fitRooms": [
+         "bedroom"
+       ],
+@@ -953,7 +954,7 @@
+     },
+     "game-table": {
+       "name": "Game Table",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 2000,
+       "fitRooms": [
+         "bedroom"
+       ],
+@@ -969,7 +970,7 @@
+     },
+     "telescope": {
+       "name": "Telescope",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 2000,
+       "fitRooms": [
+         "bedroom"
+       ],
+@@ -985,7 +986,7 @@
+     },
+     "shackles": {
+       "name": "Shackles",
+-      "priceMoneyMilli": 1000,
++      "priceMoneyMilli": 4000,
+       "fitRooms": [
+         "dungeon"
+       ],
+@@ -994,7 +995,7 @@
+         {
+           "kind": "npcObedience",
+           "level": 1,
+-          "amount": 1
++          "amount": 2
+         }
+       ],
+       "addsBed": false
+diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
+index 898f0db..138dce3 100644
+--- a/packages/core/src/index.ts
++++ b/packages/core/src/index.ts
+@@ -50,4 +50,5 @@ export * from './mansion/catalog.js';
+ export * from './mansion/rules.js';
+ export * from './mansion/effects.js';
+ export * from './mansion/needs.js';
++export * from './mansion/furniture.js';
+ export * from './mansion/invariants.js';
+diff --git a/packages/core/src/mansion/catalog.ts b/packages/core/src/mansion/catalog.ts
+index 8c67dcf..9e054bb 100644
+--- a/packages/core/src/mansion/catalog.ts
++++ b/packages/core/src/mansion/catalog.ts
+@@ -24,7 +24,7 @@ interface Furniture { name: string; priceMoneyMilli: number; fitRooms: MansionRo
+ const ROOT_NUMBERS = [
+   'fitMultiplierBps', 'furnitureFitMultiplierBps', 'wifeAffectionMin', 'wifeExpertParts', 'wifeSaveHealth', 'concubineRegen',
+   'needsGraceWeeks', 'arousalPerWeek', 'lustRequirementMax', 'stressPenaltyFrom', 'stressPenaltyMax', 'comfortShortUpkeepBps',
+-  'maidsQuartersUpkeepBps', 'arousalStressMax',
++  'maidsQuartersUpkeepBps', 'arousalStressMax', 'furnitureStatCap',
+ ] as const;
+ const LUST_POINTS = ['fucktoy', 'concubine', 'wife'] as const;
+ const CALIBRATION = [
+diff --git a/packages/core/src/mansion/effects.ts b/packages/core/src/mansion/effects.ts
+index e280e7c..03afc88 100644
+--- a/packages/core/src/mansion/effects.ts
++++ b/packages/core/src/mansion/effects.ts
+@@ -6,6 +6,7 @@ import { mansionLevel, mansionResidentRole, MANSION_TILE_ID } from './rules.js';
+ import { MANSION_ROLES, type MansionRole, type MansionRoom } from './types.js';
+ import type { WorldNpc } from '../world/npc.js';
+ import type { MansionNeedsReport } from './needs.js';
++import { compileFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
+ 
+ const fullBps = 10_000;
+ type EffectAmounts = Partial<Record<EffectKind, number>>;
+@@ -30,6 +31,7 @@ export interface MansionWeekReport extends MansionNeedsReport {
+ }
+ 
+ export interface MansionTerms {
++  furniture: readonly RoomFurniture[];
+   comfortNeed: number;
+   plain: MansionEffects;
+   paid: MansionEffects;
+@@ -118,6 +120,13 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+   let roomStressRelief = 0, roomArousalRelief = 0;
+   const intimateNpcEffects = { obedience: 0, fear: 0, resentment: 0 };
+   let vaultLossCapBps: number | undefined;
++  const furniture = compileFurniture(city.society.mansion.rooms);
++  let furnitureRegen = 0;
++  for (const row of furniture) {
++    roomComfort += furnitureDelta(row.amounts.comfort);
++    roomArousalRelief += furnitureDelta(row.amounts.playerArousalRelief);
++    furnitureRegen += furnitureDelta(row.amounts.playerRegen);
++  }
+   for (const room of city.society.mansion.rooms) {
+     const effects = roomLevels.get(room.typeId)![room.level - 1];
+     presentTypes.add(room.typeId);
+@@ -156,9 +165,13 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+     if (role === 'fucktoy' || functionFit || (household.room !== null && roomTypes.get(household.room) === fitRoom)) count.fit++;
+   }
+   const accountant = roleEffects.get('accountant')!;
++  const accountantNpc = npcs.find(npc => mansionResidentRole(npc.household) === 'accountant' && npc.household.home === MANSION_TILE_ID);
++  const penExtra = accountantNpc ? (furnitureForNpc(furniture, accountantNpc).roleBonusBps ?? 0n) / bps : 0n;
++  const accountantFurnitureBps = bps + penExtra;
+   const discount = fullBps - (accountant.upkeepBps ?? fullBps);
+   if (staff.accountant.count && discount)
+-    upkeepFactors.push({ source: MANSION_CATALOG.roles.accountant.name, bps: Math.max(0, fullBps - Math.floor(staffWeightBps(staff.accountant, true) * discount / fullBps)) });
++    upkeepFactors.push({ source: MANSION_CATALOG.roles.accountant.name, bps: Math.max(0, fullBps - Number(
++      BigInt(staffWeightBps(staff.accountant, true)) * BigInt(discount) * accountantFurnitureBps / (bps * bps))) });
+   const terms = (paid: boolean): MansionEffects => {
+     const leadership = (role: MansionRole) => leadershipExtra(staff[role], role, roomBonuses.get(MANSION_CATALOG.roles[role].fitRoom), paid);
+     const wifeBonus = leadershipScale + leadership('wife');
+@@ -167,7 +180,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+       * wifeBonus * (boostedLeadershipScale + (leader ? leadership(leader) * wifeBonus : 0n));
+     const guardWeight = staffWeight('guard', 'captain');
+     const captainWeight = staffWeight('captain');
+-    const accountantWeight = BigInt(staffWeightBps(staff.accountant, paid)) * plainRoleScale;
++    const accountantWeight = BigInt(staffWeightBps(staff.accountant, paid)) * plainRoleScale * (paid ? accountantFurnitureBps : bps) / bps;
+     const concubineWeight = staffWeight('concubine');
+     const fucktoyWeight = staffWeight('fucktoy');
+     const wifeWeight = BigInt(staffWeightBps(staff.wife, paid)) * plainRoleScale;
+@@ -183,7 +196,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+       authority: floorRoles(roleTerm('accountant', 'authority', accountantWeight) + roleTerm('concubine', 'authority', concubineWeight)) + (paid ? roomAuthority : 0),
+       playerStressRelief: relief('playerStressRelief') + (paid ? roomStressRelief : 0),
+       playerArousalRelief: relief('playerArousalRelief') + (paid ? roomArousalRelief : 0),
+-      playerRegen: staff.concubine.count * MANSION_CATALOG.concubineRegen,
++      playerRegen: staff.concubine.count * MANSION_CATALOG.concubineRegen + (paid ? furnitureRegen : 0),
+       safeAmount: {
+         guard: floorRoles(roleTerm('guard', 'safeAmountMilli', guardWeight)),
+         captain: floorRoles(roleTerm('captain', 'safeAmountMilli', captainWeight)),
+@@ -203,7 +216,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+   return {
+     comfortNeed, plain, paid, buildingUpkeepMilli, roomUpkeepMilli, upkeepFactors,
+     upkeepMilli: upkeepWithFactors(buildingUpkeepMilli + roomUpkeepMilli, upkeepFactors.map(factor => factor.bps)),
+-    effectsByRoom, intimateNpcEffects, wife,
++    effectsByRoom, intimateNpcEffects, wife, furniture,
+   };
+ }
+ 
+diff --git a/packages/simulation/src/__tests__/mansion-week.test.ts b/packages/simulation/src/__tests__/mansion-week.test.ts
+index f211e4c..33ec23f 100644
+--- a/packages/simulation/src/__tests__/mansion-week.test.ts
++++ b/packages/simulation/src/__tests__/mansion-week.test.ts
+@@ -81,15 +81,15 @@ it('adds only Head Maid leadership to Maid Comfort and leaves Guard and Captain
+   expect(end(s).report?.mansion).toStrictEqual(report(3, 4, 3000, true));
+ });
+ 
+-it.each([[2835, true, 0], [2834, false, 1834]] as const)
+-('charges the entire 2835 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {
++it.each([[2970, true, 0], [2969, false, 1969]] as const)
++('charges the entire 2970 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {
+   const s = household('maid', null, null, null);
+   mansion(s).rooms[2].level = 2;
+   setQuietGold(s, gold);
+   const before = JSON.stringify(s);
+   const r = end(s);
+-  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2835, paid));
+-  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2835, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2835 });
++  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2970, paid));
++  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2970, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2970 });
+   expect(stock(r.next).gold).toBe(after);
+   expect(JSON.stringify(s)).toBe(before);
+ });
+@@ -97,7 +97,7 @@ it.each([[2835, true, 0], [2834, false, 1834]] as const)
+ it('discounts building and room upkeep at level 2 when Comfort is supplied', () => {
+   const s = household('maid');
+   mansion(s).rooms[2].level = 2;
+-  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1890, true));
++  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1980, true));
+ });
+ 
+ it.each([[2, 50], [3, 50], [3, 100]] as const)
+@@ -262,7 +262,7 @@ it('adds only the paid Throne Room levels to the Authority target before drift',
+     mansion(s).rooms[1].level = level;
+     const result = end(s).report!;
+     expect(result.order!.targets.authority).toBe(base + 2 * (level - 1));
+-    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 100 * (level - 1), true, 2 * (level - 1)));
++    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 200 * (level - 1), true, 2 * (level - 1)));
+   }
+ });
+ 
+@@ -275,10 +275,10 @@ it('accounts for Order theft and city robbery before granting the Throne Room te
+   expect(result.crimeEvent?.event).toStrictEqual({ kind: 'robbery', severity: 'serious', target: 'gold', lossMilli: 212 });
+   expect(result.order!.theftMilli.gold).toBe(77);
+   expect(result.order!.targets.authority).toBe(24);
+-  expect(result.mansion).toStrictEqual(report(0, 0, 2100, false));
++  expect(result.mansion).toStrictEqual(report(0, 0, 2200, false));
+   expect(result.after.gold).toBe(911);
+   stock(s).gold = 2500;
+   const funded = end(s).report!;
+-  expect(funded.mansion).toStrictEqual(report(0, 0, 2100, true, 2));
++  expect(funded.mansion).toStrictEqual(report(0, 0, 2200, true, 2));
+   expect(funded.order!.targets.authority).toBe(26);
+ });
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 41bec38..008dcd6 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -105,7 +105,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+         next.city.society!.crisis.stage='fallen';next.city.society!.crisis.fallCause='wounds';next.city.society!.pendingCard=null;
+         report.items.regen=0;
+       }else{
+-        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += mansion?.terms.plain.playerRegen ?? 0;
++        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+         next.player.character.health=Math.min(100,health+report.items.regen);
+       }
+       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
+diff --git a/packages/simulation/src/mansion-command.ts b/packages/simulation/src/mansion-command.ts
+index 43d1562..08d5c14 100644
+--- a/packages/simulation/src/mansion-command.ts
++++ b/packages/simulation/src/mansion-command.ts
+@@ -1,12 +1,13 @@
+ import {
+-  canMoveToMansionRoom, hasWeeklyKeys, isMansionRoomType, isMansionRole, mansionLevel, mansionResidentRole, mansionRoleRefusal,
++  canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
++  furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
+   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
+   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+-export const MANSION_COMMAND_TYPES = ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'SET_ROLE'] as const;
++export const MANSION_COMMAND_TYPES = ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'] as const;
+ export type MansionCommandType = typeof MANSION_COMMAND_TYPES[number];
+ export type RoomMoveErrorCode = 'INVALID_COMMAND' | 'SUITE_ROLE_ONLY' | 'MANSION_FULL' | 'ROOM_FULL';
+ const moveMessages = {
+@@ -27,7 +28,8 @@ export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc,
+   return null;
+ }
+ 
+-const fields = { BUILD_ROOM: ['typeId'], UPGRADE_ROOM: ['roomId'], MOVE_TO_ROOM: ['npcId', 'roomId'], SET_ROLE: ['npcId', 'role'] };
++const fields = { BUILD_ROOM: ['typeId'], UPGRADE_ROOM: ['roomId'], MOVE_TO_ROOM: ['npcId', 'roomId'], SET_ROLE: ['npcId', 'role'],
++  BUY_FURNITURE: ['roomId', 'furnitureId'], MOVE_FURNITURE: ['fromRoomId', 'furnitureId', 'toRoomId'], SELL_FURNITURE: ['roomId', 'furnitureId'] };
+ 
+ export function executeMansionCommand(state: CharacterLifeSessionState, type: MansionCommandType, raw: unknown): CharacterLifeCommandResult {
+   if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown Mansion command fields.');
+@@ -36,7 +38,26 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
+   try {
+     const next = structuredClone(state);
+     const { city } = next, mansion = city.society!.mansion;
+-    if (type === 'SET_ROLE') {
++    if (type === 'BUY_FURNITURE' || type === 'MOVE_FURNITURE' || type === 'SELL_FURNITURE') {
++      const { furnitureId } = raw;
++      const source = mansion.rooms.find(row => row.id === (type === 'MOVE_FURNITURE' ? raw.fromRoomId : raw.roomId));
++      if (!source || !isMansionFurniture(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
++      if (type !== 'BUY_FURNITURE' && !source.furniture.includes(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
++      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, next.npcs)) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
++      const destination = type === 'MOVE_FURNITURE' ? mansion.rooms.find(row => row.id === raw.toRoomId) : source;
++      if (type === 'MOVE_FURNITURE' && (!destination || source === destination)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
++      if (type !== 'SELL_FURNITURE') {
++        const refusal = furniturePlacementRefusal(destination!, furnitureId);
++        if (refusal) return fail(refusal, FURNITURE_REFUSALS[refusal]);
++      }
++      const purse = next.player.purse, price = MANSION_CATALOG.furniture[furnitureId].priceMoneyMilli;
++      if (type === 'BUY_FURNITURE') {
++        if (!canSpendMoney(purse, price)) return fail('NOT_ENOUGH_MONEY', 'Not enough Money.');
++        purse.moneyMilli -= price;
++      } else source.furniture.splice(source.furniture.indexOf(furnitureId), 1);
++      if (type === 'SELL_FURNITURE') purse.moneyMilli = trialSafe(purse.moneyMilli + furnitureResaleMilli(furnitureId));
++      else destination!.furniture.push(furnitureId);
++    } else if (type === 'SET_ROLE') {
+       const { npcId, role } = raw;
+       if (typeof npcId !== 'string' || (role !== null && !isMansionRole(role)))
+         return fail('INVALID_COMMAND', 'Choose a Mansion staff role.');
+diff --git a/packages/simulation/src/mansion-week.ts b/packages/simulation/src/mansion-week.ts
+index ad4598d..06fa477 100644
+--- a/packages/simulation/src/mansion-week.ts
++++ b/packages/simulation/src/mansion-week.ts
+@@ -1,4 +1,4 @@
+-import { isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
++import { applyNpcFurniture, furnitureForNpc, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
+ 
+ // This receipt is local to one dispatch and never enters the city or save.
+ export interface MansionWeekCharge {
+@@ -15,6 +15,7 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
+   if (paid === undefined) throw Error('Mansion upkeep was not resolved.');
+   let lustPoints = 0, lightRoles = 0;
+   for (const npc of npcs) {
++    if (paid && (npc.household.home === MANSION_TILE_ID || npc.household.training !== null)) applyNpcFurniture(npc, furnitureForNpc(closingTerms.furniture, npc));
+     if (npc.household.home !== MANSION_TILE_ID) continue;
+     const effects = !paid || npc.household.room === null ? undefined : terms.effectsByRoom.get(npc.household.room);
+     const relationship = npc.character.relationshipToPlayer;
+diff --git a/packages/ui/src/__tests__/mansion-roles-view.test.ts b/packages/ui/src/__tests__/mansion-roles-view.test.ts
+index edc8bea..1f76847 100644
+--- a/packages/ui/src/__tests__/mansion-roles-view.test.ts
++++ b/packages/ui/src/__tests__/mansion-roles-view.test.ts
+@@ -69,9 +69,9 @@ it('itemizes both upgraded rooms in the Homes upkeep breakdown', () => {
+   throne.level = 3;
+   expect(view.mansionView(city, npcs).summary?.upkeep).toStrictEqual([
+     { label: 'Mansion building', value: '6 Gold' },
+-    { label: 'Master Suite · Level 2 (room-1)', value: '0.1 Gold' },
+-    { label: 'Throne Room · Level 3 (room-2)', value: '0.2 Gold' },
+-    { label: 'Total due', value: '6.3 Gold' },
++    { label: 'Master Suite · Level 2 (room-1)', value: '0.2 Gold' },
++    { label: 'Throne Room · Level 3 (room-2)', value: '0.4 Gold' },
++    { label: 'Total due', value: '6.6 Gold' },
+   ]);
+ });
+ 

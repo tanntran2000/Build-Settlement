@@ -1,0 +1,39 @@
+UTC 2026-11-30T03:24:49.975879+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm exec -- vitest run packages/ui/src/__tests__/mansion-furniture-view.test.ts -t debit
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts (6 tests | 1 failed | 5 skipped) 54ms
+   × uses the debit guard at every held Money boundary and the command slot/limit rules 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > uses the debit guard at every held Money boundary and the command slot/limit rules
+AssertionError: expected '' to be 'Not enough Money. Held for robbery: 3…' // Object.is equality
+
+- Expected
++ Received
+
+- Not enough Money. Held for robbery: 3 Money.
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:32:24
+     30|     s.player.purse.moneyMilli=money;
+     31|     const row=views.mansionFurnitureView(s.city,s.npcs,s.player,room.i…
+     32|     expect(row.reason).toBe(money===5000?'':'Not enough Money. Held fo…
+       |                        ^
+     33|     expect(command(s,'BUY_FURNITURE',{roomId:room.id,furnitureId:'book…
+     34|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  10:24:53
+   Duration  2.45s (transform 1.56s, setup 0ms, import 1.95s, tests 54ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:24:56.142112+00:00

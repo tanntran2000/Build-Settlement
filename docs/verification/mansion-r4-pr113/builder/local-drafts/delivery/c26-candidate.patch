@@ -1,0 +1,214 @@
+diff --git a/packages/core/src/mansion/effects.ts b/packages/core/src/mansion/effects.ts
+index 298f579..4629db3 100644
+--- a/packages/core/src/mansion/effects.ts
++++ b/packages/core/src/mansion/effects.ts
+@@ -7,7 +7,8 @@ import { MANSION_ROLES, type MansionRole, type MansionRoom } from './types.js';
+ import type { WorldNpc } from '../world/npc.js';
+ import type { SkillKey } from './types.js';
+ import type { MansionNeedsReport } from './needs.js';
+-import { compileFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
++import { compileFurniture, compileNpcFurniture, furnitureDelta, furnitureForNpc, type RoomFurniture } from './furniture.js';
++import { REQUIRED_SKILLS } from '../domain/gamestate.js';
+ 
+ const fullBps = 10_000;
+ type EffectAmounts = Partial<Record<EffectKind, number>>;
+@@ -34,6 +35,8 @@ export interface MansionWeekReport extends MansionNeedsReport {
+ 
+ export interface MansionTerms {
+   furniture: readonly RoomFurniture[];
++  npcFurniture: ReturnType<typeof compileNpcFurniture>;
++  playerFurnitureSkills: readonly number[];
+   trainingRoom?: MansionRoom;
+   comfortNeed: number;
+   plain: MansionEffects;
+@@ -124,6 +127,9 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+   const intimateNpcEffects = { obedience: 0, fear: 0, resentment: 0 };
+   let vaultLossCapBps: number | undefined;
+   const furniture = compileFurniture(city.society.mansion.rooms);
++  const npcFurniture = compileNpcFurniture(furniture, npcs);
++  const playerFurnitureSkills = REQUIRED_SKILLS.map(skill => furnitureDelta(furniture.reduce((sum, row) =>
++    sum + (row.trainees ? row.amounts[`skillGrowth:${skill}`] ?? 0n : 0n), 0n)));
+   let furnitureRegen = 0;
+   for (const row of furniture) {
+     roomComfort += furnitureDelta(row.amounts.comfort);
+@@ -219,7 +225,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+   return {
+     comfortNeed, plain, paid, buildingUpkeepMilli, roomUpkeepMilli, upkeepFactors,
+     upkeepMilli: upkeepWithFactors(buildingUpkeepMilli + roomUpkeepMilli, upkeepFactors.map(factor => factor.bps)),
+-    effectsByRoom, intimateNpcEffects, wife, furniture, trainingRoom: trainingYard(city),
++    effectsByRoom, intimateNpcEffects, wife, furniture, npcFurniture, playerFurnitureSkills, trainingRoom: trainingYard(city),
+   };
+ }
+ 
+diff --git a/packages/core/src/mansion/furniture.ts b/packages/core/src/mansion/furniture.ts
+index 939cfbe..833a669 100644
+--- a/packages/core/src/mansion/furniture.ts
++++ b/packages/core/src/mansion/furniture.ts
+@@ -1,10 +1,14 @@
+ import { MANSION_CATALOG, type EffectKind } from './catalog.js';
+-import { npcTrainingSkill, isIntimateMansionRole, isMansionBedForRoom, mansionResidentRole, roomBeds, roomOccupancy } from './rules.js';
+-import type { MansionRoom, SkillKey } from './types.js';
++import { npcTrainingSkill, isIntimateMansionRole, isMansionBedForRoom, mansionResidentRole, MANSION_TILE_ID, roomBeds, roomOccupancy } from './rules.js';
++import type { MansionRoom } from './types.js';
+ import type { WorldNpc } from '../world/npc.js';
+ import { P7A_TRIAL, type NpcLife, type SexPart } from '../world/npc-life.js';
+ 
+ const scale = 10000n;
++const statKinds = ['npcStress','npcMind','npcObedience','npcJoy','npcHope','npcShame','nutrition',
++  'skillGrowth:management','skillGrowth:technical','skillGrowth:medical','skillGrowth:combat','skillGrowth:negotiation','sexExpGrowth'] as const;
++export type FurnitureDeltas = readonly number[];
++const deltas = (amounts: FurnitureAmounts): FurnitureDeltas => statKinds.map(kind => furnitureDelta(amounts[kind]));
+ export type FurnitureAmounts = Partial<Record<EffectKind, bigint>>;
+ export interface RoomFurniture {
+   room: MansionRoom;
+@@ -79,6 +83,53 @@ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNp
+   return total;
+ }
+ 
++// Dispatch-local plan: shared room/recipient sums and hobby variants never enter a save.
++export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: readonly WorldNpc[]) {
++  const byRoom = new Map(compiled.map(row => [row.room.id, row]));
++  const groups = new Map<string, { rows: readonly RoomFurniture[]; key: string }>();
++  const combinations = new Map<string, { amounts: FurnitureAmounts; hobbies: Map<string, number>; variants: Map<number, FurnitureDeltas> }>();
++  const lookup = (npc: WorldNpc, training = npcTrainingSkill(npc) !== null): FurnitureDeltas => {
++    const role = mansionResidentRole(npc.household), groupKey = (role ?? '') + '/' + Number(training);
++    let group = groups.get(groupKey);
++    if (!group) {
++      const rows = compiled.filter(row => (row.trainees && training) || (row.intimate && isIntimateMansionRole(role)) || (role !== null && row.roles.includes(role)));
++      group = { rows, key: rows.map(row => row.room.id).join('/') };
++      groups.set(groupKey, group);
++    }
++    const common = group.rows;
++    const key = (npc.household.room ?? '') + '/' + group.key;
++    let combination = combinations.get(key);
++    if (!combination) {
++      const own = npc.household.room === null ? undefined : byRoom.get(npc.household.room);
++      const rows = own && !common.includes(own) ? [own, ...common] : common;
++      const amounts: FurnitureAmounts = {}, hobbies = new Map<string, number>();
++      for (const row of rows) {
++        for (const kind of statKinds) if (row.amounts[kind]) amounts[kind] = (amounts[kind] ?? 0n) + row.amounts[kind]!;
++        for (const [hobby, count] of row.hobbies) hobbies.set(hobby, (hobbies.get(hobby) ?? 0) + count);
++      }
++      combination = { amounts, hobbies, variants: new Map() };
++      combinations.set(key, combination);
++    }
++    const matches = npc.life.hobbies.reduce((sum, hobby) => sum + (combination!.hobbies.get(hobby) ?? 0), 0);
++    let result = combination.variants.get(matches);
++    if (!result) {
++      const bonus = BigInt(matches);
++      result = deltas({ ...combination.amounts,
++        npcJoy: (combination.amounts.npcJoy ?? 0n) + bonus * BigInt(MANSION_CATALOG.calibration.hobbyJoy) * scale,
++        npcStress: (combination.amounts.npcStress ?? 0n) - bonus * BigInt(MANSION_CATALOG.calibration.hobbyStressRelief) * scale });
++      combination.variants.set(matches, result);
++    }
++    return result;
++  };
++  for (const npc of npcs) {
++    if (npc.household.home !== MANSION_TILE_ID && npcTrainingSkill(npc) === null) continue;
++    lookup(npc);
++    // Expiry can clear training without changing a role; keep that closing variant ready.
++    if (npcTrainingSkill(npc) !== null) lookup(npc, false);
++  }
++  return (npc: WorldNpc) => lookup(npc);
++}
++
+ const parts: readonly SexPart[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
+ const tiers = ['novice', 'professional', 'expert'] as const;
+ export function growFurnitureSexExp(life: NpcLife, gain: number): void {
+@@ -95,14 +146,21 @@ export function growFurnitureSexExp(life: NpcLife, gain: number): void {
+ }
+ export const clampFurnitureStat = (value: number) => Math.min(100, Math.max(0, value));
+ export function applyNpcFurniture(npc: WorldNpc, amounts: FurnitureAmounts): void {
+-  const add = (value: number, kind: EffectKind) => clampFurnitureStat(value + furnitureDelta(amounts[kind]));
+-  npc.life.stress = add(npc.life.stress, 'npcStress');
+-  npc.life.mind = add(npc.life.mind, 'npcMind');
+-  npc.household.obedience = add(npc.household.obedience, 'npcObedience');
+-  for (const [key, kind] of [['joy', 'npcJoy'], ['hope', 'npcHope'], ['shame', 'npcShame']] as const)
+-    npc.character.emotions[key] = add(npc.character.emotions[key], kind);
+-  npc.character.needs.nutrition = add(npc.character.needs.nutrition, 'nutrition');
+-  for (const key of Object.keys(npc.character.skills) as SkillKey[])
+-    npc.character.skills[key] = add(npc.character.skills[key], `skillGrowth:${key}`);
+-  growFurnitureSexExp(npc.life, furnitureDelta(amounts.sexExpGrowth));
++  applyNpcFurnitureDeltas(npc, deltas(amounts));
++}
++export function applyNpcFurnitureDeltas(npc: WorldNpc, values: FurnitureDeltas): void {
++  npc.life.stress = clampFurnitureStat(npc.life.stress + values[0]);
++  npc.life.mind = clampFurnitureStat(npc.life.mind + values[1]);
++  npc.household.obedience = clampFurnitureStat(npc.household.obedience + values[2]);
++  npc.character.emotions.joy = clampFurnitureStat(npc.character.emotions.joy + values[3]);
++  npc.character.emotions.hope = clampFurnitureStat(npc.character.emotions.hope + values[4]);
++  npc.character.emotions.shame = clampFurnitureStat(npc.character.emotions.shame + values[5]);
++  npc.character.needs.nutrition = clampFurnitureStat(npc.character.needs.nutrition + values[6]);
++  const skills = npc.character.skills;
++  skills.management = clampFurnitureStat(skills.management + values[7]);
++  skills.technical = clampFurnitureStat(skills.technical + values[8]);
++  skills.medical = clampFurnitureStat(skills.medical + values[9]);
++  skills.combat = clampFurnitureStat(skills.combat + values[10]);
++  skills.negotiation = clampFurnitureStat(skills.negotiation + values[11]);
++  growFurnitureSexExp(npc.life, values[12]);
+ }
+diff --git a/packages/simulation/src/__tests__/mansion-furniture.test.ts b/packages/simulation/src/__tests__/mansion-furniture.test.ts
+index c863cbf..9fe8f4a 100644
+--- a/packages/simulation/src/__tests__/mansion-furniture.test.ts
++++ b/packages/simulation/src/__tests__/mansion-furniture.test.ts
+@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
+ import { applyNpcFurniture, compileFurniture, furnitureForNpc, MANSION_CATALOG, mansionTerms, roomBeds, validateMansionCatalog, type CharacterLifeSessionState } from '@haven/core';
+ import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+ import { command, populate, succeeded, town } from './acquisition-fixture.js';
++import * as mansionApi from '@haven/core';
+ 
+ // Missing debit/limit/furniture weekly application must fail these public-boundary cases.
+ function setup() {
+@@ -165,3 +166,20 @@ it('does not promote an imported tier-cap record when furniture grants zero grow
+   applyNpcFurniture(npc,{});
+   expect(npc).toStrictEqual(before);
+ });
++
++it('prepares shared furniture deltas with identical full NPC writes and live renewal eligibility', () => {
++  const {s,room}=setup();room.level=3;room.furniture=['armchair','sofa','incense-jar','lute'];
++  const yard={id:'room-90',typeId:'training-yard',level:3 as const,furniture:['bookshelf','weapon-rack','tool-bench','cooking-tools']};
++  s.city.society!.mansion.rooms.push(yard);
++  s.npcs[0].life.hobbies=['music','reading'];s.npcs[0].household.training='technical';
++  const terms=mansionTerms(s)!;
++  expect(typeof terms.npcFurniture).toBe('function');
++  for(const renewal of [false,true]){
++    const before=structuredClone(s.npcs[0]);
++    if(renewal){before.household.notice='renewal';before.household.contract!.weeksLeft=90;before.household.training=null;}
++    const expected=structuredClone(before),actual=structuredClone(before);
++    applyNpcFurniture(expected,furnitureForNpc(compileFurniture(s.city.society!.mansion.rooms),expected));
++    mansionApi.applyNpcFurnitureDeltas(actual,terms.npcFurniture(actual));
++    expect(actual).toStrictEqual(expected);
++  }
++});
+diff --git a/packages/simulation/src/mansion-week.ts b/packages/simulation/src/mansion-week.ts
+index e155a19..a87fb6a 100644
+--- a/packages/simulation/src/mansion-week.ts
++++ b/packages/simulation/src/mansion-week.ts
+@@ -1,4 +1,4 @@
+-import { applyNpcFurniture, furnitureDelta, furnitureForNpc, npcTrainingSkill, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
++import { applyNpcFurnitureDeltas, REQUIRED_SKILLS, npcTrainingSkill, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
+ 
+ // This receipt is local to one dispatch and never enters the city or save.
+ export interface MansionWeekCharge {
+@@ -19,7 +19,7 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
+   const gain = yard?.level === 3 ? MANSION_CATALOG.calibration.trainingLevelThreeGain : MANSION_CATALOG.calibration.trainingGainPerWeek;
+   for (const npc of npcs) {
+     const skill = npcTrainingSkill(npc), before = skill ? npc.character.skills[skill] : 0;
+-    if (paid && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurniture(npc, furnitureForNpc(closingTerms.furniture, npc));
++    if (paid && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
+     if (paid && yard && skill) {
+       npc.character.skills[skill] = clamp(npc.character.skills[skill] + gain);
+       training.push({ id: npc.character.id, skill, gain: npc.character.skills[skill] - before });
+@@ -53,10 +53,8 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
+   player.character.emotions.stress = needs.stress;
+   if (paid && yard && player.needs.trainingSkill) {
+     const skill = player.needs.trainingSkill, before = player.character.skills[skill];
+-    for (const key of Object.keys(player.character.skills) as (keyof PlayerCharacter['character']['skills'])[]) {
+-      const amount = closingTerms.furniture.filter(row => row.trainees)
+-        .reduce((sum, row) => sum + (row.amounts[`skillGrowth:${key}`] ?? 0n), 0n);
+-      player.character.skills[key] = clamp(player.character.skills[key] + furnitureDelta(amount) + (key === skill ? gain : 0));
++    for (const [index, key] of REQUIRED_SKILLS.entries()) {
++      player.character.skills[key] = clamp(player.character.skills[key] + closingTerms.playerFurnitureSkills[index] + (key === skill ? gain : 0));
+     }
+     training.push({ id: 'player', skill, gain: player.character.skills[skill] - before });
+   }

@@ -1,0 +1,26 @@
+UTC 2026-11-30T01:11:09.663976+00:00
+HEAD 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+TREE 2809ad0ecab5d01de194ce1ee618cc97c5558f07
+COMMAND node --loader C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/replay-loader.mjs C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/replay-upkeep.mjs C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/HOLD-current-replay.json
+
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+Error [ERR_UNSUPPORTED_ESM_URL_SCHEME]: Only URLs with a scheme in: file, data, and node are supported by the default ESM loader. On Windows, absolute paths must be valid file:// URLs. Received protocol 'c:'
+    at throwIfUnsupportedURLScheme (node:internal/modules/esm/load:193:11)
+    at defaultLoad (node:internal/modules/esm/load:82:3)
+    at nextLoad (node:internal/modules/esm/hooks:785:28)
+    at AsyncLoaderHooksOnLoaderHookWorker.load (node:internal/modules/esm/hooks:410:26)
+    at ModuleLoader.load (node:internal/modules/esm/loader:781:37)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:494:31)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:560:36)
+    at afterResolve (node:internal/modules/esm/loader:607:52)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async node:internal/modules/esm/loader:632:21 {
+  code: 'ERR_UNSUPPORTED_ESM_URL_SCHEME'
+}
+
+Node.js v24.19.0
+
+EXIT_CODE 1
+UTC_END 2026-11-30T01:11:09.929036+00:00

@@ -1,0 +1,158 @@
+UTC 2026-11-30T08:31:47.932Z
+HEAD 9112b09d17d9edc95e788fd7d14ed7afefa0a3b6
+TREE 1a44a197a11eb2b9a7fc2c1745cfe40b655b6848
+COMMAND set CI=1&& npx playwright test tests/e2e/mansion-furniture.spec.ts --grep F
+
+Running 10 tests using 1 worker
+
+(node:20700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › tests\e2e\mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1280 (9.9s)
+  ok  2 [chromium] › tests\e2e\mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1600 (8.2s)
+  ok  3 [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1280 (1.9s)
+  ok  4 [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1280 (2.4s)
+  x   5 [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1280 (14.7s)
+(node:29868) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x   6 [chromium] › tests\e2e\mansion-furniture.spec.ts:106:3 › F10 following piece never inherits a moved piece destination at 1280 (6.8s)
+(node:40716) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  7 [chromium] › tests\e2e\mansion-furniture.spec.ts:66:3 › F5 clears training with real preceding-control keys at 1600 (3.0s)
+  ok  8 [chromium] › tests\e2e\mansion-furniture.spec.ts:79:3 › F5 renders three extra beds and two ordinary slots at 1600 (2.4s)
+  x   9 [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1600 (15.2s)
+(node:29116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  10 [chromium] › tests\e2e\mansion-furniture.spec.ts:106:3 › F10 following piece never inherits a moved piece destination at 1600 (6.8s)
+
+
+  1) [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1280 
+
+    Error: Control unreachable after 160 Tabs: Buy · 10 Money
+
+       at character-life-navigation.helpers.ts:62
+
+      60 |     expect(await page.evaluate(() => !!document.activeElement?.closest('[hidden], [aria-hidden="true"]'))).toBe(false);
+      61 |   }
+    > 62 |   throw Error(`Control unreachable after 160 Tabs: ${await target.getAttribute('id') ?? await target.textContent()}`);
+         |         ^
+      63 | }
+      64 |
+      65 | export async function keyActivate(page: Page, target: Locator) {
+        at tabTo (C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation.helpers.ts:62:9)
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:102:44
+
+    Error Context: test-results\mansion-furniture-F5-held--499dd-s-accessible-reason-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-held--499dd-s-accessible-reason-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-held--499dd-s-accessible-reason-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\mansion-furniture.spec.ts:106:3 › F10 following piece never inherits a moved piece destination at 1280 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('group', { name: 'Placed Armchair', exact: true }).getByRole('combobox')
+    Expected: ""
+    Received: "room-2"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('group', { name: 'Placed Armchair', exact: true }).getByRole('combobox') with timeout 5000ms
+      - waiting for getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('group', { name: 'Placed Armchair', exact: true }).getByRole('combobox')
+        14 × locator resolved to <select class="svelte-1ggw37k" id="room-1-piece-0-destination">…</select>
+           - unexpected value "room-2"
+
+
+      111 |     const shelf=room.getByRole('group',{name:'Placed Bookshelf',exact:true}),select=shelf.getByRole('combobox');
+      112 |     await fromPrevious(page,furnish,select);await chooseFirstOption(page);await page.keyboard.press('Tab');await expect(shelf.getByRole('button',{name:'Move Bookshelf',exact:true})).toBeFocused();await page.keyboard.press('Enter');
+    > 113 |     const chair=room.getByRole('group',{name:'Placed Armchair',exact:true});await expect(chair.getByRole('combobox')).toHaveValue('');await expect(chair.getByRole('button',{name:'Move Armchair',exact:true})).toBeDisabled();
+          |                                                                                                                       ^
+      114 |     const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['armchair']}:r.id==='room-2'?{...r,furniture:['bookshelf']}:r)}}}});
+      115 |   });
+      116 | }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:113:119
+
+    Error Context: test-results\mansion-furniture-F10-foll-50092-d-piece-destination-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F10-foll-50092-d-piece-destination-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F10-foll-50092-d-piece-destination-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1600 
+
+    Error: Control unreachable after 160 Tabs: Buy · 10 Money
+
+       at character-life-navigation.helpers.ts:62
+
+      60 |     expect(await page.evaluate(() => !!document.activeElement?.closest('[hidden], [aria-hidden="true"]'))).toBe(false);
+      61 |   }
+    > 62 |   throw Error(`Control unreachable after 160 Tabs: ${await target.getAttribute('id') ?? await target.textContent()}`);
+         |         ^
+      63 | }
+      64 |
+      65 | export async function keyActivate(page: Page, target: Locator) {
+        at tabTo (C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation.helpers.ts:62:9)
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:102:44
+
+    Error Context: test-results\mansion-furniture-F5-held--6f2ac-s-accessible-reason-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F5-held--6f2ac-s-accessible-reason-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F5-held--6f2ac-s-accessible-reason-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\e2e\mansion-furniture.spec.ts:106:3 › F10 following piece never inherits a moved piece destination at 1600 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('group', { name: 'Placed Armchair', exact: true }).getByRole('combobox')
+    Expected: ""
+    Received: "room-2"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('group', { name: 'Placed Armchair', exact: true }).getByRole('combobox') with timeout 5000ms
+      - waiting for getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('group', { name: 'Placed Armchair', exact: true }).getByRole('combobox')
+        14 × locator resolved to <select class="svelte-1ggw37k" id="room-1-piece-0-destination">…</select>
+           - unexpected value "room-2"
+
+
+      111 |     const shelf=room.getByRole('group',{name:'Placed Bookshelf',exact:true}),select=shelf.getByRole('combobox');
+      112 |     await fromPrevious(page,furnish,select);await chooseFirstOption(page);await page.keyboard.press('Tab');await expect(shelf.getByRole('button',{name:'Move Bookshelf',exact:true})).toBeFocused();await page.keyboard.press('Enter');
+    > 113 |     const chair=room.getByRole('group',{name:'Placed Armchair',exact:true});await expect(chair.getByRole('combobox')).toHaveValue('');await expect(chair.getByRole('button',{name:'Move Armchair',exact:true})).toBeDisabled();
+          |                                                                                                                       ^
+      114 |     const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['armchair']}:r.id==='room-2'?{...r,furniture:['bookshelf']}:r)}}}});
+      115 |   });
+      116 | }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:113:119
+
+    Error Context: test-results\mansion-furniture-F10-foll-04ee6-d-piece-destination-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-furniture-F10-foll-04ee6-d-piece-destination-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-furniture-F10-foll-04ee6-d-piece-destination-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1280 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:106:3 › F10 following piece never inherits a moved piece destination at 1280 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:93:3 › F5 held Money Buy boundary and its accessible reason at 1600 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:106:3 › F10 following piece never inherits a moved piece destination at 1600 
+  6 passed (1.5m)
+
+EXIT_CODE 1
+UTC_END 2026-11-30T08:33:21.826Z

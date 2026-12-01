@@ -1,0 +1,315 @@
+diff --git a/packages/core/src/mansion/effects.ts b/packages/core/src/mansion/effects.ts
+index 4629db3..edfbbda 100644
+--- a/packages/core/src/mansion/effects.ts
++++ b/packages/core/src/mansion/effects.ts
+@@ -128,8 +128,8 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
+   let vaultLossCapBps: number | undefined;
+   const furniture = compileFurniture(city.society.mansion.rooms);
+   const npcFurniture = compileNpcFurniture(furniture, npcs);
+-  const playerFurnitureSkills = REQUIRED_SKILLS.map(skill => furnitureDelta(furniture.reduce((sum, row) =>
+-    sum + (row.trainees ? row.amounts[`skillGrowth:${skill}`] ?? 0n : 0n), 0n)));
++  const playerFurnitureSkills = furniture.length ? REQUIRED_SKILLS.map(skill => furnitureDelta(furniture.reduce((sum, row) =>
++    sum + (row.trainees ? row.amounts[`skillGrowth:${skill}`] ?? 0n : 0n), 0n))) : [];
+   let furnitureRegen = 0;
+   for (const row of furniture) {
+     roomComfort += furnitureDelta(row.amounts.comfort);
+diff --git a/packages/core/src/mansion/furniture.ts b/packages/core/src/mansion/furniture.ts
+index 6791fd2..1e07702 100644
+--- a/packages/core/src/mansion/furniture.ts
++++ b/packages/core/src/mansion/furniture.ts
+@@ -77,8 +77,6 @@ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNp
+       || (source.intimate && isIntimateMansionRole(role)) || (role && source.roles.includes(role));
+     const row = own ? source : role === 'accountant' ? source.accountant : undefined;
+     if (!row) continue;
+-    if (npc.household.room !== row.room.id && !(row.trainees && npcTrainingSkill(npc) !== null)
+-      && !(row.intimate && isIntimateMansionRole(role)) && !(role && row.roles.includes(role))) continue;
+     for (const [key, value] of Object.entries(row.amounts)) {
+       const kind = key as EffectKind;
+       if (kind === 'roleBonusBps' && role !== 'accountant') continue;
+diff --git a/packages/simulation/src/__tests__/mansion-review-r2.test.ts b/packages/simulation/src/__tests__/mansion-review-r2.test.ts
+new file mode 100644
+index 0000000..661c3d8
+--- /dev/null
++++ b/packages/simulation/src/__tests__/mansion-review-r2.test.ts
+@@ -0,0 +1,28 @@
++import {expect,it} from 'vitest';
++import {compileFurniture,furnitureForNpc,mansionTerms,REQUIRED_SKILLS} from '@haven/core';
++import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
++import {populate,town} from './acquisition-fixture.js';
++import {runMansionWeek} from '../mansion-week.js';
++function setup(){const s=town();populate(s,['estate-2']);s.city.society!.mansion.rooms.push({id:'room-'+s.city.society!.mansion.nextRoomSeq++,typeId:'training-yard',level:1,furniture:[]});return s;}
++function portable(s:ReturnType<typeof town>){const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);const decoded=deserializeCharacterLifeSave(encoded.text);if(!decoded.success)throw Error(decoded.error.message);return decoded.state;}
++it.each(REQUIRED_SKILLS)('F8 Player %s trains unfurnished without preparing furniture or writing unrelated skills',skill=>{
++  for(const start of [30,100]){
++    const s=setup();s.player.needs.trainingSkill=skill;for(const key of REQUIRED_SKILLS)s.player.character.skills[key]=start;
++    const loaded=portable(s),terms=mansionTerms(loaded)!;
++    expect(terms.playerFurnitureSkills).toStrictEqual([]);
++    const player=structuredClone(loaded.player),values={...player.character.skills},writes={management:0,technical:0,medical:0,combat:0,negotiation:0};
++    for(const key of REQUIRED_SKILLS)Object.defineProperty(player.character.skills,key,{enumerable:true,get:()=>values[key],set:(value:number)=>{writes[key]++;values[key]=value;}});
++    const report=runMansionWeek(loaded.npcs,player,loaded.city.world.week,{terms,paid:true});
++    expect(writes).toStrictEqual(Object.fromEntries(REQUIRED_SKILLS.map(key=>[key,key===skill&&start===30?1:0])));
++    expect(player.character.skills).toStrictEqual({...loaded.player.character.skills,[skill]:start===30?31:100});
++    expect(report.training).toStrictEqual([{id:'player',skill,gain:start===30?1:0}]);
++  }
++});
++it('R2-3 selects a remote trainee once with exactly the same direct furniture amounts',()=>{
++  const s=setup();s.npcs[0].household.training='technical';s.npcs[0].life.hobbies=['reading','music'];
++  s.city.society!.mansion.rooms.at(-1)!.furniture=['bookshelf'];const loaded=portable(s),npc=loaded.npcs[0];let reads=0;
++  Object.defineProperty(npc.household,'training',{enumerable:true,get:()=>{reads++;return 'technical';}});
++  const amounts=furnitureForNpc(compileFurniture(loaded.city.society!.mansion.rooms),npc);
++  expect(reads).toBe(1);
++  expect(amounts).toStrictEqual({'skillGrowth:management':10000n,npcJoy:10000n,npcStress:-10000n});
++});
+diff --git a/packages/simulation/src/mansion-week.ts b/packages/simulation/src/mansion-week.ts
+index ea22b3a..233159a 100644
+--- a/packages/simulation/src/mansion-week.ts
++++ b/packages/simulation/src/mansion-week.ts
+@@ -53,8 +53,13 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
+   player.character.emotions.stress = needs.stress;
+   if (paid && yard && player.needs.trainingSkill) {
+     const skill = player.needs.trainingSkill, before = player.character.skills[skill];
+-    for (const [index, key] of REQUIRED_SKILLS.entries()) {
+-      player.character.skills[key] = clamp(player.character.skills[key] + closingTerms.playerFurnitureSkills[index] + (key === skill ? gain : 0));
++    if (closingTerms.furniture.length) {
++      for (const [index, key] of REQUIRED_SKILLS.entries()) {
++        player.character.skills[key] = clamp(player.character.skills[key] + closingTerms.playerFurnitureSkills[index] + (key === skill ? gain : 0));
++      }
++    } else {
++      const next = clamp(before + gain);
++      if (next !== before) player.character.skills[skill] = next;
+     }
+     training.push({ id: 'player', skill, gain: player.character.skills[skill] - before });
+   }
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 325dab3..ddb6430 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -93,7 +93,7 @@
+   }
+ </script>
+ 
+-  <InsideCity {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />
++  <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />
+   <LibraryPanel {state} {locked} {managementError} {oncommand} />
+   <div class="layout">
+     <OutsideCity {state} {npcs} {selectedId} {locked} {managementError} {onselect} {oncommand} />
+diff --git a/packages/ui/src/InsideCity.svelte b/packages/ui/src/InsideCity.svelte
+index 7a78e8e..92f93d0 100644
+--- a/packages/ui/src/InsideCity.svelte
++++ b/packages/ui/src/InsideCity.svelte
+@@ -3,9 +3,10 @@
+  import AcquisitionPanel from './AcquisitionPanel.svelte';
+  import PotionPanel from './PotionPanel.svelte';
+  import WorkshopPanel from './WorkshopPanel.svelte';
+- import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
++ import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
+  import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS } from './society-view.js';
+- export let state:TileTrialState;
++ export let session:CharacterLifeSessionState;
++  export let state:TileTrialState;
+  export let purse:PlayerCharacter['purse'];
+  export let npcs:WorldNpc[]=[];
+  export let selectedId:string;
+@@ -55,13 +56,13 @@
+  {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='town-market'&&state.tiles.find(t=>t.id===selectedId)?.building?.enabled}
+   <MarketPanel {state} {purse} {locked} {managementError} {oncommand} />
+  {/if}
+- {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<WorkshopPanel {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
++ {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<WorkshopPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
+  {#if source}
+   {#key `${selectedId}:${uiEpoch}`}
+    <AcquisitionPanel {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
+   {/key}
+  {/if}
+- <PotionPanel {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
++ <PotionPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
+ </section>
+ <style>
+  section{min-width:0;margin-bottom:16px}p{margin:8px 0}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:12px 0}.plots button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:12px;background:var(--bg-secondary)}.selected{outline:2px solid var(--accent-green)}.plots>*{min-width:0;overflow-wrap:anywhere}label{display:block;margin-top:12px}
+diff --git a/packages/ui/src/PotionPanel.svelte b/packages/ui/src/PotionPanel.svelte
+index 7a35e89..650f746 100644
+--- a/packages/ui/src/PotionPanel.svelte
++++ b/packages/ui/src/PotionPanel.svelte
+@@ -1,11 +1,12 @@
+ <script lang="ts">
+- import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
++ import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { potionShop } from './items-view.js';
+  import { heldMoneyNotice } from './purse-view.js';
+  import { formatMilli } from './milli-format.js';
+  import WorkshopPanel from './WorkshopPanel.svelte';
+  export let purse:PlayerCharacter['purse'];
+- export let state:TileTrialState;
++ export let session:CharacterLifeSessionState;
++  export let state:TileTrialState;
+  export let npcs:WorldNpc[]=[];
+  export let tileId:string;
+  export let locked:boolean;
+@@ -37,7 +38,7 @@
+    onclick={()=>{if(!held)oncommand('BUY_POTION',{tileId,potion:tier});}}>Buy {ITEM_CATALOG[`heal-potion-${tier}`].name}</button></li>{/each}</ul>
+  {#if managementError?.action==='BUY_POTION'}<p role="alert">{managementError.message}</p>{/if}
+ </section>{:else if state.tiles.find(t=>t.id===tileId)?.building?.typeId==='hospital'}<p>A Hospital sells potions when enabled, fully staffed, and supplied with Herbs and upkeep.</p>{/if}
+- </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><WorkshopPanel {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
++ </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><WorkshopPanel {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
+ </section>
+ {/if}
+ {#if items.consumables.length}<section aria-label="Potion inventory" class="potion-panel"><h4>Potion inventory · {items.consumables.length} / {ITEM_TRIAL.consumableCap}</h4><p>Use while Planning to restore the Player's health, up to 100.</p><ul>{#each items.consumables as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><button disabled={locked} onclick={()=>oncommand('USE_CONSUMABLE',{itemId:item.id})}>Use {ITEM_CATALOG[item.defId].name}</button></li>{/each}</ul>{#if managementError?.action==='USE_CONSUMABLE'}<p role="alert">{managementError.message}</p>{/if}</section>{/if}
+diff --git a/packages/ui/src/WorkshopPanel.svelte b/packages/ui/src/WorkshopPanel.svelte
+index 914e046..d17f804 100644
+--- a/packages/ui/src/WorkshopPanel.svelte
++++ b/packages/ui/src/WorkshopPanel.svelte
+@@ -1,11 +1,12 @@
+ <script lang="ts">
+   import { tick } from 'svelte';
+-  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
++  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+   import { craftingRecipes, workshopForecast } from './items-view.js';
+   import { heldMoneyNotice } from './purse-view.js';
+   import { formatMilli } from './milli-format.js';
+   import ItemCard from './ItemCard.svelte';
+ 
++  export let session:CharacterLifeSessionState;
+   export let state:TileTrialState;
+   export let npcs:WorldNpc[]=[];
+   export let tileId:string;
+@@ -22,7 +23,7 @@
+   $: orders=workshop?.orders??[];
+   $: recipes=craftingRecipes(state,tileId,purse.moneyMilli);
+   $: holdNotice=heldMoneyNotice(purse);
+-  $: forecast=workshopForecast(state,npcs,tileId);
++  $: forecast=workshopForecast(state,npcs,tileId,session);
+   $: capacity=forecast.capacity;
+   $: failure=managementError&&['PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'].includes(managementError.action)?managementError.message:'';
+ 
+diff --git a/packages/ui/src/__tests__/mansion-review-r1.test.ts b/packages/ui/src/__tests__/mansion-review-r1.test.ts
+index 9b65d26..701763a 100644
+--- a/packages/ui/src/__tests__/mansion-review-r1.test.ts
++++ b/packages/ui/src/__tests__/mansion-review-r1.test.ts
+@@ -1,19 +1,46 @@
+ import {expect,it,vi} from 'vitest';
+-import {mansionTerms,trainingRefusal,TRAINING_REFUSALS} from '@haven/core';
++import {difficultyProfile,homeUpkeepMilli,npcBeds,trainingRefusal,TRAINING_REFUSALS} from '@haven/core';
+ import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
+ import {command,populate,stock,succeeded,town} from '../../../simulation/src/__tests__/acquisition-fixture.js';
+ import {healthLine,workshopForecast} from '../items-view.js';
+ import {mansionFurnitureView,mansionTrainingView,mansionView} from '../mansion-view.js';
+ function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
+ it('F2 Comfort selects the closing funding receipt at treasury boundaries',()=>{
++  const funding: [boolean,number,number][]=[];
+   for(const offset of [-1,0,1]){
+     const s=town();populate(s,['estate-1']);s.npcs[0].household.role='maid';
+     s.city.society!.mansion.rooms[0].furniture=['cooking-tools'];
+-    stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
++    const classes=s.city.society!.classes;classes.free=0;
++    for(const group of [classes.makers,classes.luminaries,classes.merchants])Object.assign(group,{common:0,elite:0});
++    for(const key of ['free','makers','luminaries','merchants'] as const)classes.bound[key]=0;
++    s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=0;
++    for(const tile of s.city.tiles)if(tile.building&&!tile.id.startsWith('estate-'))Object.assign(tile.building,{workers:0,enabled:false});
++    stock(s).gold=10000+offset;
+     const loaded=portable(s),before=JSON.stringify(loaded),r=succeeded(loaded,'END_WEEK',{expectedWeek:loaded.city.world.week});
+     expect(mansionView(loaded.city,loaded.npcs,loaded).summary!.comfort).toBe(r.report!.mansion!.comfortSupply+' / '+r.report!.mansion!.comfortNeed);
+     expect(JSON.stringify(loaded)).toBe(before);
++    funding.push([r.report!.mansion!.upkeepPaid,r.report!.mansion!.comfortSupply,r.report!.mansion!.comfortNeed]);
++    const report=r.report!,wages=report.household!.wagesPaidMilli,operating=report.upkeepPaidMilli;
++    expect(wages).toBe(2000);
++    expect([operating,report.unpaidUpkeepMilli,report.farmBatchGoldMilli,report.farmExtraUpkeepMilli,report.taxMilli,
++      report.goods.revenueMilli,report.laws!.incomeMilli,report.trainingGoldMilli,report.luxuryImportedMilli,report.order!.theftMilli.gold??0]).toStrictEqual(Array(10).fill(0));
++    expect(report.crimeEvent!.event).toBeNull();
++    const bps=difficultyProfile(loaded.city.society!.difficulty).upkeepBps;
++    let available=10000+offset-wages-operating;
++    const homes=loaded.city.tiles.flatMap((tile,index)=>{
++      const b=tile.building;if(!b||!npcBeds(b.typeId,b.level))return [];
++      const due=tile.id==='estate-1'?report.mansion!.upkeepMilli:homeUpkeepMilli(b,bps),before=available,paid=available>=due?due:0;
++      available-=paid;return [{index,id:tile.id,enabled:b.enabled,before,due,paid}];
++    });
++    expect(homes.map(h=>[h.index,h.id,h.enabled,h.due])).toStrictEqual([[34,'house-5',false,2000],[73,'estate-1',true,6000],[74,'estate-2',true,2000]]);
++    expect(homes.map(h=>h.paid)).toStrictEqual(offset<0?[2000,0,2000]:[2000,6000,0]);
++    expect(report.householdUpkeep).toStrictEqual(offset<0?{paidMilli:4000,unpaidMilli:6000}:{paidMilli:8000,unpaidMilli:2000});
++    expect(homes.reduce((n,h)=>n+h.paid,0)).toBe(report.householdUpkeep!.paidMilli);
++    expect(available).toBe(stock(r.next).gold);expect(available).toBe(offset<0?3999:offset);
++    console.info('Comfort receipt '+JSON.stringify({gold:10000+offset,wages,operating,homes,householdUpkeep:report.householdUpkeep,mansion:report.mansion,closingGold:available}));
++
+   }
++  expect(funding).toStrictEqual([[false,2,1],[true,5,1],[true,5,1]]);
+ });
+ it('F3 exhausted returning Hall manager quotes the same one-worker capacity',()=>{
+   let s=town();populate(s,['estate-2']);
+diff --git a/packages/ui/src/__tests__/mansion-review-r2.test.ts b/packages/ui/src/__tests__/mansion-review-r2.test.ts
+new file mode 100644
+index 0000000..fc3c97d
+--- /dev/null
++++ b/packages/ui/src/__tests__/mansion-review-r2.test.ts
+@@ -0,0 +1,38 @@
++import {expect,it} from 'vitest';
++import {ITEM_CATALOG,RECIPES} from '@haven/core';
++import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
++import {populate,stock,succeeded,town} from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import {workshopForecast} from '../items-view.js';
++
++function portable(s:ReturnType<typeof town>){const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);const decoded=deserializeCharacterLifeSave(encoded.text);if(!decoded.success)throw Error(decoded.error.message);return decoded.state;}
++function returnedManager(){
++  let s=town(42);populate(s,['estate-2']);Object.assign(stock(s),{gold:1000000,wood:1000000,iron:1000000});s.player.purse.moneyMilli=0;
++  s=succeeded(s,'BUILD_ROOM',{typeId:'training-yard'}).next;
++  s=succeeded(s,'BUILD',{tileId:'spec-2',typeId:'smithy'}).next;
++  s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;
++  s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;
++  const id=s.npcs[0].character.id;s=succeeded(s,'ASSIGN_NPC',{npcId:id,tileId:'spec-2'}).next;
++  s.npcs[0].character.skills.technical=100;s.npcs[0].life.stress=95;s.npcs[0].life.working=false;
++  s=succeeded(s,'SET_TRAINING',{npcId:id,skill:'technical'}).next;
++  s=succeeded(s,'END_WEEK',{expectedWeek:s.city.world.week}).next;s=succeeded(s,'NEXT_WEEK').next;
++  const classes=s.city.society!.classes;classes.free=1;
++  for(const [key,group] of [['makers',classes.makers],['luminaries',classes.luminaries],['merchants',classes.merchants]] as const){group.common=key==='makers'?10:0;group.elite=0;}
++  for(const key of ['free','makers','luminaries','merchants'] as const)classes.bound[key]=0;
++  s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=11;
++  for(const tile of s.city.tiles)if(tile.building)tile.building.workers=tile.id==='spec-2'?1:0;
++  s.player.purse.moneyMilli=100000;
++  for(const input of RECIPES['refine-silver'].inputs){expect(ITEM_CATALOG[input.defId].category).toBe('material');s.city.society!.items.materials[input.defId]=3*input.count;}
++  for(let i=0;i<3;i++)s=succeeded(s,'PLACE_CRAFT_ORDER',{tileId:'spec-2',recipeId:'refine-silver'}).next;
++  return s;
++}
++it.each([[1999,0,1,1,2],[2000,2000,0,0,3],[2001,2000,0,0,3],[1000000,2000,1,1,2]])
++('R2-1 opening Gold %i quotes the post-wage dispatch exactly',(gold,wages,capacity,completed,retained)=>{
++  const s=returnedManager();stock(s).gold=gold;const loaded=portable(s),before=JSON.stringify(loaded);
++  expect(loaded.npcs[0].postTileId).toBe('spec-2');expect(loaded.npcs[0].household.training).toBeNull();expect(loaded.npcs[0].life.working).toBe(false);
++  expect(workshopForecast(loaded.city,loaded.npcs,'spec-2',loaded)).toStrictEqual({capacity,reason:capacity?null:'Idle this week: upkeep unpaid.'});
++  const result=succeeded(loaded,'END_WEEK',{expectedWeek:loaded.city.world.week});
++  expect(result.report!.household!.wagesPaidMilli).toBe(wages);
++  expect((result.report!.items.crafted??[]).filter(row=>row.tileId==='spec-2').length).toBe(completed);
++  expect(result.next.city.society!.items.workshops!['spec-2'].orders.length).toBe(retained);
++  expect(JSON.stringify(loaded)).toBe(before);
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index b1a14e9..e032d64 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,3 +1,5 @@
++import {payNpcWages} from '../../simulation/src/household-week.js';
++import {buildItemWeekContext} from '@haven/core';
+ import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+ import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+@@ -115,10 +117,12 @@ function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:st
+   return {npc,worn};
+ }
+ 
+-export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):{capacity:number;reason:string|null} {
+-  const b=state.tiles.find(t=>t.id===tileId)?.building;
++export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null} {
++  const opening=session?payNpcWages(session).session:undefined;
++  const city=opening?.city??state,roster=opening?.npcs??npcs;
++  const b=city.tiles.find(t=>t.id===tileId)?.building;
+   if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
+-  const operation=resolveWorkshopOperation(state,npcs).byTile[tileId];
++  const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
+   if(!operation.operating){
+     const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
+       operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
+@@ -126,7 +130,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
+       b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
+     return {capacity:0,reason};
+   }
+-  const {npc,worn}=postedEquipment(state,npcs,tileId);
++  const {npc,worn}=postedEquipment(city,roster,tileId);
+   const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
+   return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+ }

@@ -1,0 +1,171 @@
+{
+  "utc": "2026-11-30T15:50:01.678562+00:00",
+  "stage": "DELIVERED",
+  "head": "39539437c15fece178b8a20032e6c0cb56d0df97",
+  "tree": "f82129b478cffad56f2657a56937f4ca8ce68f07",
+  "subject": "fix(mansion): resolve R4 round-two review findings",
+  "remote": "39539437c15fece178b8a20032e6c0cb56d0df97",
+  "checkpointPushed": true,
+  "finalGates": {
+    "gate-1-diff": {
+      "command": "git diff --check origin/main...HEAD",
+      "exit": 0,
+      "sha256": "2e04c2cff78b7cca3bd7538a3df019174e065dae33e926cad90363dd92481367",
+      "utcStart": "2026-11-30T15:04:42.322Z",
+      "utcEnd": "2026-11-30T15:04:42.474Z"
+    },
+    "gate-2-lint": {
+      "command": "npm run lint",
+      "exit": 0,
+      "sha256": "1076f61b853768f511773ff8c007ad2f6ee2699b6eaad61efd4c2da3d588c208",
+      "utcStart": "2026-11-30T15:04:42.734Z",
+      "utcEnd": "2026-11-30T15:04:59.924Z"
+    },
+    "gate-3-typecheck": {
+      "command": "npm run typecheck",
+      "exit": 0,
+      "sha256": "3e94a99242bd82dc516be3594764cb8471a3459ce7ec5ae200d54a9568551f71",
+      "utcStart": "2026-11-30T15:05:00.252Z",
+      "utcEnd": "2026-11-30T15:05:42.475Z"
+    },
+    "gate-4-architecture": {
+      "command": "npm run check:architecture",
+      "exit": 0,
+      "sha256": "2b884ad06694fc4535e014c028780c6aa739460c6622a96c0423426018240bb7",
+      "utcStart": "2026-11-30T15:05:42.794Z",
+      "utcEnd": "2026-11-30T15:05:49.896Z"
+    },
+    "gate-5-architecture-tests": {
+      "command": "npm run test:architecture",
+      "exit": 0,
+      "sha256": "3fc65a1e11638e67dca7043165da372e7bfd8432f8ab0d905b08c88b05ed69a0",
+      "utcStart": "2026-11-30T15:05:50.208Z",
+      "utcEnd": "2026-11-30T15:06:32.511Z"
+    },
+    "gate-6-unit": {
+      "command": "npm test",
+      "exit": 0,
+      "sha256": "64586c7fdd0d2e50232b3a571d4d5c0f327a0302b6cde1d5785b4dd79e0c3f7c",
+      "utcStart": "2026-11-30T15:06:32.913Z",
+      "utcEnd": "2026-11-30T15:08:06.838Z"
+    },
+    "gate-7-build": {
+      "command": "npm run build",
+      "exit": 0,
+      "sha256": "0c19705625e8dc23bb2ac748539d8f7d9ac23650e96543fc8518d179f2cb0f30",
+      "utcStart": "2026-11-30T15:08:07.170Z",
+      "utcEnd": "2026-11-30T15:08:33.073Z"
+    },
+    "full-smoke": {
+      "command": "set CI=1&& npm run test:smoke",
+      "exit": 0,
+      "sha256": "4f5e22040f76c5d47df8b17422130a07516053d1a3e431a60759be9715295554",
+      "utcStart": "2026-11-30T15:09:04.805Z",
+      "utcEnd": "2026-11-30T15:49:11.762Z"
+    }
+  },
+  "fullSmoke": {
+    "passed": 469,
+    "total": 469,
+    "duration": "40.0m",
+    "firstRun": true,
+    "newRetries": false,
+    "newTimeouts": false,
+    "newSkips": false
+  },
+  "unit": {
+    "passed": 3698,
+    "total": 3698,
+    "files": 176
+  },
+  "perf": {
+    "head": "39539437c15fece178b8a20032e6c0cb56d0df97",
+    "tree": "f82129b478cffad56f2657a56937f4ca8ce68f07",
+    "rows": [
+      {
+        "difficulty": "normal",
+        "pairedMedianDeltaMs": -0.1725,
+        "isolatedMedianMs": 0.0577,
+        "acceptedMaxMs": {
+          "isolatedMedian": 0.0617,
+          "pairedMedianDelta": 1.1536
+        },
+        "withinAcceptedValues": true,
+        "originalPairedMet": true,
+        "originalIsolatedMet": false
+      },
+      {
+        "difficulty": "easy",
+        "pairedMedianDeltaMs": 0.6165,
+        "isolatedMedianMs": 0.0732,
+        "acceptedMaxMs": {
+          "isolatedMedian": 0.0655,
+          "pairedMedianDelta": 0.4425
+        },
+        "withinAcceptedValues": false,
+        "originalPairedMet": false,
+        "originalIsolatedMet": false
+      }
+    ],
+    "disposition": "Owner accepted measured values for R4 under correction32; thresholds unchanged; R-026 open",
+    "rerunAfterCorrection32": false
+  },
+  "bundle": {
+    "utc": "2026-11-30T15:08:34.010Z",
+    "node": "v24.19.0",
+    "zlib": "1.3.2.1-motley-3246f1b",
+    "method": "node:zlib gzipSync default options; JS+CSS, no font/html; same installed build tools for both sources",
+    "base": {
+      "sha": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+      "tree": "2809ad0ecab5d01de194ce1ee618cc97c5558f07",
+      "files": [
+        {
+          "name": "index-BxVer2z7.css",
+          "bytes": 42011,
+          "gzipBytes": 8365,
+          "sha256": "476f76d72217333d51c78cf1c5db768c58eade1f0f065951dd7c62c566d639bd"
+        },
+        {
+          "name": "index-BzTowmXx.js",
+          "bytes": 596902,
+          "gzipBytes": 190067,
+          "sha256": "3d1e347ab8bb91fcd4367451b7cad380ff70645b344ba10e41ea6214069512ac"
+        }
+      ],
+      "jsGzipBytes": 190067,
+      "cssGzipBytes": 8365,
+      "totalGzipBytes": 198432
+    },
+    "head": {
+      "sha": "39539437c15fece178b8a20032e6c0cb56d0df97",
+      "tree": "f82129b478cffad56f2657a56937f4ca8ce68f07",
+      "files": [
+        {
+          "name": "index-CTXB5WU3.css",
+          "bytes": 43102,
+          "gzipBytes": 8513,
+          "sha256": "c4ef33f428235c4ef5b25c079a313c03e125c00e0deae0bd468f43060869071b"
+        },
+        {
+          "name": "index-vNAsPjgz.js",
+          "bytes": 618411,
+          "gzipBytes": 197278,
+          "sha256": "b1630e8eb8a61513e3db8d74bd1965a521cf31ab6d93d90cc08648694f30d616"
+        }
+      ],
+      "jsGzipBytes": 197278,
+      "cssGzipBytes": 8513,
+      "totalGzipBytes": 205791
+    },
+    "deltaGzipBytes": 7359,
+    "budgetBytes": 200000,
+    "disposition": "Above budget; accepted for R4 only by correction25. Budget unchanged. R-033 remains open."
+  },
+  "behaviorRecordsEqual": 24,
+  "existingExpectationReplacements": false,
+  "frozenPinsUnchanged": 27,
+  "noPR": true,
+  "noMerge": true,
+  "noFurtherBenchmark": true,
+  "sourceOrTestEditThisTurn": false
+}

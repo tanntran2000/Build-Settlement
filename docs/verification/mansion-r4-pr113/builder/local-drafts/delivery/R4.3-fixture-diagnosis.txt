@@ -1,0 +1,132 @@
+UTC 2026-11-30T02:20:19.094622+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND node --loader file:///C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/replay-loader.mjs C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/diagnose-r43-fixture.mjs C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/R4.3-fixture-diagnosis.json
+(node:13576) ExperimentalWarning: `--experimental-loader` may be removed in the future; instead use `register()`:
+--import 'data:text/javascript,import { register } from "node:module"; import { pathToFileURL } from "node:url"; register("file%3A///C%3A/Users/Admin/.t3/local-drafts/mansion-r4/delivery/replay-loader.mjs", pathToFileURL("./"));'
+(Use `node --trace-warnings ...` to show where the warning was created)
+{
+  "workforce": {
+    "free": 5,
+    "makers": 2,
+    "luminaries": 1,
+    "merchants": 1,
+    "bound": 0
+  },
+  "classes": {
+    "free": 55,
+    "makers": {
+      "common": 20,
+      "elite": 0
+    },
+    "luminaries": {
+      "common": 12,
+      "elite": 0
+    },
+    "merchants": {
+      "common": 13,
+      "elite": 0
+    },
+    "bound": {
+      "free": 0,
+      "makers": 0,
+      "luminaries": 0,
+      "merchants": 0
+    }
+  },
+  "smithyCapacity": 1,
+  "buildings": [
+    {
+      "id": "field-1",
+      "typeId": "farm",
+      "level": 1,
+      "workers": 2,
+      "enabled": true
+    },
+    {
+      "id": "plain-1",
+      "typeId": "processor",
+      "level": 1,
+      "workers": 2,
+      "enabled": true
+    },
+    {
+      "id": "house-1",
+      "typeId": "common-housing",
+      "level": 3,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-2",
+      "typeId": "makers-rowhouses",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-3",
+      "typeId": "scholars-quarters",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-4",
+      "typeId": "merchant-townhouses",
+      "level": 1,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "house-5",
+      "typeId": "retainers-hall",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "spec-1",
+      "typeId": "town-market",
+      "level": 1,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "spec-2",
+      "typeId": "smithy",
+      "level": 1,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "estate-1",
+      "typeId": "mansion",
+      "level": 3,
+      "workers": 0,
+      "enabled": true
+    },
+    {
+      "id": "estate-2",
+      "typeId": "retainers-hall",
+      "level": 2,
+      "workers": 0,
+      "enabled": true
+    }
+  ],
+  "attempted": {
+    "type": "SET_WORKERS",
+    "tileId": "spec-2",
+    "workers": 1
+  },
+  "result": {
+    "success": false,
+    "error": {
+      "code": "INVALID_PLAN",
+      "message": "The action exceeds building capacity or the shared workforce pool."
+    }
+  }
+}
+
+EXIT_CODE 0
+UTC_END 2026-11-30T02:20:20.766126+00:00

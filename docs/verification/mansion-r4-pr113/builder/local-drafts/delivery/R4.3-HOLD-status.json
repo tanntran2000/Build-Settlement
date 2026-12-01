@@ -1,0 +1,39 @@
+{
+  "status": "HOLD R4.3 anti-loop",
+  "utc": "2026-11-30T02:22:52.771676+00:00",
+  "head": "7042a4f0ac1ed7abf2064b046204bd22b0acd758",
+  "tree": "a308b7e206130d0bae0ec5373076b6e7d6f09629",
+  "branch": "feat/mansion-furniture",
+  "workingStatus": "?? packages/ui/src/__tests__/mansion-furniture-view.test.ts\n?? tests/e2e/mansion-furniture.spec.ts\n",
+  "completedTasks": [
+    "R4.1",
+    "R4.2"
+  ],
+  "uncommitted": "Two new R4.3 test files only; product source unchanged.",
+  "tests": {
+    "committedUnitPassed": 3667,
+    "committedFiles": 171,
+    "newTrainingPassed": 19,
+    "browserRedFailed": 2,
+    "unitRedFailed": 5,
+    "latestWorkshopSetupFailed": 1,
+    "latestWorkshopSkipped": 4
+  },
+  "calibration": "not run",
+  "perf": "not run",
+  "smoke": "not run",
+  "quietFinalGates": "not run",
+  "pushed": false,
+  "prCreated": false,
+  "proposal": {
+    "path": "packages/ui/src/__tests__/mansion-furniture-view.test.ts",
+    "line": 63,
+    "before": "  s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;",
+    "after": "  s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;\n  s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;",
+    "beforeSha256": "91d1a11f03488b56f5dae80587d6f6515c7fedc0b0139f674a038781d4a937fa",
+    "afterSha256": "3d1c562eb0cd4de9ab431a7974ad47a66bb714edf059d6e7e4bb02d95285885b",
+    "applied": false,
+    "tested": false,
+    "reason": "Release the starting Processor workforce before staffing the new Smithy; one additional correction round requires owner authorization under anti-loop."
+  }
+}

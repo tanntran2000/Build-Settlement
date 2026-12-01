@@ -1,0 +1,29 @@
+diff --git a/packages/ui/src/__tests__/mansion-review-r1.test.ts b/packages/ui/src/__tests__/mansion-review-r1.test.ts
+index 9b65d26..d231b28 100644
+--- a/packages/ui/src/__tests__/mansion-review-r1.test.ts
++++ b/packages/ui/src/__tests__/mansion-review-r1.test.ts
+@@ -6,14 +6,23 @@ import {healthLine,workshopForecast} from '../items-view.js';
+ import {mansionFurnitureView,mansionTrainingView,mansionView} from '../mansion-view.js';
+ function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
+ it('F2 Comfort selects the closing funding receipt at treasury boundaries',()=>{
++  const funding: [boolean,number,number][]=[];
+   for(const offset of [-1,0,1]){
+     const s=town();populate(s,['estate-1']);s.npcs[0].household.role='maid';
+     s.city.society!.mansion.rooms[0].furniture=['cooking-tools'];
+-    stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
++    const classes=s.city.society!.classes;classes.free=0;
++    for(const group of [classes.makers,classes.luminaries,classes.merchants])Object.assign(group,{common:0,elite:0});
++    for(const key of ['free','makers','luminaries','merchants'] as const)classes.bound[key]=0;
++    s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=0;
++    for(const tile of s.city.tiles)if(tile.building){tile.building.workers=0;if(!['mansion','retainers-hall'].includes(tile.building.typeId))tile.building.enabled=false;}
++    s.city.tiles.find(tile=>tile.id==='service-1')!.building={typeId:'hospital',level:2,workers:0,enabled:true};
++    stock(s).gold=10000+offset;
+     const loaded=portable(s),before=JSON.stringify(loaded),r=succeeded(loaded,'END_WEEK',{expectedWeek:loaded.city.world.week});
+     expect(mansionView(loaded.city,loaded.npcs,loaded).summary!.comfort).toBe(r.report!.mansion!.comfortSupply+' / '+r.report!.mansion!.comfortNeed);
+     expect(JSON.stringify(loaded)).toBe(before);
++    funding.push([r.report!.mansion!.upkeepPaid,r.report!.mansion!.comfortSupply,r.report!.mansion!.comfortNeed]);
+   }
++  expect(funding).toStrictEqual([[false,2,1],[true,5,1],[true,5,1]]);
+ });
+ it('F3 exhausted returning Hall manager quotes the same one-worker capacity',()=>{
+   let s=town();populate(s,['estate-2']);

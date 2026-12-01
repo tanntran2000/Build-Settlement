@@ -1,0 +1,83 @@
+UTC 2026-11-30T05:27:26.589Z
+HEAD d258eb88db2ac589423169f1ec18bf3f8b22cb66
+TREE 3764cd9a418584a7c7665a405f79b854a69d98ad
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-furniture.test.ts -t prepares
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts (31 tests | 1 failed | 30 skipped) 36ms
+   × prepares shared furniture deltas with identical full NPC writes and live renewal eligibility 34ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 skipped (31)
+   Start at  12:27:28
+   Duration  1.63s (transform 1.04s, setup 0ms, import 1.30s, tests 36ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-furniture.test.ts > prepares shared furniture deltas with identical full NPC writes and live renewal eligibility
+AssertionError: expected { character: { …(13) }, …(4) } to strictly equal { character: { …(13) }, …(4) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "emotions": {
+        "anger": 0,
+        "fear": 10,
+        "hope": 70,
+        "jealousy": 0,
+-       "joy": 54,
++       "joy": 55,
+        "sadness": 10,
+        "shame": 0,
+        "stress": 20,
+      },
+      "gender": "female",
+@@ -18,11 +18,11 @@
+      "memories": [],
+      "name": "Ardis Frostmere",
+      "needs": {
+        "autonomy": 60,
+        "intimacy": 40,
+-       "nutrition": 80,
++       "nutrition": 81,
+        "purpose": 50,
+        "recognition": 50,
+        "safety": 70,
+      },
+      "occupation": "worker",
+@@ -35,15 +35,15 @@
+        "resentment": 0,
+        "respect": 30,
+        "trust": 30,
+      },
+      "skills": {
+-       "combat": 22,
+-       "management": 36,
++       "combat": 23,
++       "management": 37,
+        "medical": 39,
+        "negotiation": 26,
+-       "technical": 35,
++       "technical": 36,
+      },
+      "socialClass": "common",
+    },
+    "household": {
+      "boughtWeek": 1,
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts:183:20
+    181|     applyNpcFurniture(expected,furnitureForNpc(compileFurniture(s.city…
+    182|     mansionApi.applyNpcFurnitureDeltas(actual,terms.npcFurniture(actua…
+    183|     expect(actual).toStrictEqual(expected);
+       |                    ^
+    184|   }
+    185| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T05:27:30.564Z

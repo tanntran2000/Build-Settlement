@@ -1,0 +1,40 @@
+UTC 2026-11-30T02:12:56.306552+00:00
+HEAD 4a02ab3a2a94f03db610ef287815c76b4c2dcf20
+TREE f996f9d0328d6d2c3b22118979c90697001433b3
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-training.test.ts -t clears
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts (19 tests | 1 failed | 17 skipped) 207ms
+   × clears training on home moves and contract end while preserving the renewal room 61ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > clears training on home moves and contract end while preserving the renewal room
+AssertionError: expected 'combat' to be null
+
+- Expected:
+null
+
++ Received:
+"combat"
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts:120:40
+    118|   s=assign(s,id,'combat');const roomId=s.city.society!.mansion.rooms.f…
+    119|   s=succeeded(s,'MOVE_NPC_HOME',{npcId:id,homeTileId:'estate-1',roomId…
+    120|   expect(s.npcs[0].household.training).toBeNull();
+       |                                        ^
+    121|   s=assign(s,id,'combat');s.npcs[0].household.contract!.weeksLeft=1;
+    122|   const r=end(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 17 skipped (19)
+   Start at  09:13:00
+   Duration  2.52s (transform 1.36s, setup 0ms, import 1.72s, tests 207ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T02:13:03.194122+00:00

@@ -1,0 +1,41 @@
+UTC 2026-11-30T08:33:36.111Z
+HEAD 9112b09d17d9edc95e788fd7d14ed7afefa0a3b6
+TREE 1a44a197a11eb2b9a7fc2c1745cfe40b655b6848
+COMMAND node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-review-r1.test.ts packages/ui/src/__tests__/mansion-review-r1.test.ts --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests | 1 failed) 241ms
+   × F4 safe-arithmetic projection failure leaves health display and command usable 23ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F4 safe-arithmetic projection failure leaves health display and command usable
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+      "code": "EXECUTION_ERROR",
+-     "message": "The action failed validation; the original session was preserved.",
++     "message": "The action failed validation or safe arithmetic; the original state was preserved.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:36:76
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  15:33:36
+   Duration  1.83s (transform 1.86s, setup 0ms, import 2.48s, tests 353ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T08:33:38.735Z

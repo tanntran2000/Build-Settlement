@@ -1,0 +1,40 @@
+UTC 2026-11-30T14:40:05.857Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-review-r2.test.ts -t R2-3 --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts (6 tests | 1 failed | 5 skipped) 42ms
+   × R2-3 selects a remote trainee once with exactly the same direct furniture amounts 40ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > R2-3 selects a remote trainee once with exactly the same direct furniture amounts
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:26:17
+     24|   Object.defineProperty(npc.household,'training',{enumerable:true,get:…
+     25|   const amounts=furnitureForNpc(compileFurniture(loaded.city.society!.…
+     26|   expect(reads).toBe(1);
+       |                 ^
+     27|   expect(amounts).toStrictEqual({'skillGrowth:management':10000n,npcJo…
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  21:40:06
+   Duration  1.79s (transform 1.08s, setup 0ms, import 1.39s, tests 42ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:40:08.515Z

@@ -1,0 +1,561 @@
+diff --git a/packages/core/src/mansion/furniture.ts b/packages/core/src/mansion/furniture.ts
+index 833a669..6791fd2 100644
+--- a/packages/core/src/mansion/furniture.ts
++++ b/packages/core/src/mansion/furniture.ts
+@@ -17,6 +17,7 @@ export interface RoomFurniture {
+   trainees: boolean;
+   intimate: boolean;
+   roles: readonly string[];
++  accountant?: RoomFurniture;
+ }
+ export const FURNITURE_REFUSALS = {
+   FURNITURE_LIMIT: 'That piece has reached its room limit.',
+@@ -46,27 +47,36 @@ export function furnitureDelta(value: bigint | undefined): number {
+   const cap = BigInt(MANSION_CATALOG.furnitureStatCap) * scale;
+   return sign * Number((magnitude > cap ? cap : magnitude) / scale);
+ }
+-export function compileFurniture(rooms: readonly MansionRoom[]): RoomFurniture[] {
+-  return rooms.filter(room => room.furniture.length).map(room => {
++function sumFurniture(room: MansionRoom, ids: readonly string[]) {
+     const amounts: FurnitureAmounts = {}, hobbies = new Map<string, number>();
+-    for (const id of room.furniture) {
++    for (const id of ids) {
+       const piece = MANSION_CATALOG.furniture[id];
+       const fit = BigInt(piece.fitRooms.includes(room.typeId) ? MANSION_CATALOG.furnitureFitMultiplierBps : 10000);
+       for (const effect of piece.effects) {
+-        // A multiplier's neutral 10000 is never amplified by fit.
+         const amount = effect.kind === 'roleBonusBps' ? Math.max(0, effect.amount - 10000) : effect.amount;
+         amounts[effect.kind] = (amounts[effect.kind] ?? 0n) + BigInt(amount) * fit;
+       }
+       if (piece.hobby) hobbies.set(piece.hobby, (hobbies.get(piece.hobby) ?? 0) + 1);
+     }
++    return { amounts, hobbies };
++}
++export function compileFurniture(rooms: readonly MansionRoom[]): RoomFurniture[] {
++  return rooms.filter(room => room.furniture.length).map(room => {
++    const { amounts, hobbies } = sumFurniture(room, room.furniture);
+     const type = MANSION_CATALOG.roomTypes[room.typeId];
+-    return { room, amounts, hobbies, trainees: type.effects.some(e => e.kind === 'trainees'),
+-      intimate: type.effects.some(e => e.kind === 'npcObedience'), roles: type.kind === 'function' ? type.fitRoles : [] };
++    const accountant: RoomFurniture | undefined = room.typeId === 'vault' && room.furniture.includes('pen-and-quill')
++      ? { room: { ...room, id: room.id + ':pen' }, ...sumFurniture(room, ['pen-and-quill']), trainees: false, intimate: false, roles: ['accountant'] } : undefined;
++    return { room, amounts, hobbies, accountant, trainees: type.effects.some(e => e.kind === 'trainees'),
++      intimate: type.effects.some(e => e.kind === 'npcObedience'), roles: type.kind === 'function' && room.typeId !== 'vault' ? type.fitRoles : [] };
+   });
+ }
+ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNpc): FurnitureAmounts {
+   const total: FurnitureAmounts = {}, role = mansionResidentRole(npc.household);
+-  for (const row of compiled) {
++  for (const source of compiled) {
++    const own = npc.household.room === source.room.id || (source.trainees && npcTrainingSkill(npc) !== null)
++      || (source.intimate && isIntimateMansionRole(role)) || (role && source.roles.includes(role));
++    const row = own ? source : role === 'accountant' ? source.accountant : undefined;
++    if (!row) continue;
+     if (npc.household.room !== row.room.id && !(row.trainees && npcTrainingSkill(npc) !== null)
+       && !(row.intimate && isIntimateMansionRole(role)) && !(role && row.roles.includes(role))) continue;
+     for (const [key, value] of Object.entries(row.amounts)) {
+@@ -84,7 +94,9 @@ export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNp
+ }
+ 
+ // Dispatch-local plan: shared room/recipient sums and hobby variants never enter a save.
++const emptyFurnitureDeltas: FurnitureDeltas = statKinds.map(() => 0);
+ export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: readonly WorldNpc[]) {
++  if (!compiled.length) return () => emptyFurnitureDeltas;
+   const byRoom = new Map(compiled.map(row => [row.room.id, row]));
+   const groups = new Map<string, { rows: readonly RoomFurniture[]; key: string }>();
+   const combinations = new Map<string, { amounts: FurnitureAmounts; hobbies: Map<string, number>; variants: Map<number, FurnitureDeltas> }>();
+@@ -92,7 +104,8 @@ export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: re
+     const role = mansionResidentRole(npc.household), groupKey = (role ?? '') + '/' + Number(training);
+     let group = groups.get(groupKey);
+     if (!group) {
+-      const rows = compiled.filter(row => (row.trainees && training) || (row.intimate && isIntimateMansionRole(role)) || (role !== null && row.roles.includes(role)));
++      const rows = compiled.flatMap(row => (row.trainees && training) || (row.intimate && isIntimateMansionRole(role)) || (role !== null && row.roles.includes(role))
++        ? [row] : role === 'accountant' && row.accountant ? [row.accountant] : []);
+       group = { rows, key: rows.map(row => row.room.id).join('/') };
+       groups.set(groupKey, group);
+     }
+diff --git a/packages/core/src/mansion/rules.ts b/packages/core/src/mansion/rules.ts
+index b2cc6c1..3dfedc6 100644
+--- a/packages/core/src/mansion/rules.ts
++++ b/packages/core/src/mansion/rules.ts
+@@ -49,11 +49,16 @@ export const TRAINING_REFUSALS = {
+ } as const;
+ 
+ export function trainingRefusal(city: TileTrialState, npcs: readonly WorldNpc[], playerSkill: SkillKey | null,
++  npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
++  return trainingCandidateRefusal(trainingCount(npcs, playerSkill), trainingLimit(city), playerSkill, npc, skill);
++}
++
++export function trainingCandidateRefusal(used: number, limit: number, playerSkill: SkillKey | null,
+   npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
+   if (skill === null) return null;
+   if (npc && roleContractEnded(npc.household)) return 'INVALID_COMMAND';
+   const current = npc ? npcTrainingSkill(npc) : playerSkill;
+-  return trainingCount(npcs, playerSkill) + Number(current === null) > trainingLimit(city) ? 'TRAINEE_LIMIT' : null;
++  return used + Number(current === null) > limit ? 'TRAINEE_LIMIT' : null;
+ }
+ 
+ export function mansionResidentRole(household: WorldNpc['household']): MansionRole | null {
+diff --git a/packages/simulation/src/__tests__/mansion-review-r1.test.ts b/packages/simulation/src/__tests__/mansion-review-r1.test.ts
+new file mode 100644
+index 0000000..277621e
+--- /dev/null
++++ b/packages/simulation/src/__tests__/mansion-review-r1.test.ts
+@@ -0,0 +1,49 @@
++import {expect,it} from 'vitest';
++import {applyNpcFurniture, compileFurniture, compileNpcFurniture, furnitureForNpc, mansionTerms} from '@haven/core';
++import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
++import {command,populate,succeeded,town} from './acquisition-fixture.js';
++import {runMansionWeek} from '../mansion-week.js';
++
++function setup(){const s=town();populate(s,['estate-1','estate-1']);return s;}
++function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
++it('F1 only the Vault Pen reaches a remote Accountant, preserving structural effects',()=>{
++  const s=setup(),npc=s.npcs[0];npc.household.role='accountant';npc.life.hobbies=['reading','music'];
++  const vault={id:'room-'+s.city.society!.mansion.nextRoomSeq++,typeId:'vault',level:3 as const,furniture:['bookshelf','shackles','pen-and-quill','cooking-tools']};
++  s.city.society!.mansion.rooms.push(vault);
++  const loaded=portable(s),before=structuredClone(loaded.npcs[0]),expected=structuredClone(before),actual=structuredClone(before);
++  const pen={...vault,furniture:['pen-and-quill']};
++  applyNpcFurniture(expected,furnitureForNpc(compileFurniture([pen]),expected));
++  const terms=mansionTerms(loaded)!;terms.npcFurniture(actual).forEach(value=>expect(Number.isFinite(value)).toBe(true));
++  applyNpcFurniture(actual,furnitureForNpc(compileFurniture([vault]),actual));
++  expect(actual).toStrictEqual(expected);
++  const prepared=structuredClone(before);const values=terms.npcFurniture(prepared);
++  expect(values).toStrictEqual([0,0,0,0,0,0,0,0,0,0,0,3,0]);
++  expect([terms.paid.comfortSupply,terms.paid.safeAmount.accountant]).toStrictEqual([2,1725]);
++});
++it('F6 validates same or missing destination before occupied-bed transfer, with unchanged source bytes',()=>{
++  const s=setup(),room=s.city.society!.mansion.rooms.find(r=>r.id===s.npcs[0].household.room)!;
++  s.npcs[1].household.room=room.id;room.typeId='bedroom';room.furniture=['single-bed'];
++  const loaded=portable(s),before=JSON.stringify(loaded);
++  for(const toRoomId of [room.id,'missing']){
++    expect(command(loaded,'MOVE_FURNITURE',{fromRoomId:room.id,toRoomId,furnitureId:'single-bed'})).toStrictEqual({success:false,error:{code:'INVALID_COMMAND',message:'Select a placed piece and a different destination room.'}});
++    expect(JSON.stringify(loaded)).toBe(before);
++  }
++  expect(command(loaded,'MOVE_FURNITURE',{fromRoomId:room.id,toRoomId:'room-1',furnitureId:'single-bed'})).toStrictEqual({success:false,error:{code:'BED_IN_USE',message:'A resident is using that bed.'}});
++  expect(JSON.stringify(loaded)).toBe(before);
++});
++it('F8 empty furniture compilation reads no recipients and paid application writes no furniture stats',()=>{
++  const s=setup();s.city.society!.mansion.rooms.push({id:'room-'+s.city.society!.mansion.nextRoomSeq++,typeId:'training-yard',level:1,furniture:[]});
++  s.npcs[0].household.training='technical';
++  const hostile=Object.defineProperty({},'household',{get(){throw Error('Empty preparation visited recipient');}}) as typeof s.npcs[0];
++  expect(compileNpcFurniture([],[hostile])(s.npcs[0])).toStrictEqual(Array(13).fill(0));
++  const terms=mansionTerms(s)!,before=structuredClone(s.npcs),player=structuredClone(s.player);
++  let hopeWrites=0;const emotions=s.npcs[0].character.emotions,hope=emotions.hope;
++  Object.defineProperty(emotions,'hope',{enumerable:true,get:()=>hope,set:()=>{hopeWrites++;}});
++  const report=runMansionWeek(s.npcs,player,s.city.world.week,{terms,paid:true});
++  expect(hopeWrites).toBe(0);
++  expect(report.training).toStrictEqual([{id:s.npcs[0].character.id,skill:'technical',gain:1}]);
++  const control=structuredClone(before),controlPlayer=structuredClone(s.player);
++  const controlReport=runMansionWeek(control,controlPlayer,s.city.world.week,{terms,paid:true});
++  expect(JSON.stringify({npcs:s.npcs,player,report})).toBe(JSON.stringify({npcs:control,player:controlPlayer,report:controlReport}));
++  expect(succeeded(portable(setup()),'END_WEEK',{expectedWeek:s.city.world.week}).success).toBe(true);
++});
+diff --git a/packages/simulation/src/mansion-command.ts b/packages/simulation/src/mansion-command.ts
+index f2e778e..b262e73 100644
+--- a/packages/simulation/src/mansion-command.ts
++++ b/packages/simulation/src/mansion-command.ts
+@@ -53,9 +53,9 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
+       const source = mansion.rooms.find(row => row.id === (type === 'MOVE_FURNITURE' ? raw.fromRoomId : raw.roomId));
+       if (!source || !isMansionFurniture(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
+       if (type !== 'BUY_FURNITURE' && !source.furniture.includes(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
+-      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, next.npcs)) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
+       const destination = type === 'MOVE_FURNITURE' ? mansion.rooms.find(row => row.id === raw.toRoomId) : source;
+       if (type === 'MOVE_FURNITURE' && (!destination || source === destination)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
++      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, next.npcs)) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
+       if (type !== 'SELL_FURNITURE') {
+         const refusal = furniturePlacementRefusal(destination!, furnitureId);
+         if (refusal) return fail(refusal, FURNITURE_REFUSALS[refusal]);
+diff --git a/packages/simulation/src/mansion-week.ts b/packages/simulation/src/mansion-week.ts
+index a87fb6a..ea22b3a 100644
+--- a/packages/simulation/src/mansion-week.ts
++++ b/packages/simulation/src/mansion-week.ts
+@@ -19,7 +19,7 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
+   const gain = yard?.level === 3 ? MANSION_CATALOG.calibration.trainingLevelThreeGain : MANSION_CATALOG.calibration.trainingGainPerWeek;
+   for (const npc of npcs) {
+     const skill = npcTrainingSkill(npc), before = skill ? npc.character.skills[skill] : 0;
+-    if (paid && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
++    if (paid && closingTerms.furniture.length && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
+     if (paid && yard && skill) {
+       npc.character.skills[skill] = clamp(npc.character.skills[skill] + gain);
+       training.push({ id: npc.character.id, skill, gain: npc.character.skills[skill] - before });
+diff --git a/packages/simulation/src/workshop-operation.ts b/packages/simulation/src/workshop-operation.ts
+index b47d15c..e9b8cdd 100644
+--- a/packages/simulation/src/workshop-operation.ts
++++ b/packages/simulation/src/workshop-operation.ts
+@@ -12,7 +12,7 @@ export type WorkshopTileOperation={operating:boolean;reason?:'upkeep'|'herbs'|'d
+ function postContext(state:TileTrialState,context:ItemWeekContext|readonly WorldNpc[]|undefined):PostContext|undefined {
+   if(!context||'postSkills' in context)return context;
+   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
+-  for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)){
++  for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
+     postSkills[npc.postTileId]=effectiveSkills(npc.character.skills,worn,npc.character.socialClass);
+     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 729ae14..325dab3 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -14,6 +14,7 @@
+   import { formatMilli as units } from './milli-format.js';
+ 
+   export let state: TileTrialState;
++  export let session: import('@haven/core').CharacterLifeSessionState;
+   export let player: PlayerCharacter;
+   $: purse = player.purse;
+   export let npcs: WorldNpc[];
+@@ -157,7 +158,7 @@
+             {/if}
+           </section>
+           {#if selectedId === MANSION_TILE_ID}
+-            {#key uiEpoch}<MansionPanel city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
++            {#key uiEpoch}<MansionPanel {session} city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
+             <NeedsPanel {player} {npcs} week={state.world.week} />
+           {/if}
+         {:else}
+diff --git a/packages/ui/src/FurnishPanel.svelte b/packages/ui/src/FurnishPanel.svelte
+index ae72ae1..9cb1d04 100644
+--- a/packages/ui/src/FurnishPanel.svelte
++++ b/packages/ui/src/FurnishPanel.svelte
+@@ -8,6 +8,9 @@
+   export let locked: boolean;
+   export let oncommand: (type: string, fields: Record<string, unknown>) => boolean;
+   let destinations: Record<number, string> = {};
++  function transfer(type: string, fields: Record<string, unknown>) {
++    if (oncommand(type, fields)) destinations = {};
++  }
+   $: room = city.society!.mansion.rooms.find(row => row.id === roomId)!;
+   $: name = MANSION_CATALOG.roomTypes[room.typeId].name;
+   $: model = mansionFurnitureView(city, npcs, player, roomId, locked);
+@@ -33,10 +36,10 @@
+       </select>
+       {#if reason}<p id={prefix + '-move-reason'}>{reason}</p>{/if}
+       <button type="button" aria-label={'Move ' + piece.name} disabled={!!reason} aria-describedby={reason ? prefix + '-move-reason' : undefined}
+-        onclick={() => oncommand('MOVE_FURNITURE', { fromRoomId: roomId, furnitureId: piece.id, toRoomId: selected })}>Move</button>
+-      <button type="button" aria-label={'Sell ' + piece.name} disabled={!!piece.reason} aria-describedby={piece.reason ? prefix + '-sell-reason' : undefined}
+-        onclick={() => oncommand('SELL_FURNITURE', { roomId, furnitureId: piece.id })}>Sell · {piece.resale}</button>
+-      {#if piece.reason}<p id={prefix + '-sell-reason'}>{piece.reason}</p>{/if}
++        onclick={() => transfer('MOVE_FURNITURE', { fromRoomId: roomId, furnitureId: piece.id, toRoomId: selected })}>Move</button>
++      <button type="button" aria-label={'Sell ' + piece.name} disabled={!!piece.sellReason} aria-describedby={piece.sellReason ? prefix + '-sell-reason' : undefined}
++        onclick={() => transfer('SELL_FURNITURE', { roomId, furnitureId: piece.id })}>Sell · {piece.resale}</button>
++      {#if piece.sellReason}<p id={prefix + '-sell-reason'}>{piece.sellReason}</p>{/if}
+     </div>
+   {:else}<p>No furniture placed.</p>{/each}
+   <p>Fit rooms multiply effects by {MANSION_CATALOG.furnitureFitMultiplierBps / 100}%. A matching hobby adds Joy and Stress relief.
+diff --git a/packages/ui/src/MansionPanel.svelte b/packages/ui/src/MansionPanel.svelte
+index f4d1c06..152abed 100644
+--- a/packages/ui/src/MansionPanel.svelte
++++ b/packages/ui/src/MansionPanel.svelte
+@@ -1,9 +1,10 @@
+ <script lang="ts">
+   import { tick } from 'svelte';
+-  import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
++  import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type CharacterLifeSessionState, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
+   import { mansionRoomChoices, mansionTrainingView, mansionView } from './mansion-view.js';
+   import FurnishPanel from './FurnishPanel.svelte';
+ 
++  export let session: CharacterLifeSessionState | undefined = undefined;
+   export let city: TileTrialState;
+   export let npcs: WorldNpc[];
+   export let player: PlayerCharacter;
+@@ -17,7 +18,7 @@
+   let openRoomId: string | null = null;
+   let skills: Record<string, SkillKey | null> = {};
+ 
+-  $: model = mansionView(city, npcs);
++  $: model = mansionView(city, npcs, session);
+   $: build = model.builds.find(option => option.id === buildType)!;
+   $: training = mansionTrainingView(city, npcs, player, locked);
+   $: yard = trainingYard(city);
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 7ad9a52..992e21a 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -303,8 +303,8 @@
+           </div>
+         </div>
+       </section>
+-      {#if npcs && outside}
+-      <CharacterLifeCity bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
++      {#if npcs && outside && player && profiles}
++      <CharacterLifeCity session={{city:state,outside,npcs,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
+         onselect={id => { selectTile(id); void openLifeCity(true); }} onworkersinput={() => { workforceError = ''; }} onworkersinvalid={() => errorLog.record('RUNTIME','INVALID_WORKFORCE_INPUT')} oncommand={command} onopenreports={() => { destination = 'reports'; activeWindow = null; void focusLifeReport(); }} />
+       {/if}
+     {/snippet}
+diff --git a/packages/ui/src/__tests__/mansion-review-r1.test.ts b/packages/ui/src/__tests__/mansion-review-r1.test.ts
+new file mode 100644
+index 0000000..9b65d26
+--- /dev/null
++++ b/packages/ui/src/__tests__/mansion-review-r1.test.ts
+@@ -0,0 +1,61 @@
++import {expect,it,vi} from 'vitest';
++import {mansionTerms,trainingRefusal,TRAINING_REFUSALS} from '@haven/core';
++import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
++import {command,populate,stock,succeeded,town} from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import {healthLine,workshopForecast} from '../items-view.js';
++import {mansionFurnitureView,mansionTrainingView,mansionView} from '../mansion-view.js';
++function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
++it('F2 Comfort selects the closing funding receipt at treasury boundaries',()=>{
++  for(const offset of [-1,0,1]){
++    const s=town();populate(s,['estate-1']);s.npcs[0].household.role='maid';
++    s.city.society!.mansion.rooms[0].furniture=['cooking-tools'];
++    stock(s).gold=mansionTerms(s)!.upkeepMilli+offset;
++    const loaded=portable(s),before=JSON.stringify(loaded),r=succeeded(loaded,'END_WEEK',{expectedWeek:loaded.city.world.week});
++    expect(mansionView(loaded.city,loaded.npcs,loaded).summary!.comfort).toBe(r.report!.mansion!.comfortSupply+' / '+r.report!.mansion!.comfortNeed);
++    expect(JSON.stringify(loaded)).toBe(before);
++  }
++});
++it('F3 exhausted returning Hall manager quotes the same one-worker capacity',()=>{
++  let s=town();populate(s,['estate-2']);
++  s=succeeded(s,'BUILD_ROOM',{typeId:'training-yard'}).next;
++  Object.assign(stock(s),{gold:1000000,wood:1000000,iron:1000000});
++  s=succeeded(s,'BUILD',{tileId:'spec-2',typeId:'smithy'}).next;
++  s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;
++  s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;
++  const id=s.npcs[0].character.id;s=succeeded(s,'ASSIGN_NPC',{npcId:id,tileId:'spec-2'}).next;
++  s.npcs[0].character.skills.technical=100;s.npcs[0].life.stress=95;s.npcs[0].life.working=false;
++  s=succeeded(s,'SET_TRAINING',{npcId:id,skill:'technical'}).next;
++  s=succeeded(s,'END_WEEK',{expectedWeek:s.city.world.week}).next;s=succeeded(s,'NEXT_WEEK').next;
++  const loaded=portable(s);expect(loaded.npcs[0].household.training).toBeNull();expect(loaded.npcs[0].life.working).toBe(false);
++  expect(workshopForecast(loaded.city,loaded.npcs,'spec-2')).toStrictEqual({capacity:1,reason:null});
++});
++it('F4 safe-arithmetic projection failure leaves health display and command usable',()=>{
++  const s=town();s.city.society!.mansion.rooms[0].furniture=['medicine-cabinet'];stock(s).gold=Number.MAX_SAFE_INTEGER;
++  const loaded=portable(s),before=JSON.stringify(loaded);
++  expect(healthLine(loaded)).toBe('Health 100 / 100 · Regen unavailable this week');
++  expect(command(loaded,'END_WEEK',{expectedWeek:loaded.city.world.week})).toStrictEqual({success:false,error:{code:'EXECUTION_ERROR',message:'The action failed validation or safe arithmetic; the original state was preserved.'}});
++  expect(JSON.stringify(loaded)).toBe(before);
++});
++it('F7 sale credit boundary disables only Sell, preserving free Move',()=>{
++  for(const offset of [0,1]){
++    const s=town();s.city.society!.mansion.rooms[0].furniture=['bookshelf'];s.player.purse.moneyMilli=Number.MAX_SAFE_INTEGER-1000+offset;
++    const loaded=portable(s),p=mansionFurnitureView(loaded.city,loaded.npcs,loaded.player,'room-1',false).placed[0];
++    expect(p.reason).toBe('');expect(p.sellReason).toBe(offset?'The Money refund exceeds the safe balance limit.':'');
++    expect(p.destinations[0].reason).toBe('');
++    expect(command(loaded,'SELL_FURNITURE',{roomId:'room-1',furnitureId:'bookshelf'}).success).toBe(offset===0);
++  }
++});
++it('F9 counts trainee places once while every option equals the command refusal',()=>{
++  const s=town();populate(s,Array(10).fill('estate-2'));s.city.society!.mansion.rooms.push({id:'room-'+s.city.society!.mansion.nextRoomSeq++,typeId:'training-yard',level:1,furniture:[]});
++  s.npcs[0].household.training='technical';s.player.needs.trainingSkill='medical';s.npcs[1].household.notice='renewal';s.npcs[1].household.contract!.weeksLeft=90;
++  const filter=vi.spyOn(s.npcs,'filter');const model=mansionTrainingView(s.city,s.npcs,s.player,false);
++  expect(filter).toHaveBeenCalledTimes(1);filter.mockRestore();
++  expect({limit:model.limit,used:model.used}).toStrictEqual({limit:2,used:2});
++  for(const candidate of model.candidates)for(const option of candidate.options){
++    const npc=s.npcs.find(n=>n.character.id===candidate.id)??null;
++    const code=trainingRefusal(s.city,s.npcs,s.player.needs.trainingSkill,npc,option.skill);
++    expect(option.reason).toBe(code?TRAINING_REFUSALS[code]:'');
++  }
++  s.city.society!.mansion.rooms=s.city.society!.mansion.rooms.filter(r=>r.typeId!=='training-yard');
++  expect(mansionTrainingView(s.city,s.npcs,s.player,false).candidates).toStrictEqual([]);
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 4e0aff4..b1a14e9 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -2,10 +2,7 @@ import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUI
+ import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+-import { buildItemWeekContext, donationGoldMilli, levySatisfactionCost, mansionTerms, stressPenalty } from '@haven/core';
+-import { payNpcWages } from '../../simulation/src/household-week.js';
+-import { runTileTrialWeek } from '../../simulation/src/tile-trial-week.js';
+-import type { MansionWeekCharge } from '../../simulation/src/mansion-week.js';
++import { projectMansionWeek } from './mansion-projection.js';
+ 
+ export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
+ const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
+@@ -59,11 +56,9 @@ export function healthLine(session:CharacterLifeSessionState):string {
+   const concubines = session.npcs.filter(({ household }) => household.home === MANSION_TILE_ID && mansionResidentRole(household) === 'concubine').length;
+   let regen = characterTotals(session,session.player.character.id).regen! + Number(hospital) + concubines * MANSION_CATALOG.concubineRegen;
+   if (session.city.society!.mansion.rooms.some(room => room.furniture.some(id => MANSION_CATALOG.furniture[id].effects.some(effect => effect.kind === 'playerRegen')))) {
+-    const opening = payNpcWages(session).session, terms = mansionTerms(opening)!;
+-    const charge: MansionWeekCharge = { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) };
+-    const { purse } = opening.player;
+-    const report = runTileTrialWeek(structuredClone(opening.city), buildItemWeekContext(opening),
+-      levySatisfactionCost(purse.levyPercent, donationGoldMilli(purse.donatedThisWeekMilli, opening.city.society!.difficulty)), charge);
++    const projection = projectMansionWeek(session);
++    if (!projection) return `Health ${session.player.character.health} / 100 \u00b7 Regen unavailable this week`;
++    const { opening, terms, charge, report } = projection;
+     const fatal = report.crimeEvent?.wifeSaved || opening.player.character.health - (report.crimeEvent?.lordHealthLoss ?? 0) <= 0;
+     regen = fatal ? 0 : report.items.regen + (report.crimeEvent?.event?.outcome === 'killed' ? 0 : (charge.paid ? terms.paid : terms.plain).playerRegen);
+   }
+@@ -115,7 +110,7 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
+ }
+ 
+ function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
+-  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)),equipped=state.society!.items.equipped;
++  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working),equipped=state.society!.items.equipped;
+   const worn=npc?Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]):[];
+   return {npc,worn};
+ }
+diff --git a/packages/ui/src/mansion-projection.ts b/packages/ui/src/mansion-projection.ts
+new file mode 100644
+index 0000000..f48c29c
+--- /dev/null
++++ b/packages/ui/src/mansion-projection.ts
+@@ -0,0 +1,18 @@
++import {buildItemWeekContext, donationGoldMilli, levySatisfactionCost, mansionTerms, stressPenalty, type CharacterLifeSessionState} from '@haven/core';
++import {payNpcWages} from '../../simulation/src/household-week.js';
++import {runTileTrialWeek} from '../../simulation/src/tile-trial-week.js';
++import type {MansionWeekCharge} from '../../simulation/src/mansion-week.js';
++
++// Same opening and allocation as End Week, on detached city state. A valid save
++// may still overflow during resolution; rendering must remain available.
++export function projectMansionWeek(session: CharacterLifeSessionState) {
++  try {
++    const opening = payNpcWages(session).session, terms = mansionTerms(opening);
++    if (!terms) return;
++    const charge: MansionWeekCharge = {terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week)};
++    const {purse} = opening.player;
++    const report = runTileTrialWeek(structuredClone(opening.city), buildItemWeekContext(opening),
++      levySatisfactionCost(purse.levyPercent, donationGoldMilli(purse.donatedThisWeekMilli, opening.city.society!.difficulty)), charge);
++    return {opening, terms, charge, report};
++  } catch { return undefined; }
++}
+diff --git a/packages/ui/src/mansion-view.ts b/packages/ui/src/mansion-view.ts
+index d479c88..1670a49 100644
+--- a/packages/ui/src/mansion-view.ts
++++ b/packages/ui/src/mansion-view.ts
+@@ -1,12 +1,13 @@
++import { projectMansionWeek } from './mansion-projection.js';
+ import {
+   canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
+   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
+-  type PlayerCharacter, type TileTrialState, type WorldNpc,
++  type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc,
+ } from '@haven/core';
+ import { formatMilli } from './milli-format.js';
+ import {
+   canSpendMoney, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, furnitureSlotsUsed, FURNITURE_REFUSALS,
+-  npcTrainingSkill, REQUIRED_SKILLS, trainingCount, trainingLimit, trainingRefusal, TRAINING_REFUSALS,
++  npcTrainingSkill, REQUIRED_SKILLS, trainingCount, trainingLimit, trainingCandidateRefusal, TRAINING_REFUSALS,
+   type EffectKind,
+ } from '@haven/core';
+ 
+@@ -41,7 +42,9 @@ export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldN
+     })),
+     placed: room.furniture.map((id, index) => {
+       const reason = lockReason || (furnitureBedInUse(room, id, npcs) ? FURNITURE_REFUSALS.BED_IN_USE : '');
+-      return { id, index, name: MANSION_CATALOG.furniture[id].name, reason, resale: formatMilli(furnitureResaleMilli(id)) + ' Money',
++      const refund = furnitureResaleMilli(id);
++      const sellReason = reason || (player.purse.moneyMilli > Number.MAX_SAFE_INTEGER - refund ? 'The Money refund exceeds the safe balance limit.' : '');
++      return { id, index, name: MANSION_CATALOG.furniture[id].name, reason, sellReason, resale: formatMilli(furnitureResaleMilli(id)) + ' Money',
+         destinations: rooms.filter(target => target.id !== room.id).map(target => ({ id: target.id,
+           name: MANSION_CATALOG.roomTypes[target.typeId].name + ' · ' + target.id, reason: reason || placementReason(target, id) })) };
+     }),
+@@ -49,12 +52,15 @@ export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldN
+ }
+ 
+ export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean) {
+-  return { limit: trainingLimit(city), used: trainingCount(npcs, player.needs.trainingSkill),
++  const limit = trainingLimit(city);
++  if (!limit) return { limit, used: 0, candidates: [] };
++  const used = trainingCount(npcs, player.needs.trainingSkill);
++  return { limit, used,
+     candidates: [...npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, skill: npcTrainingSkill(npc), npc,
+       tenure: npc.household.home === MANSION_TILE_ID ? 'Trains until changed, cleared or she leaves.' : 'Trains this closing week; her saved city post resumes next week.' })),
+     { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Uses no action.' }]
+       .map(candidate => ({ ...candidate, options: [null, ...REQUIRED_SKILLS].map(skill => {
+-        const refusal = trainingRefusal(city, npcs, player.needs.trainingSkill, candidate.npc, skill);
++        const refusal = trainingCandidateRefusal(used, limit, player.needs.trainingSkill, candidate.npc, skill);
+         return { skill, name: skill ? title(skill) : 'None', reason: locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '' };
+       }) })),
+   };
+@@ -92,7 +98,7 @@ export function mansionNeedsView(player: PlayerCharacter, npcs: readonly WorldNp
+   return { stress: player.character.emotions.stress, lust, arousal, points, requirement: lustRequirement(lust), graceWeeks: Math.max(0, graceEndsWeek - week) };
+ }
+ 
+-function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[]) {
++function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[], session?: CharacterLifeSessionState) {
+   const state = { city, npcs }, terms = mansionTerms(state);
+   const effects = mansionPlanningEffects(state, terms);
+   if (!terms || !effects) return;
+@@ -107,7 +113,9 @@ function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[]) {
+     return due ? [gold(name + ' · Level ' + room.level + ' (' + room.id + ')', due)] : [];
+   });
+   return {
+-    comfort: effects.comfortSupply + ' / ' + terms.comfortNeed,
++    comfort: session ? (() => { const projection = projectMansionWeek(session);
++      return projection ? (projection.charge.paid ? projection.terms.paid : projection.terms.plain).comfortSupply + ' / ' + projection.terms.comfortNeed : 'Unavailable this week'; })()
++      : effects.comfortSupply + ' / ' + terms.comfortNeed,
+     upkeep: [
+       gold('Mansion building', terms.buildingUpkeepMilli),
+       ...roomCharges,
+@@ -129,7 +137,7 @@ export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc
+   });
+ }
+ 
+-export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[]) {
++export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[], session?: CharacterLifeSessionState) {
+   const mansion = city.society!.mansion;
+   const level = mansionLevel(city);
+   const locked = city.phase === 'report';
+@@ -152,5 +160,5 @@ export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[]) {
+     return { ...room, name: type.name, reportAccess: type.reportAccess, beds: roomBeds(room), residents: npcs.filter(npc => npc.household.room === room.id),
+       upgradeCost: cost ? costLabel(cost) : null, upgradeReason };
+   });
+-  return { builds, rooms, summary: mansionSummary(city, npcs) };
++  return { builds, rooms, summary: mansionSummary(city, npcs, session) };
+ }
+diff --git a/tests/e2e/mansion-furniture.spec.ts b/tests/e2e/mansion-furniture.spec.ts
+index a08f19e..4a89e97 100644
+--- a/tests/e2e/mansion-furniture.spec.ts
++++ b/tests/e2e/mansion-furniture.spec.ts
+@@ -61,3 +61,56 @@ for(const width of [1280,1600]){
+     await page.screenshot({path:testInfo.outputPath('mansion-furniture-'+width+'.png'),fullPage:true});
+   });
+ }
++
++for(const width of [1280,1600]){
++  test('F5 clears training with real preceding-control keys at '+width,async({page})=>{
++    await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);
++    s.city.tiles.find(t=>t.id==='estate-1')!.building!.level=2;
++    s.city.society!.mansion.rooms.push({id:'room-3',typeId:'training-yard',level:1,furniture:[]});s.city.society!.mansion.nextRoomSeq=4;
++    s.player.needs.trainingSkill='management';
++    await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
++    const yard=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Training Yard · Level 1',exact:true})});
++    const select=yard.getByRole('combobox',{name:'Training skill for Player',exact:true});
++    await fromPrevious(page,yard.getByRole('button',{name:'Furnish Training Yard',exact:true}),select);
++    await page.keyboard.press('Enter');await page.keyboard.press('Home');await page.keyboard.press('Enter');
++    await page.keyboard.press('Tab');await expect(yard.getByRole('button',{name:'Set training for Player',exact:true})).toBeFocused();await page.keyboard.press('Enter');
++    const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1},player:{...s.player,needs:{...s.player.needs,trainingSkill:null}}});
++  });
++  test('F5 renders three extra beds and two ordinary slots at '+width,async({page})=>{
++    await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);
++    s.city.society!.mansion.rooms.push({id:'room-3',typeId:'bedroom',level:1,furniture:['single-bed','single-bed','single-bed','bookshelf','armchair']});s.city.society!.mansion.nextRoomSeq=4;
++    await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
++    const room=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Bedrooms · Level 1',exact:true})});
++    await expect(room.getByText('Beds used: 0 / 4',{exact:true})).toHaveCount(1);
++    await expect(room.getByText('Furniture slots: 2 / 2',{exact:true})).toHaveCount(1);
++    await fromPrevious(page,room.getByRole('button',{name:'Upgrade Bedrooms',exact:true}),room.getByRole('button',{name:'Furnish Bedrooms',exact:true}));await page.keyboard.press('Enter');
++    const panel=room.getByRole('region',{name:'Furnish Bedrooms',exact:true});
++    await expect(panel.getByText('Furniture slots: 2 / 2. Single Beds use no slot.',{exact:true})).toHaveCount(1);
++    await expect(panel.getByRole('group',{name:'Placed Single Bed',exact:true})).toHaveCount(3);
++    const buy=panel.getByRole('button',{name:'Buy Single Bed',exact:true});await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('That piece has reached its room limit.');
++    expect(await exportLife(page)).toEqual(s);
++  });
++  test('F5 held Money Buy boundary and its accessible reason at '+width,async({page})=>{
++    await page.setViewportSize({width,height:900});
++    for(const money of [4999,5000]){
++      const s=makeLifeWithNpcs(42);s.player.purse.moneyMilli=money;s.player.purse.robbery={id:'home-robbery-w1',week:1,excessMilli:3000};
++      await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
++      const room=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Master Suite · Level 1',exact:true})});
++      await fromPrevious(page,room.getByRole('button',{name:'Upgrade Master Suite',exact:true}),room.getByRole('button',{name:'Furnish Master Suite',exact:true}));await page.keyboard.press('Enter');
++      const panel=room.getByRole('region',{name:'Furnish Master Suite',exact:true}),buy=panel.getByRole('button',{name:'Buy Bookshelf',exact:true});
++      if(money===4999){await expect(buy).toBeDisabled();await expect(buy).toHaveAccessibleDescription('Not enough Money. Held for robbery: 3 Money.');expect(await exportLife(page)).toEqual(s);}
++      else{await expect(buy).toBeEnabled();await fromPrevious(page,room.getByRole('button',{name:'Furnish Master Suite',exact:true}),buy);await page.keyboard.press('Enter');
++        expect(await exportLife(page)).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['bookshelf']}:r)}}},player:{...s.player,purse:{...s.player.purse,moneyMilli:3000}}});}
++    }
++  });
++  test('F10 following piece never inherits a moved piece destination at '+width,async({page})=>{
++    await page.setViewportSize({width,height:900});const s=makeLifeWithNpcs(42);s.city.society!.mansion.rooms[0].furniture=['bookshelf','armchair'];
++    await page.goto('/');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
++    const room=page.getByRole('article').filter({has:page.getByRole('heading',{name:'Master Suite · Level 1',exact:true})}),furnish=room.getByRole('button',{name:'Furnish Master Suite',exact:true});
++    await fromPrevious(page,room.getByRole('button',{name:'Upgrade Master Suite',exact:true}),furnish);await page.keyboard.press('Enter');
++    const shelf=room.getByRole('group',{name:'Placed Bookshelf',exact:true}),select=shelf.getByRole('combobox');
++    await fromPrevious(page,furnish,select);await chooseFirstOption(page);await page.keyboard.press('Tab');await expect(shelf.getByRole('button',{name:'Move Bookshelf',exact:true})).toBeFocused();await page.keyboard.press('Enter');
++    const chair=room.getByRole('group',{name:'Placed Armchair',exact:true});await expect(chair.getByRole('combobox')).toHaveValue('');await expect(chair.getByRole('button',{name:'Move Armchair',exact:true})).toBeDisabled();
++    const actual=await exportLife(page);expect(actual).toEqual({...s,city:{...s.city,revision:s.city.revision+1,society:{...s.city.society!,mansion:{...s.city.society!.mansion,rooms:s.city.society!.mansion.rooms.map(r=>r.id==='room-1'?{...r,furniture:['armchair']}:r.id==='room-2'?{...r,furniture:['bookshelf']}:r)}}}});
++  });
++}

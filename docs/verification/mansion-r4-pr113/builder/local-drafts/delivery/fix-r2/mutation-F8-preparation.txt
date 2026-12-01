@@ -1,0 +1,54 @@
+UTC 2026-11-30T14:39:59.656Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/simulation/src/__tests__/mansion-review-r2.test.ts -t F8 --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts (6 tests | 5 failed | 1 skipped) 106ms
+   × F8 Player management trains unfurnished without preparing furniture or writing unrelated skills 49ms
+   × F8 Player technical trains unfurnished without preparing furniture or writing unrelated skills 15ms
+   × F8 Player medical trains unfurnished without preparing furniture or writing unrelated skills 14ms
+   × F8 Player combat trains unfurnished without preparing furniture or writing unrelated skills 12ms
+   × F8 Player negotiation trains unfurnished without preparing furniture or writing unrelated skills 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player management trains unfurnished without preparing furniture or writing unrelated skills
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player technical trains unfurnished without preparing furniture or writing unrelated skills
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player medical trains unfurnished without preparing furniture or writing unrelated skills
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player combat trains unfurnished without preparing furniture or writing unrelated skills
+ FAIL  packages/simulation/src/__tests__/mansion-review-r2.test.ts > F8 Player negotiation trains unfurnished without preparing furniture or writing unrelated skills
+AssertionError: expected [ +0, +0, +0, +0, +0 ] to strictly equal []
+
+- Expected
++ Received
+
+- []
++ [
++   0,
++   0,
++   0,
++   0,
++   0,
++ ]
+
+ ❯ packages/simulation/src/__tests__/mansion-review-r2.test.ts:12:41
+     10|     const s=setup();s.player.needs.trainingSkill=skill;for(const key o…
+     11|     const loaded=portable(s),terms=mansionTerms(loaded)!;
+     12|     expect(terms.playerFurnitureSkills).toStrictEqual([]);
+       |                                         ^
+     13|     const player=structuredClone(loaded.player),values={...player.char…
+     14|     for(const key of REQUIRED_SKILLS)Object.defineProperty(player.char…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 1 skipped (6)
+   Start at  21:40:00
+   Duration  2.23s (transform 1.35s, setup 0ms, import 1.73s, tests 106ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:40:02.816Z

@@ -1,0 +1,53 @@
+UTC 2026-11-30T01:53:45.541392+00:00
+HEAD 3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+TREE 2809ad0ecab5d01de194ce1ee618cc97c5558f07
+COMMAND npm exec -- vitest run packages/simulation/src/__tests__/mansion-furniture.test.ts -t does
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts (30 tests | 1 failed | 29 skipped) 62ms
+   × does not promote an imported tier-cap record when furniture grants zero growth 60ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-furniture.test.ts > does not promote an imported tier-cap record when furniture grants zero growth
+AssertionError: expected { character: { …(13) }, …(4) } to strictly equal { character: { …(13) }, …(4) }
+
+- Expected
++ Received
+
+@@ -188,12 +188,12 @@
+        "breast": {
+          "exp": 100,
+          "level": "novice",
+        },
+        "hand": {
+-         "exp": 100,
+-         "level": "novice",
++         "exp": 0,
++         "level": "professional",
+        },
+        "mouth": {
+          "exp": 100,
+          "level": "novice",
+        },
+
+ ❯ packages/simulation/src/__tests__/mansion-furniture.test.ts:166:15
+    164|   const npc=loaded.state.npcs[0],before=structuredClone(npc);
+    165|   applyNpcFurniture(npc,{});
+    166|   expect(npc).toStrictEqual(before);
+       |               ^
+    167| });
+    168|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 skipped (30)
+   Start at  08:53:48
+   Duration  1.68s (transform 1.04s, setup 0ms, import 1.31s, tests 62ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T01:53:49.982596+00:00

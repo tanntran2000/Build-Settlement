@@ -1,0 +1,29 @@
+UTC 2026-11-30T14:25:52.051Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/ui/src/__tests__/mansion-review-r1.test.ts -t Comfort --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests | 1 failed | 4 skipped) 29ms
+   × F2 Comfort selects the closing funding receipt at treasury boundaries 27ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r1.test.ts > F2 Comfort selects the closing funding receipt at treasury boundaries
+Error: Checkpoint must contain a valid complete Character Life session in Planning.
+ ❯ portable packages/ui/src/__tests__/mansion-review-r1.test.ts:7:112
+
+ ❯ packages/ui/src/__tests__/mansion-review-r1.test.ts:21:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 skipped (5)
+   Start at  21:25:52
+   Duration  1.91s (transform 1.19s, setup 0ms, import 1.51s, tests 29ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:25:54.889Z

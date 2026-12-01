@@ -1,0 +1,236 @@
+diff --git a/packages/simulation/src/__tests__/character-life-command.test.ts b/packages/simulation/src/__tests__/character-life-command.test.ts
+index e2c9146..8945e51 100644
+--- a/packages/simulation/src/__tests__/character-life-command.test.ts
++++ b/packages/simulation/src/__tests__/character-life-command.test.ts
+@@ -55,7 +55,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
+     const household = { ...emptyHouseholdReport(), bought: recruited ? s.npcs.map(npc => npc.character.name) : [], wagesPaidMilli };
+     const stress = { before: s.player.character.emotions.stress, after: s.player.character.emotions.stress - 1 };
+     next.player.character.emotions.stress = stress.after;
+-    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
++    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
+   }
+   return { ...r, next };
+ }
+diff --git a/packages/simulation/src/__tests__/mansion-calibration.test.ts b/packages/simulation/src/__tests__/mansion-calibration.test.ts
+index 913db2d..164dee1 100644
+--- a/packages/simulation/src/__tests__/mansion-calibration.test.ts
++++ b/packages/simulation/src/__tests__/mansion-calibration.test.ts
+@@ -52,3 +52,16 @@ it('reports exact Bad failure diagnostics while preserving first-unpaid and lite
+   const cell = scoreMansionCalibration(rows).summary.find(row => row.seed === 2028 && row.difficulty === 'easy' && row.style === 'bad')!;
+   expect([cell.firstUnpaid, cell.firstZero]).toStrictEqual([19, null]);
+ });
++
++it.each([
++  { difficulty: 'normal', milli: 1999, misses: ['2026/normal/good: net-gold'], kind: 'refusal control' },
++  { difficulty: 'normal', milli: 2000, misses: [], kind: 'new lower boundary' },
++  { difficulty: 'normal', milli: 20000, misses: [], kind: 'no upper ceiling' },
++  { difficulty: 'easy', milli: 5999, misses: ['2026/easy/good: net-gold'], kind: 'refusal control' },
++  { difficulty: 'easy', milli: 6000, misses: [], kind: 'new lower boundary' },
++  { difficulty: 'easy', milli: 20000, misses: [], kind: 'no upper ceiling' },
++])('scores correction19 boundaries: $difficulty $milli ($kind)', ({ difficulty, milli, misses }) => {
++  const rows = routedRows();
++  for (const row of rows) if (row.seed === 2026 && row.difficulty === difficulty && row.style === 'good') row.netPer100 = milli;
++  expect(scoreMansionCalibration(rows).misses).toStrictEqual(misses);
++});
+diff --git a/packages/simulation/src/__tests__/mansion-command.test.ts b/packages/simulation/src/__tests__/mansion-command.test.ts
+index e3feda2..0f78c3d 100644
+--- a/packages/simulation/src/__tests__/mansion-command.test.ts
++++ b/packages/simulation/src/__tests__/mansion-command.test.ts
+@@ -76,6 +76,8 @@ it('requires a room on Mansion entry, clears the post, and clears the household
+   const inMansion = success(state, 'MOVE_NPC_HOME', { ...fields, roomId: 'room-3' });
+   expect(inMansion.npcs[0].postTileId).toBeNull();
+   expect(inMansion.npcs[0].household).toEqual({ ...state.npcs[0].household, home: 'estate-1', room: 'room-3' });
++  inMansion.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = 2;
++  addRoom(inMansion, 'training-yard');
+   inMansion.npcs[0].household.role = 'maid';
+   inMansion.npcs[0].household.training = 'management';
+   const exit = success(inMansion, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-2' });
+diff --git a/packages/simulation/src/__tests__/mansion-needs-week.test.ts b/packages/simulation/src/__tests__/mansion-needs-week.test.ts
+index cc10abf..7f35820 100644
+--- a/packages/simulation/src/__tests__/mansion-needs-week.test.ts
++++ b/packages/simulation/src/__tests__/mansion-needs-week.test.ts
+@@ -15,13 +15,13 @@ it('closes the last grace week with relief and the first unprotected week with p
+   expect(early.report!.mansion).toStrictEqual({
+     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0,
+     stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 },
+-    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,
++    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [],
+   });
+   const later = end(succeeded(early.next, 'NEXT_WEEK').next);
+   expect(later.report!.mansion).toStrictEqual({
+     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0,
+     stress: { before: 19, after: 23 }, arousal: { before: 0, after: 35 },
+-    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: false,
++    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: false, training: [],
+   });
+   expect(later.next.player.character.emotions.stress).toBe(23);
+   expect(later.next.player.needs).toStrictEqual({ lust: 0, arousal: 35, graceEndsWeek: 2, trainingSkill: null });
+@@ -146,7 +146,7 @@ it('F4 denies Tavern relief when full staffing has no funded upkeep', () => {
+   expect(result.report!.mansion).toStrictEqual({
+     comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: false, authority: 0,
+     stress: { before: 20, after: 20 }, arousal: { before: 0, after: 0 },
+-    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true,
++    lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [],
+   });
+ });
+ 
+@@ -160,7 +160,7 @@ it.each([[79,11], [80,10]] as const)('F4 combines funded Tavern relief with the
+   expect(result.report!.mansion).toStrictEqual({
+     comfortSupply: 0, comfortNeed: 1, upkeepMilli: 9000, upkeepPaid: true, authority: 1,
+     stress: { before: 20, after: stressAfter }, arousal: { before: 0, after: 0 },
+-    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true,
++    lust: 0, lustRequirement: 1, lustPoints: 2, graceActive: true, training: [],
+   });
+ });
+ 
+@@ -188,7 +188,7 @@ it('F4 derives all qualifying intimate roles from the closing roster after a pen
+   expect(result.report!.mansion).toStrictEqual({
+     comfortSupply: 0, comfortNeed: 4, upkeepMilli: 9000, upkeepPaid: true, authority: 2,
+     stress: { before: 60, after: 37 }, arousal: { before: 0, after: 0 },
+-    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true,
++    lust: 0, lustRequirement: 1, lustPoints: 7, graceActive: true, training: [],
+   });
+ });
+ 
+diff --git a/packages/simulation/src/__tests__/mansion-roles.test.ts b/packages/simulation/src/__tests__/mansion-roles.test.ts
+index 1077dd8..2fa7adf 100644
+--- a/packages/simulation/src/__tests__/mansion-roles.test.ts
++++ b/packages/simulation/src/__tests__/mansion-roles.test.ts
+@@ -81,6 +81,9 @@ it.each([
+ 
+ it('leaves the role and training with neither room nor NPC slot when moving to the Hall', () => {
+   const s = buy(buy(market(), 'guild', 0), 'guild', 1);
++  s.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = 2;
++  const mansion = s.city.society!.mansion;
++  mansion.rooms.push({ id: 'room-' + mansion.nextRoomSeq++, typeId: 'training-yard', level: 1, furniture: [] });
+   const npc = s.npcs[0];
+   Object.assign(npc.household, { role: 'accountant', training: 'management' });
+   const next = succeeded(s, 'MOVE_NPC_HOME', { npcId: npc.character.id, homeTileId: 'estate-2' }).next;
+diff --git a/packages/simulation/src/__tests__/mansion-week.test.ts b/packages/simulation/src/__tests__/mansion-week.test.ts
+index f211e4c..1fb1af1 100644
+--- a/packages/simulation/src/__tests__/mansion-week.test.ts
++++ b/packages/simulation/src/__tests__/mansion-week.test.ts
+@@ -44,7 +44,7 @@ function household(...roles: (MansionRole | null)[]) {
+ const end = (s: CharacterLifeSessionState) => succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week });
+ const mansion = (s: CharacterLifeSessionState) => s.city.society!.mansion;
+ const report = (comfortSupply: number, comfortNeed: number, upkeepMilli: number, upkeepPaid: boolean, authority = 0) =>
+-  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true });
++  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] });
+ 
+ function addRoom(s: CharacterLifeSessionState, typeId: string, level: 1 | 2 | 3) {
+   const room = { id: 'room-' + mansion(s).nextRoomSeq++, typeId, level, furniture: [] };
+@@ -81,15 +81,15 @@ it('adds only Head Maid leadership to Maid Comfort and leaves Guard and Captain
+   expect(end(s).report?.mansion).toStrictEqual(report(3, 4, 3000, true));
+ });
+ 
+-it.each([[2835, true, 0], [2834, false, 1834]] as const)
+-('charges the entire 2835 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {
++it.each([[2970, true, 0], [2969, false, 1969]] as const)
++('charges the entire 2970 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {
+   const s = household('maid', null, null, null);
+   mansion(s).rooms[2].level = 2;
+   setQuietGold(s, gold);
+   const before = JSON.stringify(s);
+   const r = end(s);
+-  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2835, paid));
+-  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2835, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2835 });
++  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2970, paid));
++  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2970, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2970 });
+   expect(stock(r.next).gold).toBe(after);
+   expect(JSON.stringify(s)).toBe(before);
+ });
+@@ -97,7 +97,7 @@ it.each([[2835, true, 0], [2834, false, 1834]] as const)
+ it('discounts building and room upkeep at level 2 when Comfort is supplied', () => {
+   const s = household('maid');
+   mansion(s).rooms[2].level = 2;
+-  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1890, true));
++  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1980, true));
+ });
+ 
+ it.each([[2, 50], [3, 50], [3, 100]] as const)
+@@ -262,7 +262,7 @@ it('adds only the paid Throne Room levels to the Authority target before drift',
+     mansion(s).rooms[1].level = level;
+     const result = end(s).report!;
+     expect(result.order!.targets.authority).toBe(base + 2 * (level - 1));
+-    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 100 * (level - 1), true, 2 * (level - 1)));
++    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 200 * (level - 1), true, 2 * (level - 1)));
+   }
+ });
+ 
+@@ -275,10 +275,10 @@ it('accounts for Order theft and city robbery before granting the Throne Room te
+   expect(result.crimeEvent?.event).toStrictEqual({ kind: 'robbery', severity: 'serious', target: 'gold', lossMilli: 212 });
+   expect(result.order!.theftMilli.gold).toBe(77);
+   expect(result.order!.targets.authority).toBe(24);
+-  expect(result.mansion).toStrictEqual(report(0, 0, 2100, false));
++  expect(result.mansion).toStrictEqual(report(0, 0, 2200, false));
+   expect(result.after.gold).toBe(911);
+-  stock(s).gold = 2500;
++  stock(s).gold = 2600;
+   const funded = end(s).report!;
+-  expect(funded.mansion).toStrictEqual(report(0, 0, 2100, true, 2));
++  expect(funded.mansion).toStrictEqual(report(0, 0, 2200, true, 2));
+   expect(funded.order!.targets.authority).toBe(26);
+ });
+diff --git a/packages/simulation/src/__tests__/npc-acquisition.test.ts b/packages/simulation/src/__tests__/npc-acquisition.test.ts
+index 2ac6591..46da987 100644
+--- a/packages/simulation/src/__tests__/npc-acquisition.test.ts
++++ b/packages/simulation/src/__tests__/npc-acquisition.test.ts
+@@ -112,7 +112,7 @@ describe('P7-B weekly acquisition', () => {
+     const baseline = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: s.npcs }, raw, buildItemWeekContext(s));
+     expect(baseline.success).toBe(true); if (!baseline.success) throw Error(baseline.error.message);
+     const result = succeeded(s, 'END_WEEK', { expectedWeek: 1 });
+-    expect(JSON.stringify(result.report)).toBe(JSON.stringify({ ...baseline.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } }));
++    expect(JSON.stringify(result.report)).toBe(JSON.stringify({ ...baseline.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } }));
+     expect(Object.hasOwn(result.report!, 'household')).toBe(false);
+   });
+ 
+diff --git a/packages/simulation/src/__tests__/npc-life-week.test.ts b/packages/simulation/src/__tests__/npc-life-week.test.ts
+index 87ad4d6..74fd144 100644
+--- a/packages/simulation/src/__tests__/npc-life-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-life-week.test.ts
+@@ -226,7 +226,7 @@ describe('item context and Character Life integration', () => {
+     const player = structuredClone(s.player);
+     player.character.emotions.stress = 19;
+     const expected = { ...old, next: { ...old.next, player, profiles: [] },
+-      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
++      report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
+     const actual = executeCharacterLifeCommand(s, raw);
+     expect(JSON.stringify(actual)).toBe(JSON.stringify(expected)); expect(run([]).report).toEqual(empty);
+   });
+diff --git a/packages/ui/src/__tests__/mansion-roles-view.test.ts b/packages/ui/src/__tests__/mansion-roles-view.test.ts
+index edc8bea..1f76847 100644
+--- a/packages/ui/src/__tests__/mansion-roles-view.test.ts
++++ b/packages/ui/src/__tests__/mansion-roles-view.test.ts
+@@ -69,9 +69,9 @@ it('itemizes both upgraded rooms in the Homes upkeep breakdown', () => {
+   throne.level = 3;
+   expect(view.mansionView(city, npcs).summary?.upkeep).toStrictEqual([
+     { label: 'Mansion building', value: '6 Gold' },
+-    { label: 'Master Suite · Level 2 (room-1)', value: '0.1 Gold' },
+-    { label: 'Throne Room · Level 3 (room-2)', value: '0.2 Gold' },
+-    { label: 'Total due', value: '6.3 Gold' },
++    { label: 'Master Suite · Level 2 (room-1)', value: '0.2 Gold' },
++    { label: 'Throne Room · Level 3 (room-2)', value: '0.4 Gold' },
++    { label: 'Total due', value: '6.6 Gold' },
+   ]);
+ });
+ 
+diff --git a/tests/e2e/character-life-navigation.helpers.ts b/tests/e2e/character-life-navigation.helpers.ts
+index aa36b14..fa8e657 100644
+--- a/tests/e2e/character-life-navigation.helpers.ts
++++ b/tests/e2e/character-life-navigation.helpers.ts
+@@ -631,6 +631,7 @@ export async function expectReport(
+       ' · Lust ' + number + ' · Points (\\d+) / (\\d+) · Grace (active|ended)$',
+     ).exec(needsValue);
+     if (!needsParts) throw Error('Invalid Needs row: ' + needsValue);
++    expect(expected.mansion!.training).toEqual([]);
+     actual.mansion = {
+       comfortSupply: Number(parts[1].replaceAll(',', '')),
+       comfortNeed: Number(parts[2].replaceAll(',', '')),
+@@ -643,6 +644,7 @@ export async function expectReport(
+       lustRequirement: Number(needsParts[7]),
+       lustPoints: Number(needsParts[6]),
+       graceActive: needsParts[8] === 'active',
++      training: [],
+     };
+   }
+   const { society, luxuryImportedMilli, trainingGoldMilli, ...baseReport } = expected;

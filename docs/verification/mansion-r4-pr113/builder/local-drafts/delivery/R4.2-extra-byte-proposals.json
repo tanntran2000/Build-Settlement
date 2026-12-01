@@ -1,0 +1,22 @@
+[
+  {
+    "path": "packages/simulation/src/__tests__/mansion-command.test.ts",
+    "line": 79,
+    "before": "  inMansion.npcs[0].household.role = 'maid';",
+    "after": "  inMansion.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = 2;\n  addRoom(inMansion, 'training-yard');\n  inMansion.npcs[0].household.role = 'maid';",
+    "applied": false,
+    "beforeSha256": "1bc8e85a22fd49bd47dc7f19586a3b6e640a60152dc581e225b39723c582f7a5",
+    "afterSha256": "f7065e99139a793db3cbddbea699ca2eaff459a33606cf7716fd3e370ed993f4",
+    "reason": "Provide a valid level2 Mansion and level1 Training Yard before assigning training; all original assertions unchanged."
+  },
+  {
+    "path": "packages/simulation/src/__tests__/mansion-roles.test.ts",
+    "line": 84,
+    "before": "  const npc = s.npcs[0];\n  Object.assign(npc.household, { role: 'accountant', training: 'management' });",
+    "after": "  s.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = 2;\n  const mansion = s.city.society!.mansion;\n  mansion.rooms.push({ id: 'room-' + mansion.nextRoomSeq++, typeId: 'training-yard', level: 1, furniture: [] });\n  const npc = s.npcs[0];\n  Object.assign(npc.household, { role: 'accountant', training: 'management' });",
+    "applied": false,
+    "beforeSha256": "5b7d9add7270cdb775ad47c33d3c658518a2aead6428614d0afe503db15e427e",
+    "afterSha256": "5f3fce03dbcf7b591c4d631a9e1905e518121e78d7311cbfa301ff44f5a18e59",
+    "reason": "Provide a valid level2 Mansion and level1 Training Yard before assigning training; all original assertions unchanged."
+  }
+]

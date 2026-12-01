@@ -1,0 +1,66 @@
+[
+  {
+    "name": "pending-renewal",
+    "path": "packages/core/src/mansion/rules.ts",
+    "before": "notice === 'renewal' || contract?.weeksLeft === 0",
+    "mutation": "contract?.weeksLeft === 0",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "codec-cap",
+    "path": "packages/core/src/mansion/rules.ts",
+    "before": "return trainingCount(npcs, playerSkill) <= trainingLimit(city);",
+    "mutation": "return true;",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "hall-clear",
+    "path": "packages/simulation/src/mansion-week.ts",
+    "before": "if (npc.household.home !== MANSION_TILE_ID) npc.household.training = null;",
+    "mutation": "// mutation removes Hall clear",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "home-clear",
+    "path": "packages/simulation/src/mansion-command.ts",
+    "before": "if (npc.household.home !== MANSION_TILE_ID) npc.household.training = null;",
+    "mutation": "// mutation removes entry clear",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "contract-clear",
+    "path": "packages/simulation/src/household-week.ts",
+    "before": "      household.training = null;",
+    "mutation": "      // mutation removes expiry clear",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "renew-clear",
+    "path": "packages/simulation/src/household-week.ts",
+    "before": "if (roleContractEnded(household)) household.training = null;",
+    "mutation": "// mutation removes renewal clear",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "legacy-routing",
+    "path": "packages/simulation/src/character-life-command.ts",
+    "before": "!(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))",
+    "mutation": "true",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "departing-record",
+    "path": "packages/simulation/src/npc-acquisition.ts",
+    "before": "next.npcs.splice(index, 1);",
+    "mutation": "// mutation retains departing trainee",
+    "detected": true,
+    "exitCode": 1
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "mutation": "Always select paid Comfort",
+  "expectedExit": 1,
+  "exit": 1,
+  "before": "projection.charge.paid ? projection.terms.paid : projection.terms.plain",
+  "after": "projection.terms.paid",
+  "restoredSha256": "077a4a19774efdc8dbd31d1b6160385665d1c1855833f1d46565576cd48b3f9c",
+  "restoredByteIdentical": true
+}

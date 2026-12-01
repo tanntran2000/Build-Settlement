@@ -1,0 +1,91 @@
+UTC 2026-11-30T03:25:22.323436+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND set CI=1&& npm exec -- playwright test tests/e2e/mansion-furniture.spec.ts --output=C:/Users/Admin/.t3/local-drafts/mansion-r4/delivery/R4.3-browser-green-2-artifacts
+
+Running 2 tests using 1 worker
+
+(node:26516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\e2e\mansion-furniture.spec.ts:10:3 › furnishes and trains with real Tab paths at 1280 (10.2s)
+(node:2860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › tests\e2e\mansion-furniture.spec.ts:10:3 › furnishes and trains with real Tab paths at 1600 (9.8s)
+
+
+  1) [chromium] › tests\e2e\mansion-furniture.spec.ts:10:3 › furnishes and trains with real Tab paths at 1280 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('region', { name: 'Mansion rooms', exact: true }).getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('group', { name: 'Placed Bookshelf', exact: true }).getByRole('button', { name: 'Move Bookshelf', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('region', { name: 'Mansion rooms', exact: true }).getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('group', { name: 'Placed Bookshelf', exact: true }).getByRole('button', { name: 'Move Bookshelf', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Mansion rooms', exact: true }).getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('group', { name: 'Placed Bookshelf', exact: true }).getByRole('button', { name: 'Move Bookshelf', exact: true })
+        13 × locator resolved to <button type="button" class="svelte-1ggw37k" aria-label="Move Bookshelf">Move</button>
+           - unexpected value "inactive"
+
+
+      32 |     await fromPrevious(page,furnish,destination);
+      33 |     await page.keyboard.press('Home');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+    > 34 |     await page.keyboard.press('Tab');await expect(placed.getByRole('button',{name:'Move Bookshelf',exact:true})).toBeFocused();
+         |                                                                                                                  ^
+      35 |     await page.keyboard.press('Enter');
+      36 |     const moved=await exportLife(page);expect(moved.city.society!.mansion.rooms[1].furniture).toEqual(['bookshelf']);
+      37 |     await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:34:114
+
+    Error Context: ..\..\..\local-drafts\mansion-r4\delivery\R4.3-browser-green-2-artifacts\mansion-furniture-furnishe-8e71f-with-real-Tab-paths-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\local-drafts\mansion-r4\delivery\R4.3-browser-green-2-artifacts\mansion-furniture-furnishe-8e71f-with-real-Tab-paths-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\..\local-drafts\mansion-r4\delivery\R4.3-browser-green-2-artifacts\mansion-furniture-furnishe-8e71f-with-real-Tab-paths-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\mansion-furniture.spec.ts:10:3 › furnishes and trains with real Tab paths at 1600 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('region', { name: 'Mansion rooms', exact: true }).getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('group', { name: 'Placed Bookshelf', exact: true }).getByRole('button', { name: 'Move Bookshelf', exact: true })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('region', { name: 'Mansion rooms', exact: true }).getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('group', { name: 'Placed Bookshelf', exact: true }).getByRole('button', { name: 'Move Bookshelf', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Mansion rooms', exact: true }).getByRole('article').filter({ has: getByRole('heading', { name: 'Master Suite · Level 1', exact: true }) }).getByRole('region', { name: 'Furnish Master Suite', exact: true }).getByRole('group', { name: 'Placed Bookshelf', exact: true }).getByRole('button', { name: 'Move Bookshelf', exact: true })
+        13 × locator resolved to <button type="button" class="svelte-1ggw37k" aria-label="Move Bookshelf">Move</button>
+           - unexpected value "inactive"
+
+
+      32 |     await fromPrevious(page,furnish,destination);
+      33 |     await page.keyboard.press('Home');await page.keyboard.press('ArrowDown');await page.keyboard.press('Enter');
+    > 34 |     await page.keyboard.press('Tab');await expect(placed.getByRole('button',{name:'Move Bookshelf',exact:true})).toBeFocused();
+         |                                                                                                                  ^
+      35 |     await page.keyboard.press('Enter');
+      36 |     const moved=await exportLife(page);expect(moved.city.society!.mansion.rooms[1].furniture).toEqual(['bookshelf']);
+      37 |     await go(page,'city');await page.getByTestId('trial-tile-estate-1').click();
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-furniture.spec.ts:34:114
+
+    Error Context: ..\..\..\local-drafts\mansion-r4\delivery\R4.3-browser-green-2-artifacts\mansion-furniture-furnishe-e5dc1-with-real-Tab-paths-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    ..\..\..\local-drafts\mansion-r4\delivery\R4.3-browser-green-2-artifacts\mansion-furniture-furnishe-e5dc1-with-real-Tab-paths-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace ..\..\..\local-drafts\mansion-r4\delivery\R4.3-browser-green-2-artifacts\mansion-furniture-furnishe-e5dc1-with-real-Tab-paths-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:10:3 › furnishes and trains with real Tab paths at 1280 
+    [chromium] › tests\e2e\mansion-furniture.spec.ts:10:3 › furnishes and trains with real Tab paths at 1600 
+
+EXIT_CODE 1
+UTC_END 2026-11-30T03:26:10.697510+00:00

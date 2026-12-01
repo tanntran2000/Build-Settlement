@@ -1,0 +1,42 @@
+[
+  {
+    "name": "codec-bed",
+    "path": "packages/core/src/mansion/invariants.ts",
+    "before": "furniture.length - furnishings.length <= type.maxSingleBeds",
+    "mutation": "true",
+    "exit": 1,
+    "detected": true
+  },
+  {
+    "name": "codec-slot",
+    "path": "packages/core/src/mansion/invariants.ts",
+    "before": "furnishings.length <= type.furnitureSlots[raw.level - 1]",
+    "mutation": "true",
+    "exit": 1,
+    "detected": true
+  },
+  {
+    "name": "codec-duplicate",
+    "path": "packages/core/src/mansion/invariants.ts",
+    "before": "furnishings.length === new Set(furnishings).size",
+    "mutation": "true",
+    "exit": 1,
+    "detected": true
+  },
+  {
+    "name": "diagnostic",
+    "path": "packages/core/src/mansion/catalog.ts",
+    "before": "+ ': ' + rule);",
+    "mutation": "+ ': ' + rule + '.');",
+    "exit": 1,
+    "detected": true
+  },
+  {
+    "name": "upgrade-preserves",
+    "path": "packages/simulation/src/mansion-command.ts",
+    "before": "if (room) room.level = nextLevel;",
+    "mutation": "if (room) { room.level = nextLevel; room.furniture = []; }",
+    "exit": 1,
+    "detected": true
+  }
+]

@@ -1,0 +1,102 @@
+UTC 2026-11-30T02:16:22.086406+00:00
+HEAD 7042a4f0ac1ed7abf2064b046204bd22b0acd758
+TREE a308b7e206130d0bae0ec5373076b6e7d6f09629
+COMMAND npm exec -- vitest run packages/ui/src/__tests__/mansion-furniture-view.test.ts
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts (5 tests | 5 failed) 58ms
+   × lists all sixteen pieces with exact Money prices and shipped English mechanics 15ms
+   × uses the debit guard at every held Money boundary and the command slot/limit rules 1ms
+   × uses the shared training limit, persistent assignment and pending-renewal eligibility 1ms
+   × includes furniture regen in the same funded health quote the week applies 15ms
+   × removes a Hall trainee skill from the workshop capacity quote just as from the week context 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > lists all sixteen pieces with exact Money prices and shipped English mechanics
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:9:45
+      7| function setup(){const s=town();populate(s,['estate-1']);s.player.purs…
+      8| it('lists all sixteen pieces with exact Money prices and shipped Engli…
+      9|   expect(typeof views.mansionFurnitureView).toBe('function');
+       |                                             ^
+     10|   const s=setup(),model=views.mansionFurnitureView(s.city,s.npcs,s.pla…
+     11|   expect(model.catalog.map(r=>[r.id,r.price,r.effects])).toStrictEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > uses the debit guard at every held Money boundary and the command slot/limit rules
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:25:45
+     23| });
+     24| it('uses the debit guard at every held Money boundary and the command …
+     25|   expect(typeof views.mansionFurnitureView).toBe('function');
+       |                                             ^
+     26|   const s=setup(),room=s.city.society!.mansion.rooms.find(r=>r.id==='r…
+     27|   s.player.purse.robbery={id:'home-robbery-w1',week:1,excessMilli:3000…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > uses the shared training limit, persistent assignment and pending-renewal eligibility
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:40:44
+     38| });
+     39| it('uses the shared training limit, persistent assignment and pending-…
+     40|   expect(typeof views.mansionTrainingView).toBe('function');
+       |                                            ^
+     41|   let s=setup();s=succeeded(s,'BUILD_ROOM',{typeId:'training-yard'}).n…
+     42|   s=succeeded(s,'SET_TRAINING',{npcId:'player',skill:'medical'}).next;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > includes furniture regen in the same funded health quote the week applies
+AssertionError: expected 'Health 50 / 100 · Regen +1/week' to be 'Health 50 / 100 · Regen +2/week' // Object.is equality
+
+Expected: "Health 50 / 100 · Regen +2/week"
+Received: "Health 50 / 100 · Regen +1/week"
+
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:52:25
+     50| it('includes furniture regen in the same funded health quote the week …
+     51|   const s=setup();s.city.society!.mansion.rooms[0].furniture=['medicin…
+     52|   expect(healthLine(s)).toBe('Health 50 / 100 · Regen +2/week');
+       |                         ^
+     53|   const result=executeCharacterLifeCommand(s,{type:'END_WEEK',expected…
+     54|   if(!result.success)throw Error(result.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-furniture-view.test.ts > removes a Hall trainee skill from the workshop capacity quote just as from the week context
+Error: ASSIGN_NPC: INVALID_STATE: World session is invalid; nothing was changed.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/ui/src/__tests__/mansion-furniture-view.test.ts:62:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  09:16:24
+   Duration  1.62s (transform 978ms, setup 0ms, import 1.23s, tests 58ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T02:16:26.146120+00:00

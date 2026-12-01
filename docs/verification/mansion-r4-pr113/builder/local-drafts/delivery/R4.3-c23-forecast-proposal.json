@@ -1,0 +1,18 @@
+{
+  "path": "packages/ui/src/items-view.ts",
+  "fragments": [
+    {
+      "before": "import { CRAFT_TRIAL, mansionResidentRole,",
+      "after": "import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole,"
+    },
+    {
+      "before": "const npc=npcs.find(n=>n.postTileId===tileId),",
+      "after": "const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)),"
+    }
+  ],
+  "beforeSha256": "c835a2834c3fe9ad88463d708274e87f40fbc0dbc658f58f2534ca2163f390cf",
+  "afterSha256": "72a8b7842c5cbf2ca023d3dc434c5735b79b8b325dc8d7bb5be278f120887146",
+  "applied": false,
+  "tested": false,
+  "reason": "Use the same effective active-post predicate as weekly item/workshop context; fixture is now valid and exposes expected missing R4.3 UI behavior."
+}

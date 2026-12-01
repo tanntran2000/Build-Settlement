@@ -1,0 +1,60 @@
+MANSION R4 Step0 final static validation. No product/test/build/perf/calibration execution.
+
+First validation invocation exited1 on marker assertion Tân: that name was absent from the HOLD prose, not a corrupted Unicode sequence. ASCII-escaped inspection proved Vietnamese quotes and em dash/arrow intact. Added owner name to prose, then reran static validation. No product/test fix attempts.
+
+UTC 2026-11-29T12:48:05.620467+00:00
+COMMAND git rev-parse HEAD
+STDOUT
+3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+STDERR
+EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.655149+00:00
+COMMAND git rev-parse HEAD^{tree}
+STDOUT
+2809ad0ecab5d01de194ce1ee618cc97c5558f07
+STDERR
+EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.690386+00:00
+COMMAND git rev-parse origin/main
+STDOUT
+3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9
+STDERR
+EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.723871+00:00
+COMMAND git status --porcelain=v1
+STDOUT
+STDERR
+EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.771403+00:00
+COMMAND git diff --stat
+STDOUT
+STDERR
+EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.841710+00:00
+COMMAND git worktree list
+STDOUT
+D:/NghienCuuTiemNang/Build-Settlement                           881402f [docs/p7-npc-design]
+C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01 3c956f7 (detached HEAD)
+STDERR
+EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.881836+00:00 SHA256 binding-plan-10b0b8d.md 9a9b96484cc4f3a398c7cea90aeb3c6340abc09b01e0cb62e87213acb8dd9cc4 expected-match; EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.882118+00:00 SHA256 binding-spec-150131e.md b9c9cdd81e018def94c03cbfc186398df5cb8c25c3e2dd663a0602469d86af76 expected-match; EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.901201+00:00 Static JSON/source assertions:46 before-lines,8room-arrays,16furniture rows,27unchanged files verified; EXIT_CODE 0
+
+UTC 2026-11-29T12:48:05.903958+00:00 UTF-8 strict decode/byte round-trip and Vietnamese/—/→ markers verified. Question marks in quoted source optional chaining are intentional; no replacement-character corruption. EXIT_CODE 0
+
+Not run: lint/typecheck/architecture/unit/build/smoke/calibration/perf/browser. This is not a gameplay PASS.
+
+UTC 2026-11-29T12:48:05.903970+00:00
+COMMAND git status --porcelain=v1
+STDOUT
+STDERR
+EXIT_CODE 0

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "held-money",
+    "path": "packages/ui/src/mansion-view.ts",
+    "before": "canSpendMoney(player.purse, piece.priceMoneyMilli)",
+    "mutation": "player.purse.moneyMilli >= piece.priceMoneyMilli",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "renewal-mask",
+    "path": "packages/ui/src/mansion-view.ts",
+    "before": "skill: npcTrainingSkill(npc)",
+    "mutation": "skill: npc.household.training",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "furniture-regen",
+    "path": "packages/ui/src/items-view.ts",
+    "before": "charge.paid ? terms.paid : terms.plain",
+    "mutation": "false ? terms.paid : terms.plain",
+    "detected": true,
+    "exitCode": 1
+  },
+  {
+    "name": "training-post",
+    "path": "packages/ui/src/items-view.ts",
+    "before": "n.postTileId===tileId&&npcCityPostActive(n)",
+    "mutation": "n.postTileId===tileId",
+    "detected": true,
+    "exitCode": 1
+  }
+]

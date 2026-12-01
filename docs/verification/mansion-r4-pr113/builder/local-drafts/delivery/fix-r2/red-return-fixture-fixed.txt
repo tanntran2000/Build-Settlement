@@ -1,0 +1,46 @@
+UTC 2026-11-30T14:25:48.360Z
+HEAD 781cff895bc0b5aa82571a995e1e41963fc372bb
+TREE ec67509af2477b8109bfdc4621877559249e2e76
+COMMAND node node_modules/vitest/vitest.mjs run packages/ui/src/__tests__/mansion-review-r2.test.ts --no-cache
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/mansion-review-r2.test.ts (4 tests | 2 failed) 548ms
+   × R2-1 opening Gold 2000 quotes the post-wage dispatch exactly 119ms
+   × R2-1 opening Gold 2001 quotes the post-wage dispatch exactly 146ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r2.test.ts > R2-1 opening Gold 2000 quotes the post-wage dispatch exactly
+ FAIL  packages/ui/src/__tests__/mansion-review-r2.test.ts > R2-1 opening Gold 2001 quotes the post-wage dispatch exactly
+AssertionError: expected { capacity: 1, reason: null } to strictly equal { capacity: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "capacity": 0,
+-   "reason": "Idle this week: upkeep unpaid.",
++   "capacity": 1,
++   "reason": null,
+  }
+
+ ❯ packages/ui/src/__tests__/mansion-review-r2.test.ts:32:69
+     30|   const s=returnedManager();stock(s).gold=gold;const loaded=portable(s…
+     31|   expect(loaded.npcs[0].postTileId).toBe('spec-2');expect(loaded.npcs[…
+     32|   expect(workshopForecast(loaded.city,loaded.npcs,'spec-2',loaded)).to…
+       |                                                                     ^
+     33|   const result=succeeded(loaded,'END_WEEK',{expectedWeek:loaded.city.w…
+     34|   expect(result.report!.household!.wagesPaidMilli).toBe(wages);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  21:25:49
+   Duration  2.06s (transform 960ms, setup 0ms, import 1.23s, tests 548ms, environment 0ms)
+
+
+EXIT_CODE 1
+UTC_END 2026-11-30T14:25:51.177Z
