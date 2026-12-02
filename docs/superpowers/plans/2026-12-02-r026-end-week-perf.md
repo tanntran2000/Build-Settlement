@@ -108,6 +108,16 @@ Skip this task and record "Task 2 empty" if Step 0.4 listed no site.
 - Exact-head evidence in git under `docs/verification/r026-pr<N>/` before G5 (AGENTS.md §6).
 - AGENTS.md §4: two fix rounds at most; any extra round, re-run or deviation needs the owner's words.
 
+## Corrections
+
+### Correction 1 — command runner (2026-12-02)
+
+Owner (Tân), verbatim: "Dừng, xem lại"; "Duyệt cách A".
+
+- **Cause:** Builder HOLD at Step 0.1. The Builder's PowerShell capture wrapper ran `npm ci` with `$ErrorActionPreference = 'Stop'`; npm's normal stderr warning (`npm warn allow-scripts`, `esbuild@0.25.12` postinstall) ended the shell with exit 1 and npm's own exit code was not recorded. npm reported 190 packages added and 0 vulnerabilities; `npm ls --depth=0` in the worktree later returned exit 0. The same warning appeared in DEPS-02 with exit 0.
+- **Rule from now on:** the Builder runs every shell command of this WP (setup, tests, gates, smoke, perf, git) through a Node runner built on `child_process.spawnSync` that records the command, its full stdout and stderr, the real exit code and UTC times, following `C:/Users/Admin/.t3/local-drafts/deps-02/run-builder.cjs`. A non-zero exit code is a failure; text on stderr alone is not. No PowerShell wrapper with `$ErrorActionPreference = 'Stop'` around a native command.
+- **Release:** one re-run of `npm ci` through that runner, then Step 0.1 onward as written. The first attempt's evidence stays in `delivery/step0/`.
+
 ## Risks
 
 - On this machine the `main` warm median is already about 45 ms, so D7(a) may pass on `main` too; the real gate is D7(b). If the gain is inside the noise band, the work HOLDs for the owner (no threshold change).
