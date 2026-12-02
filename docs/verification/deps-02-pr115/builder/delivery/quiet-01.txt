@@ -1,0 +1,46 @@
+HEAD: a0b8f2729b27fc4df44a9fb9a1c576f60056b07b
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Base: 78b663228a977c623943fb7466db5d30ac4ba6a3
+Phase: quiet-01
+UTC start: 2026-12-02T09:35:28.779Z
+
+
+UTC start: 2026-12-02T09:35:28.787Z
+Command: powershell.exe -NoProfile -File C:\Users\Admin\.t3\local-drafts\deps-02\delivery\quiet-machine.ps1
+{
+    "method":  "Win32_PerfFormattedData_PerfOS_Processor _Total PercentProcessorTime, five samples at one-second intervals",
+    "samples":  [
+                    {
+                        "utc":  "2026-12-02T09:35:33.3515748Z",
+                        "percent":  2
+                    },
+                    {
+                        "utc":  "2026-12-02T09:35:34.6561874Z",
+                        "percent":  0
+                    },
+                    {
+                        "utc":  "2026-12-02T09:35:35.9318944Z",
+                        "percent":  2
+                    },
+                    {
+                        "utc":  "2026-12-02T09:35:37.2071287Z",
+                        "percent":  0
+                    },
+                    {
+                        "utc":  "2026-12-02T09:35:38.4969992Z",
+                        "percent":  3
+                    }
+                ],
+    "listeners":  [
+
+                  ]
+}
+
+Exit code: 0
+UTC end: 2026-12-02T09:35:38.718Z
+PASS: Five raw CPU samples
+PASS: Valid CPU samples
+Quiet machine: true; mean=1.4%; max=3%; ports 4173/4174 free=true
+
+Phase completed: quiet-01
+UTC end: 2026-12-02T09:35:38.721Z

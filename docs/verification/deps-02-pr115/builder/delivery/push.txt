@@ -1,0 +1,93 @@
+HEAD: a0b8f2729b27fc4df44a9fb9a1c576f60056b07b
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Base: 78b663228a977c623943fb7466db5d30ac4ba6a3
+Phase: push
+UTC start: 2026-12-02T10:21:42.205Z
+
+PASS: Full smoke: 469 successful test rows; 469 passed (41.1m); exit 0; no retries, skips or failures
+PASS: Gates 1-7 all completed with exit 0
+PASS: Exact branch/HEAD; clean worktree before regular push
+
+UTC start: 2026-12-02T10:21:42.390Z
+Command: git diff origin/main HEAD
+diff --git a/package-lock.json b/package-lock.json
+index 7e88b3a7..e5f06853 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -240,9 +240,9 @@
+       }
+     },
+     "node_modules/@isaacs/nonrecursive-glob-match": {
+-      "version": "1.0.3",
+-      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.0.3.tgz",
+-      "integrity": "sha512-SI7kyKHq4XXDRozw+r9GlRZkia1ZkFrpLW98r2IC2Bpr8YkFGE3fvjzmxCG0x78A++69HmDNrDvSMYBZmHGpKA==",
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.0.tgz",
++      "integrity": "sha512-GPm/Dbvk5RLmhRnxXIa7nTpK0xtl4E0wj0MslsuNiJ1FIROU+2+9lgUC/dgF7Ey4QCWhfEsgxilMRMCdHPfDfw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0"
+     },
+@@ -2449,17 +2449,17 @@
+       }
+     },
+     "node_modules/minimatch": {
+-      "version": "11.0.3",
+-      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.3.tgz",
+-      "integrity": "sha512-iny/40PEGkNJQ5/Pv6z3nm6FbRAby32GeZRjCUJk2WnNDbgPSTcdI+DDvLqsgBdD4cD5sMtMheqPPnehCCa8Nw==",
++      "version": "11.0.10",
++      "resolved": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.10.tgz",
++      "integrity": "sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==",
+       "dev": true,
+       "license": "BlueOak-1.0.0",
+       "dependencies": {
+-        "@isaacs/nonrecursive-glob-match": "^1.0.3",
++        "@isaacs/nonrecursive-glob-match": "^1.1.0",
+         "brace-expansion": "^5.0.12"
+       },
+       "engines": {
+-        "node": "18 || 20 || >=22"
++        "node": "20 || >=22"
+       },
+       "funding": {
+         "url": "https://github.com/sponsors/isaacs"
+diff --git a/package.json b/package.json
+index de3ed121..f66e466f 100644
+--- a/package.json
++++ b/package.json
+@@ -36,6 +36,6 @@
+     "yaml": "^2.4.2"
+   },
+   "overrides": {
+-    "minimatch": "11.0.3"
++    "minimatch": "11.0.10"
+   }
+ }
+
+Exit code: 0
+UTC end: 2026-12-02T10:21:42.466Z
+PASS: Pre-push diff reviewed: only authorized versions/URLs/integrities/node engine; no secrets
+
+UTC start: 2026-12-02T10:21:42.469Z
+Command: git push -u origin chore/deps-02-minimatch
+branch 'chore/deps-02-minimatch' set up to track 'origin/chore/deps-02-minimatch'.
+remote: 
+remote: Create a pull request for 'chore/deps-02-minimatch' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/chore/deps-02-minimatch        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        chore/deps-02-minimatch -> chore/deps-02-minimatch
+
+Exit code: 0
+UTC end: 2026-12-02T10:21:45.834Z
+
+UTC start: 2026-12-02T10:21:45.835Z
+Command: git ls-remote --heads origin chore/deps-02-minimatch
+a0b8f2729b27fc4df44a9fb9a1c576f60056b07b	refs/heads/chore/deps-02-minimatch
+
+Exit code: 0
+UTC end: 2026-12-02T10:21:46.601Z
+PASS: Remote branch equals tested head
+PASS: Original feat/mansion-furniture branch unchanged
+
+Phase completed: push
+UTC end: 2026-12-02T10:21:46.659Z
