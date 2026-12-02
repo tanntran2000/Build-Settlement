@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** draft for G1. Owner (Tân), verbatim, 2026-12-02: "R-026 tối ưu perf"; "Trung vị dưới 50 ms"; "Duyệt cách A"; "Duyệt thiết kế".
+**Status:** approved by the owner (G1), 2026-12-02. Owner (Tân), verbatim: "R-026 tối ưu perf"; "Trung vị dưới 50 ms"; "Duyệt cách A"; "Duyệt thiết kế"; "Duyệt G1".
 
 **Goal:** Remove repeated full-session checks and repeated copies inside one Character Life command so End Week at 100 NPCs gains clear headroom under the 50 ms median budget, with byte-identical results and no weaker check.
 
