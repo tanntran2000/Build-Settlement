@@ -1,0 +1,431 @@
+{
+  "utc": "2026-12-01T03:57:06.018332+00:00",
+  "stage": "HOLD-infrastructure-before-full-smoke",
+  "head": "4f0c3935e365ab8d3f4ab607bb9719e170807fc7",
+  "tree": "70adfdb9233a7a4ea8381561082d9aed982a8306",
+  "parent": "0163ec5840a641beeeb32b4529195204845ef83f",
+  "subject": "test(mansion): wait for the local save before reload",
+  "branch": "feat/mansion-furniture",
+  "clean": true,
+  "prUrl": "https://github.com/tanntran2000/Build-Settlement/pull/113",
+  "singleSpec": {
+    "passed": 10,
+    "total": 10,
+    "exit": 0,
+    "widths": [
+      1280,
+      1600
+    ]
+  },
+  "gates": {
+    "gate-1-diff": {
+      "exit": 0,
+      "sha256": "18ab64d0b89f7310e236bf6296f4e273b1c7cca0c70c1ccca97a655d2abc539f"
+    },
+    "gate-2-lint": {
+      "exit": 0,
+      "sha256": "e6aebf3f9739cf4184a25381ff3ab0c4a0d0fa097c8ae45341501254ddc1c1a2"
+    },
+    "gate-3-typecheck": {
+      "exit": 0,
+      "sha256": "deb1175cfa7fd040b31c605263fb4de1663bfd1fbf1304cfc3ba72c8a388fd1b"
+    },
+    "gate-4-architecture": {
+      "exit": 0,
+      "sha256": "ea83fb3ff3ff49be0499e2148360668d56c8e3fb2d9a75c009c747d4389d94d1"
+    },
+    "gate-5-architecture-tests": {
+      "exit": 0,
+      "sha256": "65242b9f3b1e4c7f7ad27c277a9dc01db9260322e89a515efca9905571a53ab2"
+    },
+    "gate-6-unit": {
+      "exit": 0,
+      "sha256": "e9c16d23303e8409fa16b39fc620ede9050c1d22f5f93104461ca812f874444d"
+    },
+    "gate-7-build": {
+      "exit": 0,
+      "sha256": "a5a20435895499264b92d6107bf25c0f155b0477d4c3ccc6032f83e78e5973d4"
+    }
+  },
+  "unit": {
+    "passed": 3701,
+    "total": 3701,
+    "files": 177,
+    "exit": 0
+  },
+  "smoke": "not-started-no-quiet-window",
+  "quietSmokeWindows": [
+    {
+      "stage": "smoke",
+      "attempt": 1,
+      "utc": "2026-12-01T03:53:55.6669238Z",
+      "cpuPercent": [
+        42.068470746325836,
+        33.8233152857339,
+        42.37785678340992,
+        36.177555361020595,
+        20.087121062017044
+      ],
+      "mean": 34.90686384770146,
+      "max": 42.37785678340992,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 2,
+      "utc": "2026-12-01T03:54:05.7553077Z",
+      "cpuPercent": [
+        46.48978142546716,
+        34.93661413411713,
+        23.29744274886938,
+        45.908228879224446,
+        30.723757381521445
+      ],
+      "mean": 36.27116491383991,
+      "max": 46.48978142546716,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 3,
+      "utc": "2026-12-01T03:54:15.8245151Z",
+      "cpuPercent": [
+        54.661708166724,
+        51.09982681007029,
+        25.51870493513929,
+        32.5713333909386,
+        19.20220602825744
+      ],
+      "mean": 36.61075586622592,
+      "max": 54.661708166724,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 4,
+      "utc": "2026-12-01T03:54:25.9150911Z",
+      "cpuPercent": [
+        49.92149927929203,
+        46.512031264309975,
+        46.68543232777994,
+        64.01897840572603,
+        64.12462095739602
+      ],
+      "mean": 54.2525124469008,
+      "max": 64.12462095739602,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 5,
+      "utc": "2026-12-01T03:54:35.9592029Z",
+      "cpuPercent": [
+        56.19485332780702,
+        66.82419947971161,
+        63.11441143440006,
+        68.28798421528352,
+        80.19799352539145
+      ],
+      "mean": 66.92388839651872,
+      "max": 80.19799352539145,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 6,
+      "utc": "2026-12-01T03:54:46.0127830Z",
+      "cpuPercent": [
+        29.95233005718887,
+        39.099857928436336,
+        35.07999233127772,
+        40.42389614176114,
+        62.624337875190015
+      ],
+      "mean": 41.43608286677082,
+      "max": 62.624337875190015,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 7,
+      "utc": "2026-12-01T03:54:56.0707794Z",
+      "cpuPercent": [
+        72.39142570790452,
+        53.91521197996413,
+        39.44781173955767,
+        38.45499386027019,
+        43.75675539609993
+      ],
+      "mean": 49.59323973675929,
+      "max": 72.39142570790452,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 8,
+      "utc": "2026-12-01T03:55:06.1363934Z",
+      "cpuPercent": [
+        38.817529392291675,
+        61.94565663319326,
+        67.27170336159129,
+        60.06732535024635,
+        40.936733062548846
+      ],
+      "mean": 53.80778955997429,
+      "max": 67.27170336159129,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 9,
+      "utc": "2026-12-01T03:55:16.2023769Z",
+      "cpuPercent": [
+        22.248827636722634,
+        27.72901407776255,
+        25.516945811598113,
+        36.704358346453546,
+        39.690201632443035
+      ],
+      "mean": 30.377869500995974,
+      "max": 39.690201632443035,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 10,
+      "utc": "2026-12-01T03:55:26.2767963Z",
+      "cpuPercent": [
+        32.909493799068365,
+        26.245202092395825,
+        21.366232355397162,
+        30.43454452944083,
+        46.4175984586329
+      ],
+      "mean": 31.474614246987016,
+      "max": 46.4175984586329,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 11,
+      "utc": "2026-12-01T03:55:36.3292115Z",
+      "cpuPercent": [
+        45.65373476478539,
+        29.40021006795358,
+        51.44991363207004,
+        50.41256252108086,
+        55.626320934362084
+      ],
+      "mean": 46.50854838405039,
+      "max": 55.626320934362084,
+      "operationalQuietWindow": false
+    },
+    {
+      "stage": "smoke",
+      "attempt": 12,
+      "utc": "2026-12-01T03:55:46.3990581Z",
+      "cpuPercent": [
+        62.00516645372191,
+        56.90610880286548,
+        41.180137335814734,
+        42.64634287174206,
+        50.43876069543934
+      ],
+      "mean": 50.635303231916716,
+      "max": 62.00516645372191,
+      "operationalQuietWindow": false
+    }
+  ],
+  "bundle": {
+    "utc": "2026-12-01T03:53:33.244Z",
+    "node": "v24.19.0",
+    "zlib": "1.3.2.1-motley-3246f1b",
+    "method": "node:zlib gzipSync default options; JS+CSS, no font/html; same installed build tools for both sources",
+    "base": {
+      "sha": "3c956f790bfd2e16ddfb5e8cf8cfba616b5cdaa9",
+      "tree": "2809ad0ecab5d01de194ce1ee618cc97c5558f07",
+      "files": [
+        {
+          "name": "index-BxVer2z7.css",
+          "bytes": 42011,
+          "gzipBytes": 8365,
+          "sha256": "476f76d72217333d51c78cf1c5db768c58eade1f0f065951dd7c62c566d639bd"
+        },
+        {
+          "name": "index-BzTowmXx.js",
+          "bytes": 596902,
+          "gzipBytes": 190067,
+          "sha256": "3d1e347ab8bb91fcd4367451b7cad380ff70645b344ba10e41ea6214069512ac"
+        }
+      ],
+      "jsGzipBytes": 190067,
+      "cssGzipBytes": 8365,
+      "totalGzipBytes": 198432
+    },
+    "head": {
+      "sha": "4f0c3935e365ab8d3f4ab607bb9719e170807fc7",
+      "tree": "70adfdb9233a7a4ea8381561082d9aed982a8306",
+      "files": [
+        {
+          "name": "index-1YXLVYWb.js",
+          "bytes": 618594,
+          "gzipBytes": 197294,
+          "sha256": "a5596c499eeb9b9a610f913870362a52c63daa26e339cf43628492afb341712a"
+        },
+        {
+          "name": "index-CTXB5WU3.css",
+          "bytes": 43102,
+          "gzipBytes": 8513,
+          "sha256": "c4ef33f428235c4ef5b25c079a313c03e125c00e0deae0bd468f43060869071b"
+        }
+      ],
+      "jsGzipBytes": 197294,
+      "cssGzipBytes": 8513,
+      "totalGzipBytes": 205807
+    },
+    "deltaGzipBytes": 7375,
+    "budgetBytes": 200000,
+    "disposition": "Above budget; accepted for R4 only by correction25. Budget unchanged. R-033 remains open."
+  },
+  "bundleAttribution": {
+    "oldHead": "0163ec5840a641beeeb32b4529195204845ef83f",
+    "head": "4f0c3935e365ab8d3f4ab607bb9719e170807fc7",
+    "oldEmbeddedSha": "0163ec5",
+    "newEmbeddedSha": "4f0c3935",
+    "occurrences": 1,
+    "normalizedSha256": "795371421ac46d386a3683ec21460178d988d228179494b446595e5566dbec0d",
+    "priorJsSha256": "795371421ac46d386a3683ec21460178d988d228179494b446595e5566dbec0d",
+    "normalizedBytesEqualPriorHash": true,
+    "oldJs": {
+      "name": "index-F3U4L1n2.js",
+      "bytes": 618593,
+      "gzipBytes": 197292,
+      "sha256": "795371421ac46d386a3683ec21460178d988d228179494b446595e5566dbec0d"
+    },
+    "newJs": {
+      "name": "index-1YXLVYWb.js",
+      "bytes": 618594,
+      "gzipBytes": 197294,
+      "sha256": "a5596c499eeb9b9a610f913870362a52c63daa26e339cf43628492afb341712a"
+    },
+    "cssIdentical": true,
+    "jsRawByteDelta": 1,
+    "jsGzipByteDelta": 2,
+    "source": "packages/ui/vite.config.ts __BUILD_SHA__ from git rev-parse --short HEAD",
+    "method": "Read-only normalization of current JS build-SHA literal to the old 7-character literal, then compare against retained prior SHA-256; no build, perf or test rerun."
+  },
+  "frozenPins": [
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-5-weeks.json",
+      "sha256": "cff71067c373f1629747110e9d62ca3d9c918f588977a486c7e46140acee4e55"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-death.json",
+      "sha256": "71e08b2fb544240d55340526d978ae7bce8902f25e7738352536d90bf1766d50"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json",
+      "sha256": "d563e8b5473b90be9b51b91e27812603d2d982e651c46b66a773c9b429e0e76d"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-robbery.json",
+      "sha256": "d0c8ae045635e93df86bee6d8dfdb68656f532972a43ecfd98b637db84401118"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json",
+      "sha256": "153aa449c52599a4341bc4ad518e097b139c26607b55b775c80cd62e8b6f93e0"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-demand-card.json",
+      "sha256": "46aecac82e637192df65dd2596044e7ae0cc57835ffc6910877769da6641c62d"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json",
+      "sha256": "7c5f2936e2fe3ae664620e8b19879a973dc53625e416c94cc1966ac7d20f806c"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-new-game.json",
+      "sha256": "b680de258594f395620d700c2f8d1a67c7ce680efbd7a367001f1067f1b413dc"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/life-rebellion-last-week.json",
+      "sha256": "9ab00825aef3f8496eb5c9e56eb87b1c5a24898e9b01a7ff9d0993ccfc794a21"
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v15/new-game.json",
+      "sha256": "07ff7dc737f6fbaf482b556833a564850cbf2653b3b5f9638b50668c7b008d3b"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+      "sha256": "2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1"
+    },
+    {
+      "path": "packages/core/src/world/__tests__/npc-generator.test.ts",
+      "sha256": "0dac199dcc120a9bad2f58cebba2708a75c18e081d5de38f23f5dbe28e1309fb"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/craft-week.test.ts",
+      "sha256": "ad3b42077a6c6bdcea2e77d4d1b800687e1f58b5792500a5f10db4d6b21bcd97"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/items-week.test.ts",
+      "sha256": "bd11df09c324018d31609afaf3138405ac68c810eee442016adec0ea0f3ec75b"
+    },
+    {
+      "path": "packages/core/src/mansion/__tests__/needs.test.ts",
+      "sha256": "c16dd3cafb2a7623e11c4f8288a1e4abf544838d0e26071f1ec55a93e85c5a53"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/catalog-golden.test.ts",
+      "sha256": "3d9f3ddf7afe0d5993a18021f98a7ab8dc4143f7fcfd6f264f985e28a663547f"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts",
+      "sha256": "3d9f4a5987770afe1a8deefdc963b0b5ebe5203fe11edc6a1b0d1e5d06754d2e"
+    },
+    {
+      "path": "packages/ui/src/report-letters.ts",
+      "sha256": "423cb45daca805ee4438a55cc67a03811fcb779727579fecc16bd79a55d0c3bb"
+    },
+    {
+      "path": "packages/ui/src/__tests__/mansion-needs-view.test.ts",
+      "sha256": "4b3383f79415f151e6d0c7eb16c1b8f2a9b4415256be7f203ac79de84bbe9e76"
+    },
+    {
+      "path": "tests/e2e/mansion-roles.spec.ts",
+      "sha256": "c03c2fcf6239912935e1cae0cce166db04c0852d2ea970cabe197040f5058698"
+    },
+    {
+      "path": "tests/e2e/mansion-needs.spec.ts",
+      "sha256": "77f85c4bdf086236b6b91f4150cbe7723470c4f02f031a9cbee0fc4372153d07"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/difficulty-week.test.ts",
+      "sha256": "3090d0fb7029d187afab559c37b332a33cca72c54ee8b0e7dd82448553032b87"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/mansion-intimate-roles.test.ts",
+      "sha256": "7e3a067007ff2cff6f28fc61d87a554021f5499bae760ad86c0798f5e077ceb0"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/item-effects.test.ts",
+      "sha256": "1c09cbf2f8a4f80c0528613d8a3bdb45fbfd36c3a868ecfea18b03593fdaecd9"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/world-npc.test.ts",
+      "sha256": "e3b32f152a9ed07e267b8dc633924c5306357119d1bc562b28c7311043bbd89e"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/society-life.test.ts",
+      "sha256": "ddfa898a7c27c4df9fe215ffd5a8fb0f77caa5750f7512921d305b4c8e29ee6c"
+    },
+    {
+      "path": "packages/simulation/src/__tests__/society-plots.test.ts",
+      "sha256": "553bd64d087eaef90e5f40411cdf01c45a60ae98aaea3e7747d19fb8e93e6791"
+    }
+  ],
+  "perfRerun": false,
+  "pushed": false,
+  "prEdited": false,
+  "merged": false
+}

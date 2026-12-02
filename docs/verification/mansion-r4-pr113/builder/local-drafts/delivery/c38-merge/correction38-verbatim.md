@@ -1,0 +1,7 @@
+### Correction 38 (R4 PR #113 required CI npm audit failure, 2026-12-01)
+
+Owner (Tân), verbatim: "Chạy lại khi máy rảnh", then "Mở PR deps riêng". The Builder re-ran correction 37 at the same head `4f0c393` on a quiet machine (gates 1–7 exit 0, `CI=1` smoke 469/469) and pushed. Required `quality-gate` run 46601272396 then failed only at "Verify dependencies (npm audit)", before any test: GHSA-ghv9-86vm-4v8m (cross-spawn, critical, `>=7.0.0 <7.1.0`, published 2026-12-01T02:58Z) matches `cross-spawn` 7.0.6, a dev-only dependency of `eslint`. `main` has the same lockfile, so every PR is blocked.
+
+1. A separate work package, DEPS-01 (`docs/superpowers/plans/2026-12-01-deps-01-cross-spawn.md` on `docs/deps-01`), lands the lockfile-only fix on `main` first. PR #113 carries no dependency change of its own.
+2. After DEPS-01 is merged, the Builder merges `origin/main` into `feat/mansion-furniture` (merge commit, regular push, no force; `main` protection requires an up-to-date branch and does not require linear history). Any merge conflict, or any change from `main` other than the DEPS-01 lockfile delta, is a HOLD.
+3. Then Claude Tester gates 1–7 and the full `CI=1` smoke at the new head, Astra round 5 limited to the correction 37 line and the merge of `main`, the evidence refresh, and G5 once required CI is green. Any setup, gate, smoke, CI or review failure is a HOLD for the owner; no further attempt.

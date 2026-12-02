@@ -1,0 +1,61 @@
+UTC 2026-12-01T14:12:53.975353+00:00
+COMMAND git ls-files --unmerged
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.009973+00:00
+COMMAND git diff --name-only 4f0c3935e365ab8d3f4ab607bb9719e170807fc7 HEAD
+package-lock.json
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.049266+00:00
+COMMAND git diff --numstat 4f0c3935e365ab8d3f4ab607bb9719e170807fc7 HEAD
+3	3	package-lock.json
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.089609+00:00
+COMMAND git diff --no-ext-diff --unified=0 4f0c3935e365ab8d3f4ab607bb9719e170807fc7 HEAD -- package-lock.json
+diff --git a/package-lock.json b/package-lock.json
+index a15436be..7e88b3a7 100644
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -1493,3 +1493,3 @@
+-      "version": "7.0.6",
+-      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.0.6.tgz",
+-      "integrity": "sha512-uV2QOWP2nWzsy2aMp8aRibhi9dlzF5Hgh5SHaB9OiTGEyDTiJJyx0uy51QXdyWbtAHNua4XJzUKca3OzKUd3vA==",
++      "version": "7.1.2",
++      "resolved": "https://registry.npmjs.org/cross-spawn/-/cross-spawn-7.1.2.tgz",
++      "integrity": "sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==",
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.141737+00:00
+COMMAND git rev-parse HEAD^{tree}
+de2ba9e372320c0ace3f4b0b37d728f896da747a
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.176402+00:00
+COMMAND git show -s --format=%P HEAD
+4f0c3935e365ab8d3f4ab607bb9719e170807fc7 27ea1c99f37add27c1a33168bcf88e32891a7091
+
+EXIT_CODE 0
+COMMAND git cat-file blob HEAD:package-lock.json
+RAW_OUTPUT lockfile-committed.json
+BYTES 137235
+SHA256 24740ab485b6a351edc1e733ddc90dcfdecf54e5224fd8f223e8aa52de350b15
+CR_BYTES 0
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.256012+00:00
+COMMAND git rev-parse HEAD
+11f68138d4a0985565c35b30d129e5c272d455c7
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.289079+00:00
+COMMAND git show -s --format=%s HEAD
+Merge main (DEPS-01 cross-spawn update) into feat/mansion-furniture
+
+EXIT_CODE 0
+UTC 2026-12-01T14:12:54.326586+00:00
+COMMAND git status --porcelain
+
+EXIT_CODE 0
+ALL_STEP_3_CHECKS PASS
+UTC_END 2026-12-01T14:12:54.382759+00:00

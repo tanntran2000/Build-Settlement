@@ -1,0 +1,5 @@
+Evidence-only console display note
+UTC: 2026-12-01T14:16Z
+All remote verification commands and assertions succeeded, and remote-verification.json was saved. A subsequent print of correction38-verbatim.md reached Python stdout's CP1252 encoder and failed on U+1EA1:
+UnicodeEncodeError: charmap codec cannot encode character U+1EA1: character maps to undefined
+This affected console rendering only. The source UTF-8 file was unchanged. An ASCII-escaped JSON display succeeded. No setup, merge, check, audit or push command failed or was rerun.

@@ -1,0 +1,43 @@
+from pathlib import Path
+import datetime as dt
+import hashlib
+import json
+import subprocess
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+f=Path(__file__).parent
+p=f.parent
+r=Path('C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01')
+git=lambda *a:subprocess.check_output(['git',*a],cwd=r,text=True,encoding='utf-8').strip()
+c=json.loads((p/'checkpoint.json').read_text(encoding='utf-8'))
+assert git('rev-parse','HEAD')==c['head'] and git('rev-parse','HEAD^{tree}')==c['tree']
+assert git('status','--porcelain')=='' and git('log','-1','--format=%s')==c['subject']
+assert json.loads((f/'status.json').read_text(encoding='utf-8-sig'))['stage']=='all-gates-and-smoke-passed'
+assert 'keep-awake released' in (f/'keep-awake-r4-output.txt').read_text(encoding='utf-8-sig')
+for x in json.loads((p/'ci-artifact-inventory.json').read_text(encoding='utf-8')):
+    assert hashlib.sha256((p/x['copy']).read_bytes()).hexdigest()==x['sha256']
+plan=p.parent.parent/'binding-plan-7ac90cf.md'
+assert hashlib.sha256(plan.read_bytes()).hexdigest()=='ce63b7ce882b3160d52f220f4f12b8385ff2d41cc3cf47909cea327c99956d48'
+for file in [p/'README.md',f/'README.md']:
+    text=file.read_text(encoding='utf-8')
+    for quote in ['Tân','Tải artifact trước','Duyệt sửa 1 dòng','Chạy lại khi máy rảnh']:assert quote in text,(file,quote)
+extensions={'.md','.txt','.json','.py','.mjs','.ts','.svelte','.patch','.ps1','.ndjson','.html','.css','.js'}
+checked=[]
+for file in sorted(p.rglob('*')):
+    if file.is_file() and file.name!='SHA256SUMS.txt' and file.suffix.lower() in extensions:
+        text=file.read_bytes().decode('utf-8-sig',errors='strict');assert '\ufffd' not in text and '\x00' not in text,file
+        checked.append(file.relative_to(p).as_posix())
+(f/'utf8-audit.json').write_text(json.dumps(dict(utc=dt.datetime.now(dt.timezone.utc).isoformat(),head=c['head'],tree=c['tree'],result='PASS',method='Strict UTF-8; optional BOM; no replacement character or NUL; exact owner quotes verified',checked=checked),ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
+results={}
+for folder in [f,p]:
+    manifest=folder/'SHA256SUMS.txt'
+    files=sorted((x for x in folder.rglob('*') if x.is_file() and x!=manifest),key=lambda x:x.relative_to(folder).as_posix())
+    data=''.join(hashlib.sha256(x.read_bytes()).hexdigest()+'  '+x.relative_to(folder).as_posix()+'\n' for x in files).encode('utf-8')
+    assert b'\r' not in data;manifest.write_bytes(data)
+    for line in data.decode('utf-8').splitlines():
+        h,n=line.split('  ',1);assert hashlib.sha256((folder/n).read_bytes()).hexdigest()==h,n
+    assert len(files)==len(data.decode('utf-8').splitlines())
+    results[folder.name]=dict(entries=len(files),sha256=hashlib.sha256(data).hexdigest(),lineEndings='LF')
+assert '  rerun/SHA256SUMS.txt\n' in (p/'SHA256SUMS.txt').read_text(encoding='utf-8')
+print(json.dumps(dict(head=c['head'],tree=c['tree'],manifests=results,textFiles=len(checked)),indent=2))
