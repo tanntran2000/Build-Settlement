@@ -1,10 +1,13 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { MANSION_CATALOG, type MansionRoomTypeId, type TileTrialState, type WorldNpc } from '@haven/core';
-  import { mansionRoomChoices, mansionView } from './mansion-view.js';
+  import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type CharacterLifeSessionState, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { mansionRoomChoices, mansionTrainingView, mansionView } from './mansion-view.js';
+  import FurnishPanel from './FurnishPanel.svelte';
 
+  export let session: CharacterLifeSessionState | undefined = undefined;
   export let city: TileTrialState;
   export let npcs: WorldNpc[];
+  export let player: PlayerCharacter;
   export let locked: boolean;
   export let managementError: { action: string; message: string } | null;
   export let oncommand: (type: string, fields: Record<string, unknown>) => boolean;
@@ -12,9 +15,13 @@
   let heading: HTMLHeadingElement;
   let buildType: MansionRoomTypeId = MANSION_CATALOG.defaultBuildType;
   let assignments: Record<string, string> = {};
+  let openRoomId: string | null = null;
+  let skills: Record<string, SkillKey | null> = {};
 
-  $: model = mansionView(city, npcs);
+  $: model = mansionView(city, npcs, session);
   $: build = model.builds.find(option => option.id === buildType)!;
+  $: training = mansionTrainingView(city, npcs, player, locked);
+  $: yard = trainingYard(city);
 
   async function moveNpc(npcId: string, roomId: string) {
     if (!oncommand('MOVE_TO_ROOM', { npcId, roomId })) return;
@@ -57,7 +64,7 @@
       onclick={() => oncommand('BUILD_ROOM', { typeId: build.id })}>Build room</button>
   </div>
 
-  {#if managementError && ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM'].includes(managementError.action)}
+  {#if managementError && ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE', 'SET_TRAINING'].includes(managementError.action)}
     <p class="room-error" role="alert">{managementError.message}</p>
   {/if}
 
@@ -65,6 +72,8 @@
     <article class="room">
       <h4>{room.name} · Level {room.level}</h4>
       <p>Beds used: {room.residents.length} / {room.beds}</p>
+      <p>Furniture slots: {furnitureSlotsUsed(room)} / {MANSION_CATALOG.roomTypes[room.typeId].furnitureSlots[room.level - 1]}</p>
+      <p>Placed: {room.furniture.map(id => MANSION_CATALOG.furniture[id].name).join(', ') || 'None'}</p>
       {#if room.residents.length}
         <ul>
           {#each room.residents as resident (resident.character.id)}
@@ -97,6 +106,32 @@
       <button type="button" disabled={!!room.upgradeReason} aria-label={'Upgrade ' + room.name}
         aria-describedby={room.upgradeReason ? 'mansion-upgrade-' + room.id : undefined}
         onclick={() => oncommand('UPGRADE_ROOM', { roomId: room.id })}>Upgrade</button>
+      <button type="button" aria-label={'Furnish ' + room.name} aria-expanded={openRoomId === room.id}
+        onclick={() => { openRoomId = openRoomId === room.id ? null : room.id; }}>Furnish</button>
+      {#if room.id === yard?.id}
+        <section aria-label="Training Yard trainees">
+          <h5>Trainees · {training.used} / {training.limit}</h5>
+          {#each [...training.candidates].reverse() as trainee (trainee.id)}
+            {@const chosen = Object.hasOwn(skills, trainee.id) ? skills[trainee.id] : trainee.skill}
+            {@const option = trainee.options.find(row => row.skill === chosen)!}
+            <div class="trainee">
+              <strong>{trainee.name}</strong>
+              <p>{trainee.tenure}</p>
+              <label for={'training-' + trainee.id}>Training skill for {trainee.name}</label>
+              <select id={'training-' + trainee.id} value={chosen ?? ''} disabled={locked}
+                aria-describedby={option.reason ? 'training-reason-' + trainee.id : undefined}
+                onchange={event => { const value = event.currentTarget.value; skills = { ...skills, [trainee.id]: isSkillKey(value) ? value : null }; }}>
+                {#each trainee.options as choice}<option value={choice.skill ?? ''} disabled={!!choice.reason}>{choice.name}{choice.reason ? ' · ' + choice.reason : ''}</option>{/each}
+              </select>
+              {#if option.reason}<p id={'training-reason-' + trainee.id} class="reason">{option.reason}</p>{/if}
+              <button type="button" aria-label={'Set training for ' + trainee.name} disabled={!!option.reason}
+                aria-describedby={option.reason ? 'training-reason-' + trainee.id : undefined}
+                onclick={() => oncommand('SET_TRAINING', { npcId: trainee.id, skill: chosen })}>Set training</button>
+            </div>
+          {/each}
+        </section>
+      {/if}
+      {#if openRoomId === room.id}<FurnishPanel {city} {npcs} {player} roomId={room.id} {locked} {oncommand} />{/if}
       {#if room.reportAccess}<button type="button" onclick={onopenreports}>Open Report</button>{/if}
     </article>
   {/each}
@@ -118,6 +153,7 @@
   label { display: block; margin-block: .45rem; }
   ul { padding-inline-start: 1.2rem; }
   li + li { margin-top: .8rem; }
+  .trainee { padding-block: .5rem; border-top: 1px solid var(--life-control-border); }
   select, button { font: inherit; color: var(--text-main); border: 1px solid var(--life-control-border); border-radius: 8px; padding: .5rem; max-width: 100%; }
   select { background: var(--bg-tertiary); }
   button { margin: .25rem .3rem .15rem 0; background: transparent; cursor: pointer; }

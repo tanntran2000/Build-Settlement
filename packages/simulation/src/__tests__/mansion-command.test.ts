@@ -76,6 +76,8 @@ it('requires a room on Mansion entry, clears the post, and clears the household 
   const inMansion = success(state, 'MOVE_NPC_HOME', { ...fields, roomId: 'room-3' });
   expect(inMansion.npcs[0].postTileId).toBeNull();
   expect(inMansion.npcs[0].household).toEqual({ ...state.npcs[0].household, home: 'estate-1', room: 'room-3' });
+  inMansion.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = 2;
+  addRoom(inMansion, 'training-yard');
   inMansion.npcs[0].household.role = 'maid';
   inMansion.npcs[0].household.training = 'management';
   const exit = success(inMansion, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-2' });

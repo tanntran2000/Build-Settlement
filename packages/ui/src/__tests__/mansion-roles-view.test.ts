@@ -69,9 +69,9 @@ it('itemizes both upgraded rooms in the Homes upkeep breakdown', () => {
   throne.level = 3;
   expect(view.mansionView(city, npcs).summary?.upkeep).toStrictEqual([
     { label: 'Mansion building', value: '6 Gold' },
-    { label: 'Master Suite · Level 2 (room-1)', value: '0.1 Gold' },
-    { label: 'Throne Room · Level 3 (room-2)', value: '0.2 Gold' },
-    { label: 'Total due', value: '6.3 Gold' },
+    { label: 'Master Suite · Level 2 (room-1)', value: '0.2 Gold' },
+    { label: 'Throne Room · Level 3 (room-2)', value: '0.4 Gold' },
+    { label: 'Total due', value: '6.6 Gold' },
   ]);
 });
 

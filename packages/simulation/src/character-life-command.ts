@@ -38,7 +38,8 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executePurseCommand(session, type as PurseCommandType, raw);
   }
-  if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType)) {
+  if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType) &&
+      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
     if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeMansionCommand(session, type as MansionCommandType, raw);
   }
@@ -105,7 +106,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         next.city.society!.crisis.stage='fallen';next.city.society!.crisis.fallCause='wounds';next.city.society!.pendingCard=null;
         report.items.regen=0;
       }else{
-        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += mansion?.terms.plain.playerRegen ?? 0;
+        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });

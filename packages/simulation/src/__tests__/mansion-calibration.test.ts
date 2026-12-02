@@ -52,3 +52,16 @@ it('reports exact Bad failure diagnostics while preserving first-unpaid and lite
   const cell = scoreMansionCalibration(rows).summary.find(row => row.seed === 2028 && row.difficulty === 'easy' && row.style === 'bad')!;
   expect([cell.firstUnpaid, cell.firstZero]).toStrictEqual([19, null]);
 });
+
+it.each([
+  { difficulty: 'normal', milli: 1999, misses: ['2026/normal/good: net-gold'], kind: 'refusal control' },
+  { difficulty: 'normal', milli: 2000, misses: [], kind: 'new lower boundary' },
+  { difficulty: 'normal', milli: 20000, misses: [], kind: 'no upper ceiling' },
+  { difficulty: 'easy', milli: 5999, misses: ['2026/easy/good: net-gold'], kind: 'refusal control' },
+  { difficulty: 'easy', milli: 6000, misses: [], kind: 'new lower boundary' },
+  { difficulty: 'easy', milli: 20000, misses: [], kind: 'no upper ceiling' },
+])('scores correction19 boundaries: $difficulty $milli ($kind)', ({ difficulty, milli, misses }) => {
+  const rows = routedRows();
+  for (const row of rows) if (row.seed === 2026 && row.difficulty === difficulty && row.style === 'good') row.netPer100 = milli;
+  expect(scoreMansionCalibration(rows).misses).toStrictEqual(misses);
+});

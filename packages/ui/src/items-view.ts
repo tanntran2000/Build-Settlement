@@ -1,7 +1,10 @@
+import {payNpcWages} from '../../simulation/src/household-week.js';
+import {buildItemWeekContext} from '@haven/core';
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { CRAFT_TRIAL, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
+import { projectMansionWeek } from './mansion-projection.js';
 
 export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
 const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
@@ -53,7 +56,14 @@ export function healthLine(session:CharacterLifeSessionState):string {
   const operation = hospitals.length ? forecastWorkshopOperation(session.city, session) : undefined;
   const hospital = hospitals.some(t => operation?.byTile[t.id]?.operating);
   const concubines = session.npcs.filter(({ household }) => household.home === MANSION_TILE_ID && mansionResidentRole(household) === 'concubine').length;
-  const regen = characterTotals(session,session.player.character.id).regen! + Number(hospital) + concubines * MANSION_CATALOG.concubineRegen;
+  let regen = characterTotals(session,session.player.character.id).regen! + Number(hospital) + concubines * MANSION_CATALOG.concubineRegen;
+  if (session.city.society!.mansion.rooms.some(room => room.furniture.some(id => MANSION_CATALOG.furniture[id].effects.some(effect => effect.kind === 'playerRegen')))) {
+    const projection = projectMansionWeek(session);
+    if (!projection) return `Health ${session.player.character.health} / 100 \u00b7 Regen unavailable this week`;
+    const { opening, terms, charge, report } = projection;
+    const fatal = report.crimeEvent?.wifeSaved || opening.player.character.health - (report.crimeEvent?.lordHealthLoss ?? 0) <= 0;
+    regen = fatal ? 0 : report.items.regen + (report.crimeEvent?.event?.outcome === 'killed' ? 0 : (charge.paid ? terms.paid : terms.plain).playerRegen);
+  }
   return `Health ${session.player.character.health} / 100 · Regen +${regen}/week`;
 }
 export const ITEM_GOAL_LABELS={calm:'Calm city',authority:'Authority 90+ for 4 weeks',week52:'Week 52',research:'Research complete'} as const;
@@ -102,24 +112,31 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
 }
 
 function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
-  const npc=npcs.find(n=>n.postTileId===tileId),equipped=state.society!.items.equipped;
+  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working),equipped=state.society!.items.equipped;
   const worn=npc?Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]):[];
   return {npc,worn};
 }
 
-export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):{capacity:number;reason:string|null} {
-  const b=state.tiles.find(t=>t.id===tileId)?.building;
-  if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
-  const operation=resolveWorkshopOperation(state,npcs).byTile[tileId];
-  if(!operation.operating){
-    const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
-      operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
-      operation.reason==='herbs'?'Idle this week: not enough Herbs.':
-      b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
-    return {capacity:0,reason};
+export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null}|undefined {
+  try {
+    const opening=session?payNpcWages(session).session:undefined;
+    const city=opening?.city??state,roster=opening?.npcs??npcs;
+    const b=city.tiles.find(t=>t.id===tileId)?.building;
+    if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
+    const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
+    if(!operation.operating){
+      const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
+        operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
+        operation.reason==='herbs'?'Idle this week: not enough Herbs.':
+        b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
+      return {capacity:0,reason};
+    }
+    const {npc,worn}=postedEquipment(city,roster,tileId);
+    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
+    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+  } catch {
+    // Imported checkpoints can exceed safe arithmetic in the weekly projection.
+    return undefined;
   }
-  const {npc,worn}=postedEquipment(state,npcs,tileId);
-  const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
-  return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
 }
-export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number=>workshopForecast(state,npcs,tileId).capacity;
+export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number|undefined=>workshopForecast(state,npcs,tileId)?.capacity;

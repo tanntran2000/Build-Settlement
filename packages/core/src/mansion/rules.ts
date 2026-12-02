@@ -2,7 +2,7 @@ import type { TileTrialState } from '../trial/types.js';
 import type { WorldNpc } from '../world/npc.js';
 import { homeBeds } from '../world/npc-household.js';
 import { MANSION_CATALOG } from './catalog.js';
-import type { MansionFurnitureId, MansionRole, MansionRoom, MansionRoomTypeId, MansionState, PlayerNeeds, RoomLevel } from './types.js';
+import type { MansionFurnitureId, MansionRole, MansionRoom, MansionRoomTypeId, MansionState, PlayerNeeds, RoomLevel, SkillKey } from './types.js';
 
 export const MANSION_TILE_ID = 'estate-1';
 export const MANSION_STAFF_ROLES = ['maid', 'head-maid', 'guard', 'captain', 'accountant'] as const satisfies readonly MansionRole[];
@@ -12,8 +12,53 @@ export function isMansionStaffRole(value: unknown): value is MansionStaffRole {
   return (MANSION_STAFF_ROLES as readonly unknown[]).includes(value);
 }
 
-function roleContractEnded({ contract, notice }: WorldNpc['household']): boolean {
+export function roleContractEnded({ contract, notice }: WorldNpc['household']): boolean {
   return notice === 'renewal' || contract?.weeksLeft === 0;
+}
+
+export function npcTrainingSkill(npc: WorldNpc): SkillKey | null {
+  return roleContractEnded(npc.household) ? null : npc.household.training;
+}
+
+// This transient active-post view keeps the saved post reserved for next week.
+export function npcCityPostActive(npc: WorldNpc): boolean {
+  return npc.postTileId !== null && npcTrainingSkill(npc) === null;
+}
+
+export function trainingYard(city: TileTrialState): MansionRoom | undefined {
+  return city.society?.mansion.rooms.find(room => MANSION_CATALOG.roomTypes[room.typeId].effects.some(effect => effect.kind === 'trainees'));
+}
+
+export function trainingLimit(city: TileTrialState): number {
+  const yard = trainingYard(city);
+  return yard ? MANSION_CATALOG.roomTypes[yard.typeId].effects.reduce((sum, effect) =>
+    sum + (effect.kind === 'trainees' && effect.level <= yard.level ? effect.amount : 0), 0) : 0;
+}
+
+export function trainingCount(npcs: readonly WorldNpc[], playerSkill: SkillKey | null = null): number {
+  return Number(playerSkill !== null) + npcs.filter(npc => npcTrainingSkill(npc) !== null).length;
+}
+
+export function validTrainingCount(city: TileTrialState, npcs: readonly WorldNpc[], playerSkill: SkillKey | null = null): boolean {
+  return trainingCount(npcs, playerSkill) <= trainingLimit(city);
+}
+
+export const TRAINING_REFUSALS = {
+  INVALID_COMMAND: 'Renew the contract before assigning training.',
+  TRAINEE_LIMIT: 'The Training Yard has no free trainee place.',
+} as const;
+
+export function trainingRefusal(city: TileTrialState, npcs: readonly WorldNpc[], playerSkill: SkillKey | null,
+  npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
+  return trainingCandidateRefusal(trainingCount(npcs, playerSkill), trainingLimit(city), playerSkill, npc, skill);
+}
+
+export function trainingCandidateRefusal(used: number, limit: number, playerSkill: SkillKey | null,
+  npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
+  if (skill === null) return null;
+  if (npc && roleContractEnded(npc.household)) return 'INVALID_COMMAND';
+  const current = npc ? npcTrainingSkill(npc) : playerSkill;
+  return used + Number(current === null) > limit ? 'TRAINEE_LIMIT' : null;
 }
 
 export function mansionResidentRole(household: WorldNpc['household']): MansionRole | null {

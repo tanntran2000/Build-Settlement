@@ -3,7 +3,7 @@
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
-  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS,
+  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS,
     type CharacterLifeSessionState, type CharacterView, type MansionRole } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
@@ -139,6 +139,7 @@
       {#snippet work()}
         {#if npc}
           <p data-testid={`npc-post-${npc.character.id}`}>Post: {postLabel(npc.postTileId)}</p>
+          {#if npcTrainingSkill(npc)}<p>Training {npcTrainingSkill(npc)} this week.{npc.postTileId ? ' City post reserved; inactive until next week.' : ''}</p>{/if}
           {#if npcHome?.building && homeBeds(session.city, npcHome.id)}
             <p>Home: {buildingName(npcHome.id)} ({npcHome.id}).</p>
           {/if}

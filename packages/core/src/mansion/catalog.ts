@@ -24,7 +24,7 @@ interface Furniture { name: string; priceMoneyMilli: number; fitRooms: MansionRo
 const ROOT_NUMBERS = [
   'fitMultiplierBps', 'furnitureFitMultiplierBps', 'wifeAffectionMin', 'wifeExpertParts', 'wifeSaveHealth', 'concubineRegen',
   'needsGraceWeeks', 'arousalPerWeek', 'lustRequirementMax', 'stressPenaltyFrom', 'stressPenaltyMax', 'comfortShortUpkeepBps',
-  'maidsQuartersUpkeepBps', 'arousalStressMax',
+  'maidsQuartersUpkeepBps', 'arousalStressMax', 'furnitureStatCap',
 ] as const;
 const LUST_POINTS = ['fucktoy', 'concubine', 'wife'] as const;
 const CALIBRATION = [

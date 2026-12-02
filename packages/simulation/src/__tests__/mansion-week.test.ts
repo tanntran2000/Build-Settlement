@@ -44,7 +44,7 @@ function household(...roles: (MansionRole | null)[]) {
 const end = (s: CharacterLifeSessionState) => succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week });
 const mansion = (s: CharacterLifeSessionState) => s.city.society!.mansion;
 const report = (comfortSupply: number, comfortNeed: number, upkeepMilli: number, upkeepPaid: boolean, authority = 0) =>
-  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true });
+  ({ comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress: { before: 20, after: upkeepPaid ? 19 : 20 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] });
 
 function addRoom(s: CharacterLifeSessionState, typeId: string, level: 1 | 2 | 3) {
   const room = { id: 'room-' + mansion(s).nextRoomSeq++, typeId, level, furniture: [] };
@@ -81,15 +81,15 @@ it('adds only Head Maid leadership to Maid Comfort and leaves Guard and Captain 
   expect(end(s).report?.mansion).toStrictEqual(report(3, 4, 3000, true));
 });
 
-it.each([[2835, true, 0], [2834, false, 1834]] as const)
-('charges the entire 2835 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {
+it.each([[2970, true, 0], [2969, false, 1969]] as const)
+('charges the entire 2970 milli short-Comfort upkeep at %i or leaves the Mansion debit at zero', (gold, paid, after) => {
   const s = household('maid', null, null, null);
   mansion(s).rooms[2].level = 2;
   setQuietGold(s, gold);
   const before = JSON.stringify(s);
   const r = end(s);
-  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2835, paid));
-  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2835, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2835 });
+  expect(r.report?.mansion).toStrictEqual(report(paid ? 3 : 2, 4, 2970, paid));
+  expect(r.report?.householdUpkeep).toStrictEqual(paid ? { paidMilli: 2970, unpaidMilli: 1000 } : { paidMilli: 1000, unpaidMilli: 2970 });
   expect(stock(r.next).gold).toBe(after);
   expect(JSON.stringify(s)).toBe(before);
 });
@@ -97,7 +97,7 @@ it.each([[2835, true, 0], [2834, false, 1834]] as const)
 it('discounts building and room upkeep at level 2 when Comfort is supplied', () => {
   const s = household('maid');
   mansion(s).rooms[2].level = 2;
-  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1890, true));
+  expect(end(s).report?.mansion).toStrictEqual(report(3, 1, 1980, true));
 });
 
 it.each([[2, 50], [3, 50], [3, 100]] as const)
@@ -262,7 +262,7 @@ it('adds only the paid Throne Room levels to the Authority target before drift',
     mansion(s).rooms[1].level = level;
     const result = end(s).report!;
     expect(result.order!.targets.authority).toBe(base + 2 * (level - 1));
-    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 100 * (level - 1), true, 2 * (level - 1)));
+    expect(result.mansion).toStrictEqual(report(0, 0, 2000 + 200 * (level - 1), true, 2 * (level - 1)));
   }
 });
 
@@ -275,10 +275,10 @@ it('accounts for Order theft and city robbery before granting the Throne Room te
   expect(result.crimeEvent?.event).toStrictEqual({ kind: 'robbery', severity: 'serious', target: 'gold', lossMilli: 212 });
   expect(result.order!.theftMilli.gold).toBe(77);
   expect(result.order!.targets.authority).toBe(24);
-  expect(result.mansion).toStrictEqual(report(0, 0, 2100, false));
+  expect(result.mansion).toStrictEqual(report(0, 0, 2200, false));
   expect(result.after.gold).toBe(911);
-  stock(s).gold = 2500;
+  stock(s).gold = 2600;
   const funded = end(s).report!;
-  expect(funded.mansion).toStrictEqual(report(0, 0, 2100, true, 2));
+  expect(funded.mansion).toStrictEqual(report(0, 0, 2200, true, 2));
   expect(funded.order!.targets.authority).toBe(26);
 });

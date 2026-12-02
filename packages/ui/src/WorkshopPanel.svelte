@@ -1,11 +1,12 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
   import { craftingRecipes, workshopForecast } from './items-view.js';
   import { heldMoneyNotice } from './purse-view.js';
   import { formatMilli } from './milli-format.js';
   import ItemCard from './ItemCard.svelte';
 
+  export let session:CharacterLifeSessionState;
   export let state:TileTrialState;
   export let npcs:WorldNpc[]=[];
   export let tileId:string;
@@ -22,8 +23,7 @@
   $: orders=workshop?.orders??[];
   $: recipes=craftingRecipes(state,tileId,purse.moneyMilli);
   $: holdNotice=heldMoneyNotice(purse);
-  $: forecast=workshopForecast(state,npcs,tileId);
-  $: capacity=forecast.capacity;
+  $: forecast=workshopForecast(state,npcs,tileId,session);
   $: failure=managementError&&['PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'].includes(managementError.action)?managementError.message:'';
 
   async function run(type:string,fields:Record<string,unknown>,opener:HTMLButtonElement) {
@@ -36,8 +36,8 @@
 
 <section bind:this={root} class="workshop" aria-label={building?.typeId==='smithy'?'Smithy workshop':`${name} brewing`}>
   <header><p class="eyebrow">Workshop ledger · {tileId}</p><h4>{name} · {building?.typeId==='smithy'?'Craft orders':'Brew orders'}</h4></header>
-  <p class="capacity">{Math.min(orders.length,capacity)} of {capacity} this week · {orders.length} / {CRAFT_TRIAL.queueCap} orders queued</p>
-  {#if forecast.reason}<p><strong>{forecast.reason}</strong></p>{/if}
+  <p class="capacity">{#if forecast}{Math.min(orders.length,forecast.capacity)} of {forecast.capacity} this week{:else}Capacity unavailable this week.{/if} · {orders.length} / {CRAFT_TRIAL.queueCap} orders queued</p>
+  {#if forecast?.reason}<p><strong>{forecast.reason}</strong></p>{/if}
   <p>Forecast includes this week's tax, upkeep and Herb production. Inputs and the fee are held when you place an order.</p>
   {#if !building?.enabled}<p>Workshop paused. Orders and ready outputs are kept.</p>{/if}
   {#if failure}<p role="alert" class="failure">{failure}</p>{/if}

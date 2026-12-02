@@ -1,9 +1,70 @@
+import { projectMansionWeek } from './mansion-projection.js';
 import {
   canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
-  type PlayerCharacter, type TileTrialState, type WorldNpc,
+  type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { formatMilli } from './milli-format.js';
+import {
+  canSpendMoney, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, furnitureSlotsUsed, FURNITURE_REFUSALS,
+  npcTrainingSkill, REQUIRED_SKILLS, trainingCount, trainingLimit, trainingCandidateRefusal, TRAINING_REFUSALS,
+  type EffectKind,
+} from '@haven/core';
+
+const title = (value: string) => value[0].toUpperCase() + value.slice(1);
+function furnitureEffect(kind: EffectKind, amount: number): string {
+  if (kind.startsWith('skillGrowth:')) return title(kind.slice(12)) + ' growth +' + amount + '/week';
+  if (kind === 'roleBonusBps') return 'Accountant effects +' + (amount - 10000) / 100 + '%';
+  if (kind === 'npcMind') return 'Mind ' + Math.abs(amount) + ' toward ' + (amount < 0 ? 'Light' : 'Dark') + '/week';
+  if (kind === 'playerArousalRelief') return 'Player Arousal relief ' + amount + '/week';
+  if (kind === 'playerRegen') return 'Player regen +' + amount + '/week';
+  if (kind === 'sexExpGrowth') return 'sexExp growth +' + amount + '/week';
+  const names: Partial<Record<EffectKind, string>> = { npcStress: 'NPC Stress', npcJoy: 'Joy', npcHope: 'Hope', npcShame: 'Shame', npcObedience: 'Obedience', nutrition: 'Nutrition', comfort: 'Comfort' };
+  return (names[kind] ?? kind) + ' ' + (amount < 0 ? '−' : '+') + Math.abs(amount) + '/week';
+}
+
+export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, roomId: string, locked: boolean) {
+  const rooms = city.society!.mansion.rooms, room = rooms.find(row => row.id === roomId)!;
+  const lockReason = locked ? 'Plan next week to change furniture.' : '';
+  const placementReason = (target: typeof room, id: string) => {
+    const refusal = furniturePlacementRefusal(target, id);
+    return refusal ? FURNITURE_REFUSALS[refusal] : '';
+  };
+  return {
+    slots: { used: furnitureSlotsUsed(room), limit: MANSION_CATALOG.roomTypes[room.typeId].furnitureSlots[room.level - 1] },
+    catalog: Object.entries(MANSION_CATALOG.furniture).map(([id, piece]) => ({
+      id, name: piece.name, price: formatMilli(piece.priceMoneyMilli) + ' Money',
+      fitRooms: piece.fitRooms.map(type => MANSION_CATALOG.roomTypes[type].name).join(', '),
+      effects: piece.addsBed ? 'Adds 1 bed; no furniture slot.' : piece.effects.map(effect => furnitureEffect(effect.kind, effect.amount)).join('; ') + '.',
+      hobby: piece.hobby?.replaceAll('_', ' ') ?? null,
+      reason: lockReason || placementReason(room, id) || (canSpendMoney(player.purse, piece.priceMoneyMilli) ? '' :
+        'Not enough Money.' + (player.purse.robbery ? ' Held for robbery: ' + formatMilli(player.purse.robbery.excessMilli) + ' Money.' : '')),
+    })),
+    placed: room.furniture.map((id, index) => {
+      const reason = lockReason || (furnitureBedInUse(room, id, npcs) ? FURNITURE_REFUSALS.BED_IN_USE : '');
+      const refund = furnitureResaleMilli(id);
+      const sellReason = reason || (player.purse.moneyMilli > Number.MAX_SAFE_INTEGER - refund ? 'The Money refund exceeds the safe balance limit.' : '');
+      return { id, index, name: MANSION_CATALOG.furniture[id].name, reason, sellReason, resale: formatMilli(furnitureResaleMilli(id)) + ' Money',
+        destinations: rooms.filter(target => target.id !== room.id).map(target => ({ id: target.id,
+          name: MANSION_CATALOG.roomTypes[target.typeId].name + ' · ' + target.id, reason: reason || placementReason(target, id) })) };
+    }),
+  };
+}
+
+export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean) {
+  const limit = trainingLimit(city);
+  if (!limit) return { limit, used: 0, candidates: [] };
+  const used = trainingCount(npcs, player.needs.trainingSkill);
+  return { limit, used,
+    candidates: [...npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, skill: npcTrainingSkill(npc), npc,
+      tenure: npc.household.home === MANSION_TILE_ID ? 'Trains until changed, cleared or she leaves.' : 'Trains this closing week; her saved city post resumes next week.' })),
+    { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Uses no action.' }]
+      .map(candidate => ({ ...candidate, options: [null, ...REQUIRED_SKILLS].map(skill => {
+        const refusal = trainingCandidateRefusal(used, limit, player.needs.trainingSkill, candidate.npc, skill);
+        return { skill, name: skill ? title(skill) : 'None', reason: locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '' };
+      }) })),
+  };
+}
 
 type Cost = { gold: number; wood: number; iron: number };
 const costLabel = ({ gold, wood, iron }: Cost) => formatMilli(gold) + ' Gold · ' + formatMilli(wood) + ' Wood · ' + formatMilli(iron) + ' Iron';
@@ -37,7 +98,7 @@ export function mansionNeedsView(player: PlayerCharacter, npcs: readonly WorldNp
   return { stress: player.character.emotions.stress, lust, arousal, points, requirement: lustRequirement(lust), graceWeeks: Math.max(0, graceEndsWeek - week) };
 }
 
-function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[]) {
+function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[], session?: CharacterLifeSessionState) {
   const state = { city, npcs }, terms = mansionTerms(state);
   const effects = mansionPlanningEffects(state, terms);
   if (!terms || !effects) return;
@@ -52,7 +113,9 @@ function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[]) {
     return due ? [gold(name + ' · Level ' + room.level + ' (' + room.id + ')', due)] : [];
   });
   return {
-    comfort: effects.comfortSupply + ' / ' + terms.comfortNeed,
+    comfort: session ? (() => { const projection = projectMansionWeek(session);
+      return projection ? (projection.charge.paid ? projection.terms.paid : projection.terms.plain).comfortSupply + ' / ' + projection.terms.comfortNeed : 'Unavailable this week'; })()
+      : effects.comfortSupply + ' / ' + terms.comfortNeed,
     upkeep: [
       gold('Mansion building', terms.buildingUpkeepMilli),
       ...roomCharges,
@@ -74,7 +137,7 @@ export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc
   });
 }
 
-export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[]) {
+export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[], session?: CharacterLifeSessionState) {
   const mansion = city.society!.mansion;
   const level = mansionLevel(city);
   const locked = city.phase === 'report';
@@ -97,5 +160,5 @@ export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[]) {
     return { ...room, name: type.name, reportAccess: type.reportAccess, beds: roomBeds(room), residents: npcs.filter(npc => npc.household.room === room.id),
       upgradeCost: cost ? costLabel(cost) : null, upgradeReason };
   });
-  return { builds, rooms, summary: mansionSummary(city, npcs) };
+  return { builds, rooms, summary: mansionSummary(city, npcs, session) };
 }

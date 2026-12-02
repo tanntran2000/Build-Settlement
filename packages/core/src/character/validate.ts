@@ -1,4 +1,5 @@
 import { PURSE_TRIAL } from './purse.js';
+import { validTrainingCount } from '../mansion/rules.js';
 import { isPlayerNeeds } from '../mansion/invariants.js';
 export { PURSE_TRIAL } from './purse.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
@@ -130,7 +131,7 @@ export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterL
 
 // NPC structure and density must be validated before checking aligned character profiles.
 function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
-  if (!isPlayerCharacter(raw.player)) return false;
+  if (!isPlayerCharacter(raw.player) || !validTrainingCount(raw.city as CharacterLifeSessionState['city'], npcs, raw.player.needs.trainingSkill)) return false;
   const profiles = readDenseArray(raw.profiles);
   return !!profiles && profiles.length === npcs.length &&
     npcs.every((n, i) => inAgeRange(n.character) && n.character.id !== PLAYER_CHARACTER_ID && isCharacterProfile(profiles[i], n.character));

@@ -40,6 +40,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown): WorldNpc
       } else if (home !== npc.household.home) {
         if (homeResidents(next.npcs, home) >= capacity) return fail("NO_BED", "That home has no free bed.");
         if (npc.household.home === MANSION_TILE_ID) Object.assign(npc.household, { room: null, role: null, training: null });
+        npc.household.training = null;
         npc.household.home = home;
       }
     } else if (c.type === "ASSIGN_NPC") {

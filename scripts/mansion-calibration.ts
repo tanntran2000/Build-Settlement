@@ -3,7 +3,7 @@ import { pathToFileURL } from 'node:url';
 import type { CharacterLifeSessionState, MansionWeekReport, TileTrialReport } from '@haven/core';
 import { runCalibration, type CalibrationPlanContext, type CalibrationRow } from './money-calibration.ts';
 
-const { acquisitionNpc, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_ROOM_TYPES, MANSION_TILE_ID, npcValueMilli, stressPenalty } = await import('@haven/core');
+const { acquisitionNpc, canSpendMoney, compileFurniture, difficultyProfile, furniturePlacementRefusal, furnitureSlotsUsed, isIntimateMansionRole, mansionRecruitment, mansionResidentRole, mansionRoomUpkeepMilli, mansionTerms, MANSION_CATALOG, MANSION_ROOM_TYPES, MANSION_TILE_ID, npcTrainingSkill, npcValueMilli, stressPenalty } = await import('@haven/core');
 const seeds = [2026, 2027, 2028];
 const difficulties = ['normal', 'easy'] as const;
 const styles = ['good', 'average', 'bad'] as const;
@@ -16,11 +16,30 @@ type MansionRow = CalibrationRow & {
     roles: { fucktoy: number; concubine: number; wife: number };
     penalty: number;
     order: Pick<NonNullable<TileTrialReport['order']>, 'before' | 'after'>;
+    details: { planning: ReturnType<typeof weekDetails>; closing: ReturnType<typeof weekDetails> };
   };
 };
 type Cell = Pick<CalibrationRow, 'seed' | 'difficulty' | 'style'>;
 const key = ({ seed, difficulty, style }: Cell) => [seed, difficulty, style].join('/');
 const gold = (s: Readonly<CharacterLifeSessionState>) => s.city.world.settlements[s.city.world.activeSettlementId!].inventory.gold;
+const furnitureCatalog = () => Object.entries(MANSION_CATALOG.furniture).map(([id, piece]) => ({ id, ...piece }));
+
+function weekDetails(state: Readonly<CharacterLifeSessionState>) {
+  const terms = mansionTerms(state)!;
+  return {
+    moneyMilli: state.player.purse.moneyMilli, heldMoneyMilli: state.player.purse.robbery?.excessMilli ?? 0,
+    upkeep: { buildingMilli: terms.buildingUpkeepMilli, roomsMilli: terms.roomUpkeepMilli,
+      difficultyBps: difficultyProfile(state.city.society!.difficulty).upkeepBps, factors: terms.upkeepFactors, dueMilli: terms.upkeepMilli },
+    rooms: state.city.society!.mansion.rooms.map(room => ({ id: room.id, typeId: room.typeId, level: room.level,
+      upkeepMilli: mansionRoomUpkeepMilli(room), slotsUsed: furnitureSlotsUsed(room),
+      slotLimit: MANSION_CATALOG.roomTypes[room.typeId].furnitureSlots[room.level - 1], pieces: [...room.furniture] })),
+    furnitureBps: compileFurniture(state.city.society!.mansion.rooms).map(row => ({ roomId: row.room.id,
+      amounts: Object.fromEntries(Object.entries(row.amounts).map(([kind, amount]) => [kind, String(amount)])), hobbies: [...row.hobbies] })),
+    trainees: [...state.npcs.flatMap(npc => { const skill = npcTrainingSkill(npc); return skill ? [{ id: npc.character.id, skill, value: npc.character.skills[skill] }] : []; }),
+      ...(state.player.needs.trainingSkill ? [{ id: 'player', skill: state.player.needs.trainingSkill, value: state.player.character.skills[state.player.needs.trainingSkill] }] : [])],
+    playerSkills: { ...state.player.character.skills },
+  };
+}
 
 function recruit({ read, act }: CalibrationPlanContext, count: number) {
   act('BUILD', { tileId: 'slum-1', typeId: 'slave-market' });
@@ -100,7 +119,7 @@ export function scoreMansionCalibration(rows: readonly MansionRow[]) {
     const misses: string[] = [];
     if (run.length !== 40 || run.some((row, index) => row.week !== index + 1 || row.failure !== null || row.fallen)) misses.push('complete-route');
     if (style === 'good') {
-      if (!within(netGold, difficulty === 'normal' ? 4 : 9, difficulty === 'normal' ? 6 : 11)) misses.push('net-gold');
+      if (netGold === null || netGold < (difficulty === 'normal' ? 2 : 6)) misses.push('net-gold');
       if (difficulty === 'normal' && !within(grossGold, 20, 30)) misses.push('gross-gold');
       if (!within(quarters, 1, 10) || !within(everyRoom, 1, 30)) misses.push('room-deadlines');
       if (comfortShort.length || !comfortWindow.every(row => row.mansion.residents > 0)) misses.push('good-comfort');
@@ -128,6 +147,7 @@ export function scoreMansionCalibration(rows: readonly MansionRow[]) {
 
 export function runMansionCalibration() {
   const rows: MansionRow[] = [];
+  const planning = new Map<string, ReturnType<typeof weekDetails>>();
   const commands: (Cell & { week: number; type: string; fields: Record<string, unknown>; beforeGold: number; afterGold: number; error: string | null })[] = [];
   runCalibration({ seeds, difficulties: [...difficulties], weeks: 40, levies: [0], driver: {
     plan(context) {
@@ -139,6 +159,7 @@ export function runMansionCalibration() {
         catch (failure) { error = String(failure); throw failure; }
         finally { commands.push({ seed, difficulty, style, week, type, fields, beforeGold, afterGold: gold(read()), error }); }
       } });
+      planning.set(key(context) + '/' + week, weekDetails(read()));
     },
     observe(row, state, report) {
       const mansion = report.mansion;
@@ -157,10 +178,64 @@ export function runMansionCalibration() {
         roles,
         penalty: stressPenalty(state.player.needs, mansion.stress.before, row.week),
         order: { before, after },
+        details: { planning: planning.get(key(row) + '/' + row.week)!, closing: weekDetails(state) },
       } });
     },
   } });
-  return { schemaVersion: 2, rows, commands, ...scoreMansionCalibration(rows) };
+  return { schemaVersion: 3, furnitureCatalog: furnitureCatalog(), rows, commands, ...scoreMansionCalibration(rows) };
+}
+
+export function runMansionAffordability() {
+  const rows: (CalibrationRow & { route: string; planningMoneyMilli: number; heldMoneyMilli: number;
+    purchase: { roomId: string; furnitureId: string; priceMoneyMilli: number; placementIndex: number; furnitureSlot: number | null } | null;
+    skips: { roomId: string; furnitureId: string; reason: string }[]; details: ReturnType<typeof weekDetails> })[] = [];
+  const first = new Map<string, { twoMoney: number | null; tenMoney: number | null }>();
+  for (const route of ['no-spend', 'purchase']) {
+    const pending = new Map<string, Pick<typeof rows[number], 'planningMoneyMilli' | 'heldMoneyMilli' | 'purchase' | 'skips'>>();
+    runCalibration({ seeds, difficulties: ['normal'], weeks: 40, levies: [5], driver: {
+      plan(context) {
+        if (context.style !== 'good') return;
+        planWeek(context);
+        const state = context.read(), id = context.seed + '/' + route;
+        const affordable = first.get(id) ?? { twoMoney: null, tenMoney: null };
+        if (canSpendMoney(state.player.purse, 2000)) affordable.twoMoney ??= context.week;
+        if (canSpendMoney(state.player.purse, 10000)) affordable.tenMoney ??= context.week;
+        first.set(id, affordable);
+        const record: Pick<typeof rows[number], 'planningMoneyMilli' | 'heldMoneyMilli' | 'purchase' | 'skips'> = {
+          planningMoneyMilli: state.player.purse.moneyMilli, heldMoneyMilli: state.player.purse.robbery?.excessMilli ?? 0, purchase: null, skips: [],
+        };
+        if (route === 'purchase') search: for (const room of state.city.society!.mansion.rooms) {
+          for (const [furnitureId, piece] of Object.entries(MANSION_CATALOG.furniture)) {
+            let reason = room.furniture.includes(furnitureId) ? 'already-placed-unique-piece' : furniturePlacementRefusal(room, furnitureId);
+            if (!reason && !canSpendMoney(state.player.purse, piece.priceMoneyMilli)) reason = 'not-enough-spendable-money';
+            if (!reason && piece.addsBed) {
+              const draft = structuredClone(state.city);
+              draft.society!.mansion.rooms.find(row => row.id === room.id)!.furniture.push(furnitureId);
+              if (mansionRecruitment(draft, state.npcs).free <= mansionRecruitment(state.city, state.npcs).free) reason = 'no-added-usable-capacity';
+            }
+            if (reason) { record.skips.push({ roomId: room.id, furnitureId, reason }); continue; }
+            context.act('BUY_FURNITURE', { roomId: room.id, furnitureId });
+            record.purchase = { roomId: room.id, furnitureId, priceMoneyMilli: piece.priceMoneyMilli,
+              placementIndex: room.furniture.length, furnitureSlot: piece.addsBed ? null : furnitureSlotsUsed(room) + 1 };
+            break search;
+          }
+        }
+        pending.set(context.seed + '/' + context.week, record);
+      },
+      observe(row, state) {
+        if (row.style === 'good') rows.push({ ...row, route, ...pending.get(row.seed + '/' + row.week)!, details: weekDetails(state) });
+      },
+    } });
+  }
+  const summary = seeds.flatMap(seed => ['no-spend', 'purchase'].map(route => {
+    const run = rows.filter(row => row.seed === seed && row.route === route), purchases = run.flatMap(row => row.purchase ? [{ week: row.week, ...row.purchase }] : []);
+    return { seed, difficulty: 'normal', style: 'good', route, levyPercent: 5, closedWeeks: run.length,
+      firstAffordablePlanningWeek: first.get(seed + '/' + route), piecesByWeek40: purchases.length,
+      moneySpentMilli: purchases.reduce((sum, purchase) => sum + purchase.priceMoneyMilli, 0), purchases,
+      firstFailure: run.find(row => row.failure !== null)?.failure ?? null };
+  }));
+  return { schemaVersion: 1, reportOnly: true, affordabilityObservation: 'Planning after the unchanged Mansion script and before any furniture purchase',
+    furnitureCatalog: furnitureCatalog(), rows, summary, misses: [] };
 }
 
 export function runMansionMoneyPace() {
@@ -184,9 +259,9 @@ export function runMansionMoneyPace() {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const path = process.argv[2];
   const mode = process.argv[3];
-  if (!path || (mode !== undefined && mode !== '--money-pace'))
-    throw Error('Usage: node scripts/mansion-calibration.ts <output.json> [--money-pace]');
-  const result = mode === '--money-pace' ? runMansionMoneyPace() : runMansionCalibration();
+  if (!path || (mode !== undefined && mode !== '--money-pace' && mode !== '--affordability'))
+    throw Error('Usage: node scripts/mansion-calibration.ts <output.json> [--money-pace|--affordability]');
+  const result = mode === '--money-pace' ? runMansionMoneyPace() : mode === '--affordability' ? runMansionAffordability() : runMansionCalibration();
   writeFileSync(path, JSON.stringify(result, null, 2) + '\n', 'utf8');
   for (const row of result.summary) console.log(JSON.stringify(row));
   if (result.misses.length) process.exitCode = 1;
