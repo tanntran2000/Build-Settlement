@@ -118,6 +118,16 @@ Owner (Tân), verbatim: "Dừng, xem lại"; "Duyệt cách A".
 - **Rule from now on:** the Builder runs every shell command of this WP (setup, tests, gates, smoke, perf, git) through a Node runner built on `child_process.spawnSync` that records the command, its full stdout and stderr, the real exit code and UTC times, following `C:/Users/Admin/.t3/local-drafts/deps-02/run-builder.cjs`. A non-zero exit code is a failure; text on stderr alone is not. No PowerShell wrapper with `$ErrorActionPreference = 'Stop'` around a native command.
 - **Release:** one re-run of `npm ci` through that runner, then Step 0.1 onward as written. The first attempt's evidence stays in `delivery/step0/`.
 
+### Correction 2 — role split for measurement (2026-12-02)
+
+Owner (Tân), verbatim: "Duyệt cách B".
+
+- **Cause:** Builder HOLD 2 at Step 0.2. `npm ci` (re-run) exit 0; the baseline Vitest run exit 0 with 3/3 tests passing and both count vectors asserted at 3 / 3 / 1 / 1 as expected; the Builder's own parser then found none of its console rows in the captured stdout and its runner exited 1. The `structuredClone` count and the missing-`goodsStock` result were not recorded. Both HOLDs in this WP came from the Builder's own measurement tooling, not from product code (AGENTS.md §4 escalation).
+- **New split:**
+  - **Claude (Tester)** does all measurement: the rest of Step 0.2 (clone count, missing-`goodsStock` result), Step 0.3 profile, Step 0.4 gate and Task 2 list, and Task 3 Steps 1–2 (harness, predeclared rule, measured run). Claude's scripts and raw output go under `C:/Users/Admin/.t3/local-drafts/r026/claude-tester/` and into the PR evidence. Claude tests its scripts before the recorded run.
+  - **Builder** does Task 1, Task 2 (on Claude's Step 0.4 list) and Task 3 Steps 3–5 (gates, smoke, bundle, push), with the Correction 1 runner. The Builder's Step 0.2 count test file may become the Task 1 test file; console logging is removed from it.
+- Step 0.2 counts 3 / 3 / 1 / 1 are taken from the Builder's passing assertions (`delivery/step0/counts.txt`); Claude records the two missing values.
+
 ## Risks
 
 - On this machine the `main` warm median is already about 45 ms, so D7(a) may pass on `main` too; the real gate is D7(b). If the gain is inside the noise band, the work HOLDs for the owner (no threshold change).
