@@ -1,5 +1,45 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## DEPS-02 (minimatch override security update) — PR #115 G6, and Mansion R4 — PR #113 G6 (2026-12-02 UTC)
+
+**G6 PASS for both (Claude, Orchestrator/Tester).** `main` CI is green again at `e2f4b78`, whose tree contains all of Mansion R4 plus the DEPS-02 fix. Mansion plan R1–R4 is complete. Queued, each needing the owner: DEPS-02 approach B (drop the override via `eslint` 10.16.0 and `@typescript-eslint/parser` 8.74.0), R-026 perf, R-033 code-split, R-032.
+
+### DEPS-02 — PR #115
+
+- **Merge.** PR #115 (`chore(deps): bump minimatch override to 11.0.10 for GHSA-cf2h-pxjq-68xw`) was merged under G5 at 2026-12-02T11:47:09Z (GitHub account `tanntran2000`; the owner reported "Dot đã merg và xanh").
+  - Merge/main commit: `e2f4b781cde09950458cf92067aad5e317656b64` (parents `78b6632`, `a0b8f27`).
+  - Accepted head: `a0b8f2729b27fc4df44a9fb9a1c576f60056b07b`. Base: `78b6632` (Mansion R4 #113 merged).
+- **Trees.** The merge tree `74af591e4a9567559b543e47b4054546bb145730` is identical to the accepted head tree `74af591e4a9567559b543e47b4054546bb145730`. Claude checked this locally.
+- **Main CI.** Quality Gate run [46874629427](https://github.com/tanntran2000/Build-Settlement/actions/runs/46874629427), job 143437456561 (push, at the merge SHA), SUCCESS at 2026-12-02T12:06:59Z: npm audit 0 vulnerabilities (attempt 1/3), 3,701/3,701 unit tests (177 files), 469/469 Chromium smoke (18.1 min).
+- **Pre-merge, at `a0b8f27`:**
+  - Claude Tester gates 1–7 exit 0 (154 architecture, 3,701 unit), full smoke 469/469 with `CI=1` on the first run (2026-12-02T10:29:20Z–11:13:09Z, 39.7 min, quiet mean CPU 4 %); bundle byte-identical against the same head built with `main`'s `package.json` and lockfile; 0 host power events during the run.
+  - PR CI: quality-gate run 46860767325 SUCCESS; claude-review run 46860767243 pass.
+  - Astra 6.2 high: round 1 PASS, 0 findings (thread `mcp:8e74a71f`).
+  - Builder (Sol 6.1 xhigh, `mcp:51586c48`): diff equals the WP's expected diff, 0 CR bytes, audit 0, gates 1–7 exit 0, smoke 469/469. No HOLD.
+- **Evidence.** [`docs/verification/deps-02-pr115/`](https://github.com/tanntran2000/Build-Settlement/tree/d6122dba3c879a87d263a424bf8e70a8dfd69360/docs/verification/deps-02-pr115) on branch `docs/deps-02`, at `d6122db` (45 files, SHA-256 44/44 re-checked from git archive). WP `23bf0c7` on the same branch.
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - "check lại toàn bộ code và đưa ra hướng giải quyết tốt nhất rồi mới bắt đầu"; "Duyệt cách A";
+  - Merge report: "Dot đã merg và xanh".
+- **Disclosed.** GHSA-cf2h-pxjq-68xw (high), GHSA-c859-jr93-m5j4 and GHSA-hqmv-qgp3-jx75 (moderate), published 2026-12-01, covered `minimatch` 11.0.3, pinned by the root `overrides` entry from `335e7a7`. `minimatch` is dev-only (lint tools); the game bundle is unchanged. Smoke runs on Chromium only.
+
+### Mansion R4 (furniture, Training Yard, room upkeep) — PR #113
+
+- **Merge.** PR #113 was merged under G5 at 2026-12-02T02:45:50Z (GitHub account `tanntran2000`).
+  - Merge commit: `78b663228a977c623943fb7466db5d30ac4ba6a3` (parents `27ea1c9`, `11f6813`).
+  - Accepted head: `11f68138d4a0985565c35b30d129e5c272d455c7`. Base: `27ea1c9` (DEPS-01 #114 merged).
+- **Trees.** The merge tree `de2ba9e372320c0ace3f4b0b37d728f896da747a` is identical to the accepted head tree `de2ba9e372320c0ace3f4b0b37d728f896da747a`. Claude checked this locally.
+- **Main CI.** Run [46797513040](https://github.com/tanntran2000/Build-Settlement/actions/runs/46797513040) at `78b6632` failed only at "Verify dependencies (npm audit)", before any test, on the minimatch advisories published after the PR's own CI passed. DEPS-02 fixed it; run 46874629427 at `e2f4b78` (above) is the first green `main` CI that contains R4 and closes this G6.
+- **Pre-merge, at `11f6813`:**
+  - Claude Tester run 2: gates 1–7 exit 0 (154 architecture, 3,701 unit), full smoke 469/469 with `CI=1` (2026-12-02T01:25:15Z–02:10:54Z, 41.6 min, quiet mean CPU 11.8 %). Run 1 was cut at 279/469 (0 failures) by a session restart and is kept as a record only.
+  - PR CI: quality-gate run 46665199919 SUCCESS; claude-review run 46665200011 pass.
+  - Astra 6.2 high: rounds 1–3 FAIL (fixed through corrections 28, 30 and the owner-authorized extra round 33); round 4 at `0163ec5` PASS; round 5 at `11f6813` PASS, 0 findings (thread `mcp:3a364749`).
+  - Builder (Sol 6.1 xhigh, `mcp:e542f240`): Step 0 HOLD → correction 20; fixture, keyboard/bundle and perf HOLDs → corrections 21–27; required CI failures → corrections 37 (one test line waiting for the save message) and 38 (merge of `main` after DEPS-01).
+- **Evidence.** [`docs/verification/mansion-r4-pr113/`](https://github.com/tanntran2000/Build-Settlement/tree/444a420e078ca67b17b8796bf3dfb8a0542010a4/docs/verification/mansion-r4-pr113) on branch `docs/mansion-design`, at `444a420` (SHA-256 943/943 re-checked from git archive). Plan binding `391796e`.
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - Step 0: "Duyệt cả 7"; plan corrections 25 "Duyệt cả hai", 26 "Cho tối ưu 1 vòng", 27/29/32 "Chấp nhận, đi tiếp", 28 "Sửa cả 10", 30 "Sửa cả 4", 33 "Sửa thêm 1 vòng", 37 "Duyệt sửa 1 dòng";
+  - Re-test and dependency route: "Chạy lại khi máy rảnh"; "Mở PR deps riêng"; "chạy tiếp đi".
+- **Disclosed.** Bundle JS+CSS gzip 205,807 B against the 200,000 B budget, accepted for R4 only (correction 25); R-033 tracks the code-split. End Week perf shifts were accepted by the owner without changing a threshold; R-026 stays open. Ruleset stays `tile-society-15`, no save upgrade.
+
 ## DEPS-01 (cross-spawn security update, lockfile only) — PR #114 G6 (2026-12-01 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** The required `npm audit` step is green again on `main`. Next: Mansion plan correction 38 — PR #113 (Mansion R4) updates from `main`, then Claude Tester, Astra round 5 and G5.
