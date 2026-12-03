@@ -6,6 +6,8 @@ import {
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { executeTileTrialCommand } from '../tile-trial.js';
 import { executeWorldNpcCityCommand } from '../world-npc.js';
+import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+import { runNpcLifeWeek } from '../npc-life-week.js';
 
 vi.mock('@haven/core', async importOriginal => {
   const core = await importOriginal<typeof import('@haven/core')>();
@@ -82,4 +84,46 @@ it('a fallen city returns CITY_FALLEN first', () => {
   state.city.society!.pendingCard = null;
   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: -1, expectedWeek: state.city.world.week });
   expect(result).toEqual({ success: false, error: { code: 'CITY_FALLEN', message: 'The city has fallen. Start a New Game.' } });
+});
+
+function life(): CharacterLifeSessionState {
+  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+  if (!made.success) throw Error(made.error.message);
+  return withNpcs(made.value, NPC_TEST_KEYS);
+}
+
+// Filled from the recorded functional baseline before the Task 2 RED run.
+const POST_TASK1_END_WEEK_CLONES = 15;
+
+it('End Week makes no second copy of NPC life', () => {
+  const state = life();
+  expect(state.npcs).toHaveLength(3);
+  const clone = vi.spyOn(globalThis, 'structuredClone');
+  let result;
+  let cloneCount: number;
+  try {
+    result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+    cloneCount = clone.mock.calls.length;
+  } finally { clone.mockRestore(); }
+  expect(result.success).toBe(true);
+  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES - state.npcs.length);
+});
+
+it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
+  const state = life(), before = structuredClone(state);
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week + Number(mismatch) });
+  if (mismatch) expect(result).toMatchObject({ success: false, error: { code: 'WEEK_MISMATCH' } });
+  else expect(result.success).toBe(true);
+  expect(state).toEqual(before);
+});
+
+it('runNpcLifeWeek still leaves its input unchanged', () => {
+  const state = life();
+  for (const npc of state.npcs) npc.life.stress = 50;
+  const before = structuredClone(state.npcs);
+  const result = runNpcLifeWeek(state.npcs, { week: state.city.world.week + 1, authority: state.city.society!.order.authority });
+  expect(result.npcs).not.toBe(state.npcs);
+  expect(result.npcs[0].life).not.toBe(state.npcs[0].life);
+  expect(result.npcs[0].life.stress).toBeLessThan(before[0].life.stress);
+  expect(state.npcs).toEqual(before);
 });

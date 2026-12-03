@@ -2,7 +2,7 @@ import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, e
 import { applyWorldNpcCityCommand, applyWorldNpcCommand } from './world-npc-apply.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
 import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
-import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';
+import { recordNpcLifeEvent, applyNpcLifeWeek } from './npc-life-week.js';
 import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAcquisitionCommand, type AcquisitionCommandType } from './npc-acquisition.js';
 
 import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
@@ -110,7 +110,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
+      const lifeWeek = applyNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
