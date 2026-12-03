@@ -34,12 +34,12 @@ const counts = () => [isLiveCharacterLifeSessionState, isTileTrialState, isWorld
   .map(check => vi.mocked(check).mock.calls.length);
 beforeEach(() => vi.clearAllMocks());
 
-it('END_WEEK runs one full input check and one full output check', () => {
+it('END_WEEK runs one full input check, the Tile Trial result check and one full output check', () => {
   const state = session();
   vi.clearAllMocks();
   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
   expect(result.success).toBe(true);
-  expect(counts()).toEqual([2, 0, 0, 0]);
+  expect(counts()).toEqual([2, 1, 0, 0]);
 });
 
 it('BUILD keeps the Tile Trial result check', () => {
@@ -95,7 +95,7 @@ function life(): CharacterLifeSessionState {
 // Filled from the recorded functional baseline before the Task 2 RED run.
 const POST_TASK1_END_WEEK_CLONES = 15;
 
-it('End Week makes no second copy of NPC life', () => {
+it('End Week makes no extra copy', () => {
   const state = life();
   expect(state.npcs).toHaveLength(3);
   const clone = vi.spyOn(globalThis, 'structuredClone');
@@ -106,7 +106,7 @@ it('End Week makes no second copy of NPC life', () => {
     cloneCount = clone.mock.calls.length;
   } finally { clone.mockRestore(); }
   expect(result.success).toBe(true);
-  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES - state.npcs.length);
+  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES);
 });
 
 it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
@@ -126,4 +126,35 @@ it('runNpcLifeWeek still leaves its input unchanged', () => {
   expect(result.npcs[0].life).not.toBe(state.npcs[0].life);
   expect(result.npcs[0].life.stress).toBeLessThan(before[0].life.stress);
   expect(state.npcs).toEqual(before);
+});
+
+it('an NPC command on a reordered Planning map fails with INVALID_STATE as on main', () => {
+  const state = life();
+  [state.city.tiles[0], state.city.tiles[1]] = [state.city.tiles[1], state.city.tiles[0]];
+  const before = structuredClone(state);
+  const result = executeCharacterLifeCommand(state, { type: 'UNASSIGN_NPC', expectedRevision: state.city.revision, npcId: state.npcs[0].character.id });
+  expect(result).toEqual({ success: false, error: { code: 'INVALID_STATE', message: 'World session is invalid; nothing was changed.' } });
+  expect(state).toEqual(before);
+});
+
+it('an END_WEEK whose result breaks the city fails with INVALID_PLAN as on main', () => {
+  const state = session();
+  const cohorts = state.city.world.settlements[state.city.world.activeSettlementId!].cohorts;
+  const middle = cohorts.find(c => c.id === 'weekly_middle')!;
+  middle.count -= 1;
+  cohorts.push({ ...structuredClone(middle), id: 'weekly_extra', count: 1 });
+  const before = structuredClone(state);
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+  expect(result).toMatchObject({ success: false, error: { code: 'INVALID_PLAN' } });
+  expect(state).toEqual(before);
+});
+
+it('two NPCs sharing one life record each get one weekly update', () => {
+  const state = life();
+  state.npcs[0].life.stress = 50;
+  state.npcs[1].life = state.npcs[0].life;
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+  if (!result.success) throw Error(JSON.stringify(result.error));
+  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([45, 45]);
+  expect(state.npcs[0].life.stress).toBe(50);
 });

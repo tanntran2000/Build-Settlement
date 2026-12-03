@@ -5,7 +5,7 @@ import { runTileTrialWeek,trialSafe } from "./tile-trial-week.js";
 import type { MansionWeekCharge } from './mansion-week.js';
 
 // Internal execution on a session validated by its caller.
-export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx: ItemWeekContext | undefined, occupiedHomeTileIds: ReadonlySet<string> | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined, checkResult: boolean): TileTrialResult {
+export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx: ItemWeekContext | undefined, occupiedHomeTileIds: ReadonlySet<string> | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined): TileTrialResult {
   const fail = (code: string, message: string): TileTrialResult => ({ success: false, state, error: { code, message } });
   try {
     if (!state.society || !state.goodsStock) return fail("INVALID_STATE", "Trial state is invalid; nothing was changed.");
@@ -189,7 +189,7 @@ export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx: 
       }
     }
     next.revision = trialSafe(next.revision + 1);
-    if (checkResult && !isTileTrialState(next)) return fail("INVALID_PLAN", "The action exceeds building capacity or the shared workforce pool.");
+    if (!isTileTrialState(next)) return fail("INVALID_PLAN", "The action exceeds building capacity or the shared workforce pool.");
     return { success: true, nextState: next, ...(report ? { report } : {}) };
   } catch { return fail("EXECUTION_ERROR", "The action failed validation or safe arithmetic; the original state was preserved."); }
 }

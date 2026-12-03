@@ -54,13 +54,13 @@ export function applyWorldNpcCommand(session: NpcWorldSessionState, raw: unknown
 }
 
 // City commands for an NPC session: a post whose tile was replaced or lost its slot is cleared in the same result.
-export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unknown, ctx: ItemWeekContext | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined, checkResult: boolean): WorldNpcCityResult {
+export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unknown, ctx: ItemWeekContext | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined): WorldNpcCityResult {
   const fail = (code: string, message: string): WorldNpcCityResult => ({ success: false, error: { code, message } });
   try {
     const type = raw && typeof raw === "object" ? Object.getOwnPropertyDescriptor(raw, "type")?.value : undefined;
     if (type === "LOAD_TRIAL") return fail("INVALID_COMMAND", "Load an NPC world checkpoint through Continue or Import.");
     const occupiedHomes = new Set((session.npcs as NpcWorldSessionState["npcs"]).map(npc => npc.household.home));
-    const result = applyTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion,checkResult);
+    const result = applyTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion);
     if (!result.success) return fail(result.error.code, result.error.message);
     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;

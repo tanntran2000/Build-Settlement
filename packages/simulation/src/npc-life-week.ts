@@ -15,11 +15,6 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind)
 
 export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
   const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
-  return applyNpcLifeWeek(next, input);
-}
-
-// Internal: the caller already owns these NPCs and their nested life records.
-export function applyNpcLifeWeek(next: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
   for (const npc of next) {
     const life = npc.life, wasWorking = life.working;

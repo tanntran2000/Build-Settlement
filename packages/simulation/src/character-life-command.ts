@@ -1,8 +1,9 @@
 import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
-import { applyWorldNpcCityCommand, applyWorldNpcCommand } from './world-npc-apply.js';
+import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+import { executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
 import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
-import { recordNpcLifeEvent, applyNpcLifeWeek } from './npc-life-week.js';
+import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';
 import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAcquisitionCommand, type AcquisitionCommandType } from './npc-acquisition.js';
 
 import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
@@ -70,11 +71,11 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
       : undefined;
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
-      ? applyWorldNpcCommand(world, raw)
+      ? executeWorldNpcCommand(world, raw)
       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
         levySatisfactionCost(opening.player.purse.levyPercent,
-          donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion, false)
-      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined, true);
+          donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
+      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
     if (!result.success) return result;
 
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs,
@@ -110,7 +111,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      const lifeWeek = applyNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
+      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);

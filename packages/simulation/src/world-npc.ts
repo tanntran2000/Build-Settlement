@@ -39,6 +39,6 @@ export function executeWorldNpcCityCommand(session: unknown, raw: unknown,ctx?:I
     // Outside rules live in the Planning-only session validator; pair outside with a fresh Planning
     // city so only outside is judged, while the live city (Planning or Report) is checked above.
     if (!isWorldSessionState({ city: createSocietyState(), outside: session.outside })) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
-    return applyWorldNpcCityCommand({ city: session.city, outside: session.outside as NpcWorldSessionState['outside'], npcs: session.npcs }, raw, ctx, levyPenalty, mansion, true);
+    return applyWorldNpcCityCommand({ city: session.city, outside: session.outside as NpcWorldSessionState['outside'], npcs: session.npcs }, raw, ctx, levyPenalty, mansion);
   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
 }
