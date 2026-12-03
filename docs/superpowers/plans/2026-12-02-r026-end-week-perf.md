@@ -128,6 +128,15 @@ Owner (Tân), verbatim: "Duyệt cách B".
   - **Builder** does Task 1, Task 2 (on Claude's Step 0.4 list) and Task 3 Steps 3–5 (gates, smoke, bundle, push), with the Correction 1 runner. The Builder's Step 0.2 count test file may become the Task 1 test file; console logging is removed from it.
 - Step 0.2 counts 3 / 3 / 1 / 1 are taken from the Builder's passing assertions (`delivery/step0/counts.txt`); Claude records the two missing values.
 
+### Correction 3 — two test specs (2026-12-03)
+
+Owner (Tân), verbatim: "Duyệt correction 3".
+
+- **Cause:** Builder HOLD 3 at the Task 1 RED run: 3 failures instead of the expected 2. Both count tests failed as expected (3 / 3 / 1 / 1). The third failure came from the WP's own test spec (Orchestrator error): `crisis.stage = 'fallen'` alone is not a valid session (`packages/core/src/trial/crisis.ts:31` requires a `fallCause`), so the dispatcher returned `INVALID_STATE` instead of `CITY_FALLEN`. The Builder also found that the brief's Task 2 clone-count expectation ("drops by the NPC count versus main") ignored the 4 template copies Task 1 already removes.
+- **Fix 1 (Review Focus 5 test):** set `crisis.stage = 'fallen'`, `crisis.fallCause = 'rebellion'` and `pendingCard = null` (as `crisis-commands.test.ts:56`), plus a stale `expectedRevision`; expected `error.code === 'CITY_FALLEN'`. It must pass on `main` in the RED run.
+- **Fix 2 (Task 2 count test):** compare with the count after Task 1 is GREEN, not with `main`. The Task 2 RED run records the post-Task-1 `structuredClone` count of one `END_WEEK` on the `life()` session; the test expects that count minus the session's NPC count.
+- **Release:** re-run the Task 1 RED (expected: exactly the 2 count tests fail, the other 4 pass), then continue as written.
+
 ## Risks
 
 - On this machine the `main` warm median is already about 45 ms, so D7(a) may pass on `main` too; the real gate is D7(b). If the gain is inside the noise band, the work HOLDs for the owner (no threshold change).
