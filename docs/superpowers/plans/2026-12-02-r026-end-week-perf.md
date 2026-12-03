@@ -146,6 +146,28 @@ Owner (Tân), verbatim: "Duyệt correction 4".
 - **Allowed edit:** add a namespace import of `../world-npc-apply.js` (keep the existing `../world-npc.js` import used by the parity helper); retarget the two detachment cases to `applyWorldNpcCommand` / `applyWorldNpcCityCommand` (city handler arguments `world, raw, undefined, 0, undefined, true` per D3), keeping the exact-once, raw-identity, nested-mutation and input-equality assertions; retarget the two invalid-output cases to the same internal functions, keeping the invalid NPC age, `EXECUTION_ERROR` and unchanged-input assertions. No test is deleted, skipped, weakened or given a longer timeout; no other case in the file changes.
 - **Release:** continue from the verified Task 1 RED re-run as written.
 
+### Correction 5 — Astra round 1 parity fixes (2026-12-03)
+
+Owner (Tân), verbatim: "Duyệt cách A".
+
+- **Cause:** Astra round 1 FAIL at `bcb602c` (T3 `mcp:88a71a4f-437e-486b-b954-d4a51c21b58c`, `astra-round1.md` SHA-256 `3697f38ea8569d37fc3483e67bfd3dce2b613ab9857854bbd5be97dd2b1e8ad5`), three P1 parity breaks, all from this WP's design (Orchestrator error), not from the Builder:
+  1. D1/D2 assumed `isLiveCharacterLifeSessionState` covers `executeWorldNpcCommand`'s `isNpcWorldSessionState` check. It does not: the Planning map is not compared with the template. A swapped tile pair plus `UNASSIGN_NPC` gives `INVALID_STATE` on `main`, success at head.
+  2. D5 skipped the Tile Trial result check for `END_WEEK`. An End Week whose result breaks the city gives `INVALID_PLAN` on `main`, `EXECUTION_ERROR` at head.
+  3. Task 2 dropped the per-NPC life copy. Two NPCs sharing one life object (in memory) get one weekly update each on `main` (stress 50 → 45), two at head (→ 40).
+- **Claude dry-run** in the Builder worktree at `bcb602c`, then restored byte for byte (evidence `C:/Users/Admin/.t3/local-drafts/r026/claude-tester/c5-red/`): the three tests below fail at `bcb602c` (3 failed, exit 1) and pass with `main`'s four dispatcher-path files (3 passed, exit 0). With the patch below: `npm run typecheck` exit 0, `npx vitest run packages/simulation` 68 files / 1,426 tests passed, eslint on the 8 files exit 0.
+- **Decision changes:**
+  - D1/D2: `ASSIGN_NPC`, `UNASSIGN_NPC` and `MOVE_NPC_HOME` go back to the exported `executeWorldNpcCommand` (its checks and error order as on `main`). The city path keeps D2.
+  - D5 is withdrawn: the Tile Trial result check runs for every command. The `checkResult` parameter is removed from `applyTileTrialCommand` and `applyWorldNpcCityCommand` (D3 signatures lose their last parameter).
+  - Task 2 is reverted: `npc-life-week.ts` returns to its `main` bytes; the dispatcher calls `runNpcLifeWeek` again (`applyNpcLifeWeek` no longer exists).
+- **Exact change:** the patch `c5-dryrun.patch` (SHA-256 `b20cbd6787b681ae9139bd5bdb2a2ccd59aa58a685378b2f4733db40bf063523`, 8 files, +55 / −27, all on the allowlist):
+  - `character-life-command.ts`: import and call `executeWorldNpcCommand` for the NPC trio; drop the `false` / `true` result-check arguments; `applyNpcLifeWeek` → `runNpcLifeWeek`.
+  - `tile-trial-apply.ts`, `world-npc-apply.ts`, `world-npc.ts`, `tile-trial.ts`: remove the `checkResult` parameter and its arguments; line 192 becomes `if (!isTileTrialState(next))`.
+  - `npc-life-week.ts`: `main` bytes.
+  - `end-week-checks.test.ts`: the END_WEEK count test becomes `END_WEEK runs one full input check, the Tile Trial result check and one full output check` with `[2, 1, 0, 0]`; the clone test becomes `End Week makes no extra copy` with `POST_TASK1_END_WEEK_CLONES` (15); three new tests: `an NPC command on a reordered Planning map fails with INVALID_STATE as on main`, `an END_WEEK whose result breaks the city fails with INVALID_PLAN as on main`, `two NPCs sharing one life record each get one weekly update`.
+  - `character-life-command.test.ts`: the ASSIGN_NPC detachment and invalid-output cases spy on `executeWorldNpcCommand` from `../world-npc.js` again (as on `main`); the BUILD cases keep `applyWorldNpcCityCommand` with arguments `world, raw, undefined, 0, undefined`. Every assertion stays; nothing is deleted, skipped, weakened or given a longer timeout.
+- **Perf:** the predeclared D7 rule and `r026-rule.mjs` / `r026-measure.mjs` are unchanged; Claude re-measures base `e2f4b78` against the new head. A rule miss is a HOLD for the owner.
+- **Release:** the Builder applies the patch with the shared runner (check, apply, typecheck, simulation tests, commit, quiet, gates, quiet, smoke, push), all at new labels. Then Claude Tester (perf, gates, smoke, bundle) and Astra round 2 on the new head.
+
 ## Risks
 
 - On this machine the `main` warm median is already about 45 ms, so D7(a) may pass on `main` too; the real gate is D7(b). If the gain is inside the noise band, the work HOLDs for the owner (no threshold change).
