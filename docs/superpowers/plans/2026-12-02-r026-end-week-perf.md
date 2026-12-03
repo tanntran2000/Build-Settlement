@@ -137,6 +137,15 @@ Owner (Tân), verbatim: "Duyệt correction 3".
 - **Fix 2 (Task 2 count test):** compare with the count after Task 1 is GREEN, not with `main`. The Task 2 RED run records the post-Task-1 `structuredClone` count of one `END_WEEK` on the `life()` session; the test expects that count minus the session's NPC count.
 - **Release:** re-run the Task 1 RED (expected: exactly the 2 count tests fail, the other 4 pass), then continue as written.
 
+### Correction 4 — existing dispatcher tests in the allowlist (2026-12-03)
+
+Owner (Tân), verbatim: "Duyệt correction 4".
+
+- **Cause:** Builder HOLD 4 before any production change (the Task 1 RED re-run matched Correction 3). Four existing cases in `packages/simulation/src/__tests__/character-life-command.test.ts` spy on the exported `world-npc.ts` handlers (lines 313–329: exact-once calls and raw-command identity for BUILD / ASSIGN_NPC; lines 346–355: injected invalid successful output must give `EXECUTION_ERROR` with the input unchanged). D2 moves the dispatcher to the internal `world-npc-apply.ts` handlers, so these cases would stop reaching it. The allowlist missed this file (Orchestrator error).
+- **Allowlist change:** add `packages/simulation/src/__tests__/character-life-command.test.ts`, for these four cases only.
+- **Allowed edit:** add a namespace import of `../world-npc-apply.js` (keep the existing `../world-npc.js` import used by the parity helper); retarget the two detachment cases to `applyWorldNpcCommand` / `applyWorldNpcCityCommand` (city handler arguments `world, raw, undefined, 0, undefined, true` per D3), keeping the exact-once, raw-identity, nested-mutation and input-equality assertions; retarget the two invalid-output cases to the same internal functions, keeping the invalid NPC age, `EXECUTION_ERROR` and unchanged-input assertions. No test is deleted, skipped, weakened or given a longer timeout; no other case in the file changes.
+- **Release:** continue from the verified Task 1 RED re-run as written.
+
 ## Risks
 
 - On this machine the `main` warm median is already about 45 ms, so D7(a) may pass on `main` too; the real gate is D7(b). If the gain is inside the noise band, the work HOLDs for the owner (no threshold change).
