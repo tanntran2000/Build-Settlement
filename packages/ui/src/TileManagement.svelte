@@ -1,5 +1,6 @@
 <script lang="ts">
-  import CityFallen from './CityFallen.svelte';
+  import LazyPanel from './LazyPanel.svelte';
+  import { CityFallen, SoloWeekReport } from './lazy-panel.js';
   import { healthLine, itemError } from './items-view.js';
   import { planningOrderCity } from './society-view.js';
   import { tick } from 'svelte';
@@ -8,7 +9,6 @@
   import CharacterLifeShell from './CharacterLifeShell.svelte';
   import CharacterLifeCity from './CharacterLifeCity.svelte';
   import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
-  import SoloWeekReport from './SoloWeekReport.svelte';
   import { homeRobberyReportText } from './report-letters.js';
   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
@@ -31,6 +31,8 @@
   let workforceError = '';
   let managementError: { action: string; message: string } | null = null;
   let destination: LifeDestination = 'city';
+  let reportsSeen = false;
+  $: if (destination === 'reports') reportsSeen = true;
   let activeWindow: LifeWindow = null;
   let lifeShell: CharacterLifeShell;
   let lifeStatus = '';
@@ -265,7 +267,7 @@
 </script>
 
 {#if state.society?.crisis.stage === 'fallen'}
-  <CityFallen fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
+  <LazyPanel panel={CityFallen} fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
 {:else if lifeMode && outside && npcs && player && profiles}
   <CharacterLifeShell bind:this={lifeShell}
     state={activeWindow === 'information' ? planningOrderCity({ city: state, outside, npcs, player, profiles }) : state}
@@ -317,7 +319,9 @@
       {/if}
     {/snippet}
     {#snippet reports()}
-      <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+      {#if reportsSeen}
+      <LazyPanel panel={SoloWeekReport} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+      {/if}
     {/snippet}
     {#snippet session()}
   <section class="card" aria-label="Planning checkpoints">

@@ -1,6 +1,7 @@
 <script lang="ts">
+  import LazyPanel from './LazyPanel.svelte';
+  import { NpcSheet } from './lazy-panel.js';
   import type { Snippet } from 'svelte';
-  import NpcSheet from './NpcSheet.svelte';
   import type { CharacterArea } from './character-life-navigation.js';
   import {
     describeLong, describeShort, npcAgeTitle, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS, REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, WORLD_TRAITS,
@@ -78,7 +79,7 @@
           </details>
         {/if}
       {/snippet}
-      {#if npc}<NpcSheet {npc} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
+      {#if npc}<LazyPanel panel={NpcSheet} {npc} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
     {:else if area === 'inventory'}
       {#if inventory}{@render inventory()}{/if}
     {:else if area === 'work'}

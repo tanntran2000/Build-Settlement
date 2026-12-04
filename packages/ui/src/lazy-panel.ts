@@ -38,6 +38,5 @@ export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./Ac
 export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'));
 export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
 export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
-export const OptionsDialog = lazyPanel('OptionsDialog', () => import('./OptionsDialog.svelte'));
 export const CharacterCreation = lazyPanel('CharacterCreation', () => import('./CharacterCreation.svelte'));
 export const CityFallen = lazyPanel('CityFallen', () => import('./CityFallen.svelte'));

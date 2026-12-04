@@ -23,18 +23,23 @@ async function download(page: Page) {
   return JSON.parse(text);
 }
 async function injectDispatcher(page: Page, mode: 'weekly' | 'r1', fault: 'throw' | 'unknown') {
+  let patchedFiles = 0;
   await page.route('**/assets/*.js', async route => {
     const response = await route.fetch(); const body = await response.text();
     const source = ts.createSourceFile('bundle.js', body, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
     const marker = 'This action is not supported in Character Life.';
     const matches: ts.FunctionDeclaration[] = [];
     function visit(node: ts.Node) { if (ts.isFunctionDeclaration(node) && node.body?.getText(source).includes(marker)) matches.push(node); ts.forEachChild(node, visit); }
-    visit(source); expect(matches).toHaveLength(1);
+    visit(source);
+    if (matches.length === 0) { await route.fulfill({ response, body }); return; }
+    expect(matches).toHaveLength(1);
     const fn = matches[0]; const argument = fn.parameters[0].name.getText(source); expect(/^[A-Za-z_$][\w$]*$/.test(argument)).toBe(true);
     const injected = fault === 'throw' ? `throw new Error(${JSON.stringify(secret)});` : `return {success:false,state:${argument},error:{code:"UNRECOGNIZED_SECRET",message:${JSON.stringify(secret)},extra:${JSON.stringify(secret)}}};`;
     const offset = fn.body!.getStart(source) + 1;
     await route.fulfill({ response, body: body.slice(0, offset) + injected + body.slice(offset) });
+    patchedFiles++;
   });
+  return () => patchedFiles;
 }
 
 test('both entries expose an English panel; real JSON download persists on its origin while games reset', async ({ page }) => {
@@ -84,11 +89,12 @@ test('real guard failures and alternating global errors retain only the last fiv
 for (const mode of ['weekly'] as const) {
   for (const fault of ['throw', 'unknown'] as const) {
     test(`${mode} ${fault} dispatcher failure never records or renders arbitrary error data`, async ({ page }) => {
-      await injectDispatcher(page, mode, fault); await start(page,mode === 'weekly' ? '/' : regression);
+      const patchedFiles = await injectDispatcher(page, mode, fault); await start(page,mode === 'weekly' ? '/' : regression);
       const consoleMessages: string[] = []; page.on('console', message => consoleMessages.push(message.text()));
       if (mode === 'weekly') { await go(page,'reports');await page.getByTestId('life-end-week').click();await page.getByRole('button',{name:'Options',exact:true}).click(); }
       else await page.locator('#btn-advance-day').click();
       const code = fault === 'throw' ? 'UNEXPECTED_ACTION_ERROR' : 'UNKNOWN_COMMAND_FAILURE';
+      expect(patchedFiles()).toBe(1);
       await expect(panel(page)).toContainText(code); expect(await page.locator('body').innerText()).not.toContain('TOKEN-SYNTHETIC');
       expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toContain('TOKEN-SYNTHETIC');
       expect(consoleMessages.join('\n')).not.toContain('TOKEN-SYNTHETIC');
