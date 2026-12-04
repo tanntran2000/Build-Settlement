@@ -1,5 +1,29 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## R-026 (End Week performance, one input check per Character Life command) — PR #116 G6 (2026-12-04 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c840dd6`. R-026 is closed: End Week with 100 NPCs now has a median of about 29 ms against the 50 ms budget, with the same results as before. Still queued, each needing the owner: DEPS-02 approach B, R-033 code-split, R-032.
+
+- **Merge.** PR #116 (`perf(simulation): one input check per Character Life command (R-026)`) was merged under G5 at 2026-12-04T05:32:06Z (GitHub account `tanntran2000`; the owner reported "Dot đã merg và xanh").
+  - Merge commit: `c840dd6ac433c7ee9969a8adaa0b061c8beab8c3` (parents `e2f4b78`, `afcfa57`).
+  - Accepted head: `afcfa575c063930f110f1a918e04097bd1d7745d`. Base: `e2f4b78` (DEPS-02 #115 merged).
+- **Trees.** The merge tree `8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af` is identical to the accepted head tree `8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af`. Claude checked this locally.
+- **Main CI.** Quality Gate run [47274575524](https://github.com/tanntran2000/Build-Settlement/actions/runs/47274575524), job 144845107478 (push, at the merge SHA), SUCCESS at 2026-12-04T05:56:11Z: npm audit pass (attempt 1/3), 3,716/3,716 unit tests (178 files), 469/469 Chromium smoke (22.1 min).
+- **Pre-merge, at `afcfa57`:**
+  - Claude Tester: gates 1–7 exit 0 (154 architecture, 3,716 unit), full smoke 469/469 with `CI=1` (2026-12-04T04:12:56Z–04:55:35Z, 42.5 min, quiet mean CPU 3.6 %); 0 host power events.
+  - Predeclared perf rule D7 met (base vs head, 100 NPCs, interleaved pairs): median Normal 44.39 → 29.11 ms, Easy 44.35 → 29.07 ms; result hashes equal for base and head.
+  - Bundle JS+CSS gzip 205,723 → 205,794 B (+71 B, within the 1,024 B budget).
+  - PR CI: quality-gate run 47270264621 SUCCESS; claude-review run 47270264612 pass.
+  - Astra 6.2 high: round 1 FAIL (3 P1) → correction 5; round 2 FAIL (2 P1) → correction 6; round 3 PASS, 0 P1/P2 (thread `mcp:afbcb276`).
+  - Builder (Sol 6.1 xhigh, `mcp:f168af14`): gates 1–7 exit 0, smoke 469/469, remote equals `afcfa57`. HOLDs 1–11 each released by the owner.
+- **Evidence.** [`docs/verification/r026-pr116/`](https://github.com/tanntran2000/Build-Settlement/tree/cd13b3e6084b2ae5f31cfffcc9b73814a1317f1b/docs/verification/r026-pr116) on branch `docs/r026-perf`, at `cd13b3e` (197 files, SHA-256 193/193 re-checked from git archive). WP binding `4a894cb` (corrections 1–6).
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - Scope and target: "R-026 tối ưu perf"; "Trung vị dưới 50 ms"; "Duyệt cách A" (design approach); "Duyệt thiết kế"; "Duyệt G1";
+  - Corrections and HOLDs: "Duyệt correction 3"; "Duyệt correction 4"; "Duyệt sửa dòng 42"; "Duyệt cách B" (HOLD 2); "Duyệt cách A" (HOLDs 1, 5, 6, 8, 9, 10, 11);
+  - Process: "Duyệt A + B";
+  - Merge report: "Dot đã merg và xanh".
+- **Disclosed.** Correction 6 scoped Astra round 2 finding 2 out: the same-result requirement applies to session data whose answers do not change between reads, so inputs that change on each read (Proxy) are not covered. The base median moved between runs on this laptop (Easy base 67.49 / 59.38 / 44.35 ms); D7 compares base and head inside one run, and all three runs met it. Smoke runs on Chromium only. Ruleset unchanged, no save upgrade.
+
 ## DEPS-02 (minimatch override security update) — PR #115 G6, and Mansion R4 — PR #113 G6 (2026-12-02 UTC)
 
 **G6 PASS for both (Claude, Orchestrator/Tester).** `main` CI is green again at `e2f4b78`, whose tree contains all of Mansion R4 plus the DEPS-02 fix. Mansion plan R1–R4 is complete. Queued, each needing the owner: DEPS-02 approach B (drop the override via `eslint` 10.16.0 and `@typescript-eslint/parser` 8.74.0), R-026 perf, R-033 code-split, R-032.
