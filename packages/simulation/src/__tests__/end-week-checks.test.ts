@@ -5,7 +5,7 @@ import {
 } from '@haven/core';
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { executeTileTrialCommand } from '../tile-trial.js';
-import { executeWorldNpcCityCommand } from '../world-npc.js';
+import { executeWorldNpcCityCommand, executeWorldNpcCommand } from '../world-npc.js';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { runNpcLifeWeek } from '../npc-life-week.js';
 
@@ -157,4 +157,27 @@ it('two NPCs sharing one life record each get one weekly update', () => {
   if (!result.success) throw Error(JSON.stringify(result.error));
   expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([45, 45]);
   expect(state.npcs[0].life.stress).toBe(50);
+});
+
+// A command whose revision turns stale on its third read: main reads it twice, so the action succeeds.
+function staleOnThirdRead(state: CharacterLifeSessionState) {
+  let reads = 0;
+  return new Proxy({ type: 'UNASSIGN_NPC', expectedRevision: state.city.revision, npcId: state.npcs[0].character.id }, {
+    get(target, key, receiver) {
+      if (key === 'expectedRevision') return ++reads > 2 ? -1 : target.expectedRevision;
+      return Reflect.get(target, key, receiver);
+    },
+  });
+}
+
+it.each([
+  ['the NPC handler', (s: CharacterLifeSessionState, c: unknown) => executeWorldNpcCommand({ city: s.city, outside: s.outside, npcs: s.npcs }, c)],
+  ['the Character Life dispatcher', (s: CharacterLifeSessionState, c: unknown) => executeCharacterLifeCommand(s, c)],
+] as const)('%s reads an NPC command revision as often as main', (_, run) => {
+  const state = life();
+  const before = structuredClone(state);
+  const result = run(state, staleOnThirdRead(state));
+  if (!result.success) throw Error(JSON.stringify(result.error));
+  expect(result.next.city.revision).toBe(state.city.revision + 1);
+  expect(state).toEqual(before);
 });
