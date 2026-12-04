@@ -133,3 +133,14 @@
 
 - If test 1 still fails after D2, HOLD with the measured bytes. Adding components beyond D2 needs the owner.
 - `smoke.spec.ts` compares production and regression asset hashes. With several chunks it is expected to keep passing; a failure is a HOLD.
+
+## Correction 1 (2026-12-04, during Builder run)
+
+Owner (Tân), verbatim: "Duyệt sửa 1 dòng"; "Duyệt, làm tiếp"; "Cách A".
+
+- **HOLD 1 (t1-typecheck):** the Builder's test double `const Fake: Component = () => {};` failed svelte-check. Released for a one-line fix to `() => ({})`; re-run labels `t1-green-rerun`, `t1-typecheck-rerun`. Task 1 committed 06515d0.
+- **HOLD 2 (t2-red check):** the brief expected test 1 "Received 205794", measured on main before Task 1. Task 1's D5 catalog line sits in the main chunk (+44 B), so the RED baseline is **205838** (4 failed, 1 passed, test 2 passed). Claude's brief error; no code change.
+- **HOLD 3 (t2-green):** `error-log.spec.ts:91` timed out. With OptionsDialog lazy, the dialog calls `showModal()` only after its chunk loads; `go()` in `character-life-navigation.helpers.ts` checks `dialog:modal` once without waiting, and `injectDispatcher` slows every chunk, so the dialog opened after that check and blocked the nav click. Five e2e files open Options and act right after.
+  - **Decision (Cách A):** OptionsDialog stays a static import. D2 is now **10** components (OptionsDialog removed); D3 covers Report content only. `CharacterLifeShell.svelte` and `TitleScreen.svelte` return to their main content; `lazy-panel.ts` drops the `OptionsDialog` export.
+  - Cost: about 2.8 KB more first download (OptionsDialog chunk 2,482 B js + 353 B css gzip). Measured at HOLD 3 with 11 lazy: 171,650 B.
+  - `tests/e2e/first-download.spec.ts` v2 drops one line from test 3: `expect(loaded(requested, 'OptionsDialog')).toBe(true);`. New SHA-256 `4cd0b79e35884069e32618597e63ac7bc29bd5a650c92be8b2e31a4011afae7b` (copy at `delivery/red/first-download.v2.spec.ts`, 0 CR bytes). Test 3 still opens Options and checks the Error log region.
