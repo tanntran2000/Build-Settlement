@@ -1,0 +1,90 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: step0/npm-ci-rerun
+UTC start: 2026-12-02T13:39:15.497Z
+
+UTC start: 2026-12-02T13:39:15.373Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:15.436Z
+
+UTC start: 2026-12-02T13:39:15.436Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:15.496Z
+PASS: Correction 1 WP SHA-256
+PASS: Required base HEAD
+
+UTC start: 2026-12-02T13:39:15.500Z
+Command: ["git","branch","--show-current"]
+STDOUT:
+perf/r026-end-week
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:15.562Z
+PASS: Required branch
+
+UTC start: 2026-12-02T13:39:15.563Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:15.630Z
+PASS: Worktree clean
+
+UTC start: 2026-12-02T13:39:15.631Z
+Command: ["C:\\Program Files\\nodejs\\node.exe","--version"]
+STDOUT:
+v24.19.0
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:15.678Z
+
+UTC start: 2026-12-02T13:39:15.679Z
+Command: npm ci
+STDOUT:
+
+added 190 packages, and audited 196 packages in 11s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+STDERR:
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:27.444Z
+
+UTC start: 2026-12-02T13:39:27.445Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:39:27.540Z
+PASS: npm ci preserved clean worktree
+
+Phase completed: step0/npm-ci-rerun
+UTC end: 2026-12-02T13:39:27.541Z

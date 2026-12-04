@@ -1,0 +1,587 @@
+HEAD: 10dbaf5bb69f596addebe26209c196bb9f8eaf72
+Tree: 842dacf0a44cbb9defc384700ef0c37cde28773a
+Phase: task2/commit
+UTC: 2026-12-03T02:35:50.271Z
+
+UTC start: 2026-12-03T02:35:49.991Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+10dbaf5bb69f596addebe26209c196bb9f8eaf72
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:50.133Z
+
+UTC start: 2026-12-03T02:35:50.135Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+842dacf0a44cbb9defc384700ef0c37cde28773a
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:50.270Z
+
+UTC start: 2026-12-03T02:35:50.280Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+ M packages/simulation/src/__tests__/end-week-checks.test.ts
+ M packages/simulation/src/character-life-command.ts
+ M packages/simulation/src/npc-life-week.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:50.448Z
+PASS: Only task allowlisted changes
+
+UTC start: 2026-12-03T02:35:50.450Z
+Command: ["git","diff","--no-ext-diff","--no-color"]
+STDOUT:
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index 4feb8563..4c2e2212 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -6,6 +6,8 @@ import {
+ import { executeCharacterLifeCommand } from '../character-life-command.js';
+ import { executeTileTrialCommand } from '../tile-trial.js';
+ import { executeWorldNpcCityCommand } from '../world-npc.js';
++import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
++import { runNpcLifeWeek } from '../npc-life-week.js';
+ 
+ vi.mock('@haven/core', async importOriginal => {
+   const core = await importOriginal<typeof import('@haven/core')>();
+@@ -83,3 +85,45 @@ it('a fallen city returns CITY_FALLEN first', () => {
+   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: -1, expectedWeek: state.city.world.week });
+   expect(result).toEqual({ success: false, error: { code: 'CITY_FALLEN', message: 'The city has fallen. Start a New Game.' } });
+ });
++
++function life(): CharacterLifeSessionState {
++  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
++  if (!made.success) throw Error(made.error.message);
++  return withNpcs(made.value, NPC_TEST_KEYS);
++}
++
++// Filled from the recorded functional baseline before the Task 2 RED run.
++const POST_TASK1_END_WEEK_CLONES = 15;
++
++it('End Week makes no second copy of NPC life', () => {
++  const state = life();
++  expect(state.npcs).toHaveLength(3);
++  const clone = vi.spyOn(globalThis, 'structuredClone');
++  let result;
++  let cloneCount: number;
++  try {
++    result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
++    cloneCount = clone.mock.calls.length;
++  } finally { clone.mockRestore(); }
++  expect(result.success).toBe(true);
++  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES - state.npcs.length);
++});
++
++it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
++  const state = life(), before = structuredClone(state);
++  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week + Number(mismatch) });
++  if (mismatch) expect(result).toMatchObject({ success: false, error: { code: 'WEEK_MISMATCH' } });
++  else expect(result.success).toBe(true);
++  expect(state).toEqual(before);
++});
++
++it('runNpcLifeWeek still leaves its input unchanged', () => {
++  const state = life();
++  for (const npc of state.npcs) npc.life.stress = 50;
++  const before = structuredClone(state.npcs);
++  const result = runNpcLifeWeek(state.npcs, { week: state.city.world.week + 1, authority: state.city.society!.order.authority });
++  expect(result.npcs).not.toBe(state.npcs);
++  expect(result.npcs[0].life).not.toBe(state.npcs[0].life);
++  expect(result.npcs[0].life.stress).toBeLessThan(before[0].life.stress);
++  expect(state.npcs).toEqual(before);
++});
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 727ddd1a..90b892cc 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -2,7 +2,7 @@ import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, e
+ import { applyWorldNpcCityCommand, applyWorldNpcCommand } from './world-npc-apply.js';
+ import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
+ import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
+-import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';
++import { recordNpcLifeEvent, applyNpcLifeWeek } from './npc-life-week.js';
+ import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAcquisitionCommand, type AcquisitionCommandType } from './npc-acquisition.js';
+ 
+ import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
+@@ -110,7 +110,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+         next.player.character.health=Math.min(100,health+report.items.regen);
+       }
+-      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
++      const lifeWeek = applyNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
+       next.npcs = lifeWeek.npcs;
+       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
+         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
+diff --git a/packages/simulation/src/npc-life-week.ts b/packages/simulation/src/npc-life-week.ts
+index 805a5dd0..8c3ebb46 100644
+--- a/packages/simulation/src/npc-life-week.ts
++++ b/packages/simulation/src/npc-life-week.ts
+@@ -15,6 +15,11 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind)
+ 
+ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+   const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
++  return applyNpcLifeWeek(next, input);
++}
++
++// Internal: the caller already owns these NPCs and their nested life records.
++export function applyNpcLifeWeek(next: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
+   for (const npc of next) {
+     const life = npc.life, wasWorking = life.working;
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/__tests__/end-week-checks.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/character-life-command.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-life-week.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:50.705Z
+
+UTC start: 2026-12-03T02:35:50.706Z
+Command: ["git","add","--","packages/simulation/src/character-life-command.ts","packages/simulation/src/npc-life-week.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+STDOUT:
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/__tests__/end-week-checks.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/character-life-command.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-life-week.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:50.859Z
+
+UTC start: 2026-12-03T02:35:50.860Z
+Command: ["git","write-tree"]
+STDOUT:
+52b3cf437e8c48497375e042fd4364cc2d88c8d2
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.024Z
+
+UTC start: 2026-12-03T02:35:51.027Z
+Command: ["git","commit","-F","C:\\Users\\Admin\\.t3\\local-drafts\\r026\\delivery\\task2\\commit-message.txt"]
+STDOUT:
+[perf/r026-end-week 84c0b73f] perf(simulation): reuse the End Week copy for NPC life
+ 3 files changed, 51 insertions(+), 2 deletions(-)
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.305Z
+
+UTC start: 2026-12-03T02:35:51.306Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+52b3cf437e8c48497375e042fd4364cc2d88c8d2
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.416Z
+PASS: Committed tree equals staged verified implementation
+
+UTC start: 2026-12-03T02:35:51.418Z
+Command: ["git","show","HEAD:packages/simulation/src/character-life-command.ts"]
+STDOUT:
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+import { applyWorldNpcCityCommand, applyWorldNpcCommand } from './world-npc-apply.js';
+import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
+import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
+import { recordNpcLifeEvent, applyNpcLifeWeek } from './npc-life-week.js';
+import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAcquisitionCommand, type AcquisitionCommandType } from './npc-acquisition.js';
+
+import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
+import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
+import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
+import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+
+export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE'
+  | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+export type CharacterLifeCommandResult =
+  | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
+  | { success: false; error: { code: string; message: string } };
+
+const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+
+export function executeCharacterLifeCommand(session: unknown, raw: unknown): CharacterLifeCommandResult {
+  const live = isLiveCharacterLifeSessionState(session);
+  if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
+  let type: unknown;
+  try {
+    if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
+      return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+    }
+    type = Object.getOwnPropertyDescriptor(raw, 'type')?.value;
+  } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
+  if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+  if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (ITEM_COMMAND_TYPES.includes(type as ItemCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeItemCommand(session,raw);
+  }
+  if (PURSE_COMMAND_TYPES.includes(type as PurseCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executePurseCommand(session, type as PurseCommandType, raw);
+  }
+  if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType) &&
+      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeMansionCommand(session, type as MansionCommandType, raw);
+  }
+  if (isAcquisitionCommand(type)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeAcquisitionCommand(session, type, raw);
+  }
+  const societyAction = ['ENACT_LAW', 'REPEAL_LAW', 'CHOOSE_CARD_OPTION', 'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT'].includes(type) &&
+    live && !!session.city.society;
+  if (!['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE'].includes(type) && !societyAction) {
+    return fail('UNSUPPORTED_ACTION', 'This action is not supported in Character Life.');
+  }
+  if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+
+  if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
+  if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
+    return fail('CARD_PENDING', session.city.society?.pendingCard ? 'Answer the crisis first.' : 'Answer the robbery first.');
+  }
+
+  try {
+    const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+      ? payNpcWages(session) : undefined;
+    const opening = wages?.session ?? session;
+    const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs };
+    const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
+    const mansion: MansionWeekCharge | undefined = terms
+      ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+      : undefined;
+    const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
+      ? applyWorldNpcCommand(world, raw)
+      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
+        levySatisfactionCost(opening.player.purse.levyPercent,
+          donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion, false)
+      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined, true);
+    if (!result.success) return result;
+
+    const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs,
+      player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
+    const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
+    for (const npc of next.npcs) {
+      const previous = posts.get(npc.character.id);
+      if (previous !== undefined && previous !== npc.postTileId) {
+        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared');
+        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned');
+      }
+    }
+    let report=(result as {report?:Readonly<TileTrialReport>}).report;
+    const lordHealthLoss=report?.crimeEvent?.lordHealthLoss??0;
+    if(type==='END_WEEK'){
+      if(!report)throw Error('End Week did not produce a report.');
+      const wifeSaved = report.crimeEvent?.wifeSaved;
+      const health=next.player.character.health-lordHealthLoss;
+      const householdOpening = wifeSaved ? session.npcs.filter(npc => npc.character.id !== wifeSaved.id) : session.npcs;
+      if(wifeSaved){
+        next.player.character.health = Math.min(100, health + MANSION_CATALOG.wifeSaveHealth);
+        report.items.regen = 0;
+        const index = next.npcs.findIndex(npc => npc.character.id === wifeSaved.id);
+        if (index < 0) throw Error('The Wife was absent from the roster.');
+        next.npcs.splice(index, 1);
+        next.profiles.splice(index, 1);
+        settleDepartingEquipment(next, new Set([wifeSaved.id]));
+      }else if(health<=0){
+        next.player.character.health=0;
+        next.city.society!.crisis.stage='fallen';next.city.society!.crisis.fallCause='wounds';next.city.society!.pendingCard=null;
+        report.items.regen=0;
+      }else{
+        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+        next.player.character.health=Math.min(100,health+report.items.regen);
+      }
+      const lifeWeek = applyNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
+      next.npcs = lifeWeek.npcs;
+      if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
+        Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
+        report = Object.freeze({ ...report, npcLife: Object.freeze(lifeWeek.report) });
+      }
+      const { week, worldMetadata: { worldSeed } } = next.city.world;
+      const householdWeek = runHouseholdWeek(next.npcs, { week, opening: householdOpening });
+      next.npcs = householdWeek.npcs;
+      if (householdWeek.leftIds.size) {
+        next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
+        settleDepartingEquipment(next, householdWeek.leftIds);
+      }
+      const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
+      const { left, notices } = householdWeek.report;
+      const { wagesPaidMilli, unpaid } = wages!.report;
+      if (wagesPaidMilli || unpaid.length || notices.length || left.length) {
+        Object.freeze(left); Object.freeze(notices); Object.freeze(unpaid);
+        const before = wagesPaidMilli
+          ? Object.freeze({ ...report.before, gold: report.before.gold + wagesPaidMilli }) : report.before;
+        report = Object.freeze({ ...report, before, household: Object.freeze({
+          ...(market ?? emptyHouseholdReport()), left, wagesPaidMilli, unpaid, notices,
+        }) });
+        Object.freeze(report.household!.bought); Object.freeze(report.household!.sold);
+        Object.freeze(report.household!.released); Object.freeze(report.household!.lotsToRivals);
+      } else if (market) report = Object.freeze({ ...report, household: market });
+      const rosterChanged = wifeSaved || householdWeek.leftIds.size > 0 ||
+        next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);
+      const closingTerms = rosterChanged ? mansionTerms(next) : mansion?.terms;
+      if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion, closingTerms) });
+      const purse = runLevyWeek(next, report.taxMilli + report.goods.revenueMilli + (report.laws?.incomeMilli ?? 0));
+      const robbery = runHomeRobberyCheck(next, report.week, mansion?.paid ? closingTerms?.paid : closingTerms?.plain);
+      next.player.purse.donatedThisWeekMilli = 0;
+      const after = purse.levyPaidMilli > 0
+        ? Object.freeze({ ...report.after, gold: report.after.gold - purse.levyPaidMilli }) : report.after;
+      report = Object.freeze({ ...report, after, purse: robbery ? Object.freeze({ ...purse, robbery }) : purse });
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs,
+        wifeSaved ? { kind: 'died', id: wifeSaved.id, name: wifeSaved.name } : undefined);
+      if (wifeSaved && !hasAcquisitionRosterProof(next.city, next.npcs)) throw Error('The Wife departure could not be recorded.');
+    } else if (type === 'BUILD' || type === 'REPLACE' || type === 'SET_ENABLED') {
+      const { week, worldMetadata: { worldSeed } } = next.city.world;
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs);
+    }
+    if (isLiveCharacterLifeSessionState(next)) return { ...result, next, ...(report ? { report } : {}) };
+  } catch { return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.'); }
+  return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.532Z
+PASS: Committed blob CR bytes=0: packages/simulation/src/character-life-command.ts
+
+UTC start: 2026-12-03T02:35:51.533Z
+Command: ["git","show","HEAD:packages/simulation/src/npc-life-week.ts"]
+STDOUT:
+import { npcCityPostActive, P7A_TRIAL, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+
+export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
+type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
+
+// Callers own this life object: the weekly step clones input, and command results
+// already detach NPC records before recording a successful post transition.
+export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind): void {
+  const previous = Object.hasOwn(life.history.counters, kind) ? life.history.counters[kind] : 0;
+  const count = previous + 1;
+  if (!Number.isSafeInteger(count)) throw Error('NPC history counter overflow.');
+  life.history.counters = { ...life.history.counters, [kind]: count };
+  life.history.recent = [...life.history.recent, { week, kind }].slice(-P7A_TRIAL.recentCap);
+}
+
+export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+  const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
+  return applyNpcLifeWeek(next, input);
+}
+
+// Internal: the caller already owns these NPCs and their nested life records.
+export function applyNpcLifeWeek(next: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+  const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
+  for (const npc of next) {
+    const life = npc.life, wasWorking = life.working;
+    const halved = input.authority >= P7A_TRIAL.stressHalveAuthority &&
+      npc.character.relationshipToPlayer.affection >= P7A_TRIAL.stressHalveAffection;
+    const work = halved ? Math.floor(P7A_TRIAL.stressWork / 2) : P7A_TRIAL.stressWork;
+    life.stress = Math.max(0, Math.min(100, life.stress + (npcCityPostActive(npc) ? work : -P7A_TRIAL.stressRest)));
+    if (life.stress === 100) life.working = false;
+    else if (!life.working && life.stress <= P7A_TRIAL.stressResume) life.working = true;
+    life.arousal = Math.max(0, Math.min(100, life.arousal + Math.floor(life.lust / P7A_TRIAL.arousalDivisor)));
+    if (wasWorking && !life.working) {
+      report.exhausted.push(npc.character.id);
+      recordNpcLifeEvent(life, input.week, 'exhausted');
+    } else if (!wasWorking && life.working) {
+      report.recovered.push(npc.character.id);
+      recordNpcLifeEvent(life, input.week, 'recovered');
+    }
+    if ((input.week - life.birthWeek) % P7A_TRIAL.weeksPerYear === 0) {
+      report.birthdays.push(npc.character.id);
+      recordNpcLifeEvent(life, input.week, 'birthday');
+    }
+  }
+  return { npcs: next, report };
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.638Z
+PASS: Committed blob CR bytes=0: packages/simulation/src/npc-life-week.ts
+
+UTC start: 2026-12-03T02:35:51.639Z
+Command: ["git","show","HEAD:packages/simulation/src/__tests__/end-week-checks.test.ts"]
+STDOUT:
+import { beforeEach, expect, it, vi } from 'vitest';
+import {
+  createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState,
+  isTileTrialState, isWorldNpcList, isWorldSessionState, type CharacterLifeSessionState,
+} from '@haven/core';
+import { executeCharacterLifeCommand } from '../character-life-command.js';
+import { executeTileTrialCommand } from '../tile-trial.js';
+import { executeWorldNpcCityCommand } from '../world-npc.js';
+import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+import { runNpcLifeWeek } from '../npc-life-week.js';
+
+vi.mock('@haven/core', async importOriginal => {
+  const core = await importOriginal<typeof import('@haven/core')>();
+  return { ...core,
+    isLiveCharacterLifeSessionState: vi.fn(core.isLiveCharacterLifeSessionState),
+    isTileTrialState: vi.fn(core.isTileTrialState),
+    isWorldNpcList: vi.fn(core.isWorldNpcList),
+    isWorldSessionState: vi.fn(core.isWorldSessionState),
+  };
+});
+
+function session(): CharacterLifeSessionState {
+  const made = createCharacterLifeSession(42, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Synthetic Keeper' });
+  if (!made.success) throw Error(made.error.message);
+  const state = made.value;
+  const inventory = state.city.world.settlements[state.city.world.activeSettlementId!].inventory;
+  for (const key of ['gold', 'food', 'wood', 'iron'] as const) inventory[key] = 1000000;
+  state.city.goodsStock!.amountMilli = 1000000;
+  state.city.society!.stocksMilli = { stone: 100000, wool: 10000, cloth: 10000, herbs: 10000 };
+  return state;
+}
+
+const counts = () => [isLiveCharacterLifeSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState]
+  .map(check => vi.mocked(check).mock.calls.length);
+beforeEach(() => vi.clearAllMocks());
+
+it('END_WEEK runs one full input check and one full output check', () => {
+  const state = session();
+  vi.clearAllMocks();
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+  expect(result.success).toBe(true);
+  expect(counts()).toEqual([2, 0, 0, 0]);
+});
+
+it('BUILD keeps the Tile Trial result check', () => {
+  const state = session();
+  vi.clearAllMocks();
+  const result = executeCharacterLifeCommand(state, { type: 'BUILD', expectedRevision: state.city.revision, tileId: 'forest-1', typeId: 'logging' });
+  expect(result.success).toBe(true);
+  expect(counts()).toEqual([2, 1, 0, 0]);
+});
+
+it('SET_WORKERS over capacity still fails with INVALID_PLAN and changes nothing', () => {
+  const state = session();
+  const built = executeCharacterLifeCommand(state, { type: 'BUILD', expectedRevision: state.city.revision, tileId: 'forest-1', typeId: 'logging' });
+  expect(built.success).toBe(true);
+  if (!built.success) throw Error(built.error.message);
+  const before = structuredClone(built.next);
+  const result = executeCharacterLifeCommand(built.next, { type: 'SET_WORKERS', expectedRevision: built.next.city.revision, tileId: 'forest-1', workers: 3 });
+  expect(result).toMatchObject({ success: false, error: { code: 'INVALID_PLAN' } });
+  expect(built.next).toEqual(before);
+});
+
+it('exported city commands still reject a broken session', () => {
+  expect(executeTileTrialCommand({}, { type: 'END_WEEK' })).toEqual({
+    success: false, state: {}, error: { code: 'INVALID_STATE', message: 'Trial state is invalid; nothing was changed.' },
+  });
+  expect(executeWorldNpcCityCommand({ city: {}, outside: {}, npcs: [] }, { type: 'END_WEEK' })).toEqual({
+    success: false, error: { code: 'INVALID_STATE', message: 'World session is invalid; nothing was changed.' },
+  });
+});
+
+it('a session without goodsStock fails as on main', () => {
+  const state = session();
+  delete state.city.goodsStock;
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+  expect(result).toEqual({ success: false, error: { code: 'INVALID_STATE', message: 'World session is invalid; nothing was changed.' } });
+});
+
+it('a fallen city returns CITY_FALLEN first', () => {
+  const state = session();
+  state.city.society!.crisis.stage = 'fallen';
+  state.city.society!.crisis.fallCause = 'rebellion';
+  state.city.society!.pendingCard = null;
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: -1, expectedWeek: state.city.world.week });
+  expect(result).toEqual({ success: false, error: { code: 'CITY_FALLEN', message: 'The city has fallen. Start a New Game.' } });
+});
+
+function life(): CharacterLifeSessionState {
+  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+  if (!made.success) throw Error(made.error.message);
+  return withNpcs(made.value, NPC_TEST_KEYS);
+}
+
+// Filled from the recorded functional baseline before the Task 2 RED run.
+const POST_TASK1_END_WEEK_CLONES = 15;
+
+it('End Week makes no second copy of NPC life', () => {
+  const state = life();
+  expect(state.npcs).toHaveLength(3);
+  const clone = vi.spyOn(globalThis, 'structuredClone');
+  let result;
+  let cloneCount: number;
+  try {
+    result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+    cloneCount = clone.mock.calls.length;
+  } finally { clone.mockRestore(); }
+  expect(result.success).toBe(true);
+  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES - state.npcs.length);
+});
+
+it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
+  const state = life(), before = structuredClone(state);
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week + Number(mismatch) });
+  if (mismatch) expect(result).toMatchObject({ success: false, error: { code: 'WEEK_MISMATCH' } });
+  else expect(result.success).toBe(true);
+  expect(state).toEqual(before);
+});
+
+it('runNpcLifeWeek still leaves its input unchanged', () => {
+  const state = life();
+  for (const npc of state.npcs) npc.life.stress = 50;
+  const before = structuredClone(state.npcs);
+  const result = runNpcLifeWeek(state.npcs, { week: state.city.world.week + 1, authority: state.city.society!.order.authority });
+  expect(result.npcs).not.toBe(state.npcs);
+  expect(result.npcs[0].life).not.toBe(state.npcs[0].life);
+  expect(result.npcs[0].life.stress).toBeLessThan(before[0].life.stress);
+  expect(state.npcs).toEqual(before);
+});
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.751Z
+PASS: Committed blob CR bytes=0: packages/simulation/src/__tests__/end-week-checks.test.ts
+
+UTC start: 2026-12-03T02:35:51.753Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.872Z
+PASS: Clean committed worktree
+
+UTC start: 2026-12-03T02:35:51.874Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+84c0b73f556702921a7bfabbb18e0e7fd72fdc8c
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:51.966Z
+
+UTC start: 2026-12-03T02:35:51.967Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+52b3cf437e8c48497375e042fd4364cc2d88c8d2
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:52.066Z
+
+Phase completed: task2/commit
+UTC end: 2026-12-03T02:35:52.068Z

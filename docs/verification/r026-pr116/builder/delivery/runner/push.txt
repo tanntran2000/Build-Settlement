@@ -1,0 +1,41 @@
+HEAD: bcb602ca56a86553c4fca1528745dcc436d0d048
+Tree: 184ab91ce840f16dccf9c7ed79dd6b6526fcd72d
+Base: e2f4b781cde09950458cf92067aad5e317656b64
+Branch: perf/r026-end-week
+Phase: push
+UTC start: 2026-12-03T04:19:20.540Z
+PASS: At tested HEAD bcb602ca56a86553c4fca1528745dcc436d0d048
+PASS: Worktree clean
+PASS: gates2.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch perf/r026-end-week
+
+UTC start: 2026-12-03T04:19:20.925Z
+Command: git push -u origin perf/r026-end-week
+STDOUT:
+branch 'perf/r026-end-week' set up to track 'origin/perf/r026-end-week'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'perf/r026-end-week' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/perf/r026-end-week        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        perf/r026-end-week -> perf/r026-end-week
+
+Exit code: 0
+UTC end: 2026-12-03T04:19:24.959Z
+
+UTC start: 2026-12-03T04:19:24.959Z
+Command: git ls-remote --heads origin perf/r026-end-week
+STDOUT:
+bcb602ca56a86553c4fca1528745dcc436d0d048	refs/heads/perf/r026-end-week
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T04:19:25.740Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: push
+UTC end: 2026-12-03T04:19:25.741Z

@@ -1,0 +1,48 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: task1/implementation
+UTC: 2026-12-03T02:16:56.812Z
+
+UTC start: 2026-12-03T02:16:56.684Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:56.743Z
+
+UTC start: 2026-12-03T02:16:56.744Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:56.811Z
+PASS: Unique transform: export function executeTileTrialCommand(state: unknown, raw: unknown, ctx?: ItemWeekC
+PASS: Unique transform: !isTileTrialState(state) || !state.society || !state.goodsStock
+PASS: Unique transform: if (!isTileTrialState(next))
+PASS: Unique transform: executeWorldNpcCommand(session: unknown
+PASS: Unique transform:     if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(ses
+PASS: Unique transform:     if (!isNpcWorldSessionState(session)) return fail("INVALID_STATE", "World session
+PASS: Unique transform: executeWorldNpcCityCommand(session: unknown, raw: unknown,ctx?:ItemWeekContext,levyPe
+PASS: Unique transform:     if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(ses
+PASS: Unique transform: executeTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion)
+PASS: Unique transform: import { executeWorldNpcCityCommand, executeWorldNpcCommand } from './world-npc.js';
+PASS: Unique transform: export function executeCharacterLifeCommand(session: unknown, raw: unknown): Characte
+PASS: Unique transform: executeWorldNpcCommand(world, raw)
+PASS: Unique transform: executeWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
+PASS: Unique transform: opening.city.society!.difficulty)), mansion)
+PASS: Unique transform: executeWorldNpcCityCommand(world, raw)
+PASS: Unique transform: import * as delegates from '../world-npc.js';
+PASS: Unique transform: vi.spyOn(delegates, action.type === 'ASSIGN_NPC' ? 'executeWorldNpcCommand' : 'execut
+PASS: Unique transform:     expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, n
+PASS: Unique transform: it.each(['executeWorldNpcCommand', 'executeWorldNpcCityCommand'] as const)
+PASS: Unique transform: vi.spyOn(delegates, handler)
+PASS: Unique transform: const raw = handler === 'executeWorldNpcCommand'
+
+Phase completed: task1/implementation
+UTC end: 2026-12-03T02:16:56.837Z

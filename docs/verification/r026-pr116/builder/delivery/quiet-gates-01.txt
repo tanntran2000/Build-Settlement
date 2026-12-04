@@ -1,0 +1,67 @@
+HEAD: 84c0b73f556702921a7bfabbb18e0e7fd72fdc8c
+Tree: 52b3cf437e8c48497375e042fd4364cc2d88c8d2
+Phase: quiet-gates-01
+UTC: 2026-12-03T02:35:53.337Z
+
+UTC start: 2026-12-03T02:35:53.141Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+84c0b73f556702921a7bfabbb18e0e7fd72fdc8c
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:53.238Z
+
+UTC start: 2026-12-03T02:35:53.238Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+52b3cf437e8c48497375e042fd4364cc2d88c8d2
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:35:53.336Z
+
+UTC start: 2026-12-03T02:35:53.344Z
+Command: ["powershell.exe","-NoProfile","-File","C:\\Users\\Admin\\.t3\\local-drafts\\r026\\delivery\\quiet-machine.ps1"]
+STDOUT:
+{
+    "method":  "Win32_PerfFormattedData_PerfOS_Processor _Total PercentProcessorTime, five samples at one-second intervals",
+    "samples":  [
+                    {
+                        "utc":  "2026-12-03T02:36:07.5158456Z",
+                        "percent":  100
+                    },
+                    {
+                        "utc":  "2026-12-03T02:36:08.9789334Z",
+                        "percent":  100
+                    },
+                    {
+                        "utc":  "2026-12-03T02:36:10.4750519Z",
+                        "percent":  100
+                    },
+                    {
+                        "utc":  "2026-12-03T02:36:11.8121503Z",
+                        "percent":  99
+                    },
+                    {
+                        "utc":  "2026-12-03T02:36:13.1271920Z",
+                        "percent":  90
+                    }
+                ],
+    "listeners":  [
+
+                  ]
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:36:13.430Z
+PASS: Five CPU samples
+PASS: Valid CPU samples
+Quiet=false; mean=97.8%; max=100%; ports 4173/4174 free=true
+
+Phase completed: quiet-gates-01
+UTC end: 2026-12-03T02:36:13.436Z

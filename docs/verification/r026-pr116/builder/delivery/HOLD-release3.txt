@@ -1,0 +1,23 @@
+HOLD 4 — required existing-test change outside the binding file allowlist
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+
+Correction 3 authorized Task 1 RED rerun completed exactly as required:
+Vitest exit 1; two expected count failures, four behavior passes.
+The runner validated this result and exited 0.
+No unexpected command or runtime test failure occurred under release 3.
+
+Before implementation, source review found four existing cases in
+packages/simulation/src/__tests__/character-life-command.test.ts
+that require the exported world-npc handlers to remain the dispatcher's route:
+- Lines 319–323: two parameterized cases spy on exported handlers and require one call.
+- Lines 346–355: two parameterized cases inject invalid output through those handlers and require final rejection.
+
+D2 requires the dispatcher to call new internal handlers instead.
+Therefore these spies/injection points must be retargeted to the internal handlers.
+This existing test file is outside the WP file allowlist; edits require a scope amendment.
+No out-of-allowlist file was changed, no production implementation was started,
+and no suite was run to deliberately produce the already-predicted failures.
+See task1/existing-test-scope.md for the concrete proposed test-only adjustment.
+
+No further implementation, test, gate, smoke, bundle, commit or push attempted.

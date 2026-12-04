@@ -1,0 +1,21 @@
+{
+  "predeclaredUtc": "2026-12-02T14:12:26.075Z",
+  "owner": "Duyệt cách B",
+  "base": "e2f4b781cde09950458cf92067aad5e317656b64",
+  "head": "to be the pushed Builder head",
+  "rule": "WP D7: per difficulty (a) head pooled median < 50 ms; (b) base median - head median > max(|A2-A1| pooled median, Q87.5 |A2-A1| block medians); (c) every sampled result hash equals the base hash. p95 and first End Week report-only. One measured run; miss = HOLD.",
+  "design": {
+    "blocks": 16,
+    "dispatchesPerSidePerBlock": 24,
+    "warmupPerSide": 32,
+    "firstEndWeekPairs": 10
+  },
+  "sha256": {
+    "r026-rule.mjs": "e6da19262558eca894f87ddf71162f527fe27d7753a4dca44b74979c1c0d0ae3",
+    "r026-measure.mjs": "41151bda606f9b500e232860c652a88600fa003dca5b9b384beeeb34c3dffd82"
+  },
+  "fixtures": {
+    "normal": "b6bf70db416d67c1eb6f1b6240ce49b45760273bdb19a5ed6df01cec0a04094f",
+    "easy": "a89defdce79b20884ea09c7b3158374bbb050869fbf99a9171e024e8cbc087b7"
+  }
+}

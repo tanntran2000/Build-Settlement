@@ -1,0 +1,30 @@
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),crypto=require('node:crypto');
+const root='C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01';
+const delivery='C:/Users/Admin/.t3/local-drafts/r026/delivery';
+const log=path.join(delivery,'hold6-state.txt');
+if(fs.existsSync(log))throw Error('Handoff already recorded');
+function git(args){
+ fs.appendFileSync(log,`UTC start: ${new Date().toISOString()}\nCommand: ${JSON.stringify(['git',...args])}\n`);
+ const r=cp.spawnSync('git',args,{cwd:root,windowsHide:true,encoding:'utf8',maxBuffer:16*1024*1024});
+ fs.appendFileSync(log,`STDOUT:\n${r.stdout||''}\nSTDERR:\n${r.stderr||''}\nExit code: ${r.status}\nUTC end: ${new Date().toISOString()}\n`);
+ if(r.error||r.status!==0)throw r.error||Error('Read-only handoff command failed');return r.stdout;
+}
+const head=git(['rev-parse','HEAD']).trim(),tree=git(['rev-parse','HEAD^{tree}']).trim();
+fs.writeFileSync(log,`HEAD: ${head}\nTree: ${tree}\nHOLD 6 closure only; no gate/test/perf retry\n`+fs.readFileSync(log,'utf8'));
+git(['branch','--show-current']);git(['status','--porcelain=v1']);
+const stat=git(['diff','--stat','origin/main','HEAD']);
+const diff=git(['diff','--no-ext-diff','--no-color','origin/main','HEAD']);
+fs.writeFileSync(path.join(delivery,'implementation-diff.patch'),diff,'utf8');
+git(['log','-2','--format=%H %s']);
+const quiet=JSON.parse(fs.readFileSync(path.join(delivery,'quiet-gates-01.json'),'utf8'));
+const summary={head,tree,task1:{head:'10dbaf5bb69f596addebe26209c196bb9f8eaf72',red:{failed:2,passed:4,exit:1,prescribed:true},green:{files:67,tests:1419,exit:0}},task2:{head,postTask1Clones:15,headClones:12,npcCount:3,red:{failed:1,passed:9,exit:1,prescribed:true},green:{files:67,tests:1423,exit:0}},gates:'not run; launcher precondition exit 1',quiet:{mean:quiet.mean,max:quiet.max,portsFree:quiet.listeners.length===0},smoke:'not run',fullWorkspaceUnit:'not run',bundle:'not measured',push:'not attempted',pr:'not opened'};
+fs.writeFileSync(path.join(delivery,'results-summary.json'),JSON.stringify(summary,null,2)+'\n','utf8');
+const readme=fs.readFileSync(path.join(delivery,'README.md'),'utf8');
+fs.writeFileSync(path.join(delivery,'README.md'),`# Current disposition — HOLD 6: gates launcher precondition\n\nOwner (Tân), verbatim, 2026-12-03: "Duyệt cách A" (HOLD release 5).\n\nTask 1 committed as 10dbaf5bb69f596addebe26209c196bb9f8eaf72 after all seven files matched the HOLD5 snapshot byte-for-byte. Corrected porcelain parsing retains leading status whitespace and removes only the trailing newline. The allowlist check was retained. No Task 1 source or tests were changed or rerun. All seven committed blobs had zero CR bytes.\n\nTask 2 RED recorded 15 clones on the three-NPC fixture after Task 1; exactly the clone-count test failed against target 12, with nine tests passing. Only the approved per-NPC life copy was removed from the dispatcher path; exported runNpcLifeWeek still clones and calls the internal owned-data function. GREEN: 67 files / 1423 simulation tests, exit0, including clone count12 and input preservation tests. Committed as ${head}; changed committed blobs had zero CR bytes.\n\nHEAD ${head}, tree ${tree}; clean worktree.\n\nBefore gates, five CPU samples were 100,100,100,99,90%; mean97.8%, max100%, ports4173/4174 free. This was not quiet. The Builder prematurely launched gates before inspecting that output instead of waiting and rechecking after five minutes as the WP requires. The launcher guard returned exit1 before gate1 or any lint/typecheck/architecture/full-unit/build/smoke command. No quiet retry, gate retry or further execution followed, under the unchanged HOLD rule. See gates.txt and quiet-gates-01.txt/.json.\n\nNo full-workspace unit total, smoke total, bundle delta or push result is available. No PR was opened; no perf/profile or Windows event-log query was run. Claude still owns performance acceptance. Both implementation commits are retained locally on perf/r026-end-week; assigned worktree retained, storage reclaimed0 bytes.\n\nCommitted diff stat:\n\n\x60\x60\x60text\n${stat}\x60\x60\x60\n\n`+readme,'utf8');
+fs.appendFileSync(path.join(delivery,'progress.md'),'\nRelease 5: Task1 committed after snapshot equality; Task2 RED15 expected12, GREEN1423 tests, committed84c0b73f.\nTask3: HOLD — machine not quiet, premature gates-launcher guard failed before gate1. No retry.\n');
+for(const f of ['run-builder-release5.cjs','commit-task.cjs','commit-rerun.cjs','count-post-task1.mjs','task2-red.cjs','quiet.cjs','gates.cjs','close-hold6.cjs'])fs.copyFileSync(path.join(delivery,'..',f),path.join(delivery,f));
+fs.copyFileSync(path.join(delivery,'SHA256SUMS.txt'),path.join(delivery,'SHA256SUMS-release4.txt'));
+const files=[];function walk(d){for(const f of fs.readdirSync(d)){const p=path.join(d,f);if(fs.statSync(p).isDirectory())walk(p);else if(p!==path.join(delivery,'SHA256SUMS.txt'))files.push(p);}}walk(delivery);
+const rows=files.sort().map(p=>{const b=fs.readFileSync(p);if(/\.(md|txt|cjs|mjs|ts|json|patch|ps1)$/.test(p))new TextDecoder('utf-8',{fatal:true}).decode(b);return crypto.createHash('sha256').update(b).digest('hex')+'  '+path.relative(delivery,p).replaceAll('\\','/');});
+fs.writeFileSync(path.join(delivery,'SHA256SUMS.txt'),rows.join('\n')+'\n','utf8');
+console.log(JSON.stringify(summary,null,2));console.log(stat);console.log('HOLD 6 evidence preserved. No further execution attempt.');

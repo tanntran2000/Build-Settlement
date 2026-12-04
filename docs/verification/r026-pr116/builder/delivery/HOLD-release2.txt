@@ -1,0 +1,15 @@
+HOLD 3 under HOLD release 2 (Correction 2)
+UTC observed: 2026-12-02T14:11:06.717Z
+Phase: Task 1 RED result inspection
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+
+Expected by WP: two count tests fail; four behavior tests pass.
+Actual: Vitest exit 1; three failures / three passes.
+Both count tests reported baseline counts 3 / 3 / 1 / 1 as expected.
+Unexpected failure: a fallen city returns CITY_FALLEN first.
+Expected: CITY_FALLEN / The city has fallen. Start a New Game.
+Actual: INVALID_STATE / World session is invalid; nothing was changed.
+The Builder's test changes crisis.stage to fallen without establishing a fully valid fallen state. The test setup has not been corrected or rerun.
+
+No production implementation, further test attempt, measurement, gate, smoke, build, commit or push follows this HOLD.

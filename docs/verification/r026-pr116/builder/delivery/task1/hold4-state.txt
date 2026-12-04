@@ -1,0 +1,47 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+HOLD 4 handoff only
+UTC start: 2026-12-03T01:52:32.447Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:52:32.507Z
+UTC start: 2026-12-03T01:52:32.507Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:52:32.571Z
+UTC start: 2026-12-03T01:52:32.573Z
+Command: ["git","branch","--show-current"]
+STDOUT:
+perf/r026-end-week
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:52:32.634Z
+UTC start: 2026-12-03T01:52:32.634Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+?? packages/simulation/src/__tests__/end-week-checks.test.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:52:32.702Z
+UTC start: 2026-12-03T01:52:32.703Z
+Command: ["git","diff","--stat","origin/main","HEAD"]
+STDOUT:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:52:32.764Z

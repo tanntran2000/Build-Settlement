@@ -1,0 +1,21 @@
+R-026 independent review, round 2 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git show / git diff / git grep on commits); the working tree is in use by the Tester. Do not run WMI/process queries or read skills.
+
+Branch: perf/r026-end-week, head 82baa781242bbeb0f746b34d3ff03aebdccca50d (tree c7af942eba3e8c7200d3b075a2f0255a4c2f3e51), base main e2f4b781cde09950458cf92067aad5e317656b64. Commits: 10dbaf5 (Task 1), 84c0b73 (Task 2), bcb602c (type fix at world-npc.ts:42), 82baa78 (Correction 5).
+Binding WP: docs/superpowers/plans/2026-12-02-r026-end-week-perf.md at 1fcf2fdd62d901b45f63a417cc5de0d83d563325 (branch docs/r026-perf), with design docs/superpowers/specs/2026-12-02-r026-end-week-perf-design.md. Read the WP first, especially Correction 5 (it answers your round-1 findings) and the File allowlist.
+Your round-1 verdict (FAIL, 3 P1) is at C:/Users/Admin/.t3/local-drafts/r026/astra-review/astra-round1.md. Read it.
+Owner (Tân), verbatim, in order: "R-026 tối ưu perf", "Trung vị dưới 50 ms", "Duyệt cách A", "Duyệt thiết kế", "Duyệt G1", "Duyệt cách A" (HOLD 1), "Duyệt cách B" (HOLD 2), "Duyệt correction 3", "Duyệt correction 4", "Duyệt cách A" (HOLD 5), "Duyệt cách A" (HOLD 6), "Duyệt sửa dòng 42" (HOLD 7), "Duyệt cách A" (HOLD 8), "Duyệt cách A" (HOLD 9, Correction 5).
+
+Check and report:
+1. Round-1 P1 findings, each closed at head with file:line evidence:
+   a. ASSIGN_NPC, UNASSIGN_NPC and MOVE_NPC_HOME go through the exported executeWorldNpcCommand again, so the reordered-Planning-map input returns INVALID_STATE with base's message and the input is unchanged.
+   b. END_WEEK keeps base's Tile Trial INVALID_PLAN result check (D5 withdrawn; no checkResult parameter remains in applyTileTrialCommand or applyWorldNpcCityCommand), so the split-cohort input returns INVALID_PLAN as on base.
+   c. npc-life-week.ts equals base byte for byte (`git diff e2f4b78 82baa78 -- packages/simulation/src/npc-life-week.ts` empty) and the dispatcher calls runNpcLifeWeek, so two NPCs sharing one life record each get one weekly update (stress 50 → 45 each) and the caller's record stays 50.
+2. The three new tests in end-week-checks.test.ts assert exactly those three base results; the retargeted cases in character-life-command.test.ts keep every assertion from base (exact-once, raw identity, nested mutation, input equality, invalid NPC age, EXECUTION_ERROR, unchanged input); the END_WEEK check-count test now expects [2, 1, 0, 0] and the clone-count test expects 15. No test deleted, skipped, weakened or given a longer timeout.
+3. Behaviour equivalence for every other command type the Character Life dispatcher accepts: head returns the same success result or the same error code and message as base. Name any input where base and head differ.
+4. Scope and API (LAW-01, LAW-08): `git diff --stat e2f4b78 82baa78` touches only allowlisted files; index.ts re-exports no new internal module; public executeTileTrialCommand, executeWorldNpcCommand, executeWorldNpcCityCommand and runNpcLifeWeek keep base signatures, validation and error order; no CI, config, dependency or .github change.
+5. Copy safety (LAW-04): no object reachable from the input session is mutated on success or failure; no shared mutable reference inside the returned roster that base would not have.
+6. LAW-02 / LAW-03: no DOM or UI import in simulation; no new randomness or clock.
+
+Context (Claude Tester and Builder, for reference, not for you to re-run): Claude dry-ran the three round-1 inputs as tests: 3 failed at bcb602c, 3 passed at base e2f4b78. Builder runner at 82baa78: typecheck exit 0, simulation tests pass, gates 1–7 exit 0 (3,714 unit tests), full smoke 469 passed, remote equals 82baa78. The perf re-measure at 82baa78 runs separately.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/r026/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the git commands you ran. Reply with the verdict and the file's SHA-256.

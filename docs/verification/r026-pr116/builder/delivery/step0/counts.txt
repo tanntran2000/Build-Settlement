@@ -1,0 +1,56 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: step0/counts
+UTC start: 2026-12-02T13:40:09.497Z
+
+UTC start: 2026-12-02T13:40:09.363Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:40:09.426Z
+
+UTC start: 2026-12-02T13:40:09.427Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:40:09.496Z
+
+UTC start: 2026-12-02T13:40:09.504Z
+Command: npx vitest run packages/simulation/src/__tests__/end-week-checks.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  20:40:11
+   Duration  1.48s (transform 890ms, setup 0ms, import 1.14s, tests 60ms, environment 0ms)
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T13:40:13.387Z
+FAIL: Both baseline count vectors equal 3/3/1/1
+
+HOLD: AssertionError [ERR_ASSERTION]: Both baseline count vectors equal 3/3/1/1
+    at check (C:\Users\Admin\.t3\local-drafts\r026\run-builder.cjs:28:79)
+    at module.exports (C:\Users\Admin\.t3\local-drafts\r026\baseline.cjs:7:3)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\r026\run-builder.cjs:44:43)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-02T13:40:13.391Z

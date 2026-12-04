@@ -1,0 +1,51 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: release2-preflight
+UTC: 2026-12-02T14:10:41.217Z
+
+UTC start: 2026-12-02T14:10:41.102Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T14:10:41.162Z
+
+UTC start: 2026-12-02T14:10:41.163Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T14:10:41.217Z
+PASS: Correction 2 binding WP hash
+
+UTC start: 2026-12-02T14:10:41.222Z
+Command: ["git","branch","--show-current"]
+STDOUT:
+perf/r026-end-week
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T14:10:41.285Z
+PASS: Required branch and base
+
+UTC start: 2026-12-02T14:10:41.286Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+?? packages/simulation/src/__tests__/end-week-checks.test.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-02T14:10:41.356Z
+PASS: Only authorized untracked baseline test
+PASS: No CodeGraph index; source fallback
+
+Phase completed: release2-preflight
+UTC end: 2026-12-02T14:10:41.360Z

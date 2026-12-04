@@ -1,0 +1,129 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: task1/red-rerun
+UTC: 2026-12-03T01:50:52.982Z
+
+UTC start: 2026-12-03T01:50:52.707Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:50:52.845Z
+
+UTC start: 2026-12-03T01:50:52.846Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:50:52.981Z
+PASS: Correction 3 WP SHA-256
+
+UTC start: 2026-12-03T01:50:52.993Z
+Command: ["git","branch","--show-current"]
+STDOUT:
+perf/r026-end-week
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:50:53.130Z
+PASS: Base/branch
+
+UTC start: 2026-12-03T01:50:53.132Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+?? packages/simulation/src/__tests__/end-week-checks.test.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T01:50:53.284Z
+PASS: Only allowlisted baseline test
+Prescribed RED: exactly two count tests fail, four behavior tests pass.
+
+UTC start: 2026-12-03T01:50:53.289Z
+Command: npx vitest run packages/simulation/src/__tests__/end-week-checks.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (6 tests | 2 failed) 242ms
+   × END_WEEK runs one full input check and one full output check 138ms
+   × BUILD keeps the Tile Trial result check 32ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  08:50:58
+   Duration  3.61s (transform 1.58s, setup 0ms, import 2.05s, tests 242ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > END_WEEK runs one full input check and one full output check
+AssertionError: expected [ 3, 3, 1, 1 ] to deeply equal [ 2, +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   0,
+-   0,
+-   0,
++   3,
++   3,
++   1,
++   1,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:40:20
+     38|   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK'…
+     39|   expect(result.success).toBe(true);
+     40|   expect(counts()).toEqual([2, 0, 0, 0]);
+       |                    ^
+     41| });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > BUILD keeps the Tile Trial result check
+AssertionError: expected [ 3, 3, 1, 1 ] to deeply equal [ 2, 1, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   2,
++   3,
++   3,
++   1,
+    1,
+-   0,
+-   0,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:48:20
+     46|   const result = executeCharacterLifeCommand(state, { type: 'BUILD', e…
+     47|   expect(result.success).toBe(true);
+     48|   expect(counts()).toEqual([2, 1, 0, 0]);
+       |                    ^
+     49| });
+     50|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-03T01:51:02.410Z
+PASS: Exactly two count failures and four behavior passes
+
+Phase completed: task1/red-rerun
+UTC end: 2026-12-03T01:51:02.412Z

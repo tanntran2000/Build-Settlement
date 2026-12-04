@@ -1,0 +1,62 @@
+import { beforeEach, expect, it, vi } from 'vitest';
+import {
+  createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState,
+  isTileTrialState, isWorldNpcList, isWorldSessionState, type CharacterLifeSessionState,
+} from '@haven/core';
+import { executeCharacterLifeCommand } from '../character-life-command.js';
+
+vi.mock('@haven/core', async importOriginal => {
+  const core = await importOriginal<typeof import('@haven/core')>();
+  return { ...core,
+    isLiveCharacterLifeSessionState: vi.fn(core.isLiveCharacterLifeSessionState),
+    isTileTrialState: vi.fn(core.isTileTrialState),
+    isWorldNpcList: vi.fn(core.isWorldNpcList),
+    isWorldSessionState: vi.fn(core.isWorldSessionState),
+  };
+});
+
+function session(): CharacterLifeSessionState {
+  const made = createCharacterLifeSession(42, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Synthetic Keeper' });
+  if (!made.success) throw Error(made.error.message);
+  const state = made.value;
+  const inventory = state.city.world.settlements[state.city.world.activeSettlementId!].inventory;
+  for (const key of ['gold', 'food', 'wood', 'iron'] as const) inventory[key] = 1000000;
+  state.city.goodsStock!.amountMilli = 1000000;
+  state.city.society!.stocksMilli = { stone: 100000, wool: 10000, cloth: 10000, herbs: 10000 };
+  return state;
+}
+
+const counts = () => [isLiveCharacterLifeSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState]
+  .map(check => vi.mocked(check).mock.calls.length);
+beforeEach(() => vi.clearAllMocks());
+
+it('records main END_WEEK input and output check counts', () => {
+  const state = session();
+  vi.clearAllMocks();
+  const clone = vi.spyOn(globalThis, 'structuredClone');
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+  const observed = counts(), cloneCount = clone.mock.calls.length;
+  clone.mockRestore();
+  console.log('R026_BASELINE ' + JSON.stringify({ command: 'END_WEEK', counts: observed, structuredClone: cloneCount, success: result.success }));
+  expect(result.success).toBe(true);
+  expect(observed).toEqual([3, 3, 1, 1]);
+});
+
+it('records main BUILD input and output check counts', () => {
+  const state = session();
+  vi.clearAllMocks();
+  const result = executeCharacterLifeCommand(state, { type: 'BUILD', expectedRevision: state.city.revision, tileId: 'forest-1', typeId: 'logging' });
+  const observed = counts();
+  console.log('R026_BASELINE ' + JSON.stringify({ command: 'BUILD', counts: observed, success: result.success }));
+  expect(result.success).toBe(true);
+  expect(observed).toEqual([3, 3, 1, 1]);
+});
+
+it('records main missing goodsStock failure', () => {
+  const state = session();
+  delete state.city.goodsStock;
+  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+  expect(result.success).toBe(false);
+  if (result.success) throw Error('Expected missing goodsStock to fail');
+  console.log('R026_MISSING_STOCK ' + JSON.stringify({ success: result.success, error: result.error }));
+});

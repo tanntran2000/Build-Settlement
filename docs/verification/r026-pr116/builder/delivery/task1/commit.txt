@@ -1,0 +1,54 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: task1/commit
+UTC: 2026-12-03T02:18:16.600Z
+
+UTC start: 2026-12-03T02:18:16.479Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:18:16.539Z
+
+UTC start: 2026-12-03T02:18:16.539Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:18:16.599Z
+
+UTC start: 2026-12-03T02:18:16.604Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+ M packages/simulation/src/__tests__/character-life-command.test.ts
+ M packages/simulation/src/character-life-command.ts
+ M packages/simulation/src/tile-trial.ts
+ M packages/simulation/src/world-npc.ts
+?? packages/simulation/src/__tests__/end-week-checks.test.ts
+?? packages/simulation/src/tile-trial-apply.ts
+?? packages/simulation/src/world-npc-apply.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:18:16.687Z
+FAIL: Only task allowlisted changes
+
+HOLD: AssertionError [ERR_ASSERTION]: Only task allowlisted changes
+    at check (C:\Users\Admin\.t3\local-drafts\r026\run-builder-release4.cjs:29:79)
+    at module.exports (C:\Users\Admin\.t3\local-drafts\r026\commit-task.cjs:7:2)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\r026\run-builder-release4.cjs:33:41)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-03T02:18:16.690Z

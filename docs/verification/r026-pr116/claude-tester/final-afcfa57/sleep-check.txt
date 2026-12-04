@@ -1,0 +1,5 @@
+Claude (Tester) read-only check, 2026-12-04.
+Head afcfa575c063930f110f1a918e04097bd1d7745d; perf 03:54:40Z-04:02:58Z, gates 04:09:18Z-04:12:49Z, smoke 04:12:56Z-04:55:35Z.
+Query: Get-WinEvent System log 03:50Z-05:00Z, providers Microsoft-Windows-Kernel-Power and Microsoft-Windows-Power-Troubleshooter (no message rendering).
+Result: 0 power events.
+Conclusion: no host sleep during the afcfa57 perf, gate and smoke runs.

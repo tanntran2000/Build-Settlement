@@ -1,0 +1,72 @@
+HEAD: e2f4b781cde09950458cf92067aad5e317656b64
+Tree: 74af591e4a9567559b543e47b4054546bb145730
+Phase: release4-preflight
+UTC: 2026-12-03T02:16:08.795Z
+
+UTC start: 2026-12-03T02:16:08.680Z
+Command: ["git","rev-parse","HEAD"]
+STDOUT:
+e2f4b781cde09950458cf92067aad5e317656b64
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:08.740Z
+
+UTC start: 2026-12-03T02:16:08.741Z
+Command: ["git","rev-parse","HEAD^{tree}"]
+STDOUT:
+74af591e4a9567559b543e47b4054546bb145730
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:08.794Z
+PASS: Correction 4 WP hash
+
+UTC start: 2026-12-03T02:16:08.799Z
+Command: ["git","branch","--show-current"]
+STDOUT:
+perf/r026-end-week
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:08.856Z
+PASS: Required branch/base
+
+UTC start: 2026-12-03T02:16:08.857Z
+Command: ["git","status","--porcelain=v1"]
+STDOUT:
+?? packages/simulation/src/__tests__/end-week-checks.test.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:08.930Z
+PASS: Only authorized test before implementation
+
+UTC start: 2026-12-03T02:16:08.931Z
+Command: ["rg","-n","INVALID_COMMAND|INVALID_STATE|STALE_COMMAND|spyOn","packages/simulation/src/__tests__/world-npc.test.ts"]
+STDOUT:
+73:  it('UNKNOWN_NPC, STALE_COMMAND, FORBIDDEN in Report, INVALID_COMMAND, INVALID_STATE', () => {
+78:      .toMatchObject({ success: false, error: { code: 'STALE_COMMAND' } });
+83:    rejects(session(), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0' }, 'INVALID_COMMAND');
+84:    rejects(session(), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0', tileId: 'field-1', extra: 1 }, 'INVALID_COMMAND');
+85:    rejects(session(), { type: 'ASSIGN_NPC', npcId: 7, tileId: 'field-1' }, 'INVALID_COMMAND');
+86:    rejects(session(), { type: 'BUILD', tileId: 'plain-2', typeId: 'processor' }, 'INVALID_COMMAND');
+88:    expect(executeWorldNpcCommand(session(), getter)).toMatchObject({ success: false, error: { code: 'INVALID_COMMAND' } });
+90:    rejects(bad, { type: 'UNASSIGN_NPC', npcId: 'npc_w1_guild_1' }, 'INVALID_STATE');
+91:    expect(executeWorldNpcCommand(null, { type: 'UNASSIGN_NPC', expectedRevision: 0, npcId: 'npc_w1_guild_0' })).toMatchObject({ success: false, error: { code: 'INVALID_STATE' } });
+139:      .toMatchObject({ success: false, error: { code: 'STALE_COMMAND' } });
+145:      .toMatchObject({ success: false, error: { code: 'INVALID_COMMAND' } });
+148:      .toMatchObject({ success: false, error: { code: 'INVALID_STATE' } });
+164:        .toMatchObject({ success: false, error: { code: 'INVALID_STATE' } });
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-03T02:16:09.005Z
+
+Phase completed: release4-preflight
+UTC end: 2026-12-03T02:16:09.005Z
