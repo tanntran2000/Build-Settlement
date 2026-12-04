@@ -1,5 +1,6 @@
 import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
-import { executeWorldNpcCityCommand, executeWorldNpcCommand } from './world-npc.js';
+import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+import { executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
 import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
 import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';
@@ -20,7 +21,8 @@ export type CharacterLifeCommandResult =
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 
 export function executeCharacterLifeCommand(session: unknown, raw: unknown): CharacterLifeCommandResult {
-  if (isLiveCharacterLifeSessionState(session) && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
+  const live = isLiveCharacterLifeSessionState(session);
+  if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
   let type: unknown;
   try {
     if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
@@ -31,28 +33,28 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
   if (ITEM_COMMAND_TYPES.includes(type as ItemCommandType)) {
-    if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeItemCommand(session,raw);
   }
   if (PURSE_COMMAND_TYPES.includes(type as PurseCommandType)) {
-    if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executePurseCommand(session, type as PurseCommandType, raw);
   }
   if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType) &&
       !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
-    if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeMansionCommand(session, type as MansionCommandType, raw);
   }
   if (isAcquisitionCommand(type)) {
-    if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeAcquisitionCommand(session, type, raw);
   }
   const societyAction = ['ENACT_LAW', 'REPEAL_LAW', 'CHOOSE_CARD_OPTION', 'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT'].includes(type) &&
-    isLiveCharacterLifeSessionState(session) && !!session.city.society;
+    live && !!session.city.society;
   if (!['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE'].includes(type) && !societyAction) {
     return fail('UNSUPPORTED_ACTION', 'This action is not supported in Character Life.');
   }
-  if (!isLiveCharacterLifeSessionState(session)) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+  if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
 
   if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
   if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
@@ -70,10 +72,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       : undefined;
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
       ? executeWorldNpcCommand(world, raw)
-      : type === 'END_WEEK' ? executeWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
+      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
         levySatisfactionCost(opening.player.purse.levyPercent,
           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
-      : executeWorldNpcCityCommand(world, raw);
+      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
     if (!result.success) return result;
 
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs,

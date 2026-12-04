@@ -7,6 +7,7 @@ import { deserializeCharacterLifeSave,serializeCharacterLifeSave } from '@haven/
 import { afterEach,describe,expect,it,vi } from 'vitest';
 import { executeCharacterLifeCommand,type CharacterLifeActionType,type CharacterLifeCommandResult } from '../character-life-command.js';
 import * as delegates from '../world-npc.js';
+import * as applies from '../world-npc-apply.js';
 
 function life(seed = 0): CharacterLifeSessionState {
   const r = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
@@ -316,10 +317,11 @@ describe('success detaches all five parts', () => {
     { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0', tileId: 'field-1' },
   ])('$type detaches nested mutable session data', action => {
     const s = freeze(life()), before = structuredClone(s);
-    const spy = vi.spyOn(delegates, action.type === 'ASSIGN_NPC' ? 'executeWorldNpcCommand' : 'executeWorldNpcCityCommand');
+    const spy = action.type === 'ASSIGN_NPC' ? vi.spyOn(delegates, 'executeWorldNpcCommand') : vi.spyOn(applies, 'applyWorldNpcCityCommand');
     const raw = freeze({ expectedRevision: s.city.revision, ...action });
     const r = success(executeCharacterLifeCommand(s, raw));
-    expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw);
+    if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw);
+    else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw, undefined, 0, undefined);
     expect(spy.mock.calls[0][1]).toBe(raw);
     r.next.city.world.settlements.settlement_haven_01.inventory.gold = -1;
     r.next.outside.tiles[0].knownBy.push('tampered');
@@ -343,11 +345,12 @@ describe('success detaches all five parts', () => {
     expect(r).toEqual(outputBefore);
   });
 
-  it.each(['executeWorldNpcCommand', 'executeWorldNpcCityCommand'] as const)('revalidates invalid successful output from %s', handler => {
+  it.each(['executeWorldNpcCommand', 'applyWorldNpcCityCommand'] as const)('revalidates invalid successful output from %s', handler => {
     const s = freeze(life()), before = structuredClone(s), invalid = life();
     invalid.npcs[0].character.age = 17;
-    vi.spyOn(delegates, handler).mockReturnValueOnce({ success: true,
-      next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs } });
+    const output = { success: true as const, next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs } };
+    if (handler === 'executeWorldNpcCommand') vi.spyOn(delegates, handler).mockReturnValueOnce(output);
+    else vi.spyOn(applies, handler).mockReturnValueOnce(output);
     const raw = handler === 'executeWorldNpcCommand'
       ? { type: 'ASSIGN_NPC', expectedRevision: s.city.revision, npcId: 'npc_w1_guild_0', tileId: 'field-1' }
       : { type: 'BUILD', expectedRevision: s.city.revision, tileId: 'forest-1', typeId: 'logging' };
