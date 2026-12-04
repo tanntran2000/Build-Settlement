@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** draft for owner approval (G1), 2026-12-04. Owner (Tân), verbatim: "R-033 code-split"; "Lần tải đầu"; "Cách A"; "Duyệt thiết kế".
+**Status:** approved by the owner (G1), 2026-12-04, including the D6 test edit. Owner (Tân), verbatim: "R-033 code-split"; "Lần tải đầu"; "Cách A"; "Duyệt thiết kế"; "Duyệt G1".
 
 **Goal:** Panels that the player opens load their own file on open, so the first download (JS + CSS that `index.html` loads) is under 200,000 B gzip. Every panel behaves as before.
 
@@ -123,7 +123,7 @@
 
 ## Lessons applied
 
-- Shared runner only; quiet-machine wait before gates and smoke; laptop plugged in, lid open, keep-awake on.
+- Shared runner only; quiet-machine wait before gates and smoke; laptop plugged in, lid open, keep-awake on. RED steps use the runner's `red:<label>` kind (passes only on a non-zero exit; runner SHA-256 `e6bbf3954d698480fd44ca10549f310d6f2f1ef71ccafd539f7176792b5df4f9`, self-test 13/13).
 - Commit messages from a fresh file per commit (G6 2c25cda reused a stale message file); committed blobs checked for 0 CR bytes.
 - When a WP moves a code path, grep existing tests that depend on the old shape and name them up front (R-026 correction 4; here D6).
 - Every GREEN step runs `npm run typecheck`, not only the tests (R-026 HOLD 7).
