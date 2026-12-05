@@ -1,6 +1,6 @@
 # DEPS-02B: drop the minimatch override (lint tools that accept the patched minimatch)
 
-**Status:** draft for owner G1. Owner (Tân), verbatim: "DEPS-02 cách B".
+**Status:** approved by the owner (G1), 2026-12-05. Owner (Tân), verbatim: "DEPS-02 cách B"; "Duyệt G1".
 
 **Why:** DEPS-02 (PR #115) fixed the `minimatch` advisories by raising the root `overrides` pin to `11.0.10` (approach A). While that override exists, every future `minimatch` advisory needs another `package.json` edit, and the override hides what the lint tools really ask for. Approach B, queued by the owner on 2026-12-02, moves to lint-tool versions that accept a patched `minimatch` on their own and removes the override. `minimatch` is dev-only (lint tools); no project source imports it and the game bundle does not include it.
 
