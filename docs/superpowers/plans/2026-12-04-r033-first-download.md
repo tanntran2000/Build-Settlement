@@ -144,3 +144,12 @@ Owner (Tân), verbatim: "Duyệt sửa 1 dòng"; "Duyệt, làm tiếp"; "Cách 
   - **Decision (Cách A):** OptionsDialog stays a static import. D2 is now **10** components (OptionsDialog removed); D3 covers Report content only. `CharacterLifeShell.svelte` and `TitleScreen.svelte` return to their main content; `lazy-panel.ts` drops the `OptionsDialog` export.
   - Cost: about 2.8 KB more first download (OptionsDialog chunk 2,482 B js + 353 B css gzip). Measured at HOLD 3 with 11 lazy: 171,650 B.
   - `tests/e2e/first-download.spec.ts` v2 drops one line from test 3: `expect(loaded(requested, 'OptionsDialog')).toBe(true);`. New SHA-256 `4cd0b79e35884069e32618597e63ac7bc29bd5a650c92be8b2e31a4011afae7b` (copy at `delivery/red/first-download.v2.spec.ts`, 0 CR bytes). Test 3 still opens Options and checks the Error log region.
+
+## Correction 2 (2026-12-05, during Builder run)
+
+Owner (Tân), verbatim: "Cách A".
+
+- **HOLD 4 (smoke at 4f841ed):** 472 passed, 2 failed: `tests/e2e/acquisition.spec.ts:33` at 1280 px and 1600 px. The "Guild acquisitions" heading did not get keyboard focus. `CharacterLifeCity.focusManage(true)` looks up `acquisition-panel-<tile>` at once; with AcquisitionPanel lazy, that heading is not in the page yet, so focus falls back to the management heading. A real keyboard-focus regression, not a test issue.
+  - **Decision (Cách A):** AcquisitionPanel stays a static import. D2 is now **9** components (OptionsDialog and AcquisitionPanel removed). `InsideCity.svelte` imports `AcquisitionPanel` statically again and renders `<AcquisitionPanel ... />` directly inside its `{#key}`; MarketPanel and WorkshopPanel stay lazy. `lazy-panel.ts` drops the `AcquisitionPanel` export.
+  - Cost: about 4.1 KB more first download (AcquisitionPanel chunk 3,763 B js + 363 B css gzip). Measured at HOLD 4: 173,779 B. Budget stays < 200,000 B.
+  - No test file changes. The fix lands as a new commit on top of 4f841ed; gates 1–7 and the full smoke re-run at the new head.
