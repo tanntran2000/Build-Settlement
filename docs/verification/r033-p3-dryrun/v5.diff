@@ -1,0 +1,23 @@
+--- "D:/QI Technology/Temp/claude/22ffac96722a05a9/e7d04773-dfa7-4a71-9bc5-09bb6a13d94b/scratchpad/r033p3/first-download.v4.spec.ts"	2026-12-05 13:37:28.809998300 +0700
++++ "D:/QI Technology/Temp/claude/22ffac96722a05a9/e7d04773-dfa7-4a71-9bc5-09bb6a13d94b/scratchpad/r033p3/first-download.v5.spec.ts"	2026-12-05 13:37:57.514301600 +0700
+@@ -10,7 +10,7 @@
+ const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker'];
+ // Screens a failed load would trap the player on: they stay in the first download (Correction 3).
+ const EAGER = ['SoloWeekReport', 'CharacterCreation', 'CityFallen'];
+-const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+\.js$`);
++const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+[.]js$`);
+ 
+ async function firstDownload() {
+   const html = await readFile('packages/ui/dist/index.html', 'utf8');
+@@ -86,8 +86,9 @@
+   await go(page, 'session');
+   await page.getByRole('button', { name: 'Options', exact: true }).click();
+   const log = page.getByRole('region', { name: 'Error log', exact: true });
+-  await expect(log).toContainText('PANEL_LOAD_FAILED');
+-  await expect(log).toContainText('Occurrences: 1');
++  const entry = log.getByRole('listitem').filter({ hasText: 'PANEL_LOAD_FAILED' });
++  await expect(entry).toHaveCount(1);
++  await expect(entry).toContainText(/Occurrences: 1 ·/);
+   await go(page, 'reports');
+   await page.getByTestId('life-end-week').click();
+   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
