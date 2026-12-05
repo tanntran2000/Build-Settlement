@@ -147,13 +147,19 @@ export function outsideReportLines(report:Readonly<TileTrialReport>):string[] {
 
 import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty, mansionTerms,
   donationGoldMilli, levySatisfactionCost, type ResearchTopic, type OrderReport } from '@haven/core';
-import {orderFacts} from '@haven/simulation';
+import {orderFacts, executeCharacterLifeCommand} from '@haven/simulation';
 export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
 const planningOrderTargets = Symbol('planning Order targets');
 type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] };
 
 export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
   const { city, player } = session;
+  if (city.phase === 'report') {
+    // R-032: forecast the week 'Plan next week' opens, on a copy; the report keeps its own Order values.
+    const next = executeCharacterLifeCommand(structuredClone(session), { type: 'NEXT_WEEK', expectedRevision: city.revision });
+    const targets = next.success ? planningOrderCity(next.next)[planningOrderTargets] : undefined;
+    return targets ? { ...city, [planningOrderTargets]: targets } : city;
+  }
   if (city.phase !== 'planning') return city;
   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
   try {
