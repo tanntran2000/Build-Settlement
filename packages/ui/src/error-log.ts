@@ -4,6 +4,7 @@ import { version as appVersion } from '../package.json';
 export const ERROR_LOG_KEY = 'haven.runtime-errors.v1';
 const MAX_BYTES = 8192;
 const CATALOG = {
+  PANEL_LOAD_FAILED: ['exception', 'A game panel could not be loaded. Reload the game or download this log for review.'],
   INVALID_WORKFORCE_INPUT: ['validation', 'Enter a valid workforce amount and try again.'],
   INVALID_COMMAND: ['validation', 'The action input was rejected. Check the form and try again.'],
   WEEK_MISMATCH: ['validation', 'The planning week changed. Review the current week before retrying.'],

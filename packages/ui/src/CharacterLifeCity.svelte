@@ -1,4 +1,6 @@
 <script lang="ts">
+  import LazyPanel from './LazyPanel.svelte';
+  import { MansionPanel } from './lazy-panel.js';
   import { tick } from 'svelte';
   import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
@@ -7,7 +9,6 @@
   import LibraryPanel from './LibraryPanel.svelte';
   import InsideCity from './InsideCity.svelte';
   import HouseholdNotice from './HouseholdNotice.svelte';
-  import MansionPanel from './MansionPanel.svelte';
   import NeedsPanel from './NeedsPanel.svelte';
   import { mansionRoomChoices } from './mansion-view.js';
   import { buildOptions } from './society-view.js';
@@ -158,7 +159,7 @@
             {/if}
           </section>
           {#if selectedId === MANSION_TILE_ID}
-            {#key uiEpoch}<MansionPanel {session} city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
+            {#key uiEpoch}<LazyPanel panel={MansionPanel} {session} city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
             <NeedsPanel {player} {npcs} week={state.world.week} />
           {/if}
         {:else}

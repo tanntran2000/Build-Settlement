@@ -1,5 +1,6 @@
 <script lang="ts">
-  import EquipmentView from './EquipmentView.svelte';
+  import LazyPanel from './LazyPanel.svelte';
+  import { EquipmentView, RolePicker } from './lazy-panel.js';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
@@ -7,7 +8,6 @@
     type CharacterLifeSessionState, type CharacterView, type MansionRole } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
-  import RolePicker from './RolePicker.svelte';
   import type { CharacterArea, PostDraftEntry } from './character-life-navigation.js';
 
   export let session: CharacterLifeSessionState;
@@ -127,7 +127,7 @@
       {#snippet notice()}
         {#if npc?.household.home === MANSION_TILE_ID}
           {@const id = npc.character.id}
-          <RolePicker city={session.city} npcs={session.npcs} {npc} {locked} onassign={role => assignRole(id, role)} />
+          <LazyPanel panel={RolePicker} city={session.city} npcs={session.npcs} {npc} {locked} onassign={(role: MansionRole | null) => assignRole(id, role)} />
         {/if}
         {#if npc?.household.notice}
           {@const id = npc.character.id}
@@ -135,7 +135,7 @@
             onanswer={choice => answer(id, choice)} onanswered={() => (rosterButtons[id] ?? playerButton).focus()} />
         {/if}
       {/snippet}
-      {#snippet inventory()}<EquipmentView {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}
+      {#snippet inventory()}<LazyPanel panel={EquipmentView} {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}
       {#snippet work()}
         {#if npc}
           <p data-testid={`npc-post-${npc.character.id}`}>Post: {postLabel(npc.postTileId)}</p>

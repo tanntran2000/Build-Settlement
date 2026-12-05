@@ -1,9 +1,10 @@
 <script lang="ts">
+  import LazyPanel from './LazyPanel.svelte';
+  import { WorkshopPanel } from './lazy-panel.js';
  import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
  import { potionShop } from './items-view.js';
  import { heldMoneyNotice } from './purse-view.js';
  import { formatMilli } from './milli-format.js';
- import WorkshopPanel from './WorkshopPanel.svelte';
  export let purse:PlayerCharacter['purse'];
  export let session:CharacterLifeSessionState;
   export let state:TileTrialState;
@@ -38,7 +39,7 @@
    onclick={()=>{if(!held)oncommand('BUY_POTION',{tileId,potion:tier});}}>Buy {ITEM_CATALOG[`heal-potion-${tier}`].name}</button></li>{/each}</ul>
  {#if managementError?.action==='BUY_POTION'}<p role="alert">{managementError.message}</p>{/if}
 </section>{:else if state.tiles.find(t=>t.id===tileId)?.building?.typeId==='hospital'}<p>A Hospital sells potions when enabled, fully staffed, and supplied with Herbs and upkeep.</p>{/if}
- </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><WorkshopPanel {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
+ </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
 </section>
 {/if}
 {#if items.consumables.length}<section aria-label="Potion inventory" class="potion-panel"><h4>Potion inventory · {items.consumables.length} / {ITEM_TRIAL.consumableCap}</h4><p>Use while Planning to restore the Player's health, up to 100.</p><ul>{#each items.consumables as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><button disabled={locked} onclick={()=>oncommand('USE_CONSUMABLE',{itemId:item.id})}>Use {ITEM_CATALOG[item.defId].name}</button></li>{/each}</ul>{#if managementError?.action==='USE_CONSUMABLE'}<p role="alert">{managementError.message}</p>{/if}</section>{/if}
