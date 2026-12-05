@@ -4,7 +4,7 @@
 
 **G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `a00a1a0`. The two P3 notes from Astra's R-033 round 2 review are closed: the chunk-name regex now needs a real dot before `js`, and the failed-load test checks the single `PANEL_LOAD_FAILED` entry for exactly one occurrence. Still queued, each needing the owner: DEPS-02 approach B, R-032.
 
-- **Merge.** PR #118 (`test(e2e): tighten first-download log and chunk checks (R-033 P3)`) was merged under G5 at 2026-12-05T09:01:24Z (GitHub account `tanntran2000`).
+- **Merge.** PR #118 (`test(e2e): tighten first-download log and chunk checks (R-033 P3)`) was merged under G5 at 2026-12-05T09:01:24Z (GitHub account `tanntran2000`; the owner reported "dot đã merg và xanh").
   - Merge commit: `a00a1a0db5e7d2fb26997731831687e0905a039e` (parents `c3c8b1c`, `edb9af6`).
   - Accepted head: `edb9af6a19a9d19f699362f6964be3a6b6d8f7a7`. Base: `c3c8b1c` (R-033 #117 merged).
 - **Trees.** The merge tree `0badc84fc430d7e42a464786d0675fe454a572db` is identical to the accepted head tree `0badc84fc430d7e42a464786d0675fe454a572db`. Claude checked this locally.
@@ -16,7 +16,7 @@
   - Astra 6.2 high: round 1 PASS, 0 findings (thread `mcp:78f1cc06`).
   - Builder (Sol 6.1 xhigh, `mcp:f7cd82ca`): gates 1–7 exit 0, smoke 473/473, remote equals `edb9af6`. No HOLD.
 - **Evidence.** [`docs/verification/r033p3-pr118/`](https://github.com/tanntran2000/Build-Settlement/tree/6a2f08c6660b6c8bfae2b7f9b4d6a426dd995132/docs/verification/r033p3-pr118) on branch `docs/r033-p3`, at `6a2f08c` (43 files, SHA-256 42/42 re-checked from git archive). WP binding `9c1f1a7`; dry-run `docs/verification/r033-p3-dryrun/`.
-- **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "Sửa P3 ngay"; "Duyệt G1"; "xong phần này tạm Hold để tôi update T3, Codex và claude lên bản mới nhất"; "Làm tiếp P3".
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "Sửa P3 ngay"; "Duyệt G1"; "xong phần này tạm Hold để tôi update T3, Codex và claude lên bản mới nhất"; "Làm tiếp P3"; merge report: "dot đã merg và xanh".
 - **Disclosed.** Test-only change, one file, +4/−3. The work was held after the Builder run (07:44Z) while the owner updated the tools; on resume the T3 default model and the worktree were re-checked. Smoke runs on Chromium only. Ruleset unchanged, no save upgrade.
 
 ## R-033 (first download under the 200 KB budget, lazy panels) — PR #117 G6 (2026-12-05 UTC)
