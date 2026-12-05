@@ -1,5 +1,26 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## R-033 (first download under the 200 KB budget, lazy panels) — PR #117 G6 (2026-12-05 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c3c8b1c`. R-033 is closed: the first download (gzip of the JS and CSS that `index.html` loads) is 189,321 B against the 200,000 B budget, down from 205,795 B. Six panels (Mansion, Market, Workshop, NPC sheet, Equipment, Role picker) load when the player opens them. Still queued, each needing the owner: DEPS-02 approach B, R-032, and Astra round 2's two P3 test-precision notes.
+
+- **Merge.** PR #117 (`perf(ui): load six panels on open to keep the first download under 200 KB (R-033)`) was merged under G5 at 2026-12-05T05:44:59Z (GitHub account `tanntran2000`).
+  - Merge commit: `c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2` (parents `c840dd6`, `1b2c5bd`).
+  - Accepted head: `1b2c5bda39ae3a4a9bb41be84099e2da90c071e9`. Base: `c840dd6` (R-026 #116 merged).
+- **Trees.** The merge tree `7ce69163974a4f6d433620a7a770d301f07d965d` is identical to the accepted head tree `7ce69163974a4f6d433620a7a770d301f07d965d`. Claude checked this locally.
+- **Main CI.** Quality Gate run [47485402016](https://github.com/tanntran2000/Build-Settlement/actions/runs/47485402016), job 145565776636 (push, at the merge SHA), SUCCESS at 2026-12-05T06:05:49Z: npm audit pass (attempt 1/3), 3,719/3,719 unit tests (179 files), 473/473 Chromium smoke (19.1 min).
+- **Pre-merge, at `1b2c5bd`:**
+  - Claude Tester: gates 1–7 exit 0 (3,719 unit), full smoke 473/473 with `CI=1` (2026-12-05T04:13:31Z–04:53:24Z, 39.7 min, quiet mean CPU 1.4 %); 0 host power events (02:44Z–04:55Z).
+  - First download 205,795 → 189,321 B (−16,474 B); all JS+CSS 205,795 → 214,627 B (+8,832 B in six chunks loaded only on open).
+  - PR CI: quality-gate run 47476819414 SUCCESS; claude-review run 47476819496 pass.
+  - Astra 6.2 high: round 1 FAIL at `5ea6aa0` (1 P1, 3 P2) → correction 3; round 2 PASS at `1b2c5bd`, 0 P1/P2 (thread `mcp:5bc60ca6`).
+  - Builder (Sol 6.1 xhigh, `mcp:f7cd82ca`): gates 1–7 exit 0, smoke 473/473, remote equals `1b2c5bd`. HOLDs 1–5 each released by the owner.
+- **Evidence.** [`docs/verification/r033-pr117/`](https://github.com/tanntran2000/Build-Settlement/tree/61bf996f90171a8b5b80489e542741daa9e09466/docs/verification/r033-pr117) on branch `docs/r033-code-split`, at `61bf996` (151 files, SHA-256 150/150 re-checked from git archive). WP binding `d35f487` (corrections 1–3).
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`):
+  - Scope and design: "R-033 code-split"; "Lần tải đầu"; "Cách A" (design approach); "Duyệt thiết kế"; "Duyệt G1";
+  - HOLDs and corrections: "Duyệt sửa 1 dòng" (HOLD 1); "Duyệt, làm tiếp" (HOLD 2); "Cách A" (HOLDs 3 and 4, corrections 1 and 2; after Astra round 1); "Cách A1" (correction 3).
+- **Disclosed.** Options, Acquisition, the week Report, Character Creation and City Fallen stay in the first download (corrections 1–3), leaving 10,679 B of budget. A failed panel load retries when the player leaves and reopens it; Chromium may reuse a failed import for the same address in one session, so an in-place retry was tried, failed in Claude's dry-run and was withdrawn. `vite.config.ts` embeds the short commit SHA, so bundle sizes move by about 1 B between commits. Astra round 2 P3 notes not changed: the e2e log check "Occurrences: 1" would also match 10 (the unit test checks the exact count), and the chunk-name regex has an unescaped dot. Smoke runs on Chromium only. Ruleset unchanged, no save upgrade. Playwright trace zips (2.3 MB) stay local, listed by SHA-256 in `builder/traces-not-committed-SHA256SUMS.txt`.
+
 ## R-026 (End Week performance, one input check per Character Life command) — PR #116 G6 (2026-12-04 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c840dd6`. R-026 is closed: End Week with 100 NPCs now has a median of about 29 ms against the 50 ms budget, with the same results as before. Still queued, each needing the owner: DEPS-02 approach B, R-033 code-split, R-032.
