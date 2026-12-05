@@ -1,0 +1,41 @@
+HEAD: c33984b51fd3282d3529aa958667284ee7150234
+Tree: 67c76db693e6c0c85d411f626c73d09f6edbc08f
+Base: 73694fdae8c08db7e19f4148131d658c7b248ebb
+Branch: fix/r032-report-order-forecast
+Phase: push
+UTC start: 2026-12-05T18:10:24.439Z
+PASS: At tested HEAD c33984b51fd3282d3529aa958667284ee7150234
+PASS: Worktree clean
+PASS: gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch fix/r032-report-order-forecast
+
+UTC start: 2026-12-05T18:10:24.785Z
+Command: git push -u origin fix/r032-report-order-forecast
+STDOUT:
+branch 'fix/r032-report-order-forecast' set up to track 'origin/fix/r032-report-order-forecast'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'fix/r032-report-order-forecast' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/fix/r032-report-order-forecast        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        fix/r032-report-order-forecast -> fix/r032-report-order-forecast
+
+Exit code: 0
+UTC end: 2026-12-05T18:10:28.101Z
+
+UTC start: 2026-12-05T18:10:28.101Z
+Command: git ls-remote --heads origin fix/r032-report-order-forecast
+STDOUT:
+c33984b51fd3282d3529aa958667284ee7150234	refs/heads/fix/r032-report-order-forecast
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T18:10:29.096Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: push
+UTC end: 2026-12-05T18:10:29.098Z

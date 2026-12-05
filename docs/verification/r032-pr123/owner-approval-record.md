@@ -1,0 +1,13 @@
+# R-032 (PR #123): owner decisions, verbatim
+
+Owner: Tân. Every quote below is copied verbatim from the owner's chat messages (2026-12-05/06, Asia/Ho_Chi_Minh).
+
+| Step | Owner message (verbatim) | Recorded in |
+|---|---|---|
+| Order of the two queued items | "Dependabot trước rồi tới R-032" | WP header |
+| First approach choice (before the dry run) | "b đi" | WP header |
+| Approach after the dry run corrected the cause | "B" (answer to "B', A' hay C") | WP §Approaches |
+| Approve the work package (G1) | "Duyệt G1" | WP `8cbf8fd` |
+| Release of Builder HOLD 1 (runner called without a phase) | "Duyệt chạy lại" | `builder/release-1-message.md`, `builder/delivery/runner/HOLD-1.txt` |
+
+No message from dot, Codex, Astra or a bot is treated as owner approval.

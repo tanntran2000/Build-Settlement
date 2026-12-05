@@ -1,0 +1,37 @@
+R-032 Astra review round 1
+mcp:fea57909-6c10-4e9a-8307-68909734a58a  completed  codex/gpt-6.2-astra
+
+[user]
+R-032 independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Branch: fix/r032-report-order-forecast, head c33984b51fd3282d3529aa958667284ee7150234 (tree 67c76db693e6c0c85d411f626c73d09f6edbc08f), base main 73694fdae8c08db7e19f4148131d658c7b248ebb (tree c21a22858274a0c57945e209d23f0ff1652fa6e0). Run `git fetch origin` first.
+Binding WP: docs/superpowers/plans/2026-12-06-r032-report-order-forecast.md on branch docs/r032 at 8cbf8fd862505b2f32c5eed6806c6c07af67ed9a. Claude's dry run: docs/verification/r032-dryrun/ on the same branch. Risk register row R-032: docs/verification/PLAYTEST-RISK-REGISTER.md on branch docs/playtest-risk-register. Read the WP first; its Scope, Decisions D1–D3 and Review Focus are binding.
+Owner (Tân), verbatim, in order: "Dependabot trước rồi tới R-032"; "b đi"; "B" (answer to "B', A' hay C"); "Duyệt G1"; "Duyệt chạy lại" (release of Builder HOLD 1: the runner was called without a phase, nothing changed).
+
+Check and report:
+1. Scope (LAW-01): `git diff --stat 73694fd c33984b` is exactly packages/ui/src/society-view.ts (+7/−1) and new packages/ui/src/__tests__/r032-report-order-forecast.test.ts (+35); blobs cf12e1bcbede1ec74add343728cfedcf1668cab6 and 668ab5854861a7e4f3003018e354e578570707ed; 0 CR bytes in both committed blobs; commit message exactly `fix(ui): forecast report-phase Order targets from next week's planning (R-032)`. No core, simulation, save, ruleset, copy, e2e, package or `.github/` change.
+2. Correctness of D1 in `planningOrderCity`: in the report phase it projects on `structuredClone(session)` with `NEXT_WEEK` and the current `expectedRevision`, then reuses the Planning projection's targets; the session and the report are never mutated; a failed `NEXT_WEEK` falls back to the city unchanged and never throws; the recursion terminates (the projected session is in Planning). Trace `executeCharacterLifeCommand` NEXT_WEEK in packages/simulation to confirm it can only succeed from the report phase and what it changes. Check every caller of `planningOrderCity` and `orderRows` (git grep) and say whether any other caller sees different values now (LAW-02: UI does not change business state; LAW-03: determinism, no RNG consumed on the real session).
+3. The test proves the bug and the fix: it fails on 73694fd with Security target 10 vs 20 (see the dry-run and Builder red logs) and checks targets = week-2 End Week targets = week-2 Planning rows, Security 20, report values kept, session JSON unchanged. Are the assertions strong enough; is anything in Review Focus untested (for example the NEXT_WEEK failure fallback, or a pending crisis card per D2)? Name gaps as P2/P3, do not ask for scope growth.
+4. Performance (AGENTS.md §2.3 tick budget): cost is one structuredClone + one End Week dry run, only while the Information window is open in the report phase. Is it called per render or memoized as the Planning path is? Any risk of a visible stall?
+5. Builder evidence matches the head: C:/Users/Admin/.t3/local-drafts/r032/delivery/ (README.md, runner-exits.json, runner/*.txt, SHA256SUMS.txt); HOLD-1.txt is the earlier no-phase call; no phase out of order or retried after it.
+
+Context (not for you to re-run): Builder at c33984b: RED 10 vs 20, GREEN 8 passed, gates 1–7, full CI=1 smoke. Claude's Tester re-run of gates and smoke follows.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/r032/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.
+
+
+[assistant]
+I’ll fetch the refs, read the approved work package first, then trace the change and check the Builder’s evidence against the specified commit. I’ll write the verdict in the requested local draft, outside the Tester’s worktree.
+
+[assistant]
+The fetched branch matches the approved tree and both blob IDs. I traced `NEXT_WEEK` to the phase change and confirmed that the displayed Order values still come from the report city. I’m checking how often Svelte evaluates the forecast and comparing the raw runner logs with the delivery manifest.
+
+[assistant]
+**VERDICT: PASS** for commit `c33984b51fd3282d3529aa958667284ee7150234`. No P1 or P2 findings.
+
+The patch matches the approved two-file change. With Curfew active, the report now forecasts Security **20**, matching both week-2 Planning and the actual End Week result. It preserves the report’s current Order values and the live session.
+
+Three P3 notes remain. Command-rejection fallback and pending-crisis behavior were verified by source inspection only. The delivery contains no isolated timing for opening Information on a large save. All 33 Builder evidence hashes matched, and all 20 named phases appeared once in the prescribed order.
+
+[Independent review report](C:/Users/Admin/.t3/local-drafts/r032/astra-review/astra-round1.md)  
+**SHA-256** `5207532b2a4b1ffef78508c2130a4dd8d4feef9924ae704dc11a16c0e3af4aca`

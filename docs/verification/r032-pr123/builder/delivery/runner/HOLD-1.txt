@@ -1,0 +1,31 @@
+R-032 BUILDER HOLD
+
+Date: 2026-12-06
+Model: gpt-6.1-sol
+Reasoning effort: xhigh
+
+Reason: Builder invoked the shared runner without the required phase argument before checking its SHA-256 or reading the WP. The runner exited with code 1. This is a Builder command error and a runner failure; the binding brief requires immediate HOLD with no further attempt.
+
+Command:
+node C:/Users/Admin/.t3/local-drafts/_shared/haven-run.cjs C:/Users/Admin/.t3/local-drafts/r032/delivery/runner/r032-run.json
+
+Exit code: 1
+
+Full output:
+C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:24
+const [kind, label = kind] = spec.split(':');
+                                  ^
+
+TypeError: Cannot read properties of undefined (reading 'split')
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:24:35)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.19.0
+
+No requested runner phase was executed. No retry or subsequent setup, check, test, gate, smoke, commit or push was attempted. README.md and other completion evidence were not generated because execution stopped at HOLD.

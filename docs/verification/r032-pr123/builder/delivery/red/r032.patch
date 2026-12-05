@@ -1,0 +1,66 @@
+diff --git a/packages/ui/src/__tests__/r032-report-order-forecast.test.ts b/packages/ui/src/__tests__/r032-report-order-forecast.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..668ab5854861a7e4f3003018e354e578570707ed
+--- /dev/null
++++ b/packages/ui/src/__tests__/r032-report-order-forecast.test.ts
+@@ -0,0 +1,35 @@
++import { expect, it } from 'vitest';
++import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type CharacterLifeSessionState } from '@haven/core';
++import { stock, succeeded } from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import { orderRows, planningOrderCity } from '../society-view.js';
++
++function reportWithCurfew(): CharacterLifeSessionState {
++  const made = createCharacterLifeSession(42, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
++  if (!made.success) throw Error(made.error.message);
++  Object.assign(stock(made.value), { gold: 1_000_000, wood: 100_000, iron: 100_000 });
++  const built = succeeded(made.value, 'BUILD', { tileId: 'service-1', typeId: 'town-hall' }).next;
++  const staffed = succeeded(built, 'SET_WORKERS', { tileId: 'service-1', workers: 1 }).next;
++  const enacted = succeeded(staffed, 'ENACT_LAW', { lawId: 'curfew', lobby: { free: 'pay' } }).next;
++  enacted.player.needs.graceEndsWeek = 1;
++  return succeeded(enacted, 'END_WEEK', { expectedWeek: 1 }).next;
++}
++
++it('R-032 report-phase Order targets equal the next Planning forecast and End Week with Curfew', () => {
++  const reported = reportWithCurfew();
++  expect(reported.city.phase).toBe('report');
++  expect(reported.city.society!.laws.active).toStrictEqual(['curfew']);
++  const before = JSON.stringify(reported);
++
++  const rows = orderRows(planningOrderCity(reported));
++  expect(JSON.stringify(reported)).toBe(before);
++
++  const planned = succeeded(reported, 'NEXT_WEEK').next;
++  const plannedRows = orderRows(planningOrderCity(planned));
++  const closed = succeeded(planned, 'END_WEEK', { expectedWeek: 2 });
++  const targets = closed.report!.order!.targets;
++
++  expect(rows.map(r => r.target)).toStrictEqual([targets.security, targets.crime, targets.authority]);
++  expect(rows).toStrictEqual(plannedRows);
++  expect(targets.security).toBe(20);
++  expect(rows.map(r => r.value)).toStrictEqual([reported.city.society!.order.security, reported.city.society!.order.crime, reported.city.society!.order.authority]);
++});
+diff --git a/packages/ui/src/society-view.ts b/packages/ui/src/society-view.ts
+index 4b78c21be089ac5c97292c0edeab2fc0511ffd88..cf12e1bcbede1ec74add343728cfedcf1668cab6 100644
+--- a/packages/ui/src/society-view.ts
++++ b/packages/ui/src/society-view.ts
+@@ -147,13 +147,19 @@ export function outsideReportLines(report:Readonly<TileTrialReport>):string[] {
+ 
+ import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty, mansionTerms,
+   donationGoldMilli, levySatisfactionCost, type ResearchTopic, type OrderReport } from '@haven/core';
+-import {orderFacts} from '@haven/simulation';
++import {orderFacts, executeCharacterLifeCommand} from '@haven/simulation';
+ export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
+ const planningOrderTargets = Symbol('planning Order targets');
+ type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] };
+ 
+ export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
+   const { city, player } = session;
++  if (city.phase === 'report') {
++    // R-032: forecast the week 'Plan next week' opens, on a copy; the report keeps its own Order values.
++    const next = executeCharacterLifeCommand(structuredClone(session), { type: 'NEXT_WEEK', expectedRevision: city.revision });
++    const targets = next.success ? planningOrderCity(next.next)[planningOrderTargets] : undefined;
++    return targets ? { ...city, [planningOrderTargets]: targets } : city;
++  }
+   if (city.phase !== 'planning') return city;
+   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
+   try {

@@ -1,0 +1,47 @@
+{
+  "model": "gpt-6.1-sol",
+  "reasoning_effort": "xhigh",
+  "branch": "fix/r032-report-order-forecast",
+  "base": "73694fdae8c08db7e19f4148131d658c7b248ebb",
+  "tested_head": "c33984b51fd3282d3529aa958667284ee7150234",
+  "tested_tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f",
+  "holds": [
+    {
+      "number": 1,
+      "phase": null,
+      "runner_exit_code": 1,
+      "utc": null,
+      "utc_note": "Exception occurred before runner phase logging; exact UTC was not recorded.",
+      "local_date": "2026-12-06",
+      "head": "73694fdae8c08db7e19f4148131d658c7b248ebb",
+      "head_source": "Orchestrator's release inspection and subsequent preflight confirmed the unchanged base.",
+      "reason": "Initial invocation omitted the phase argument; TypeError reading spec.split.",
+      "record": "runner/HOLD-1.txt",
+      "release_owner": "Tân",
+      "release_date": "2026-12-06",
+      "release_quote": "Duyệt chạy lại"
+    }
+  ],
+  "phases": [
+    { "phase": "run:fetch", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:16:29.844Z", "utc_end": "2026-12-05T17:16:30.759Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/fetch.txt" },
+    { "phase": "run:status", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:16:33.616Z", "utc_end": "2026-12-05T17:16:33.688Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/status.txt" },
+    { "phase": "run:switch", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:16:36.895Z", "utc_end": "2026-12-05T17:16:36.987Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/switch.txt" },
+    { "phase": "run:ci", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:16:41.565Z", "utc_end": "2026-12-05T17:16:55.674Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/ci.txt" },
+    { "phase": "run:apply-test", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:00.008Z", "utc_end": "2026-12-05T17:17:00.095Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/apply-test.txt" },
+    { "phase": "red:red", "runner_exit_code": 0, "command_exit_codes": [1], "expected_failure": true, "utc_start": "2026-12-05T17:17:03.147Z", "utc_end": "2026-12-05T17:17:08.404Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/red.txt" },
+    { "phase": "run:apply-fix", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:11.815Z", "utc_end": "2026-12-05T17:17:11.912Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/apply-fix.txt" },
+    { "phase": "run:blobs", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:15.036Z", "utc_end": "2026-12-05T17:17:15.116Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/blobs.txt" },
+    { "phase": "run:diff", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:17.735Z", "utc_end": "2026-12-05T17:17:17.834Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/diff.txt" },
+    { "phase": "run:green", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:21.743Z", "utc_end": "2026-12-05T17:17:32.347Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "log": "runner/green.txt" },
+    { "phase": "commit:r032", "runner_exit_code": 0, "command_exit_codes": [0, 0], "utc_start": "2026-12-05T17:17:42.694Z", "utc_end": "2026-12-05T17:17:43.573Z", "head": "73694fdae8c08db7e19f4148131d658c7b248ebb", "tree": "c21a22858274a0c57945e209d23f0ff1652fa6e0", "result_head": "c33984b51fd3282d3529aa958667284ee7150234", "result_tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/r032.txt" },
+    { "phase": "run:committed-tree", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:46.466Z", "utc_end": "2026-12-05T17:17:46.562Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/committed-tree.txt" },
+    { "phase": "run:committed-diff", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:17:49.484Z", "utc_end": "2026-12-05T17:17:49.549Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/committed-diff.txt" },
+    { "phase": "run:committed-society-blob", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:18:28.569Z", "utc_end": "2026-12-05T17:18:28.636Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/committed-society-blob.txt" },
+    { "phase": "run:committed-test-blob", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:18:53.421Z", "utc_end": "2026-12-05T17:18:53.488Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/committed-test-blob.txt" },
+    { "phase": "quiet:quiet-gates", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:18:56.732Z", "utc_end": "2026-12-05T17:19:10.366Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/quiet-gates.txt" },
+    { "phase": "gates:gates", "runner_exit_code": 0, "command_exit_codes": [0, 0, 0, 0, 0, 0, 0], "utc_start": "2026-12-05T17:19:13.960Z", "utc_end": "2026-12-05T17:24:37.138Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/gates.txt" },
+    { "phase": "quiet:quiet-smoke", "runner_exit_code": 0, "command_exit_codes": [0, 0], "utc_start": "2026-12-05T17:24:43.264Z", "utc_end": "2026-12-05T17:29:59.918Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/quiet-smoke.txt" },
+    { "phase": "smoke:smoke", "runner_exit_code": 0, "command_exit_codes": [0], "utc_start": "2026-12-05T17:30:05.940Z", "utc_end": "2026-12-05T18:10:12.671Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "log": "runner/smoke.txt" },
+    { "phase": "push:push", "runner_exit_code": 0, "command_exit_codes": [0, 0], "utc_start": "2026-12-05T18:10:24.439Z", "utc_end": "2026-12-05T18:10:29.098Z", "head": "c33984b51fd3282d3529aa958667284ee7150234", "tree": "67c76db693e6c0c85d411f626c73d09f6edbc08f", "remote_head": "c33984b51fd3282d3529aa958667284ee7150234", "log": "runner/push.txt" }
+  ]
+}

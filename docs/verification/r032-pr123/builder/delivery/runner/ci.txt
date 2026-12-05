@@ -1,0 +1,29 @@
+HEAD: 73694fdae8c08db7e19f4148131d658c7b248ebb
+Tree: c21a22858274a0c57945e209d23f0ff1652fa6e0
+Base: 73694fdae8c08db7e19f4148131d658c7b248ebb
+Branch: fix/r032-report-order-forecast
+Phase: ci
+UTC start: 2026-12-05T17:16:41.565Z
+
+UTC start: 2026-12-05T17:16:41.569Z
+Command: npm ci
+STDOUT:
+
+added 190 packages, and audited 196 packages in 13s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+STDERR:
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+Exit code: 0
+UTC end: 2026-12-05T17:16:55.673Z
+
+Phase completed: ci
+UTC end: 2026-12-05T17:16:55.674Z
