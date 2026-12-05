@@ -1,0 +1,9 @@
+Claude read-only check of repository Dependabot settings, 2026-12-05T16:41:51Z
+$ gh api repos/tanntran2000/Build-Settlement --jq {visibility, security_and_analysis}
+{"security_and_analysis":{"dependabot_security_updates":{"status":"enabled"},"secret_scanning":{"status":"disabled"},"secret_scanning_non_provider_patterns":{"status":"disabled"},"secret_scanning_push_protection":{"status":"disabled"},"secret_scanning_validity_checks":{"status":"disabled"}},"visibility":"public"}
+$ gh api -i repos/tanntran2000/Build-Settlement/vulnerability-alerts (first line)
+HTTP/2.0 204 No Content
+$ gh api repos/tanntran2000/Build-Settlement/automated-security-fixes
+{"enabled":true,"paused":false}
+$ gh api repos/tanntran2000/Build-Settlement/dependabot/alerts --jq length
+0

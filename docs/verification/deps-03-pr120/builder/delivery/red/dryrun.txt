@@ -1,0 +1,9 @@
+DEPS-03 Claude dry run, 2026-12-05 (UTC ~14:10Z)
+Base: main 96e9432ef18ebcdc5f74a0fdb0eb6f0562646be4 (tree 42107c45ce922aa6494403103b51d64301ace0fe)
+
+1. dependabot.yml written LF, 0 CR bytes; git hash-object --no-filters = 1ca071bd33d02ad4190d5456bb9a1e111713a4c1; SHA-256 2e377ca4d05174f488f304f012f57b79c65a6a8305636bd44f55d4f680897ecd; 35 lines.
+2. Parsed with the `yaml` package already in node_modules (no install): version 2; two update entries (npm, github-actions); keys as in the WP. Exit 0.
+3. Patch built from a scratch index: main tree + .github/dependabot.yml -> tree c21a22858274a0c57945e209d23f0ff1652fa6e0; `git diff --full-index` = d.patch (1 file, +35), SHA-256 7d8204cfa240f2473f0afd76cc9b94dd454640adcd82ca1fb0537b88c4bf7d1d, 0 CR bytes.
+4. `git apply --cached d.patch` on a scratch index of main: exit 0, tree c21a22858274a0c57945e209d23f0ff1652fa6e0, blob 1ca071bd...
+5. `git grep '\.github\|dependabot'` on main outside docs/ and *.md: no code, test or script reads .github/, so gates are not expected to change.
+6. Actions in use on main (Dependabot github-actions scope): actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4 (ci.yml); actions/checkout@v4, anthropics/claude-code-action@v1 (claude.yml, claude-code-review.yml).

@@ -1,0 +1,19 @@
+HEAD: 55b1985c09a33e5c7fbbd19202f88b6987b9f187
+Tree: c21a22858274a0c57945e209d23f0ff1652fa6e0
+Base: 96e9432ef18ebcdc5f74a0fdb0eb6f0562646be4
+Branch: ci/deps-03-dependabot
+Phase: committed-blob
+UTC start: 2026-12-05T15:01:06.226Z
+
+UTC start: 2026-12-05T15:01:06.230Z
+Command: node -e const b = require('node:child_process').execFileSync('git', ['cat-file', 'blob', 'HEAD:.github/dependabot.yml']); const sha = require('node:crypto').createHash('sha256').update(b).digest('hex'); const cr = b.filter(x => x === 13).length; console.log(JSON.stringify({sha256: sha, crBytes: cr, lfBytes: b.filter(x => x === 10).length})); require('node:assert/strict').equal(sha, '2e377ca4d05174f488f304f012f57b79c65a6a8305636bd44f55d4f680897ecd'); require('node:assert/strict').equal(cr, 0);
+STDOUT:
+{"sha256":"2e377ca4d05174f488f304f012f57b79c65a6a8305636bd44f55d4f680897ecd","crBytes":0,"lfBytes":35}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T15:01:06.526Z
+
+Phase completed: committed-blob
+UTC end: 2026-12-05T15:01:06.527Z

@@ -1,0 +1,37 @@
+DEPS-03 Astra review round 1
+mcp:1bf220c6-d855-49f5-952c-2371888e05b8  completed  codex/gpt-6.2-astra
+
+[user]
+DEPS-03 independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Reading GitHub's public Dependabot documentation and read-only `gh api` GETs on this repository are allowed. Do not change any repository setting. Do not run WMI/process queries or read skills.
+
+Branch: ci/deps-03-dependabot, head 55b1985c09a33e5c7fbbd19202f88b6987b9f187 (tree c21a22858274a0c57945e209d23f0ff1652fa6e0), base main 96e9432ef18ebcdc5f74a0fdb0eb6f0562646be4.
+Binding WP: docs/superpowers/plans/2026-12-05-deps-03-dependabot.md on branch docs/deps-03 at 1bc55d6efea3a79e5506627a9d92f027b370f9d1. Claude's dry run: docs/verification/deps-03-dryrun/ on the same branch. Read both first.
+Owner (Tân), verbatim, in order: "Dependabot trước rồi tới R-032"; "b đi"; "Duyệt G1".
+
+Check and report:
+1. Scope (LAW-01, LAW-08): `git diff --stat 96e9432 55b1985` is exactly one added file, .github/dependabot.yml, 35 insertions; blob 1ca071bd33d02ad4190d5456bb9a1e111713a4c1, SHA-256 of `git cat-file blob` 2e377ca4d05174f488f304f012f57b79c65a6a8305636bd44f55d4f680897ecd, 0 CR bytes. No workflow, package, source, test or settings change.
+2. The file is valid Dependabot v2 configuration and does what WP decisions D1–D3 say, checked against GitHub's Dependabot options reference (https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference). In particular, with citations: (a) the `ignore` rule with `update-types: ["version-update:semver-major"]` does not block security updates; (b) `cooldown` applies to version updates only; (c) the `npm-minor-patch` group puts all npm minor and patch version updates in one PR, and the `github-actions` group puts all action updates in one PR; (d) `open-pull-requests-limit: 1` limits version updates only; (e) `directory: "/"` is right for this npm workspaces repo with one root package-lock.json (check the root package.json `workspaces`); (f) schedule keys and the `Asia/Ho_Chi_Minh` timezone are valid; (g) `commit-message.prefix` values are valid.
+3. Nothing weakens CI or security: required check `quality-gate` unchanged; no auto-merge; WP D5 keeps every Dependabot PR behind the owner, Tester, Astra and G5. State whether the WP's known issue is accurate: Dependabot-triggered runs of .github/workflows/claude-code-review.yml cannot read the Actions secret it uses, while .github/workflows/ci.yml (quality-gate) needs no secret.
+4. Repository settings, read only: `gh api repos/tanntran2000/Build-Settlement` (security_and_analysis), `gh api -i repos/tanntran2000/Build-Settlement/vulnerability-alerts`, `gh api repos/tanntran2000/Build-Settlement/automated-security-fixes`. The owner turned on Dependabot alerts and security updates before the merge (WP D4 said after); report what the API shows.
+5. Builder evidence is consistent with the head: C:/Users/Admin/.t3/local-drafts/deps03-dependabot/delivery/ (README.md, runner-exits.json, runner/*.txt, SHA256SUMS.txt); no phase out of order or retried.
+
+Context (for reference, not for you to re-run): Builder at 55b1985: 19 runner phases exit 0; gates 1–7 exit 0 (3,719 unit, 154 architecture); full CI=1 smoke 473 passed; remote equals 55b1985. Claude's Tester re-run of gates and smoke runs in parallel.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/deps03-dependabot/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence, doc citations and the commands you ran. Reply with the verdict and the file's SHA-256.
+
+
+[assistant]
+I’ll read the approved work package and dry-run evidence first, then check the pinned Git objects, GitHub documentation, repository settings, and Builder logs. I’ll write the verdict in the designated local review folder.
+
+[assistant]
+The committed blob matches the approved dry run, and GitHub confirms that both security settings are already enabled while `main` is still at the stated base. The Builder logs show one run of each gate and smoke. They also show that the standalone diff-stat check ran after the commit, a small difference from the WP’s written sequence.
+
+[assistant]
+**VERDICT: PASS** — no P1 or P2 findings. The committed Dependabot configuration matches the approved 35-line blob. All 27 Builder evidence checksums matched, and the logs show that gates 1–7 and all 473 smoke tests passed without a rerun.
+
+Two timing differences are recorded as P3 notes. The owner enabled Dependabot alerts and security updates before merge. The Builder ran the standalone diff-stat check after commit, having already verified the blob and the single allowed path before commit.
+
+[Independent review report](C:/Users/Admin/.t3/local-drafts/deps03-dependabot/astra-review/astra-round1.md)  
+**Report SHA-256** `3df2bb9312079b5ae0805c9fd1d4d5b9f0e72b070dfe3f259b90c6032ca95287`
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/120, head `55b1985c09a33e5c7fbbd19202f88b6987b9f187`, checks and reviews at inspection: `quality-gate` in progress, `claude-review` passed, no GitHub review submitted.

@@ -1,0 +1,41 @@
+HEAD: 55b1985c09a33e5c7fbbd19202f88b6987b9f187
+Tree: c21a22858274a0c57945e209d23f0ff1652fa6e0
+Base: 96e9432ef18ebcdc5f74a0fdb0eb6f0562646be4
+Branch: ci/deps-03-dependabot
+Phase: push
+UTC start: 2026-12-05T15:49:28.040Z
+PASS: At tested HEAD 55b1985c09a33e5c7fbbd19202f88b6987b9f187
+PASS: Worktree clean
+PASS: gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch ci/deps-03-dependabot
+
+UTC start: 2026-12-05T15:49:28.454Z
+Command: git push -u origin ci/deps-03-dependabot
+STDOUT:
+branch 'ci/deps-03-dependabot' set up to track 'origin/ci/deps-03-dependabot'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'ci/deps-03-dependabot' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/ci/deps-03-dependabot        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        ci/deps-03-dependabot -> ci/deps-03-dependabot
+
+Exit code: 0
+UTC end: 2026-12-05T15:49:31.935Z
+
+UTC start: 2026-12-05T15:49:31.935Z
+Command: git ls-remote --heads origin ci/deps-03-dependabot
+STDOUT:
+55b1985c09a33e5c7fbbd19202f88b6987b9f187	refs/heads/ci/deps-03-dependabot
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T15:49:32.707Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: push
+UTC end: 2026-12-05T15:49:32.709Z
