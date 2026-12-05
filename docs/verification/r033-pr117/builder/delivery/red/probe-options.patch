@@ -1,0 +1,45 @@
+diff --git a/packages/ui/src/CharacterLifeShell.svelte b/packages/ui/src/CharacterLifeShell.svelte
+index 81c2c8f0..40c66609 100644
+--- a/packages/ui/src/CharacterLifeShell.svelte
++++ b/packages/ui/src/CharacterLifeShell.svelte
+@@ -7,7 +7,8 @@
+   import HomeRobberyCard from './HomeRobberyCard.svelte';
+   import PursePanel from './PursePanel.svelte';
+   import SocietyPopulation from './SocietyPopulation.svelte';
+-  import OptionsDialog from './OptionsDialog.svelte';
++  let optionsSeen = false;
++  $: if (optionsOpen) optionsSeen = true;
+   import { formatMilli } from './milli-format.js';
+   import { formatLifeWeek } from './life-calendar.js';
+   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
+@@ -190,7 +191,7 @@
+     <!-- Announcements follow actions so changing text cannot move a repeated-click target. -->
+     <p id="life-modal-status" role={activeWindow ? 'status' : undefined} aria-live={activeWindow ? 'polite' : undefined} aria-atomic="true">{status}</p>
+   </dialog>
+-  <OptionsDialog open={optionsOpen} onclose={() => { optionsOpen = false; }} />
++  {#if optionsSeen}{#await import('./OptionsDialog.svelte') then m}<m.default open={optionsOpen} onclose={() => { optionsOpen = false; }} />{/await}{/if}
+ </main>
+ 
+ <style>
+diff --git a/packages/ui/src/TitleScreen.svelte b/packages/ui/src/TitleScreen.svelte
+index 3a71aa15..39dc9f96 100644
+--- a/packages/ui/src/TitleScreen.svelte
++++ b/packages/ui/src/TitleScreen.svelte
+@@ -1,6 +1,7 @@
+ <script lang="ts">
+   import { onMount, tick } from 'svelte';
+-  import OptionsDialog from './OptionsDialog.svelte';
++  let optionsSeen = false;
++  $: if (open) optionsSeen = true;
+   import { DAMAGED_CHECKPOINT_MESSAGE, OLD_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
+   import { platform, setQuitHandler } from './platform.js';
+   import { APP_VERSION, RELEASE_STAGE, versionLabel } from './version.js';
+@@ -48,7 +49,7 @@
+       </section>
+     </div>
+     <p class="version">{versionLabel(APP_VERSION, RELEASE_STAGE)}</p>
+-    <OptionsDialog {open} onclose={() => open = false} />
++    {#if optionsSeen}{#await import('./OptionsDialog.svelte') then m}<m.default {open} onclose={() => open = false} />{/await}{/if}
+   {/if}
+ </main>
+ <style>

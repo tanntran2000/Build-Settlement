@@ -1,0 +1,22 @@
+HEAD: 5ea6aa064fecab2616e6bf2aacf7060798983997
+Tree: d57faa1308a4d0c672d42d04d73f47074a90eb5a
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: quiet-smoke-r4
+UTC start: 2026-12-05T00:44:48.381Z
+
+UTC start: 2026-12-05T00:44:48.383Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[0,8,0,6,6],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T00:44:55.604Z
+PASS: Five valid CPU samples: 0, 8, 0, 6, 6
+Round 1/12: quiet=true; mean 4.0 % (<= 10), max 8 % (<= 15), ports 4173/4174 listeners 0
+PASS: Machine quiet within 12 round(s)
+
+Phase completed: quiet-smoke-r4
+UTC end: 2026-12-05T00:44:55.606Z

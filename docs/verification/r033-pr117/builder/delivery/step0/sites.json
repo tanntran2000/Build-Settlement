@@ -1,0 +1,140 @@
+{
+  "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+  "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+  "result": "PASS",
+  "components": 11,
+  "importSites": 13,
+  "graph": "No .codegraph; active worktree not indexed by codebase-memory. Direct rg and line-numbered source fallback.",
+  "sites": [
+    {
+      "component": "SoloWeekReport",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "importLine": 11,
+      "mountLine": 320,
+      "mountCondition": "Report snippet rendered by CharacterLifeShell in hidden Report section; D3: mount on first destination === reports, then retain",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": "report"
+    },
+    {
+      "component": "MansionPanel",
+      "file": "packages/ui/src/CharacterLifeCity.svelte",
+      "importLine": 10,
+      "mountLine": 161,
+      "mountCondition": "selected building home branch and selectedId === MANSION_TILE_ID; key uiEpoch",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "MarketPanel",
+      "file": "packages/ui/src/InsideCity.svelte",
+      "importLine": 2,
+      "mountLine": 57,
+      "mountCondition": "selected building typeId === town-market && enabled",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "WorkshopPanel",
+      "file": "packages/ui/src/InsideCity.svelte",
+      "importLine": 5,
+      "mountLine": 59,
+      "mountCondition": "selected building typeId === smithy",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "WorkshopPanel",
+      "file": "packages/ui/src/PotionPanel.svelte",
+      "importLine": 6,
+      "mountLine": 41,
+      "mountCondition": "building is hospital or drug-store && active === Brew",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "AcquisitionPanel",
+      "file": "packages/ui/src/InsideCity.svelte",
+      "importLine": 3,
+      "mountLine": 62,
+      "mountCondition": "source (enabled acquisition building); key selectedId:uiEpoch",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "NpcSheet",
+      "file": "packages/ui/src/CharacterProfile.svelte",
+      "importLine": 3,
+      "mountLine": 81,
+      "mountCondition": "area === description && npc",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "EquipmentView",
+      "file": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "importLine": 2,
+      "mountLine": 138,
+      "mountCondition": "inventory snippet rendered by CharacterProfile only if area === inventory",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "RolePicker",
+      "file": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "importLine": 10,
+      "mountLine": 130,
+      "mountCondition": "notice snippet rendered by NpcSheet under NPC description && npc.household.home === MANSION_TILE_ID",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "OptionsDialog",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "importLine": 10,
+      "mountLine": 193,
+      "mountCondition": "Always mounted with open={optionsOpen}; D3: first optionsOpen, then retain",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": "options"
+    },
+    {
+      "component": "OptionsDialog",
+      "file": "packages/ui/src/TitleScreen.svelte",
+      "importLine": 3,
+      "mountLine": 51,
+      "mountCondition": "!quit branch, always mounted with open; D3: first open, then retain",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": "options"
+    },
+    {
+      "component": "CharacterCreation",
+      "file": "packages/ui/src/CharacterLifeApp.svelte",
+      "importLine": 5,
+      "mountLine": 68,
+      "mountCondition": "!session && screen === create",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    },
+    {
+      "component": "CityFallen",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "importLine": 2,
+      "mountLine": 268,
+      "mountCondition": "state.society?.crisis.stage === fallen",
+      "parentBind": false,
+      "parentBindThis": false,
+      "d3Exception": null
+    }
+  ]
+}

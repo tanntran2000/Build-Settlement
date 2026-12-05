@@ -1,0 +1,49 @@
+HEAD: 06515d0b6b46ade4885dbe998b7eb4439bb6b1a6
+Tree: 8dc99f8313df1cf4657b1d9b4332521f327e3e8c
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: t2-build-red
+UTC start: 2026-12-04T15:00:19.493Z
+
+UTC start: 2026-12-04T15:00:19.495Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.5 building for production...
+transforming...
+✓ 304 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/index-CTXB5WU3.css                   43.10 kB │ gzip:   8.51 kB
+dist/assets/index-BX_2qFWn.js                   618.87 kB │ gzip: 197.33 kB
+✓ built in 5.41s
+
+STDERR:
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit code: 0
+UTC end: 2026-12-04T15:00:46.373Z
+
+Phase completed: t2-build-red
+UTC end: 2026-12-04T15:00:46.374Z

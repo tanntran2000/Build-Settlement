@@ -1,0 +1,968 @@
+[
+  {
+    "label": "fetch",
+    "start": "2026-12-04T13:41:37.039Z",
+    "head": "afcfa575c063930f110f1a918e04097bd1d7745d",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "git fetch origin"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/fetch.txt"
+  },
+  {
+    "label": "switch",
+    "start": "2026-12-04T13:41:41.047Z",
+    "head": "afcfa575c063930f110f1a918e04097bd1d7745d",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "git switch -c perf/r033-first-download origin/main"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/switch.txt"
+  },
+  {
+    "label": "ci",
+    "start": "2026-12-04T13:41:43.997Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "npm ci"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/ci.txt"
+  },
+  {
+    "label": "preflight-status",
+    "start": "2026-12-04T13:42:07.994Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "git status --short"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/preflight-status.txt"
+  },
+  {
+    "label": "node-version",
+    "start": "2026-12-04T13:42:17.076Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "node --version"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/node-version.txt"
+  },
+  {
+    "label": "step0-imports",
+    "start": "2026-12-04T13:42:21.339Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "rg -n SoloWeekReport|MansionPanel|MarketPanel|WorkshopPanel|AcquisitionPanel|NpcSheet|EquipmentView|RolePicker|OptionsDialog|CharacterCreation|CityFallen packages/ui/src"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/step0-imports.txt"
+  },
+  {
+    "label": "t1-red",
+    "start": "2026-12-04T13:43:19.332Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "npx vitest run packages/ui/src/__tests__/lazy-panel.test.ts"
+    ],
+    "commandExitCodes": [
+      "1"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t1-red.txt"
+  },
+  {
+    "label": "t1-green",
+    "start": "2026-12-04T13:43:43.891Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "npx vitest run packages/ui"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t1-green.txt"
+  },
+  {
+    "label": "t1-typecheck",
+    "start": "2026-12-04T13:44:09.010Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "npm run typecheck"
+    ],
+    "commandExitCodes": [
+      "1"
+    ],
+    "runnerExit": 1,
+    "log": "runner/t1-typecheck.txt"
+  },
+  {
+    "label": "t1-green-rerun",
+    "start": "2026-12-04T14:58:45.400Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "npx vitest run packages/ui"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t1-green-rerun.txt"
+  },
+  {
+    "label": "t1-typecheck-rerun",
+    "start": "2026-12-04T14:59:14.710Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "npm run typecheck"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t1-typecheck-rerun.txt"
+  },
+  {
+    "label": "t1",
+    "start": "2026-12-04T14:59:59.014Z",
+    "head": "c840dd6ac433c7ee9969a8adaa0b061c8beab8c3",
+    "tree": "8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af",
+    "commands": [
+      "git add -A -- packages/ui/src/error-log.ts packages/ui/src/LazyPanel.svelte packages/ui/src/__tests__/lazy-panel.test.ts packages/ui/src/lazy-panel.ts",
+      "git commit -F C:\\Users\\Admin\\.t3\\local-drafts\\r033\\delivery\\runner\\task1-message.txt"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t1.txt"
+  },
+  {
+    "label": "t1-blobs",
+    "start": "2026-12-04T15:00:08.468Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "node -e const cp=require('node:child_process');const assert=require('node:assert/strict');const files=cp.execFileSync('git',['diff-tree','--no-commit-id','--name-only','-r','HEAD'],{encoding:'utf8'}).trim().split('\\n');for(const file of files){const blob=cp.execFileSync('git',['show','HEAD:'+file]);const cr=blob.filter(b=>b===13).length;console.log(file+': CR bytes '+cr);assert.equal(cr,0);}console.log('All committed blobs have 0 CR bytes.');"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t1-blobs.txt"
+  },
+  {
+    "label": "t2-build-red",
+    "start": "2026-12-04T15:00:19.493Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-build-red.txt"
+  },
+  {
+    "label": "t2-red",
+    "start": "2026-12-04T15:00:56.487Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npx playwright test tests/e2e/first-download.spec.ts"
+    ],
+    "commandExitCodes": [
+      "1"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-red.txt"
+  },
+  {
+    "label": "t2-diff-review",
+    "start": "2026-12-04T15:20:06.147Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "git diff -- packages/ui/src tests/e2e/error-log.spec.ts"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-diff-review.txt"
+  },
+  {
+    "label": "t2-typecheck",
+    "start": "2026-12-04T15:20:10.429Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run typecheck"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-typecheck.txt"
+  },
+  {
+    "label": "t2-lint",
+    "start": "2026-12-04T15:20:52.082Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run lint"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-lint.txt"
+  },
+  {
+    "label": "t2-build",
+    "start": "2026-12-04T15:21:13.257Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-build.txt"
+  },
+  {
+    "label": "t2-green",
+    "start": "2026-12-04T15:21:42.927Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npx playwright test tests/e2e/first-download.spec.ts tests/e2e/error-log.spec.ts tests/e2e/title.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/mansion-furniture.spec.ts"
+    ],
+    "commandExitCodes": [
+      "1"
+    ],
+    "runnerExit": 1,
+    "log": "runner/t2-green.txt"
+  },
+  {
+    "label": "r3-restore-options",
+    "start": "2026-12-04T15:29:31.190Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "git restore -- packages/ui/src/CharacterLifeShell.svelte packages/ui/src/TitleScreen.svelte"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r3-restore-options.txt"
+  },
+  {
+    "label": "r3-shell-diff",
+    "start": "2026-12-04T15:29:37.892Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "git diff --exit-code HEAD -- packages/ui/src/CharacterLifeShell.svelte"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r3-shell-diff.txt"
+  },
+  {
+    "label": "r3-title-diff",
+    "start": "2026-12-04T15:29:42.442Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "git diff --exit-code HEAD -- packages/ui/src/TitleScreen.svelte"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r3-title-diff.txt"
+  },
+  {
+    "label": "t2-typecheck-r3",
+    "start": "2026-12-04T15:29:59.398Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run typecheck"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-typecheck-r3.txt"
+  },
+  {
+    "label": "t2-lint-r3",
+    "start": "2026-12-04T15:30:42.169Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run lint"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-lint-r3.txt"
+  },
+  {
+    "label": "t2-build-r3",
+    "start": "2026-12-04T15:30:59.868Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-build-r3.txt"
+  },
+  {
+    "label": "t2-green-r3",
+    "start": "2026-12-04T15:31:29.150Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npx playwright test tests/e2e/first-download.spec.ts tests/e2e/error-log.spec.ts tests/e2e/title.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/mansion-furniture.spec.ts"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-green-r3.txt"
+  },
+  {
+    "label": "t2-unit-r3",
+    "start": "2026-12-04T15:34:00.120Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "npx vitest run packages/ui"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-unit-r3.txt"
+  },
+  {
+    "label": "t2",
+    "start": "2026-12-04T15:34:29.362Z",
+    "head": "06515d0b6b46ade4885dbe998b7eb4439bb6b1a6",
+    "tree": "8dc99f8313df1cf4657b1d9b4332521f327e3e8c",
+    "commands": [
+      "git add -A -- packages/ui/src/CharacterLifeApp.svelte packages/ui/src/CharacterLifeCharacters.svelte packages/ui/src/CharacterLifeCity.svelte packages/ui/src/CharacterProfile.svelte packages/ui/src/InsideCity.svelte packages/ui/src/PotionPanel.svelte packages/ui/src/TileManagement.svelte packages/ui/src/lazy-panel.ts tests/e2e/error-log.spec.ts tests/e2e/first-download.spec.ts",
+      "git commit -F C:\\Users\\Admin\\.t3\\local-drafts\\r033\\delivery\\runner\\task2-message.txt"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2.txt"
+  },
+  {
+    "label": "t2-blobs",
+    "start": "2026-12-04T15:34:42.688Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "node -e const cp=require('node:child_process');const assert=require('node:assert/strict');const crypto=require('node:crypto');const files=cp.execFileSync('git',['diff','--name-only','origin/main','HEAD'],{encoding:'utf8'}).trim().split('\\n');const patterns=[/-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/,/AKIA[0-9A-Z]{16}/,/sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}/,/gh[pousr]_[A-Za-z0-9]{30,}/];for(const file of files){const blob=cp.execFileSync('git',['show','HEAD:'+file]);const cr=blob.filter(b=>b===13).length;console.log(file+': CR bytes '+cr);assert.equal(cr,0);assert.equal(patterns.some(pattern=>pattern.test(blob.toString('utf8'))),false,'Credential pattern found in '+file);if(file==='tests/e2e/first-download.spec.ts')assert.equal(crypto.createHash('sha256').update(blob).digest('hex'),'4cd0b79e35884069e32618597e63ac7bc29bd5a650c92be8b2e31a4011afae7b');}console.log('All changed committed blobs have 0 CR bytes; credential-pattern scan clear; approved v2 blob hash matches.');"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-blobs.txt"
+  },
+  {
+    "label": "delivery-stat",
+    "start": "2026-12-04T15:34:49.139Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "git diff --stat origin/main HEAD"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/delivery-stat.txt"
+  },
+  {
+    "label": "quiet-gates",
+    "start": "2026-12-04T15:34:52.344Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/quiet-gates.txt"
+  },
+  {
+    "label": "gates",
+    "start": "2026-12-04T15:35:08.653Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "git diff --check origin/main...HEAD",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run check:architecture",
+      "npm run test:architecture",
+      "npm test",
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/gates.txt"
+  },
+  {
+    "label": "quiet-smoke",
+    "start": "2026-12-04T15:38:35.938Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/quiet-smoke.txt"
+  },
+  {
+    "label": "smoke",
+    "start": "2026-12-04T15:38:48.241Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "npm run test:smoke"
+    ],
+    "commandExitCodes": [
+      "1"
+    ],
+    "runnerExit": 1,
+    "log": "runner/smoke.txt"
+  },
+  {
+    "label": "r4-status",
+    "start": "2026-12-05T00:34:12.710Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "git status --short"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r4-status.txt"
+  },
+  {
+    "label": "r4-inside-diff",
+    "start": "2026-12-05T00:34:29.620Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "git diff origin/main -- packages/ui/src/InsideCity.svelte"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r4-inside-diff.txt"
+  },
+  {
+    "label": "t2-typecheck-r4",
+    "start": "2026-12-05T00:34:33.558Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "npm run typecheck"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-typecheck-r4.txt"
+  },
+  {
+    "label": "t2-lint-r4",
+    "start": "2026-12-05T00:35:17.562Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "npm run lint"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-lint-r4.txt"
+  },
+  {
+    "label": "t2-build-r4",
+    "start": "2026-12-05T00:35:43.591Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-build-r4.txt"
+  },
+  {
+    "label": "t2-green-r4",
+    "start": "2026-12-05T00:36:27.276Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "npx playwright test tests/e2e/first-download.spec.ts tests/e2e/acquisition.spec.ts tests/e2e/error-log.spec.ts tests/e2e/title.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/mansion-furniture.spec.ts"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-green-r4.txt"
+  },
+  {
+    "label": "t2-unit-r4",
+    "start": "2026-12-05T00:39:40.945Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "npx vitest run packages/ui"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-unit-r4.txt"
+  },
+  {
+    "label": "t2-fix",
+    "start": "2026-12-05T00:40:06.101Z",
+    "head": "4f841ed9f17dcd45dbc551f73c477cb502281fa3",
+    "tree": "261a227d1b2cb0e23a76a450f62ed64940b55d7d",
+    "commands": [
+      "git add -A -- packages/ui/src/InsideCity.svelte packages/ui/src/lazy-panel.ts",
+      "git commit -F C:\\Users\\Admin\\.t3\\local-drafts\\r033\\delivery\\runner\\task2-fix-message.txt"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-fix.txt"
+  },
+  {
+    "label": "r4-blobs",
+    "start": "2026-12-05T00:40:19.085Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "node -e const cp=require('node:child_process');const assert=require('node:assert/strict');const files=cp.execFileSync('git',['diff-tree','--no-commit-id','--name-only','-r','HEAD'],{encoding:'utf8'}).trim().split('\\n');assert.deepEqual(files,['packages/ui/src/InsideCity.svelte','packages/ui/src/lazy-panel.ts']);for(const file of files){const blob=cp.execFileSync('git',['show','HEAD:'+file]);const cr=blob.filter(b=>b===13).length;console.log(file+': CR bytes '+cr);assert.equal(cr,0);}const all=cp.execFileSync('git',['diff','--name-only','origin/main','HEAD'],{encoding:'utf8'}).trim().split('\\n');const patterns=[/-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/,/AKIA[0-9A-Z]{16}/,/sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}/,/gh[pousr]_[A-Za-z0-9]{30,}/];for(const file of all){const blob=cp.execFileSync('git',['show','HEAD:'+file]);assert.equal(patterns.some(pattern=>pattern.test(blob.toString('utf8'))),false,'Credential pattern found in '+file);}console.log('New commit contains exactly the two approved files, both with 0 CR bytes; credential-pattern scan clear across all changed committed files.');"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r4-blobs.txt"
+  },
+  {
+    "label": "delivery-stat-r4",
+    "start": "2026-12-05T00:40:24.498Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "git diff --stat origin/main HEAD"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/delivery-stat-r4.txt"
+  },
+  {
+    "label": "quiet-gates-r4",
+    "start": "2026-12-05T00:40:27.913Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/quiet-gates-r4.txt"
+  },
+  {
+    "label": "gates-r4",
+    "start": "2026-12-05T00:40:55.367Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "git diff --check origin/main...HEAD",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run check:architecture",
+      "npm run test:architecture",
+      "npm test",
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/gates-r4.txt"
+  },
+  {
+    "label": "quiet-smoke-r4",
+    "start": "2026-12-05T00:44:48.381Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/quiet-smoke-r4.txt"
+  },
+  {
+    "label": "smoke-r4",
+    "start": "2026-12-05T00:45:03.072Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "npm run test:smoke"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/smoke-r4.txt"
+  },
+  {
+    "label": "push",
+    "start": "2026-12-05T01:25:23.942Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "git push -u origin perf/r033-first-download",
+      "git ls-remote --heads origin perf/r033-first-download"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/push.txt"
+  },
+  {
+    "label": "c3-apply",
+    "start": "2026-12-05T02:46:30.962Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "git apply C:/Users/Admin/.t3/local-drafts/r033/delivery/red/c3-code.patch"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/c3-apply.txt"
+  },
+  {
+    "label": "c3-main-diff",
+    "start": "2026-12-05T02:46:35.334Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "git diff --stat origin/main -- packages/ui/src/TileManagement.svelte packages/ui/src/CharacterLifeApp.svelte"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/c3-main-diff.txt"
+  },
+  {
+    "label": "t2-typecheck-r5",
+    "start": "2026-12-05T02:46:50.685Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "npm run typecheck"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-typecheck-r5.txt"
+  },
+  {
+    "label": "t2-lint-r5",
+    "start": "2026-12-05T02:47:51.698Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "npm run lint"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-lint-r5.txt"
+  },
+  {
+    "label": "t2-build-r5",
+    "start": "2026-12-05T02:48:17.930Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-build-r5.txt"
+  },
+  {
+    "label": "t2-green-r5",
+    "start": "2026-12-05T02:49:00.386Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "npx playwright test tests/e2e/first-download.spec.ts tests/e2e/acquisition.spec.ts tests/e2e/error-log.spec.ts tests/e2e/title.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/mansion-furniture.spec.ts tests/e2e/smoke.spec.ts"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-green-r5.txt"
+  },
+  {
+    "label": "t2-unit-r5",
+    "start": "2026-12-05T02:53:31.825Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "npx vitest run packages/ui"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t2-unit-r5.txt"
+  },
+  {
+    "label": "t3-fix",
+    "start": "2026-12-05T02:54:20.479Z",
+    "head": "5ea6aa064fecab2616e6bf2aacf7060798983997",
+    "tree": "d57faa1308a4d0c672d42d04d73f47074a90eb5a",
+    "commands": [
+      "git add -A -- packages/ui/src/CharacterLifeApp.svelte packages/ui/src/TileManagement.svelte packages/ui/src/lazy-panel.ts tests/e2e/first-download.spec.ts",
+      "git commit -F C:\\Users\\Admin\\.t3\\local-drafts\\r033\\delivery\\runner\\task3-fix-message.txt"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/t3-fix.txt"
+  },
+  {
+    "label": "r5-blobs",
+    "start": "2026-12-05T02:54:36.233Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "node -e const cp=require('node:child_process');const assert=require('node:assert/strict');const crypto=require('node:crypto');const files=cp.execFileSync('git',['diff-tree','--no-commit-id','--name-only','-r','HEAD'],{encoding:'utf8'}).trim().split('\\n');assert.deepEqual(files,['packages/ui/src/CharacterLifeApp.svelte','packages/ui/src/TileManagement.svelte','packages/ui/src/lazy-panel.ts','tests/e2e/first-download.spec.ts']);for(const file of files){const blob=cp.execFileSync('git',['show','HEAD:'+file]);const cr=blob.filter(b=>b===13).length;console.log(file+': CR bytes '+cr);assert.equal(cr,0);if(file.endsWith('CharacterLifeApp.svelte')||file.endsWith('TileManagement.svelte'))assert(blob.equals(cp.execFileSync('git',['show','origin/main:'+file])),'Restored file differs from main');if(file==='tests/e2e/first-download.spec.ts')assert.equal(crypto.createHash('sha256').update(blob).digest('hex'),'98efef2f39e281b8c9515969522478c6af8b4f64ea64d5e25d9cb893252d1ca9');}const all=cp.execFileSync('git',['diff','--name-only','origin/main','HEAD'],{encoding:'utf8'}).trim().split('\\n');const patterns=[/-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/,/AKIA[0-9A-Z]{16}/,/sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}/,/gh[pousr]_[A-Za-z0-9]{30,}/];for(const file of all){const blob=cp.execFileSync('git',['show','HEAD:'+file]);assert.equal(patterns.some(pattern=>pattern.test(blob.toString('utf8'))),false,'Credential pattern found in '+file);}console.log('Exactly four approved files in new commit; all new blobs 0 CR; restored screens equal main; v4 hash matches; credential-pattern scan clear.');"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/r5-blobs.txt"
+  },
+  {
+    "label": "delivery-stat-r5",
+    "start": "2026-12-05T02:54:43.638Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "git diff --stat origin/main HEAD"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/delivery-stat-r5.txt"
+  },
+  {
+    "label": "quiet-gates-r5",
+    "start": "2026-12-05T02:54:47.599Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/quiet-gates-r5.txt"
+  },
+  {
+    "label": "gates-r5",
+    "start": "2026-12-05T03:10:30.992Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "git diff --check origin/main...HEAD",
+      "npm run lint",
+      "npm run typecheck",
+      "npm run check:architecture",
+      "npm run test:architecture",
+      "npm test",
+      "npm run build"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/gates-r5.txt"
+  },
+  {
+    "label": "quiet-smoke-r5",
+    "start": "2026-12-05T03:14:24.624Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+      "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/quiet-smoke-r5.txt"
+  },
+  {
+    "label": "smoke-r5",
+    "start": "2026-12-05T03:19:50.550Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "npm run test:smoke"
+    ],
+    "commandExitCodes": [
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/smoke-r5.txt"
+  },
+  {
+    "label": "push-r5",
+    "start": "2026-12-05T04:00:11.107Z",
+    "head": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+    "tree": "7ce69163974a4f6d433620a7a770d301f07d965d",
+    "commands": [
+      "git push -u origin perf/r033-first-download",
+      "git ls-remote --heads origin perf/r033-first-download"
+    ],
+    "commandExitCodes": [
+      "0",
+      "0"
+    ],
+    "runnerExit": 0,
+    "log": "runner/push-r5.txt"
+  }
+]

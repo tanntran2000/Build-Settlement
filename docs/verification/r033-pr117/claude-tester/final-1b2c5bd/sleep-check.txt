@@ -1,0 +1,6 @@
+Host sleep check (Claude Tester), 2026-12-05
+Command (PowerShell): Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=<start>; EndTime=<end>} | Where-Object { $_.ProviderName -in 'Microsoft-Windows-Kernel-Power','Microsoft-Windows-Power-Troubleshooter' }
+Window UTC: 2026-12-05T02:44:00Z .. 2026-12-05T04:55:28Z
+(covers Builder release 5 from 02:44Z, Claude Tester quiet/gates/smoke 04:04Z-04:53Z, and the base/head bundle builds)
+Power events: 0
+Exit code: 0

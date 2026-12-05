@@ -1,0 +1,267 @@
+=== npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+1796436152672 START "c:\\Users\\Admin\\.t3\\worktrees\\Build-Settlement\\qa-g6-closeout-01\\packages\\ui"
+1796436152679 COMPLETED 500 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+exit 0
+=== npm run lint
+
+> build-settlement@0.1.0 lint
+> eslint . --max-warnings=0
+
+exit 0
+=== npm run build
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 307 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/RolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[35massets/CityFallen-BDQElMBF.css             [39m[1m[2m  0.49 kB[22m[1m[22m[2m │ gzip:   0.28 kB[22m
+[2mdist/[22m[35massets/MarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[35massets/ItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[35massets/CharacterCreation-DPtUElkv.css      [39m[1m[2m  1.39 kB[22m[1m[22m[2m │ gzip:   0.52 kB[22m
+[2mdist/[22m[35massets/NpcSheet-ByfZgjLt.css               [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+[2mdist/[22m[35massets/WorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[35massets/EquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[35massets/MansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[35massets/SoloWeekReport-BHhpXf7V.css         [39m[1m[2m  4.54 kB[22m[1m[22m[2m │ gzip:   1.28 kB[22m
+[2mdist/[22m[35massets/index-77hfIeQI.css                  [39m[1m[2m 26.31 kB[22m[1m[22m[2m │ gzip:   5.60 kB[22m
+[2mdist/[22m[36massets/CityFallen-4bMHmRT2.js              [39m[1m[2m  0.94 kB[22m[1m[22m[2m │ gzip:   0.54 kB[22m
+[2mdist/[22m[36massets/RolePicker-DilhLC_T.js              [39m[1m[2m  1.69 kB[22m[1m[22m[2m │ gzip:   0.92 kB[22m
+[2mdist/[22m[36massets/MarketPanel-xsNVDbyg.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[36massets/ItemCard-DJIHsJWh.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[36massets/WorkshopPanel-DrLrSwfb.js           [39m[1m[2m  8.02 kB[22m[1m[22m[2m │ gzip:   3.28 kB[22m
+[2mdist/[22m[36massets/NpcSheet-D2XwSrGc.js                [39m[1m[2m  9.69 kB[22m[1m[22m[2m │ gzip:   3.75 kB[22m
+[2mdist/[22m[36massets/EquipmentView-Y3gljeu4.js           [39m[1m[2m 10.37 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+[2mdist/[22m[36massets/CharacterCreation-C4vkTKlq.js       [39m[1m[2m 14.92 kB[22m[1m[22m[2m │ gzip:   5.08 kB[22m
+[2mdist/[22m[36massets/MansionPanel-B8TgXUPB.js            [39m[1m[2m 15.46 kB[22m[1m[22m[2m │ gzip:   5.04 kB[22m
+[2mdist/[22m[36massets/SoloWeekReport-CV6HodKZ.js          [39m[1m[2m 28.11 kB[22m[1m[22m[2m │ gzip:   7.87 kB[22m
+[2mdist/[22m[36massets/index-EKw7TYQy.js                   [39m[1m[33m529.04 kB[39m[22m[2m │ gzip: 171.14 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 16.01s[39m
+exit 0
+=== npx vitest run packages/ui
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+
+ Test Files  40 passed (40)
+      Tests  793 passed (793)
+   Start at  09:04:33
+   Duration  27.62s (transform 16.33s, setup 0ms, import 48.33s, tests 45.95s, environment 23ms)
+
+exit 0
+=== npx playwright test tests/e2e/first-download.spec.ts tests/e2e/acquisition.spec.ts tests/e2e/error-log.spec.ts tests/e2e/title.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/mansion-furniture.spec.ts tests/e2e/smoke.spec.ts --reporter=list
+
+Running 87 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\acquisition.spec.ts:26:3 › acquisition panels, keyboard bids and real report rows at 1280px (15.7s)
+  ok  2 [chromium] › tests\e2e\acquisition.spec.ts:26:3 › acquisition panels, keyboard bids and real report rows at 1600px (15.5s)
+  ok  3 [chromium] › tests\e2e\acquisition.spec.ts:100:1 › sells a market slave and releases a servant from the roster with exact weekly rows (10.5s)
+Largest acquisition checkpoint {"saveBytes":298751,"emptyWeekBytes":296731,"acquisitionDeltaBytes":2020,"indexedDbRowJsonBytes":314412,"rowCount":104,"npcCount":100,"stock":12,"lots":2,"actionsPerLot":[4,4],"departures":14,"recentEntriesPerNpc":20}
+  ok  4 [chromium] › tests\e2e\acquisition.spec.ts:133:1 › round-trips the largest representative 100-NPC market checkpoint through IndexedDB and JSON (7.0s)
+  ok  5 [chromium] › tests\e2e\acquisition.spec.ts:205:3 › acquisition tabs fit 320px and selecting an ordinary tile restores management focus (5.5s)
+  ok  6 [chromium] › tests\e2e\acquisition.spec.ts:205:3 › acquisition tabs fit 375px and selecting an ordinary tile restores management focus (3.2s)
+  ok  7 [chromium] › tests\e2e\error-log.spec.ts:45:1 › both entries expose an English panel; real JSON download persists on its origin while games reset (4.1s)
+  ok  8 [chromium] › tests\e2e\error-log.spec.ts:71:1 › real guard failures and alternating global errors retain only the last five groups (3.2s)
+  ok  9 [chromium] › tests\e2e\error-log.spec.ts:91:5 › weekly throw dispatcher failure never records or renders arbitrary error data (3.5s)
+  ok 10 [chromium] › tests\e2e\error-log.spec.ts:91:5 › weekly unknown dispatcher failure never records or renders arbitrary error data (2.2s)
+  ok 11 [chromium] › tests\e2e\error-log.spec.ts:109:1 › global capture ignores raw event objects and resources, bounds storms, and uses the latest mode clock without network (3.7s)
+  ok 12 [chromium] › tests\e2e\error-log.spec.ts:141:1 › weekly native uncaught errors and rejected promises are captured after initialization without exporting their contents (931ms)
+  ok 13 [chromium] › tests\e2e\error-log.spec.ts:155:1 › production keeps old R1 log records on its origin and captures the new Weekly clock without bridging regression storage (2.3s)
+  ok 14 [chromium] › tests\e2e\error-log.spec.ts:180:3 › getter storage failure keeps export and gameplay working in RAM without retries (2.3s)
+  ok 15 [chromium] › tests\e2e\error-log.spec.ts:180:3 › quota storage failure keeps export and gameplay working in RAM without retries (2.3s)
+  ok 16 [chromium] › tests\e2e\error-log.spec.ts:199:1 › corrupt storage discards only the logger key; export failure keeps the in-memory log (1.2s)
+  ok 17 [chromium] › tests\e2e\error-log.spec.ts:213:1 › panel remains usable with no active settlement and keyboard-triggered download (543ms)
+  ok 18 [chromium] › tests\e2e\first-download.spec.ts:58:1 › the first download is under 200,000 B gzip (31ms)
+  ok 19 [chromium] › tests\e2e\first-download.spec.ts:70:1 › the game screen requests no file beyond the first download until a panel opens (952ms)
+  ok 20 [chromium] › tests\e2e\first-download.spec.ts:76:1 › opening a panel loads its own file (1.6s)
+  ok 21 [chromium] › tests\e2e\first-download.spec.ts:92:1 › New Game loads Character Creation when pressed (1.0s)
+  ok 22 [chromium] › tests\e2e\first-download.spec.ts:103:1 › a panel that fails to load shows a message, logs once and the game keeps working (1.9s)
+  x  23 [chromium] › tests\e2e\first-download.spec.ts:119:1 › a Report that failed to load opens with Try again after End Week, and the next week can be planned (6.6s)
+  x  24 [chromium] › tests\e2e\first-download.spec.ts:138:1 › Character Creation that failed to load opens with Try again (5.6s)
+  ok 25 [chromium] › tests\e2e\mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1280 (7.1s)
+  ok 26 [chromium] › tests\e2e\mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1600 (7.7s)
+  ok 27 [chromium] › tests\e2e\mansion-furniture.spec.ts:67:3 › F5 clears training with real preceding-control keys at 1280 (1.8s)
+  ok 28 [chromium] › tests\e2e\mansion-furniture.spec.ts:80:3 › F5 renders three extra beds and two ordinary slots at 1280 (1.7s)
+  ok 29 [chromium] › tests\e2e\mansion-furniture.spec.ts:94:3 › F5 held Money Buy boundary and its accessible reason at 1280 (2.4s)
+  ok 30 [chromium] › tests\e2e\mansion-furniture.spec.ts:107:3 › F10 following piece never inherits a moved piece destination at 1280 (1.6s)
+  ok 31 [chromium] › tests\e2e\mansion-furniture.spec.ts:67:3 › F5 clears training with real preceding-control keys at 1600 (1.8s)
+  ok 32 [chromium] › tests\e2e\mansion-furniture.spec.ts:80:3 › F5 renders three extra beds and two ordinary slots at 1600 (1.8s)
+  ok 33 [chromium] › tests\e2e\mansion-furniture.spec.ts:94:3 › F5 held Money Buy boundary and its accessible reason at 1600 (2.4s)
+  ok 34 [chromium] › tests\e2e\mansion-furniture.spec.ts:107:3 › F10 following piece never inherits a moved piece destination at 1600 (1.6s)
+  ok 35 [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280 (11.2s)
+  ok 36 [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600 (10.8s)
+  ok 37 [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room (1.8s)
+  ok 38 [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v15 file is damaged (2.0s)
+  ok 39 [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only (760ms)
+  ok 40 [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker (1.1s)
+  ok 41 [chromium] › tests\e2e\mansion-rooms.spec.ts:177:1 › successfully imports a v14 checkpoint in game without writing the local slot (1.1s)
+  ok 42 [chromium] › tests\e2e\mansion-rooms.spec.ts:198:3 › R2-01 preserves the v14 slot without metadata when legacy is empty (643ms)
+  ok 43 [chromium] › tests\e2e\mansion-rooms.spec.ts:198:3 › R2-01 preserves the v14 slot without metadata when legacy is v13 (647ms)
+  ok 44 [chromium] › tests\e2e\mansion-rooms.spec.ts:198:3 › R2-01 preserves the v14 slot without metadata when legacy is v15 (668ms)
+  ok 45 [chromium] › tests\e2e\mansion-rooms.spec.ts:233:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit (1.4s)
+  ok 46 [chromium] › tests\e2e\mansion-rooms.spec.ts:307:3 › R3-01 preserves intact v14 inserted between IndexedDB reads (919ms)
+  ok 47 [chromium] › tests\e2e\mansion-rooms.spec.ts:307:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads (362ms)
+  ok 48 [chromium] › tests\e2e\mansion-rooms.spec.ts:307:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads (331ms)
+  ok 49 [chromium] › tests\e2e\mansion-rooms.spec.ts:362:1 › R3-02 shows a damaged current slot as damaged on the title (613ms)
+  ok 50 [chromium] › tests\e2e\smoke.spec.ts:9:1 › regression build cannot overwrite or enter the production artifact (7.6s)
+  ok 51 [chromium] › tests\e2e\smoke.spec.ts:33:1 › advances society weeks through commands, floors shortage stocks at zero and reports why (3.6s)
+  ok 52 [chromium] › tests\e2e\title.spec.ts:6:3 › B1 in-game Options › Options plaque opens the shared dialog (628ms)
+  ok 53 [chromium] › tests\e2e\title.spec.ts:11:3 › B1 in-game Options › Options changes apply immediately in game (798ms)
+  ok 54 [chromium] › tests\e2e\title.spec.ts:18:3 › B1 in-game Options › About downloads the real error log in game (807ms)
+  ok 55 [chromium] › tests\e2e\title.spec.ts:28:3 › B1 in-game Options › Session no longer renders ErrorLog (713ms)
+  ok 56 [chromium] › tests\e2e\title.spec.ts:37:1 › fallback and version position (703ms)
+  ok 57 [chromium] › tests\e2e\title.spec.ts:44:1 › keyboard wraps, Home End, focus ring and Enter (1.2s)
+  ok 58 [chromium] › tests\e2e\title.spec.ts:53:1 › Options persist and Large uses 3px (891ms)
+  ok 59 [chromium] › tests\e2e\title.spec.ts:65:1 › fullscreen refusal (566ms)
+  ok 60 [chromium] › tests\e2e\title.spec.ts:71:1 › About and error log (499ms)
+  ok 61 [chromium] › tests\e2e\title.spec.ts:77:1 › Quit and return (493ms)
+  ok 62 [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion false (489ms)
+  ok 63 [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion true (460ms)
+  ok 64 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 normal (716ms)
+  ok 65 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 large (673ms)
+  ok 66 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 normal (1.0s)
+  ok 67 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 large (868ms)
+  ok 68 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 normal (872ms)
+  ok 69 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 large (733ms)
+  ok 70 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 normal (941ms)
+  ok 71 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 large (739ms)
+  ok 72 [chromium] › tests\e2e\title.spec.ts:107:1 › empty slot disables Continue and focuses New Game (452ms)
+  ok 73 [chromium] › tests\e2e\title.spec.ts:110:1 › manual save enables cached Continue with exactly one mount read (1.4s)
+  ok 74 [chromium] › tests\e2e\title.spec.ts:119:1 › old checkpoint disables Continue with reason (428ms)
+  ok 75 [chromium] › tests\e2e\title.spec.ts:123:1 › valid Load checkpoint replaces stale mount cache (878ms)
+  ok 76 [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses oversize and keeps title (674ms)
+  ok 77 [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses old and keeps title (469ms)
+  ok 78 [chromium] › tests\e2e\title.spec.ts:133:1 › double New Game and Create produce one session (1.0s)
+  ok 79 [chromium] › tests\e2e\title.spec.ts:139:49 › options storage junk still renders title (500ms)
+  ok 80 [chromium] › tests\e2e\title.spec.ts:139:49 › options storage throws still renders title (485ms)
+  ok 81 [chromium] › tests\e2e\title.spec.ts:148:1 › Large report at 320px keeps all six letters and stock ledger inside the page (1.1s)
+  ok 82 [chromium] › tests\e2e\title.spec.ts:174:1 › Fullscreen reflects live document changes while Options stays open (502ms)
+  ok 83 [chromium] › tests\e2e\title.spec.ts:184:1 › fallen city clears cached Continue after New Game and creation Cancel (1.4s)
+  ok 84 [chromium] › tests\e2e\title.spec.ts:197:1 › Quit invalidates a pending checkpoint file read (550ms)
+  ok 85 [chromium] › tests\e2e\title.spec.ts:221:3 › B2 Main menu › Main menu saves and refreshes focused Continue on the title (1.3s)
+  ok 86 [chromium] › tests\e2e\title.spec.ts:229:3 › B2 Main menu › Main menu is locked with its reason throughout Report (810ms)
+  ok 87 [chromium] › tests\e2e\title.spec.ts:238:3 › B2 Main menu › Main menu write failure keeps Planning, the session and the previous save (1.4s)
+
+
+  1) [chromium] › tests\e2e\first-download.spec.ts:119:1 › a Report that failed to load opens with Try again after End Week, and the next week can be planned 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })
+
+
+      127 |   await expect(page.getByText(failed)).toBeVisible();
+      128 |   await page.getByRole('button', { name: 'Try again', exact: true }).click();
+    > 129 |   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+          |                                                                                            ^
+      130 |   await expect(page.getByText(failed)).toHaveCount(0);
+      131 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+      132 |   await expect(page.getByTestId('life-end-week')).toHaveText('End Week');
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:129:92
+
+    Error Context: test-results\first-download-a-Report-th-2cb00-he-next-week-can-be-planned-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-Report-th-2cb00-he-next-week-can-be-planned-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-Report-th-2cb00-he-next-week-can-be-planned-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\first-download.spec.ts:138:1 › Character Creation that failed to load opens with Try again 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Character Creation', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Character Creation', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Character Creation', exact: true })
+
+
+      142 |   await expect(page.getByText(failed)).toBeVisible();
+      143 |   await page.getByRole('button', { name: 'Try again', exact: true }).click();
+    > 144 |   await expect(page.getByRole('heading', { name: 'Character Creation', exact: true })).toBeVisible();
+          |                                                                                        ^
+      145 |   await expect(page.getByText(failed)).toHaveCount(0);
+      146 | });
+      147 |
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:144:88
+
+    Error Context: test-results\first-download-Character-C-c5ca6-o-load-opens-with-Try-again-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-Character-C-c5ca6-o-load-opens-with-Try-again-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-Character-C-c5ca6-o-load-opens-with-Try-again-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests\e2e\first-download.spec.ts:119:1 › a Report that failed to load opens with Try again after End Week, and the next week can be planned 
+    [chromium] › tests\e2e\first-download.spec.ts:138:1 › Character Creation that failed to load opens with Try again 
+  85 passed (3.8m)
+exit 1

@@ -1,0 +1,50 @@
+HEAD: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Tree: 8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: t1-typecheck-rerun
+UTC start: 2026-12-04T14:59:14.710Z
+
+UTC start: 2026-12-04T14:59:14.712Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-04T14:59:54.291Z
+
+Phase completed: t1-typecheck-rerun
+UTC end: 2026-12-04T14:59:54.291Z

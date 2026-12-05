@@ -1,0 +1,90 @@
+diff --git a/packages/ui/src/CharacterLifeApp.svelte b/packages/ui/src/CharacterLifeApp.svelte
+index 985564e0..b175c3d2 100644
+--- a/packages/ui/src/CharacterLifeApp.svelte
++++ b/packages/ui/src/CharacterLifeApp.svelte
+@@ -1,9 +1,8 @@
+ <script lang="ts">
+-  import LazyPanel from './LazyPanel.svelte';
+-  import { CharacterCreation } from './lazy-panel.js';
+   import { onMount } from 'svelte';
+   import { createCharacterLifeSession, type CharacterLifeSessionState, type DifficultyId, type PlayerDraft } from '@haven/core';
+   import { deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
++  import CharacterCreation from './CharacterCreation.svelte';
+   import TitleScreen from './TitleScreen.svelte';
+   import TileManagement from './TileManagement.svelte';
+   import { readLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
+@@ -66,7 +65,7 @@
+ {:else if screen === 'create'}
+   <main lang="en">
+     <header class="card"><h1>Character Life</h1></header>
+-    <LazyPanel panel={CharacterCreation} oncreate={create} oncancel={() => { screen = 'start'; }} />
++    <CharacterCreation oncreate={create} oncancel={() => { screen = 'start'; }} />
+   </main>
+ {:else if checkpointReady}
+   <TitleScreen {checkpoint} {error} {volatileCheckpoint} oncontinue={continueLocally} onnewgame={newGame} onquit={() => { importRead++; error = ''; }} onload={importCheckpoint} />
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 0a27c968..992e21af 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -1,6 +1,5 @@
+ <script lang="ts">
+-  import LazyPanel from './LazyPanel.svelte';
+-  import { CityFallen, SoloWeekReport } from './lazy-panel.js';
++  import CityFallen from './CityFallen.svelte';
+   import { healthLine, itemError } from './items-view.js';
+   import { planningOrderCity } from './society-view.js';
+   import { tick } from 'svelte';
+@@ -9,6 +8,7 @@
+   import CharacterLifeShell from './CharacterLifeShell.svelte';
+   import CharacterLifeCity from './CharacterLifeCity.svelte';
+   import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
++  import SoloWeekReport from './SoloWeekReport.svelte';
+   import { homeRobberyReportText } from './report-letters.js';
+   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
+   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+@@ -31,8 +31,6 @@
+   let workforceError = '';
+   let managementError: { action: string; message: string } | null = null;
+   let destination: LifeDestination = 'city';
+-  let reportsSeen = false;
+-  $: if (destination === 'reports') reportsSeen = true;
+   let activeWindow: LifeWindow = null;
+   let lifeShell: CharacterLifeShell;
+   let lifeStatus = '';
+@@ -267,7 +265,7 @@
+ </script>
+ 
+ {#if state.society?.crisis.stage === 'fallen'}
+-  <LazyPanel panel={CityFallen} fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
++  <CityFallen fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
+ {:else if lifeMode && outside && npcs && player && profiles}
+   <CharacterLifeShell bind:this={lifeShell}
+     state={activeWindow === 'information' ? planningOrderCity({ city: state, outside, npcs, player, profiles }) : state}
+@@ -319,9 +317,7 @@
+       {/if}
+     {/snippet}
+     {#snippet reports()}
+-      {#if reportsSeen}
+-      <LazyPanel panel={SoloWeekReport} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+-      {/if}
++      <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+     {/snippet}
+     {#snippet session()}
+   <section class="card" aria-label="Planning checkpoints">
+diff --git a/packages/ui/src/lazy-panel.ts b/packages/ui/src/lazy-panel.ts
+index fd9e2fb9..aed9c217 100644
+--- a/packages/ui/src/lazy-panel.ts
++++ b/packages/ui/src/lazy-panel.ts
+@@ -30,12 +30,9 @@ export function lazyPanel(name: string, load: () => Promise<{ default: Component
+   };
+ }
+ 
+-export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
+ export const MansionPanel = lazyPanel('MansionPanel', () => import('./MansionPanel.svelte'));
+ export const MarketPanel = lazyPanel('MarketPanel', () => import('./MarketPanel.svelte'));
+ export const WorkshopPanel = lazyPanel('WorkshopPanel', () => import('./WorkshopPanel.svelte'));
+ export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'));
+ export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
+ export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
+-export const CharacterCreation = lazyPanel('CharacterCreation', () => import('./CharacterCreation.svelte'));
+-export const CityFallen = lazyPanel('CityFallen', () => import('./CityFallen.svelte'));

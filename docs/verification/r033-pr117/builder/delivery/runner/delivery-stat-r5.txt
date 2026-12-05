@@ -1,0 +1,30 @@
+HEAD: 1b2c5bda39ae3a4a9bb41be84099e2da90c071e9
+Tree: 7ce69163974a4f6d433620a7a770d301f07d965d
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: delivery-stat-r5
+UTC start: 2026-12-05T02:54:43.638Z
+
+UTC start: 2026-12-05T02:54:43.642Z
+Command: git diff --stat origin/main HEAD
+STDOUT:
+ packages/ui/src/CharacterLifeCharacters.svelte |  8 +--
+ packages/ui/src/CharacterLifeCity.svelte       |  5 +-
+ packages/ui/src/CharacterProfile.svelte        |  5 +-
+ packages/ui/src/InsideCity.svelte              |  8 +--
+ packages/ui/src/LazyPanel.svelte               | 17 +++++
+ packages/ui/src/PotionPanel.svelte             |  5 +-
+ packages/ui/src/__tests__/lazy-panel.test.ts   | 53 ++++++++++++++
+ packages/ui/src/error-log.ts                   |  1 +
+ packages/ui/src/lazy-panel.ts                  | 38 ++++++++++
+ tests/e2e/error-log.spec.ts                    | 10 ++-
+ tests/e2e/first-download.spec.ts               | 96 ++++++++++++++++++++++++++
+ 11 files changed, 230 insertions(+), 16 deletions(-)
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T02:54:43.760Z
+
+Phase completed: delivery-stat-r5
+UTC end: 2026-12-05T02:54:43.766Z

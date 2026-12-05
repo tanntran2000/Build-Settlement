@@ -1,0 +1,360 @@
+HEAD: 06515d0b6b46ade4885dbe998b7eb4439bb6b1a6
+Tree: 8dc99f8313df1cf4657b1d9b4332521f327e3e8c
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: t2-diff-review
+UTC start: 2026-12-04T15:20:06.147Z
+
+UTC start: 2026-12-04T15:20:06.149Z
+Command: git diff -- packages/ui/src tests/e2e/error-log.spec.ts
+STDOUT:
+diff --git a/packages/ui/src/CharacterLifeApp.svelte b/packages/ui/src/CharacterLifeApp.svelte
+index b175c3d2..985564e0 100644
+--- a/packages/ui/src/CharacterLifeApp.svelte
++++ b/packages/ui/src/CharacterLifeApp.svelte
+@@ -1,8 +1,9 @@
+ <script lang="ts">
++  import LazyPanel from './LazyPanel.svelte';
++  import { CharacterCreation } from './lazy-panel.js';
+   import { onMount } from 'svelte';
+   import { createCharacterLifeSession, type CharacterLifeSessionState, type DifficultyId, type PlayerDraft } from '@haven/core';
+   import { deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
+-  import CharacterCreation from './CharacterCreation.svelte';
+   import TitleScreen from './TitleScreen.svelte';
+   import TileManagement from './TileManagement.svelte';
+   import { readLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
+@@ -65,7 +66,7 @@
+ {:else if screen === 'create'}
+   <main lang="en">
+     <header class="card"><h1>Character Life</h1></header>
+-    <CharacterCreation oncreate={create} oncancel={() => { screen = 'start'; }} />
++    <LazyPanel panel={CharacterCreation} oncreate={create} oncancel={() => { screen = 'start'; }} />
+   </main>
+ {:else if checkpointReady}
+   <TitleScreen {checkpoint} {error} {volatileCheckpoint} oncontinue={continueLocally} onnewgame={newGame} onquit={() => { importRead++; error = ''; }} onload={importCheckpoint} />
+diff --git a/packages/ui/src/CharacterLifeCharacters.svelte b/packages/ui/src/CharacterLifeCharacters.svelte
+index e33aa449..17417cbb 100644
+--- a/packages/ui/src/CharacterLifeCharacters.svelte
++++ b/packages/ui/src/CharacterLifeCharacters.svelte
+@@ -1,5 +1,6 @@
+ <script lang="ts">
+-  import EquipmentView from './EquipmentView.svelte';
++  import LazyPanel from './LazyPanel.svelte';
++  import { EquipmentView, RolePicker } from './lazy-panel.js';
+   import HouseholdNotice from './HouseholdNotice.svelte';
+   import { tick } from 'svelte';
+   import { departureReason } from './acquisition-view.js';
+@@ -7,7 +8,6 @@
+     type CharacterLifeSessionState, type CharacterView, type MansionRole } from '@haven/core';
+   import { executeCharacterLifeCommand } from '@haven/simulation';
+   import CharacterProfile from './CharacterProfile.svelte';
+-  import RolePicker from './RolePicker.svelte';
+   import type { CharacterArea, PostDraftEntry } from './character-life-navigation.js';
+ 
+   export let session: CharacterLifeSessionState;
+@@ -127,7 +127,7 @@
+       {#snippet notice()}
+         {#if npc?.household.home === MANSION_TILE_ID}
+           {@const id = npc.character.id}
+-          <RolePicker city={session.city} npcs={session.npcs} {npc} {locked} onassign={role => assignRole(id, role)} />
++          <LazyPanel panel={RolePicker} city={session.city} npcs={session.npcs} {npc} {locked} onassign={(role: MansionRole | null) => assignRole(id, role)} />
+         {/if}
+         {#if npc?.household.notice}
+           {@const id = npc.character.id}
+@@ -135,7 +135,7 @@
+             onanswer={choice => answer(id, choice)} onanswered={() => (rosterButtons[id] ?? playerButton).focus()} />
+         {/if}
+       {/snippet}
+-      {#snippet inventory()}<EquipmentView {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}
++      {#snippet inventory()}<LazyPanel panel={EquipmentView} {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}
+       {#snippet work()}
+         {#if npc}
+           <p data-testid={`npc-post-${npc.character.id}`}>Post: {postLabel(npc.postTileId)}</p>
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index ddb6430e..6f861881 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -1,4 +1,6 @@
+ <script lang="ts">
++  import LazyPanel from './LazyPanel.svelte';
++  import { MansionPanel } from './lazy-panel.js';
+   import { tick } from 'svelte';
+   import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
+@@ -7,7 +9,6 @@
+   import LibraryPanel from './LibraryPanel.svelte';
+   import InsideCity from './InsideCity.svelte';
+   import HouseholdNotice from './HouseholdNotice.svelte';
+-  import MansionPanel from './MansionPanel.svelte';
+   import NeedsPanel from './NeedsPanel.svelte';
+   import { mansionRoomChoices } from './mansion-view.js';
+   import { buildOptions } from './society-view.js';
+@@ -158,7 +159,7 @@
+             {/if}
+           </section>
+           {#if selectedId === MANSION_TILE_ID}
+-            {#key uiEpoch}<MansionPanel {session} city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
++            {#key uiEpoch}<LazyPanel panel={MansionPanel} {session} city={state} {npcs} {player} {locked} {managementError} {oncommand} {onopenreports} />{/key}
+             <NeedsPanel {player} {npcs} week={state.world.week} />
+           {/if}
+         {:else}
+diff --git a/packages/ui/src/CharacterLifeShell.svelte b/packages/ui/src/CharacterLifeShell.svelte
+index 81c2c8f0..92d4936c 100644
+--- a/packages/ui/src/CharacterLifeShell.svelte
++++ b/packages/ui/src/CharacterLifeShell.svelte
+@@ -1,4 +1,6 @@
+ <script lang="ts">
++  import LazyPanel from './LazyPanel.svelte';
++  import { OptionsDialog } from './lazy-panel.js';
+   import './ledger-theme.css';
+   import { tick, type Snippet } from 'svelte';
+   import { mansionPlanningEffects, type CharacterLifeSessionState, type TileTrialState, type TileTrialReport, type HomeRobberyOption } from '@haven/core';
+@@ -7,7 +9,6 @@
+   import HomeRobberyCard from './HomeRobberyCard.svelte';
+   import PursePanel from './PursePanel.svelte';
+   import SocietyPopulation from './SocietyPopulation.svelte';
+-  import OptionsDialog from './OptionsDialog.svelte';
+   import { formatMilli } from './milli-format.js';
+   import { formatLifeWeek } from './life-calendar.js';
+   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
+@@ -34,6 +35,8 @@
+   export let help: Snippet;
+   let dialog: HTMLDialogElement;
+   let optionsOpen = false;
++  let optionsSeen = false;
++  $: if (optionsOpen) optionsSeen = true;
+   let endWeekClickTime = Number.NEGATIVE_INFINITY;
+   let opener: HTMLElement | null = null;
+   // Report focus can scroll another control under repeated End Week presses; block focus and activation.
+@@ -190,7 +193,9 @@
+     <!-- Announcements follow actions so changing text cannot move a repeated-click target. -->
+     <p id="life-modal-status" role={activeWindow ? 'status' : undefined} aria-live={activeWindow ? 'polite' : undefined} aria-atomic="true">{status}</p>
+   </dialog>
+-  <OptionsDialog open={optionsOpen} onclose={() => { optionsOpen = false; }} />
++  {#if optionsSeen}
++    <LazyPanel panel={OptionsDialog} open={optionsOpen} onclose={() => { optionsOpen = false; }} />
++  {/if}
+ </main>
+ 
+ <style>
+diff --git a/packages/ui/src/CharacterProfile.svelte b/packages/ui/src/CharacterProfile.svelte
+index 737b21c6..6e64d04f 100644
+--- a/packages/ui/src/CharacterProfile.svelte
++++ b/packages/ui/src/CharacterProfile.svelte
+@@ -1,6 +1,7 @@
+ <script lang="ts">
++  import LazyPanel from './LazyPanel.svelte';
++  import { NpcSheet } from './lazy-panel.js';
+   import type { Snippet } from 'svelte';
+-  import NpcSheet from './NpcSheet.svelte';
+   import type { CharacterArea } from './character-life-navigation.js';
+   import {
+     describeLong, describeShort, npcAgeTitle, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS, REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, WORLD_TRAITS,
+@@ -78,7 +79,7 @@
+           </details>
+         {/if}
+       {/snippet}
+-      {#if npc}<NpcSheet {npc} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
++      {#if npc}<LazyPanel panel={NpcSheet} {npc} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
+     {:else if area === 'inventory'}
+       {#if inventory}{@render inventory()}{/if}
+     {:else if area === 'work'}
+diff --git a/packages/ui/src/InsideCity.svelte b/packages/ui/src/InsideCity.svelte
+index 92f93d0d..0fb704f1 100644
+--- a/packages/ui/src/InsideCity.svelte
++++ b/packages/ui/src/InsideCity.svelte
+@@ -1,8 +1,7 @@
+ <script lang="ts">
+- import MarketPanel from './MarketPanel.svelte';
+- import AcquisitionPanel from './AcquisitionPanel.svelte';
++  import LazyPanel from './LazyPanel.svelte';
++  import { MarketPanel, AcquisitionPanel, WorkshopPanel } from './lazy-panel.js';
+  import PotionPanel from './PotionPanel.svelte';
+- import WorkshopPanel from './WorkshopPanel.svelte';
+  import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
+  import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS } from './society-view.js';
+  export let session:CharacterLifeSessionState;
+@@ -54,12 +53,12 @@
+   {/each}</div></section>
+  {/each}
+  {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='town-market'&&state.tiles.find(t=>t.id===selectedId)?.building?.enabled}
+-  <MarketPanel {state} {purse} {locked} {managementError} {oncommand} />
++  <LazyPanel panel={MarketPanel} {state} {purse} {locked} {managementError} {oncommand} />
+  {/if}
+- {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<WorkshopPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
++ {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
+  {#if source}
+   {#key `${selectedId}:${uiEpoch}`}
+-   <AcquisitionPanel {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
++   <LazyPanel panel={AcquisitionPanel} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
+   {/key}
+  {/if}
+  <PotionPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
+diff --git a/packages/ui/src/PotionPanel.svelte b/packages/ui/src/PotionPanel.svelte
+index 650f7467..08125406 100644
+--- a/packages/ui/src/PotionPanel.svelte
++++ b/packages/ui/src/PotionPanel.svelte
+@@ -1,9 +1,10 @@
+ <script lang="ts">
++  import LazyPanel from './LazyPanel.svelte';
++  import { WorkshopPanel } from './lazy-panel.js';
+  import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { potionShop } from './items-view.js';
+  import { heldMoneyNotice } from './purse-view.js';
+  import { formatMilli } from './milli-format.js';
+- import WorkshopPanel from './WorkshopPanel.svelte';
+  export let purse:PlayerCharacter['purse'];
+  export let session:CharacterLifeSessionState;
+   export let state:TileTrialState;
+@@ -38,7 +39,7 @@
+    onclick={()=>{if(!held)oncommand('BUY_POTION',{tileId,potion:tier});}}>Buy {ITEM_CATALOG[`heal-potion-${tier}`].name}</button></li>{/each}</ul>
+  {#if managementError?.action==='BUY_POTION'}<p role="alert">{managementError.message}</p>{/if}
+ </section>{:else if state.tiles.find(t=>t.id===tileId)?.building?.typeId==='hospital'}<p>A Hospital sells potions when enabled, fully staffed, and supplied with Herbs and upkeep.</p>{/if}
+- </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><WorkshopPanel {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
++ </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
+ </section>
+ {/if}
+ {#if items.consumables.length}<section aria-label="Potion inventory" class="potion-panel"><h4>Potion inventory · {items.consumables.length} / {ITEM_TRIAL.consumableCap}</h4><p>Use while Planning to restore the Player's health, up to 100.</p><ul>{#each items.consumables as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><button disabled={locked} onclick={()=>oncommand('USE_CONSUMABLE',{itemId:item.id})}>Use {ITEM_CATALOG[item.defId].name}</button></li>{/each}</ul>{#if managementError?.action==='USE_CONSUMABLE'}<p role="alert">{managementError.message}</p>{/if}</section>{/if}
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 992e21af..0a27c968 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -1,5 +1,6 @@
+ <script lang="ts">
+-  import CityFallen from './CityFallen.svelte';
++  import LazyPanel from './LazyPanel.svelte';
++  import { CityFallen, SoloWeekReport } from './lazy-panel.js';
+   import { healthLine, itemError } from './items-view.js';
+   import { planningOrderCity } from './society-view.js';
+   import { tick } from 'svelte';
+@@ -8,7 +9,6 @@
+   import CharacterLifeShell from './CharacterLifeShell.svelte';
+   import CharacterLifeCity from './CharacterLifeCity.svelte';
+   import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
+-  import SoloWeekReport from './SoloWeekReport.svelte';
+   import { homeRobberyReportText } from './report-letters.js';
+   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
+   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+@@ -31,6 +31,8 @@
+   let workforceError = '';
+   let managementError: { action: string; message: string } | null = null;
+   let destination: LifeDestination = 'city';
++  let reportsSeen = false;
++  $: if (destination === 'reports') reportsSeen = true;
+   let activeWindow: LifeWindow = null;
+   let lifeShell: CharacterLifeShell;
+   let lifeStatus = '';
+@@ -265,7 +267,7 @@
+ </script>
+ 
+ {#if state.society?.crisis.stage === 'fallen'}
+-  <CityFallen fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
++  <LazyPanel panel={CityFallen} fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
+ {:else if lifeMode && outside && npcs && player && profiles}
+   <CharacterLifeShell bind:this={lifeShell}
+     state={activeWindow === 'information' ? planningOrderCity({ city: state, outside, npcs, player, profiles }) : state}
+@@ -317,7 +319,9 @@
+       {/if}
+     {/snippet}
+     {#snippet reports()}
+-      <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
++      {#if reportsSeen}
++      <LazyPanel panel={SoloWeekReport} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
++      {/if}
+     {/snippet}
+     {#snippet session()}
+   <section class="card" aria-label="Planning checkpoints">
+diff --git a/packages/ui/src/TitleScreen.svelte b/packages/ui/src/TitleScreen.svelte
+index 3a71aa15..78052692 100644
+--- a/packages/ui/src/TitleScreen.svelte
++++ b/packages/ui/src/TitleScreen.svelte
+@@ -1,6 +1,7 @@
+ <script lang="ts">
++  import LazyPanel from './LazyPanel.svelte';
++  import { OptionsDialog } from './lazy-panel.js';
+   import { onMount, tick } from 'svelte';
+-  import OptionsDialog from './OptionsDialog.svelte';
+   import { DAMAGED_CHECKPOINT_MESSAGE, OLD_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
+   import { platform, setQuitHandler } from './platform.js';
+   import { APP_VERSION, RELEASE_STAGE, versionLabel } from './version.js';
+@@ -14,6 +15,8 @@
+   let menu: HTMLElement;
+   let input: HTMLInputElement;
+   let open = false;
++  let optionsSeen = false;
++  $: if (open) optionsSeen = true;
+   let active = checkpoint === 'playable' ? 0 : 1;
+   let quit = false;
+   let art = true;
+@@ -48,7 +51,9 @@
+       </section>
+     </div>
+     <p class="version">{versionLabel(APP_VERSION, RELEASE_STAGE)}</p>
+-    <OptionsDialog {open} onclose={() => open = false} />
++    {#if optionsSeen}
++      <LazyPanel panel={OptionsDialog} {open} onclose={() => open = false} />
++    {/if}
+   {/if}
+ </main>
+ <style>
+diff --git a/tests/e2e/error-log.spec.ts b/tests/e2e/error-log.spec.ts
+index 73fba1eb..98bb7a2d 100644
+--- a/tests/e2e/error-log.spec.ts
++++ b/tests/e2e/error-log.spec.ts
+@@ -23,18 +23,23 @@ async function download(page: Page) {
+   return JSON.parse(text);
+ }
+ async function injectDispatcher(page: Page, mode: 'weekly' | 'r1', fault: 'throw' | 'unknown') {
++  let patchedFiles = 0;
+   await page.route('**/assets/*.js', async route => {
+     const response = await route.fetch(); const body = await response.text();
+     const source = ts.createSourceFile('bundle.js', body, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+     const marker = 'This action is not supported in Character Life.';
+     const matches: ts.FunctionDeclaration[] = [];
+     function visit(node: ts.Node) { if (ts.isFunctionDeclaration(node) && node.body?.getText(source).includes(marker)) matches.push(node); ts.forEachChild(node, visit); }
+-    visit(source); expect(matches).toHaveLength(1);
++    visit(source);
++    if (matches.length === 0) { await route.fulfill({ response, body }); return; }
++    expect(matches).toHaveLength(1);
+     const fn = matches[0]; const argument = fn.parameters[0].name.getText(source); expect(/^[A-Za-z_$][\w$]*$/.test(argument)).toBe(true);
+     const injected = fault === 'throw' ? `throw new Error(${JSON.stringify(secret)});` : `return {success:false,state:${argument},error:{code:"UNRECOGNIZED_SECRET",message:${JSON.stringify(secret)},extra:${JSON.stringify(secret)}}};`;
+     const offset = fn.body!.getStart(source) + 1;
+     await route.fulfill({ response, body: body.slice(0, offset) + injected + body.slice(offset) });
++    patchedFiles++;
+   });
++  return () => patchedFiles;
+ }
+ 
+ test('both entries expose an English panel; real JSON download persists on its origin while games reset', async ({ page }) => {
+@@ -84,11 +89,12 @@ test('real guard failures and alternating global errors retain only the last fiv
+ for (const mode of ['weekly'] as const) {
+   for (const fault of ['throw', 'unknown'] as const) {
+     test(`${mode} ${fault} dispatcher failure never records or renders arbitrary error data`, async ({ page }) => {
+-      await injectDispatcher(page, mode, fault); await start(page,mode === 'weekly' ? '/' : regression);
++      const patchedFiles = await injectDispatcher(page, mode, fault); await start(page,mode === 'weekly' ? '/' : regression);
+       const consoleMessages: string[] = []; page.on('console', message => consoleMessages.push(message.text()));
+       if (mode === 'weekly') { await go(page,'reports');await page.getByTestId('life-end-week').click();await page.getByRole('button',{name:'Options',exact:true}).click(); }
+       else await page.locator('#btn-advance-day').click();
+       const code = fault === 'throw' ? 'UNEXPECTED_ACTION_ERROR' : 'UNKNOWN_COMMAND_FAILURE';
++      expect(patchedFiles()).toBe(1);
+       await expect(panel(page)).toContainText(code); expect(await page.locator('body').innerText()).not.toContain('TOKEN-SYNTHETIC');
+       expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toContain('TOKEN-SYNTHETIC');
+       expect(consoleMessages.join('\n')).not.toContain('TOKEN-SYNTHETIC');
+
+STDERR:
+warning: in the working copy of 'packages/ui/src/CharacterLifeApp.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/CharacterLifeCharacters.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/CharacterLifeCity.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/CharacterLifeShell.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/CharacterProfile.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/InsideCity.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/PotionPanel.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/TileManagement.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/TitleScreen.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/error-log.spec.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-04T15:20:06.228Z
+
+Phase completed: t2-diff-review
+UTC end: 2026-12-04T15:20:06.229Z

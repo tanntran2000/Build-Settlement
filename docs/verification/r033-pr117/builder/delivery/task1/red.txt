@@ -1,0 +1,44 @@
+HEAD: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Tree: 8a220bcbfdd2a088d12e9ea483dc1fcb6f7454af
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: t1-red
+UTC start: 2026-12-04T13:43:19.332Z
+
+UTC start: 2026-12-04T13:43:19.334Z
+Command: npx vitest run packages/ui/src/__tests__/lazy-panel.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/lazy-panel.test.ts (0 test)
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:43:21
+   Duration  386ms (transform 34ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/lazy-panel.test.ts [ packages/ui/src/__tests__/lazy-panel.test.ts ]
+Error: Cannot find module '/packages/ui/src/lazy-panel.js' imported from C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/__tests__/lazy-panel.test.ts
+ ❯ packages/ui/src/__tests__/lazy-panel.test.ts:4:1
+      2| import type { Component } from 'svelte';
+      3| import { errorLog } from '../error-log.js';
+      4| import { lazyPanel } from '../lazy-panel.js';
+       | ^
+      5|
+      6| vi.mock('../error-log.js', () => ({ errorLog: { record: vi.fn() } }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-04T13:43:22.170Z
+PASS: RED: command exits non-zero
+
+Phase completed: t1-red
+UTC end: 2026-12-04T13:43:22.172Z

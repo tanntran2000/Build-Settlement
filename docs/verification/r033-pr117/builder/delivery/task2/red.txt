@@ -1,0 +1,164 @@
+HEAD: 06515d0b6b46ade4885dbe998b7eb4439bb6b1a6
+Tree: 8dc99f8313df1cf4657b1d9b4332521f327e3e8c
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: t2-red
+UTC start: 2026-12-04T15:00:56.487Z
+
+UTC start: 2026-12-04T15:00:56.490Z
+Command: npx playwright test tests/e2e/first-download.spec.ts
+STDOUT:
+
+Running 5 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\first-download.spec.ts:44:1 › the first download is under 200,000 B gzip (34ms)
+  ok 2 [chromium] › tests\e2e\first-download.spec.ts:50:1 › the game screen requests no file beyond the first download until a panel opens (3.5s)
+  x  3 [chromium] › tests\e2e\first-download.spec.ts:55:1 › opening a panel loads its own file (6.1s)
+  x  4 [chromium] › tests\e2e\first-download.spec.ts:70:1 › New Game loads Character Creation when pressed (6.3s)
+  x  5 [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working (6.7s)
+
+
+  1) [chromium] › tests\e2e\first-download.spec.ts:44:1 › the first download is under 200,000 B gzip 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 200000
+    Received:   205838
+
+      45 |   const { files, gzip } = await firstDownload();
+      46 |   test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
+    > 47 |   expect(gzip).toBeLessThan(BUDGET);
+         |                ^
+      48 | });
+      49 |
+      50 | test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:47:16
+
+    Error Context: test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\first-download.spec.ts:55:1 › opening a panel loads its own file ───────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      56 |   const requested = await startGame(page);
+      57 |   await go(page, 'reports');
+    > 58 |   await expect.poll(() => loaded(requested, 'SoloWeekReport')).toBe(true);
+         |                                                                ^
+      59 |   await go(page, 'city');
+      60 |   await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+      61 |   await expect(page.getByRole('region', { name: 'Mansion rooms' })).toBeVisible();
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:58:64
+
+    Error Context: test-results\first-download-opening-a-panel-loads-its-own-file-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-opening-a-panel-loads-its-own-file-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-opening-a-panel-loads-its-own-file-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\e2e\first-download.spec.ts:70:1 › New Game loads Character Creation when pressed 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      74 |   expect(loaded(requested, 'CharacterCreation')).toBe(false);
+      75 |   await page.getByRole('button', { name: 'New Game', exact: true }).click();
+    > 76 |   await expect.poll(() => loaded(requested, 'CharacterCreation')).toBe(true);
+         |                                                                   ^
+      77 |   await expect(page.getByText(failed)).toHaveCount(0);
+      78 | });
+      79 |
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:76:67
+
+    Error Context: test-results\first-download-New-Game-lo-160a0-acter-Creation-when-pressed-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-New-Game-lo-160a0-acter-Creation-when-pressed-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-New-Game-lo-160a0-acter-Creation-when-pressed-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Could not load this panel.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Could not load this panel.') with timeout 5000ms
+      - waiting for getByText('Could not load this panel.')
+
+
+      83 |   await go(page, 'city');
+      84 |   await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+    > 85 |   await expect(page.getByText(failed)).toBeVisible();
+         |                                        ^
+      86 |   await go(page, 'session');
+      87 |   await page.getByRole('button', { name: 'Options', exact: true }).click();
+      88 |   const log = page.getByRole('region', { name: 'Error log', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:85:40
+
+    Error Context: test-results\first-download-a-panel-tha-9661a--and-the-game-keeps-working-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-panel-tha-9661a--and-the-game-keeps-working-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-panel-tha-9661a--and-the-game-keeps-working-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4 failed
+    [chromium] › tests\e2e\first-download.spec.ts:44:1 › the first download is under 200,000 B gzip 
+    [chromium] › tests\e2e\first-download.spec.ts:55:1 › opening a panel loads its own file ────────
+    [chromium] › tests\e2e\first-download.spec.ts:70:1 › New Game loads Character Creation when pressed 
+    [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working 
+  1 passed (36.7s)
+
+STDERR:
+[WebServer] (node:22148) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:36552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:37920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:39896) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-04T15:01:35.810Z
+PASS: RED: command exits non-zero
+
+Phase completed: t2-red
+UTC end: 2026-12-04T15:01:35.817Z

@@ -1,0 +1,280 @@
+2026-12-04T13:29:57Z
+
+Running 52 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\error-log.spec.ts:40:1 › both entries expose an English panel; real JSON download persists on its origin while games reset (5.1s)
+  ok  2 [chromium] › tests\e2e\error-log.spec.ts:66:1 › real guard failures and alternating global errors retain only the last five groups (3.0s)
+  x   3 [chromium] › tests\e2e\error-log.spec.ts:86:5 › weekly throw dispatcher failure never records or renders arbitrary error data (1.3s)
+  x   4 [chromium] › tests\e2e\error-log.spec.ts:86:5 › weekly unknown dispatcher failure never records or renders arbitrary error data (1.8s)
+  ok  5 [chromium] › tests\e2e\error-log.spec.ts:103:1 › global capture ignores raw event objects and resources, bounds storms, and uses the latest mode clock without network (3.0s)
+  ok  6 [chromium] › tests\e2e\error-log.spec.ts:135:1 › weekly native uncaught errors and rejected promises are captured after initialization without exporting their contents (933ms)
+  ok  7 [chromium] › tests\e2e\error-log.spec.ts:149:1 › production keeps old R1 log records on its origin and captures the new Weekly clock without bridging regression storage (2.4s)
+  ok  8 [chromium] › tests\e2e\error-log.spec.ts:174:3 › getter storage failure keeps export and gameplay working in RAM without retries (2.3s)
+  ok  9 [chromium] › tests\e2e\error-log.spec.ts:174:3 › quota storage failure keeps export and gameplay working in RAM without retries (2.3s)
+  ok 10 [chromium] › tests\e2e\error-log.spec.ts:193:1 › corrupt storage discards only the logger key; export failure keeps the in-memory log (1.2s)
+  ok 11 [chromium] › tests\e2e\error-log.spec.ts:207:1 › panel remains usable with no active settlement and keyboard-triggered download (556ms)
+  x  12 [chromium] › tests\e2e\first-download.spec.ts:44:1 › the first download is under 200,000 B gzip (30ms)
+  ok 13 [chromium] › tests\e2e\first-download.spec.ts:50:1 › the game screen requests no file beyond the first download until a panel opens (1.1s)
+  x  14 [chromium] › tests\e2e\first-download.spec.ts:55:1 › opening a panel loads its own file (6.1s)
+  x  15 [chromium] › tests\e2e\first-download.spec.ts:70:1 › New Game loads Character Creation when pressed (6.1s)
+  x  16 [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working (6.6s)
+  ok 17 [chromium] › tests\e2e\title.spec.ts:6:3 › B1 in-game Options › Options plaque opens the shared dialog (725ms)
+  ok 18 [chromium] › tests\e2e\title.spec.ts:11:3 › B1 in-game Options › Options changes apply immediately in game (739ms)
+  ok 19 [chromium] › tests\e2e\title.spec.ts:18:3 › B1 in-game Options › About downloads the real error log in game (801ms)
+  ok 20 [chromium] › tests\e2e\title.spec.ts:28:3 › B1 in-game Options › Session no longer renders ErrorLog (669ms)
+  ok 21 [chromium] › tests\e2e\title.spec.ts:37:1 › fallback and version position (451ms)
+  ok 22 [chromium] › tests\e2e\title.spec.ts:44:1 › keyboard wraps, Home End, focus ring and Enter (570ms)
+  ok 23 [chromium] › tests\e2e\title.spec.ts:53:1 › Options persist and Large uses 3px (835ms)
+  ok 24 [chromium] › tests\e2e\title.spec.ts:65:1 › fullscreen refusal (576ms)
+  ok 25 [chromium] › tests\e2e\title.spec.ts:71:1 › About and error log (528ms)
+  ok 26 [chromium] › tests\e2e\title.spec.ts:77:1 › Quit and return (533ms)
+  ok 27 [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion false (516ms)
+  ok 28 [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion true (481ms)
+  ok 29 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 normal (713ms)
+  ok 30 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 large (705ms)
+  ok 31 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 normal (704ms)
+  ok 32 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 large (715ms)
+  ok 33 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 normal (750ms)
+  ok 34 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 large (766ms)
+  ok 35 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 normal (733ms)
+  ok 36 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 large (734ms)
+  ok 37 [chromium] › tests\e2e\title.spec.ts:107:1 › empty slot disables Continue and focuses New Game (443ms)
+  ok 38 [chromium] › tests\e2e\title.spec.ts:110:1 › manual save enables cached Continue with exactly one mount read (1.4s)
+  ok 39 [chromium] › tests\e2e\title.spec.ts:119:1 › old checkpoint disables Continue with reason (523ms)
+  ok 40 [chromium] › tests\e2e\title.spec.ts:123:1 › valid Load checkpoint replaces stale mount cache (1.3s)
+  ok 41 [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses oversize and keeps title (1.0s)
+  ok 42 [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses old and keeps title (688ms)
+  ok 43 [chromium] › tests\e2e\title.spec.ts:133:1 › double New Game and Create produce one session (1.2s)
+  ok 44 [chromium] › tests\e2e\title.spec.ts:139:49 › options storage junk still renders title (542ms)
+  ok 45 [chromium] › tests\e2e\title.spec.ts:139:49 › options storage throws still renders title (557ms)
+  ok 46 [chromium] › tests\e2e\title.spec.ts:148:1 › Large report at 320px keeps all six letters and stock ledger inside the page (1.2s)
+  ok 47 [chromium] › tests\e2e\title.spec.ts:174:1 › Fullscreen reflects live document changes while Options stays open (552ms)
+  ok 48 [chromium] › tests\e2e\title.spec.ts:184:1 › fallen city clears cached Continue after New Game and creation Cancel (1.1s)
+  ok 49 [chromium] › tests\e2e\title.spec.ts:197:1 › Quit invalidates a pending checkpoint file read (557ms)
+  ok 50 [chromium] › tests\e2e\title.spec.ts:221:3 › B2 Main menu › Main menu saves and refreshes focused Continue on the title (1.3s)
+  ok 51 [chromium] › tests\e2e\title.spec.ts:229:3 › B2 Main menu › Main menu is locked with its reason throughout Report (798ms)
+  ok 52 [chromium] › tests\e2e\title.spec.ts:238:3 › B2 Main menu › Main menu write failure keeps Planning, the session and the previous save (1.3s)
+
+
+  1) [chromium] › tests\e2e\error-log.spec.ts:86:5 › weekly throw dispatcher failure never records or renders arbitrary error data 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received array:  []
+
+      30 |     const matches: ts.FunctionDeclaration[] = [];
+      31 |     function visit(node: ts.Node) { if (ts.isFunctionDeclaration(node) && node.body?.getText(source).includes(marker)) matches.push(node); ts.forEachChild(node, visit); }
+    > 32 |     visit(source); expect(matches).toHaveLength(1);
+         |                                    ^
+      33 |     const fn = matches[0]; const argument = fn.parameters[0].name.getText(source); expect(/^[A-Za-z_$][\w$]*$/.test(argument)).toBe(true);
+      34 |     const injected = fault === 'throw' ? `throw new Error(${JSON.stringify(secret)});` : `return {success:false,state:${argument},error:{code:"UNRECOGNIZED_SECRET",message:${JSON.stringify(secret)},extra:${JSON.stringify(secret)}}};`;
+      35 |     const offset = fn.body!.getStart(source) + 1;
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\error-log.spec.ts:32:36
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Error log', exact: true })
+    Expected substring: "UNEXPECTED_ACTION_ERROR"
+    Received string:    ""
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Error log', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Error log', exact: true })
+      - Protocol error (Runtime.callFunctionOn): Internal server error, session closed.
+
+
+      90 |       else await page.locator('#btn-advance-day').click();
+      91 |       const code = fault === 'throw' ? 'UNEXPECTED_ACTION_ERROR' : 'UNKNOWN_COMMAND_FAILURE';
+    > 92 |       await expect(panel(page)).toContainText(code); expect(await page.locator('body').innerText()).not.toContain('TOKEN-SYNTHETIC');
+         |                                 ^
+      93 |       expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toContain('TOKEN-SYNTHETIC');
+      94 |       expect(consoleMessages.join('\n')).not.toContain('TOKEN-SYNTHETIC');
+      95 |       const data = await download(page);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\error-log.spec.ts:92:33
+
+    Error Context: test-results\error-log-weekly-throw-dis-de3f6-enders-arbitrary-error-data-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\error-log-weekly-throw-dis-de3f6-enders-arbitrary-error-data-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\error-log-weekly-throw-dis-de3f6-enders-arbitrary-error-data-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\error-log.spec.ts:86:5 › weekly unknown dispatcher failure never records or renders arbitrary error data 
+
+    Error: expect(received).toHaveLength(expected)
+
+    Expected length: 1
+    Received length: 0
+    Received array:  []
+
+      30 |     const matches: ts.FunctionDeclaration[] = [];
+      31 |     function visit(node: ts.Node) { if (ts.isFunctionDeclaration(node) && node.body?.getText(source).includes(marker)) matches.push(node); ts.forEachChild(node, visit); }
+    > 32 |     visit(source); expect(matches).toHaveLength(1);
+         |                                    ^
+      33 |     const fn = matches[0]; const argument = fn.parameters[0].name.getText(source); expect(/^[A-Za-z_$][\w$]*$/.test(argument)).toBe(true);
+      34 |     const injected = fault === 'throw' ? `throw new Error(${JSON.stringify(secret)});` : `return {success:false,state:${argument},error:{code:"UNRECOGNIZED_SECRET",message:${JSON.stringify(secret)},extra:${JSON.stringify(secret)}}};`;
+      35 |     const offset = fn.body!.getStart(source) + 1;
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\error-log.spec.ts:32:36
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('region', { name: 'Error log', exact: true })
+    Expected substring: "UNKNOWN_COMMAND_FAILURE"
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toContainText" getByRole('region', { name: 'Error log', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Error log', exact: true })
+      - Test ended.
+
+
+      90 |       else await page.locator('#btn-advance-day').click();
+      91 |       const code = fault === 'throw' ? 'UNEXPECTED_ACTION_ERROR' : 'UNKNOWN_COMMAND_FAILURE';
+    > 92 |       await expect(panel(page)).toContainText(code); expect(await page.locator('body').innerText()).not.toContain('TOKEN-SYNTHETIC');
+         |                                 ^
+      93 |       expect(await page.evaluate(key => localStorage.getItem(key), key)).not.toContain('TOKEN-SYNTHETIC');
+      94 |       expect(consoleMessages.join('\n')).not.toContain('TOKEN-SYNTHETIC');
+      95 |       const data = await download(page);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\error-log.spec.ts:92:33
+
+    Error Context: test-results\error-log-weekly-unknown-d-bd1b2-enders-arbitrary-error-data-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\error-log-weekly-unknown-d-bd1b2-enders-arbitrary-error-data-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\error-log-weekly-unknown-d-bd1b2-enders-arbitrary-error-data-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\e2e\first-download.spec.ts:44:1 › the first download is under 200,000 B gzip 
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 200000
+    Received:   205029
+
+      45 |   const { files, gzip } = await firstDownload();
+      46 |   test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
+    > 47 |   expect(gzip).toBeLessThan(BUDGET);
+         |                ^
+      48 | });
+      49 |
+      50 | test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:47:16
+
+    Error Context: test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\e2e\first-download.spec.ts:55:1 › opening a panel loads its own file ───────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      56 |   const requested = await startGame(page);
+      57 |   await go(page, 'reports');
+    > 58 |   await expect.poll(() => loaded(requested, 'SoloWeekReport')).toBe(true);
+         |                                                                ^
+      59 |   await go(page, 'city');
+      60 |   await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+      61 |   await expect(page.getByRole('region', { name: 'Mansion rooms' })).toBeVisible();
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:58:64
+
+    Error Context: test-results\first-download-opening-a-panel-loads-its-own-file-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-opening-a-panel-loads-its-own-file-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-opening-a-panel-loads-its-own-file-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\e2e\first-download.spec.ts:70:1 › New Game loads Character Creation when pressed 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      74 |   expect(loaded(requested, 'CharacterCreation')).toBe(false);
+      75 |   await page.getByRole('button', { name: 'New Game', exact: true }).click();
+    > 76 |   await expect.poll(() => loaded(requested, 'CharacterCreation')).toBe(true);
+         |                                                                   ^
+      77 |   await expect(page.getByText(failed)).toHaveCount(0);
+      78 | });
+      79 |
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:76:67
+
+    Error Context: test-results\first-download-New-Game-lo-160a0-acter-Creation-when-pressed-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-New-Game-lo-160a0-acter-Creation-when-pressed-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-New-Game-lo-160a0-acter-Creation-when-pressed-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Could not load this panel.')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Could not load this panel.') with timeout 5000ms
+      - waiting for getByText('Could not load this panel.')
+
+
+      83 |   await go(page, 'city');
+      84 |   await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+    > 85 |   await expect(page.getByText(failed)).toBeVisible();
+         |                                        ^
+      86 |   await go(page, 'session');
+      87 |   await page.getByRole('button', { name: 'Options', exact: true }).click();
+      88 |   const log = page.getByRole('region', { name: 'Error log', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:85:40
+
+    Error Context: test-results\first-download-a-panel-tha-9661a--and-the-game-keeps-working-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-panel-tha-9661a--and-the-game-keeps-working-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-panel-tha-9661a--and-the-game-keeps-working-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6 failed
+    [chromium] › tests\e2e\error-log.spec.ts:86:5 › weekly throw dispatcher failure never records or renders arbitrary error data 
+    [chromium] › tests\e2e\error-log.spec.ts:86:5 › weekly unknown dispatcher failure never records or renders arbitrary error data 
+    [chromium] › tests\e2e\first-download.spec.ts:44:1 › the first download is under 200,000 B gzip 
+    [chromium] › tests\e2e\first-download.spec.ts:55:1 › opening a panel loads its own file ────────
+    [chromium] › tests\e2e\first-download.spec.ts:70:1 › New Game loads Character Creation when pressed 
+    [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working 
+  46 passed (1.6m)
+exit 1

@@ -1,0 +1,43 @@
+=== RED at 5ea6aa064fecab2616e6bf2aacf7060798983997
+build exit 0
+
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip (77ms)
+  ok 2 [chromium] › tests\e2e\first-download.spec.ts:61:1 › the game screen requests no file beyond the first download until a panel opens (3.9s)
+  ok 3 [chromium] › tests\e2e\first-download.spec.ts:67:1 › opening a panel loads its own file (1.9s)
+  ok 4 [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working (3.0s)
+
+
+  1) [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip 
+
+    Error: SoloWeekReport has no file of its own
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      56 |     expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
+      57 |   }
+    > 58 |   for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+         |                                                                                                                                  ^
+      59 | });
+      60 |
+      61 | test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:58:130
+
+    Error Context: test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip 
+  3 passed (22.4s)
+red exit 1

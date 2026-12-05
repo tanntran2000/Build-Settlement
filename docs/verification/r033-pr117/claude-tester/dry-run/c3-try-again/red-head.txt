@@ -1,0 +1,73 @@
+
+Running 7 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\first-download.spec.ts:58:1 › the first download is under 200,000 B gzip (233ms)
+  ok 2 [chromium] › tests\e2e\first-download.spec.ts:70:1 › the game screen requests no file beyond the first download until a panel opens (4.1s)
+  ok 3 [chromium] › tests\e2e\first-download.spec.ts:76:1 › opening a panel loads its own file (2.9s)
+  ok 4 [chromium] › tests\e2e\first-download.spec.ts:92:1 › New Game loads Character Creation when pressed (1.5s)
+  ok 5 [chromium] › tests\e2e\first-download.spec.ts:103:1 › a panel that fails to load shows a message, logs once and the game keeps working (4.1s)
+  x  6 [chromium] › tests\e2e\first-download.spec.ts:119:1 › a Report that failed to load opens with Try again after End Week, and the next week can be planned (1.0m)
+  x  7 [chromium] › tests\e2e\first-download.spec.ts:138:1 › Character Creation that failed to load opens with Try again (1.0m)
+
+
+  1) [chromium] › tests\e2e\first-download.spec.ts:119:1 › a Report that failed to load opens with Try again after End Week, and the next week can be planned 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Try again', exact: true })
+
+
+      126 |   await go(page, 'reports');
+      127 |   await expect(page.getByText(failed)).toBeVisible();
+    > 128 |   await page.getByRole('button', { name: 'Try again', exact: true }).click();
+          |                                                                      ^
+      129 |   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+      130 |   await expect(page.getByText(failed)).toHaveCount(0);
+      131 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:128:70
+
+    Error Context: test-results\first-download-a-Report-th-2cb00-he-next-week-can-be-planned-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-Report-th-2cb00-he-next-week-can-be-planned-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-Report-th-2cb00-he-next-week-can-be-planned-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\first-download.spec.ts:138:1 › Character Creation that failed to load opens with Try again 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByRole('button', { name: 'Try again', exact: true })
+
+
+      141 |   await page.getByRole('button', { name: 'New Game', exact: true }).click();
+      142 |   await expect(page.getByText(failed)).toBeVisible();
+    > 143 |   await page.getByRole('button', { name: 'Try again', exact: true }).click();
+          |                                                                      ^
+      144 |   await expect(page.getByRole('heading', { name: 'Character Creation', exact: true })).toBeVisible();
+      145 |   await expect(page.getByText(failed)).toHaveCount(0);
+      146 | });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:143:70
+
+    Error Context: test-results\first-download-Character-C-c5ca6-o-load-opens-with-Try-again-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-Character-C-c5ca6-o-load-opens-with-Try-again-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-Character-C-c5ca6-o-load-opens-with-Try-again-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests\e2e\first-download.spec.ts:119:1 › a Report that failed to load opens with Try again after End Week, and the next week can be planned 
+    [chromium] › tests\e2e\first-download.spec.ts:138:1 › Character Creation that failed to load opens with Try again 
+  5 passed (3.0m)
+exit 1

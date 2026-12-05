@@ -1,0 +1,37 @@
+HEAD: 1b2c5bda39ae3a4a9bb41be84099e2da90c071e9
+Tree: 7ce69163974a4f6d433620a7a770d301f07d965d
+Base: c840dd6ac433c7ee9969a8adaa0b061c8beab8c3
+Branch: perf/r033-first-download
+Phase: push-r5
+UTC start: 2026-12-05T04:00:11.107Z
+PASS: At tested HEAD 1b2c5bda39ae3a4a9bb41be84099e2da90c071e9
+PASS: Worktree clean
+PASS: gates-r5.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: smoke-r5.txt: full smoke exit 0 at tested HEAD
+PASS: On branch perf/r033-first-download
+
+UTC start: 2026-12-05T04:00:11.443Z
+Command: git push -u origin perf/r033-first-download
+STDOUT:
+branch 'perf/r033-first-download' set up to track 'origin/perf/r033-first-download'.
+
+STDERR:
+To https://github.com/tanntran2000/Build-Settlement.git
+   5ea6aa06..1b2c5bda  perf/r033-first-download -> perf/r033-first-download
+
+Exit code: 0
+UTC end: 2026-12-05T04:00:15.058Z
+
+UTC start: 2026-12-05T04:00:15.059Z
+Command: git ls-remote --heads origin perf/r033-first-download
+STDOUT:
+1b2c5bda39ae3a4a9bb41be84099e2da90c071e9	refs/heads/perf/r033-first-download
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T04:00:15.823Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: push-r5
+UTC end: 2026-12-05T04:00:15.826Z
