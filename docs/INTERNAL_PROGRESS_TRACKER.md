@@ -1325,3 +1325,21 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 
 * [ ] Event scheduler có điều kiện kích hoạt, cooldown, lịch sử lựa chọn.
 * [ ] Giới hạn độ dài nhật ký log để chống phình bộ nhớ.
+
+## DEPS-03 (Dependabot version updates) — PR #120 G6 (2026-12-06 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `73694fd`. `.github/dependabot.yml` is live: weekly grouped npm minor + patch updates (majors ignored, 7-day cooldown, at most 1 open) and one grouped GitHub Actions PR (at most 1 open). Dependabot alerts and security updates are on (owner, before the merge). Dependabot has opened #121 (Actions group) and #122 (npm group); per D5 each goes to the owner first. Still queued: R-032 (Builder running).
+
+- **Merge.** PR #120 (`ci: add Dependabot version updates (DEPS-03)`) was merged under G5 at 2026-12-05T16:56:23Z (GitHub account `tanntran2000`).
+  - Merge commit: `73694fdae8c08db7e19f4148131d658c7b248ebb` (parents `96e9432`, `55b1985`).
+  - Accepted head: `55b1985c09a33e5c7fbbd19202f88b6987b9f187`. Base: `96e9432` (DEPS-02B #119 merged).
+- **Trees.** The merge tree `c21a22858274a0c57945e209d23f0ff1652fa6e0` is identical to the accepted head tree `c21a22858274a0c57945e209d23f0ff1652fa6e0`. Claude checked this locally.
+- **Main CI.** Quality Gate run [47544897226](https://github.com/tanntran2000/Build-Settlement/actions/runs/47544897226), job 145751217104 (push, at the merge SHA), SUCCESS at 2026-12-05T17:19:42Z: npm audit pass (attempt 1/3), 3,719/3,719 unit tests, 473/473 Chromium smoke (21.4 min).
+- **Pre-merge, at `55b1985`:**
+  - Claude Tester: gates 1–7 exit 0 (3,719 unit, 154 architecture), full smoke 473/473 with `CI=1` (15:57:13Z–16:41:29Z, 40.4 min, quiet mean CPU 5.2 %); 0 host power events; repository settings checked read-only (alerts on, security updates on, 0 open alerts). No bundle comparison: a CI config file no code, test or build reads.
+  - PR CI: quality-gate run 47538845039 pass; claude-review run 47538844949 pass.
+  - Astra 6.2 high: round 1 PASS, 0 P1/P2, 3 P3 notes (thread `mcp:1bf220c6`).
+  - Builder (Sol 6.1 xhigh, `mcp:89d679f7`): 19 runner phases exit 0, smoke 473/473, remote equals `55b1985`. No HOLD.
+- **Evidence.** [`docs/verification/deps-03-pr120/`](https://github.com/tanntran2000/Build-Settlement/tree/f38ce8b/docs/verification/deps-03-pr120) on branch `docs/deps-03`, at `f38ce8b` (42 files, SHA-256 41/41 re-checked from git archive). WP `1bc55d6`; dry run `docs/verification/deps-03-dryrun/`.
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "Dependabot trước rồi tới R-032"; "b đi"; "Duyệt G1"; "trong lúc chờ kiểm tra xem bot tôi đã bật đúng chưa".
+- **Disclosed.** CI config only, 1 file, +35. Astra P3: D4 (settings) happened before the merge, not after G6; the Builder's standalone `git diff --stat` ran after the commit; `claude-review` cannot read its secret on Dependabot-triggered runs and fails there (confirmed on #121/#122; non-required; fix is a separate owner decision). Ruleset unchanged, no save upgrade.
