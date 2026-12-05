@@ -1,0 +1,27 @@
+PR #122 GitHub checks at head 3ea70509d04bb6b667bf7a6f7c5905cb1d368deb (read-only), UTC 2026-12-05T19:04:50Z
+quality-gate	Run automated unit & architecture tests (Vitest)	2026-12-05T16:58:54.6931893Z       Tests  3719 passed (3719) gh pr checks 122
+claude-review	fail	9s	https://github.com/tanntran2000/Build-Settlement/actions/runs/47545018415/job/145751608146	
+quality-gate	pass	21m50s	https://github.com/tanntran2000/Build-Settlement/actions/runs/47545018362/job/145751608057	
+exit 1
+
+quality-gate run 47545018362 key lines (ANSI colour codes removed):
+quality-gate	Verify dependencies (npm audit)	2026-12-05T16:57:58.2212811Z   console.log(`Audit attempt ${attempt}/3: ${outcome.kind} (${outcome.reason})`);
+quality-gate	Verify dependencies (npm audit)	2026-12-05T16:57:58.5738130Z Audit attempt 1/3: pass (valid audit report)
+quality-gate	Run automated unit & architecture tests (Vitest)	2026-12-05T16:58:52.3142956Z dist/assets/index-DHDjUTPV.css                   32.72 kB │ gzip:   6.67 kB
+quality-gate	Run automated unit & architecture tests (Vitest)	2026-12-05T16:58:52.3170321Z dist/assets/index-DovphIaE.js                   583.31 kB │ gzip: 186.96 kB
+quality-gate	Run automated unit & architecture tests (Vitest)	2026-12-05T16:58:54.6914333Z  Test Files  179 passed (179)
+quality-gate	Run automated unit & architecture tests (Vitest)	2026-12-05T16:58:54.6931893Z       Tests  3719 passed (3719)
+quality-gate	Build all packages (Core, Simulation, UI)	2026-12-05T16:59:04.6203135Z dist/assets/index-DHDjUTPV.css                   32.72 kB │ gzip:   6.67 kB
+quality-gate	Build all packages (Core, Simulation, UI)	2026-12-05T16:59:04.6219144Z dist/assets/index-DovphIaE.js                   583.31 kB │ gzip: 186.96 kB
+quality-gate	Run browser smoke tests (Playwright)	2026-12-05T16:59:27.3201762Z dist/assets/index-DHDjUTPV.css                   32.72 kB │ gzip:   6.67 kB
+quality-gate	Run browser smoke tests (Playwright)	2026-12-05T16:59:27.3390357Z dist/assets/index-DovphIaE.js                   583.31 kB │ gzip: 186.96 kB
+quality-gate	Run browser smoke tests (Playwright)	2026-12-05T17:19:34.6493395Z   473 passed (20.1m)
+
+claude-review run 47545018415 key lines:
+claude-review	Set up job	2026-12-05T16:57:50.9236501Z Secret source: Dependabot
+claude-review	Run Claude Code Review	  "claude_code_oauth_token": "",
+claude-review	Run Claude Code Review	  "allowed_bots": "",
+claude-review	Run Claude Code Review	2026-12-05T16:57:57.8674320Z Checking permissions for actor: dependabot[bot]
+claude-review	Run Claude Code Review	2026-12-05T16:57:57.8675327Z Actor is a GitHub App: dependabot[bot]
+claude-review	Run Claude Code Review	2026-12-05T16:57:58.0062349Z ##[error]Action failed with error: Workflow initiated by non-human actor: dependabot (type: Bot). Add bot to allowed_bots list or use '*' to allow all bots.
+claude-review	Run Claude Code Review	2026-12-05T16:57:58.0099947Z ##[error]Process completed with exit code 1.

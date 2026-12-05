@@ -1,0 +1,43 @@
+Dependabot PR 122 Astra review round 1
+mcp:f8cd8de8-4918-48a6-86c6-27f1e50674d8  completed  codex/gpt-6.2-astra
+
+[user]
+Dependabot PR #122 independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by another agent. Read-only `gh` GETs on this repository (`gh pr view`, `gh pr checks`, `gh run view --log`, `gh api` GET) and public release notes / changelogs of the bumped packages are allowed. Do not comment on the PR, change any setting, or run WMI/process queries or read skills.
+
+PR: https://github.com/tanntran2000/Build-Settlement/pull/122 "chore(deps): bump the npm-minor-patch group with 6 updates", author Dependabot. Branch dependabot/npm_and_yarn/npm-minor-patch-d16be87d59, head 3ea70509d04bb6b667bf7a6f7c5905cb1d368deb, base main 73694fdae8c08db7e19f4148131d658c7b248ebb (tree c21a22858274a0c57945e209d23f0ff1652fa6e0). Run `git fetch origin` first.
+Binding rule: WP decision D5 in docs/superpowers/plans/2026-12-05-deps-03-dependabot.md on branch docs/deps-03 at 1bc55d6efea3a79e5506627a9d92f027b370f9d1 (read D5 and the "Known, not fixed here" line). Dependabot config: .github/dependabot.yml on main.
+Owner (Tân), verbatim, in order: "Dependabot trước rồi tới R-032"; "b đi"; "Duyệt G1" (DEPS-03); for this PR: "Duyệt #122".
+
+Check and report:
+1. Scope (LAW-01, LAW-08, D5): `git diff --stat 73694fd 3ea7050` touches only package.json, packages/ui/package.json and package-lock.json. The direct changes are exactly the 6 in the PR title: @playwright/test ^1.63.0→^1.65.1, @types/node ^26.6.3→^26.6.11, eslint-plugin-svelte 3.23.1→3.24.1, svelte-check ^4.7.6→^4.7.8 (root); svelte ^5.0.0→^5.59.2, vite 6.4.5→6.4.6 (packages/ui). All minor/patch, none major. No script, workspace, override or engine change.
+2. Lockfile: account for every added, removed and changed `packages` entry between the two lockfiles (Claude counted 28 added, 61 removed, 11 changed). Every new or changed entry resolves from https://registry.npmjs.org/ with an `integrity` hash, except the 5 workspace links. Install scripts (`hasInstallScript`) only on packages that already had them on main. In particular judge these transitive effects:
+   (a) vitest 4.1.12's nested `node_modules/vitest/node_modules/vite@8.3.4` (with rolldown, lightningcss, @oxc-project/types) is gone; vitest now resolves the hoisted root `node_modules/vite@6.4.6`. Is that inside vitest's declared `vite` range, and is it a supported, safe setup for vitest 4.1.x (cite vitest docs/changelog)? Does any repo config (vitest config files, `git grep -n "vite" -- '*.config.*' 'vitest*'`) depend on vite 7/8 behaviour?
+   (b) svelte 5.57.1→5.59.2 pulls devalue 5.9.4→6.0.4 (a major of a transitive dependency). Does Haven's client-only Svelte use touch devalue at all? Any breaking change that matters here?
+   (c) svelte-eslint-parser 1.9.0→1.13.0, esrap, postcss-selector-parser: anything that could change lint results silently?
+3. Release notes: for each of the 6 direct bumps, list any breaking or behaviour change between the old and new version that could affect this repo (Playwright 1.65 needs a new Chromium build: check .github/workflows/ci.yml installs it with `npx playwright install --with-deps chromium`; svelte 5.58/5.59 compiler or runtime changes; vite 6.4.6 security fix). Cite sources.
+4. CI and security: `gh pr checks 122`. quality-gate run 47545018362 must be success (read its log: npm audit result, unit total, smoke total). claude-review run 47545018415 fails; confirm from its log that the cause is the missing secret on Dependabot-triggered runs (the WP's known issue) and nothing else. Nothing in this PR weakens CI (LAW-08).
+5. Size: AGENTS.md §2.3 budget < 200 KB gzip, enforced by tests/e2e/first-download.spec.ts in the smoke. You do not build; say whether anything in the bumps (svelte runtime/compiler) is likely to move the first-download size, so the Tester's bundle comparison knows what to look for.
+
+Context (not for you to re-run): Claude's Tester will run gates 1–7, the full CI=1 smoke and a bundle comparison (main build vs head build) at 3ea7050 once the machine is free.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/dependabot-pr122/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line or lockfile-key evidence, citations and the commands you ran. Reply with the verdict and the file's SHA-256.
+
+
+[assistant]
+I’ll fetch `origin` first, then review the pinned Git objects, upstream release notes and CI logs. I’ll write the verdict to the requested draft path and calculate its SHA-256.
+
+[assistant]
+The required CI run passed. The `claude-review` log shows empty credentials, but its first fatal error is the action rejecting `dependabot[bot]`. I’ll record that distinction because D5 names the missing secret as the expected failure.
+
+[assistant]
+I reconciled all 270 base lockfile entries with the 237 at the PR head. The count of 11 changed entries covers external packages. Two local manifest records also changed, bringing the full changed-key count to 13. Vitest 4.1.12 explicitly accepts the hoisted Vite 6.4.6, and all 3,719 unit tests passed on the same tree.
+
+[assistant]
+**VERDICT: FAIL — HOLD for Tân under D5.** The `claude-review` log shows an empty OAuth input, but the action exited with code 1 because its bot allowlist rejected `dependabot[bot]`. It stopped before authentication. The evidence therefore contradicts the requested finding that the missing secret was the sole cause. [Failed review log](https://github.com/tanntran2000/Build-Settlement/actions/runs/47545018415/job/145751608146) · [D5 and documented known issue](https://github.com/tanntran2000/Build-Settlement/blob/1bc55d6efea3a79e5506627a9d92f027b370f9d1/docs/superpowers/plans/2026-12-05-deps-03-dependabot.md#L21-L22)
+
+The six dependency updates passed scope and compatibility review. The required `quality-gate` ran on the same Git tree as the reviewed head and reported **zero audit vulnerabilities, 3,719 unit tests passed, and 473 smoke tests passed**, including the first-download budget check. The Tester's local gates and main-to-head bundle comparison remain pending. [Required CI log](https://github.com/tanntran2000/Build-Settlement/actions/runs/47545018362/job/145751608057)
+
+[Download the independent review](C:/Users/Admin/.t3/local-drafts/dependabot-pr122/astra-review/astra-round1.md)  
+**SHA-256** `64fd10089d7437ec0cbaf83e08673d4cb045dd7269548be8f173c6b7d2ca48eb`
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/122, head `3ea70509d04bb6b667bf7a6f7c5905cb1d368deb`, checks and reviews `quality-gate` passed, `claude-review` failed, independent round 1 HOLD.

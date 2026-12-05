@@ -1,0 +1,157 @@
+Claude scope check of Dependabot PR #122 (read-only), UTC 2026-12-05T19:04:35Z
+base 73694fdae8c08db7e19f4148131d658c7b248ebb  head 3ea70509d04bb6b667bf7a6f7c5905cb1d368deb
+
+$ git diff --stat 73694fd 3ea7050
+ package-lock.json        | 2778 +++++++++++++++++-----------------------------
+ package.json             |    8 +-
+ packages/ui/package.json |    4 +-
+ 3 files changed, 1047 insertions(+), 1743 deletions(-)
+exit 0
+
+$ git diff 73694fd 3ea7050 -- package.json packages/ui/package.json
+diff --git a/package.json b/package.json
+index 84a5ed03..1bc74d71 100644
+--- a/package.json
++++ b/package.json
+@@ -25,12 +25,12 @@
+     "test:architecture": "node --test tools/architecture.test.mjs"
+   },
+   "devDependencies": {
+-    "@playwright/test": "^1.63.0",
+-    "@types/node": "^26.6.3",
++    "@playwright/test": "^1.65.1",
++    "@types/node": "^26.6.11",
+     "@typescript-eslint/parser": "8.74.0",
+     "eslint": "10.16.0",
+-    "eslint-plugin-svelte": "3.23.1",
+-    "svelte-check": "^4.7.6",
++    "eslint-plugin-svelte": "3.24.1",
++    "svelte-check": "^4.7.8",
+     "typescript": "^5.7.2",
+     "vitest": "4.1.12",
+     "yaml": "^2.4.2"
+diff --git a/packages/ui/package.json b/packages/ui/package.json
+index 924abfac..756feed6 100644
+--- a/packages/ui/package.json
++++ b/packages/ui/package.json
+@@ -18,7 +18,7 @@
+   },
+   "devDependencies": {
+     "@sveltejs/vite-plugin-svelte": "5.1.1",
+-    "svelte": "^5.0.0",
+-    "vite": "6.4.5"
++    "svelte": "^5.59.2",
++    "vite": "6.4.6"
+   }
+ }
+exit 0
+
+Lockfile packages comparison (node, main vs head package-lock.json):
+added 28
+ + node_modules/@esbuild/aix-ppc64@0.25.12
+ + node_modules/@esbuild/android-arm@0.25.12
+ + node_modules/@esbuild/android-arm64@0.25.12
+ + node_modules/@esbuild/android-x64@0.25.12
+ + node_modules/@esbuild/darwin-arm64@0.25.12
+ + node_modules/@esbuild/darwin-x64@0.25.12
+ + node_modules/@esbuild/freebsd-arm64@0.25.12
+ + node_modules/@esbuild/freebsd-x64@0.25.12
+ + node_modules/@esbuild/linux-arm@0.25.12
+ + node_modules/@esbuild/linux-arm64@0.25.12
+ + node_modules/@esbuild/linux-ia32@0.25.12
+ + node_modules/@esbuild/linux-loong64@0.25.12
+ + node_modules/@esbuild/linux-mips64el@0.25.12
+ + node_modules/@esbuild/linux-ppc64@0.25.12
+ + node_modules/@esbuild/linux-riscv64@0.25.12
+ + node_modules/@esbuild/linux-s390x@0.25.12
+ + node_modules/@esbuild/linux-x64@0.25.12
+ + node_modules/@esbuild/netbsd-arm64@0.25.12
+ + node_modules/@esbuild/netbsd-x64@0.25.12
+ + node_modules/@esbuild/openbsd-arm64@0.25.12
+ + node_modules/@esbuild/openbsd-x64@0.25.12
+ + node_modules/@esbuild/openharmony-arm64@0.25.12
+ + node_modules/@esbuild/sunos-x64@0.25.12
+ + node_modules/@esbuild/win32-arm64@0.25.12
+ + node_modules/@esbuild/win32-ia32@0.25.12
+ + node_modules/@esbuild/win32-x64@0.25.12
+ + node_modules/esbuild@0.25.12
+ + node_modules/vite@6.4.6
+removed 61
+ - node_modules/@oxc-project/types@0.154.0
+ - node_modules/@rolldown/binding-android-arm-eabi@1.2.14
+ - node_modules/@rolldown/binding-android-arm64@1.2.14
+ - node_modules/@rolldown/binding-darwin-arm64@1.2.14
+ - node_modules/@rolldown/binding-darwin-x64@1.2.14
+ - node_modules/@rolldown/binding-freebsd-x64@1.2.14
+ - node_modules/@rolldown/binding-linux-arm-gnueabihf@1.2.14
+ - node_modules/@rolldown/binding-linux-arm64-gnu@1.2.14
+ - node_modules/@rolldown/binding-linux-arm64-musl@1.2.14
+ - node_modules/@rolldown/binding-linux-ppc64-gnu@1.2.14
+ - node_modules/@rolldown/binding-linux-s390x-gnu@1.2.14
+ - node_modules/@rolldown/binding-linux-x64-gnu@1.2.14
+ - node_modules/@rolldown/binding-linux-x64-musl@1.2.14
+ - node_modules/@rolldown/binding-openharmony-arm64@1.2.14
+ - node_modules/@rolldown/binding-win32-arm64-msvc@1.2.14
+ - node_modules/@rolldown/binding-win32-x64-msvc@1.2.14
+ - node_modules/@rolldown/pluginutils@1.0.1
+ - node_modules/cssesc@3.0.0
+ - node_modules/detect-libc@2.1.2
+ - node_modules/lightningcss@1.33.0
+ - node_modules/lightningcss-android-arm64@1.33.0
+ - node_modules/lightningcss-darwin-arm64@1.33.0
+ - node_modules/lightningcss-darwin-x64@1.33.0
+ - node_modules/lightningcss-freebsd-x64@1.33.0
+ - node_modules/lightningcss-linux-arm-gnueabihf@1.33.0
+ - node_modules/lightningcss-linux-arm64-gnu@1.33.0
+ - node_modules/lightningcss-linux-arm64-musl@1.33.0
+ - node_modules/lightningcss-linux-x64-gnu@1.33.0
+ - node_modules/lightningcss-linux-x64-musl@1.33.0
+ - node_modules/lightningcss-win32-arm64-msvc@1.33.0
+ - node_modules/lightningcss-win32-x64-msvc@1.33.0
+ - node_modules/rolldown@1.2.14
+ - node_modules/vitest/node_modules/vite@8.3.4
+ - packages/ui/node_modules/@esbuild/aix-ppc64@0.25.12
+ - packages/ui/node_modules/@esbuild/android-arm@0.25.12
+ - packages/ui/node_modules/@esbuild/android-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/android-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/darwin-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/darwin-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/freebsd-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/freebsd-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-arm@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-ia32@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-loong64@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-mips64el@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-ppc64@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-riscv64@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-s390x@0.25.12
+ - packages/ui/node_modules/@esbuild/linux-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/netbsd-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/netbsd-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/openbsd-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/openbsd-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/openharmony-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/sunos-x64@0.25.12
+ - packages/ui/node_modules/@esbuild/win32-arm64@0.25.12
+ - packages/ui/node_modules/@esbuild/win32-ia32@0.25.12
+ - packages/ui/node_modules/@esbuild/win32-x64@0.25.12
+ - packages/ui/node_modules/esbuild@0.25.12
+ - packages/ui/node_modules/vite@6.4.5
+changed (external) 11
+ ~ node_modules/@playwright/test 1.63.0 -> 1.65.1
+ ~ node_modules/@types/node 26.6.3 -> 26.6.11
+ ~ node_modules/devalue 5.9.4 -> 6.0.4
+ ~ node_modules/eslint-plugin-svelte 3.23.1 -> 3.24.1
+ ~ node_modules/esrap 2.4.0 -> 2.4.2
+ ~ node_modules/playwright 1.63.0 -> 1.65.1
+ ~ node_modules/playwright-core 1.63.0 -> 1.65.1
+ ~ node_modules/postcss-selector-parser 7.1.6 -> 7.2.1
+ ~ node_modules/svelte 5.57.1 -> 5.59.2
+ ~ node_modules/svelte-check 4.7.6 -> 4.7.8
+ ~ node_modules/svelte-eslint-parser 1.9.0 -> 1.13.0
+hasInstallScript in head: node_modules/esbuild@0.25.12, node_modules/fsevents@2.3.3
+hasInstallScript in main: node_modules/fsevents@2.3.3, packages/ui/node_modules/esbuild@0.25.12
+head external entries 226 registry.npmjs.org + integrity: 226
+vitest vite range: ^6.0.0 || ^7.0.0 || ^8.0.0
+exit 0
