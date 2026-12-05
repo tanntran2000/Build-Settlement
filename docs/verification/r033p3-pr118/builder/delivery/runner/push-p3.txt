@@ -1,0 +1,41 @@
+HEAD: edb9af6a19a9d19f699362f6964be3a6b6d8f7a7
+Tree: 0badc84fc430d7e42a464786d0675fe454a572db
+Base: c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2
+Branch: test/r033-p3-precision
+Phase: push-p3
+UTC start: 2026-12-05T07:42:28.796Z
+PASS: At tested HEAD edb9af6a19a9d19f699362f6964be3a6b6d8f7a7
+PASS: Worktree clean
+PASS: gates-p3.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: smoke-p3.txt: full smoke exit 0 at tested HEAD
+PASS: On branch test/r033-p3-precision
+
+UTC start: 2026-12-05T07:42:29.047Z
+Command: git push -u origin test/r033-p3-precision
+STDOUT:
+branch 'test/r033-p3-precision' set up to track 'origin/test/r033-p3-precision'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'test/r033-p3-precision' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/test/r033-p3-precision        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        test/r033-p3-precision -> test/r033-p3-precision
+
+Exit code: 0
+UTC end: 2026-12-05T07:42:32.587Z
+
+UTC start: 2026-12-05T07:42:32.588Z
+Command: git ls-remote --heads origin test/r033-p3-precision
+STDOUT:
+edb9af6a19a9d19f699362f6964be3a6b6d8f7a7	refs/heads/test/r033-p3-precision
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T07:42:33.329Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: push-p3
+UTC end: 2026-12-05T07:42:33.333Z

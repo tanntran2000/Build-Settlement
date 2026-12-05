@@ -1,0 +1,47 @@
+HEAD: edb9af6a19a9d19f699362f6964be3a6b6d8f7a7
+Tree: 0badc84fc430d7e42a464786d0675fe454a572db
+Base: c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2
+Branch: test/r033-p3-precision
+Phase: p3-blobs
+UTC start: 2026-12-05T06:52:23.688Z
+
+UTC start: 2026-12-05T06:52:23.690Z
+Command: node -e const cp=require('node:child_process');const assert=require('node:assert/strict');const crypto=require('node:crypto');const files=cp.execFileSync('git',['diff-tree','--no-commit-id','--name-only','-r','HEAD'],{encoding:'utf8'}).trim().split('\n');assert.deepEqual(files,['tests/e2e/first-download.spec.ts']);const file=files[0];const blob=cp.execFileSync('git',['show','HEAD:'+file]);const cr=blob.filter(b=>b===13).length;console.log(file+': CR bytes '+cr);assert.equal(cr,0);const hash=crypto.createHash('sha256').update(blob).digest('hex');assert.equal(hash,'f63e8d679a40cc2ca6980d1d06d58c056b18c09c37d0202c4837d8bc8523d87c');console.log('Committed v5 SHA-256: '+hash);const patterns=[/-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/,/AKIA[0-9A-Z]{16}/,/sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}/,/gh[pousr]_[A-Za-z0-9]{30,}/];assert.equal(patterns.some(p=>p.test(blob.toString('utf8'))),false,'Credential pattern found');console.log('Credential-pattern scan clear. Final diff:');console.log(cp.execFileSync('git',['show','--format=','HEAD','--',file],{encoding:'utf8'}));
+STDOUT:
+tests/e2e/first-download.spec.ts: CR bytes 0
+Committed v5 SHA-256: f63e8d679a40cc2ca6980d1d06d58c056b18c09c37d0202c4837d8bc8523d87c
+Credential-pattern scan clear. Final diff:
+diff --git a/tests/e2e/first-download.spec.ts b/tests/e2e/first-download.spec.ts
+index e210be0f..c618805e 100644
+--- a/tests/e2e/first-download.spec.ts
++++ b/tests/e2e/first-download.spec.ts
+@@ -10,7 +10,7 @@ const failed = 'Could not load this panel.';
+ const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker'];
+ // Screens a failed load would trap the player on: they stay in the first download (Correction 3).
+ const EAGER = ['SoloWeekReport', 'CharacterCreation', 'CityFallen'];
+-const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+\.js$`);
++const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+[.]js$`);
+ 
+ async function firstDownload() {
+   const html = await readFile('packages/ui/dist/index.html', 'utf8');
+@@ -86,8 +86,9 @@ test('a panel that fails to load shows a message, logs once and the game keeps w
+   await go(page, 'session');
+   await page.getByRole('button', { name: 'Options', exact: true }).click();
+   const log = page.getByRole('region', { name: 'Error log', exact: true });
+-  await expect(log).toContainText('PANEL_LOAD_FAILED');
+-  await expect(log).toContainText('Occurrences: 1');
++  const entry = log.getByRole('listitem').filter({ hasText: 'PANEL_LOAD_FAILED' });
++  await expect(entry).toHaveCount(1);
++  await expect(entry).toContainText(/Occurrences: 1 ·/);
+   await go(page, 'reports');
+   await page.getByTestId('life-end-week').click();
+   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-05T06:52:23.916Z
+
+Phase completed: p3-blobs
+UTC end: 2026-12-05T06:52:23.917Z

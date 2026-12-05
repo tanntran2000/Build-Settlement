@@ -1,0 +1,6 @@
+test(e2e): tighten first-download log and chunk checks (R-033 P3)
+
+The chunk regex now uses [.]js$ (the template literal dropped the
+backslash, so any character matched). The failed-load test now checks
+the single PANEL_LOAD_FAILED log entry for "Occurrences: 1 ·", which no
+longer matches 10. Closes Astra R-033 round 2 P3 notes.

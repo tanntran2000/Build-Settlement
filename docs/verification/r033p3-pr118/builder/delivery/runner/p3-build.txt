@@ -1,0 +1,63 @@
+HEAD: c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2
+Tree: 7ce69163974a4f6d433620a7a770d301f07d965d
+Base: c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2
+Branch: test/r033-p3-precision
+Phase: p3-build
+UTC start: 2026-12-05T06:49:11.760Z
+
+UTC start: 2026-12-05T06:49:11.762Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.5 building for production...
+transforming...
+✓ 307 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/NpcSheet-ByfZgjLt.css                 1.68 kB │ gzip:   0.66 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/index-DHDjUTPV.css                   32.72 kB │ gzip:   6.67 kB
+dist/assets/RolePicker-D50TM6yw.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-DU7zy5cm.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-GIPpiCQj.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-BOMm0Ij6.js             8.01 kB │ gzip:   3.27 kB
+dist/assets/NpcSheet-Bz49lw29.js                  9.69 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-ZcRFSzzy.js            10.36 kB │ gzip:   4.52 kB
+dist/assets/MansionPanel-DN5_bsXK.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/index-4jLMDQJl.js                   571.66 kB │ gzip: 182.65 kB
+✓ built in 6.96s
+
+STDERR:
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit code: 0
+UTC end: 2026-12-05T06:49:39.880Z
+
+Phase completed: p3-build
+UTC end: 2026-12-05T06:49:39.886Z

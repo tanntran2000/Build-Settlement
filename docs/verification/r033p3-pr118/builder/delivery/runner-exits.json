@@ -1,0 +1,262 @@
+{
+  "task": "R-033 P3 test precision",
+  "ownerDecisions": [
+    "Sửa P3 ngay",
+    "Duyệt G1"
+  ],
+  "ownerDecisionDate": "2026-12-05",
+  "model": "gpt-6.1-sol",
+  "reasoningEffort": "xhigh",
+  "generatedUtc": "2026-12-05T07:43:55.096Z",
+  "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+  "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+  "base": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+  "branch": "test/r033-p3-precision",
+  "headSemantics": "Each phase record captures HEAD/tree at phase start; switch and commit phases change HEAD during execution.",
+  "exitCodeSource": "Observed runner process exit codes, corroborated by Phase completed and all child-command exits being 0.",
+  "phases": [
+    {
+      "phase": "run:p3-fetch",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:48:42.669Z",
+      "utcEnd": "2026-12-05T06:48:43.572Z",
+      "headAtStart": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "git fetch origin"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-fetch.txt"
+    },
+    {
+      "phase": "run:p3-status",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:48:47.455Z",
+      "utcEnd": "2026-12-05T06:48:47.533Z",
+      "headAtStart": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "git status --porcelain"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-status.txt"
+    },
+    {
+      "phase": "run:p3-switch",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:48:51.698Z",
+      "utcEnd": "2026-12-05T06:48:51.791Z",
+      "headAtStart": "1b2c5bda39ae3a4a9bb41be84099e2da90c071e9",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "git switch -c test/r033-p3-precision c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-switch.txt"
+    },
+    {
+      "phase": "run:p3-diff",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:49:07.865Z",
+      "utcEnd": "2026-12-05T06:49:07.963Z",
+      "headAtStart": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "git diff --stat"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-diff.txt"
+    },
+    {
+      "phase": "run:p3-build",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:49:11.760Z",
+      "utcEnd": "2026-12-05T06:49:39.886Z",
+      "headAtStart": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "npm run build"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-build.txt"
+    },
+    {
+      "phase": "run:p3-typecheck",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:49:57.994Z",
+      "utcEnd": "2026-12-05T06:50:30.715Z",
+      "headAtStart": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "npm run typecheck"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-typecheck.txt"
+    },
+    {
+      "phase": "run:p3-lint",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:51:03.656Z",
+      "utcEnd": "2026-12-05T06:51:14.621Z",
+      "headAtStart": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "npm run lint"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-lint.txt"
+    },
+    {
+      "phase": "run:p3-green",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:51:32.091Z",
+      "utcEnd": "2026-12-05T06:51:49.520Z",
+      "headAtStart": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "npx playwright test tests/e2e/first-download.spec.ts --reporter=list"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-green.txt"
+    },
+    {
+      "phase": "commit:p3",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:52:14.219Z",
+      "utcEnd": "2026-12-05T06:52:14.783Z",
+      "headAtStart": "c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2",
+      "treeAtStart": "7ce69163974a4f6d433620a7a770d301f07d965d",
+      "commands": [
+        "git add -A -- tests/e2e/first-download.spec.ts",
+        "git commit -F C:\\Users\\Admin\\.t3\\local-drafts\\r033p3\\delivery\\runner\\p3-message.txt"
+      ],
+      "commandExitCodes": [
+        0,
+        0
+      ],
+      "log": "runner/p3.txt"
+    },
+    {
+      "phase": "run:p3-blobs",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:52:23.688Z",
+      "utcEnd": "2026-12-05T06:52:23.917Z",
+      "headAtStart": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "treeAtStart": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        "node -e const cp=require('node:child_process');const assert=require('node:assert/strict');const crypto=require('node:crypto');const files=cp.execFileSync('git',['diff-tree','--no-commit-id','--name-only','-r','HEAD'],{encoding:'utf8'}).trim().split('\\n');assert.deepEqual(files,['tests/e2e/first-download.spec.ts']);const file=files[0];const blob=cp.execFileSync('git',['show','HEAD:'+file]);const cr=blob.filter(b=>b===13).length;console.log(file+': CR bytes '+cr);assert.equal(cr,0);const hash=crypto.createHash('sha256').update(blob).digest('hex');assert.equal(hash,'f63e8d679a40cc2ca6980d1d06d58c056b18c09c37d0202c4837d8bc8523d87c');console.log('Committed v5 SHA-256: '+hash);const patterns=[/-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----/,/AKIA[0-9A-Z]{16}/,/sk-(?:proj-|svcacct-)?[A-Za-z0-9_-]{32,}/,/gh[pousr]_[A-Za-z0-9]{30,}/];assert.equal(patterns.some(p=>p.test(blob.toString('utf8'))),false,'Credential pattern found');console.log('Credential-pattern scan clear. Final diff:');console.log(cp.execFileSync('git',['show','--format=','HEAD','--',file],{encoding:'utf8'}));"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/p3-blobs.txt"
+    },
+    {
+      "phase": "quiet:quiet-gates-p3",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:52:39.705Z",
+      "utcEnd": "2026-12-05T06:52:53.865Z",
+      "headAtStart": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "treeAtStart": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/quiet-gates-p3.txt"
+    },
+    {
+      "phase": "gates:gates-p3",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:53:18.168Z",
+      "utcEnd": "2026-12-05T06:56:37.278Z",
+      "headAtStart": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "treeAtStart": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        "git diff --check origin/main...HEAD",
+        "npm run lint",
+        "npm run typecheck",
+        "npm run check:architecture",
+        "npm run test:architecture",
+        "npm test",
+        "npm run build"
+      ],
+      "commandExitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "log": "runner/gates-p3.txt"
+    },
+    {
+      "phase": "quiet:quiet-smoke-p3",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T06:56:48.168Z",
+      "utcEnd": "2026-12-05T07:02:02.612Z",
+      "headAtStart": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "treeAtStart": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+        "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress"
+      ],
+      "commandExitCodes": [
+        0,
+        0
+      ],
+      "log": "runner/quiet-smoke-p3.txt"
+    },
+    {
+      "phase": "smoke:smoke-p3",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T07:02:49.237Z",
+      "utcEnd": "2026-12-05T07:42:12.808Z",
+      "headAtStart": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "treeAtStart": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        "npm run test:smoke"
+      ],
+      "commandExitCodes": [
+        0
+      ],
+      "log": "runner/smoke-p3.txt"
+    },
+    {
+      "phase": "push:push-p3",
+      "exitCode": 0,
+      "utcStart": "2026-12-05T07:42:28.796Z",
+      "utcEnd": "2026-12-05T07:42:33.333Z",
+      "headAtStart": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "treeAtStart": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        "git push -u origin test/r033-p3-precision",
+        "git ls-remote --heads origin test/r033-p3-precision"
+      ],
+      "commandExitCodes": [
+        0,
+        0
+      ],
+      "log": "runner/push-p3.txt"
+    }
+  ]
+}

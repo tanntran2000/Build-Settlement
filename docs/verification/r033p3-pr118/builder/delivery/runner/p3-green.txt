@@ -1,0 +1,33 @@
+HEAD: c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2
+Tree: 7ce69163974a4f6d433620a7a770d301f07d965d
+Base: c3c8b1c3f2ef0e31e8bb09de2076f154cc4067a2
+Branch: test/r033-p3-precision
+Phase: p3-green
+UTC start: 2026-12-05T06:51:32.091Z
+
+UTC start: 2026-12-05T06:51:32.094Z
+Command: npx playwright test tests/e2e/first-download.spec.ts --reporter=list
+STDOUT:
+
+Running 4 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip (46ms)
+  ok 2 [chromium] › tests\e2e\first-download.spec.ts:61:1 › the game screen requests no file beyond the first download until a panel opens (1.6s)
+  ok 3 [chromium] › tests\e2e\first-download.spec.ts:67:1 › opening a panel loads its own file (1.8s)
+  ok 4 [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working (2.2s)
+
+  4 passed (14.9s)
+
+STDERR:
+[WebServer] (node:18904) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:5072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-05T06:51:49.513Z
+
+Phase completed: p3-green
+UTC end: 2026-12-05T06:51:49.520Z

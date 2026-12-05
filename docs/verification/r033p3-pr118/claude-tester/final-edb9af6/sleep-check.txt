@@ -1,0 +1,6 @@
+Host sleep check (Claude Tester), 2026-12-05
+Command (PowerShell): Get-WinEvent -FilterHashtable @{LogName='System'; StartTime=<start>; EndTime=<end>} | Where-Object { $_.ProviderName -in 'Microsoft-Windows-Kernel-Power','Microsoft-Windows-Power-Troubleshooter' }
+Window UTC: 2026-12-05T06:40:00Z .. 2026-12-05T08:53:56Z
+(covers the Builder P3 run and Claude Tester quiet/gates/smoke 07:59Z-08:53Z)
+Power events: 0
+Exit code: 0
