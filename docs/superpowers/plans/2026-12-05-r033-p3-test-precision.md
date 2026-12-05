@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Status:** draft for owner G1. Owner (Tân), verbatim: "Sửa P3 ngay".
+**Status:** approved by the owner (G1), 2026-12-05. Owner (Tân), verbatim: "Sửa P3 ngay"; "Duyệt G1".
 
 **Goal:** Close the two P3 notes from Astra's R-033 round 2 review (`docs/verification/r033-pr117/review/astra-round2.md`) so the first-download e2e test proves what it claims. Test-only; no game, UI or build change.
 
