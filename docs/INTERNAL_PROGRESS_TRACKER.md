@@ -1,5 +1,23 @@
 # Bảng Theo Dõi Tiến Độ Kỹ Thuật Nội Bộ (INTERNAL_PROGRESS_TRACKER.md)
 
+## DEPS-02B (drop the minimatch override) — PR #119 G6 (2026-12-05 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `96e9432`. DEPS-02 approach B is done: the root `overrides.minimatch` is gone; `eslint` 10.16.0 and `@typescript-eslint/parser` 8.74.0 accept `minimatch` 11.0.10 as an ordinary dependency (one installed copy). The game bundle is byte-identical. Still queued, each needing the owner: R-032, the Dependabot proposal.
+
+- **Merge.** PR #119 (`chore(deps): drop the minimatch override (DEPS-02B)`) was merged under G5 at 2026-12-05T13:16:34Z (GitHub account `tanntran2000`).
+  - Merge commit: `96e9432ef18ebcdc5f74a0fdb0eb6f0562646be4` (parents `a00a1a0`, `1687631`).
+  - Accepted head: `1687631768e9840e8c696a0bd6015447d07ee210`. Base: `a00a1a0` (R-033 P3 #118 merged).
+- **Trees.** The merge tree `42107c45ce922aa6494403103b51d64301ace0fe` is identical to the accepted head tree `42107c45ce922aa6494403103b51d64301ace0fe`. Claude checked this locally.
+- **Main CI.** Quality Gate run [47524112107](https://github.com/tanntran2000/Build-Settlement/actions/runs/47524112107), job 145686655031 (push, at the merge SHA), SUCCESS at 2026-12-05T13:42:07Z: npm audit pass (attempt 1/3), 3,719/3,719 unit tests (179 files), 473/473 Chromium smoke (23.3 min).
+- **Pre-merge, at `1687631`:**
+  - Claude Tester: gates 1–7 exit 0 (3,719 unit, 154 architecture), full smoke 473/473 with `CI=1` (2026-12-05T11:56:07Z–12:38:58Z, 39.3 min, quiet mean CPU 11.2 %); bundle byte-identical vs `main`'s lockfile; 0 host power events (11:56Z–12:40Z).
+  - PR CI: quality-gate run 47520990537 pass; claude-review run 47520990493 pass.
+  - Astra 6.2 high: round 1 PASS, 0 P1/P2, 2 P3 evidence-wording notes (thread `mcp:6f193de8`).
+  - Builder (Sol 6.1 xhigh, `mcp:6ac3855c`): 26 runner phases exit 0, audit 0 vulnerabilities, smoke 473/473, remote equals `1687631`. Three HOLDs, each released by the owner (below).
+- **Evidence.** [`docs/verification/deps-02b-pr119/`](https://github.com/tanntran2000/Build-Settlement/tree/4a7db80d81efbb8333bb6607e87ce2eb307577f9/docs/verification/deps-02b-pr119) on branch `docs/deps-02b`, at `4a7db80` (101 files, SHA-256 100/100 re-checked from git archive). WP binding `7d540b9` (G1 `c421a2c` + Correction 1); dry-run `docs/verification/deps-02b-dryrun/`.
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "DEPS-02 cách B"; "Duyệt G1"; "Ok vậy làm b"; "Duyệt chạy lại"; "Duyệt chạy Tester".
+- **Disclosed.** Dev tooling only, 2 files, +55/−52. HOLD 1 was an Orchestrator error: the WP pinned SHA-256 of the CRLF working copy (`core.autocrlf=true` in this machine's system git config) as "LF"; Correction 1 moved the checks to committed blob ids. HOLDs 2 and 3 were Builder tool errors (before any command; after the push) with no repository effect. Smoke runs on Chromium only. Ruleset unchanged, no save upgrade.
+
 ## R-033 P3 (first-download test precision) — PR #118 G6 (2026-12-05 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `a00a1a0`. The two P3 notes from Astra's R-033 round 2 review are closed: the chunk-name regex now needs a real dot before `js`, and the failed-load test checks the single `PANEL_LOAD_FAILED` entry for exactly one occurrence. Still queued, each needing the owner: DEPS-02 approach B, R-032.
