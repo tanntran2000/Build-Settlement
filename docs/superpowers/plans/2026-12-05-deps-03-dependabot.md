@@ -1,6 +1,6 @@
 # DEPS-03: Dependabot (security updates + weekly grouped version updates)
 
-**Status:** draft for owner approval (G1). Owner (Tân), verbatim, 2026-12-05: "Dependabot trước rồi tới R-032"; approach: "b đi".
+**Status:** approved by the owner (G1), 2026-12-05. Owner (Tân), verbatim: "Dependabot trước rồi tới R-032"; approach: "b đi"; "Duyệt G1".
 
 **Why:** `npm audit` runs in the required `quality-gate`. When a new advisory is published, every open PR fails at once (cross-spawn, DEPS-01; minimatch, DEPS-02). Dependabot watches the dependencies, opens a fix PR for an advisory as soon as it is published, and once a week proposes routine updates, so we find out early and have a fix ready.
 
