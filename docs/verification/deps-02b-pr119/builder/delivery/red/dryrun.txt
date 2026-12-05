@@ -1,0 +1,205 @@
+start branch test/r033-p3-precision
+HEAD a00a1a0db5e7d2fb26997731831687e0905a039e tree 0badc84fc430d7e42a464786d0675fe454a572db
+=== audit at main (09:31:37Z)
+found 0 vulnerabilities
+exit 0
+=== lockfile (09:31:42Z)
+up to date in 11s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+exit 0
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+ package-lock.json | 100 +++++++++++++++++++++++++++++-------------------------
+ package.json      |   7 ++--
+ 2 files changed, 55 insertions(+), 52 deletions(-)
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+diff --git a/package.json b/package.json
+index f66e466f..84a5ed03 100644
+--- a/package.json
++++ b/package.json
+@@ -27,15 +27,12 @@
+   "devDependencies": {
+     "@playwright/test": "^1.63.0",
+     "@types/node": "^26.6.3",
+-    "@typescript-eslint/parser": "8.71.2",
+-    "eslint": "10.12.0",
++    "@typescript-eslint/parser": "8.74.0",
++    "eslint": "10.16.0",
+     "eslint-plugin-svelte": "3.23.1",
+     "svelte-check": "^4.7.6",
+     "typescript": "^5.7.2",
+     "vitest": "4.1.12",
+     "yaml": "^2.4.2"
+-  },
+-  "overrides": {
+-    "minimatch": "11.0.10"
+   }
+ }
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+0902146d6efc79e30aafd1dbe497942c2edbbc61151d38d1be32ffb164b9b450 *D:/QI Technology/Temp/claude/22ffac96722a05a9/e7d04773-dfa7-4a71-9bc5-09bb6a13d94b/scratchpad/deps02b/b.patch
+package-lock.json:0
+package.json:0
+=== npm ci (09:31:55Z)
+added 190 packages in 19s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+exit 0
+=== minimatch tree (09:32:16Z)
+build-settlement@0.1.0 C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01
++-- @typescript-eslint/parser@8.74.0
+| `-- @typescript-eslint/typescript-estree@8.74.0
+|   `-- minimatch@11.0.10 deduped
+`-- eslint@10.16.0
+  +-- @eslint/config-array@0.23.7
+  | `-- minimatch@11.0.10 deduped
+  `-- minimatch@11.0.10
+exit 0
+=== eslint versions (09:32:19Z)
+build-settlement@0.1.0 C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01
++-- @typescript-eslint/parser@8.74.0
+| `-- eslint@10.16.0 deduped
++-- eslint-plugin-svelte@3.23.1
+| +-- @eslint-community/eslint-utils@4.10.1
+| | `-- eslint@10.16.0 deduped
+| `-- eslint@10.16.0 deduped
+`-- eslint@10.16.0
+exit 0
+=== audit (09:32:21Z)
+found 0 vulnerabilities
+exit 0
+=== lint (09:32:24Z)
+> build-settlement@0.1.0 lint
+> eslint . --max-warnings=0
+exit 0
+=== typecheck (09:32:41Z)
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+1796463201428 START "c:\\Users\\Admin\\.t3\\worktrees\\Build-Settlement\\qa-g6-closeout-01\\packages\\ui"
+1796463201435 COMPLETED 500 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+exit 0
+=== check:architecture (09:33:21Z)
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    }
+  ],
+  "violations": [],
+  "cycles": [],
+  "errors": []
+}
+exit 0
+=== test:architecture (09:33:30Z)
+✔ unresolved internal/relative dependency: import '@haven/core/no-such-file'; (38.7161ms)
+✔ unresolved internal/relative dependency: import '@haven/core/../../missing'; (34.2479ms)
+✔ relative asset imports resolve without expanding the production scan (56.8524ms)
+✔ parse error is incomplete verification: packages/core/src/index.ts const = ; (34.8077ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script lang="ts">const = ;</script> (37.972ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script>import "@haven/core";</script><div> (37.2923ms)
+✔ missing and empty scope fail without fabricated line numbers (30.7944ms)
+✔ a scope containing only excluded files is empty (34.7044ms)
+✔ unreadable root and source preserve path/cause without a line (31.7167ms)
+✔ manifest failure cannot make internal imports appear external (36.7267ms)
+✔ two/three package cycles include a witness and every import location (60.8985ms)
+✔ within-package file cycles are legal, package DAG has no cycles (46.7491ms)
+✔ diagnostics and graph output are stable across scans and creation order (95.8118ms)
+✔ symlink escape is verification failure, never scanned or followed (61.2121ms)
+✔ a source root symlink cannot escape and an internal symlink can be scanned (93.8594ms)
+✔ inspected TypeScript, Svelte and local config code is never executed (40.6763ms)
+✔ CLI exit 0/1/2 means PASS/VIOLATION/INCOMPLETE; output is stable JSON (13866.0578ms)
+ℹ tests 154
+ℹ suites 0
+ℹ pass 154
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38509.8536
+exit 0
+=== unit (09:34:09Z)
+> build-settlement@0.1.0 test
+> vitest run
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+ Test Files  179 passed (179)
+      Tests  3719 passed (3719)
+   Start at  16:34:11
+   Duration  75.01s (transform 17.68s, setup 0ms, import 108.09s, tests 229.50s, environment 89ms)
+exit 0
+=== build (09:35:26Z)
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/NpcSheet-ByfZgjLt.css                 1.68 kB │ gzip:   0.66 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/index-DHDjUTPV.css                   32.72 kB │ gzip:   6.67 kB
+dist/assets/RolePicker-DNiTnV-k.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-BFT9L4Mi.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-FZ58FLw-.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-BtHHDSxz.js             8.01 kB │ gzip:   3.28 kB
+dist/assets/NpcSheet-CQmNc8FG.js                  9.69 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-C-VSM7qr.js            10.36 kB │ gzip:   4.52 kB
+dist/assets/MansionPanel-zNiHVy5e.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/index-B2gnd1zY.js                   571.66 kB │ gzip: 182.65 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 5.46s
+exit 0
+=== restore npm ci (09:35:53Z)
+added 190 packages in 13s
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+exit 0
+restored HEAD edb9af6a19a9d19f699362f6964be3a6b6d8f7a7 branch test/r033-p3-precision status: []
+=== restored minimatch (09:36:07Z)
+build-settlement@0.1.0 C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01
++-- @typescript-eslint/parser@8.71.2
+| `-- @typescript-eslint/typescript-estree@8.71.2
+|   `-- minimatch@11.0.10 deduped
+`-- eslint@10.12.0
+  +-- @eslint/config-array@0.23.5
+  | `-- minimatch@11.0.10 deduped
+  `-- minimatch@11.0.10 overridden
+exit 0

@@ -1,0 +1,597 @@
+{
+  "status": "HOLD 3 — post-push evidence tool error",
+  "recordedUtc": "2026-12-05T11:47:14.595Z",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+  "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+  "base": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+  "branch": "chore/deps-02b-drop-minimatch-override",
+  "remoteSha": "1687631768e9840e8c696a0bd6015447d07ee210",
+  "allRunnerPhasesExitZero": true,
+  "phases": [
+    {
+      "phase": "fetch",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:42:49.485Z",
+      "utcEnd": "2026-12-05T09:42:50.369Z",
+      "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git fetch origin",
+          "utcStart": "2026-12-05T09:42:49.487Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T09:42:50.369Z"
+        }
+      ],
+      "log": "runner/fetch.txt"
+    },
+    {
+      "phase": "status",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:42:53.513Z",
+      "utcEnd": "2026-12-05T09:42:53.583Z",
+      "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git status --porcelain",
+          "utcStart": "2026-12-05T09:42:53.515Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T09:42:53.582Z"
+        }
+      ],
+      "log": "runner/status.txt"
+    },
+    {
+      "phase": "switch",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:42:57.152Z",
+      "utcEnd": "2026-12-05T09:42:57.245Z",
+      "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git switch -c chore/deps-02b-drop-minimatch-override a00a1a0db5e7d2fb26997731831687e0905a039e",
+          "utcStart": "2026-12-05T09:42:57.160Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T09:42:57.245Z"
+        }
+      ],
+      "log": "runner/switch.txt"
+    },
+    {
+      "phase": "audit-base",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:43:01.174Z",
+      "utcEnd": "2026-12-05T09:43:04.010Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm audit --audit-level=moderate",
+          "utcStart": "2026-12-05T09:43:01.177Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T09:43:04.010Z"
+        }
+      ],
+      "log": "runner/audit-base.txt"
+    },
+    {
+      "phase": "versions",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:43:07.444Z",
+      "utcEnd": "2026-12-05T09:43:08.919Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm view eslint@10.16.0 @typescript-eslint/parser@8.74.0 version",
+          "utcStart": "2026-12-05T09:43:07.446Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T09:43:08.918Z"
+        }
+      ],
+      "log": "runner/versions.txt"
+    },
+    {
+      "phase": "apply",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:43:16.172Z",
+      "utcEnd": "2026-12-05T09:43:16.233Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git apply C:/Users/Admin/.t3/local-drafts/deps02b/delivery/red/b.patch",
+          "utcStart": "2026-12-05T09:43:16.174Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T09:43:16.233Z"
+        }
+      ],
+      "log": "runner/apply.txt"
+    },
+    {
+      "phase": "b-restore",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:55:38.414Z",
+      "utcEnd": "2026-12-05T10:55:38.481Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git checkout -- package.json package-lock.json",
+          "utcStart": "2026-12-05T10:55:38.416Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:55:38.481Z"
+        }
+      ],
+      "log": "runner/b-restore.txt"
+    },
+    {
+      "phase": "b-status",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:55:41.745Z",
+      "utcEnd": "2026-12-05T10:55:41.822Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git status --porcelain",
+          "utcStart": "2026-12-05T10:55:41.747Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:55:41.821Z"
+        }
+      ],
+      "log": "runner/b-status.txt"
+    },
+    {
+      "phase": "b-apply",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:55:49.676Z",
+      "utcEnd": "2026-12-05T10:55:49.748Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git apply C:/Users/Admin/.t3/local-drafts/deps02b/delivery/red/b.patch",
+          "utcStart": "2026-12-05T10:55:49.678Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:55:49.747Z"
+        }
+      ],
+      "log": "runner/b-apply.txt"
+    },
+    {
+      "phase": "b-blobs",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:55:53.194Z",
+      "utcEnd": "2026-12-05T10:55:53.251Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git hash-object package.json package-lock.json",
+          "utcStart": "2026-12-05T10:55:53.196Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:55:53.250Z"
+        }
+      ],
+      "log": "runner/b-blobs.txt"
+    },
+    {
+      "phase": "diff",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:55:56.534Z",
+      "utcEnd": "2026-12-05T10:55:56.637Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git diff --stat",
+          "utcStart": "2026-12-05T10:55:56.536Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:55:56.637Z"
+        }
+      ],
+      "log": "runner/diff.txt"
+    },
+    {
+      "phase": "ci",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:56:01.914Z",
+      "utcEnd": "2026-12-05T10:56:13.437Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm ci",
+          "utcStart": "2026-12-05T10:56:01.917Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:56:13.436Z"
+        }
+      ],
+      "log": "runner/ci.txt"
+    },
+    {
+      "phase": "minimatch",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:56:22.680Z",
+      "utcEnd": "2026-12-05T10:56:24.726Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm ls minimatch --all",
+          "utcStart": "2026-12-05T10:56:22.683Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:56:24.720Z"
+        }
+      ],
+      "log": "runner/minimatch.txt"
+    },
+    {
+      "phase": "audit",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:56:28.923Z",
+      "utcEnd": "2026-12-05T10:56:31.505Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm audit --audit-level=moderate",
+          "utcStart": "2026-12-05T10:56:28.930Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:56:31.504Z"
+        }
+      ],
+      "log": "runner/audit.txt"
+    },
+    {
+      "phase": "lint",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:56:34.751Z",
+      "utcEnd": "2026-12-05T10:56:50.445Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm run lint",
+          "utcStart": "2026-12-05T10:56:34.753Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:56:50.444Z"
+        }
+      ],
+      "log": "runner/lint.txt"
+    },
+    {
+      "phase": "typecheck",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:56:53.560Z",
+      "utcEnd": "2026-12-05T10:57:32.373Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm run typecheck",
+          "utcStart": "2026-12-05T10:56:53.563Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:57:32.372Z"
+        }
+      ],
+      "log": "runner/typecheck.txt"
+    },
+    {
+      "phase": "unit",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:57:35.732Z",
+      "utcEnd": "2026-12-05T10:58:54.143Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "npm test",
+          "utcStart": "2026-12-05T10:57:35.734Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:58:54.142Z"
+        }
+      ],
+      "log": "runner/unit.txt"
+    },
+    {
+      "phase": "deps02b",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0,
+        0
+      ],
+      "utcStart": "2026-12-05T10:59:02.338Z",
+      "utcEnd": "2026-12-05T10:59:02.983Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "commands": [
+        {
+          "command": "git add -A -- package-lock.json package.json",
+          "utcStart": "2026-12-05T10:59:02.534Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:02.603Z"
+        },
+        {
+          "command": "git commit -F C:\\Users\\Admin\\.t3\\local-drafts\\deps02b\\delivery\\runner\\commit-message.txt",
+          "utcStart": "2026-12-05T10:59:02.604Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:02.785Z"
+        }
+      ],
+      "log": "runner/deps02b.txt"
+    },
+    {
+      "phase": "committed-package",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:59:15.240Z",
+      "utcEnd": "2026-12-05T10:59:15.304Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "git cat-file blob HEAD:package.json",
+          "utcStart": "2026-12-05T10:59:15.242Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:15.298Z"
+        }
+      ],
+      "log": "runner/committed-package.txt"
+    },
+    {
+      "phase": "committed-lock",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:59:18.644Z",
+      "utcEnd": "2026-12-05T10:59:18.710Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "git cat-file blob HEAD:package-lock.json",
+          "utcStart": "2026-12-05T10:59:18.646Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:18.704Z"
+        }
+      ],
+      "log": "runner/committed-lock.txt"
+    },
+    {
+      "phase": "committed-diff",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:59:31.508Z",
+      "utcEnd": "2026-12-05T10:59:31.575Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "git diff --stat origin/main HEAD",
+          "utcStart": "2026-12-05T10:59:31.511Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:31.574Z"
+        }
+      ],
+      "log": "runner/committed-diff.txt"
+    },
+    {
+      "phase": "quiet-gates",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T10:59:36.866Z",
+      "utcEnd": "2026-12-05T10:59:50.889Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+          "utcStart": "2026-12-05T10:59:36.874Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:50.887Z"
+        }
+      ],
+      "log": "runner/quiet-gates.txt"
+    },
+    {
+      "phase": "gates",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "utcStart": "2026-12-05T10:59:57.260Z",
+      "utcEnd": "2026-12-05T11:03:10.818Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "git diff --check origin/main...HEAD",
+          "utcStart": "2026-12-05T10:59:57.439Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T10:59:57.501Z"
+        },
+        {
+          "command": "npm run lint",
+          "utcStart": "2026-12-05T10:59:57.502Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:00:08.475Z"
+        },
+        {
+          "command": "npm run typecheck",
+          "utcStart": "2026-12-05T11:00:08.476Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:00:43.006Z"
+        },
+        {
+          "command": "npm run check:architecture",
+          "utcStart": "2026-12-05T11:00:43.012Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:00:50.060Z"
+        },
+        {
+          "command": "npm run test:architecture",
+          "utcStart": "2026-12-05T11:00:50.061Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:01:29.170Z"
+        },
+        {
+          "command": "npm test",
+          "utcStart": "2026-12-05T11:01:29.171Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:02:44.863Z"
+        },
+        {
+          "command": "npm run build",
+          "utcStart": "2026-12-05T11:02:44.863Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:03:10.591Z"
+        }
+      ],
+      "log": "runner/gates.txt"
+    },
+    {
+      "phase": "quiet-smoke",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T11:03:24.696Z",
+      "utcEnd": "2026-12-05T11:03:31.929Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter \"Name='_Total'\";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress",
+          "utcStart": "2026-12-05T11:03:24.698Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:03:31.927Z"
+        }
+      ],
+      "log": "runner/quiet-smoke.txt"
+    },
+    {
+      "phase": "smoke",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T11:03:37.569Z",
+      "utcEnd": "2026-12-05T11:44:43.220Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "npm run test:smoke",
+          "utcStart": "2026-12-05T11:03:37.751Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:44:43.000Z"
+        }
+      ],
+      "log": "runner/smoke.txt"
+    },
+    {
+      "phase": "push",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0,
+        0
+      ],
+      "utcStart": "2026-12-05T11:44:52.872Z",
+      "utcEnd": "2026-12-05T11:44:57.007Z",
+      "head": "1687631768e9840e8c696a0bd6015447d07ee210",
+      "tree": "42107c45ce922aa6494403103b51d64301ace0fe",
+      "commands": [
+        {
+          "command": "git push -u origin chore/deps-02b-drop-minimatch-override",
+          "utcStart": "2026-12-05T11:44:53.111Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:44:56.232Z"
+        },
+        {
+          "command": "git ls-remote --heads origin chore/deps-02b-drop-minimatch-override",
+          "utcStart": "2026-12-05T11:44:56.233Z",
+          "exitCode": 0,
+          "utcEnd": "2026-12-05T11:44:57.005Z"
+        }
+      ],
+      "log": "runner/push.txt"
+    }
+  ],
+  "postPushFailure": {
+    "tool": "mcp__node_repl__js",
+    "error": "Kernel state was reset after inactivity. This code was not executed. Reinitialize your imports, variables, and browser handles, then retry.",
+    "runnerExitCode": null,
+    "codeExecuted": false,
+    "record": "hold-3-finalization.txt"
+  }
+}

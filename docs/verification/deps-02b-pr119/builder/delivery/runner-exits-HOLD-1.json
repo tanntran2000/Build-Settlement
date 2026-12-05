@@ -1,0 +1,206 @@
+{
+  "status": "HOLD",
+  "recordedUtc": "2026-12-05T09:44:02.760Z",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "base": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+  "lastKnownHead": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+  "lastKnownTree": "0badc84fc430d7e42a464786d0675fe454a572db",
+  "phases": [
+    {
+      "phase": "fetch",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:42:49.485Z",
+      "utcEnd": "2026-12-05T09:42:50.369Z",
+      "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "command": "git fetch origin",
+      "log": "runner/fetch.txt"
+    },
+    {
+      "phase": "status",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:42:53.513Z",
+      "utcEnd": "2026-12-05T09:42:53.583Z",
+      "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "command": "git status --porcelain",
+      "log": "runner/status.txt"
+    },
+    {
+      "phase": "switch",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:42:57.152Z",
+      "utcEnd": "2026-12-05T09:42:57.245Z",
+      "head": "edb9af6a19a9d19f699362f6964be3a6b6d8f7a7",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "command": "git switch -c chore/deps-02b-drop-minimatch-override a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "log": "runner/switch.txt"
+    },
+    {
+      "phase": "audit-base",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:43:01.174Z",
+      "utcEnd": "2026-12-05T09:43:04.010Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "command": "npm audit --audit-level=moderate",
+      "log": "runner/audit-base.txt"
+    },
+    {
+      "phase": "versions",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:43:07.444Z",
+      "utcEnd": "2026-12-05T09:43:08.919Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "command": "npm view eslint@10.16.0 @typescript-eslint/parser@8.74.0 version",
+      "log": "runner/versions.txt"
+    },
+    {
+      "phase": "apply",
+      "runnerExitCode": 0,
+      "commandExitCodes": [
+        0
+      ],
+      "utcStart": "2026-12-05T09:43:16.172Z",
+      "utcEnd": "2026-12-05T09:43:16.233Z",
+      "head": "a00a1a0db5e7d2fb26997731831687e0905a039e",
+      "tree": "0badc84fc430d7e42a464786d0675fe454a572db",
+      "command": "git apply C:/Users/Admin/.t3/local-drafts/deps02b/delivery/red/b.patch",
+      "log": "runner/apply.txt"
+    },
+    {
+      "phase": "diff",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "ci",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "minimatch",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "audit",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "lint",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "typecheck",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "unit",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "deps02b",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "quiet-gates",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "gates",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "quiet-smoke",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "smoke",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    },
+    {
+      "phase": "push",
+      "runnerExitCode": null,
+      "commandExitCodes": [],
+      "status": "NOT RUN — mandatory HOLD after CR-byte check",
+      "utcStart": null,
+      "utcEnd": null,
+      "head": null
+    }
+  ]
+}

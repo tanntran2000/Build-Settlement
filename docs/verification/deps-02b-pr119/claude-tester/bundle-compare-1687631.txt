@@ -1,0 +1,199 @@
+UTC start: 2026-12-05T12:38:59Z
+HEAD: 1687631768e9840e8c696a0bd6015447d07ee210  tree: 42107c45ce922aa6494403103b51d64301ace0fe
+===== npm run build (head lockfile) =====
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 307 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/RolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[35massets/MarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[35massets/ItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[35massets/NpcSheet-ByfZgjLt.css               [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+[2mdist/[22m[35massets/WorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[35massets/EquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[35massets/MansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[35massets/index-DHDjUTPV.css                  [39m[1m[2m 32.72 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+[2mdist/[22m[36massets/RolePicker-CPhjRsk_.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.92 kB[22m
+[2mdist/[22m[36massets/MarketPanel-Cka9i8hA.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[36massets/ItemCard-mBg8F9_s.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[36massets/WorkshopPanel-CwjLFpag.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.28 kB[22m
+[2mdist/[22m[36massets/NpcSheet-DxI7cnB3.js                [39m[1m[2m  9.69 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+[2mdist/[22m[36massets/EquipmentView-9ZOHtyGB.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+[2mdist/[22m[36massets/MansionPanel-CT0lq2fX.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+[2mdist/[22m[36massets/index-Sfzji0pX.js                   [39m[1m[33m571.66 kB[39m[22m[2m │ gzip: 182.65 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 5.80s[39m
+===== exit=0 =====
+    "node_modules/minimatch": {
+      "version": "11.0.10",
+  "overrides": {
+    "minimatch": "11.0.10"
+===== npm ci --ignore-scripts (main lockfile) =====
+
+added 190 packages, and audited 196 packages in 12s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+===== exit=0 =====
+===== npm run build (main lockfile) =====
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.5 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 307 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/RolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[35massets/MarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[35massets/ItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[35massets/NpcSheet-ByfZgjLt.css               [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+[2mdist/[22m[35massets/WorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[35massets/EquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[35massets/MansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[35massets/index-DHDjUTPV.css                  [39m[1m[2m 32.72 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+[2mdist/[22m[36massets/RolePicker-CPhjRsk_.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.92 kB[22m
+[2mdist/[22m[36massets/MarketPanel-Cka9i8hA.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[36massets/ItemCard-mBg8F9_s.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[36massets/WorkshopPanel-CwjLFpag.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.28 kB[22m
+[2mdist/[22m[36massets/NpcSheet-DxI7cnB3.js                [39m[1m[2m  9.69 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+[2mdist/[22m[36massets/EquipmentView-9ZOHtyGB.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+[2mdist/[22m[36massets/MansionPanel-CT0lq2fX.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+[2mdist/[22m[36massets/index-Sfzji0pX.js                   [39m[1m[33m571.66 kB[39m[22m[2m │ gzip: 182.65 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 8.29s[39m
+===== exit=0 =====
+===== npm ci (restore) =====
+
+added 190 packages, and audited 196 packages in 14s
+
+53 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+===== exit=0 =====
+status after restore:
+(end status)
+head build:
+  EquipmentView-9ZOHtyGB.js gzip=4478
+  ItemCard-mBg8F9_s.js gzip=1804
+  MansionPanel-CT0lq2fX.js gzip=5036
+  MarketPanel-Cka9i8hA.js gzip=2056
+  NpcSheet-DxI7cnB3.js gzip=3746
+  RolePicker-CPhjRsk_.js gzip=939
+  WorkshopPanel-CwjLFpag.js gzip=3300
+  index-Sfzji0pX.js gzip=181724
+  EquipmentView-rxclIZqw.css gzip=765
+  ItemCard-CkCUtSXT.css gzip=446
+  MansionPanel-BXnyFyze.css gzip=794
+  MarketPanel-DrZ9KgzH.css gzip=462
+  NpcSheet-ByfZgjLt.css gzip=684
+  RolePicker-BgwNWjpW.css gzip=282
+  WorkshopPanel-C8IvObKn.css gzip=698
+  index-DHDjUTPV.css gzip=6678
+  total gzip=213892
+main-lockfile build:
+  EquipmentView-9ZOHtyGB.js gzip=4478
+  ItemCard-mBg8F9_s.js gzip=1804
+  MansionPanel-CT0lq2fX.js gzip=5036
+  MarketPanel-Cka9i8hA.js gzip=2056
+  NpcSheet-DxI7cnB3.js gzip=3746
+  RolePicker-CPhjRsk_.js gzip=939
+  WorkshopPanel-CwjLFpag.js gzip=3300
+  index-Sfzji0pX.js gzip=181724
+  EquipmentView-rxclIZqw.css gzip=765
+  ItemCard-CkCUtSXT.css gzip=446
+  MansionPanel-BXnyFyze.css gzip=794
+  MarketPanel-DrZ9KgzH.css gzip=462
+  NpcSheet-ByfZgjLt.css gzip=684
+  RolePicker-BgwNWjpW.css gzip=282
+  WorkshopPanel-C8IvObKn.css gzip=698
+  index-DHDjUTPV.css gzip=6678
+  total gzip=213892
+===== diff -r dist-head dist-main-lock =====
+===== exit=0 (0 = byte-identical) =====
+cfb8d58d2704585ef87ad7e90f0a45b86d25f62cb1d02ea64ec0b88cd347533b *dist-head/assets/EquipmentView-9ZOHtyGB.js
+8b055bfcafd63d8f7d6676ccda2638f6b27f772c2680b01bfa965d1b9d75e15f *dist-head/assets/EquipmentView-rxclIZqw.css
+c7953d6dda217579d27050fd374652d800cd79956ac1c1886f56502094e93996 *dist-head/assets/ItemCard-CkCUtSXT.css
+66a8fdb6c7071410f7626a5a415d2ac6365e04ad1ac563222ea87f40744683ed *dist-head/assets/ItemCard-mBg8F9_s.js
+ce7e0e49d6f159b496e617a0d00fb342223caf8ba3bc2931939c9bd98495604d *dist-head/assets/MansionPanel-BXnyFyze.css
+9af2da7b6ad1881628d73ff0074267761232cd18b8237374e0f62b8e9e1445a7 *dist-head/assets/MansionPanel-CT0lq2fX.js
+93e2fcb2eb95eba94ae1fc7240244b74da19032ed4cbe79c8e5a44a41b3257ea *dist-head/assets/MarketPanel-Cka9i8hA.js
+6078ee6ddc4ff8f359ceb94fe2543792c4667898c7d3a4c095d09bd8d0619554 *dist-head/assets/MarketPanel-DrZ9KgzH.css
+d201149d1810b589fdf2d744f413265e2f92f74e96a88c7a56f596a02229402d *dist-head/assets/NpcSheet-ByfZgjLt.css
+ced9cf33270f270038510f05deac9e01be802a697459735cd2ea7d329389fb99 *dist-head/assets/NpcSheet-DxI7cnB3.js
+9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5 *dist-head/assets/PixelifySans-Variable-lrcDQVzA.ttf
+7abcb9ec90f1f714157f4ea9d47d23ae29d2bf4fb8bdbe1b11c9bba8b0acc34c *dist-head/assets/RolePicker-BgwNWjpW.css
+78a629969367abbe02361b2fd254772658c866bb8761edf0cb5ebb1e4ee82ce9 *dist-head/assets/RolePicker-CPhjRsk_.js
+d8f5583692ae16bddb75ef72133cfb623b44a106c05e073e66f78c1502e71f51 *dist-head/assets/WorkshopPanel-C8IvObKn.css
+33bf67adfc9fa00804be82e18550ad277be95d140e186399d85301fe33d3ea19 *dist-head/assets/WorkshopPanel-CwjLFpag.js
+d0242e4dbb4d9c2581b01145a49731c21181087aa815a77990c73a842820c3c4 *dist-head/assets/index-DHDjUTPV.css
+b8915022a7d80e7d8515842117b06aa6e7ff7441d08fb1a9961c84eadd461598 *dist-head/assets/index-Sfzji0pX.js
+46578ae7b28bb5380147c1c34a71f889b70f177cf928c0fa8ccc3573a5170444 *dist-head/index.html
+cfb8d58d2704585ef87ad7e90f0a45b86d25f62cb1d02ea64ec0b88cd347533b *dist-main-lock/assets/EquipmentView-9ZOHtyGB.js
+8b055bfcafd63d8f7d6676ccda2638f6b27f772c2680b01bfa965d1b9d75e15f *dist-main-lock/assets/EquipmentView-rxclIZqw.css
+c7953d6dda217579d27050fd374652d800cd79956ac1c1886f56502094e93996 *dist-main-lock/assets/ItemCard-CkCUtSXT.css
+66a8fdb6c7071410f7626a5a415d2ac6365e04ad1ac563222ea87f40744683ed *dist-main-lock/assets/ItemCard-mBg8F9_s.js
+ce7e0e49d6f159b496e617a0d00fb342223caf8ba3bc2931939c9bd98495604d *dist-main-lock/assets/MansionPanel-BXnyFyze.css
+9af2da7b6ad1881628d73ff0074267761232cd18b8237374e0f62b8e9e1445a7 *dist-main-lock/assets/MansionPanel-CT0lq2fX.js
+93e2fcb2eb95eba94ae1fc7240244b74da19032ed4cbe79c8e5a44a41b3257ea *dist-main-lock/assets/MarketPanel-Cka9i8hA.js
+6078ee6ddc4ff8f359ceb94fe2543792c4667898c7d3a4c095d09bd8d0619554 *dist-main-lock/assets/MarketPanel-DrZ9KgzH.css
+d201149d1810b589fdf2d744f413265e2f92f74e96a88c7a56f596a02229402d *dist-main-lock/assets/NpcSheet-ByfZgjLt.css
+ced9cf33270f270038510f05deac9e01be802a697459735cd2ea7d329389fb99 *dist-main-lock/assets/NpcSheet-DxI7cnB3.js
+9ba86cd010a4de309d263ceff8e8044092c9db7efda869620cb9ff1c4389e8a5 *dist-main-lock/assets/PixelifySans-Variable-lrcDQVzA.ttf
+7abcb9ec90f1f714157f4ea9d47d23ae29d2bf4fb8bdbe1b11c9bba8b0acc34c *dist-main-lock/assets/RolePicker-BgwNWjpW.css
+78a629969367abbe02361b2fd254772658c866bb8761edf0cb5ebb1e4ee82ce9 *dist-main-lock/assets/RolePicker-CPhjRsk_.js
+d8f5583692ae16bddb75ef72133cfb623b44a106c05e073e66f78c1502e71f51 *dist-main-lock/assets/WorkshopPanel-C8IvObKn.css
+33bf67adfc9fa00804be82e18550ad277be95d140e186399d85301fe33d3ea19 *dist-main-lock/assets/WorkshopPanel-CwjLFpag.js
+d0242e4dbb4d9c2581b01145a49731c21181087aa815a77990c73a842820c3c4 *dist-main-lock/assets/index-DHDjUTPV.css
+b8915022a7d80e7d8515842117b06aa6e7ff7441d08fb1a9961c84eadd461598 *dist-main-lock/assets/index-Sfzji0pX.js
+46578ae7b28bb5380147c1c34a71f889b70f177cf928c0fa8ccc3573a5170444 *dist-main-lock/index.html
+UTC end: 2026-12-05T12:40:39Z

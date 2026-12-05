@@ -1,0 +1,37 @@
+DEPS-02B Astra review round 1
+mcp:6f193de8-f9a2-4e99-9edc-abd9d10522a7  completed  codex/gpt-6.2-astra
+
+[user]
+DEPS-02B independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `npm view <pkg>@<version> ...` registry queries are allowed. Do not run WMI/process queries or read skills.
+
+Branch: chore/deps-02b-drop-minimatch-override, head 1687631768e9840e8c696a0bd6015447d07ee210 (tree 42107c45ce922aa6494403103b51d64301ace0fe), base main a00a1a0db5e7d2fb26997731831687e0905a039e.
+Binding WP: docs/superpowers/plans/2026-12-05-deps-02b-drop-minimatch-override.md on branch docs/deps-02b at 7d540b955a69c18843ab1705e23eb733508d801b (includes Correction 1). Claude's dry run: docs/verification/deps-02b-dryrun/ on the same branch. Read both first.
+Owner (Tân), verbatim, in order: "DEPS-02 cách B", "Duyệt G1", "Ok vậy làm b", "Duyệt chạy lại", "Duyệt chạy Tester".
+
+Check and report:
+1. Scope (LAW-01, LAW-08): `git diff --stat a00a1a0 1687631` is exactly package.json and package-lock.json, 55 insertions, 52 deletions. package.json changes only eslint 10.12.0 → 10.16.0, @typescript-eslint/parser 8.71.2 → 8.74.0 and removes the `"overrides": {"minimatch": "11.0.10"}` block; no other key, script or dependency changes.
+2. Committed blobs equal the WP: package.json 84a5ed036f036fd3e5d08607ba6e22bb095e087a, package-lock.json 2e3385314cbd65441dd6744b9c29e0d5be8cb431; SHA-256 of `git cat-file blob` b92af617…4a096 and a4029c78…1bea1; 0 CR bytes.
+3. Lockfile: the only package changes are the 9 version bumps the WP lists (eslint; @eslint/config-array 0.23.5 → 0.23.7; seven @typescript-eslint packages 8.71.2 → 8.74.0), each with matching `resolved` and `integrity` (spot-check against `npm view <pkg>@<version> dist.integrity`). Exactly one minimatch entry remains, 11.0.10, and every lockfile `dependencies`/`peerDependencies` range that names minimatch is satisfied by 11.0.10 without an override (cite the ranges). No package added or removed; the root package entry matches package.json.
+4. Nothing weakens CI or security: no .github/ change, no lint rule or config change, no new dependency, no override left behind.
+5. Builder evidence is consistent with the head: C:/Users/Admin/.t3/local-drafts/deps02b/delivery/ (README.md, runner-exits.json, runner/*.txt, blob-checks.json, SHA256SUMS.txt). HOLD 1 (WP check error), HOLD 2 (Builder tool error before any command) and HOLD 3 (Builder tool error after push) are each recorded, and no runner phase ran out of order or was retried.
+
+Context (for reference, not for you to re-run): Builder at 1687631: 26 runner phases exit 0; audit 0 vulnerabilities; lint 0 warnings; typecheck 0 errors; unit 3,719; architecture 154; gates 1–7 exit 0; full CI=1 smoke 473 passed; remote equals 1687631. Claude's Tester re-run of gates, smoke and a bundle comparison runs in parallel.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/deps02b/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.
+
+
+[assistant]
+I’ll read the approved WP and dry-run evidence first, then compare the Git objects and Builder records against them. I’ll write the verdict outside the Tester’s worktree.
+
+[assistant]
+Both committed blobs match Correction 1 byte for byte. I also checked all nine updated packages against npm. Their tarball URLs and integrity hashes match the lockfile, including the release that declares `@typescript/native` as an optional peer. I’ll now reconcile the runner logs with the phase summary and HOLD records.
+
+[assistant]
+**VERDICT: PASS** for DEPS-02B at `1687631768e9840e8c696a0bd6015447d07ee210`. No P1 or P2 findings.
+
+Both committed blobs match Correction 1. All nine updated packages match npm’s tarball URLs and integrity hashes. The lockfile contains one `minimatch@11.0.10`, which satisfies all three dependency ranges without an override.
+
+All 49 Builder evidence checksums matched. The logs record all three HOLDs and show 26 ordered runner phases with zero exits and no failure-driven retry. The report records two P3 notes about the Builder’s version-query output and the timestamp to cite for HOLD 3.
+
+[Independent review report](C:/Users/Admin/.t3/local-drafts/deps02b/astra-review/astra-round1.md)  
+**SHA-256** `42f0e0f54f2f692537d58eccd40837d3b8237229f37511e58eeac39296855a80`
