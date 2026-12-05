@@ -10,7 +10,7 @@ const failed = 'Could not load this panel.';
 const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker'];
 // Screens a failed load would trap the player on: they stay in the first download (Correction 3).
 const EAGER = ['SoloWeekReport', 'CharacterCreation', 'CityFallen'];
-const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+\.js$`);
+const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+[.]js$`);
 
 async function firstDownload() {
   const html = await readFile('packages/ui/dist/index.html', 'utf8');
@@ -86,8 +86,9 @@ test('a panel that fails to load shows a message, logs once and the game keeps w
   await go(page, 'session');
   await page.getByRole('button', { name: 'Options', exact: true }).click();
   const log = page.getByRole('region', { name: 'Error log', exact: true });
-  await expect(log).toContainText('PANEL_LOAD_FAILED');
-  await expect(log).toContainText('Occurrences: 1');
+  const entry = log.getByRole('listitem').filter({ hasText: 'PANEL_LOAD_FAILED' });
+  await expect(entry).toHaveCount(1);
+  await expect(entry).toContainText(/Occurrences: 1 ·/);
   await go(page, 'reports');
   await page.getByTestId('life-end-week').click();
   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
