@@ -1,9 +1,8 @@
 <script lang="ts">
-  import LazyPanel from './LazyPanel.svelte';
-  import { CharacterCreation } from './lazy-panel.js';
   import { onMount } from 'svelte';
   import { createCharacterLifeSession, type CharacterLifeSessionState, type DifficultyId, type PlayerDraft } from '@haven/core';
   import { deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
+  import CharacterCreation from './CharacterCreation.svelte';
   import TitleScreen from './TitleScreen.svelte';
   import TileManagement from './TileManagement.svelte';
   import { readLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
@@ -66,7 +65,7 @@
 {:else if screen === 'create'}
   <main lang="en">
     <header class="card"><h1>Character Life</h1></header>
-    <LazyPanel panel={CharacterCreation} oncreate={create} oncancel={() => { screen = 'start'; }} />
+    <CharacterCreation oncreate={create} oncancel={() => { screen = 'start'; }} />
   </main>
 {:else if checkpointReady}
   <TitleScreen {checkpoint} {error} {volatileCheckpoint} oncontinue={continueLocally} onnewgame={newGame} onquit={() => { importRead++; error = ''; }} onload={importCheckpoint} />
