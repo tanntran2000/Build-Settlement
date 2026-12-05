@@ -1,6 +1,6 @@
 # R-032: report-phase Order forecast ignores laws
 
-**Status:** draft for owner approval (G1). Owner (Tân), verbatim, 2026-12-05/06: "Dependabot trước rồi tới R-032"; approach: "b đi", then after the dry run corrected the cause: "B" (answer to "B', A' hay C").
+**Status:** approved by the owner (G1), 2026-12-06 ("Duyệt G1"). Owner (Tân), verbatim, 2026-12-05/06: "Dependabot trước rồi tới R-032"; approach: "b đi", then after the dry run corrected the cause: "B" (answer to "B', A' hay C").
 
 **Why:** `docs/verification/PLAYTEST-RISK-REGISTER.md` R-032: with Curfew enacted, one Order forecast shows Security target 10 while End Week uses 20, so the player sees a worse Order target than they will get.
 
