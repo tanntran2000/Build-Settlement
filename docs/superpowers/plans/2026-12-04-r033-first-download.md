@@ -153,3 +153,30 @@ Owner (Tân), verbatim: "Cách A".
   - **Decision (Cách A):** AcquisitionPanel stays a static import. D2 is now **9** components (OptionsDialog and AcquisitionPanel removed). `InsideCity.svelte` imports `AcquisitionPanel` statically again and renders `<AcquisitionPanel ... />` directly inside its `{#key}`; MarketPanel and WorkshopPanel stay lazy. `lazy-panel.ts` drops the `AcquisitionPanel` export.
   - Cost: about 4.1 KB more first download (AcquisitionPanel chunk 3,763 B js + 363 B css gzip). Measured at HOLD 4: 173,779 B. Budget stays < 200,000 B.
   - No test file changes. The fix lands as a new commit on top of 4f841ed; gates 1–7 and the full smoke re-run at the new head.
+
+## Correction 3 (2026-12-05, Astra round 1)
+
+Owner (Tân), verbatim: "Cách A" (fix the Astra findings), then "Cách A1" (after the Try again dry-run failed).
+
+- **HOLD 5:** Astra round 1 FAIL at 5ea6aa0 (thread mcp:516c0fc4, verdict SHA-256 0e37c1ef6775489e033ad5bc0a29d275a66d37a2232e591d63c3f4aaaa15d9bb).
+  - **P1:** a Report whose file fails to load once stays failed, and Plan next week lives inside it, so the week is stuck.
+  - **P2:** a failed Character Creation or City Fallen file leaves no in-app control.
+  - **P2:** test 5 passes even if End Week does nothing.
+  - **P2:** tests 2 and 3 accept a lazy panel listed as `modulepreload`.
+- **First fix tried and dropped (Claude dry-run):** a Try again button that re-runs the load in place. Chromium keeps a failed dynamic `import()` per URL, so Try again sends no request and the panel stays failed (spec v3 tests 6–7 failed with the fix). A page reload is not safe because autosave is optional.
+- **Decision (Cách A1):**
+  - **SoloWeekReport, CharacterCreation and CityFallen stay static imports.** These are the screens a failed load would trap the player on.
+  - **D2 is now 6 components:** MansionPanel, MarketPanel, WorkshopPanel, NpcSheet, EquipmentView, RolePicker. When one of them fails, the player can still leave it and play on, as test 4 shows.
+  - **D3 is withdrawn.** The Report mounts as on main.
+  - **Code:** `TileManagement.svelte` and `CharacterLifeApp.svelte` return to their main content. `lazy-panel.ts` drops the three exports. Exact patch: `delivery/red/c3-code.patch`, SHA-256 `b92d76415801846bd13fab0b09e4db2cdcf13e40c9674a22c64852a6d93d73b1`.
+  - **Spec v4:** `tests/e2e/first-download.spec.ts` v4, SHA-256 `98efef2f39e281b8c9515969522478c6af8b4f64ea64d5e25d9cb893252d1ca9` (`delivery/red/first-download.v4.spec.ts`, 0 CR bytes):
+    - **test 1:** the file list is not empty; each of the 6 panels has its own file and none is in the first download; the 3 kept screens have no file of their own;
+    - **test 2:** none of the 6 panel files is requested at start-up;
+    - **test 3:** MansionPanel's file is absent before the open and requested after it; the Report part is removed;
+    - **old test 4 removed:** "New Game loads Character Creation" no longer applies;
+    - **test 4 (was 5):** after End Week, the "Week 1 · Year 1 report" heading shows, Plan next week works and End Week returns.
+  - **Smoke total:** 469 existing + 4 = 473.
+  - **Cost:** first download **189,320 B** gzip, measured at the dry-run build (index js 182,646 + css 6,674). Main is 205,794 B; the budget is < 200,000 B.
+- **Claude dry-run (rule A) at 5ea6aa0:**
+  - **RED (spec v4 only):** 1 failed, 3 passed. Test 1 failed with "SoloWeekReport has no file of its own" (`delivery/red/c3-red.txt`).
+  - **GREEN (with the patch):** typecheck, lint and build exit 0; ui unit 793 passed; first-download + acquisition + error-log + title + mansion-rooms + mansion-furniture + smoke: 84 passed, exit 0 (`delivery/red/c3-green.txt`).
