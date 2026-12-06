@@ -1,0 +1,26 @@
+PR #123 branch update to main after PR #122 merged (owner: "Duyệt test lại"), recorded 2026-12-06T05:04:47Z
+Reason: main branch protection is strict (required check quality-gate, branch must be up to date):
+$ gh api repos/tanntran2000/Build-Settlement/branches/main/protection/required_status_checks --jq '{strict,contexts}'
+{"contexts":["quality-gate"],"strict":true}
+
+Prediction before the update: $ git merge-tree --write-tree 8d01c9e c33984b
+ca0fb670d702804c1e37d5e95a61f22c1c41706a
+
+Update: gh pr update-branch 123 (merge commit made by GitHub) -> new head
+$ git show -s --format='%H tree %T parents %P | %s' 9cb99e2
+9cb99e2ca5a72f3eb702042d6cc39c4100ac1650 tree ca0fb670d702804c1e37d5e95a61f22c1c41706a parents c33984b51fd3282d3529aa958667284ee7150234 8d01c9ebd4ab79d2790e84f4bf201185f1e6cff9 | Merge branch 'main' into fix/r032-report-order-forecast
+
+Changes the update brings in (main side): $ git diff --stat c33984b 9cb99e2
+ package-lock.json        | 2778 +++++++++++++++++-----------------------------
+ package.json             |    8 +-
+ packages/ui/package.json |    4 +-
+ 3 files changed, 1047 insertions(+), 1743 deletions(-)
+
+PR diff vs new base unchanged: $ git diff --stat 8d01c9e...9cb99e2
+ .../__tests__/r032-report-order-forecast.test.ts   | 35 ++++++++++++++++++++++
+ packages/ui/src/society-view.ts                    |  8 ++++-
+ 2 files changed, 42 insertions(+), 1 deletion(-)
+
+Same PR patch? $ git diff 73694fd c33984b | git patch-id ; git diff 8d01c9e 9cb99e2 | git patch-id
+2ab310ab111c8b2d9346f712dbe006bc7b783c3d 0000000000000000000000000000000000000000
+2ab310ab111c8b2d9346f712dbe006bc7b783c3d 0000000000000000000000000000000000000000
