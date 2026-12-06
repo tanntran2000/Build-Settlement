@@ -1,0 +1,19 @@
+Dependabot PR #122 independent review, round 2 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file / git ls-tree on commits) plus file reads; the working tree is in use by another agent. Read-only `gh` GETs on this repository (`gh pr view`, `gh pr checks`, `gh run view --log`, `gh api` GET) are allowed. Do not comment on the PR, change any setting, or run WMI/process queries or read skills.
+
+PR: https://github.com/tanntran2000/Build-Settlement/pull/122, head 3ea70509d04bb6b667bf7a6f7c5905cb1d368deb (tree 9a08fac85df3c9399a074b491e25e03476c66f2e), base main 73694fdae8c08db7e19f4148131d658c7b248ebb. Run `git fetch origin` first. The head has NOT changed since round 1.
+
+Round 1 (yours, thread mcp:f8cd8de8-4918-48a6-86c6-27f1e50674d8) gave VERDICT: FAIL with one P1 only: the non-required claude-review run 47545018415 failed because claude-code-action refuses the Dependabot bot actor before it reaches the (empty) credential, while the DEPS-03 WP "Known, not fixed here" line names only the missing secret. You asked that the bot refusal and the empty credential be recorded separately and the discrepancy referred to Tân before G5, and noted the Tester's gates, smoke, bundle comparison and git evidence were still outstanding. No P2. Dependency scope and compatibility passed.
+
+What happened since:
+- Claude referred the P1 to the owner as HOLD 1. Owner (Tân), verbatim: "Ghi nhận, đi tiếp". Recorded decision: record the corrected claude-review cause (bot refusal before the empty secret) in the evidence and continue #122; fixing claude-review for Dependabot PRs is a separate later owner decision (needs a .github/ edit, not part of #122).
+- Claude Tester ran at the exact head and the evidence is committed (AGENTS.md §6): docs/verification/dependabot-pr122/ on branch docs/dependabot-pr122 at 187b8f7bf3eccabf54d584e29c586edf038fe933 (17 files, SHA256SUMS.txt).
+- Owner decisions in order, verbatim: "Dependabot trước rồi tới R-032"; "b đi"; "Duyệt G1"; "Duyệt #122"; "Ghi nhận, đi tiếp".
+- dot (merge agent) holds G5 because your published verdict is still FAIL; this round gives the current verdict.
+
+Check and report:
+1. Round-1 P1 closure: in `git show 187b8f7:docs/verification/dependabot-pr122/HOLD-1.md`, README.md and owner-approval-record.md, are the bot refusal and the empty credential recorded separately, with the run id and log lines, and is the owner's release quoted verbatim? Is anything still owed to the owner on this point before G5?
+2. Evidence vs AGENTS.md §6 and D5 (docs/superpowers/plans/2026-12-05-deps-03-dependabot.md at 1bc55d6efea3a79e5506627a9d92f027b370f9d1): README names PR, tested head + tree, base, tester, date, results table; gates-smoke-3ea7050.txt has gates 1–7 in order with commands, output, exit codes, UTC times and the tested HEAD/tree at the top, plus full CI=1 smoke; bundle comparison numbers match the raw json; SHA256SUMS.txt lists every other file (verify with `git show 187b8f7:<path> | sha256sum` on at least the README, gates log and bundle json). UTF-8 intact (Vietnamese quotes, no "?" replacement). No secrets or personal data.
+3. Head and CI unchanged: `gh pr view 122 --json headRefOid` is still 3ea7050; `gh pr checks 122`: quality-gate success (run 47545018362); claude-review failure is the same run with the bot-refusal cause, no other failing check.
+4. Anything new that blocks merge at 3ea7050.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/dependabot-pr122/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

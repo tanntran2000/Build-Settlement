@@ -4,7 +4,7 @@
 - **Tested head:** `3ea70509d04bb6b667bf7a6f7c5905cb1d368deb`, tree `9a08fac85df3c9399a074b491e25e03476c66f2e`.
 - **Base:** `main` `73694fdae8c08db7e19f4148131d658c7b248ebb` (PR #120 merge), tree `c21a22858274a0c57945e209d23f0ff1652fa6e0`.
 - **Rule:** DEPS-03 WP decision D5 (`docs/superpowers/plans/2026-12-05-deps-03-dependabot.md` on `docs/deps-03` at `1bc55d6`): owner go, scope check, Claude Tester gates 1–7 + full `CI=1` smoke + bundle comparison, Astra review, evidence here, G5. Owner decisions, verbatim, in `owner-approval-record.md`.
-- **Tester:** Claude (Orchestrator/Tester), 2026-12-05 UTC. **Reviewer:** Astra 6.2 high priority (round 1 `mcp:f8cd8de8-4918-48a6-86c6-27f1e50674d8`). No Builder: Dependabot wrote the change.
+- **Tester:** Claude (Orchestrator/Tester), run 1 2026-12-05 UTC, re-run 2 2026-12-06 UTC (HOLD 2). **Reviewer:** Astra 6.2 high priority (round 1 `mcp:f8cd8de8-4918-48a6-86c6-27f1e50674d8`, round 2 `mcp:814e5769-40b2-4b93-bbaf-0cd79a6320ec`). No Builder: Dependabot wrote the change.
 
 ## Direct updates (all minor or patch)
 
@@ -19,7 +19,7 @@
 
 Lockfile side effects (all checked): 28 entries added, 61 removed, 11 external versions changed. esbuild 0.25.12 and vite move from `packages/ui/node_modules` to the root; vitest 4.1.12's nested vite 8.3.4 (with rolldown, lightningcss, @oxc-project/types) is gone and vitest now uses the root vite 6.4.6, inside its declared range `^6.0.0 || ^7.0.0 || ^8.0.0`; svelte pulls devalue 5.9.4 → 6.0.4 (no Haven code uses devalue). Every external entry resolves from registry.npmjs.org with an integrity hash; install scripts only on esbuild and fsevents, as on main. `claude-tester/scope-check-3ea7050.txt`.
 
-## Results at `3ea7050`
+## Results at `3ea7050`, run 1 (2026-12-05)
 
 | Check | Who | Result |
 |---|---|---|
@@ -40,6 +40,30 @@ Lockfile side effects (all checked): 28 entries added, 61 removed, 11 external v
 
 Claude run: quiet record mean CPU 10 % (rule mean ≤ 15 %, ports 4173/4174 free); gates + smoke 18:20:17–19:02:40Z on a clean tree. Astra (read-only, git objects only) ran in parallel with no build or test.
 
+## Re-run 2 at `3ea7050` (2026-12-06, HOLD 2)
+
+Same head and tree, same steps (`claude-tester/tester-run-r2.sh`), with the gate runner `claude-tester/run-gates-ci-utc.sh`, which prints UTC start and end, exit code and seconds for every command. Run 1's files are kept unchanged; re-run 2's files end in `-r2`. Quiet record: mean CPU 7 %, ports free.
+
+| Check | UTC start → end | Result |
+|---|---|---|
+| Setup: `npm ci`, `npx playwright install chromium` (Playwright 1.65.1) | → 02:41:46Z | exit 0 each (`setup-3ea7050-r2.txt`) |
+| Gate 1 `git diff --check origin/main...HEAD` | 02:43:31Z → 02:43:31Z | exit 0 |
+| Gate 2 `npm run lint` | 02:43:31Z → 02:43:44Z | exit 0 |
+| Gate 3 `npm run typecheck` | 02:43:44Z → 02:44:32Z | exit 0 |
+| Gate 4 `npm run check:architecture` | 02:44:32Z → 02:44:44Z | exit 0 |
+| Gate 5 `npm run test:architecture` | 02:44:44Z → 02:45:25Z | exit 0, 154/154 |
+| Gate 6 `npm test` | 02:45:25Z → 02:46:42Z | exit 0, 3,719/3,719 tests, 179 files |
+| Gate 7 `npm run build` | 02:46:42Z → 02:47:10Z | exit 0 |
+| `CI=1 npm run test:smoke` | 02:47:10Z → 03:27:31Z | exit 0, 473/473, 40.1 min |
+| Bundle comparison, main `73694fd` vs head, script `claude-tester/compare-bundles.mjs` | 03:27:31Z → | first download **189,320 → 193,638 B (+4,318)**, all 16 JS + CSS 214,618 → 218,941 B: same as run 1 |
+| Host sleep check | 02:43:30Z → 03:28:18Z | 0 Kernel-Power / Power-Troubleshooter events |
+| PR checks at the head (`pr-checks-3ea7050-r2.txt`) | | quality-gate pass (run 47545018362), claude-review fail (run 47545018415, HOLD 1) |
+
+Scripts committed with the evidence: `compare-bundles.mjs` (SHA-256 `d9e7ed34ad55cdd00a860694784f88936e41b7bb1ec70a44319ff01145950f0e`; last changed 2026-12-05T01:31:07Z, before run 1's comparison at 19:02:40Z, so run 1 used this same file), `run-gates-ci.sh` (run 1's gate runner, unchanged), `run-gates-ci-utc.sh` (re-run 2's gate runner).
+
+## HOLD 2 and its release
+Astra round 2 (same head) closed round 1's P1 and found two §6 evidence gaps: the bundle comparison script was not committed, and the gate log had no UTC time per command. Owner, verbatim: "A: test lại có giờ". Fix: commit the script and re-run the Tester at the same head with per-command UTC times (above). `HOLD-2.md`, `review/astra-round2.md` (SHA-256 `8be53dc102be97fc84c68c6408ec4d91f93033b97e0d26d1ececc4946221b792`).
+
 ## HOLD 1 and its release
 Astra round 1 found the non-required `claude-review` check fails first because the action rejects bot actors, not only because Dependabot runs cannot read the secret, as DEPS-03 WP "Known, not fixed here" says. Owner, verbatim: "Ghi nhận, đi tiếp". The corrected cause is recorded here; making `claude-review` work on (or skip) Dependabot PRs needs a `.github/` change and is a separate owner decision. `HOLD-1.md`.
 
@@ -48,7 +72,7 @@ Astra round 1 found the non-required `claude-review` check fails first because t
 - Astra P3: Playwright 1.64/1.65 change screen emulation, inert-subtree waits and some accessible names; the full smoke passed. Lint parser updates (svelte-eslint-parser 1.13.0, postcss-selector-parser 7.2.1) can change diagnostics; lint passed with 0 warnings.
 
 ## Layout
-- `claude-tester/` — Tester script, setup log, quiet record, gate 1–7 + smoke log, bundle comparison (log + JSON), sleep check, scope check, PR checks.
-- `review/` — Astra brief, verdict `astra-round1.md` (SHA-256 `64fd10089d7437ec0cbaf83e08673d4cb045dd7269548be8f173c6b7d2ca48eb`), thread export.
-- `HOLD-1.md`, `owner-approval-record.md`, `LOCAL-ONLY-ARTIFACTS.txt`.
+- `claude-tester/` — run 1 and re-run 2 (`-r2`): Tester scripts, gate runners, bundle comparison script, setup logs, quiet records, gate 1–7 + smoke logs, bundle comparisons (log + JSON), sleep checks, scope check, PR checks.
+- `review/` — Astra briefs, verdicts `astra-round1.md` (SHA-256 `64fd10089d7437ec0cbaf83e08673d4cb045dd7269548be8f173c6b7d2ca48eb`) and `astra-round2.md`, thread exports.
+- `HOLD-1.md`, `HOLD-2.md`, `owner-approval-record.md`, `LOCAL-ONLY-ARTIFACTS.txt`.
 - `SHA256SUMS.txt` — every file in this folder except itself.

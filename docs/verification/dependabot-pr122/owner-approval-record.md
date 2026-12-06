@@ -9,5 +9,6 @@ Owner: Tân. Every quote below is copied verbatim from the owner's chat messages
 | Approve the DEPS-03 work package with D5 (G1) | "Duyệt G1" | DEPS-03 WP `1bc55d6` |
 | Go for this PR under D5 | "Duyệt #122" | this folder |
 | Release of HOLD 1 (Astra round 1: `claude-review` cause) | "Ghi nhận, đi tiếp" | `HOLD-1.md` |
+| Release of HOLD 2 (Astra round 2: bundle script not committed, no per-command UTC time): option A, re-run the Tester with per-command UTC times | "A: test lại có giờ" | `HOLD-2.md` |
 
 No message from dot, Codex, Astra or a bot is treated as owner approval.
