@@ -1,0 +1,9 @@
+Thread mcp:64ce409f-0ebf-4e32-9301-ca5e910132d0
+**VERDICT: PASS.** Round 4’s P1 is closed. I found no remaining P1 or P2 at the reviewed head.
+
+The corrected snapshot retains the historical Haven section and removes the upstream contributor credits. The 51,731 omitted bytes match the live PR prefix byte for byte, and both SHA-256 values in the snapshot header are correct. All 40 manifest entries match their Git blobs. Across all 41 evidence files, I found no third-party contributor handles, profile links, email addresses, or exposed secrets. The live PR body pins `4535d58`, reports 40/40, and quotes all eight owner decisions verbatim in order. [Reviewed evidence](https://github.com/tanntran2000/Build-Settlement/tree/4535d581a186578c21abbb83cdfa9175ffef0d05/docs/verification/dependabot-pr122)
+
+[Download the round-5 verdict and command record](C:/Users/Admin/.t3/local-drafts/dependabot-pr122/astra-review/astra-round5.md)  
+**File SHA-256** `2b9dc8fbdda01002d1d818825af2bc6ddee66304c04e4f3feac11f8a64ca0ae6`
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/122, head `3ea70509d04bb6b667bf7a6f7c5905cb1d368deb`, checks and reviews: required `quality-gate` passed, the non-required `claude-review` failure released in HOLD 1 is the only failed check, and independent round-5 review passed.
