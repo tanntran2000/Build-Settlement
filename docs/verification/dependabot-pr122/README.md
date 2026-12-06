@@ -4,7 +4,7 @@
 - **Tested head:** `3ea70509d04bb6b667bf7a6f7c5905cb1d368deb`, tree `9a08fac85df3c9399a074b491e25e03476c66f2e`.
 - **Base:** `main` `73694fdae8c08db7e19f4148131d658c7b248ebb` (PR #120 merge), tree `c21a22858274a0c57945e209d23f0ff1652fa6e0`.
 - **Rule:** DEPS-03 WP decision D5 (`docs/superpowers/plans/2026-12-05-deps-03-dependabot.md` on `docs/deps-03` at `1bc55d6`): owner go, scope check, Claude Tester gates 1–7 + full `CI=1` smoke + bundle comparison, Astra review, evidence here, G5. Owner decisions, verbatim, in `owner-approval-record.md`.
-- **Tester:** Claude (Orchestrator/Tester), run 1 2026-12-05 UTC, re-run 2 2026-12-06 UTC (HOLD 2). **Reviewer:** Astra 6.2 high priority (round 1 `mcp:f8cd8de8-4918-48a6-86c6-27f1e50674d8`, round 2 `mcp:814e5769-40b2-4b93-bbaf-0cd79a6320ec`, round 3 `mcp:bdca0d37-d075-4ece-86fa-c907c81ba616`). No Builder: Dependabot wrote the change.
+- **Tester:** Claude (Orchestrator/Tester), run 1 2026-12-05 UTC, re-run 2 2026-12-06 UTC (HOLD 2). **Reviewer:** Astra 6.2 high priority (round 1 `mcp:f8cd8de8-4918-48a6-86c6-27f1e50674d8`, round 2 `mcp:814e5769-40b2-4b93-bbaf-0cd79a6320ec`, round 3 `mcp:bdca0d37-d075-4ece-86fa-c907c81ba616`, round 4 `mcp:2e13923e-d0aa-4d1a-9595-a82311a16c93`). No Builder: Dependabot wrote the change.
 
 ## Direct updates (all minor or patch)
 
@@ -65,7 +65,10 @@ Scripts committed with the evidence: `compare-bundles.mjs` (SHA-256 `d9e7ed34ad5
 Astra round 2 (same head) closed round 1's P1 and found two §6 evidence gaps: the bundle comparison script was not committed, and the gate log had no UTC time per command. Owner, verbatim: "A: test lại có giờ". Fix: commit the script and re-run the Tester at the same head with per-command UTC times (above). `HOLD-2.md`, `review/astra-round2.md` (SHA-256 `8be53dc102be97fc84c68c6408ec4d91f93033b97e0d26d1ececc4946221b792`).
 
 ## HOLD 3 and its release
-Astra round 3 (same head, evidence `3dabeb1`) confirmed both HOLD 2 gaps closed and re-verified all results and 31/31 hashes. Its only P1: the live PR body still linked evidence `187b8f7` and lacked the HOLD 2 quote (AGENTS.md §6.3). Owner, verbatim: "Duyệt sửa body". The body's verification section was updated to this evidence and every owner decision (copy read back from GitHub: `claude-tester/pr122-body-after-hold3.md`; it pointed to `3dabeb1` and was refreshed again to this commit). `HOLD-3.md`, `review/astra-round3.md` (SHA-256 `a3ac3b5d117134651748c39b23c1a9f6c88457827e08fd1e7f3682fd0915e461`).
+Astra round 3 (same head, evidence `3dabeb1`) confirmed both HOLD 2 gaps closed and re-verified all results and 31/31 hashes. Its only P1: the live PR body still linked evidence `187b8f7` and lacked the HOLD 2 quote (AGENTS.md §6.3). Owner, verbatim: "Duyệt sửa body". The body's verification section was updated to this evidence and every owner decision (read back from GitHub after the first update, when it pointed to `3dabeb1`: `claude-tester/pr122-body-after-hold3.md`, Haven section only since HOLD 4; the body was refreshed again to later evidence commits). `HOLD-3.md`, `review/astra-round3.md` (SHA-256 `a3ac3b5d117134651748c39b23c1a9f6c88457827e08fd1e7f3682fd0915e461`).
+
+## HOLD 4 and its release
+Astra round 4 (evidence `deaad8b`) confirmed round 3's P1 closed (live body links `deaad8b`, 36/36, all seven owner decisions) and found one P1: `claude-tester/pr122-body-after-hold3.md`, as committed in `deaad8b`, was a full copy of the PR body, including Dependabot's upstream release notes with third-party contributor credits (AGENTS.md §6.6). Owner, verbatim: "Duyệt sửa bản sao". The file now keeps only the Haven verification section; the omitted Dependabot text (51,731 bytes) is identified by its SHA-256 `c548428430df8005b4e3a2461128d85b58ea402ac127ce1632a800ea63f4ad6d`, which equals the same bytes in the live PR body checked on 2026-12-06. The earlier full copy remains in git history at `deaad8b` (no force-push). `HOLD-4.md`, `review/astra-round4.md` (SHA-256 `532ec69e7a02b409c02a84ac189baec3c0ed336c198f04b2a9ab4151e022a379`).
 
 ## HOLD 1 and its release
 Astra round 1 found the non-required `claude-review` check fails first because the action rejects bot actors, not only because Dependabot runs cannot read the secret, as DEPS-03 WP "Known, not fixed here" says. Owner, verbatim: "Ghi nhận, đi tiếp". The corrected cause is recorded here; making `claude-review` work on (or skip) Dependabot PRs needs a `.github/` change and is a separate owner decision. `HOLD-1.md`.
@@ -76,6 +79,6 @@ Astra round 1 found the non-required `claude-review` check fails first because t
 
 ## Layout
 - `claude-tester/` — run 1 and re-run 2 (`-r2`): Tester scripts, gate runners, bundle comparison script, setup logs, quiet records, gate 1–7 + smoke logs, bundle comparisons (log + JSON), sleep checks, scope check, PR checks.
-- `review/` — Astra briefs, verdicts `astra-round1.md` (SHA-256 `64fd10089d7437ec0cbaf83e08673d4cb045dd7269548be8f173c6b7d2ca48eb`), `astra-round2.md` and `astra-round3.md`, thread exports.
-- `HOLD-1.md`, `HOLD-2.md`, `HOLD-3.md`, `owner-approval-record.md`, `LOCAL-ONLY-ARTIFACTS.txt`.
+- `review/` — Astra briefs, verdicts `astra-round1.md` (SHA-256 `64fd10089d7437ec0cbaf83e08673d4cb045dd7269548be8f173c6b7d2ca48eb`), `astra-round2.md`, `astra-round3.md` and `astra-round4.md`, thread exports.
+- `HOLD-1.md`, `HOLD-2.md`, `HOLD-3.md`, `HOLD-4.md`, `owner-approval-record.md`, `LOCAL-ONLY-ARTIFACTS.txt`.
 - `SHA256SUMS.txt` — every file in this folder except itself.
