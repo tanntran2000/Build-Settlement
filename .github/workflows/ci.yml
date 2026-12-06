@@ -20,12 +20,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Setup Node.js 24
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 24
           cache: "npm"
@@ -189,7 +189,7 @@ jobs:
 
       - name: Upload Git evidence manifest (3 days)
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: git-evidence
           path: ci-evidence/manifest.json
@@ -198,7 +198,7 @@ jobs:
 
       - name: Upload Playwright failure evidence (3 days)
         if: failure() && steps.browser-smoke.outcome == 'failure'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-failure
           path: test-results/
