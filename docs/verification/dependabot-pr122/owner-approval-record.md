@@ -10,5 +10,6 @@ Owner: Tân. Every quote below is copied verbatim from the owner's chat messages
 | Go for this PR under D5 | "Duyệt #122" | this folder |
 | Release of HOLD 1 (Astra round 1: `claude-review` cause) | "Ghi nhận, đi tiếp" | `HOLD-1.md` |
 | Release of HOLD 2 (Astra round 2: bundle script not committed, no per-command UTC time): option A, re-run the Tester with per-command UTC times | "A: test lại có giờ" | `HOLD-2.md` |
+| Release of HOLD 3 (Astra round 3: PR body still linked the old evidence and lacked the HOLD 2 quote): update the body, then Astra round 4 | "Duyệt sửa body" | `HOLD-3.md` |
 
 No message from dot, Codex, Astra or a bot is treated as owner approval.

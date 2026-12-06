@@ -1,0 +1,9 @@
+Thread mcp:bdca0d37-d075-4ece-86fa-c907c81ba616
+**VERDICT: FAIL.** Both round-2 evidence gaps are closed at head `3ea70509d04bb6b667bf7a6f7c5905cb1d368deb`. One P1 remains before G5.
+
+The live PR body still links evidence commit `187b8f7` and quotes only the first five owner decisions. Section 6.3 requires the body to link the current evidence and quote every decision verbatim. Updating the link, refreshing its manifest count, and adding **“A: test lại có giờ”** closes this finding. It can be verified without rerunning the Tester. [PR #122](https://github.com/tanntran2000/Build-Settlement/pull/122) · [AGENTS.md §6.3](https://github.com/tanntran2000/Build-Settlement/blob/3ea70509d04bb6b667bf7a6f7c5905cb1d368deb/AGENTS.md#L108)
+
+All 31 evidence hashes matched. The committed comparison script and raw JSON support **193,638 B gzip** for first download, **6,362 B under budget**. The rerun records individual UTC times and exit 0 for all seven gates and full smoke, with **154 architecture tests, 3,719 unit tests across 179 files, and 473 smoke tests passed**. Required CI succeeded. The previously released `claude-review` failure remains the only red check. [Reviewed evidence](https://github.com/tanntran2000/Build-Settlement/tree/3dabeb13c2335af6001c8481d7de69764ca3a94b/docs/verification/dependabot-pr122) · [Required CI](https://github.com/tanntran2000/Build-Settlement/actions/runs/47545018362)
+
+[Round-3 verdict file](C:/Users/Admin/.t3/local-drafts/dependabot-pr122/astra-review/astra-round3.md)  
+**SHA-256** `a3ac3b5d117134651748c39b23c1a9f6c88457827e08fd1e7f3682fd0915e461`
