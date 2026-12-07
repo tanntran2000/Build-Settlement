@@ -1379,3 +1379,21 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/r032-pr123/`](https://github.com/tanntran2000/Build-Settlement/tree/4403969ea7a4737bfc492cd1ee3660d8e84e259f/docs/verification/r032-pr123) on branch `docs/r032`, at `4403969` (67 files, SHA-256 66/66 re-checked from git archive, path sets equal). WP `8cbf8fd`; dry run `docs/verification/r032-dryrun/`.
 - **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "Dependabot trước rồi tới R-032"; "b đi"; "B"; "Duyệt G1"; "Duyệt chạy lại"; "Duyệt test lại"; "Duyệt sửa manifest".
 - **Disclosed.** UI only, 2 files, +42/−1; no core, simulation, save format, ruleset or copy change. Astra P3 notes: the failed-`NEXT_WEEK` fallback and the pending-crisis-card case are checked by source reading only (no direct test); opening the Information window in the report phase adds one session copy and one projected `NEXT_WEEK` (latency on a large save not measured). Risk register updated on `docs/playtest-risk-register`.
+
+## Dependabot PR #121 (GitHub Actions group) — G6 (2026-12-07 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `1bfab41`. The workflows now use `actions/checkout`, `actions/setup-node` and `actions/upload-artifact` v7 (from v4); the main run resolved all three v7 actions by SHA, ran Node 24 and uploaded the `git-evidence` artifact with v7. This was the last maintenance item before P7-C.
+
+- **Merge.** PR #121 (`ci(deps): bump the github-actions group across 1 directory with 3 updates`, author Dependabot) was merged under G5 at 2026-12-07T03:33:55Z (GitHub account `tanntran2000`).
+  - Merge commit: `1bfab4188f90bc538bab8fab77e1cf8af8d6731e` (parents `0917508`, `d9ad0c7`).
+  - Accepted head: `d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3`. Base: `0917508` (R-032 #123 merged).
+- **Trees.** The merge tree `407e970690bf5da9f22638570ec9497795114f9f` is identical to the accepted head tree `407e970690bf5da9f22638570ec9497795114f9f`. Claude checked this locally.
+- **Main CI.** Quality Gate run [47743249998](https://github.com/tanntran2000/Build-Settlement/actions/runs/47743249998), job 146379115256 (push, at the merge SHA), SUCCESS at 2026-12-07T03:53:00Z: checkout, setup-node and upload-artifact v7 downloaded by SHA; npm audit pass (attempt 1/3); 3,720/3,720 unit tests (180 files); 473/473 Chromium smoke (17.1 min).
+- **Pre-merge, at `d9ad0c7`:**
+  - Scope (DEPS-03 D5): exactly six `uses:` lines in three workflow files changed; triggers and runners unchanged.
+  - Claude Tester (per-command UTC times): gates 1–7 exit 0 (154 architecture, 3,720 unit), full `CI=1` smoke 473/473 (56.8 min); first download 193,700 → 193,696 B gzip (budget < 200,000 B); 0 host power events.
+  - PR CI: quality-gate run 47695646377 pass. `claude-review` run 47695646397 reported pass but skipped itself (a PR that edits a workflow file cannot run the review action).
+  - Astra 6.2 high: round 1 PASS, no P1, one P2 on README wording (fixed), two P3 notes (thread `mcp:f85c82ee`).
+- **Evidence.** [`docs/verification/dependabot-pr121/`](https://github.com/tanntran2000/Build-Settlement/tree/31ecff9464c306004899649f0469e62164f59d54/docs/verification/dependabot-pr121) on branch `docs/dependabot-pr121`, at `31ecff9` (23 files, SHA-256 22/22 re-checked from git archive). Rule: DEPS-03 WP `1bc55d6` (D2, D5).
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "b đi"; "Duyệt G1"; "Ghi nhận, đi tiếp"; "Duyệt #121".
+- **Disclosed.** CI only, 3 files, +6/−6; no app, test, save or ruleset change. To check on the next human PR (Astra P3): `claude-review` actually runs a review with checkout v7. The `playwright-failure` upload runs only when the smoke fails, so v7 is not yet exercised there. The bot-actor refusal of `claude-review` on Dependabot PRs (#122 HOLD 1) stays a separate owner decision.
