@@ -10,7 +10,8 @@ Read by Claude on 2026-12-07 from the GitHub releases of `actions/checkout`, `ac
 | setup-node v5 | Node 24; automatic caching when `package.json` has `packageManager` | No `packageManager` field; `ci.yml` sets `cache: "npm"` explicitly | None (cache restored in the PR run) |
 | setup-node v6 | Automatic caching limited to npm | npm | None |
 | setup-node v7 | ESM; cache key outputs; no dummy `NODE_AUTH_TOKEN` export | No npm publish or registry auth | None |
-| upload-artifact v5/v6 | Node 24; runner ≥ 2.327.1 | Hosted runner | None |
+| upload-artifact v5 | Supports Node 24 but still defaults to Node 20 | Hosted runner | None |
+| upload-artifact v6 | Node 24 becomes the action runtime; runner ≥ 2.327.1 | Hosted runner | None |
 | upload-artifact v7 | ESM; optional `archive: false` for single files (default unchanged: zipped) | `git-evidence` (always) and `playwright-failure` (on smoke failure) with `name`/`path`/`retention-days` | None; the PR run uploaded `git-evidence` (450 bytes) with v7 |
 
-Proof in the PR run at the head: `ci-run-47695646377-excerpt.txt` (action SHAs resolved for v7, Node v24.22.3, audit pass, 3,720 unit, 473 smoke, artifact upload, no warning or error lines). Not exercised at the head: the `playwright-failure` upload, which runs only when the smoke fails; it uses the same inputs as `git-evidence`.
+Proof in the PR run at the head: `ci-run-47695646377-excerpt.txt` (action SHAs resolved for v7, Node v24.22.3, audit pass, 3,720 unit, 473 smoke, artifact upload, zero GitHub Actions warning/error annotations; the raw log keeps ordinary npm, Vite and git warnings, as on main). Not exercised at the head: the `playwright-failure` upload, which runs only when the smoke fails; it uses the same inputs as `git-evidence`.

@@ -26,11 +26,18 @@ Every changed line is an action `uses:` line (`claude-tester/scope-check-d9ad0c7
 | `CI=1 npm run test:smoke` | 00:54:04Z → 01:51:12Z | exit 0, 473/473, 56.8 min |
 | Bundle comparison, main `0917508` vs head (`compare-bundles.mjs`) | 01:51:12Z → 01:51:59Z | first download 193,700 → 193,696 B gzip (−4), budget < 200,000 B: pass. All 16 JS + CSS: 218,995 → 218,992 B (−3). The workflows are not in the bundle; the few bytes come from the build's embedded commit id. |
 | Host sleep check | 00:50:03Z → 01:51:59Z | 0 Kernel-Power / Power-Troubleshooter events |
-| Required CI `quality-gate` | GitHub | **pass**, run 47695646377: v7 actions resolved by SHA, Node v24.22.3, audit pass 1/3, 3,720 unit, 473 smoke (16.0 min), `git-evidence` artifact uploaded with v7 (450 bytes); no warning or error lines (`ci-run-47695646377-excerpt.txt`) |
+| Required CI `quality-gate` | GitHub | **pass**, run 47695646377: v7 actions resolved by SHA, Node v24.22.3, audit pass 1/3, 3,720 unit, 473 smoke (16.0 min), `git-evidence` artifact uploaded with v7 (450 bytes); zero GitHub Actions warning/error annotations and no Node 20 deprecation warning (`ci-run-47695646377-excerpt.txt`). The raw log does carry ordinary tool warnings, as on main: npm's allow-scripts notice for esbuild's postinstall, Vite's notice about chunks over 500 kB (uncompressed; the gzip first-download budget passed) and git's initial-branch hint (Astra round 1 P2) |
 | `claude-review` (not required) | GitHub | "pass", run 47695646397, but the action **skipped itself**: a PR that edits a workflow file cannot run the code-review action ("Workflow validation failed. The workflow file must exist and have identical content to the version on the repository's default branch"). So no automated Claude review ran on this PR (`claude-review-run-47695646397.txt`). |
-| Independent review | Astra | see `review/` |
+| Independent review | Astra | round 1 **PASS** (thread `mcp:f85c82ee-d97a-4484-9f27-a4a3cd61778f`, `review/astra-round1.md`, SHA-256 `6d84beb04f8216a04bad6859a93d7e581a3637cdc561874419d1deebd97ec14a`): no P1; one P2 on this README's CI-warning wording, corrected above; two P3 notes below |
 
 The smoke took 56.8 min here against about 40 min on earlier runs; the machine was quiet at the start and no test failed or retried.
+
+## Astra round 1: PASS
+Astra 6.2 high (thread `mcp:f85c82ee-d97a-4484-9f27-a4a3cd61778f`, head `d9ad0c7`, evidence `9a09870`): scope is exactly six `uses:` lines; release records of checkout v5–v7.0.1, setup-node v5–v7.2.0 and upload-artifact v5–v7.0.2 fit Haven's use (CI runner 2.338.2 ≥ 2.327.1); CI and Tester numbers match; 19/19 hashes; owner quotes intact. Findings, each handled in this commit:
+- **P2:** "no warning or error lines" was too strong for the raw CI log (ordinary npm/Vite/git warnings). Reworded in the results table and in `claude-tester/actions-release-notes-summary.md`.
+- **P3:** upload-artifact v5 supported Node 24 but still defaulted to Node 20; v6 made Node 24 the runtime. Split in the release summary.
+- **P3:** `claude-review` produced no review on this PR (see below).
+- Also noted by Astra: the committed scope-check file is timestamped 01:54:21Z, after the Tester run. It re-checks scope; Claude's first scope read, before asking the owner for the go, has no timestamp.
 
 ## Notes for the owner
 - After the merge, `claude-review` runs with checkout v7 on the next human PR; the bot-actor refusal on Dependabot PRs (#122 HOLD 1) is unchanged and still a separate decision.
@@ -38,6 +45,6 @@ The smoke took 56.8 min here against about 40 min on earlier runs; the machine w
 
 ## Layout
 - `claude-tester/` — Tester script `tester-run.sh`, gate runner `run-gates-ci-utc.sh`, quiet sampler `quiet-sample.ps1`, bundle script `compare-bundles.mjs` (SHA-256 `d9e7ed34ad55cdd00a860694784f88936e41b7bb1ec70a44319ff01145950f0e`), setup log, quiet record, gate 1–7 + smoke log, bundle comparison (log + JSON), sleep check, scope check, PR checks, CI and `claude-review` log excerpts, release-notes summary.
-- `review/` — Astra brief, verdict and thread export.
+- `review/` — Astra round 1 brief, verdict `astra-round1.md` and thread export `astra-round1-thread.txt`.
 - `owner-approval-record.md`, `owner-decision.md`, `LOCAL-ONLY-ARTIFACTS.txt`.
 - `SHA256SUMS.txt` — every file in this folder except itself.
