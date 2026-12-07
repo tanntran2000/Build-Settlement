@@ -5,7 +5,7 @@
 - **Base:** `main` `1bfab4188f90bc538bab8fab77e1cf8af8d6731e` (Dependabot #121 merge), brought in by the merge commit `43ce2a0` (owner: "Duyệt test lại #124").
 - **Round 1 head:** `8e36b6dcedb519025c2816f64aed190ef1488c50` (base `0917508`); its results stay below and in the `*-8e36b6d.txt` files.
 - **Approval:** owner decisions, verbatim, in `owner-approval-record.md`. No Builder: Claude wrote the change.
-- **Tester:** Claude (Orchestrator/Tester), 2026-12-07 UTC. **Reviewer:** Astra 6.2 high priority: round 1 FAIL (`review/`, HOLD 2), round 2 pending.
+- **Tester:** Claude (Orchestrator/Tester), 2026-12-07 UTC. **Reviewer:** Astra 6.2 high priority: round 1 FAIL (HOLD 2), round 2 **PASS** at `33b7fb3` (`review/`).
 
 ## What the PR changes
 - **Roadmap:** a new top section "Current roadmap (2026-12-07)" (text at the tested head: `content-check/new-section-33b7fb3.md`; round 1 text: `content-check/new-section.md`). Older sections stay as history: one heading renamed from "Current release" to "Historical release", and the names of other games removed from two lines of the old Stage 2 list.
@@ -44,6 +44,12 @@ Gates run by `claude-tester/tester-run-r2.sh` with `claude-tester/run-gates-1to7
 | Required CI `quality-gate` | GitHub | pass, run 47726623520: smoke 473/473 (`ci-run-47726623520-excerpt.txt`) |
 | Independent review | Astra | round 1 **FAIL** (thread `mcp:9b4e60b8-3f83-49dc-98e7-e456bb86a1d3`, `review/astra-round1.md`, SHA-256 `295bfa4d3b8c99a9e513e4e73f99d4e05152b92dd5bf025b159802388ff29ff1`): P1 #121 still "in progress" after it merged; P2 P7-G's Expedition prerequisite missing; P3 CI timing range |
 
+## Astra round 2: PASS
+Astra 6.2 high (thread `mcp:b3942002-2018-4ba9-8a81-c0c3292f211f`, head `33b7fb3`, evidence `abb3090`, `review/astra-round2.md`, SHA-256 `d68f94270fddbf887d0f8d20bf91e499171593bb0984deff0eba9d74e27eb96e`): round 1 P1–P3 closed; no P1 or P2. Checked: fix diff is exactly HOLD-2 fixes 1–3; update merge has main’s patch-id; tracker blob unchanged; gates 1–7 and §6 N/A at this head (CI 473/473); 31/31 hashes; UTF-8; no other-game names; five owner quotes in body and record.
+- **P3 (note, not a change to this PR):** the tracker is imported from `1430a0a` (through #123), so its #122 entry still says #121 was waiting for the owner. #121’s G6 was recorded after this head, on the handoff branch at `d461332`; it goes into the next tracker update on main.
+
+This section and the `review/astra-round2*` files were added after the round 2 review; the tested head and all other files are unchanged.
+
 ## HOLD 1 and its release
 The round 1 local full smoke had 2 timeouts (`character-life-boundary.spec.ts:282`, 240 s limit; `character-life-navigation.spec.ts:225`, 60 s limit). The PR changes no code; the same tests pass in CI. Owner, verbatim: "B: ghi N/A theo §6". The failed run stays here; risk R-034 (thin local margin of the 60 s test) is on branch `docs/playtest-risk-register` (`8abbe47`). `HOLD-1.md` (CI range corrected to 20.8–28.0 s in round 2, Astra P3).
 
@@ -53,6 +59,6 @@ Astra round 1 FAIL, findings P1–P3. Owner, verbatim: "Duyệt sửa cả 4". F
 ## Layout
 - `claude-tester/` — round 2: `tester-run-r2.sh`, `run-gates-1to7-utc.sh`, setup and gate logs, smoke N/A record, PR checks, CI excerpt (`*-33b7fb3.txt`, `ci-run-47744108202-excerpt.txt`). Round 1: `tester-run.sh`, `run-gates-ci-utc.sh`, `quiet-sample.ps1` and the `*-8e36b6d.txt` files, `smoke-na-reason.txt`, `ci-run-47726623520-excerpt.txt`.
 - `content-check/` — round 1 and round 2 checks, the round 2 script `content-check-r2.sh`, the new section at each head.
-- `review/` — Astra round 1 brief, verdict and thread export.
+- `review/` — Astra round 1 and round 2 briefs, verdicts and thread exports.
 - `HOLD-1.md`, `HOLD-2.md`, `owner-approval-record.md`, `LOCAL-ONLY-ARTIFACTS.txt`.
 - `SHA256SUMS.txt` — every file in this folder except itself.
