@@ -9,9 +9,9 @@ function newGame() {
   return made.value;
 }
 
-it('starts v15 with two empty rooms and eight weeks of grace', () => {
+it('starts v16 with two empty rooms and eight weeks of grace', () => {
   const state = newGame();
-  expect(state.city.society!.rulesetId).toBe('tile-society-15');
+  expect(state.city.society!.rulesetId).toBe('tile-society-16');
   expect(state.city.society!.mansion).toEqual({
     rooms: [
       { id: 'room-1', typeId: 'master-suite', level: 1, furniture: [] },
@@ -24,7 +24,7 @@ it('starts v15 with two empty rooms and eight weeks of grace', () => {
 
 function bedroom() {
   const state = withNpcs(newGame(), NPC_TEST_KEYS);
-  expect(state.city.society!.rulesetId).toBe('tile-society-15');
+  expect(state.city.society!.rulesetId).toBe('tile-society-16');
   const room: core.MansionRoom = { id: 'room-3', typeId: 'bedroom', level: 1, furniture: ['single-bed', 'single-bed', 'single-bed', 'bookshelf', 'armchair'] };
   state.city.society!.mansion.rooms.push(room);
   state.city.society!.mansion.nextRoomSeq = 4;
@@ -46,7 +46,7 @@ it('keeps bed capacity independent of furnishing slots and round-trips exact byt
   expect(serializeCharacterLifeSave(load.state)).toEqual(save);
 });
 
-it.each(['hall-with-room', 'estate-without-room', 'unknown-room', 'too-many-residents', 'too-many-beds', 'too-many-furnishings', 'two-wives', 'needs-out-of-range'])('rejects %s in v15', problem => {
+it.each(['hall-with-room', 'estate-without-room', 'unknown-room', 'too-many-residents', 'too-many-beds', 'too-many-furnishings', 'two-wives', 'needs-out-of-range'])('rejects %s in v16', problem => {
   const { state, room } = bedroom();
   const household = state.npcs[0].household;
   if (problem === 'hall-with-room') household.home = 'estate-2';
@@ -62,7 +62,7 @@ it.each(['hall-with-room', 'estate-without-room', 'unknown-room', 'too-many-resi
 
 it('rejects five Concubines in a valid Maids’ Quarters placement', () => {
   const state = newGame();
-  expect(state.city.society!.rulesetId).toBe('tile-society-15');
+  expect(state.city.society!.rulesetId).toBe('tile-society-16');
   const history = Array.from({ length: 5 }, (_, i) => ({ week: i + 1, source: 'guild' as const, slot: 0 as const }));
   state.city.world.week = 9;
   const populated = withNpcs(state, history);

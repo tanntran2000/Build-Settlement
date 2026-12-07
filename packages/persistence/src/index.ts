@@ -7,3 +7,4 @@ export * from './game-store.js';
 export * from './session-records.js';
 export * from './memory-store.js';
 export * from './upgrade-v14.js';
+export * from './upgrade-v15.js';

@@ -13,7 +13,7 @@ export interface NpcHousehold {
   obedience: number;
   contract: { weeksLeft: number; wageMilli: number; unpaidWeeks: number; stressHits: number } | null;
   will: { preference: { id: string; strength: number }; flaw: { id: string; strength: number } };
-  notice: 'renewal' | 'lifelong' | null;
+  notice: 'renewal' | 'lifelong' | 'request' | null;
   lifelongAskWeek: number | null;
   source: AcquisitionSource;
   boughtWeek: number;
@@ -49,10 +49,12 @@ function validHousehold(raw: unknown, historical: boolean): boolean {
         !stat(raw.obedience) || !positive(raw.boughtWeek) || !hasWeeklyKeys(raw.will, ['preference', 'flaw']) ||
         !axis(raw.will.preference, NPC_GENERATOR_CATALOG.preferences) || !axis(raw.will.flaw, NPC_GENERATOR_CATALOG.flaws)) return false;
     if (raw.source !== 'guild' && raw.source !== 'auction-house' && raw.source !== 'slave-market') return false;
-    if (raw.source !== 'guild') return raw.status === 'slave' && raw.contract === null && raw.notice === null && raw.lifelongAskWeek === null;
+    const noContractNotice = raw.notice === null || !historical && raw.notice === 'request';
+    if (raw.source !== 'guild') return raw.status === 'slave' && raw.contract === null && noContractNotice && raw.lifelongAskWeek === null;
     if (raw.lifelongAskWeek !== null && !positive(raw.lifelongAskWeek)) return false;
-    if (raw.status === 'lifelong') return raw.contract === null && raw.notice === null;
-    if (raw.status !== 'servant' || (raw.notice !== null && raw.notice !== 'renewal' && raw.notice !== 'lifelong')) return false;
+    if (raw.status === 'lifelong') return raw.contract === null && noContractNotice;
+    if (raw.status !== 'servant' || (raw.notice !== null && raw.notice !== 'renewal' && raw.notice !== 'lifelong' &&
+        (historical || raw.notice !== 'request'))) return false;
     const contract = raw.contract;
     return hasWeeklyKeys(contract, ['weeksLeft', 'wageMilli', 'unpaidWeeks', 'stressHits']) && count(contract.weeksLeft) &&
       positive(contract.wageMilli) && count(contract.unpaidWeeks) && count(contract.stressHits);

@@ -3,6 +3,7 @@ import { createNamedCharacter,type Occupation } from '../domain/character.js';
 import { readDenseArray } from '../world/arrays.js';
 import { createNpcWorldSession } from '../world/npc.js';
 import { createPlayerNeeds } from '../mansion/rules.js';
+import { createPlayerActionLog } from '../interaction/rules.js';
 import {
 BUILDS,
 EYE_COLORS,FACE_FEATURES,FACE_SHAPES,HAIR_COLORS,HAIR_LENGTHS,HAIR_STYLES,HAIR_TEXTURES,
@@ -121,7 +122,7 @@ export function createPlayerCharacter(draft: PlayerDraft, startWeek = 1): { succ
       ...(m && { measurements: { chestCm: Number(m.chestCm), waistCm: Number(m.waistCm), hipsCm: Number(m.hipsCm), disclosure: 'known' as const } }),
       outfit: a.outfit },
     ...(draft.intimateHistory && { private: { intimateHistory: { value: draft.intimateHistory, disclosure: 'known' as const } } }),
-  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek) };
+  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek), actions: createPlayerActionLog(startWeek) };
   return isPlayerCharacter(value) ? { success: true, value } : invalid('The player character could not be created.');
 }
 

@@ -1,4 +1,6 @@
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
+import { isNpcInteraction } from '../interaction/invariants.js';
+import type { NpcInteraction } from '../interaction/types.js';
 import { isMansionState } from '../mansion/invariants.js';
 import type { NamedCharacter } from '../domain/character.js';
 import { REQUIRED_EMOTIONS,REQUIRED_NEEDS,REQUIRED_RELATIONSHIP,REQUIRED_SKILLS } from '../domain/gamestate.js';
@@ -16,7 +18,7 @@ import type { DifficultyId } from '../trial/difficulty.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction }
 export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
@@ -62,7 +64,9 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
     const slots = managerSlotTileIds(city), traitIds = WORLD_TRAITS.map(t => t.id), ids = new Set<string>(), posts = new Set<string>();
     const names = new Set<string>(), residents = new Map<string, number>();
     for (const npc of list) {
-      if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household']) || !isNpcLife(npc.life)) return false;
+      const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction']) || !isNpcLife(npc.life) ||
+          !historical && !isNpcInteraction(npc.interaction)) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
       if (!validateHousehold(household)) return false;

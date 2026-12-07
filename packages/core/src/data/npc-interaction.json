@@ -1,0 +1,33 @@
+{
+  "marker": "TRIAL", "actionPointsPerWeek": 5, "actionPointsMax": 12,
+  "actions": {
+    "talk": { "familiarity": 3, "trust": 2 },
+    "gift": { "affectionByRarity": { "common": 2, "rare": 4, "epic": 6, "legendary": 8 } },
+    "date": { "affection": 5, "stress": -10, "mind": -1, "hobbyMatch": { "tavern": "music" }, "hobbyMultiplier": 2 },
+    "intimacy": { "lust": 2, "sexExp": [5, 10], "playerArousal": -25, "mindByPart": { "hand": 0, "mouth": 0, "breast": 0, "vagina": 1, "ass": 2 } },
+    "praise": { "respect": 3, "mind": -2 }, "discipline": { "fear": 5, "resentment": 4, "obedience": 3, "mind": 2 },
+    "orderRest": { "stress": -15 }
+  },
+  "consent": {
+    "base": 0, "clamp": [5, 95], "status": { "slave": 0, "servant": 5, "lifelong": 10 },
+    "action": { "date": 0, "intimacy": -15 }, "bands": { "likely": 70, "uncertain": 40 }, "acceptRefusalTrust": 2
+  },
+  "force": {
+    "base": 10, "clamp": [5, 90], "success": { "fear": 5, "resentment": 8, "trust": -5, "mind": 5, "servantAffection": -5 },
+    "failure": { "resentment": 12, "trust": -8, "obedience": -5 }, "renewalRefusedAt": 2
+  },
+  "requests": { "arousalMin": 80, "affectionMin": 40, "perWeek": 3, "refuseAffection": -3, "expireAffection": -3 },
+  "jealousy": { "affectionMin": 60, "perAction": 2, "weeklyCap": 10, "decay": 5 },
+  "traits": {
+    "privacy": { "mansionIntimacy": 10, "hallIntimacy": -10, "tavernDate": -10 },
+    "tenderness": { "kindMultiplier": 1.5, "resentmentMultiplier": 2 }, "novelty": { "repeatPenalty": -10 },
+    "roleplay": { "dateMultiplier": 1.5 }, "jealous": { "gainMultiplier": 2 },
+    "lazy": { "restMultiplier": 1.5, "workStressMultiplier": 1.5 }, "greedy": { "giftMultiplier": 2, "talkMultiplier": 0.5 },
+    "impatient": { "requestMultiplier": 2 }, "proud": { "praiseMultiplier": 1.5, "disciplineResentmentMultiplier": 2 }
+  },
+  "history": {
+    "talk": "You talked with her.", "gift": "You gave her a gift.", "date": "You spent time together at the Tavern.",
+    "intimacy": "You shared a private moment.", "praise": "You praised her.",
+    "discipline": "You disciplined her.", "orderRest": "You ordered her to rest."
+  }
+}

@@ -12,7 +12,9 @@ import {
     OUTFITS, PLACES, PLAYER_PROFESSIONS, REGIONS, SKIN_TONES, UPBRINGINGS,
 } from '../character/catalog.js';
 import type { CharacterAppearance } from '../character/types.js';
+import type { NpcInteractionCatalog } from '../interaction/types.js';
 import type { Occupation } from '../domain/character.js';
+import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import { WORLD_TRAITS } from '../world/npc-content.js';
 import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
@@ -316,7 +318,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-15";
+    readonly rulesetId: "tile-society-16";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -691,7 +693,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-15"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-16"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -1251,4 +1253,77 @@ export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
         conditionFactor: literal(1), sellShare: probability,
     })(root.price, `${npcGeneratorFile}#price`, '');
     return root as unknown as NpcGeneratorCatalog;
+}
+
+// Interaction data uses a file#path diagnostic, including the root with no path.
+type InteractionRule = (value: unknown, path: string) => void;
+type InteractionSchema = InteractionRule | { [key: string]: InteractionSchema };
+const interactionBad = (path: string, rule: string): never => {
+    const error = new CatalogError('npc-interaction.json#', path, rule);
+    error.message = `npc-interaction.json#${path}: ${rule}`;
+    throw error;
+};
+const interactionNonnegative: InteractionRule = (value, path) => {
+    if (!Number.isSafeInteger(value) || (value as number) < 0) interactionBad(path, 'expected integer >= 0');
+};
+const interactionPositive: InteractionRule = (value, path) => {
+    if (!Number.isSafeInteger(value) || (value as number) <= 0) interactionBad(path, 'expected integer > 0');
+};
+const interactionNonpositive: InteractionRule = (value, path) => {
+    if (!Number.isSafeInteger(value) || (value as number) > 0) interactionBad(path, 'expected integer <= 0');
+};
+const interactionMultiplier: InteractionRule = (value, path) => {
+    if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) interactionBad(path, 'expected finite number >= 0');
+};
+const interactionLiteral = (expected: string): InteractionRule => (value, path) => {
+    if (value !== expected) interactionBad(path, `expected ${expected}`);
+};
+const interactionText: InteractionRule = (value, path) => {
+    if (typeof value !== 'string' || !value.length || value.length > 64 || value.trim() !== value)
+        interactionBad(path, 'expected nonempty trimmed text of at most 64 characters');
+};
+const interactionBounds = (percent: boolean): InteractionRule => (value, path) => {
+    const entries = readDenseArray(value);
+    if (!entries || entries.length !== 2 || entries.some(n => !Number.isSafeInteger(n) || (n as number) < 0 || percent && (n as number) > 100) ||
+        (entries[0] as number) >= (entries[1] as number))
+        interactionBad(path, percent ? 'expected ascending integer bounds in [0, 100]' : 'expected ascending nonnegative integer bounds');
+};
+function checkInteractionData(value: unknown, schema: InteractionSchema, path = ''): void {
+    if (typeof schema === 'function') return schema(value, path);
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return interactionBad(path, 'expected data object');
+    if (!hasWeeklyKeys(value, Object.keys(value))) return interactionBad(path, 'expected plain data fields');
+    for (const key of Object.keys(schema)) if (!Object.hasOwn(value, key)) interactionBad(path, `missing key ${key}`);
+    for (const key of Object.keys(value)) if (!Object.hasOwn(schema, key)) interactionBad(path, `unexpected key ${key}`);
+    for (const [key, nested] of Object.entries(schema)) checkInteractionData(value[key], nested, path ? `${path}.${key}` : key);
+}
+export function validateNpcInteraction(value: unknown): NpcInteractionCatalog {
+    const n = interactionNonnegative, p = interactionPositive, loss = interactionNonpositive, m = interactionMultiplier;
+    checkInteractionData(value, {
+        marker: interactionLiteral('TRIAL'), actionPointsPerWeek: p, actionPointsMax: n,
+        actions: {
+            talk: { familiarity: n, trust: n }, gift: { affectionByRarity: { common: n, rare: n, epic: n, legendary: n } },
+            date: { affection: n, stress: loss, mind: loss, hobbyMatch: { tavern: interactionLiteral('music') }, hobbyMultiplier: m },
+            intimacy: { lust: n, sexExp: interactionBounds(false), playerArousal: loss, mindByPart: { hand: n, mouth: n, breast: n, vagina: n, ass: n } },
+            praise: { respect: n, mind: loss }, discipline: { fear: n, resentment: n, obedience: n, mind: n }, orderRest: { stress: loss },
+        },
+        consent: { base: n, clamp: interactionBounds(true), status: { slave: n, servant: n, lifelong: n }, action: { date: n, intimacy: loss },
+            bands: { likely: n, uncertain: n }, acceptRefusalTrust: n },
+        force: { base: n, clamp: interactionBounds(true), success: { fear: n, resentment: n, trust: loss, mind: n, servantAffection: loss },
+            failure: { resentment: n, trust: loss, obedience: loss }, renewalRefusedAt: p },
+        requests: { arousalMin: n, affectionMin: n, perWeek: p, refuseAffection: loss, expireAffection: loss },
+        jealousy: { affectionMin: n, perAction: n, weeklyCap: n, decay: n },
+        traits: {
+            privacy: { mansionIntimacy: n, hallIntimacy: loss, tavernDate: loss }, tenderness: { kindMultiplier: m, resentmentMultiplier: m },
+            novelty: { repeatPenalty: loss }, roleplay: { dateMultiplier: m }, jealous: { gainMultiplier: m },
+            lazy: { restMultiplier: m, workStressMultiplier: m }, greedy: { giftMultiplier: m, talkMultiplier: m },
+            impatient: { requestMultiplier: m }, proud: { praiseMultiplier: m, disciplineResentmentMultiplier: m },
+        },
+        history: { talk: interactionText, gift: interactionText, date: interactionText, intimacy: interactionText,
+            praise: interactionText, discipline: interactionText, orderRest: interactionText },
+    });
+    const data = value as NpcInteractionCatalog;
+    if (data.actionPointsMax < data.actionPointsPerWeek) interactionBad('actionPointsMax', 'expected integer >= actionPointsPerWeek');
+    const { uncertain, likely } = data.consent.bands;
+    if (uncertain >= likely || likely > 100) interactionBad('consent.bands', 'expected uncertain < likely in [0, 100]');
+    return data;
 }
