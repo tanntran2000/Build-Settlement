@@ -1,0 +1,11 @@
+Local full smoke for ROADMAP-01 PR #124 round 2 at 33b7fb3cf022a25b7ebb0a60a6c2b294682eed90: recorded as N/A under AGENTS.md §6.
+Written by Claude 2026-12-07T04:07:10Z.
+
+Owner (Tân), verbatim: "B: ghi N/A theo §6" (HOLD 1); round 2 fixes approved with "Duyệt sửa cả 4" (HOLD 2).
+
+Why §6 allows it here:
+- Docs-only PR: `git diff --stat origin/main...33b7fb3` (merge base 1bfab41) changes only docs/INTERNAL_PROGRESS_TRACKER.md and docs/MASTER_ROADMAP.md (no file outside docs/, only *.md). See content-check/content-check-33b7fb3.txt §1.
+- The required CI at the same head ran the full smoke: quality-gate run 47744108202, 473 passed (22.3m), conclusion success (ci-run-47744108202-excerpt.txt).
+
+Gates 1-7 are not N/A: all seven ran locally at this head with exit 0 (gates-33b7fb3.txt).
+Round 1's failed local smoke and its diagnosis stay in this folder (gates-smoke-8e36b6d.txt, diag-rerun-2-tests-8e36b6d.txt, HOLD-1.md).

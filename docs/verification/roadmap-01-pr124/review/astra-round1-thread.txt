@@ -1,0 +1,11 @@
+Thread mcp:9b4e60b8-3f83-49dc-98e7-e456bb86a1d3
+**VERDICT: FAIL** at `8e36b6d`. [Round 1 review](C:/Users/Admin/.t3/local-drafts/roadmap-01-pr124/astra-review/astra-round1.md)  
+**SHA-256** `295bfa4d3b8c99a9e513e4e73f99d4e05152b92dd5bf025b159802388ff29ff1`
+
+- **P1 — Merge blocked.** The roadmap and PR body still describe #121 as open. It merged on December 7 at 03:33:55 UTC. GitHub now reports #124 as `BEHIND`, and `main` requires the branch to be up to date. The maintenance status and §6 evidence need refreshing at the resulting head. [PR #121](https://github.com/tanntran2000/Build-Settlement/pull/121) · [PR #124](https://github.com/tanntran2000/Build-Settlement/pull/124)
+- **P2 — Missing prerequisite.** The approved P7 split lists Expedition as a dependency of P7-G. The roadmap puts Expedition in the unordered queue without identifying that dependency. [Approved P7 split, §9](https://github.com/tanntran2000/Build-Settlement/blob/881402f74f46432d5075c089390fc30cde816ef5/docs/superpowers/specs/2026-11-17-p7-npc-direction.md#L203-L214)
+- **P3 — Timing correction.** HOLD-1 gives 27.8 s as the upper observed CI duration for the navigation test. The #123 log records 28.0 s. [CI run for #123](https://github.com/tanntran2000/Build-Settlement/actions/runs/47609298402)
+
+At the reviewed head, all **17/17 evidence hashes matched**, the tracker comparison confirmed the pointer and three fixes, and gates 1–7 recorded exit 0. The local smoke N/A meets §6. The two local timeouts are documented, and required CI passed **473/473** smoke tests at that exact head. [Evidence folder](https://github.com/tanntran2000/Build-Settlement/tree/12dec929fd543a55f72c10e3f48f7a390aa6ccc5/docs/verification/roadmap-01-pr124) · [CI run for #124](https://github.com/tanntran2000/Build-Settlement/actions/runs/47726623520)
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/124, head 8e36b6dcedb519025c2816f64aed190ef1488c50, checks passed, independent review FAIL.

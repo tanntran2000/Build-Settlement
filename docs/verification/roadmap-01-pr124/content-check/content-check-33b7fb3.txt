@@ -1,0 +1,96 @@
+Content check of PR #124 at 33b7fb3cf022a25b7ebb0a60a6c2b294682eed90 (read-only), Claude 2026-12-07T03:43:57Z
+
+0) Commits since round 1 (8e36b6dcedb519025c2816f64aed190ef1488c50)
+33b7fb3cf022a25b7ebb0a60a6c2b294682eed90 43ce2a03abcac4e9117a173aff9e8a8e9f192bdd docs: roadmap fixes from Astra round 1 (HOLD 2)
+43ce2a03abcac4e9117a173aff9e8a8e9f192bdd 8e36b6dcedb519025c2816f64aed190ef1488c50 1bfab4188f90bc538bab8fab77e1cf8af8d6731e Merge branch 'main' into docs/roadmap-2026-12
+1bfab4188f90bc538bab8fab77e1cf8af8d6731e 091750849c986650548a43d12299bedd58baaae5 d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3 Merge pull request #121 from tanntran2000/dependabot/github_actions/github-actions-c923ae5b31
+d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3 091750849c986650548a43d12299bedd58baaae5 ci(deps): bump the github-actions group across 1 directory with 3 updates
+
+1) PR diff against main at the new head (merge base 1bfab4188f90bc538bab8fab77e1cf8af8d6731e)
+$ git diff --stat origin/main...33b7fb3cf022a25b7ebb0a60a6c2b294682eed90
+ docs/INTERNAL_PROGRESS_TRACKER.md | 895 ++++++++++++++++++++++++++++++++++++++
+ docs/MASTER_ROADMAP.md            |  65 ++-
+ 2 files changed, 957 insertions(+), 3 deletions(-)
+
+2) Update-branch commit 43ce2a03abcac4e9117a173aff9e8a8e9f192bdd brings in only main's changes: diff of (8e36b6dcedb519025c2816f64aed190ef1488c50..43ce2a03abcac4e9117a173aff9e8a8e9f192bdd) equals diff of (merge base of round 1..main merge 1bfab41)
+patch-id 8e36b6dcedb519025c2816f64aed190ef1488c50..43ce2a03abcac4e9117a173aff9e8a8e9f192bdd = f563130d92413eda1c0bb561c9ccdd1ea0c7f521
+patch-id 0917508..1bfab41 = f563130d92413eda1c0bb561c9ccdd1ea0c7f521
+equal: yes
+ .github/workflows/ci.yml                 | 8 ++++----
+ .github/workflows/claude-code-review.yml | 2 +-
+ .github/workflows/claude.yml             | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+
+3) Round 2 fix commit: full diff 43ce2a03abcac4e9117a173aff9e8a8e9f192bdd..33b7fb3cf022a25b7ebb0a60a6c2b294682eed90
+diff --git a/docs/MASTER_ROADMAP.md b/docs/MASTER_ROADMAP.md
+index a1025c1a..6ea4431d 100644
+--- a/docs/MASTER_ROADMAP.md
++++ b/docs/MASTER_ROADMAP.md
+@@ -23,9 +23,7 @@ Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên
+ | 9 | P7-A, P7-B | NPC core and sheet; NPC acquisition (buy, hire, auction, wages, contracts) | #99–#105 | 2026-11-25 |
+ | 10 | Money M1–M3, IMPORT-ALERT-01 | Difficulty, Player purse, levy, robbery card, import alert | #106–#109 | 2026-11-28 |
+ | 11 | Mansion R1–R4 | Rooms, staff roles, Player needs, Concubine and Wife, furniture, Training Yard | #110–#113 | 2026-12-02 |
+-| 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#120, #122, #123 | 2026-12-06 |
+-
+-In progress: Dependabot #121 (GitHub Actions versions), the last maintenance item.
++| 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #121 and #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#123 | 2026-12-07 |
+ 
+ ### Next, in the approved order
+ 
+@@ -33,16 +31,16 @@ In progress: Dependabot #121 (GitHub Actions versions), the last maintenance ite
+ |---|---|---|
+ | 1 | **P7-C** NPC ↔ Player interactions | P7 split v0.2, approved 2026-11-17 |
+ | 2 | **P7-D** NPC intent engine and NPC ↔ NPC bonds | P7 split v0.2 |
+-| 3 | **P7-E** NPC ↔ city residents | P7 split v0.2 |
++| 3 | **P7-E** NPC ↔ city residents (NTR route) | P7 split v0.2 |
+ | 4 | **P7-F** NPC work slots (2–3 per building; Barracks training, volunteers) | P7 split v0.2 |
+-| 5 | **P7-G** crime chain | P7 split v0.2 |
++| 5 | **P7-G** crime chain (also needs Expedition, see the queue) | P7 split v0.2 |
+ | 6 | **P6-C** adult items (need P7 stats) | owner, 2026-11-13: P6-C after P7 |
+ 
+ ### Queued — the owner has not set the order
+ 
+ - **P1** AI playtesting that exercises content, not only End Week. The owner called it the most important problem.
+ - **ART** pass, separate from P7. With the UI/UX it makes the first playable build.
+-- **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items.
++- **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items. P7-G needs it.
+ - **P4** map: how outside-tile resources are allocated.
+ - **Handoff** (old R4): appoint a Governor, the old city becomes a Legacy city, start a new settlement.
+ - **New Game+** (left over from old R3).
+
+4) Tracker unchanged since round 1
+round 1 blob: 10cdd59075148e5c676cbf7b4f6218c60a750fa7
+round 2 blob: 10cdd59075148e5c676cbf7b4f6218c60a750fa7
+
+5) New section at the new head, written to new-section-33b7fb3.md; diff against round 1's new-section.md
+24,26c24
+< | 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#120, #122, #123 | 2026-12-06 |
+< 
+< In progress: Dependabot #121 (GitHub Actions versions), the last maintenance item.
+---
+> | 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #121 and #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#123 | 2026-12-07 |
+34c32
+< | 3 | **P7-E** NPC ↔ city residents | P7 split v0.2 |
+---
+> | 3 | **P7-E** NPC ↔ city residents (NTR route) | P7 split v0.2 |
+36c34
+< | 5 | **P7-G** crime chain | P7 split v0.2 |
+---
+> | 5 | **P7-G** crime chain (also needs Expedition, see the queue) | P7 split v0.2 |
+43c41
+< - **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items.
+---
+> - **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items. P7-G needs it.
+(diff exit 1)
+
+6) No other game names in the PR files (match count per name, names not printed)
+docs/MASTER_ROADMAP.md: 0
+docs/MASTER_ROADMAP.md: 0
+docs/MASTER_ROADMAP.md: 0
+docs/MASTER_ROADMAP.md: 0
+docs/MASTER_ROADMAP.md: 0
+docs/INTERNAL_PROGRESS_TRACKER.md: 0
+docs/INTERNAL_PROGRESS_TRACKER.md: 0
+docs/INTERNAL_PROGRESS_TRACKER.md: 0
+docs/INTERNAL_PROGRESS_TRACKER.md: 0
+docs/INTERNAL_PROGRESS_TRACKER.md: 0
