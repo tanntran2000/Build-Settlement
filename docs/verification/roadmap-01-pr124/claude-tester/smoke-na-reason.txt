@@ -1,0 +1,15 @@
+Local full smoke for ROADMAP-01 PR #124 at 8e36b6dcedb519025c2816f64aed190ef1488c50: recorded as N/A under AGENTS.md §6.
+Written by Claude 2026-12-07T03:28:33Z.
+
+Owner (Tân), verbatim: "B: ghi N/A theo §6" (HOLD 1).
+
+Why §6 allows it here:
+- Docs-only PR: `git diff --stat 0917508 8e36b6d` changes only docs/INTERNAL_PROGRESS_TRACKER.md and docs/MASTER_ROADMAP.md (no file outside docs/, only *.md).
+- The required CI at the same head ran the full smoke: quality-gate run 47726623520, 473 passed (21.9m), conclusion success (ci-run-47726623520-excerpt.txt).
+
+What was run locally and is kept, not hidden:
+- gates-smoke-8e36b6d.txt: gates 1-7 exit 0; full CI=1 smoke 471 passed, 2 failed (two test timeouts), exit 1.
+- diag-rerun-2-tests-8e36b6d.txt: the two tests alone at the same head: one passed, one timed out again.
+- HOLD-1.md: diagnosis (slow machine, power source changes, thin local timing margin of the 60 s test).
+
+Gates 1-7 are not N/A: all seven ran locally at this head with exit 0.

@@ -1,0 +1,11 @@
+Quality Gate run 47726623520 (PR #124, head 8e36b6d), log excerpt read by Claude 2026-12-07T03:28:09Z
+$ gh run view 47726623520 --json event,headSha,conclusion
+{"conclusion":"success","event":"pull_request","headSha":"8e36b6dcedb519025c2816f64aed190ef1488c50"}
+
+$ gh run view 47726623520 --log | (ANSI codes stripped) grep -E 'Audit attempt [0-9]/3:|Test Files|Tests +[0-9]+ passed|[0-9]+ (passed|failed|flaky) \(|fulfillment states match strip and report|same-session UI projection through assignment'
+quality-gate	UNKNOWN STEP	2026-12-07T01:05:06.0854498Z Audit attempt 1/3: pass (valid audit report)
+quality-gate	UNKNOWN STEP	2026-12-07T01:06:15.5962198Z  Test Files  180 passed (180)
+quality-gate	UNKNOWN STEP	2026-12-07T01:06:15.5983117Z       Tests  3720 passed (3720)
+quality-gate	UNKNOWN STEP	2026-12-07T01:08:34.7411955Z   ✓   11 [chromium] › tests/e2e/character-life-boundary.spec.ts:282:1 › same-session UI projection through assignment and full week (1.1m)
+quality-gate	UNKNOWN STEP	2026-12-07T01:14:47.6853291Z   ✓   37 [chromium] › tests/e2e/character-life-navigation.spec.ts:225:1 › fulfillment states match strip and report (27.8s)
+quality-gate	UNKNOWN STEP	2026-12-07T01:28:44.1894887Z   473 passed (21.9m)
