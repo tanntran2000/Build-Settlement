@@ -1,0 +1,10 @@
+claude-review run 47695646397 at d9ad0c7 (PR #121), excerpt read by Claude 2026-12-07T00:43:57Z
+$ gh run view 47695646397 --json event,headSha,conclusion
+{"conclusion":"success","event":"pull_request","headSha":"d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3"}
+
+$ gh run view 47695646397 --log | grep -E 'Secret source|ALLOWED_BOTS|workflow validation|Exiting'
+claude-review	UNKNOWN STEP	2026-12-06T20:07:36.6987406Z Secret source: Dependabot
+claude-review	UNKNOWN STEP	2026-12-06T20:07:42.8862924Z   ALLOWED_BOTS: 
+claude-review	UNKNOWN STEP	2026-12-06T20:07:45.0016963Z ##[warning]Skipping action due to workflow validation: Workflow validation failed. The workflow file must exist and have identical content to the version on the repository's default branch. If you're seeing this on a PR when you first add a code review workflow file to your repository, this is normal and you should ignore this error.
+claude-review	UNKNOWN STEP	2026-12-06T20:07:45.0019030Z Action skipped due to workflow validation error. This is expected when adding Claude Code workflows to new repositories or on PRs with workflow changes. If you're seeing this, your workflow will begin working once you merge your PR.
+claude-review	UNKNOWN STEP	2026-12-06T20:07:45.0022277Z Exiting due to workflow validation skip

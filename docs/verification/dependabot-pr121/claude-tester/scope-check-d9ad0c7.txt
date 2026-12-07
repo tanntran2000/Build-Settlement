@@ -1,0 +1,108 @@
+Claude scope check of Dependabot PR #121 (read-only), UTC 2026-12-07T01:54:21Z
+base 091750849c986650548a43d12299bedd58baaae5  head d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3
+rule: DEPS-03 D5 scope = only 'uses:' lines of GitHub Actions change
+
+$ git merge-base 091750849c986650548a43d12299bedd58baaae5 d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3
+091750849c986650548a43d12299bedd58baaae5
+exit 0
+
+$ git diff --stat 091750849c986650548a43d12299bedd58baaae5 d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3
+ .github/workflows/ci.yml                 | 8 ++++----
+ .github/workflows/claude-code-review.yml | 2 +-
+ .github/workflows/claude.yml             | 2 +-
+ 3 files changed, 6 insertions(+), 6 deletions(-)
+exit 0
+
+$ git diff 091750849c986650548a43d12299bedd58baaae5 d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 21eaecde..b743b2a0 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -20,12 +20,12 @@ jobs:
+ 
+     steps:
+       - name: Checkout repository
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+ 
+       - name: Setup Node.js 24
+-        uses: actions/setup-node@v4
++        uses: actions/setup-node@v7
+         with:
+           node-version: 24
+           cache: "npm"
+@@ -189,7 +189,7 @@ jobs:
+ 
+       - name: Upload Git evidence manifest (3 days)
+         if: always()
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: git-evidence
+           path: ci-evidence/manifest.json
+@@ -198,7 +198,7 @@ jobs:
+ 
+       - name: Upload Playwright failure evidence (3 days)
+         if: failure() && steps.browser-smoke.outcome == 'failure'
+-        uses: actions/upload-artifact@v4
++        uses: actions/upload-artifact@v7
+         with:
+           name: playwright-failure
+           path: test-results/
+diff --git a/.github/workflows/claude-code-review.yml b/.github/workflows/claude-code-review.yml
+index 37e66f3f..99ad4713 100644
+--- a/.github/workflows/claude-code-review.yml
++++ b/.github/workflows/claude-code-review.yml
+@@ -27,7 +27,7 @@ jobs:
+ 
+     steps:
+       - name: Checkout repository
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 1
+ 
+diff --git a/.github/workflows/claude.yml b/.github/workflows/claude.yml
+index 6b15fac7..580e80a9 100644
+--- a/.github/workflows/claude.yml
++++ b/.github/workflows/claude.yml
+@@ -26,7 +26,7 @@ jobs:
+       actions: read # Required for Claude to read CI results on PRs
+     steps:
+       - name: Checkout repository
+-        uses: actions/checkout@v4
++        uses: actions/checkout@v7
+         with:
+           fetch-depth: 1
+ 
+exit 0
+
+$ git diff -U0 091750849c986650548a43d12299bedd58baaae5 d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3 | grep -E '^[+-] ' | grep -v -E '^[+-] +uses: actions/(checkout|setup-node|upload-artifact)@v[47]$' | wc -l   (changed lines that are not an action 'uses:' line)
+0
+
+Workflow triggers and runners at head (no pull_request_target or workflow_run; checkout v7 blocks fork-PR checkout only for those two events):
+## .github/workflows/ci.yml
+3:on:
+4:  push:
+6:  pull_request:
+10:  group: ${{ github.workflow }}-${{ github.ref }}
+14:  contents: read
+19:    runs-on: ubuntu-latest
+## .github/workflows/claude-code-review.yml
+3:on:
+4:  pull_request:
+21:    runs-on: ubuntu-latest
+## .github/workflows/claude.yml
+3:on:
+4:  issue_comment:
+6:  pull_request_review_comment:
+8:  issues:
+10:  pull_request_review:
+14:  claude:
+20:    runs-on: ubuntu-latest
+
+$ git show d9ad0c7b6f9fa27e9c70d905863cb9624c7012e3:package.json | grep -c packageManager   (setup-node v5+ auto-caching keys on this field; ci.yml sets cache: "npm" explicitly)
+0
+
