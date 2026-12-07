@@ -182,4 +182,14 @@ List every test, fixture, pin and literal C1 changes (`WorldNpc` key lists, `isN
 
 ## Plan corrections
 
-None yet.
+### Correction 1 — PR C1 Step 0 (owner, 2026-12-07)
+
+Owner (Tân), verbatim dialog answer: "Duyệt cả 8 (Recommended)". Source: C1 Step 0 HOLD (`local-drafts/p7c-prC1/STEP0-HOLD.md` §0, §13, §15, §16).
+1. **Allowlist additions (C1):** `core/src/character/session.ts`, `persistence/src/character-life-save.ts`, `persistence/src/upgrade-v14.ts`, `persistence/src/index.ts`, `persistence/src/world-session-save.ts`, `ui/src/character-life-session.ts`, `ui/src/world-session.ts`, `ui/src/world-npc-session.ts`, `simulation/src/character-life-observation.ts`, `ui/src/mansion-view.ts` (the "Uses no action." text), `simulation/src/household-week.ts` and `ui/src/HouseholdNotice.svelte` (item 3 only), plus the existing tests, fixtures and pins listed in the Step 0 inventory.
+2. **Needs scale:** `recognition = 100` and `intimacy = 100` mean met.
+3. **Request notice in C1:** the state value only; `ANSWER_NOTICE` on a `request` fails `WRONG_NOTICE` ("Request notices are not available yet.") with bytes unchanged; `HouseholdNotice` shows a neutral "Request notice" / "Request responses are not available yet." Requests are created and answered in C2; the full card is C3.
+4. **History text:** `npc-interaction.json` gains a validated `history` map keyed by the seven action ids (Step 0 §12 text); that text is the `recent` line, and the Decision 9 counter keys are incremented separately.
+5. **Report:** `InteractionReport.actions[].npcId` stays `string`; Player training stays in `mansion.training`; a training-only week omits `interactions`.
+6. **Existing digests:** the four generator sample digests and the craft no-order digests stay as they are, hashed with only the new fields removed (or the ruleset id restored to 15); the new fields are asserted exactly in new tests and the path diff.
+7. **Tick budget (replaces the per-tick unit assertion in C1.2 test 27 and C2.2):** the unit test checks determinism only; End Week time for 100 NPCs is measured by an evidence script (median and max per tick, the cold first tick reported apart, raw samples kept); a tick over 50 ms is a HOLD for the owner.
+8. **RED dry-run order:** the Builder writes the RED tests only (no product edit) and HOLDs; Claude runs them at base `4f31c51` and checks each fails for the predicted reason; only then the Builder implements.
