@@ -1,6 +1,6 @@
 # P7-C — NPC ↔ Player interactions (design spec v0.1)
 
-**Status:** v0.1 draft for G1. Not approved yet. It does not authorise code, a push or a PR.
+**Status:** v0.1 **G1 approved** by the owner (Tân), 2026-12-07, verbatim: "Duyệt P7-C". Claude's calls in §15 stand as written. The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `4f31c51` (ROADMAP-01 #124). Ruleset today `tile-society-15`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §3, §5 (Axis 1) and §9 (P7-C row). P7-A sheet: `2026-11-17-p7a-npc-core-design.md`. P7-B status and obedience: `2026-11-19-p7b-acquisition-design.md` §7. Mansion Player needs and Training Yard: `2026-11-28-mansion-rooms-design.md` §7.
