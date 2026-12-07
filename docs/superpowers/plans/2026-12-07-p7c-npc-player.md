@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-07-p7c-npc-player-design.md` v0.1, G1 approved by Tân, 2026-12-07, verbatim: "Duyệt P7-C". Direction: `2026-11-17-p7-npc-direction.md` v0.5.
 
-**Plan approval:** pending.
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-07, verbatim: "Duyệt, giao C1". This includes the plan's own calls (Decision 4 `REFUSAL_OPEN` guard on sell, release and move; one ruleset bump in C1 for the full v16 shape; trait scaling in Decision 1).
 
 **Base:** `main` `4f31c51` (ROADMAP-01 #124).
 
