@@ -23,9 +23,7 @@ Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên 
 | 9 | P7-A, P7-B | NPC core and sheet; NPC acquisition (buy, hire, auction, wages, contracts) | #99–#105 | 2026-11-25 |
 | 10 | Money M1–M3, IMPORT-ALERT-01 | Difficulty, Player purse, levy, robbery card, import alert | #106–#109 | 2026-11-28 |
 | 11 | Mansion R1–R4 | Rooms, staff roles, Player needs, Concubine and Wife, furniture, Training Yard | #110–#113 | 2026-12-02 |
-| 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#120, #122, #123 | 2026-12-06 |
-
-In progress: Dependabot #121 (GitHub Actions versions), the last maintenance item.
+| 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #121 and #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#123 | 2026-12-07 |
 
 ### Next, in the approved order
 
@@ -33,16 +31,16 @@ In progress: Dependabot #121 (GitHub Actions versions), the last maintenance ite
 |---|---|---|
 | 1 | **P7-C** NPC ↔ Player interactions | P7 split v0.2, approved 2026-11-17 |
 | 2 | **P7-D** NPC intent engine and NPC ↔ NPC bonds | P7 split v0.2 |
-| 3 | **P7-E** NPC ↔ city residents | P7 split v0.2 |
+| 3 | **P7-E** NPC ↔ city residents (NTR route) | P7 split v0.2 |
 | 4 | **P7-F** NPC work slots (2–3 per building; Barracks training, volunteers) | P7 split v0.2 |
-| 5 | **P7-G** crime chain | P7 split v0.2 |
+| 5 | **P7-G** crime chain (also needs Expedition, see the queue) | P7 split v0.2 |
 | 6 | **P6-C** adult items (need P7 stats) | owner, 2026-11-13: P6-C after P7 |
 
 ### Queued — the owner has not set the order
 
 - **P1** AI playtesting that exercises content, not only End Week. The owner called it the most important problem.
 - **ART** pass, separate from P7. With the UI/UX it makes the first playable build.
-- **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items.
+- **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items. P7-G needs it.
 - **P4** map: how outside-tile resources are allocated.
 - **Handoff** (old R4): appoint a Governor, the old city becomes a Legacy city, start a new settlement.
 - **New Game+** (left over from old R3).
