@@ -1397,3 +1397,20 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/dependabot-pr121/`](https://github.com/tanntran2000/Build-Settlement/tree/31ecff9464c306004899649f0469e62164f59d54/docs/verification/dependabot-pr121) on branch `docs/dependabot-pr121`, at `31ecff9` (23 files, SHA-256 22/22 re-checked from git archive). Rule: DEPS-03 WP `1bc55d6` (D2, D5).
 - **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "b đi"; "Duyệt G1"; "Ghi nhận, đi tiếp"; "Duyệt #121".
 - **Disclosed.** CI only, 3 files, +6/−6; no app, test, save or ruleset change. To check on the next human PR (Astra P3): `claude-review` actually runs a review with checkout v7. The `playwright-failure` upload runs only when the smoke fails, so v7 is not yet exercised there. The bot-actor refusal of `claude-review` on Dependabot PRs (#122 HOLD 1) stays a separate owner decision.
+
+## ROADMAP-01 (current roadmap and tracker on main) — PR #124 G6 (2026-12-07 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `4f31c51`. `docs/MASTER_ROADMAP.md` on `main` now opens with "Current roadmap (2026-12-07)" (done phases #56 → #123; next, in the approved order: P7-C → P7-D → P7-E → P7-F → P7-G → P6-C; the unordered queue), and `docs/INTERNAL_PROGRESS_TRACKER.md` on `main` holds the G6 entries through R-032 #123, newest first. Entries after #123 (#121, this one) are on this branch only, for the next tracker update on `main`.
+
+- **Merge.** PR #124 (`docs: current roadmap (2026-12-07) and tracker brought up to date`) was merged under G5 at 2026-12-07T04:28:19Z (GitHub account `tanntran2000`).
+  - Merge commit: `4f31c51572b889b0630cf0df0eef57ce7ff08d65` (parents `1bfab41`, `33b7fb3`).
+  - Accepted head: `33b7fb3cf022a25b7ebb0a60a6c2b294682eed90`. Base: `1bfab41` (Dependabot #121 merged).
+- **Trees.** The merge tree `be983c000db1429967ddd187a25c2629ff3b284b` is identical to the accepted head tree `be983c000db1429967ddd187a25c2629ff3b284b`. Claude checked this locally.
+- **Main CI.** Quality Gate run [47749507414](https://github.com/tanntran2000/Build-Settlement/actions/runs/47749507414), job 146398861095 (push, at the merge SHA), SUCCESS at 2026-12-07T04:47:31Z: npm audit pass (attempt 1/3), 3,720/3,720 unit tests (180 files), 473/473 Chromium smoke (17.1 min).
+- **Pre-merge:**
+  - Round 1 at `8e36b6d`: Claude Tester gates 1–7 exit 0; local full smoke 471/473 (two timeouts on a slow machine, HOLD 1, released as N/A under AGENTS.md §6); PR CI quality-gate run 47726623520 pass (473/473). Astra 6.2 high round 1 FAIL (thread `mcp:9b4e60b8`): #121 still shown in progress, P7-G's Expedition prerequisite missing, a CI timing range (HOLD 2).
+  - Branch updated from `main` after #121 merged (merge `43ce2a0`, same `git patch-id` as main's change), then fix commit `33b7fb3` (roadmap only).
+  - Round 2 at `33b7fb3`: Claude Tester gates 1–7 exit 0 (154 architecture, 3,720 unit); local smoke N/A under §6; PR CI quality-gate run 47744108202 pass (473/473, 22.3 min); claude-review run 47744108217 pass. Astra 6.2 high round 2 PASS, 0 P1/P2 (thread `mcp:b3942002`).
+- **Evidence.** [`docs/verification/roadmap-01-pr124/`](https://github.com/tanntran2000/Build-Settlement/tree/675b921ada452afa15a8f0007cffe1658ead8582/docs/verification/roadmap-01-pr124) on branch `docs/roadmap-01`, at `675b921` (35 files, SHA-256 34/34 re-checked from git archive). Risk entry R-034 on `docs/playtest-risk-register` at `8abbe47`.
+- **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "Cập nhật roadmap trước"; "duyệt Roadmap trên để tiện cho các bên theo dõi ngoài ra kiểm tra luôn mục tracker để cập nhật theo hướng mới nhất"; "B: ghi N/A theo §6"; "Duyệt test lại #124"; "Duyệt sửa cả 4".
+- **Disclosed.** Docs only, 2 files, +957/−3; no code, test, CI, save or ruleset change. Astra round 2 P3: the tracker on `main` is cut at #123, so its #122 entry still says #121 was waiting for the owner; #121's G6 is above on this branch. Risk R-034: the 60 s smoke test `character-life-navigation.spec.ts:225` uses about 80 % of its budget on the Tester's laptop.
