@@ -1414,3 +1414,21 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/roadmap-01-pr124/`](https://github.com/tanntran2000/Build-Settlement/tree/675b921ada452afa15a8f0007cffe1658ead8582/docs/verification/roadmap-01-pr124) on branch `docs/roadmap-01`, at `675b921` (35 files, SHA-256 34/34 re-checked from git archive). Risk entry R-034 on `docs/playtest-risk-register` at `8abbe47`.
 - **Owner instructions** (verbatim; full table in `owner-approval-record.md`): "Cập nhật roadmap trước"; "duyệt Roadmap trên để tiện cho các bên theo dõi ngoài ra kiểm tra luôn mục tracker để cập nhật theo hướng mới nhất"; "B: ghi N/A theo §6"; "Duyệt test lại #124"; "Duyệt sửa cả 4".
 - **Disclosed.** Docs only, 2 files, +957/−3; no code, test, CI, save or ruleset change. Astra round 2 P3: the tracker on `main` is cut at #123, so its #122 entry still says #121 was waiting for the owner; #121's G6 is above on this branch. Risk R-034: the 60 s smoke test `character-life-navigation.spec.ts:225` uses about 80 % of its budget on the Tester's laptop.
+
+## P7-C C1 (action points, simple NPC actions, ruleset 16) — PR #125 G6 (2026-12-08 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `95b4a54`. C1 of P7-C is on `main`: NPC interaction data and state, save upgrade v15 → v16 (`tile-society-16`), a 5-point weekly action budget and the simple NPC actions with seeded rolls. C2 (consent/force/requests) and C3 (UI) are next.
+
+- **Merge.** PR #125 (`feat/p7c-c1-action-points`, five commits) was merged under G5 at 2026-12-08T15:29:16Z (GitHub account `tanntran2000`).
+  - Merge commit: `95b4a544a229e2608cf0c3ddf414f57d860bd068` (parents `4f31c51`, `00e8edb`).
+  - Accepted head: `00e8edb0d5f0e84c6b043b4a942591ae782cd33f`. Base: `4f31c51` (ROADMAP-01 #124 merged).
+- **Trees.** The merge tree `9b163c847ceaf14fd832550e6858b7b15d60b3ee` is identical to the accepted head tree `9b163c847ceaf14fd832550e6858b7b15d60b3ee`. Claude checked this locally.
+- **Main CI.** Quality Gate run [48094151746](https://github.com/tanntran2000/Build-Settlement/actions/runs/48094151746), job 147575557647 (push, at the merge SHA), SUCCESS at 2026-12-08T15:54:03Z: npm audit pass (attempt 1/3), 3,765/3,765 unit tests (185 files), 474/474 Chromium smoke (21.8 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): Step 0 → Correction 1 `98d268a`; Correction 2 `71af311`; commits `3648acd`, `cd41a38`, `f82ad74`; gates 1–7 and smoke 474/474 at `f82ad74`.
+  - Astra 6.2 high round 1 FAIL at `f82ad74` (thread `mcp:40bda456`): P1 Order rest left a recovered NPC unable to work; P2 fractional relationship stats on an accepted save → Correction 3 `00d0a4a` → `d283e53` (HOLD 9 patch guard, HOLD 10 import-test timeout 60 s).
+  - Astra round 2 PASS at `d283e53` (thread `mcp:8d7e8039`). HOLD 11: smoke 473/474 (one test hit its 60 s budget on a slow run) → `00e8edb` gives that test 180 s; Builder gates and smoke 474/474.
+  - Claude Tester at `00e8edb`: gates 1–7 exit 0 (154 architecture, 3,765 unit), `CI=1` smoke 474/474 (45.8 min). PR CI quality-gate run 48080459648 success at the same head.
+- **Evidence.** [`docs/verification/p7c-c1-pr125/`](https://github.com/tanntran2000/Build-Settlement/tree/c8e04bcffb6710a9e8ce8b1666ac604deaabf4ce/docs/verification/p7c-c1-pr125) on branch `docs/p7-npc-design`, at `c8e04bc` (155 files, `SHA256SUMS.txt` covers all but itself).
+- **Owner instructions** (verbatim; full table of 21 in `owner-approval-record.md`): "Duyệt P7-C"; "Duyệt, giao C1"; "Builder sửa cả 2 (Recommended)"; "Tăng timeout test đó rồi chạy lại"; "giữ gói miễn phí, kiểm tra tay khi G5".
+- **Disclosed.** End Week tick at 100 NPCs: C1 adds about 2 ms to the median (base 37–38 ms); max and cold-first ticks exceed 50 ms on base and head alike (R-026), accepted and deferred to the performance pass with the three load-related test timeouts. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand. Open for C2 (owner to rule): Order "rest" then unassigning the NPC in the same week still applies −15 Stress.
