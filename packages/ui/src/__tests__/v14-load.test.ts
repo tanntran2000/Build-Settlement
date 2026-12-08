@@ -18,7 +18,7 @@ it('prepares decoded World and NPC World v14 states with their own shapes', () =
   if (!live) throw Error('World fixture refused.');
   const before = JSON.stringify(world);
   const prepared = prepareWorldSessionLoad(live, world, live.city.revision);
-  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-15');
+  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-16');
   const preparedNpc = prepareNpcWorldSessionLoad({ ...live, npcs: [] }, { ...world, npcs: [] }, live.city.revision);
   expect(preparedNpc.success).toBe(true);
   if (!preparedNpc.success) throw Error(preparedNpc.message);
@@ -62,7 +62,7 @@ it.each(['legacy', 'rows', 'detached rows'] as const)('loads v14 %s without writ
   expect(removals).toBe(0);
   expect(await saveLocalCharacterLife(loaded.state, deps)).toEqual({ success: true, replaced: medium !== 'legacy' });
   const meta = (await store.read('main'))?.find(row => row.table === 'meta')?.value as { rulesetId?: unknown } | undefined;
-  expect(meta?.rulesetId).toBe('tile-society-15');
+  expect(meta?.rulesetId).toBe('tile-society-16');
 });
 
 it.each(['legacy', 'rows'] as const)('rejects damaged v14 %s without adding a migration marker', async medium => {
@@ -80,7 +80,7 @@ it.each(['missing', 'current'] as const)('does not mark a damaged nested v14 che
   const envelope = parsed(), store = persistence.createMemoryGameStore();
   envelope.state.player.purse.moneyMilli = -1;
   if (version === 'missing') delete envelope.cityRulesetId;
-  else envelope.cityRulesetId = 'tile-society-15';
+  else envelope.cityRulesetId = 'tile-society-16';
   const originalText = JSON.stringify(envelope);
   const deps = { store, legacy: { getItem: () => originalText, removeItem: () => { throw Error('Unexpected localStorage write'); } } };
   const result = await readLocalCharacterLife(deps);
@@ -90,7 +90,7 @@ it.each(['missing', 'current'] as const)('does not mark a damaged nested v14 che
 });
 
 it('preserves an unreadable current slot without treating it as empty', async () => {
-  const text = readFileSync(new URL('society-v15/life-new-game.json', fixtures), 'utf8');
+  const text = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
   const rows = persistence.sessionToRecords('main', JSON.parse(text).state).filter(row => row.table !== 'meta');
   const store = persistence.createMemoryGameStore();
   await store.replaceSlot('main', rows);
@@ -107,7 +107,7 @@ it('preserves an unreadable current slot without treating it as empty', async ()
 it('preserves a damaged v14 slot installed after the preliminary read', async () => {
   const store = persistence.createMemoryGameStore();
   const rows = persistence.sessionToRecords('main', parsed().state).filter(row => row.table !== 'meta');
-  const backup = readFileSync(new URL('society-v15/life-new-game.json', fixtures), 'utf8');
+  const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
   const wrapped = { ...store, async read(slot: string) {
     const before = await store.read(slot);
     await store.replaceSlot(slot, rows);
@@ -121,11 +121,13 @@ it('preserves a damaged v14 slot installed after the preliminary read', async ()
   expect(result).toEqual({ success: false, message: oldLocalMessage });
 });
 
-it.each(['intact v14', 'v14 missing city', 'v15 missing city'] as const)(
+it.each(['intact v14', 'v14 missing city', 'v15 missing city', 'v16 missing city'] as const)(
   'R3-01 preserves %s with metadata inserted after the preliminary read in memory',
   async incoming => {
-    const backup = readFileSync(new URL('society-v15/life-new-game.json', fixtures), 'utf8');
-    const state = incoming === 'v15 missing city' ? JSON.parse(backup).state : parsed().state;
+    const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+    const state = incoming === 'v15 missing city'
+      ? JSON.parse(readFileSync(new URL('society-v15/life-new-game.json', fixtures), 'utf8')).state
+      : incoming === 'v16 missing city' ? JSON.parse(backup).state : parsed().state;
     const rows = persistence.sessionToRecords('main', state).filter(row => incoming === 'intact v14' || row.table !== 'city');
     const store = persistence.createMemoryGameStore();
     const wrapped = { ...store, async read(slot: string) {

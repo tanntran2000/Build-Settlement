@@ -83,7 +83,7 @@ describe('seeded life and ages', () => {
     expect(api.npcAge(life, 1)).toBe(age); expect(api.npcAge(life, 40)).toBe(age); expect(api.npcAge(life, 41)).toBe(age + 1);
     expect(api.npcAgeTitle(age)).toBe(title);
   });
-  it('initializes generated live NPC records with household last and isolates nested state', () => {
+  it('initializes generated live NPC records with interaction last and isolates nested state', () => {
     const made = api.createNpcWorldSession(42), again = api.createNpcWorldSession(42);
     if (!made.success || !again.success) throw Error('factory');
     const first = withNpcs(made.value, NPC_TEST_KEYS), second = withNpcs(again.value, NPC_TEST_KEYS);
@@ -91,7 +91,7 @@ describe('seeded life and ages', () => {
     expect(first.npcs).toEqual(before);
     expect(first.npcs.map(n => api.npcAge(n.life, 1))).toEqual(first.npcs.map(n => n.character.age));
     for (const npc of first.npcs) {
-      expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTileId', 'life', 'household']);
+      expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction']);
       expect(api.isNpcLife(npc.life)).toBe(true);
       expect(api.isNpcHousehold(npc.household)).toBe(true);
     }

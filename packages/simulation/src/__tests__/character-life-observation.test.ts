@@ -111,7 +111,7 @@ function rendered(c: VisibleCharacter, view: CharacterView) {
 
 const noPost = 'No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.';
 const checkpointLock = 'Choose Plan next week before saving, continuing, exporting or importing.';
-const planningActions = ['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'EXTEND_WALL', 'SET_TRAINING', 'SET_LEVY', 'DONATE_MONEY', 'RELEASE_NPC'];
+const planningActions = ['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'EXTEND_WALL', 'SET_TRAINING', 'SET_LEVY', 'DONATE_MONEY', 'RELEASE_NPC', 'NPC_ACTION'];
 
 describe('explicit nested allowlist and disclosure', () => {
   it('exports the projector and exposes only rendered character fields and exact nested keys', () => {
@@ -301,6 +301,20 @@ function reportFixture(): TileTrialReport {
       target: 150, usefulWorkerSlots: 17, renewableFoodMilli: 5000, reason: 'arrivals' },
   };
 }
+
+it('advertises NPC_ACTION in Planning only when an owned NPC exists', () => {
+  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+  expect(made.success).toBe(true);
+  if (!made.success) throw Error(made.error.message);
+  const none = made.value;
+  expect([none.city.phase, none.npcs.length]).toStrictEqual(['planning', 0]);
+  expect(isLiveCharacterLifeSessionState(none)).toBe(true);
+  expect(observeCharacterLife(none, null).actionTypes).toStrictEqual(planningActions.filter(type => type !== 'RELEASE_NPC' && type !== 'NPC_ACTION'));
+  const one = withNpcs(none, NPC_TEST_KEYS.slice(0, 1));
+  expect([one.city.phase, one.npcs.length]).toStrictEqual(['planning', 1]);
+  expect(isLiveCharacterLifeSessionState(one)).toBe(true);
+  expect(observeCharacterLife(one, null).actionTypes).toStrictEqual(planningActions);
+});
 
 it('advertises ANSWER_NOTICE only for pending notices in Planning', () => {
   const session = life();

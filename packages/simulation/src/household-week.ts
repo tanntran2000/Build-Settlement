@@ -107,6 +107,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
   const index = session.npcs.findIndex(npc => npc.character.id === raw.npcId);
   const notice = session.npcs[index]?.household.notice;
   if (!notice) return fail('NOTICE_MISSING', 'That NPC has no pending notice.');
+  if (notice === 'request') return fail('WRONG_NOTICE', 'Request notices are not available yet.');
   const allowed = notice === 'renewal' ? ['renew', 'release'] : ['accept', 'decline'];
   if (!allowed.includes(raw.choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
   if (raw.choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',

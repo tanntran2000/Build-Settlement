@@ -1,6 +1,7 @@
 import { PURSE_TRIAL } from './purse.js';
 import { validTrainingCount } from '../mansion/rules.js';
 import { isPlayerNeeds } from '../mansion/invariants.js';
+import { isPlayerActionLog } from '../interaction/invariants.js';
 export { PURSE_TRIAL } from './purse.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import type { NamedCharacter } from '../domain/character.js';
@@ -89,7 +90,8 @@ export function isHistoricalPlayerCharacter(raw: unknown, withPurse = false): bo
 
 export function isPlayerCharacter(raw: unknown): raw is PlayerCharacter {
   try {
-    return keysOf(raw, ['character', 'profile', 'purse', 'needs']) && hasPlayerIdentity(raw) && isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse);
+    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions']) && hasPlayerIdentity(raw) &&
+      isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions);
   } catch { return false; }
 }
 

@@ -52,3 +52,8 @@ export * from './mansion/effects.js';
 export * from './mansion/needs.js';
 export * from './mansion/furniture.js';
 export * from './mansion/invariants.js';
+export * from './interaction/types.js';
+export * from './interaction/catalog.js';
+export * from './interaction/invariants.js';
+export * from './interaction/rules.js';
+export { validateNpcInteraction } from './data/validate.js';

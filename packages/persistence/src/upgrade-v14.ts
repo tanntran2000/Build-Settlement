@@ -1,10 +1,11 @@
 import {
-  createMansionState, createPlayerNeeds, homeBeds, isCharacterLifeSessionState, isHistoricalNpcHousehold, isMansionBedForRoom, isNpcWorldSessionState,
-  isRoomLevel, isTileTrialPlanningState, isWorldSessionState, MANSION_CATALOG, MANSION_TILE_ID, mansionLevel, P7B_TRIAL,
-  roomBeds, SOCIETY_RULESET, type CharacterLifeSessionState, type MansionRoom, type MansionRoomTypeId,
+  createMansionState, createPlayerNeeds, homeBeds, isHistoricalNpcHousehold, isMansionBedForRoom,
+  isRoomLevel, MANSION_CATALOG, MANSION_TILE_ID, mansionLevel, P7B_TRIAL,
+  roomBeds, type CharacterLifeSessionState, type MansionRoom, type MansionRoomTypeId,
   type MansionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
+import { upgradeV15City, upgradeV15WorldSession, upgradeV15NpcWorldSession, upgradeV15Session, V15_RULESET } from './upgrade-v15.js';
 
 export const V14_RULESET = 'tile-society-14';
 type Data = Record<string, unknown>;
@@ -41,7 +42,7 @@ function convertCity(city: Data): MansionState | undefined {
   })) return;
   const mansion = createMansionState();
   society.mansion = mansion;
-  society.rulesetId = SOCIETY_RULESET;
+  society.rulesetId = V15_RULESET;
   return mansion;
 }
 
@@ -79,19 +80,19 @@ function placeResidents(city: TileTrialState, mansion: MansionState, rows: unkno
   return next === residents.length;
 }
 
-function convert<T>(raw: unknown, reader: (value: unknown) => value is T, mutate: (value: Data) => boolean): T | null {
+function convert<T>(raw: unknown, finish: (value: unknown) => T | null, mutate: (value: Data) => boolean): T | null {
   try {
     const snapshot = record(structuredClone(captureSaveData(raw)));
-    return snapshot && mutate(snapshot) && reader(snapshot) ? snapshot : null;
+    return snapshot && mutate(snapshot) ? finish(snapshot) : null;
   } catch { return null; }
 }
 
 export function upgradeV14City(raw: unknown): TileTrialState | null {
-  return convert(raw, isTileTrialPlanningState, city => !!convertCity(city));
+  return convert(raw, upgradeV15City, city => !!convertCity(city));
 }
 
 export function upgradeV14WorldSession(raw: unknown): WorldSessionState | null {
-  return convert(raw, isWorldSessionState, snapshot => {
+  return convert(raw, upgradeV15WorldSession, snapshot => {
     const city = record(snapshot.city);
     return !!city && !!convertCity(city);
   });
@@ -105,12 +106,12 @@ function convertNpcWorld(snapshot: Data): boolean {
 }
 
 export function upgradeV14NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
-  return convert(raw, isNpcWorldSessionState, convertNpcWorld);
+  return convert(raw, upgradeV15NpcWorldSession, convertNpcWorld);
 }
 
 export function upgradeV14Session(raw: unknown, upgradeWeek: number): CharacterLifeSessionState | null {
   if (!Number.isSafeInteger(upgradeWeek) || upgradeWeek < 1) return null;
-  return convert(raw, isCharacterLifeSessionState, snapshot => {
+  return convert(raw, snapshot => upgradeV15Session(snapshot, upgradeWeek), snapshot => {
     const player = record(snapshot.player);
     if (!player || Object.hasOwn(player, 'needs') || !convertNpcWorld(snapshot)) return false;
     player.needs = createPlayerNeeds(upgradeWeek);

@@ -1,6 +1,7 @@
 import generatorJson from '../data/npc-generator.json' with { type: 'json' };
 import { deepFreeze, validateNpcGenerator } from '../data/validate.js';
 import { createNamedCharacter } from '../domain/character.js';
+import { createNpcInteraction } from '../interaction/rules.js';
 import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
 import type { CharacterProfile } from '../character/types.js';
 import { WORLD_TRAITS } from './npc-content.js';
@@ -137,5 +138,5 @@ export function generateNpc(seed: number, week: number, source: AcquisitionSourc
     traits: { attractiveness: life.beauty, learningAptitude: drawRange(random, P7B_TRIAL.profileAxisRange), warmth: drawRange(random, P7B_TRIAL.profileAxisRange) },
     appearance,
   };
-  return { npc: { character, traits, postTileId: null, life, household }, profile };
+  return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction() }, profile };
 }

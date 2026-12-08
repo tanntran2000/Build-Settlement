@@ -58,7 +58,7 @@ export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNp
   return { limit, used,
     candidates: [...npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, skill: npcTrainingSkill(npc), npc,
       tenure: npc.household.home === MANSION_TILE_ID ? 'Trains until changed, cleared or she leaves.' : 'Trains this closing week; her saved city post resumes next week.' })),
-    { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Uses no action.' }]
+    { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Costs 1 action each week.' }]
       .map(candidate => ({ ...candidate, options: [null, ...REQUIRED_SKILLS].map(skill => {
         const refusal = trainingCandidateRefusal(used, limit, player.needs.trainingSkill, candidate.npc, skill);
         return { skill, name: skill ? title(skill) : 'None', reason: locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '' };

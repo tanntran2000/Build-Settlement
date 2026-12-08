@@ -8,6 +8,7 @@ import type { LawId } from './law.js';
 import type { SocietyClassKey } from './society.js';
 import type { ItemGoal } from './items.js';
 import type { MansionWeekReport } from '../mansion/effects.js';
+import type { InteractionReport } from '../interaction/types.js';
 
 export type SocietyWallRing = 1 | 2 | 3 | 4;
 
@@ -57,6 +58,7 @@ export interface PurseWeekReport {
   moneyAfterMilli: number;
 }
 export interface TileTrialReport {
+  interactions?: Readonly<InteractionReport>;
   mansion?: Readonly<MansionWeekReport>;
   purse?: Readonly<PurseWeekReport>;
   items: ItemWeekReport;
