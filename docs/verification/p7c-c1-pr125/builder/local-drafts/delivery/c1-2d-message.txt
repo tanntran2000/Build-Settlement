@@ -1,0 +1,9 @@
+test(e2e): allow fulfillment report test 180 s on slow runs
+
+Owner (Tân), verbatim, 2026-12-08: "Tăng timeout test đó rồi chạy lại".
+
+The full smoke run at d283e53854a8712476379f893fda5768615feb98 timed out
+after the fulfillment report test exhausted its 60000 ms total budget.
+Give only that test a 180000 ms limit. No setup or assertion changes.
+
+Co-Authored-By: Codex <noreply@openai.com>

@@ -1,0 +1,35 @@
+**HOLD at `run:green-typecheck-1`.** The authorized fixture correction worked: both targeted files passed in full. The required workspace typecheck then failed, so I stopped before the C1.1 commit, as instructed. No repair or rerun followed.
+
+Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-upgrade-2` | 0 | 0 | **7 passed, 0 failed** |
+| `run:green-data-2` | 0 | 0 | **7 passed, 0 failed** |
+| `run:green-typecheck-1` | **2** | **1** | Failed in `typecheck:core`; runner created `HOLD.txt` |
+
+This resumption ran **14 tests: 14 passed, 0 failed**. The typecheck remains a failed required check.
+
+The only repository edit in this resumption was this setup line in [upgrade-v15.test.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/persistence/src/__tests__/upgrade-v15.test.ts:99). No assertion changed:
+
+```diff
+ it('preserves a trained Player and reserves exactly one point when upgrading v15', () => {
+   const upgrade = upgrader(), old = parse(source('life-5-weeks.json')).state;
++  old.city.tiles.find(tile => tile.building?.typeId === 'mansion')!.building!.level = 2;
+   old.city.society!.mansion.rooms.push({ id: 'room-3', typeId: 'training-yard', level: 1, furniture: [] });
+```
+
+The new test-file SHA-256 is:
+
+```text
+9ce82e78cef6dbe61d9e1d825836e42534989b50ded6a8272f6166a0f8ba538c
+```
+
+The typecheck exposed two issues:
+
+- **Four production typing errors** in `checkInteractionData`, at `validate.ts:1294–1297`, where TypeScript still treats `value` as `unknown`.
+- **A likely RED-test import defect:** the core data test imports the simulation acquisition fixture directly. Core’s tsconfig includes that test and sets `rootDir` to `packages/core/src`; the imported fixture and its simulation dependencies produce TS6059 errors. I recorded the compiler evidence and left the accepted RED test unchanged.
+
+**C1.1 commit SHA:** not created. **C1.2 commit SHA:** not created; implementation has not started. HEAD remains `4f31c51572b889b0630cf0df0eef57ce7ff08d65`. The prior implementation, fixtures and one-time golden generation are preserved uncommitted.
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) now contains the owner’s release, exact test diff, new hash, successful reruns, typecheck findings and remaining work. Full diagnostics are in [green-typecheck-1.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-typecheck-1.txt), with the current stop preserved in [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt).

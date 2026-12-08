@@ -1,0 +1,29 @@
+**C1.2c is committed and the worktree is clean.** Stopped after the authorized commit and status/log checks, ready for Claude’s next C1.3 brief.
+
+Model: **gpt-6.1-sol**, effort: **xhigh**.
+
+| Phase | Child exit code(s) | Runner exit | Result |
+|---|---|---:|---|
+| [`run:unit-all-7`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/unit-all-7.txt) | **0** | **0** | **3,765 passed, 0 failed; 185 files passed**. Vitest duration **106.10 s** |
+| [`run:green-typecheck-5`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-typecheck-5.txt) | **0** | **0** | All workspace packages passed; Svelte **0 errors, 0 warnings** |
+| [`commit:c1-2c`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/c1-2c.txt) | **0** for add and commit | **0** | Five allowlisted files committed; **63 insertions, 15 deletions** |
+| [`run:green-status-3`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-status-3.txt) | **0** | **0** | Empty porcelain output |
+| [`run:green-log-3`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-log-3.txt) | **0** | **0** | Expected four-commit history from base |
+
+The only new source edit in this release was the named import test’s timeout:
+
+```diff
+-});
++}, 60000);
+```
+
+Its setup, assertions and LF line endings are preserved. The commit body records the timeout adjustment for the later performance pass.
+
+- **New commit / HEAD:** `d283e53854a8712476379f893fda5768615feb98`
+- **Tree:** `532ed4e628d134ff066fcbecbb7f93cfa501f1a4`
+- **Commit message:** `fix(simulation): order rest recovery and integer action writes`
+- **Branch:** `feat/p7c-c1-action-points`
+
+[**GREEN-REPORT.md**](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) is updated with the HOLD 10 release, exact owner quote, timeout diff, full five-file commit diff, hashes and passing results. UTF-8 owner text was verified.
+
+The preserved HOLD 10 evidence and recovery stash remain intact. No stash command, push, PR or merge was performed.

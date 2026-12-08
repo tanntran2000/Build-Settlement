@@ -1,0 +1,27 @@
+**HOLD — all seven gates passed, but full smoke failed with one timeout. Push was not run.**
+
+| Phase | Child exit code(s) | Runner exit | Duration | Result |
+|---|---|---:|---|---|
+| [quiet:quiet-c1-3b](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/quiet-c1-3b.txt) | **0 for all 10 sampling commands** | **0** | **2 h 55 min 40.140 s** wall time | Passed on round 10: mean CPU **6.4%**, maximum **12%**, ports free |
+| [gates:gates-c1-3b](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/gates-c1-3b.txt) | **0 for all seven gates** | **0** | **5 min 18.728 s** | Diff check, lint, typecheck, architecture check/tests, unit tests and build passed |
+| [smoke:smoke-c1-3b](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/smoke-c1-3b.txt) | **1** | **1** | **51 min 33.817 s** | **473 passed, 1 failed**, 474 total |
+| `push:push-c1-3b` | N/A | N/A | N/A | **Not run after HOLD** |
+
+The quiet wall time includes a long recorded gap during a tool transport/runtime interruption. I inspected the existing log and resumed waiting on the same process; the quiet phase was not restarted. Details are preserved in the report.
+
+The exact-head totals are:
+
+- **Unit:** **3,765 passed, 0 failed**, across **185 files**; Vitest duration **135.35 s**.
+- **Architecture:** **154 passed, 0 failed**.
+- **Smoke:** **473 passed, 1 failed**; Playwright duration **51.3 min**.
+
+The failed smoke case was [character-life-navigation.spec.ts:225](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/character-life-navigation.spec.ts:225), **“fulfillment states match strip and report.”** It exceeded **60,000 ms** while `expectReport` waited for the steward report’s **Needs** row at [character-life-navigation.helpers.ts:627](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/character-life-navigation.helpers.ts:627). The failure reports a timeout, without an assertion-value mismatch; its cause is not established.
+
+The [error context](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/test-results/character-life-navigation--4dea7-ates-match-strip-and-report-chromium/error-context.md) and [Playwright trace](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/test-results/character-life-navigation--4dea7-ates-match-strip-and-report-chromium/trace.zip) are retained and hashed in the updated [**GREEN-REPORT.md**](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md).
+
+- **HEAD:** `d283e53854a8712476379f893fda5768615feb98`
+- **Tree:** `532ed4e628d134ff066fcbecbb7f93cfa501f1a4`
+- **Worktree:** clean.
+- **Pushed remote head:** **none from this run**; push and remote-head verification were not attempted.
+
+The runner created [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt). I stopped under the brief’s “Any failing phase is a HOLD; do not retry” rule. No retry, code edit, stash command, push, PR update or merge followed.

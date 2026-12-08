@@ -1,0 +1,137 @@
+HEAD: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Tree: be983c000db1429967ddd187a25c2629ff3b284b
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: red-upgrade
+UTC start: 2026-12-07T07:46:16.043Z
+
+UTC start: 2026-12-07T07:46:16.047Z
+Command: npx vitest run packages/persistence/src/__tests__/upgrade-v15.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts (7 tests | 5 failed) 137ms
+   × upgrades each v15 fixture to v16 with only version and appended interaction fields 53ms
+   × preserves a trained Player and reserves exactly one point when upgrading v15 5ms
+   × chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves 16ms
+   × refuses forged v15 fields and invalid current logs without repairing or refilling 15ms
+   × round-trips 100 NPCs with full histories and interaction state within one MiB 27ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+   Start at  14:46:20
+   Duration  3.42s (transform 2.02s, setup 0ms, import 2.55s, tests 137ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > upgrades each v15 fixture to v16 with only version and appended interaction fields
+AssertionError: life-5-weeks.json: expected 'tile-society-15' to be 'tile-society-16' // Object.is equality
+
+Expected: "tile-society-16"
+Received: "tile-society-15"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:76:57
+     74|     const decoded = persistence.deserializeCharacterLifeSave(bytes);
+     75|     expect(decoded.success, name).toBe(true); if (!decoded.success) th…
+     76|     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-soc…
+       |                                                         ^
+     77|     const expected = expectedV16(old.state);
+     78|     expect(decoded.state).toStrictEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > preserves a trained Player and reserves exactly one point when upgrading v15
+AssertionError: Missing persistence export upgradeV15Session: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ upgrader packages/persistence/src/__tests__/upgrade-v15.test.ts:27:72
+     25| function upgrader(): Upgrade {
+     26|   const value: unknown = Reflect.get(persistence, 'upgradeV15Session');
+     27|   expect(typeof value, 'Missing persistence export upgradeV15Session')…
+       |                                                                        ^
+     28|   return value as Upgrade;
+     29| }
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:100:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves
+AssertionError: life-5-weeks.json: expected 'tile-society-15' to be 'tile-society-16' // Object.is equality
+
+Expected: "tile-society-16"
+Received: "tile-society-15"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:119:57
+    117|     const decoded = persistence.deserializeCharacterLifeSave(bytes);
+    118|     expect(decoded.success, name).toBe(true); if (!decoded.success) th…
+    119|     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-soc…
+       |                                                         ^
+    120|     expect(decoded.state.player.needs.graceEndsWeek).toBe(old.city.wor…
+    121|     expect(Reflect.get(decoded.state.player, 'actions')).toStrictEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > refuses forged v15 fields and invalid current logs without repairing or refilling
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INVALID_SAVE_STATE",
+-     "message": "Checkpoint must contain a valid complete Character Life session in Planning.",
++     "code": "INCOMPATIBLE_SAVE",
++     "message": "This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:160:61
+    158|     const candidate = structuredClone(current); candidate.player.actio…
+    159|     const bytes = envelope(candidate, 16), before = JSON.stringify(can…
+    160|     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEq…
+       |                                                             ^
+    161|     expect(JSON.stringify(candidate)).toBe(before);
+    162|     const rows = persistence.sessionToRecords('invalid-log', candidate…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > round-trips 100 NPCs with full histories and interaction state within one MiB
+AssertionError: Generated full-history NPC has interaction: expected undefined to strictly equal { weeksNeglected: +0, …(4) }
+
+- Expected:
+{
+  "consentLocked": false,
+  "forcedThisTerm": 0,
+  "lastActionWeek": {},
+  "orderedRest": false,
+  "weeksNeglected": 0,
+}
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:192:101
+    190|   for (const offers of [false, true]) {
+    191|     let state = town(); populate(state, [...Array<string>(30).fill('es…
+    192|     expect(Reflect.get(state.npcs[0], 'interaction'), 'Generated full-…
+       |                                                                                                     ^
+    193|     if (offers) {
+    194|       for (const [tileId, typeId] of [['service-1', 'guild'], ['spec-2…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-07T07:46:24.417Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-upgrade
+UTC end: 2026-12-07T07:46:24.420Z

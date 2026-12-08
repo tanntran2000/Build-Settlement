@@ -1,0 +1,57 @@
+HEAD: 3648acd255959d10f5fbf73d00db5ccebc8d2b2e
+Tree: 0142db6895f36e3ffeeb7a74a9e5faa281902c73
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: green-simple-2
+UTC start: 2026-12-08T01:05:23.415Z
+
+UTC start: 2026-12-08T01:05:23.418Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (17 tests | 1 failed) 49464ms
+   × preserves deterministic complete End Week for 100 NPCs across60 weeks 47454ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  08:05:28
+   Duration  52.29s (transform 1.50s, setup 0ms, import 1.88s, tests 49.46s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > preserves deterministic complete End Week for 100 NPCs across60 weeks
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:387:1
+    385| });
+    386|
+    387| it('preserves deterministic complete End Week for 100 NPCs across60 we…
+       | ^
+    388|   function replay() {
+    389|     let state = town() as Session;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-08T01:06:20.465Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-08T01:06:20.470Z

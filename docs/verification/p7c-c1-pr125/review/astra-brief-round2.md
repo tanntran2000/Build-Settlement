@@ -1,0 +1,17 @@
+P7-C PR C1 independent review, round 2 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR #125. Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Note: d283e53 is not pushed yet; it is in the local object store (git show works). One more test-only commit (a 180 s Playwright timeout for one e2e test, owner "Tăng timeout test đó rồi chạy lại") will follow on top of it; Claude checks that diff separately.
+Branch: feat/p7c-c1-action-points, new head d283e53854a8712476379f893fda5768615feb98 (tree 532ed4e628d134ff066fcbecbb7f93cfa501f1a4), previous head f82ad7483d59710849432a8480372754212f4224, base main 4f31c51572b889b0630cf0df0eef57ce7ff08d65. Run `git fetch origin` first.
+Your round 1 (FAIL): C:/Users/Admin/.t3/local-drafts/p7c-prC1/astra-review/astra-round1.md (thread mcp:40bda456-52ba-4dbd-9b8e-3659580daac5). Binding: plan Correction 3, commit 00d0a4ad7224b45e59252f68613d5681b6f68cd1 on docs/p7-npc-design (also earlier binding docs as in round 1).
+Owner (Tân), verbatim, since round 1: "Builder sửa cả 2 (Recommended)" (fix P1 and P2 = Correction 3); "Làm tiếp theo luật patch (Recommended)" (HOLD 9: one retry of a failed, no-change patch on character-life-command.ts); "Tăng timeout test đó (Recommended)" (HOLD 10: only the unchanged test "round-trips 100 NPCs with full histories and interaction state within one MiB" gets a 60000 ms timeout; it took 5.7 s under the parallel suite; performance is deferred by the owner).
+
+Check and report:
+1. `git diff f82ad74 d283e53`: exactly 5 files (npc-interaction-week.ts, npc-interaction-command.ts, character-life-command.ts, npc-interaction-simple.test.ts, npc-interaction-imports.test.ts). Nothing else changed; no existing assertion changed; line endings of each file kept.
+2. P1 closed per Correction 3 item 1: after the Order rest relief an NPC with working false and Stress <= stressResume works again, one `recovered` history event with the P7-A week, and her id in report.npcLife.recovered (id order, no duplicate; npcLife created when absent; frozen like the P7-A block). Check no double event when P7-A already recovered her the same week, and that report bytes of weeks without such a recovery are unchanged.
+3. P2 closed per Correction 3 item 2: every C1 action write is clamp(Math.trunc(old + delta)); upgrade, validators and saved values unchanged.
+4. The two new tests prove both fixes (they failed RED at f82ad74 for the predicted reasons: delivery/runner/red-astra-1.txt) and the timeout change is the only edit to npc-interaction-imports.test.ts.
+5. Anything in your round 1 P3 notes that this change made worse.
+
+Context (not for you to re-run): Builder at d283e53: unit 3,765/3,765, typecheck 0 errors; C1.3 (quiet, gates 1–7, CI=1 smoke, push) evidence in delivery/runner/ and delivery/GREEN-REPORT.md.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/p7c-prC1/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 / P2 / P3) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

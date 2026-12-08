@@ -1,0 +1,3058 @@
+UTC start: 2026-12-08T08:07:23Z
+HEAD: f82ad7483d59710849432a8480372754212f4224  tree: 63dcc87e11c1612b9fa13107ead00c1eb6d22f87
+status:
+(end status)
+
+===== UTC start 2026-12-08T08:07:23Z : git diff --check origin/main...HEAD =====
+===== UTC end 2026-12-08T08:07:23Z  exit=0  seconds=0 : git diff --check origin/main...HEAD =====
+
+===== UTC start 2026-12-08T08:07:23Z : npm run lint =====
+
+> build-settlement@0.1.0 lint
+> eslint . --max-warnings=0
+
+===== UTC end 2026-12-08T08:07:42Z  exit=0  seconds=19 : npm run lint =====
+
+===== UTC start 2026-12-08T08:07:42Z : npm run typecheck =====
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+1796717306474 START "c:\\Users\\Admin\\.t3\\worktrees\\Build-Settlement\\qa-g6-closeout-01\\packages\\ui"
+1796717306480 COMPLETED 507 FILES 0 ERRORS 0 WARNINGS 0 FILES_WITH_PROBLEMS
+===== UTC end 2026-12-08T08:08:26Z  exit=0  seconds=44 : npm run typecheck =====
+
+===== UTC start 2026-12-08T08:08:26Z : npm run check:architecture =====
+
+> build-settlement@0.1.0 check:architecture
+> node tools/check-architecture.mjs
+
+{
+  "status": "PASS",
+  "files": [
+    "packages/content/src/city-design.ts",
+    "packages/content/src/index.ts",
+    "packages/core/src/character/catalog.ts",
+    "packages/core/src/character/describe.ts",
+    "packages/core/src/character/purse.ts",
+    "packages/core/src/character/session.ts",
+    "packages/core/src/character/types.ts",
+    "packages/core/src/character/validate.ts",
+    "packages/core/src/data/validate.ts",
+    "packages/core/src/domain/canonical-state.ts",
+    "packages/core/src/domain/character.ts",
+    "packages/core/src/domain/gamestate.ts",
+    "packages/core/src/domain/memory.ts",
+    "packages/core/src/domain/population.ts",
+    "packages/core/src/domain/relationship.ts",
+    "packages/core/src/index.ts",
+    "packages/core/src/interaction/catalog.ts",
+    "packages/core/src/interaction/invariants.ts",
+    "packages/core/src/interaction/rules.ts",
+    "packages/core/src/interaction/types.ts",
+    "packages/core/src/mansion/catalog.ts",
+    "packages/core/src/mansion/effects.ts",
+    "packages/core/src/mansion/furniture.ts",
+    "packages/core/src/mansion/invariants.ts",
+    "packages/core/src/mansion/needs.ts",
+    "packages/core/src/mansion/rules.ts",
+    "packages/core/src/mansion/types.ts",
+    "packages/core/src/medal/index.ts",
+    "packages/core/src/medal/loadout.ts",
+    "packages/core/src/medal/projection.ts",
+    "packages/core/src/medal/types.ts",
+    "packages/core/src/medal/validation.ts",
+    "packages/core/src/social/calculator.ts",
+    "packages/core/src/social/profile.ts",
+    "packages/core/src/social/types.ts",
+    "packages/core/src/social/workforce.ts",
+    "packages/core/src/status/effects.ts",
+    "packages/core/src/status/types.ts",
+    "packages/core/src/trial/acquisition-replay.ts",
+    "packages/core/src/trial/acquisition.ts",
+    "packages/core/src/trial/catalog.ts",
+    "packages/core/src/trial/crime.ts",
+    "packages/core/src/trial/crisis.ts",
+    "packages/core/src/trial/difficulty.ts",
+    "packages/core/src/trial/event-card.ts",
+    "packages/core/src/trial/goods-stock.ts",
+    "packages/core/src/trial/items.ts",
+    "packages/core/src/trial/law.ts",
+    "packages/core/src/trial/order.ts",
+    "packages/core/src/trial/outside.ts",
+    "packages/core/src/trial/recipes.ts",
+    "packages/core/src/trial/society-map.ts",
+    "packages/core/src/trial/society.ts",
+    "packages/core/src/trial/state.ts",
+    "packages/core/src/trial/types.ts",
+    "packages/core/src/weekly.ts",
+    "packages/core/src/world/arrays.ts",
+    "packages/core/src/world/generate.ts",
+    "packages/core/src/world/npc-content.ts",
+    "packages/core/src/world/npc-generator.ts",
+    "packages/core/src/world/npc-household.ts",
+    "packages/core/src/world/npc-life.ts",
+    "packages/core/src/world/npc-price.ts",
+    "packages/core/src/world/npc.ts",
+    "packages/core/src/world/random.ts",
+    "packages/core/src/world/scenario.ts",
+    "packages/core/src/world/session.ts",
+    "packages/core/src/world/types.ts",
+    "packages/persistence/src/character-life-save.ts",
+    "packages/persistence/src/game-store.ts",
+    "packages/persistence/src/index.ts",
+    "packages/persistence/src/memory-store.ts",
+    "packages/persistence/src/session-records.ts",
+    "packages/persistence/src/tile-trial-save.ts",
+    "packages/persistence/src/upgrade-v14.ts",
+    "packages/persistence/src/upgrade-v15.ts",
+    "packages/persistence/src/world-session-save.ts",
+    "packages/simulation/src/character-life-command.ts",
+    "packages/simulation/src/character-life-observation.ts",
+    "packages/simulation/src/craft-week.ts",
+    "packages/simulation/src/crime-week.ts",
+    "packages/simulation/src/crisis-week.ts",
+    "packages/simulation/src/household-week.ts",
+    "packages/simulation/src/index.ts",
+    "packages/simulation/src/item-command.ts",
+    "packages/simulation/src/law-week.ts",
+    "packages/simulation/src/mansion-command.ts",
+    "packages/simulation/src/mansion-week.ts",
+    "packages/simulation/src/npc-acquisition.ts",
+    "packages/simulation/src/npc-auction.ts",
+    "packages/simulation/src/npc-interaction-command.ts",
+    "packages/simulation/src/npc-interaction-week.ts",
+    "packages/simulation/src/npc-life-week.ts",
+    "packages/simulation/src/order-week.ts",
+    "packages/simulation/src/outside-week.ts",
+    "packages/simulation/src/purse-command.ts",
+    "packages/simulation/src/purse-week.ts",
+    "packages/simulation/src/society-facilities.ts",
+    "packages/simulation/src/society-week.ts",
+    "packages/simulation/src/tile-trial-apply.ts",
+    "packages/simulation/src/tile-trial-immigration.ts",
+    "packages/simulation/src/tile-trial-week.ts",
+    "packages/simulation/src/tile-trial.ts",
+    "packages/simulation/src/weekly.ts",
+    "packages/simulation/src/workshop-operation.ts",
+    "packages/simulation/src/world-npc-apply.ts",
+    "packages/simulation/src/world-npc.ts",
+    "packages/ui/src/AcquisitionPanel.svelte",
+    "packages/ui/src/CharacterCreation.svelte",
+    "packages/ui/src/CharacterLifeApp.svelte",
+    "packages/ui/src/CharacterLifeCharacters.svelte",
+    "packages/ui/src/CharacterLifeCity.svelte",
+    "packages/ui/src/CharacterLifeShell.svelte",
+    "packages/ui/src/CharacterProfile.svelte",
+    "packages/ui/src/CityFallen.svelte",
+    "packages/ui/src/CouncilPanel.svelte",
+    "packages/ui/src/CrisisCard.svelte",
+    "packages/ui/src/DataInspector.svelte",
+    "packages/ui/src/EquipmentView.svelte",
+    "packages/ui/src/ErrorLog.svelte",
+    "packages/ui/src/FurnishPanel.svelte",
+    "packages/ui/src/HomeRobberyCard.svelte",
+    "packages/ui/src/HouseholdNotice.svelte",
+    "packages/ui/src/InsideCity.svelte",
+    "packages/ui/src/ItemCard.svelte",
+    "packages/ui/src/LazyPanel.svelte",
+    "packages/ui/src/LibraryPanel.svelte",
+    "packages/ui/src/MansionPanel.svelte",
+    "packages/ui/src/MarketPanel.svelte",
+    "packages/ui/src/NeedsPanel.svelte",
+    "packages/ui/src/NpcSheet.svelte",
+    "packages/ui/src/OptionsDialog.svelte",
+    "packages/ui/src/OutsideCity.svelte",
+    "packages/ui/src/PotionPanel.svelte",
+    "packages/ui/src/PursePanel.svelte",
+    "packages/ui/src/ReportLetter.svelte",
+    "packages/ui/src/RolePicker.svelte",
+    "packages/ui/src/SocietyPopulation.svelte",
+    "packages/ui/src/SocietyReport.svelte",
+    "packages/ui/src/SoloWeekReport.svelte",
+    "packages/ui/src/TileManagement.svelte",
+    "packages/ui/src/TitleScreen.svelte",
+    "packages/ui/src/WorkshopPanel.svelte",
+    "packages/ui/src/acquisition-view.ts",
+    "packages/ui/src/build-env.d.ts",
+    "packages/ui/src/character-life-navigation.ts",
+    "packages/ui/src/character-life-session.ts",
+    "packages/ui/src/clearing-workers.ts",
+    "packages/ui/src/data-inspector.ts",
+    "packages/ui/src/error-log.ts",
+    "packages/ui/src/indexeddb-store.ts",
+    "packages/ui/src/items-view.ts",
+    "packages/ui/src/lazy-panel.ts",
+    "packages/ui/src/life-calendar.ts",
+    "packages/ui/src/main.ts",
+    "packages/ui/src/mansion-projection.ts",
+    "packages/ui/src/mansion-view.ts",
+    "packages/ui/src/milli-format.ts",
+    "packages/ui/src/npc-sheet-view.ts",
+    "packages/ui/src/options.ts",
+    "packages/ui/src/platform.ts",
+    "packages/ui/src/purse-view.ts",
+    "packages/ui/src/report-letters.ts",
+    "packages/ui/src/society-view.ts",
+    "packages/ui/src/version.ts",
+    "packages/ui/src/world-npc-session.ts",
+    "packages/ui/src/world-session.ts"
+  ],
+  "counts": {
+    "core": 66,
+    "content": 2,
+    "simulation": 30,
+    "persistence": 9,
+    "ui": 60
+  },
+  "edges": [
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/character-life-save.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 1,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 7,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 8,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/upgrade-v14.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/upgrade-v15.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/world-session-save.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/character-life-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/character-life-observation.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/craft-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/crime-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/crisis-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/household-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/item-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/law-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/mansion-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/mansion-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-acquisition.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-auction.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-interaction-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-interaction-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-life-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/order-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/outside-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/purse-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/purse-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/society-facilities.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/society-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-immigration.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-week.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-week.ts",
+      "line": 9,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-week.ts",
+      "line": 15,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/workshop-operation.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/world-npc-apply.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/AcquisitionPanel.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/AcquisitionPanel.svelte",
+      "line": 4,
+      "column": 3,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterCreation.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeApp.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/CharacterLifeApp.svelte",
+      "line": 4,
+      "column": 3,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "line": 7,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "line": 9,
+      "column": 3,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeCity.svelte",
+      "line": 5,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeCity.svelte",
+      "line": 18,
+      "column": 23,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "line": 4,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "line": 24,
+      "column": 46,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "line": 74,
+      "column": 55,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterProfile.svelte",
+      "line": 6,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CouncilPanel.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CrisisCard.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/DataInspector.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/EquipmentView.svelte",
+      "line": 3,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/EquipmentView.svelte",
+      "line": 4,
+      "column": 2,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/FurnishPanel.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/HomeRobberyCard.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/HouseholdNotice.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/InsideCity.svelte",
+      "line": 6,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/ItemCard.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/LibraryPanel.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/MansionPanel.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/MarketPanel.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/NeedsPanel.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/NpcSheet.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/OutsideCity.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/PotionPanel.svelte",
+      "line": 4,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/PursePanel.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/RolePicker.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/SocietyPopulation.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "content",
+      "file": "packages/ui/src/SocietyPopulation.svelte",
+      "line": 3,
+      "column": 2,
+      "specifier": "@haven/content"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/SocietyReport.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/SocietyReport.svelte",
+      "line": 3,
+      "column": 2,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/SoloWeekReport.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "line": 14,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "line": 15,
+      "column": 3,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "line": 16,
+      "column": 3,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/WorkshopPanel.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/acquisition-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/acquisition-view.ts",
+      "line": 6,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/character-life-session.ts",
+      "line": 1,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/character-life-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/character-life-session.ts",
+      "line": 127,
+      "column": 78,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/data-inspector.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/data-inspector.ts",
+      "line": 6,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/indexeddb-store.ts",
+      "line": 1,
+      "column": 2,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "../../simulation/src/household-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 4,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 5,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "../../simulation/src/household-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "../../simulation/src/tile-trial-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 4,
+      "column": 1,
+      "specifier": "../../simulation/src/mansion-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/mansion-view.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/mansion-view.ts",
+      "line": 8,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/npc-sheet-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/purse-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/report-letters.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/report-letters.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/report-letters.ts",
+      "line": 266,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 85,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 86,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 87,
+      "column": 1,
+      "specifier": "../../simulation/src/household-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 88,
+      "column": 1,
+      "specifier": "../../simulation/src/tile-trial-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 148,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 150,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 205,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 228,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 254,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/world-npc-session.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/world-npc-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    }
+  ],
+  "violations": [],
+  "cycles": [],
+  "errors": []
+}
+===== UTC end 2026-12-08T08:08:34Z  exit=0  seconds=8 : npm run check:architecture =====
+
+===== UTC start 2026-12-08T08:08:34Z : npm run test:architecture =====
+
+> build-settlement@0.1.0 test:architecture
+> node --test tools/architecture.test.mjs
+
+✔ static multiline: simulation -> core is PASS (66.3043ms)
+✔ static multiline: content -> core is VIOLATION (40.0887ms)
+✔ side effect: simulation -> core is PASS (44.6343ms)
+✔ side effect: content -> core is VIOLATION (38.0572ms)
+✔ default import: simulation -> core is PASS (43.5932ms)
+✔ default import: content -> core is VIOLATION (37.8865ms)
+✔ namespace import: simulation -> core is PASS (38.5755ms)
+✔ namespace import: content -> core is VIOLATION (36.3229ms)
+✔ type import: simulation -> core is PASS (37.0929ms)
+✔ type import: content -> core is VIOLATION (37.7844ms)
+✔ inline type import: simulation -> core is PASS (39.7306ms)
+✔ inline type import: content -> core is VIOLATION (37.3723ms)
+✔ named re-export: simulation -> core is PASS (39.6303ms)
+✔ named re-export: content -> core is VIOLATION (38.4738ms)
+✔ star re-export: simulation -> core is PASS (37.1201ms)
+✔ star re-export: content -> core is VIOLATION (37.7344ms)
+✔ namespace re-export: simulation -> core is PASS (36.2763ms)
+✔ namespace re-export: content -> core is VIOLATION (37.488ms)
+✔ type re-export: simulation -> core is PASS (36.4416ms)
+✔ type re-export: content -> core is VIOLATION (37.2417ms)
+✔ type star re-export: simulation -> core is PASS (37.1858ms)
+✔ type star re-export: content -> core is VIOLATION (35.9824ms)
+✔ dynamic import: simulation -> core is PASS (45.0568ms)
+✔ dynamic import: content -> core is VIOLATION (46.2611ms)
+✔ template dynamic import: simulation -> core is PASS (38.4035ms)
+✔ template dynamic import: content -> core is VIOLATION (37.3478ms)
+✔ import type expression: simulation -> core is PASS (39.3978ms)
+✔ import type expression: content -> core is VIOLATION (38.2014ms)
+✔ typeof import expression: simulation -> core is PASS (38.8201ms)
+✔ typeof import expression: content -> core is VIOLATION (45.7769ms)
+✔ import equals require: simulation -> core is PASS (38.4246ms)
+✔ import equals require: content -> core is VIOLATION (38.4931ms)
+✔ literal require: simulation -> core is PASS (37.7917ms)
+✔ literal require: content -> core is VIOLATION (36.9238ms)
+✔ template require: simulation -> core is PASS (39.7121ms)
+✔ template require: content -> core is VIOLATION (37.1404ms)
+✔ file URL: static multiline retains simulation -> core PASS (61.006ms)
+✔ file URL: static multiline retains content -> core VIOLATION (58.5977ms)
+✔ file URL: side effect retains simulation -> core PASS (59.9754ms)
+✔ file URL: side effect retains content -> core VIOLATION (60.422ms)
+✔ file URL: default import retains simulation -> core PASS (60.4229ms)
+✔ file URL: default import retains content -> core VIOLATION (56.6084ms)
+✔ file URL: namespace import retains simulation -> core PASS (63.9774ms)
+✔ file URL: namespace import retains content -> core VIOLATION (59.2854ms)
+✔ file URL: type import retains simulation -> core PASS (57.1096ms)
+✔ file URL: type import retains content -> core VIOLATION (57.9585ms)
+✔ file URL: inline type import retains simulation -> core PASS (56.5005ms)
+✔ file URL: inline type import retains content -> core VIOLATION (55.7864ms)
+✔ file URL: named re-export retains simulation -> core PASS (57.1899ms)
+✔ file URL: named re-export retains content -> core VIOLATION (63.6163ms)
+✔ file URL: star re-export retains simulation -> core PASS (56.8614ms)
+✔ file URL: star re-export retains content -> core VIOLATION (54.8929ms)
+✔ file URL: namespace re-export retains simulation -> core PASS (55.4505ms)
+✔ file URL: namespace re-export retains content -> core VIOLATION (57.353ms)
+✔ file URL: type re-export retains simulation -> core PASS (57.653ms)
+✔ file URL: type re-export retains content -> core VIOLATION (55.9791ms)
+✔ file URL: type star re-export retains simulation -> core PASS (56.4663ms)
+✔ file URL: type star re-export retains content -> core VIOLATION (55.5396ms)
+✔ file URL: dynamic import retains simulation -> core PASS (57.9217ms)
+✔ file URL: dynamic import retains content -> core VIOLATION (59.8106ms)
+✔ file URL: template dynamic import retains simulation -> core PASS (54.3345ms)
+✔ file URL: template dynamic import retains content -> core VIOLATION (53.928ms)
+✔ file URL: import type expression retains simulation -> core PASS (55.3181ms)
+✔ file URL: import type expression retains content -> core VIOLATION (55.0839ms)
+✔ file URL: typeof import expression retains simulation -> core PASS (56.4629ms)
+✔ file URL: typeof import expression retains content -> core VIOLATION (56.6086ms)
+✔ file URL: import equals require retains simulation -> core PASS (57.9128ms)
+✔ file URL: import equals require retains content -> core VIOLATION (60.1076ms)
+✔ file URL: literal require retains simulation -> core PASS (58.3044ms)
+✔ file URL: literal require retains content -> core VIOLATION (58.9163ms)
+✔ file URL: template require retains simulation -> core PASS (54.7481ms)
+✔ file URL: template require retains content -> core VIOLATION (54.7612ms)
+✔ file URL: all supported syntax in Svelte instance body (509.3713ms)
+✔ file URL: all supported syntax in Svelte module body (451.9321ms)
+✔ file URL: declarations, encoded names, URL normalization and .js -> .ts never execute source (142.0589ms)
+✔ file URL: malformed and missing targets are located INCOMPLETE, with CLI exit 2 (2447.7228ms)
+✔ file URL: platform paths and remote hosts cannot trigger filesystem lookup outside declared packages (91.3402ms)
+✔ file URL: package cycles retain witness locations and CLI violation exit; local file cycles stay legal (2359.2309ms)
+✔ the complete approved matrix, including type-only edges (420.0268ms)
+✔ normalized relative paths, index resolution, declarations and .js -> .ts (50.1095ms)
+✔ exact package identities, subpaths, escapes and external lookalikes (68.1265ms)
+✔ comments, regex, plain strings, template text and Svelte markup create no edges (42.9477ms)
+✔ Svelte module and instance scripts retain actual source lines (42.2078ms)
+✔ every dependency syntax is scanned in Svelte scripts (440.8063ms)
+✔ scope01: unsupported script generics="T" is explicitly INCOMPLETE (83.1139ms)
+✔ scope01: unsupported script generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (68.0594ms)
+✔ scope01: unsupported script generics="" is explicitly INCOMPLETE (61.8161ms)
+✔ scope01: unsupported script generics is explicitly INCOMPLETE (61.8557ms)
+✔ scope01: unsupported script generics="not valid TypeScript" is explicitly INCOMPLETE (62.5855ms)
+✔ scope01: unsupported script module generics="T" is explicitly INCOMPLETE (59.3445ms)
+✔ scope01: unsupported script module generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (59.4314ms)
+✔ scope01: unsupported script module generics="" is explicitly INCOMPLETE (60.9568ms)
+✔ scope01: unsupported script module generics is explicitly INCOMPLETE (61.4862ms)
+✔ scope01: unsupported script module generics="not valid TypeScript" is explicitly INCOMPLETE (59.7579ms)
+✔ scope01: unsupported script context="module" generics="T" is explicitly INCOMPLETE (59.8669ms)
+✔ scope01: unsupported script context="module" generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (62.3536ms)
+✔ scope01: unsupported script context="module" generics="" is explicitly INCOMPLETE (63.552ms)
+✔ scope01: unsupported script context="module" generics is explicitly INCOMPLETE (61.5564ms)
+✔ scope01: unsupported script context="module" generics="not valid TypeScript" is explicitly INCOMPLETE (61.406ms)
+✔ scope01: attribute-like comments, script strings, markup and CSS stay excluded (46.4684ms)
+✔ scope01: TypeScript generic/type body dependencies retain ui -> core enforcement (53.1876ms)
+✔ scope01: TypeScript generic/type body dependencies retain content -> core enforcement (55.6681ms)
+✔ scope01: declarations generic/type body dependencies retain ui -> core enforcement (43.7392ms)
+✔ scope01: declarations generic/type body dependencies retain content -> core enforcement (42.6936ms)
+✔ scope01: Svelte instance body generic/type body dependencies retain ui -> core enforcement (49.586ms)
+✔ scope01: Svelte instance body generic/type body dependencies retain content -> core enforcement (45.7359ms)
+✔ scope01: Svelte module body generic/type body dependencies retain ui -> core enforcement (45.7026ms)
+✔ scope01: Svelte module body generic/type body dependencies retain content -> core enforcement (51.515ms)
+✔ scope01: unsupported attributes preserve proven body edges in both script blocks (44.1506ms)
+✔ scope01: unsupported generics CLI exits 2 with a located error, not a violation (4707.5554ms)
+✔ s1: expression-valued generics={"T"} gets its actual multiline location (86.8062ms)
+✔ s1: expression-valued generics={'T'} gets its actual multiline location (68.7957ms)
+✔ s1: expression-valued generics={`T`} gets its actual multiline location (65.4009ms)
+✔ s1: expression-valued generics={typeName} gets its actual multiline location (63.1612ms)
+✔ s1: expression-valued module generics={"T"} gets its actual multiline location (61.3224ms)
+✔ s1: expression-valued module generics={'T'} gets its actual multiline location (63.0703ms)
+✔ s1: expression-valued module generics={`T`} gets its actual multiline location (61.075ms)
+✔ s1: expression-valued module generics={typeName} gets its actual multiline location (64.3757ms)
+✔ s1: expression-valued context="module" generics={"T"} gets its actual multiline location (63.2836ms)
+✔ s1: expression-valued context="module" generics={'T'} gets its actual multiline location (60.5104ms)
+✔ s1: expression-valued context="module" generics={`T`} gets its actual multiline location (66.3893ms)
+✔ s1: expression-valued context="module" generics={typeName} gets its actual multiline location (60.3877ms)
+✔ s1: parser fallback retains every required dependency syntax in instance body (467.4848ms)
+✔ s1: parser fallback retains every required dependency syntax in module body (456.0364ms)
+✔ s1: fallback keeps both body type violations and attribute locations across script blocks (44.9734ms)
+✔ s1: BOM ranges preserve multiline attribute and body locations (39.6144ms)
+✔ s1: fallback reports computed body imports alongside the unsupported attribute (37.2253ms)
+✔ s1: fallback distinguishes actual script attributes from comment/string/markup/CSS lookalikes (69.2277ms)
+✔ s1: a malformed body remains an INCOMPLETE parse failure (36.1583ms)
+✔ s1: the reported expression-attribute CLI reproduction exits 2 with line and reason (2349.3691ms)
+✔ scan includes exactly eligible production .ts/.svelte, recursively (76.0064ms)
+✔ computed dependency cannot pass: import(name); (34.3932ms)
+✔ computed dependency cannot pass: import(`@haven/${name}`); (35.2117ms)
+✔ computed dependency cannot pass: import('@haven/' + name); (33.9578ms)
+✔ computed dependency cannot pass: require(name); (33.6348ms)
+✔ computed dependency cannot pass: require(); (33.6655ms)
+✔ unresolved internal/relative dependency: import './missing'; (35.147ms)
+✔ unresolved internal/relative dependency: import '@haven/core/no-such-file'; (35.7176ms)
+✔ unresolved internal/relative dependency: import '@haven/core/../../missing'; (33.3971ms)
+✔ relative asset imports resolve without expanding the production scan (56.6341ms)
+✔ parse error is incomplete verification: packages/core/src/index.ts const = ; (35.2491ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script lang="ts">const = ;</script> (36.9151ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script>import "@haven/core";</script><div> (36.9193ms)
+✔ missing and empty scope fail without fabricated line numbers (28.9189ms)
+✔ a scope containing only excluded files is empty (34.0381ms)
+✔ unreadable root and source preserve path/cause without a line (30.38ms)
+✔ manifest failure cannot make internal imports appear external (36.305ms)
+✔ two/three package cycles include a witness and every import location (59.6061ms)
+✔ within-package file cycles are legal, package DAG has no cycles (44.9294ms)
+✔ diagnostics and graph output are stable across scans and creation order (94.1255ms)
+✔ symlink escape is verification failure, never scanned or followed (57.2964ms)
+✔ a source root symlink cannot escape and an internal symlink can be scanned (87.5967ms)
+✔ inspected TypeScript, Svelte and local config code is never executed (47.8028ms)
+✔ CLI exit 0/1/2 means PASS/VIOLATION/INCOMPLETE; output is stable JSON (18189.8845ms)
+ℹ tests 154
+ℹ suites 0
+ℹ pass 154
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 42812.9436
+===== UTC end 2026-12-08T08:09:18Z  exit=0  seconds=44 : npm run test:architecture =====
+
+===== UTC start 2026-12-08T08:09:18Z : npm test =====
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+
+ Test Files  185 passed (185)
+      Tests  3763 passed (3763)
+   Start at  15:09:26
+   Duration  124.44s (transform 36.80s, setup 0ms, import 142.90s, tests 411.81s, environment 101ms)
+
+===== UTC end 2026-12-08T08:11:30Z  exit=0  seconds=132 : npm test =====
+
+===== UTC start 2026-12-08T08:11:30Z : npm run build =====
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 318 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/RolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[35massets/MarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[35massets/ItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[35massets/NpcSheet-ByfZgjLt.css               [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+[2mdist/[22m[35massets/WorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[35massets/EquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[35massets/MansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[35massets/index-DHDjUTPV.css                  [39m[1m[2m 32.72 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+[2mdist/[22m[36massets/RolePicker-HFTb_9U0.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.92 kB[22m
+[2mdist/[22m[36massets/MarketPanel-CEFwuHHX.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[36massets/ItemCard-CNhBjcJX.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[36massets/WorkshopPanel-Djzr0bo-.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+[2mdist/[22m[36massets/NpcSheet-cQr1vv_7.js                [39m[1m[2m  9.69 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+[2mdist/[22m[36massets/EquipmentView-CuJIPNty.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+[2mdist/[22m[36massets/MansionPanel-8k0qaL7j.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+[2mdist/[22m[36massets/index-QjddhxSB.js                   [39m[1m[33m596.17 kB[39m[22m[2m │ gzip: 191.33 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.17s[39m
+===== UTC end 2026-12-08T08:12:00Z  exit=0  seconds=30 : npm run build =====
+CI=1 (exported before the smoke)
+
+===== UTC start 2026-12-08T08:12:00Z : npm run test:smoke =====
+
+> build-settlement@0.1.0 pretest:smoke
+> npm run build:regression --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 build:regression
+> vite build regression --config vite.config.ts --outDir dist
+
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 319 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.45 kB[22m[1m[22m[2m │ gzip:   0.31 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/RolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[35massets/MarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[35massets/ItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[35massets/NpcSheet-ByfZgjLt.css               [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.66 kB[22m
+[2mdist/[22m[35massets/WorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[35massets/EquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[35massets/MansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[35massets/index-DHDjUTPV.css                  [39m[1m[2m 32.72 kB[22m[1m[22m[2m │ gzip:   6.67 kB[22m
+[2mdist/[22m[36massets/RolePicker-HFTb_9U0.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.92 kB[22m
+[2mdist/[22m[36massets/MarketPanel-CEFwuHHX.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[36massets/ItemCard-CNhBjcJX.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[36massets/WorkshopPanel-Djzr0bo-.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+[2mdist/[22m[36massets/NpcSheet-cQr1vv_7.js                [39m[1m[2m  9.69 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+[2mdist/[22m[36massets/EquipmentView-CuJIPNty.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.53 kB[22m
+[2mdist/[22m[36massets/MansionPanel-8k0qaL7j.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+[2mdist/[22m[36massets/index-QjddhxSB.js                   [39m[1m[33m596.17 kB[39m[22m[2m │ gzip: 191.33 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.82s[39m
+
+> build-settlement@0.1.0 test:smoke
+> playwright test
+
+
+Running 474 tests using 1 worker
+
+  ok   1 [chromium] › tests\e2e\acquisition.spec.ts:26:3 › acquisition panels, keyboard bids and real report rows at 1280px (16.7s)
+  ok   2 [chromium] › tests\e2e\acquisition.spec.ts:26:3 › acquisition panels, keyboard bids and real report rows at 1600px (13.0s)
+  ok   3 [chromium] › tests\e2e\acquisition.spec.ts:100:1 › sells a market slave and releases a servant from the roster with exact weekly rows (8.3s)
+Largest acquisition checkpoint {"saveBytes":310400,"emptyWeekBytes":308380,"acquisitionDeltaBytes":2020,"indexedDbRowJsonBytes":326061,"rowCount":104,"npcCount":100,"stock":12,"lots":2,"actionsPerLot":[4,4],"departures":14,"recentEntriesPerNpc":20}
+  ok   4 [chromium] › tests\e2e\acquisition.spec.ts:133:1 › round-trips the largest representative 100-NPC market checkpoint through IndexedDB and JSON (3.7s)
+  ok   5 [chromium] › tests\e2e\acquisition.spec.ts:205:3 › acquisition tabs fit 320px and selecting an ordinary tile restores management focus (3.1s)
+  ok   6 [chromium] › tests\e2e\acquisition.spec.ts:205:3 › acquisition tabs fit 375px and selecting an ordinary tile restores management focus (2.4s)
+  ok   7 [chromium] › tests\e2e\autosave.spec.ts:28:1 › On by default: Plan next week writes one checkpoint equal to the real export (1.4s)
+  ok   8 [chromium] › tests\e2e\autosave.spec.ts:38:1 › Off: End Week and Plan next week leave the slot and checkpoint IO unchanged (1.4s)
+  ok   9 [chromium] › tests\e2e\autosave.spec.ts:45:1 › Write failure: the exact autosave status appears and previous bytes survive (1.4s)
+  ok  10 [chromium] › tests\e2e\autosave.spec.ts:53:1 › Never: creating a New Game and importing a checkpoint do not autosave (1.1s)
+  ok  11 [chromium] › tests\e2e\character-life-boundary.spec.ts:282:1 › same-session UI projection through assignment and full week (2.0m)
+  ok  12 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 375px (24.1s)
+  ok  13 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 1280px (31.2s)
+  ok  14 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 1600px › native control text preserves active and inactive contrast (2.9s)
+  ok  15 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1600px › life shell accessibility baseline (2.1m)
+  ok  16 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1600px › long character and report content reflows (11.1s)
+  ok  17 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 1280px › native control text preserves active and inactive contrast (1.9s)
+  ok  18 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1280px › life shell accessibility baseline (2.1m)
+  ok  19 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1280px › long character and report content reflows (12.3s)
+  ok  20 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 375px › native control text preserves active and inactive contrast (2.2s)
+  ok  21 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 375px › life shell accessibility baseline (2.1m)
+  ok  22 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 375px › long character and report content reflows (11.3s)
+  ok  23 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 320px › native control text preserves active and inactive contrast (1.9s)
+  ok  24 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 320px › life shell accessibility baseline (2.1m)
+  ok  25 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 320px › long character and report content reflows (11.2s)
+  ok  26 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:404:1 › ledger font family at 1280px (557ms)
+  ok  27 [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:410:1 › ledger fonts blocked reflows at 375px with 44px buttons (1.3s)
+  ok  28 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 320px (2.2s)
+  ok  29 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 375px (2.2s)
+  ok  30 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1280px (2.2s)
+  ok  31 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1600px (2.3s)
+  ok  32 [chromium] › tests\e2e\character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 375px (5.4s)
+  ok  33 [chromium] › tests\e2e\character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 1280px (5.5s)
+  ok  34 [chromium] › tests\e2e\character-life-navigation.spec.ts:155:1 › leaving Report does not acknowledge the week (1.7s)
+  ok  35 [chromium] › tests\e2e\character-life-navigation.spec.ts:195:1 › food stock remains reachable when sidebar collapses (2.2s)
+  ok  36 [chromium] › tests\e2e\character-life-navigation.spec.ts:220:1 › report calendar parser reconstructs absolute weeks independently (129ms)
+  ok  37 [chromium] › tests\e2e\character-life-navigation.spec.ts:225:1 › fulfillment states match strip and report (46.7s)
+  ok  38 [chromium] › tests\e2e\character-life-navigation.spec.ts:251:1 › near-full requirement track retains 99.99 percent exactly (804ms)
+  ok  39 [chromium] › tests\e2e\character-life-navigation.spec.ts:265:1 › all Life calendar surfaces cross year boundaries (10.6s)
+  ok  40 [chromium] › tests\e2e\character-life-navigation.spec.ts:300:1 › rejected load keeps absolute week 41 diagnostic beside Year 2 presentation (1.4s)
+  ok  41 [chromium] › tests\e2e\character-life-navigation.spec.ts:315:3 › pending load error is visible in active window: Information (4.7s)
+  ok  42 [chromium] › tests\e2e\character-life-navigation.spec.ts:315:3 › pending load error is visible in active window: Player (4.7s)
+  ok  43 [chromium] › tests\e2e\character-life-navigation.spec.ts:315:3 › pending load error is visible in active window: Population (4.6s)
+  ok  44 [chromium] › tests\e2e\character-life-navigation.spec.ts:347:3 › full-body placeholder preserves profile disclosure at 375px (4.5s)
+  ok  45 [chromium] › tests\e2e\character-life-navigation.spec.ts:347:3 › full-body placeholder preserves profile disclosure at 1280px (4.6s)
+  ok  46 [chromium] › tests\e2e\character-life-navigation.spec.ts:411:1 › age-17 checkpoint rejection preserves the valid profile and open adult disclosure (2.8s)
+  ok  47 [chromium] › tests\e2e\character-life-navigation.spec.ts:438:1 › one character window remembers areas and closes new-person disclosures (8.0s)
+  ok  48 [chromium] › tests\e2e\character-life-navigation.spec.ts:496:1 › inventory shows equipment and player unavailable areas stay honest (2.5s)
+  ok  49 [chromium] › tests\e2e\character-life-navigation.spec.ts:519:1 › NPC Work uses the displayed post and reports stale choices locally (4.2s)
+  ok  50 [chromium] › tests\e2e\character-life-navigation.spec.ts:587:1 › life shell navigation is read-only (2.2s)
+  ok  51 [chromium] › tests\e2e\character-life-navigation.spec.ts:619:1 › city actions retain costs and targeted errors (2.4s)
+  ok  52 [chromium] › tests\e2e\character-life-navigation.spec.ts:666:1 › turn repeat is guarded without stealing focus (2.0s)
+  ok  53 [chromium] › tests\e2e\character-life-navigation.spec.ts:718:1 › unavailable Life Plan next week is visibly inactive (1.1s)
+  ok  54 [chromium] › tests\e2e\character-life-navigation.spec.ts:755:1 › report oracle formatter preserves grouped exact milli values (97ms)
+  ok  55 [chromium] › tests\e2e\character-life-navigation.spec.ts:761:1 › report oracle parser preserves grouped exact milli integers (97ms)
+  ok  56 [chromium] › tests\e2e\character-life-navigation.spec.ts:767:1 › report oracle parser rejects malformed grouping and sub-milli precision (115ms)
+  ok  57 [chromium] › tests\e2e\character-life-navigation.spec.ts:771:1 › UI snapshots retain ErrorLog history, counts and diagnostic feedback (1.3s)
+  ok  58 [chromium] › tests\e2e\character-life-navigation.spec.ts:792:1 › checkpoint feedback normalization rejects unrelated diagnostic changes (2.2s)
+  ok  59 [chromium] › tests\e2e\character-life-navigation.spec.ts:822:1 › unapplied drafts survive navigation with committed-only resolution (6.9s)
+  ok  60 [chromium] › tests\e2e\character-life-navigation.spec.ts:880:1 › unapplied drafts follow distinct workforce and post lifetimes (2.2s)
+  ok  61 [chromium] › tests\e2e\character-life-navigation.spec.ts:938:3 › same-id load resets UI only after publication: Continue (3.8s)
+  ok  62 [chromium] › tests\e2e\character-life-navigation.spec.ts:965:3 › same-ID Player private disclosure resets on successful Continue (1.4s)
+  ok  63 [chromium] › tests\e2e\character-life-navigation.spec.ts:938:3 › same-id load resets UI only after publication: Import (3.9s)
+  ok  64 [chromium] › tests\e2e\character-life-navigation.spec.ts:965:3 › same-ID Player private disclosure resets on successful Import (1.3s)
+  ok  65 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: invalid JSON (4.3s)
+  ok  66 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: incompatible schema (4.1s)
+  ok  67 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: oversize (4.2s)
+  ok  68 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: invalid local Continue (4.3s)
+  ok  69 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: read rejection (4.1s)
+  ok  70 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: Report phase (4.4s)
+  ok  71 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: stale revision (4.4s)
+  ok  72 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: superseded reads (3.8s)
+  ok  73 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: newer Import (3.1s)
+  ok  74 [chromium] › tests\e2e\character-life-navigation.spec.ts:1014:3 › rejected and superseded loads preserve UI intent: later Continue (3.2s)
+  ok  75 [chromium] › tests\e2e\character-life-navigation.spec.ts:1082:1 › rejected and superseded loads preserve UI intent: open Player disclosure (1.0s)
+  ok  76 [chromium] › tests\e2e\character-life-navigation.spec.ts:1095:1 › rejected and superseded loads preserve UI intent: targeted workforce error (1.9s)
+  ok  77 [chromium] › tests\e2e\character-life-navigation.spec.ts:1109:3 › report matches complete executor projection: shortage (8.9s)
+  ok  78 [chromium] › tests\e2e\character-life-navigation.spec.ts:1109:3 › report matches complete executor projection: zero (9.4s)
+  ok  79 [chromium] › tests\e2e\character-life-navigation.spec.ts:1109:3 › report matches complete executor projection: precision (9.9s)
+  ok  80 [chromium] › tests\e2e\character-life-navigation.spec.ts:1109:3 › report matches complete executor projection: service (8.9s)
+  ok  81 [chromium] › tests\e2e\character-life-navigation.spec.ts:1109:3 › report matches complete executor projection: empty (8.8s)
+  ok  82 [chromium] › tests\e2e\character-life-navigation.spec.ts:1160:5 › player flows at 1280px › F1 weekly turn — keyboard (28.9s)
+  ok  83 [chromium] › tests\e2e\character-life-navigation.spec.ts:1231:5 › player flows at 1280px › turn pointer repeats remain guarded (1.8s)
+  ok  84 [chromium] › tests\e2e\character-life-navigation.spec.ts:1262:5 › player flows at 1280px › F2 manager assignment — keyboard (10.3s)
+  ok  85 [chromium] › tests\e2e\character-life-navigation.spec.ts:1302:5 › player flows at 1280px › F3 read people (6.2s)
+  ok  86 [chromium] › tests\e2e\character-life-navigation.spec.ts:1370:5 › player flows at 1280px › F4 session reset and atomic failures (9.8s)
+  ok  87 [chromium] › tests\e2e\character-life-navigation.spec.ts:1160:5 › player flows at 375px › F1 weekly turn — keyboard (27.5s)
+  ok  88 [chromium] › tests\e2e\character-life-navigation.spec.ts:1231:5 › player flows at 375px › turn pointer repeats remain guarded (1.7s)
+  ok  89 [chromium] › tests\e2e\character-life-navigation.spec.ts:1262:5 › player flows at 375px › F2 manager assignment — keyboard (9.3s)
+  ok  90 [chromium] › tests\e2e\character-life-navigation.spec.ts:1302:5 › player flows at 375px › F3 read people (6.1s)
+  ok  91 [chromium] › tests\e2e\character-life-navigation.spec.ts:1370:5 › player flows at 375px › F4 session reset and atomic failures (9.7s)
+  ok  92 [chromium] › tests\e2e\character-life-navigation.spec.ts:1439:1 › B2 Report view switches after End Week and guards double Enter (1.3s)
+  ok  93 [chromium] › tests\e2e\character-life-navigation.spec.ts:1462:1 › B2 City Report City preserves export and saved checkpoint (1.5s)
+  ok  94 [chromium] › tests\e2e\character-life-navigation.spec.ts:1479:1 › B2 pending load error remains visible while Report is selected (3.4s)
+  ok  95 [chromium] › tests\e2e\character-life.spec.ts:23:1 › start screen shows Character Life with New Game, Continue locally, Import (486ms)
+  ok  96 [chromium] › tests\e2e\character-life.spec.ts:33:1 › Create character is disabled until a name is entered; age 17 shows the age message (1.0s)
+  ok  97 [chromium] › tests\e2e\character-life.spec.ts:55:1 › Next/Back keep entered values across tabs; arrow keys move between tabs (1.2s)
+  ok  98 [chromium] › tests\e2e\character-life.spec.ts:93:1 › Cancel returns to start and a new draft is empty (852ms)
+  ok  99 [chromium] › tests\e2e\character-life.spec.ts:110:1 › double click on Create character opens exactly one game (997ms)
+  ok 100 [chromium] › tests\e2e\character-life.spec.ts:125:1 › preset changes appearance fields; Review shows the short line (824ms)
+  ok 101 [chromium] › tests\e2e\character-life.spec.ts:145:1 › private adult section is collapsed by default and records optional values (854ms)
+  ok 102 [chromium] › tests\e2e\character-life.spec.ts:164:1 › Continue locally with empty slot shows the message and stays on start (496ms)
+  ok 103 [chromium] › tests\e2e\character-life.spec.ts:173:1 › importing a foreign file shows the Character Life message and stays on start (536ms)
+  ok 104 [chromium] › tests\e2e\character-life.spec.ts:213:1 › after creation the Player window is alone; importing 3 generated NPCs opens one profile at a time (3.2s)
+  ok 105 [chromium] › tests\e2e\character-life.spec.ts:250:1 › assigning a Hall resident to field-1 changes its long text to "currently manages the Farm." (1.9s)
+  ok 106 [chromium] › tests\e2e\character-life.spec.ts:262:1 › Private section is collapsed by default (939ms)
+  ok 107 [chromium] › tests\e2e\character-life.spec.ts:274:1 › Save locally, reload, Continue locally restores player name, profiles and posts (2.5s)
+  ok 108 [chromium] › tests\e2e\character-life.spec.ts:293:1 › Export then Import in a new game restores the session; file name matches the life pattern (3.2s)
+  ok 109 [chromium] › tests\e2e\character-life.spec.ts:312:1 › importing an NPC-world export into world-life is rejected with the Character Life incompatible message and nothing changes (2.2s)
+  ok 110 [chromium] › tests\e2e\character-life.spec.ts:326:1 › life Save locally leaves the NPC-world and world slots unchanged (1.1s)
+  ok 111 [chromium] › tests\e2e\character-life.spec.ts:340:1 › Life report and checkpoint operations preserve every other-mode slot byte-for-byte (2.0s)
+  ok 112 [chromium] › tests\e2e\character-life.spec.ts:359:1 › Import during Report shows "Choose Plan next week before importing." (1.7s)
+  ok 113 [chromium] › tests\e2e\character-life.spec.ts:416:1 › 64-character unbroken name, birth name, label and biography stay inside their cards at 375px (1.2s)
+  ok 114 [chromium] › tests\e2e\character-life.spec.ts:421:1 › desktop profiles are unaffected: short values stay on one line and long text still fits at 1280px (1.8s)
+  ok 115 [chromium] › tests\e2e\crafting.spec.ts:33:1 › C1 1280 builds a Smithy, refines 2 Iron, upgrades a Player ring, cancels, brews and receives outputs (3.5s)
+  ok 116 [chromium] › tests\e2e\crafting.spec.ts:75:1 › C1 keyboard Place and Cancel keep surviving focus, and hidden Brew never enters Characters tab order (6.6s)
+  ok 117 [chromium] › tests\e2e\crafting.spec.ts:93:1 › C1 Hospital and Drug Store Brew tabs permit unstaffed orders and preserve the default Buy path (1.7s)
+  ok 118 [chromium] › tests\e2e\crafting.spec.ts:107:1 › C1 queue holds inputs/Money, shows ready outputs, and failed cancel stays atomic with a panel error (1.3s)
+  ok 119 [chromium] › tests\e2e\crafting.spec.ts:122:1 › F1 no-Herbs Hospital forecast agrees with End Week and explains why the queue waits (5.5s)
+  ok 120 [chromium] › tests\e2e\crafting.spec.ts:157:1 › C2 Common/Rare cards name the Smithy material; Epic and Legendary cards have no upgrade hint (867ms)
+  ok 121 [chromium] › tests\e2e\crafting.spec.ts:167:1 › C2 Quartermaster visible tables reconstruct every craft event, waiting output and idle workshop (4.8s)
+  ok 122 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility smithy-queue at 1280 (3.3s)
+  ok 123 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility brew-tab at 1280 (4.5s)
+  ok 124 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility drug-store-brew at 1280 (4.4s)
+  ok 125 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility quartermaster-rows at 1280 (4.9s)
+  ok 126 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility smithy-queue at 1600 (3.3s)
+  ok 127 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility brew-tab at 1600 (4.5s)
+  ok 128 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility drug-store-brew at 1600 (4.4s)
+  ok 129 [chromium] › tests\e2e\crafting.spec.ts:219:3 › C2 accessibility quartermaster-rows at 1600 (4.8s)
+  ok 130 [chromium] › tests\e2e\crafting.spec.ts:237:33 › C2 new workshops and report reflow at 320 (11.2s)
+  ok 131 [chromium] › tests\e2e\crafting.spec.ts:237:33 › C2 new workshops and report reflow at 375 (11.1s)
+  ok 132 [chromium] › tests\e2e\crime.spec.ts:11:55 › robbery report and resulting state match the crafted save (4.9s)
+  ok 133 [chromium] › tests\e2e\crime.spec.ts:11:55 › raid report and resulting state match the crafted save (4.8s)
+  ok 134 [chromium] › tests\e2e\crime.spec.ts:11:55 › wound report and resulting state match the crafted save (5.0s)
+  ok 135 [chromium] › tests\e2e\crime.spec.ts:24:1 › assassination clears checkpoint, Continue refuses and New Game works (1.7s)
+  ok 136 [chromium] › tests\e2e\crisis.spec.ts:11:1 › Demand card locks End Week; Pay applies once and appears in the next report (5.1s)
+  ok 137 [chromium] › tests\e2e\crisis.spec.ts:18:1 › all choices show availability reasons and dispatch through Information (2.7s)
+  ok 138 [chromium] › tests\e2e\crisis.spec.ts:23:1 › last hungry Rebellion week clears save; reload offers New Game at Calm (1.6s)
+  ok 139 [chromium] › tests\e2e\crisis.spec.ts:29:1 › Fallen screen New Game opens Character Creation directly (876ms)
+  ok 140 [chromium] › tests\e2e\crisis.spec.ts:32:1 › normal End Week preserves a manual checkpoint byte-for-byte (1.0s)
+  ok 141 [chromium] › tests\e2e\crisis.spec.ts:38:1 › B2 pending crisis dispatches from Report and leaves the view selected (1.1s)
+  ok 142 [chromium] › tests\e2e\difficulty.spec.ts:6:3 › New Game difficulty is keyboard-selectable and survives storage at 1280 (2.3s)
+  ok 143 [chromium] › tests\e2e\difficulty.spec.ts:6:3 › New Game difficulty is keyboard-selectable and survives storage at 1600 (2.3s)
+  ok 144 [chromium] › tests\e2e\error-log.spec.ts:45:1 › both entries expose an English panel; real JSON download persists on its origin while games reset (3.9s)
+  ok 145 [chromium] › tests\e2e\error-log.spec.ts:71:1 › real guard failures and alternating global errors retain only the last five groups (3.0s)
+  ok 146 [chromium] › tests\e2e\error-log.spec.ts:91:5 › weekly throw dispatcher failure never records or renders arbitrary error data (2.0s)
+  ok 147 [chromium] › tests\e2e\error-log.spec.ts:91:5 › weekly unknown dispatcher failure never records or renders arbitrary error data (1.9s)
+  ok 148 [chromium] › tests\e2e\error-log.spec.ts:109:1 › global capture ignores raw event objects and resources, bounds storms, and uses the latest mode clock without network (2.6s)
+  ok 149 [chromium] › tests\e2e\error-log.spec.ts:141:1 › weekly native uncaught errors and rejected promises are captured after initialization without exporting their contents (887ms)
+  ok 150 [chromium] › tests\e2e\error-log.spec.ts:155:1 › production keeps old R1 log records on its origin and captures the new Weekly clock without bridging regression storage (2.5s)
+  ok 151 [chromium] › tests\e2e\error-log.spec.ts:180:3 › getter storage failure keeps export and gameplay working in RAM without retries (2.4s)
+  ok 152 [chromium] › tests\e2e\error-log.spec.ts:180:3 › quota storage failure keeps export and gameplay working in RAM without retries (2.3s)
+  ok 153 [chromium] › tests\e2e\error-log.spec.ts:199:1 › corrupt storage discards only the logger key; export failure keeps the in-memory log (1.3s)
+  ok 154 [chromium] › tests\e2e\error-log.spec.ts:213:1 › panel remains usable with no active settlement and keyboard-triggered download (850ms)
+  ok 155 [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip (29ms)
+  ok 156 [chromium] › tests\e2e\first-download.spec.ts:61:1 › the game screen requests no file beyond the first download until a panel opens (1.3s)
+  ok 157 [chromium] › tests\e2e\first-download.spec.ts:67:1 › opening a panel loads its own file (1.5s)
+  ok 158 [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working (2.0s)
+  ok 159 [chromium] › tests\e2e\garrison.spec.ts:8:1 › New Game shows zero soldiers and fits both widths (902ms)
+  ok 160 [chromium] › tests\e2e\garrison.spec.ts:12:1 › Watch House staffing, level-two capacity and three-worker refusal (5.7s)
+  ok 161 [chromium] › tests\e2e\garrison.spec.ts:21:1 › crafted raid reports garrison deaths with complete Order parity (4.4s)
+  ok 162 [chromium] › tests\e2e\goods-stock.spec.ts:5:85 › Society five-week report and navigation parity at 375px (23.3s)
+  ok 163 [chromium] › tests\e2e\goods-stock.spec.ts:5:85 › Society five-week report and navigation parity at 1280px (24.0s)
+  ok 164 [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280 (8.8s)
+  ok 165 [chromium] › tests\e2e\home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1280 (2.2s)
+  ok 166 [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600 (9.1s)
+  ok 167 [chromium] › tests\e2e\home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1600 (2.2s)
+  ok 168 [chromium] › tests\e2e\home-robbery.spec.ts:137:1 › rejects a robbery card one milli above Money and preserves the session and local checkpoint (1.4s)
+  ok 169 [chromium] › tests\e2e\home-robbery.spec.ts:160:1 › shows the exact card exposure and option losses after a permitted donation (2.0s)
+  ok 170 [chromium] › tests\e2e\home-robbery.spec.ts:181:1 › blocks a 5 Money Market purchase only while the same balance includes a 4 Money hold (2.4s)
+  ok 171 [chromium] › tests\e2e\home-robbery.spec.ts:220:1 › shows crisis first and resumes between the two answers from IndexedDB and JSON (3.9s)
+  ok 172 [chromium] › tests\e2e\household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1280 (6.5s)
+  ok 173 [chromium] › tests\e2e\household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1600 (6.4s)
+  ok 174 [chromium] › tests\e2e\import-alert.spec.ts:58:3 › in-game import of a real v13 checkpoint keeps the older-version alert (1.3s)
+  ok 175 [chromium] › tests\e2e\import-alert.spec.ts:58:3 › in-game import of malformed JSON explains that the game was preserved (1.2s)
+  ok 176 [chromium] › tests\e2e\import-alert.spec.ts:58:3 › in-game import of a robbery card one milli above Money explains that the game was preserved (1.2s)
+  ok 177 [chromium] › tests\e2e\import-alert.spec.ts:58:3 › in-game import of a file over 1 MiB keeps the size alert (1.6s)
+  ok 178 [chromium] › tests\e2e\import-alert.spec.ts:75:1 › in-game import during Report keeps the phase alert (1.5s)
+  ok 179 [chromium] › tests\e2e\items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state (1.5s)
+  ok 180 [chromium] › tests\e2e\items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects (943ms)
+  ok 181 [chromium] › tests\e2e\items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels (1.2s)
+  ok 182 [chromium] › tests\e2e\items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect (5.8s)
+  ok 183 [chromium] › tests\e2e\items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell (2.2s)
+  ok 184 [chromium] › tests\e2e\items.spec.ts:104:1 › C2 claims temporary storage through the command path (1.2s)
+  ok 185 [chromium] › tests\e2e\items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health (1.7s)
+  ok 186 [chromium] › tests\e2e\items.spec.ts:125:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards (4.4s)
+  ok 187 [chromium] › tests\e2e\items.spec.ts:131:1 › C2 health line and wounds death letter use the exact approved copy (903ms)
+  ok 188 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility equipment at 1280 (8.1s)
+  ok 189 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility market at 1280 (4.3s)
+  ok 190 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility potions at 1280 (3.3s)
+  ok 191 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility letters at 1280 (1.3s)
+  ok 192 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility equipment at 1600 (7.9s)
+  ok 193 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility market at 1600 (4.2s)
+  ok 194 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility potions at 1600 (3.2s)
+  ok 195 [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility letters at 1600 (1.1s)
+C1 attempt 3 Farm proof {"effective":61,"percent":2,"extraWheat":80,"visibleWheatDelta":"0.08"}
+  ok 196 [chromium] › tests\e2e\items.spec.ts:189:1 › C1 card preview and keyboard equip on a posted NPC change the next report (1.9s)
+  ok 197 [chromium] › tests\e2e\items.spec.ts:219:1 › C1 Destroy confirms, cancels and accepts with the keyboard (1.7s)
+  ok 198 [chromium] › tests\e2e\items.spec.ts:229:1 › Review F1 Destroy restores keyboard focus after removal, Cancel and Escape (5.5s)
+  ok 199 [chromium] › tests\e2e\laws.spec.ts:9:1 › New Game builds and staffs the Council, votes and reports Poor Relief (7.1s)
+  ok 200 [chromium] › tests\e2e\laws.spec.ts:23:1 › crafted laws show full slots, repeal cooldown and resolve the promise after four weeks (17.0s)
+  ok 201 [chromium] › tests\e2e\ledger.spec.ts:62:1 › B3 empty Report and blocked fonts retain the fallback at both widths (2.7s)
+  ok 202 [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 new-game letters preserve rows, Details and complete report parity (8.8s)
+  ok 203 [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 crime-raid letters preserve rows, Details and complete report parity (8.8s)
+  ok 204 [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 crime-wound letters preserve rows, Details and complete report parity (8.8s)
+  ok 205 [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 laws letters preserve rows, Details and complete report parity (9.1s)
+  ok 206 [chromium] › tests\e2e\ledger.spec.ts:124:1 › B3 urgent letter precedes reports and keeps crisis command behavior (5.5s)
+  ok 207 [chromium] › tests\e2e\ledger.spec.ts:145:3 › B3 rebellion is one sealed letter with unchanged fall behavior (1.2s)
+  ok 208 [chromium] › tests\e2e\ledger.spec.ts:145:3 › B3 assassination is one sealed letter with unchanged fall behavior (1.2s)
+  ok 209 [chromium] › tests\e2e\mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1280 (7.6s)
+  ok 210 [chromium] › tests\e2e\mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1600 (7.8s)
+  ok 211 [chromium] › tests\e2e\mansion-furniture.spec.ts:67:3 › F5 clears training with real preceding-control keys at 1280 (2.1s)
+  ok 212 [chromium] › tests\e2e\mansion-furniture.spec.ts:80:3 › F5 renders three extra beds and two ordinary slots at 1280 (1.8s)
+  ok 213 [chromium] › tests\e2e\mansion-furniture.spec.ts:94:3 › F5 held Money Buy boundary and its accessible reason at 1280 (2.5s)
+  ok 214 [chromium] › tests\e2e\mansion-furniture.spec.ts:107:3 › F10 following piece never inherits a moved piece destination at 1280 (1.8s)
+  ok 215 [chromium] › tests\e2e\mansion-furniture.spec.ts:67:3 › F5 clears training with real preceding-control keys at 1600 (2.0s)
+  ok 216 [chromium] › tests\e2e\mansion-furniture.spec.ts:80:3 › F5 renders three extra beds and two ordinary slots at 1600 (1.9s)
+  ok 217 [chromium] › tests\e2e\mansion-furniture.spec.ts:94:3 › F5 held Money Buy boundary and its accessible reason at 1600 (2.5s)
+  ok 218 [chromium] › tests\e2e\mansion-furniture.spec.ts:107:3 › F10 following piece never inherits a moved piece destination at 1600 (1.6s)
+  ok 219 [chromium] › tests\e2e\mansion-needs.spec.ts:5:3 › shows Player needs, grace and the exact Needs report row at 1280 (1.2s)
+  ok 220 [chromium] › tests\e2e\mansion-needs.spec.ts:30:3 › uses the preceding tab to assign and promote a Mansion resident at 1280 (2.0s)
+  ok 221 [chromium] › tests\e2e\mansion-needs.spec.ts:5:3 › shows Player needs, grace and the exact Needs report row at 1600 (1.3s)
+  ok 222 [chromium] › tests\e2e\mansion-needs.spec.ts:30:3 › uses the preceding tab to assign and promote a Mansion resident at 1600 (1.9s)
+  ok 223 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 40 and grace ending W1 (667ms)
+  ok 224 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W2 (762ms)
+  ok 225 [chromium] › tests\e2e\mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W1 (682ms)
+  ok 226 [chromium] › tests\e2e\mansion-roles.spec.ts:13:3 › assigns and clears a role with a visible fit room, cap and weekly breakdown at 1280 (2.2s)
+  ok 227 [chromium] › tests\e2e\mansion-roles.spec.ts:13:3 › assigns and clears a role with a visible fit room, cap and weekly breakdown at 1600 (3.2s)
+  ok 228 [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280 (11.7s)
+  ok 229 [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600 (11.7s)
+  ok 230 [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room (1.8s)
+  ok 231 [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged (2.0s)
+  ok 232 [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only (754ms)
+  ok 233 [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker (1.2s)
+  ok 234 [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot (1.2s)
+  ok 235 [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is empty (955ms)
+  ok 236 [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v13 (664ms)
+  ok 237 [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v15 (678ms)
+  ok 238 [chromium] › tests\e2e\mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit (1.5s)
+  ok 239 [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads (545ms)
+  ok 240 [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads (333ms)
+  ok 241 [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads (332ms)
+  ok 242 [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v16 missing city inserted between IndexedDB reads (360ms)
+  ok 243 [chromium] › tests\e2e\mansion-rooms.spec.ts:363:1 › R3-02 shows a damaged current slot as damaged on the title (635ms)
+  ok 244 [chromium] › tests\e2e\npc-homes.spec.ts:6:35 › homes show capacity and a keyboard Move clears the city post at 1280px (5.9s)
+  ok 245 [chromium] › tests\e2e\npc-homes.spec.ts:6:35 › homes show capacity and a keyboard Move clears the city post at 1600px (6.0s)
+  ok 246 [chromium] › tests\e2e\npc-sheet.spec.ts:88:3 › NPC sheet at 1280px › Profile shows life origin, ageing, hobbies, traits and affection (2.3s)
+  ok 247 [chromium] › tests\e2e\npc-sheet.spec.ts:118:3 › NPC sheet at 1280px › Skills shows the five scores and independent Not working status (1.7s)
+  ok 248 [chromium] › tests\e2e\npc-sheet.spec.ts:147:3 › NPC sheet at 1280px › 18+ shows the Mind marker and approved numeric rows (1.4s)
+  ok 249 [chromium] › tests\e2e\npc-sheet.spec.ts:184:3 › NPC sheet at 1280px › History shows grouped counters and all twenty recent events (1.4s)
+  ok 250 [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1280px › NPC sheet has one tab stop and linked keyboard panels (2.1s)
+  ok 251 [chromium] › tests\e2e\npc-sheet.spec.ts:245:3 › NPC sheet at 1280px › Weekly report renders the three NPC life outcomes and keeps full parity (5.6s)
+  ok 252 [chromium] › tests\e2e\npc-sheet.spec.ts:88:3 › NPC sheet at 1600px › Profile shows life origin, ageing, hobbies, traits and affection (2.4s)
+  ok 253 [chromium] › tests\e2e\npc-sheet.spec.ts:118:3 › NPC sheet at 1600px › Skills shows the five scores and independent Not working status (4.0s)
+  ok 254 [chromium] › tests\e2e\npc-sheet.spec.ts:147:3 › NPC sheet at 1600px › 18+ shows the Mind marker and approved numeric rows (3.7s)
+  ok 255 [chromium] › tests\e2e\npc-sheet.spec.ts:184:3 › NPC sheet at 1600px › History shows grouped counters and all twenty recent events (3.5s)
+  ok 256 [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1600px › NPC sheet has one tab stop and linked keyboard panels (4.6s)
+  ok 257 [chromium] › tests\e2e\npc-sheet.spec.ts:245:3 › NPC sheet at 1600px › Weekly report renders the three NPC life outcomes and keeps full parity (12.1s)
+  x  258 [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px (159ms)
+  x  259 [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px (0ms)
+  x  260 [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px (0ms)
+  x  261 [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px (0ms)
+  x  262 [chromium] › tests\e2e\order.spec.ts:7:1 › Information order rows are unique and fit mobile and desktop (0ms)
+  x  263 [chromium] › tests\e2e\order.spec.ts:13:1 › Slum Watch House is staffed and Order report matches engine (0ms)
+  x  264 [chromium] › tests\e2e\order.spec.ts:21:1 › Barracks worker digits reject empty and unsafe drafts without dispatch (0ms)
+  x  265 [chromium] › tests\e2e\order.spec.ts:26:1 › Library offers all topics and order survives Save Continue Export Import (0ms)
+  x  266 [chromium] › tests\e2e\outside.spec.ts:13:1 › outside starts with 30 plots, 10 open and 20 locked (0ms)
+  x  267 [chromium] › tests\e2e\outside.spec.ts:14:1 › wall extension opens ring 2 and clearing progress (0ms)
+  x  268 [chromium] › tests\e2e\outside.spec.ts:15:1 › clears pasture and produces Cloth through Sheep Pasture and Weaver (0ms)
+  x  269 [chromium] › tests\e2e\outside.spec.ts:16:1 › research completes and Deep Shaft adds 60 deposit (0ms)
+  x  270 [chromium] › tests\e2e\outside.spec.ts:17:1 › full Wheat store spoils with exact report reason (0ms)
+  x  271 [chromium] › tests\e2e\outside.spec.ts:18:1 › Save Continue Export Import preserves checkpoint bytes (0ms)
+  x  272 [chromium] › tests\e2e\outside.spec.ts:21:1 › navigation without End Week keeps export byte identical (0ms)
+  x  273 [chromium] › tests\e2e\outside.spec.ts:22:1 › outside has no horizontal overflow at mobile and desktop widths (0ms)
+  x  274 [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "abc" stays local (0ms)
+  x  275 [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "" stays local (0ms)
+  x  276 [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "9007199254740992" stays local (0ms)
+  x  277 [chromium] › tests\e2e\outside.spec.ts:28:1 › above-pool clearing shows the engine error without changing the session (0ms)
+  x  278 [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle empty input (0ms)
+  x  279 [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle filtered-text input (0ms)
+  x  280 [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle zero input (0ms)
+  x  281 [chromium] › tests\e2e\outside.spec.ts:43:52 › clearing workers filter typing and paste before guarded dispatch (0ms)
+  x  282 [chromium] › tests\e2e\outside.spec.ts:43:52 › building workers filter typing and paste before guarded dispatch (0ms)
+  x  283 [chromium] › tests\e2e\outside.spec.ts:57:1 › city and Information test IDs are unique for all ten stored goods (0ms)
+  x  284 [chromium] › tests\e2e\purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1280 (0ms)
+  x  285 [chromium] › tests\e2e\purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1600 (0ms)
+  x  286 [chromium] › tests\e2e\purse.spec.ts:114:1 › reports fractional Easy donation Gold after reloading a saved week (0ms)
+  x  287 [chromium] › tests\e2e\smoke.spec.ts:9:1 › regression build cannot overwrite or enter the production artifact (0ms)
+  x  288 [chromium] › tests\e2e\smoke.spec.ts:33:1 › advances society weeks through commands, floors shortage stocks at zero and reports why (0ms)
+  x  289 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at / (0ms)
+  x  290 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=weekly (0ms)
+  x  291 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=tiles (0ms)
+  x  292 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=population (0ms)
+  x  293 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world (0ms)
+  x  294 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-npc (0ms)
+  x  295 [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-life (0ms)
+  x  296 [chromium] › tests\e2e\society.spec.ts:22:1 › tier lists and locked plots enforce the engine rules (0ms)
+  x  297 [chromium] › tests\e2e\society.spec.ts:29:1 › Builders Yard opens Ring 2 and its plots (0ms)
+  x  298 [chromium] › tests\e2e\society.spec.ts:32:1 › Academy trains exactly two residents each of two weeks (0ms)
+  x  299 [chromium] › tests\e2e\society.spec.ts:36:1 › hungry Bound report matches the seeded executor result (0ms)
+  x  300 [chromium] › tests\e2e\society.spec.ts:39:1 › one slot round-trips and rejects older or other-mode imports atomically (0ms)
+  x  301 [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 320px (0ms)
+  x  302 [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 375px (0ms)
+  x  303 [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1280px (0ms)
+  x  304 [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1600px (0ms)
+  x  305 [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1280px (0ms)
+  x  306 [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1600px (0ms)
+  x  307 [chromium] › tests\e2e\society.spec.ts:81:1 › NPC choices include the inside Market and a built Town Hall (0ms)
+  x  308 [chromium] › tests\e2e\storage.spec.ts:20:1 › Save locally reload and Continue preserve the identical exportLife (0ms)
+  x  309 [chromium] › tests\e2e\storage.spec.ts:23:1 › autosave stores exactly the exported live session (0ms)
+  x  310 [chromium] › tests\e2e\storage.spec.ts:26:1 › legacy addInitScript seed migrates once and keeps the legacy bytes (0ms)
+  x  311 [chromium] › tests\e2e\storage.spec.ts:31:1 › fallen migrated city clears every table and legacy and cannot resurrect after reload (0ms)
+  x  312 [chromium] › tests\e2e\storage.spec.ts:36:1 › an injected write abort keeps the last save and exact failure message (0ms)
+  x  313 [chromium] › tests\e2e\storage.spec.ts:39:1 › two tabs saving A B A leave exactly the last A session (0ms)
+  x  314 [chromium] › tests\e2e\storage.spec.ts:42:1 › blocked IndexedDB stays playable warns once and exports (0ms)
+  x  315 [chromium] › tests\e2e\storage.spec.ts:45:1 › title menu waits for the initial async storage read (0ms)
+  x  316 [chromium] › tests\e2e\storage.spec.ts:50:1 › three started saved and fallen games retain only one marker without record growth (0ms)
+  x  317 [chromium] › tests\e2e\storage.spec.ts:59:1 › fix1 F2: pending Continue cannot overwrite a newer Planning command (0ms)
+  x  318 [chromium] › tests\e2e\storage.spec.ts:65:1 › fix1 F2: pending Main menu cannot exit after a newer Planning command (0ms)
+  x  319 [chromium] › tests\e2e\storage.spec.ts:73:1 › fix1 F2: a newer rejected Import keeps its feedback over pending Continue (0ms)
+  x  320 [chromium] › tests\e2e\storage.spec.ts:81:1 › fix1 F2: the latest Continue supersedes an earlier held result (0ms)
+  x  321 [chromium] › tests\e2e\storage.spec.ts:89:1 › fix1 F3: temporarily blocked localStorage retries legacy migration without a marker (0ms)
+  x  322 [chromium] › tests\e2e\storage.spec.ts:105:1 › fix2 F1: recovered legacy A cannot replace B saved while migration was blocked (0ms)
+  x  323 [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale success Save feedback cannot replace a rejected Import (0ms)
+  x  324 [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale failure Save feedback cannot replace a rejected Import (0ms)
+  x  325 [chromium] › tests\e2e\storage.spec.ts:131:1 › fix2 F3: Save supersedes a pending Continue without changing the live session (0ms)
+  x  326 [chromium] › tests\e2e\storage.spec.ts:138:1 › fix2 F3: Save supersedes a pending Main menu and keeps the session open (0ms)
+  x  327 [chromium] › tests\e2e\storage.spec.ts:144:1 › fix2 F3: a Planning command supersedes pending Save feedback (0ms)
+  x  328 [chromium] › tests\e2e\storage.spec.ts:150:1 › fix2 F3: a delayed autosave failure cannot replace a later week status (0ms)
+  x  329 [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after existing B (0ms)
+  x  330 [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after empty (0ms)
+  x  331 [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after marker winner (0ms)
+  x  332 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:40:3 › displays exact Gold 8796093022208001 without changing its checkpoint integer (0ms)
+  x  333 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:40:3 › displays exact Gold 9007199254740991 without changing its checkpoint integer (0ms)
+  x  334 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 1280px and repeated failures preserve state (0ms)
+  x  335 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 1280px and repeated failures preserve state (0ms)
+  x  336 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 1280px and repeated failures preserve state (0ms)
+  x  337 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 1280px and repeated failures preserve state (0ms)
+  x  338 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 1280px and repeated failures preserve state (0ms)
+  x  339 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 1280px and repeated failures preserve state (0ms)
+  x  340 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 1280px (0ms)
+  x  341 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 390px and repeated failures preserve state (0ms)
+  x  342 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 390px and repeated failures preserve state (0ms)
+  x  343 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 390px and repeated failures preserve state (0ms)
+  x  344 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 390px and repeated failures preserve state (0ms)
+  x  345 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 390px and repeated failures preserve state (0ms)
+  x  346 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 390px and repeated failures preserve state (0ms)
+  x  347 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 390px (0ms)
+  x  348 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 320px and repeated failures preserve state (0ms)
+  x  349 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 320px and repeated failures preserve state (0ms)
+  x  350 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 320px and repeated failures preserve state (0ms)
+  x  351 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 320px and repeated failures preserve state (0ms)
+  x  352 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 320px and repeated failures preserve state (0ms)
+  x  353 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 320px and repeated failures preserve state (0ms)
+  x  354 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 320px (0ms)
+  x  355 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:123:1 › checkpoint errors stay in checkpoints and a valid load clears building feedback (0ms)
+  x  356 [chromium] › tests\e2e\tile-feedback-precision.spec.ts:137:1 › stock ledger preserves grouped integer milli digits and a negative net (0ms)
+  x  357 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:23:1 › saves a multiweek plan locally, continues after reload and resumes the same economics (0ms)
+  x  358 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (tiles) (0ms)
+  x  359 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (tiles) (0ms)
+  x  360 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (tiles) (0ms)
+  x  361 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (tiles) (0ms)
+  x  362 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (tiles) (0ms)
+  x  363 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (tiles) (0ms)
+  x  364 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (tiles) (0ms)
+  x  365 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (tiles) (0ms)
+  x  366 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (tiles) (0ms)
+  x  367 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (tiles) (0ms)
+  x  368 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (tiles) (0ms)
+  x  369 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (tiles) (0ms)
+  x  370 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (tiles) (0ms)
+  x  371 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (tiles) (0ms)
+  x  372 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (tiles) (0ms)
+  x  373 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (tiles) (0ms)
+  x  374 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (tiles) (0ms)
+  x  375 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (tiles) (0ms)
+  x  376 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (population) (0ms)
+  x  377 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (population) (0ms)
+  x  378 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (population) (0ms)
+  x  379 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (population) (0ms)
+  x  380 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (population) (0ms)
+  x  381 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (population) (0ms)
+  x  382 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (population) (0ms)
+  x  383 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (population) (0ms)
+  x  384 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (population) (0ms)
+  x  385 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (population) (0ms)
+  x  386 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (population) (0ms)
+  x  387 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (population) (0ms)
+  x  388 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (population) (0ms)
+  x  389 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (population) (0ms)
+  x  390 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (population) (0ms)
+  x  391 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (population) (0ms)
+  x  392 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (population) (0ms)
+  x  393 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (population) (0ms)
+  x  394 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 1280px (0ms)
+  x  395 [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 390px (0ms)
+  x  396 [chromium] › tests\e2e\tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 1280px (0ms)
+  x  397 [chromium] › tests\e2e\tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 390px (0ms)
+  x  398 [chromium] › tests\e2e\tile-population.spec.ts:14:1 › older ruleset files cannot replace the society game (0ms)
+  x  399 [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics (0ms)
+  x  400 [chromium] › tests\e2e\tile-save.spec.ts:16:1 › invalid, incompatible, report and oversized files preserve the plan (0ms)
+  x  401 [chromium] › tests\e2e\tile-save.spec.ts:20:1 › a delayed import cannot overwrite gameplay that advanced while reading (0ms)
+  x  402 [chromium] › tests\e2e\tile-save.spec.ts:23:1 › the latest selected import wins even when an older read completes last (0ms)
+  x  403 [chromium] › tests\e2e\tile-save.spec.ts:27:1 › a file read failure is recoverable and never changes the game (0ms)
+  x  404 [chromium] › tests\e2e\tile-save.spec.ts:30:1 › the previous report is UI-only and survives cancel or invalid import until a valid load clears it (0ms)
+  x  405 [chromium] › tests\e2e\tile-trial.spec.ts:5:1 › one game entry rejects unsuitable placement without spending (0ms)
+  x  406 [chromium] › tests\e2e\tile-trial.spec.ts:8:1 › builds production and inside Market, serves Goods once, then upgrades and replaces (0ms)
+  x  407 [chromium] › tests\e2e\tile-trial.spec.ts:14:1 › invalid worker and unaffordable replacement preserve plan (0ms)
+  x  408 [chromium] › tests\e2e\tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 1280px (0ms)
+  x  409 [chromium] › tests\e2e\tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 390px (0ms)
+  x  410 [chromium] › tests\e2e\tile-trial.spec.ts:25:1 › repeated keyboard activation cannot turn planning into another End Week (0ms)
+  x  411 [chromium] › tests\e2e\tile-trial.spec.ts:28:1 › repeated touch taps at Plan coordinates preserve planning until intentional End Week (0ms)
+  x  412 [chromium] › tests\e2e\tile-workforce.spec.ts:41:1 › confirmed equal assignments survive three weeks and checkpoint restoration without another assignment (0ms)
+  x  413 [chromium] › tests\e2e\tile-workforce.spec.ts:71:1 › editor distinguishes confirmed workforce from a draft without committing on blur or Enter (0ms)
+  x  414 [chromium] › tests\e2e\tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 1280px (0ms)
+  x  415 [chromium] › tests\e2e\tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 390px (0ms)
+  x  416 [chromium] › tests\e2e\title.spec.ts:6:3 › B1 in-game Options › Options plaque opens the shared dialog (0ms)
+  x  417 [chromium] › tests\e2e\title.spec.ts:11:3 › B1 in-game Options › Options changes apply immediately in game (0ms)
+  x  418 [chromium] › tests\e2e\title.spec.ts:18:3 › B1 in-game Options › About downloads the real error log in game (0ms)
+  x  419 [chromium] › tests\e2e\title.spec.ts:28:3 › B1 in-game Options › Session no longer renders ErrorLog (0ms)
+  x  420 [chromium] › tests\e2e\title.spec.ts:37:1 › fallback and version position (0ms)
+  x  421 [chromium] › tests\e2e\title.spec.ts:44:1 › keyboard wraps, Home End, focus ring and Enter (0ms)
+  x  422 [chromium] › tests\e2e\title.spec.ts:53:1 › Options persist and Large uses 3px (0ms)
+  x  423 [chromium] › tests\e2e\title.spec.ts:65:1 › fullscreen refusal (0ms)
+  x  424 [chromium] › tests\e2e\title.spec.ts:71:1 › About and error log (0ms)
+  x  425 [chromium] › tests\e2e\title.spec.ts:77:1 › Quit and return (0ms)
+  x  426 [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion false (0ms)
+  x  427 [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion true (0ms)
+  x  428 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 normal (0ms)
+  x  429 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 large (0ms)
+  x  430 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 normal (0ms)
+  x  431 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 large (0ms)
+  x  432 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 normal (0ms)
+  x  433 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 large (0ms)
+  x  434 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 normal (0ms)
+  x  435 [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 large (0ms)
+  x  436 [chromium] › tests\e2e\title.spec.ts:107:1 › empty slot disables Continue and focuses New Game (0ms)
+  x  437 [chromium] › tests\e2e\title.spec.ts:110:1 › manual save enables cached Continue with exactly one mount read (0ms)
+  x  438 [chromium] › tests\e2e\title.spec.ts:119:1 › old checkpoint disables Continue with reason (0ms)
+  x  439 [chromium] › tests\e2e\title.spec.ts:123:1 › valid Load checkpoint replaces stale mount cache (0ms)
+  x  440 [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses oversize and keeps title (0ms)
+  x  441 [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses old and keeps title (0ms)
+  x  442 [chromium] › tests\e2e\title.spec.ts:133:1 › double New Game and Create produce one session (0ms)
+  x  443 [chromium] › tests\e2e\title.spec.ts:139:49 › options storage junk still renders title (0ms)
+  x  444 [chromium] › tests\e2e\title.spec.ts:139:49 › options storage throws still renders title (0ms)
+  x  445 [chromium] › tests\e2e\title.spec.ts:148:1 › Large report at 320px keeps all six letters and stock ledger inside the page (0ms)
+  x  446 [chromium] › tests\e2e\title.spec.ts:174:1 › Fullscreen reflects live document changes while Options stays open (0ms)
+  x  447 [chromium] › tests\e2e\title.spec.ts:184:1 › fallen city clears cached Continue after New Game and creation Cancel (0ms)
+  x  448 [chromium] › tests\e2e\title.spec.ts:197:1 › Quit invalidates a pending checkpoint file read (0ms)
+  x  449 [chromium] › tests\e2e\title.spec.ts:221:3 › B2 Main menu › Main menu saves and refreshes focused Continue on the title (0ms)
+  x  450 [chromium] › tests\e2e\title.spec.ts:229:3 › B2 Main menu › Main menu is locked with its reason throughout Report (0ms)
+  x  451 [chromium] › tests\e2e\title.spec.ts:238:3 › B2 Main menu › Main menu write failure keeps Planning, the session and the previous save (0ms)
+  x  452 [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 1280px (0ms)
+  x  453 [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 1280px (0ms)
+  x  454 [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 1280px (0ms)
+  x  455 [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 390px (0ms)
+  x  456 [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 390px (0ms)
+  x  457 [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 390px (0ms)
+  x  458 [chromium] › tests\e2e\world-npc-session.spec.ts:12:1 › an imported roster lists 3 generated NPCs, all unassigned, with stats, traits and post-skill status (0ms)
+  x  459 [chromium] › tests\e2e\world-npc-session.spec.ts:24:1 › same pinned seed reproduces names; clicks never reroll them (0ms)
+  x  460 [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot (0ms)
+  x  461 [chromium] › tests\e2e\world-npc-session.spec.ts:30:1 › pause keeps the post; replacing the building clears it (0ms)
+  x  462 [chromium] › tests\e2e\world-npc-session.spec.ts:33:1 › assignment is refused in Report and kept through the week (0ms)
+  x  463 [chromium] › tests\e2e\world-npc-session.spec.ts:36:1 › save, continue, export and import preserve posts and resolved names; slots stay separate (0ms)
+  x  464 [chromium] › tests\e2e\world-npc-session.spec.ts:41:1 › non-Life world files are refused without changing the game or either older slot (0ms)
+  x  465 [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data (0ms)
+  x  466 [chromium] › tests\e2e\world-session.spec.ts:25:1 › U2: End Week while import is pending rejects both halves and preserves all three slots (0ms)
+  x  467 [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending success and its feedback (0ms)
+  x  468 [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending invalid JSON and its feedback (0ms)
+  x  469 [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending read rejection and its feedback (0ms)
+  x  470 [chromium] › tests\e2e\world-session.spec.ts:31:1 › U3: failed Continue leaves a pending valid import eligible (0ms)
+  x  471 [chromium] › tests\e2e\world-session.spec.ts:34:1 › U4: only newest reversed import publishes city and outside; older failures cannot replace feedback (0ms)
+  x  472 [chromium] › tests\e2e\world-session.spec.ts:37:1 › U5/U6b: wrong-slot bytes never overwrite or fall back at any old bookmark (0ms)
+  x  473 [chromium] › tests\e2e\world-session.spec.ts:40:1 › U8: Report locks all four checkpoint controls (0ms)
+  x  474 [chromium] › tests\e2e\world-session.spec.ts:43:1 › U9: local and portable saves restore the whole populated session and uninterrupted next week (0ms)
+
+
+  1) [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px 
+
+    Error: browserContext.newPage: Target crashed 
+
+    Error Context: test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  3) [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  4) [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  5) [chromium] › tests\e2e\order.spec.ts:7:1 › Information order rows are unique and fit mobile and desktop 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  6) [chromium] › tests\e2e\order.spec.ts:13:1 › Slum Watch House is staffed and Order report matches engine 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  7) [chromium] › tests\e2e\order.spec.ts:21:1 › Barracks worker digits reject empty and unsafe drafts without dispatch 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  8) [chromium] › tests\e2e\order.spec.ts:26:1 › Library offers all topics and order survives Save Continue Export Import 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  9) [chromium] › tests\e2e\outside.spec.ts:13:1 › outside starts with 30 plots, 10 open and 20 locked 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  10) [chromium] › tests\e2e\outside.spec.ts:14:1 › wall extension opens ring 2 and clearing progress 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  11) [chromium] › tests\e2e\outside.spec.ts:15:1 › clears pasture and produces Cloth through Sheep Pasture and Weaver 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  12) [chromium] › tests\e2e\outside.spec.ts:16:1 › research completes and Deep Shaft adds 60 deposit 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  13) [chromium] › tests\e2e\outside.spec.ts:17:1 › full Wheat store spoils with exact report reason 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  14) [chromium] › tests\e2e\outside.spec.ts:18:1 › Save Continue Export Import preserves checkpoint bytes 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  15) [chromium] › tests\e2e\outside.spec.ts:21:1 › navigation without End Week keeps export byte identical 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  16) [chromium] › tests\e2e\outside.spec.ts:22:1 › outside has no horizontal overflow at mobile and desktop widths 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  17) [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "abc" stays local ──────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  18) [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "" stays local ─────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  19) [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "9007199254740992" stays local 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  20) [chromium] › tests\e2e\outside.spec.ts:28:1 › above-pool clearing shows the engine error without changing the session 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  21) [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle empty input ──
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  22) [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle filtered-text input 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  23) [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle zero input ───
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  24) [chromium] › tests\e2e\outside.spec.ts:43:52 › clearing workers filter typing and paste before guarded dispatch 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  25) [chromium] › tests\e2e\outside.spec.ts:43:52 › building workers filter typing and paste before guarded dispatch 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  26) [chromium] › tests\e2e\outside.spec.ts:57:1 › city and Information test IDs are unique for all ten stored goods 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  27) [chromium] › tests\e2e\purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1280 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  28) [chromium] › tests\e2e\purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1600 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  29) [chromium] › tests\e2e\purse.spec.ts:114:1 › reports fractional Easy donation Gold after reloading a saved week 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  30) [chromium] › tests\e2e\smoke.spec.ts:9:1 › regression build cannot overwrite or enter the production artifact 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  31) [chromium] › tests\e2e\smoke.spec.ts:33:1 › advances society weeks through commands, floors shortage stocks at zero and reports why 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  32) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at / ──────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  33) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=weekly ──────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  34) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=tiles ───────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  35) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=population ──────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  36) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world ───────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  37) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-npc ───────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  38) [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-life ──────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  39) [chromium] › tests\e2e\society.spec.ts:22:1 › tier lists and locked plots enforce the engine rules 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  40) [chromium] › tests\e2e\society.spec.ts:29:1 › Builders Yard opens Ring 2 and its plots ───────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  41) [chromium] › tests\e2e\society.spec.ts:32:1 › Academy trains exactly two residents each of two weeks 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  42) [chromium] › tests\e2e\society.spec.ts:36:1 › hungry Bound report matches the seeded executor result 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  43) [chromium] › tests\e2e\society.spec.ts:39:1 › one slot round-trips and rejects older or other-mode imports atomically 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  44) [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 320px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  45) [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 375px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  46) [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  47) [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1600px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  48) [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  49) [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1600px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  50) [chromium] › tests\e2e\society.spec.ts:81:1 › NPC choices include the inside Market and a built Town Hall 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  51) [chromium] › tests\e2e\storage.spec.ts:20:1 › Save locally reload and Continue preserve the identical exportLife 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  52) [chromium] › tests\e2e\storage.spec.ts:23:1 › autosave stores exactly the exported live session 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  53) [chromium] › tests\e2e\storage.spec.ts:26:1 › legacy addInitScript seed migrates once and keeps the legacy bytes 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  54) [chromium] › tests\e2e\storage.spec.ts:31:1 › fallen migrated city clears every table and legacy and cannot resurrect after reload 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  55) [chromium] › tests\e2e\storage.spec.ts:36:1 › an injected write abort keeps the last save and exact failure message 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  56) [chromium] › tests\e2e\storage.spec.ts:39:1 › two tabs saving A B A leave exactly the last A session 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  57) [chromium] › tests\e2e\storage.spec.ts:42:1 › blocked IndexedDB stays playable warns once and exports 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  58) [chromium] › tests\e2e\storage.spec.ts:45:1 › title menu waits for the initial async storage read 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  59) [chromium] › tests\e2e\storage.spec.ts:50:1 › three started saved and fallen games retain only one marker without record growth 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  60) [chromium] › tests\e2e\storage.spec.ts:59:1 › fix1 F2: pending Continue cannot overwrite a newer Planning command 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  61) [chromium] › tests\e2e\storage.spec.ts:65:1 › fix1 F2: pending Main menu cannot exit after a newer Planning command 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  62) [chromium] › tests\e2e\storage.spec.ts:73:1 › fix1 F2: a newer rejected Import keeps its feedback over pending Continue 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  63) [chromium] › tests\e2e\storage.spec.ts:81:1 › fix1 F2: the latest Continue supersedes an earlier held result 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  64) [chromium] › tests\e2e\storage.spec.ts:89:1 › fix1 F3: temporarily blocked localStorage retries legacy migration without a marker 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  65) [chromium] › tests\e2e\storage.spec.ts:105:1 › fix2 F1: recovered legacy A cannot replace B saved while migration was blocked 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  66) [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale success Save feedback cannot replace a rejected Import 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  67) [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale failure Save feedback cannot replace a rejected Import 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  68) [chromium] › tests\e2e\storage.spec.ts:131:1 › fix2 F3: Save supersedes a pending Continue without changing the live session 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  69) [chromium] › tests\e2e\storage.spec.ts:138:1 › fix2 F3: Save supersedes a pending Main menu and keeps the session open 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  70) [chromium] › tests\e2e\storage.spec.ts:144:1 › fix2 F3: a Planning command supersedes pending Save feedback 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  71) [chromium] › tests\e2e\storage.spec.ts:150:1 › fix2 F3: a delayed autosave failure cannot replace a later week status 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  72) [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after existing B 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  73) [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after empty 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  74) [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after marker winner 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  75) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:40:3 › displays exact Gold 8796093022208001 without changing its checkpoint integer 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  76) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:40:3 › displays exact Gold 9007199254740991 without changing its checkpoint integer 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  77) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 1280px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  78) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 1280px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  79) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 1280px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  80) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 1280px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  81) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 1280px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  82) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 1280px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  83) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  84) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 390px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  85) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 390px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  86) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 390px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  87) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 390px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  88) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 390px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  89) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 390px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  90) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  91) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 320px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  92) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 320px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  93) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 320px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  94) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 320px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  95) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 320px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  96) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 320px and repeated failures preserve state 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  97) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 320px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  98) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:123:1 › checkpoint errors stay in checkpoints and a valid load clears building feedback 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  99) [chromium] › tests\e2e\tile-feedback-precision.spec.ts:137:1 › stock ledger preserves grouped integer milli digits and a negative net 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  100) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:23:1 › saves a multiweek plan locally, continues after reload and resumes the same economics 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  101) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  102) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  103) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  104) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  105) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  106) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  107) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  108) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  109) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  110) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  111) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  112) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  113) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  114) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  115) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  116) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  117) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  118) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (tiles) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  119) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  120) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  121) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  122) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  123) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  124) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  125) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  126) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  127) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  128) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  129) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  130) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  131) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  132) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  133) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  134) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  135) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  136) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (population) 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  137) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  138) [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  139) [chromium] › tests\e2e\tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  140) [chromium] › tests\e2e\tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  141) [chromium] › tests\e2e\tile-population.spec.ts:14:1 › older ruleset files cannot replace the society game 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  142) [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  143) [chromium] › tests\e2e\tile-save.spec.ts:16:1 › invalid, incompatible, report and oversized files preserve the plan 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  144) [chromium] › tests\e2e\tile-save.spec.ts:20:1 › a delayed import cannot overwrite gameplay that advanced while reading 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  145) [chromium] › tests\e2e\tile-save.spec.ts:23:1 › the latest selected import wins even when an older read completes last 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  146) [chromium] › tests\e2e\tile-save.spec.ts:27:1 › a file read failure is recoverable and never changes the game 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  147) [chromium] › tests\e2e\tile-save.spec.ts:30:1 › the previous report is UI-only and survives cancel or invalid import until a valid load clears it 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  148) [chromium] › tests\e2e\tile-trial.spec.ts:5:1 › one game entry rejects unsuitable placement without spending 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  149) [chromium] › tests\e2e\tile-trial.spec.ts:8:1 › builds production and inside Market, serves Goods once, then upgrades and replaces 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  150) [chromium] › tests\e2e\tile-trial.spec.ts:14:1 › invalid worker and unaffordable replacement preserve plan 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  151) [chromium] › tests\e2e\tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  152) [chromium] › tests\e2e\tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  153) [chromium] › tests\e2e\tile-trial.spec.ts:25:1 › repeated keyboard activation cannot turn planning into another End Week 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  154) [chromium] › tests\e2e\tile-trial.spec.ts:28:1 › repeated touch taps at Plan coordinates preserve planning until intentional End Week 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  155) [chromium] › tests\e2e\tile-workforce.spec.ts:41:1 › confirmed equal assignments survive three weeks and checkpoint restoration without another assignment 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  156) [chromium] › tests\e2e\tile-workforce.spec.ts:71:1 › editor distinguishes confirmed workforce from a draft without committing on blur or Enter 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  157) [chromium] › tests\e2e\tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  158) [chromium] › tests\e2e\tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  159) [chromium] › tests\e2e\title.spec.ts:6:3 › B1 in-game Options › Options plaque opens the shared dialog 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  160) [chromium] › tests\e2e\title.spec.ts:11:3 › B1 in-game Options › Options changes apply immediately in game 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  161) [chromium] › tests\e2e\title.spec.ts:18:3 › B1 in-game Options › About downloads the real error log in game 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  162) [chromium] › tests\e2e\title.spec.ts:28:3 › B1 in-game Options › Session no longer renders ErrorLog 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  163) [chromium] › tests\e2e\title.spec.ts:37:1 › fallback and version position ───────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  164) [chromium] › tests\e2e\title.spec.ts:44:1 › keyboard wraps, Home End, focus ring and Enter ──
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  165) [chromium] › tests\e2e\title.spec.ts:53:1 › Options persist and Large uses 3px ──────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  166) [chromium] › tests\e2e\title.spec.ts:65:1 › fullscreen refusal ──────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  167) [chromium] › tests\e2e\title.spec.ts:71:1 › About and error log ─────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  168) [chromium] › tests\e2e\title.spec.ts:77:1 › Quit and return ─────────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  169) [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion false ──────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  170) [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion true ───────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  171) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 normal ──────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  172) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 large ───────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  173) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 normal ──────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  174) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 large ───────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  175) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 normal ─────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  176) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 large ──────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  177) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 normal ─────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  178) [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 large ──────────────────────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  179) [chromium] › tests\e2e\title.spec.ts:107:1 › empty slot disables Continue and focuses New Game 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  180) [chromium] › tests\e2e\title.spec.ts:110:1 › manual save enables cached Continue with exactly one mount read 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  181) [chromium] › tests\e2e\title.spec.ts:119:1 › old checkpoint disables Continue with reason ───
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  182) [chromium] › tests\e2e\title.spec.ts:123:1 › valid Load checkpoint replaces stale mount cache 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  183) [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses oversize and keeps title ─────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  184) [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses old and keeps title ──────────────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  185) [chromium] › tests\e2e\title.spec.ts:133:1 › double New Game and Create produce one session ─
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  186) [chromium] › tests\e2e\title.spec.ts:139:49 › options storage junk still renders title ──────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  187) [chromium] › tests\e2e\title.spec.ts:139:49 › options storage throws still renders title ────
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  188) [chromium] › tests\e2e\title.spec.ts:148:1 › Large report at 320px keeps all six letters and stock ledger inside the page 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  189) [chromium] › tests\e2e\title.spec.ts:174:1 › Fullscreen reflects live document changes while Options stays open 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  190) [chromium] › tests\e2e\title.spec.ts:184:1 › fallen city clears cached Continue after New Game and creation Cancel 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  191) [chromium] › tests\e2e\title.spec.ts:197:1 › Quit invalidates a pending checkpoint file read 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  192) [chromium] › tests\e2e\title.spec.ts:221:3 › B2 Main menu › Main menu saves and refreshes focused Continue on the title 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  193) [chromium] › tests\e2e\title.spec.ts:229:3 › B2 Main menu › Main menu is locked with its reason throughout Report 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  194) [chromium] › tests\e2e\title.spec.ts:238:3 › B2 Main menu › Main menu write failure keeps Planning, the session and the previous save 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  195) [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  196) [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  197) [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 1280px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  198) [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  199) [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  200) [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 390px 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  201) [chromium] › tests\e2e\world-npc-session.spec.ts:12:1 › an imported roster lists 3 generated NPCs, all unassigned, with stats, traits and post-skill status 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  202) [chromium] › tests\e2e\world-npc-session.spec.ts:24:1 › same pinned seed reproduces names; clicks never reroll them 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  203) [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  204) [chromium] › tests\e2e\world-npc-session.spec.ts:30:1 › pause keeps the post; replacing the building clears it 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  205) [chromium] › tests\e2e\world-npc-session.spec.ts:33:1 › assignment is refused in Report and kept through the week 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  206) [chromium] › tests\e2e\world-npc-session.spec.ts:36:1 › save, continue, export and import preserve posts and resolved names; slots stay separate 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  207) [chromium] › tests\e2e\world-npc-session.spec.ts:41:1 › non-Life world files are refused without changing the game or either older slot 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  208) [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  209) [chromium] › tests\e2e\world-session.spec.ts:25:1 › U2: End Week while import is pending rejects both halves and preserves all three slots 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  210) [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending success and its feedback 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  211) [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending invalid JSON and its feedback 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  212) [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending read rejection and its feedback 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  213) [chromium] › tests\e2e\world-session.spec.ts:31:1 › U3: failed Continue leaves a pending valid import eligible 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  214) [chromium] › tests\e2e\world-session.spec.ts:34:1 › U4: only newest reversed import publishes city and outside; older failures cannot replace feedback 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  215) [chromium] › tests\e2e\world-session.spec.ts:37:1 › U5/U6b: wrong-slot bytes never overwrite or fall back at any old bookmark 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  216) [chromium] › tests\e2e\world-session.spec.ts:40:1 › U8: Report locks all four checkpoint controls 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  217) [chromium] › tests\e2e\world-session.spec.ts:43:1 › U9: local and portable saves restore the whole populated session and uninterrupted next week 
+
+    Error: worker process exited unexpectedly (code=3221225794, signal=null)
+
+  Slow test file: [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts (10.3m)
+  Slow test file: [chromium] › tests\e2e\character-life-navigation.spec.ts (6.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  217 failed
+    [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px 
+    [chromium] › tests\e2e\order.spec.ts:7:1 › Information order rows are unique and fit mobile and desktop 
+    [chromium] › tests\e2e\order.spec.ts:13:1 › Slum Watch House is staffed and Order report matches engine 
+    [chromium] › tests\e2e\order.spec.ts:21:1 › Barracks worker digits reject empty and unsafe drafts without dispatch 
+    [chromium] › tests\e2e\order.spec.ts:26:1 › Library offers all topics and order survives Save Continue Export Import 
+    [chromium] › tests\e2e\outside.spec.ts:13:1 › outside starts with 30 plots, 10 open and 20 locked 
+    [chromium] › tests\e2e\outside.spec.ts:14:1 › wall extension opens ring 2 and clearing progress 
+    [chromium] › tests\e2e\outside.spec.ts:15:1 › clears pasture and produces Cloth through Sheep Pasture and Weaver 
+    [chromium] › tests\e2e\outside.spec.ts:16:1 › research completes and Deep Shaft adds 60 deposit 
+    [chromium] › tests\e2e\outside.spec.ts:17:1 › full Wheat store spoils with exact report reason ─
+    [chromium] › tests\e2e\outside.spec.ts:18:1 › Save Continue Export Import preserves checkpoint bytes 
+    [chromium] › tests\e2e\outside.spec.ts:21:1 › navigation without End Week keeps export byte identical 
+    [chromium] › tests\e2e\outside.spec.ts:22:1 › outside has no horizontal overflow at mobile and desktop widths 
+    [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "abc" stays local ────────
+    [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "" stays local ───────────
+    [chromium] › tests\e2e\outside.spec.ts:23:48 › invalid clearing draft "9007199254740992" stays local 
+    [chromium] › tests\e2e\outside.spec.ts:28:1 › above-pool clearing shows the engine error without changing the session 
+    [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle empty input ────
+    [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle filtered-text input 
+    [chromium] › tests\e2e\outside.spec.ts:33:62 › assigned clearing workers handle zero input ─────
+    [chromium] › tests\e2e\outside.spec.ts:43:52 › clearing workers filter typing and paste before guarded dispatch 
+    [chromium] › tests\e2e\outside.spec.ts:43:52 › building workers filter typing and paste before guarded dispatch 
+    [chromium] › tests\e2e\outside.spec.ts:57:1 › city and Information test IDs are unique for all ten stored goods 
+    [chromium] › tests\e2e\purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1280 
+    [chromium] › tests\e2e\purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1600 
+    [chromium] › tests\e2e\purse.spec.ts:114:1 › reports fractional Easy donation Gold after reloading a saved week 
+    [chromium] › tests\e2e\smoke.spec.ts:9:1 › regression build cannot overwrite or enter the production artifact 
+    [chromium] › tests\e2e\smoke.spec.ts:33:1 › advances society weeks through commands, floors shortage stocks at zero and reports why 
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at / ────────────────────────
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=weekly ────────────
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=tiles ─────────────
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=population ────────
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world ─────────────
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-npc ─────────
+    [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-life ────────
+    [chromium] › tests\e2e\society.spec.ts:22:1 › tier lists and locked plots enforce the engine rules 
+    [chromium] › tests\e2e\society.spec.ts:29:1 › Builders Yard opens Ring 2 and its plots ─────────
+    [chromium] › tests\e2e\society.spec.ts:32:1 › Academy trains exactly two residents each of two weeks 
+    [chromium] › tests\e2e\society.spec.ts:36:1 › hungry Bound report matches the seeded executor result 
+    [chromium] › tests\e2e\society.spec.ts:39:1 › one slot round-trips and rejects older or other-mode imports atomically 
+    [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 320px 
+    [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 375px 
+    [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1280px 
+    [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1600px 
+    [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1280px 
+    [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1600px 
+    [chromium] › tests\e2e\society.spec.ts:81:1 › NPC choices include the inside Market and a built Town Hall 
+    [chromium] › tests\e2e\storage.spec.ts:20:1 › Save locally reload and Continue preserve the identical exportLife 
+    [chromium] › tests\e2e\storage.spec.ts:23:1 › autosave stores exactly the exported live session 
+    [chromium] › tests\e2e\storage.spec.ts:26:1 › legacy addInitScript seed migrates once and keeps the legacy bytes 
+    [chromium] › tests\e2e\storage.spec.ts:31:1 › fallen migrated city clears every table and legacy and cannot resurrect after reload 
+    [chromium] › tests\e2e\storage.spec.ts:36:1 › an injected write abort keeps the last save and exact failure message 
+    [chromium] › tests\e2e\storage.spec.ts:39:1 › two tabs saving A B A leave exactly the last A session 
+    [chromium] › tests\e2e\storage.spec.ts:42:1 › blocked IndexedDB stays playable warns once and exports 
+    [chromium] › tests\e2e\storage.spec.ts:45:1 › title menu waits for the initial async storage read 
+    [chromium] › tests\e2e\storage.spec.ts:50:1 › three started saved and fallen games retain only one marker without record growth 
+    [chromium] › tests\e2e\storage.spec.ts:59:1 › fix1 F2: pending Continue cannot overwrite a newer Planning command 
+    [chromium] › tests\e2e\storage.spec.ts:65:1 › fix1 F2: pending Main menu cannot exit after a newer Planning command 
+    [chromium] › tests\e2e\storage.spec.ts:73:1 › fix1 F2: a newer rejected Import keeps its feedback over pending Continue 
+    [chromium] › tests\e2e\storage.spec.ts:81:1 › fix1 F2: the latest Continue supersedes an earlier held result 
+    [chromium] › tests\e2e\storage.spec.ts:89:1 › fix1 F3: temporarily blocked localStorage retries legacy migration without a marker 
+    [chromium] › tests\e2e\storage.spec.ts:105:1 › fix2 F1: recovered legacy A cannot replace B saved while migration was blocked 
+    [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale success Save feedback cannot replace a rejected Import 
+    [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale failure Save feedback cannot replace a rejected Import 
+    [chromium] › tests\e2e\storage.spec.ts:131:1 › fix2 F3: Save supersedes a pending Continue without changing the live session 
+    [chromium] › tests\e2e\storage.spec.ts:138:1 › fix2 F3: Save supersedes a pending Main menu and keeps the session open 
+    [chromium] › tests\e2e\storage.spec.ts:144:1 › fix2 F3: a Planning command supersedes pending Save feedback 
+    [chromium] › tests\e2e\storage.spec.ts:150:1 › fix2 F3: a delayed autosave failure cannot replace a later week status 
+    [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after existing B 
+    [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after empty 
+    [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after marker winner 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:40:3 › displays exact Gold 8796093022208001 without changing its checkpoint integer 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:40:3 › displays exact Gold 9007199254740991 without changing its checkpoint integer 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 1280px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 1280px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 1280px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 1280px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 1280px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 1280px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 1280px 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 390px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 390px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 390px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 390px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 390px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 390px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 390px 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 320px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 320px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 320px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 320px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 320px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 320px and repeated failures preserve state 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 320px 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:123:1 › checkpoint errors stay in checkpoints and a valid load clears building feedback 
+    [chromium] › tests\e2e\tile-feedback-precision.spec.ts:137:1 › stock ledger preserves grouped integer milli digits and a negative net 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:23:1 › saves a multiweek plan locally, continues after reload and resumes the same economics 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (tiles) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (population) 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 1280px 
+    [chromium] › tests\e2e\tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 390px 
+    [chromium] › tests\e2e\tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 1280px 
+    [chromium] › tests\e2e\tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 390px 
+    [chromium] › tests\e2e\tile-population.spec.ts:14:1 › older ruleset files cannot replace the society game 
+    [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics 
+    [chromium] › tests\e2e\tile-save.spec.ts:16:1 › invalid, incompatible, report and oversized files preserve the plan 
+    [chromium] › tests\e2e\tile-save.spec.ts:20:1 › a delayed import cannot overwrite gameplay that advanced while reading 
+    [chromium] › tests\e2e\tile-save.spec.ts:23:1 › the latest selected import wins even when an older read completes last 
+    [chromium] › tests\e2e\tile-save.spec.ts:27:1 › a file read failure is recoverable and never changes the game 
+    [chromium] › tests\e2e\tile-save.spec.ts:30:1 › the previous report is UI-only and survives cancel or invalid import until a valid load clears it 
+    [chromium] › tests\e2e\tile-trial.spec.ts:5:1 › one game entry rejects unsuitable placement without spending 
+    [chromium] › tests\e2e\tile-trial.spec.ts:8:1 › builds production and inside Market, serves Goods once, then upgrades and replaces 
+    [chromium] › tests\e2e\tile-trial.spec.ts:14:1 › invalid worker and unaffordable replacement preserve plan 
+    [chromium] › tests\e2e\tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 1280px 
+    [chromium] › tests\e2e\tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 390px 
+    [chromium] › tests\e2e\tile-trial.spec.ts:25:1 › repeated keyboard activation cannot turn planning into another End Week 
+    [chromium] › tests\e2e\tile-trial.spec.ts:28:1 › repeated touch taps at Plan coordinates preserve planning until intentional End Week 
+    [chromium] › tests\e2e\tile-workforce.spec.ts:41:1 › confirmed equal assignments survive three weeks and checkpoint restoration without another assignment 
+    [chromium] › tests\e2e\tile-workforce.spec.ts:71:1 › editor distinguishes confirmed workforce from a draft without committing on blur or Enter 
+    [chromium] › tests\e2e\tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 1280px 
+    [chromium] › tests\e2e\tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 390px 
+    [chromium] › tests\e2e\title.spec.ts:6:3 › B1 in-game Options › Options plaque opens the shared dialog 
+    [chromium] › tests\e2e\title.spec.ts:11:3 › B1 in-game Options › Options changes apply immediately in game 
+    [chromium] › tests\e2e\title.spec.ts:18:3 › B1 in-game Options › About downloads the real error log in game 
+    [chromium] › tests\e2e\title.spec.ts:28:3 › B1 in-game Options › Session no longer renders ErrorLog 
+    [chromium] › tests\e2e\title.spec.ts:37:1 › fallback and version position ──────────────────────
+    [chromium] › tests\e2e\title.spec.ts:44:1 › keyboard wraps, Home End, focus ring and Enter ─────
+    [chromium] › tests\e2e\title.spec.ts:53:1 › Options persist and Large uses 3px ─────────────────
+    [chromium] › tests\e2e\title.spec.ts:65:1 › fullscreen refusal ─────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:71:1 › About and error log ────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:77:1 › Quit and return ────────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion false ─────────
+    [chromium] › tests\e2e\title.spec.ts:81:38 › art integer scale and reduce motion true ──────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 normal ─────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 320 large ──────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 normal ─────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 375 large ──────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 normal ────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1280 large ─────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 normal ────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:89:89 › layout 1600 large ─────────────────────────────────
+    [chromium] › tests\e2e\title.spec.ts:107:1 › empty slot disables Continue and focuses New Game ─
+    [chromium] › tests\e2e\title.spec.ts:110:1 › manual save enables cached Continue with exactly one mount read 
+    [chromium] › tests\e2e\title.spec.ts:119:1 › old checkpoint disables Continue with reason ──────
+    [chromium] › tests\e2e\title.spec.ts:123:1 › valid Load checkpoint replaces stale mount cache ──
+    [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses oversize and keeps title ────────────
+    [chromium] › tests\e2e\title.spec.ts:129:50 › Load refuses old and keeps title ─────────────────
+    [chromium] › tests\e2e\title.spec.ts:133:1 › double New Game and Create produce one session ────
+    [chromium] › tests\e2e\title.spec.ts:139:49 › options storage junk still renders title ─────────
+    [chromium] › tests\e2e\title.spec.ts:139:49 › options storage throws still renders title ───────
+    [chromium] › tests\e2e\title.spec.ts:148:1 › Large report at 320px keeps all six letters and stock ledger inside the page 
+    [chromium] › tests\e2e\title.spec.ts:174:1 › Fullscreen reflects live document changes while Options stays open 
+    [chromium] › tests\e2e\title.spec.ts:184:1 › fallen city clears cached Continue after New Game and creation Cancel 
+    [chromium] › tests\e2e\title.spec.ts:197:1 › Quit invalidates a pending checkpoint file read ───
+    [chromium] › tests\e2e\title.spec.ts:221:3 › B2 Main menu › Main menu saves and refreshes focused Continue on the title 
+    [chromium] › tests\e2e\title.spec.ts:229:3 › B2 Main menu › Main menu is locked with its reason throughout Report 
+    [chromium] › tests\e2e\title.spec.ts:238:3 › B2 Main menu › Main menu write failure keeps Planning, the session and the previous save 
+    [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 1280px 
+    [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 1280px 
+    [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 1280px 
+    [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 390px 
+    [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 390px 
+    [chromium] › tests\e2e\workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 390px 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:12:1 › an imported roster lists 3 generated NPCs, all unassigned, with stats, traits and post-skill status 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:24:1 › same pinned seed reproduces names; clicks never reroll them 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:30:1 › pause keeps the post; replacing the building clears it 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:33:1 › assignment is refused in Report and kept through the week 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:36:1 › save, continue, export and import preserve posts and resolved names; slots stay separate 
+    [chromium] › tests\e2e\world-npc-session.spec.ts:41:1 › non-Life world files are refused without changing the game or either older slot 
+    [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data 
+    [chromium] › tests\e2e\world-session.spec.ts:25:1 › U2: End Week while import is pending rejects both halves and preserves all three slots 
+    [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending success and its feedback 
+    [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending invalid JSON and its feedback 
+    [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending read rejection and its feedback 
+    [chromium] › tests\e2e\world-session.spec.ts:31:1 › U3: failed Continue leaves a pending valid import eligible 
+    [chromium] › tests\e2e\world-session.spec.ts:34:1 › U4: only newest reversed import publishes city and outside; older failures cannot replace feedback 
+    [chromium] › tests\e2e\world-session.spec.ts:37:1 › U5/U6b: wrong-slot bytes never overwrite or fall back at any old bookmark 
+    [chromium] › tests\e2e\world-session.spec.ts:40:1 › U8: Report locks all four checkpoint controls 
+    [chromium] › tests\e2e\world-session.spec.ts:43:1 › U9: local and portable saves restore the whole populated session and uninterrupted next week 
+  257 passed (28.9m)
+===== UTC end 2026-12-08T08:41:04Z  exit=1  seconds=1744 : npm run test:smoke =====
+UTC end: 2026-12-08T08:41:04Z

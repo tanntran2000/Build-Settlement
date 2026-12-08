@@ -1,0 +1,44 @@
+**HOLD — RED matched both findings, but the dispatcher edit failed its context guard before writing.** I stopped without retrying. The partial fix is uncommitted and has no GREEN result.
+
+Model: **gpt-6.1-sol**, effort: **xhigh**.
+
+| Phase | Child/tool exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:astra-start-status` | 0 | 0 | Clean starting worktree at `f82ad748` |
+| [`red:red-astra-1`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/red-astra-1.txt) | **1, expected** | **0** | Both tests failed for the predicted reasons |
+| Dispatcher edit | **1** | N/A | Context guard failed; no write to the dispatcher |
+| `run:green-astra-1` | N/A | N/A | Not run after HOLD |
+| Full unit suite / typecheck | N/A | N/A | Not run after HOLD |
+| `commit:c1-2c` | N/A | N/A | **No new commit** |
+
+The RED results were:
+
+| Test | Observed failure | Match |
+|---|---|---|
+| `AstraP1: Order rest recovers an exhausted posted NPC exactly once` | Stress **80** assertion passed; `working` was **false**, expected **true** | **Yes** |
+| `AstraP2: Talk truncates imported fractional familiarity to an integer` | Familiarity was **53.5**, expected **53** | **Yes** |
+
+The selected run reported **2 expected failures and 17 tests skipped by the name filter**, in **1.69 seconds**.
+
+The current partial diff is **3 files, 56 insertions and 14 deletions**:
+
+| File | Applied change |
+|---|---|
+| [npc-interaction-simple.test.ts:469](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-simple.test.ts:469) | Added exactly two `it` blocks. Existing tests and assertions are unchanged. The recovery test also includes the 85 → 65 case to check against duplicate recovery events. |
+| [npc-interaction-command.ts:45](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/npc-interaction-command.ts:45) | Added `Math.trunc(old + delta)` before clamping all nine affected relationship, Mind and obedience writes. |
+| [npc-interaction-week.ts:5](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/npc-interaction-week.ts:5) | Truncates the Stress sum, restores `working` at the threshold, records recovery through `recordNpcLifeEvent`, and returns recovered IDs. |
+
+**The remaining dispatcher merge was not applied.** [character-life-command.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/character-life-command.ts) is byte-identical to its starting version. The exact error was:
+
+```text
+HOLD: expected dispatcher context differs; no write performed.
+```
+
+[**GREEN-REPORT.md**](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) now contains the **full exact partial diff**, owner quote, RED evidence, error, pending work and before/current hashes. The three modified files remain LF; the unchanged dispatcher remains CRLF.
+
+- **New commit:** none.
+- **HEAD:** `f82ad7483d59710849432a8480372754212f4224`
+- **Committed tree:** `63dcc87e11c1612b9fa13107ead00c1eb6d22f87`
+- These identify the existing commit, not the uncommitted partial fix.
+
+I stopped under the binding own-tool-error HOLD rule. The runner did not create `HOLD.txt` because the failed edit occurred outside a runner phase; the HOLD still applies. No stash, push, PR or merge was performed.

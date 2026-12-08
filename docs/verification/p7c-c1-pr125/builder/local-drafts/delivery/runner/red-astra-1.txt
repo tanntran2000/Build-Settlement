@@ -1,0 +1,72 @@
+HEAD: f82ad7483d59710849432a8480372754212f4224
+Tree: 63dcc87e11c1612b9fa13107ead00c1eb6d22f87
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: red-astra-1
+UTC start: 2026-12-08T08:46:07.863Z
+
+UTC start: 2026-12-08T08:46:07.865Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts -t AstraP[12]:
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 2 failed | 17 skipped) 99ms
+   × AstraP1: Order rest recovers an exhausted posted NPC exactly once 76ms
+   × AstraP2: Talk truncates imported fractional familiarity to an integer 21ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 skipped (19)
+   Start at  15:46:10
+   Duration  1.69s (transform 999ms, setup 0ms, import 1.27s, tests 99ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP1: Order rest recovers an exhausted posted NPC exactly once
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:479:30
+    477|     const npc = closed.next.npcs[0];
+    478|     expect(npc.life.stress).toBe(expectedStress);
+    479|     expect(npc.life.working).toBe(true);
+       |                              ^
+    480|     expect(npc.life.history.counters.recovered).toBe(1);
+    481|     expect(npc.life.history.recent.filter(event => event.kind === 'rec…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP2: Talk truncates imported fractional familiarity to an integer
+AssertionError: expected 53.5 to be 53 // Object.is equality
+
+- Expected
++ Received
+
+- 53
++ 53.5
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:496:67
+    494|   candidate.npcs[0].character.relationshipToPlayer.familiarity = 50.5;
+    495|   const state = imported(candidate), before = bytes(state), next = act…
+    496|   expect(next.npcs[0].character.relationshipToPlayer.familiarity).toBe…
+       |                                                                   ^
+    497|   expect(Number.isInteger(next.npcs[0].character.relationshipToPlayer.…
+    498|   expect(next).toStrictEqual(expectedDone(state, 'talk', expected => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-08T08:46:12.073Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-astra-1
+UTC end: 2026-12-08T08:46:12.075Z

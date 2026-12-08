@@ -1,0 +1,61 @@
+HEAD: f82ad7483d59710849432a8480372754212f4224
+Tree: 63dcc87e11c1612b9fa13107ead00c1eb6d22f87
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: unit-all-6
+UTC start: 2026-12-08T08:53:38.794Z
+
+UTC start: 2026-12-08T08:53:38.796Z
+Command: npm test
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts (5 tests | 1 failed) 9487ms
+   × round-trips 100 NPCs with full histories and interaction state within one MiB 5726ms
+
+ Test Files  1 failed | 184 passed (185)
+      Tests  1 failed | 3764 passed (3765)
+   Start at  15:53:40
+   Duration  140.87s (transform 30.54s, setup 0ms, import 147.04s, tests 502.85s, environment 126ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > round-trips 100 NPCs with full histories and interaction state within one MiB
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts:190:1
+    188| });
+    189|
+    190| it('round-trips 100 NPCs with full histories and interaction state wit…
+       | ^
+    191|   for (const offers of [false, true]) {
+    192|     let state = town(); populate(state, [...Array<string>(30).fill('es…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-08T08:56:01.490Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm test
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-08T08:56:01.496Z

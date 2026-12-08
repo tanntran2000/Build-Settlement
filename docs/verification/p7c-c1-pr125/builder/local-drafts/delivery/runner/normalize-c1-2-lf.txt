@@ -1,0 +1,21 @@
+HEAD: 3648acd255959d10f5fbf73d00db5ccebc8d2b2e
+Tree: 0142db6895f36e3ffeeb7a74a9e5faa281902c73
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: normalize-c1-2-lf
+UTC start: 2026-12-08T01:05:15.856Z
+
+UTC start: 2026-12-08T01:05:15.859Z
+Command: powershell.exe -NoProfile -Command foreach ($p7cTestPath in @('C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-simple.test.ts', 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/__tests__/npc-interaction-forecast.test.ts')) {
+  $p7cTestText = [IO.File]::ReadAllText($p7cTestPath);
+  [IO.File]::WriteAllText($p7cTestPath, $p7cTestText.Replace([string][char]13, ''), [Text.UTF8Encoding]::new($false));
+}
+STDOUT:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-08T01:05:16.279Z
+
+Phase completed: normalize-c1-2-lf
+UTC end: 2026-12-08T01:05:16.280Z

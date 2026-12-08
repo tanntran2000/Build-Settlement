@@ -1,0 +1,12 @@
+fix(simulation): order rest recovery and integer action writes
+
+Resume exhausted NPCs when Order rest reaches the P7-A recovery threshold,
+record one recovery event, and merge sorted unique recovery IDs into the
+frozen weekly NPC-life report. Truncate C1 stat sums before clamping and
+cover both recovery and imported fractional familiarity with regressions.
+
+Give only the 100-NPC import round-trip test a 60000 ms timeout, as approved
+by the owner and recorded for the later performance pass. Its setup and
+assertions are unchanged.
+
+Co-Authored-By: Codex <noreply@openai.com>

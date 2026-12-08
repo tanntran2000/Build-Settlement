@@ -1,0 +1,413 @@
+HEAD: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Tree: be983c000db1429967ddd187a25c2629ff3b284b
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: red-simple-2
+UTC start: 2026-12-07T07:56:05.497Z
+
+UTC start: 2026-12-07T07:56:05.504Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (18 tests | 17 failed) 364ms
+   × Talk spends one point and changes exactly familiarity3 trust2 46ms
+   × Gift consumes exactly the selected single storage item at each shipped rarity 19ms
+   × Praise meets recognition and applies respect3 mind-2 12ms
+   × Discipline changes fear5 resentment4 obedience3 mind2 13ms
+   × clamps every affected stat at both legal endpoints 8ms
+   × scales greedy Talk and Gift at strength0 50 100 9ms
+   × scales tenderness and proud with one final truncation 9ms
+   × Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week 21ms
+   × ordered rest forecasts use the same paid-wage opening as End Week 76ms
+   × a sixth action fails without changing any serialized byte 8ms
+   × Player Training Yard join spends one point and leaving refunds none 15ms
+   × a valid imported full log cannot refill through clear rejoin or reload 9ms
+   × reports exact NPC actions and omits interactions on an empty or training-only week 40ms
+   × records one safe history increment and one recent line per completed action 16ms
+   × refuses stale revision and invalid payload atomically 7ms
+   × preserves deterministic complete End Week for 100 NPCs across60 weeks 25ms
+   × ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged 6ms
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 1 passed (18)
+   Start at  14:56:09
+   Duration  2.62s (transform 1.43s, setup 0ms, import 1.79s, tests 364ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Talk spends one point and changes exactly familiarity3 trust2
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:123:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Gift consumes exactly the selected single storage item at each shipped rarity
+AssertionError: NPC_ACTION gift must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:145:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Praise meets recognition and applies respect3 mind-2
+AssertionError: NPC_ACTION praise must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:163:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Discipline changes fear5 resentment4 obedience3 mind2
+AssertionError: NPC_ACTION discipline must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:172:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > clamps every affected stat at both legal endpoints
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:185:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > scales greedy Talk and Gift at strength0 50 100
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:216:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > scales tenderness and proud with one final truncation
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:233:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week
+AssertionError: NPC_ACTION orderRest must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:262:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ordered rest forecasts use the same paid-wage opening as End Week
+AssertionError: Valid v16 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:78:97
+     76|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     77|   const decoded = deserializeCharacterLifeSave(text);
+     78|   expect(decoded.success, 'Valid v16 hand-authored fixture must import…
+       |                                                                                                 ^
+     79|   if (!decoded.success) throw Error(decoded.error.message);
+     80|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:312:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a sixth action fails without changing any serialized byte
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:333:74
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Player Training Yard join spends one point and leaving refunds none
+AssertionError: expected undefined to strictly equal { Object (week, entries, ...) }
+
+- Expected:
+{
+  "entries": [
+    {
+      "action": "training",
+      "npcId": null,
+      "outcome": "done",
+      "seq": 0,
+    },
+  ],
+  "pending": null,
+  "week": 2,
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:341:33
+    339| it('Player Training Yard join spends one point and leaving refunds non…
+    340|   const initial = yard(), joined = ok(initial, 'SET_TRAINING', { npcId…
+    341|   expect(joined.player.actions).toStrictEqual({ week: initial.city.wor…
+       |                                 ^
+    342|   expect(points(joined)).toBe(4);
+    343|   const replaced = ok(joined, 'SET_TRAINING', { npcId: 'player', skill…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a valid imported full log cannot refill through clear rejoin or reload
+AssertionError: Valid v16 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:78:97
+     76|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     77|   const decoded = deserializeCharacterLifeSave(text);
+     78|   expect(decoded.success, 'Valid v16 hand-authored fixture must import…
+       |                                                                                                 ^
+     79|   if (!decoded.success) throw Error(decoded.error.message);
+     80|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:366:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > reports exact NPC actions and omits interactions on an empty or training-only week
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:380:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > records one safe history increment and one recent line per completed action
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:400:96
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > refuses stale revision and invalid payload atomically
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:415:38
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > preserves deterministic complete End Week for 100 NPCs across60 weeks
+AssertionError: NPC_ACTION talk must succeed: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:57:39
+     55|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     56|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     57|   expect(result.success, description).toBe(true);
+       |                                       ^
+     58|   if (!result.success) throw Error(result.error.message);
+     59|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:62:10
+ ❯ replay packages/simulation/src/__tests__/npc-interaction-simple.test.ts:447:13
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:487:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged
+AssertionError: Valid v16 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:78:97
+     76|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     77|   const decoded = deserializeCharacterLifeSave(text);
+     78|   expect(decoded.success, 'Valid v16 hand-authored fixture must import…
+       |                                                                                                 ^
+     79|   if (!decoded.success) throw Error(decoded.error.message);
+     80|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:502:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-07T07:56:12.699Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-simple-2
+UTC end: 2026-12-07T07:56:12.701Z

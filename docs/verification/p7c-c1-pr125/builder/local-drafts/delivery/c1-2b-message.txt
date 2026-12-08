@@ -1,0 +1,8 @@
+fix(simulation): advertise npc action only with npcs
+
+Guard NPC_ACTION for an owned NPC and cover zero- and one-NPC Planning
+observations. Raise the existing 100-NPC determinism test timeout from
+120000 to 600000 ms so the parallel suite can complete while performance
+work is deferred by the owner. No setup or assertion changes.
+
+Co-Authored-By: Codex <noreply@openai.com>

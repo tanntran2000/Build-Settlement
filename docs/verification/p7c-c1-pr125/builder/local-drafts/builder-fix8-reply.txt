@@ -1,0 +1,65 @@
+**HOLD at `run:unit-all-4`.** The observation fix and its regression test are in place, and the targeted file passed all 16 tests. The full suite then hit the unchanged determinism test’s **120,000 ms timeout**, so I stopped without retrying, running typecheck or creating the third commit.
+
+Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-observation-1` | 0 | 0 | **16 passed**, 7.68 seconds total |
+| `run:unit-all-4` | **1** | **1** | **3,762 passed, 1 failed**; 184 files passed, 1 failed |
+| `run:green-typecheck-4` | N/A | N/A | Not run after HOLD |
+| `commit:c1-2b` | N/A | N/A | Third commit not created |
+| `run:green-status-2`, `run:green-log-2` | N/A | N/A | Not run after HOLD |
+
+The sole full-suite failure was:
+
+```text
+preserves deterministic complete End Week for 100 NPCs across60 weeks
+Error: Test timed out in 120000ms.
+packages/simulation/src/__tests__/npc-interaction-simple.test.ts:387:1
+```
+
+Vitest reported **123,057 ms** for that case and **133.31 seconds** for the full suite. No assertion or setup-command failure was reported. The determinism test was not edited during this follow-up.
+
+The exact uncommitted diff is:
+
+[character-life-observation.ts:123](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/character-life-observation.ts:123)
+
+```diff
+-        ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), 'NPC_ACTION',
++        ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), ...(session.npcs.length ? ['NPC_ACTION'] as const : []),
+```
+
+[character-life-observation.test.ts:305](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/character-life-observation.test.ts:305)
+
+```diff
++it('advertises NPC_ACTION in Planning only when an owned NPC exists', () => {
++  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
++  expect(made.success).toBe(true);
++  if (!made.success) throw Error(made.error.message);
++  const none = made.value;
++  expect([none.city.phase, none.npcs.length]).toStrictEqual(['planning', 0]);
++  expect(isLiveCharacterLifeSessionState(none)).toBe(true);
++  expect(observeCharacterLife(none, null).actionTypes).toStrictEqual(planningActions.filter(type => type !== 'RELEASE_NPC' && type !== 'NPC_ACTION'));
++  const one = withNpcs(none, NPC_TEST_KEYS.slice(0, 1));
++  expect([one.city.phase, one.npcs.length]).toStrictEqual(['planning', 1]);
++  expect(isLiveCharacterLifeSessionState(one)).toBe(true);
++  expect(observeCharacterLife(one, null).actionTypes).toStrictEqual(planningActions);
++});
+```
+
+No existing test or assertion changed. Both files retained CRLF line endings.
+
+| File | New SHA-256 |
+|---|---|
+| `character-life-observation.ts` | `6680b8d1d5eb451d85ef4bdbac0a0d7e39f17cfcd09c60908c7caef13b757d97` |
+| `character-life-observation.test.ts` | `828f274fbf2c00d7c75c8befcf57905a933ca6664edc42badda59c5c51b87386` |
+
+The existing commits remain:
+
+- **C1.1:** `3648acd255959d10f5fbf73d00db5ccebc8d2b2e`
+- **C1.2 / current committed HEAD:** `cd41a38015528edac12d227c93491240ca706c7c`
+- **C1.2b:** not created; exactly the two observation files remain modified.
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) records the owner quote, exact diff, hashes, line-ending checks and current stop. Logs are preserved in [green-observation-1.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-observation-1.txt), [unit-all-4.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/unit-all-4.txt) and [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt).
+
+No Git stash command, push, PR or merge was performed.

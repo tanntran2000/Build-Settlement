@@ -1,0 +1,145 @@
+HEAD: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Tree: be983c000db1429967ddd187a25c2629ff3b284b
+Base: 4f31c51572b889b0630cf0df0eef57ce7ff08d65
+Branch: feat/p7c-c1-action-points
+Phase: red-data
+UTC start: 2026-12-07T07:45:55.476Z
+
+UTC start: 2026-12-07T07:45:55.488Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (7 tests | 6 failed) 209ms
+   × pins every shipped NPC_INTERACTION value and freezes nested data 12ms
+   × reports exact diagnostics for malformed interaction catalog fields 10ms
+   × mutation probe catches a wrong diagnostic path and a changed shipped numeric value 1ms
+   × new game appends a week-one Player log and generated NPC interaction last 38ms
+   × validates contiguous five-entry logs and matching pending refusal 2ms
+   × allows request for every current status but rejects slave renewal through real imports 6ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+   Start at  14:46:03
+   Duration  5.21s (transform 2.35s, setup 0ms, import 2.97s, tests 209ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > pins every shipped NPC_INTERACTION value and freezes nested data
+AssertionError: Missing core export NPC_INTERACTION: expected undefined to be defined
+ ❯ shipped packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:46:56
+     44| function shipped() {
+     45|   const value: unknown = Reflect.get(core, 'NPC_INTERACTION');
+     46|   expect(value, 'Missing core export NPC_INTERACTION').toBeDefined();
+       |                                                        ^
+     47|   return value as typeof EXPECTED;
+     48| }
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:78:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > reports exact diagnostics for malformed interaction catalog fields
+AssertionError: Missing core export validateNpcInteraction: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:41:55
+     39| function required<T>(name: string): T {
+     40|   const value: unknown = Reflect.get(core, name);
+     41|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     42|   return value as T;
+     43| }
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:91:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > mutation probe catches a wrong diagnostic path and a changed shipped numeric value
+AssertionError: Missing core export validateNpcInteraction: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:41:55
+     39| function required<T>(name: string): T {
+     40|   const value: unknown = Reflect.get(core, name);
+     41|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     42|   return value as T;
+     43| }
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:144:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > new game appends a week-one Player log and generated NPC interaction last
+AssertionError: expected [ 'character', 'profile', …(2) ] to strictly equal [ 'character', 'profile', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "character",
+    "profile",
+    "purse",
+    "needs",
+-   "actions",
+  ]
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:162:42
+    160|   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_P…
+    161|   expect(made.success).toBe(true); if (!made.success) throw Error(made…
+    162|   expect(Object.keys(made.value.player)).toStrictEqual(['character', '…
+       |                                          ^
+    163|   expect(Reflect.get(made.value.player, 'actions')).toStrictEqual({ we…
+    164|   for (const source of ['guild', 'auction-house', 'slave-market'] as c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > validates contiguous five-entry logs and matching pending refusal
+AssertionError: Missing core export isPlayerActionLog: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:41:55
+     39| function required<T>(name: string): T {
+     40|   const value: unknown = Reflect.get(core, name);
+     41|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     42|   return value as T;
+     43| }
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:175:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > allows request for every current status but rejects slave renewal through real imports
+AssertionError: Current slave request notice is valid: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:207:105
+    205| it('allows request for every current status but rejects slave renewal …
+    206|   const slave = core.generateNpc(42, 1, 'slave-market', 0).npc.househo…
+    207|   expect(core.isNpcHousehold({ ...slave, notice: 'request' }), 'Curren…
+       |                                                                                                         ^
+    208|   for (const status of ['slave', 'servant', 'lifelong'] as const) {
+    209|     const source = status === 'slave' ? 'slave-market' : 'guild';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-07T07:46:09.019Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-data
+UTC end: 2026-12-07T07:46:09.026Z

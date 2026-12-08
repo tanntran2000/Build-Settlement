@@ -1,0 +1,180 @@
+**HOLD — the dispatcher retry succeeded and all 19 interaction tests passed, but the full unit suite failed on a timeout. No commit was made.**
+
+Model: **gpt-6.1-sol**, effort: **xhigh**.
+
+| Phase/action | Child/tool exit | Runner exit | Result |
+|---|---:|---:|---|
+| `red:red-astra-1` — previous turn | 1, expected | 0 | Both predicted failures matched |
+| Single authorized dispatcher patch | **0** | N/A | Applied successfully; CRLF preserved |
+| [`run:green-astra-1`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-astra-1.txt) | **0** | **0** | **19 passed**, 1 file; **48.84 s** |
+| [`run:unit-all-6`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/unit-all-6.txt) | **1** | **1** | **3,764 passed, 1 failed**; 184 files passed, 1 failed; **140.87 s** |
+| `run:green-typecheck-5` | N/A | N/A | Not run after HOLD |
+| `commit:c1-2c` | N/A | N/A | **No new commit** |
+| Final runner status/log phases | N/A | N/A | Not run after HOLD |
+
+`unit-all-6` replaced the requested `unit-all-5` because that label already exists and the runner forbids reuse.
+
+The sole failure was in the unchanged [npc-interaction-imports.test.ts:190](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-imports.test.ts:190):
+
+```text
+round-trips 100 NPCs with full histories and interaction state within one MiB
+Error: Test timed out in 5000ms.
+```
+
+Vitest reported **5,726 ms** for that case. No assertion-value mismatch was reported. This result alone does not establish the cause of the elapsed time.
+
+Both Astra regressions passed in GREEN, including the normal P7-A recovery case that must not produce a duplicate event. The four-file change remains uncommitted:
+
+- **New commit:** none.
+- **HEAD:** `f82ad7483d59710849432a8480372754212f4224`
+- **Committed tree:** `63dcc87e11c1612b9fa13107ead00c1eb6d22f87`
+- **Working-tree diff:** 4 files, **62 insertions, 14 deletions**. The committed tree does not include these changes.
+
+[**GREEN-REPORT.md**](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) is updated with the release quote, results, complete diff, hashes and new HOLD. The runner created [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt). No retry, timeout edit, stash, push, PR or merge followed the failure.
+
+The full diff covers [npc-interaction-simple.test.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-simple.test.ts), [character-life-command.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/character-life-command.ts), [npc-interaction-command.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/npc-interaction-command.ts), and [npc-interaction-week.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/npc-interaction-week.ts):
+
+```diff
+diff --git a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+index d6070f11..30b1af01 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -467,6 +467,41 @@ it('ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged
+   }
+ });
+ 
++it('AstraP1: Order rest recovers an exhausted posted NPC exactly once', () => {
++  for (const [stress, expectedStress] of [[100, 80], [85, 65]]) {
++    let state = fixture();
++    const npcId = state.npcs[0].character.id;
++    state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
++    Object.assign(state.npcs[0].life, { stress, working: false });
++    const opening = imported(state), closed = end(act(opening, 'orderRest'));
++    const npc = closed.next.npcs[0];
++    expect(npc.life.stress).toBe(expectedStress);
++    expect(npc.life.working).toBe(true);
++    expect(npc.life.history.counters.recovered).toBe(1);
++    expect(npc.life.history.recent.filter(event => event.kind === 'recovered'))
++      .toStrictEqual([{ week: closed.next.city.world.week, kind: 'recovered' }]);
++    expect(closed.report!.npcLife).toStrictEqual({ exhausted: [], recovered: [npcId], birthdays: [] });
++    expect(Object.isFrozen(closed.report!.npcLife)).toBe(true);
++    expect(Object.isFrozen(closed.report!.npcLife!.recovered)).toBe(true);
++    expect(npc.interaction.orderedRest).toBe(false);
++    expect(npc.postTileId).toBe('field-1');
++    expect(core.buildItemWeekContext(closed.next).postSkills['field-1']).toStrictEqual(npc.character.skills);
++  }
++});
++
++it('AstraP2: Talk truncates imported fractional familiarity to an integer', () => {
++  const candidate = fixture();
++  candidate.npcs[0].character.relationshipToPlayer.familiarity = 50.5;
++  const state = imported(candidate), before = bytes(state), next = act(state, 'talk');
++  expect(next.npcs[0].character.relationshipToPlayer.familiarity).toBe(53);
++  expect(Number.isInteger(next.npcs[0].character.relationshipToPlayer.familiarity)).toBe(true);
++  expect(next).toStrictEqual(expectedDone(state, 'talk', expected => {
++    expected.npcs[0].character.relationshipToPlayer.familiarity = 53;
++    expected.npcs[0].character.relationshipToPlayer.trust = 52;
++  }));
++  expect(bytes(state)).toBe(before);
++});
++
+ it('control: an empty week already omits the interactions property entirely', () => {
+   const state = fixture(), before = bytes(state), result = end(state);
+   expect(Object.hasOwn(result.report!, 'interactions')).toBe(false);
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 3355eaf8..235f3019 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -131,6 +131,12 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+         settleDepartingEquipment(next, householdWeek.leftIds);
+       }
+       const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed });
++      if (interactionWeek.recovered.length) {
++        const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
++          recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
++        Object.freeze(npcLife.exhausted); Object.freeze(npcLife.recovered); Object.freeze(npcLife.birthdays);
++        report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
++      }
+       if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
+       const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
+       const { left, notices } = householdWeek.report;
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index 76e2e155..33e1ea8a 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -42,24 +42,24 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
+     if (action === 'talk') {
+       const effects = [['tenderness', kind], ['greedy', rules.traits.greedy.talkMultiplier]] as const;
+-      relationship.familiarity = clamp(relationship.familiarity + scale(rules.actions.talk.familiarity, effects));
+-      relationship.trust = clamp(relationship.trust + scale(rules.actions.talk.trust, effects));
++      relationship.familiarity = clamp(Math.trunc(relationship.familiarity + scale(rules.actions.talk.familiarity, effects)));
++      relationship.trust = clamp(Math.trunc(relationship.trust + scale(rules.actions.talk.trust, effects)));
+     } else if (action === 'gift') {
+       const items = next.city.society!.items, rarity = ITEM_CATALOG[items.storage[storageIndex].item.defId].rarity;
+       const affection = rules.actions.gift.affectionByRarity[rarity];
+-      relationship.affection = clamp(relationship.affection + scale(affection, [['greedy', rules.traits.greedy.giftMultiplier]]));
++      relationship.affection = clamp(Math.trunc(relationship.affection + scale(affection, [['greedy', rules.traits.greedy.giftMultiplier]])));
+       items.storage.splice(storageIndex, 1);
+     } else if (action === 'praise') {
+       const effects = [['tenderness', kind], ['proud', rules.traits.proud.praiseMultiplier]] as const;
+-      relationship.respect = clamp(relationship.respect + scale(rules.actions.praise.respect, effects));
+-      npc.life.mind = clamp(npc.life.mind + scale(rules.actions.praise.mind, effects));
++      relationship.respect = clamp(Math.trunc(relationship.respect + scale(rules.actions.praise.respect, effects)));
++      npc.life.mind = clamp(Math.trunc(npc.life.mind + scale(rules.actions.praise.mind, effects)));
+       npc.character.needs.recognition = 100;
+     } else if (action === 'discipline') {
+       const effects = [['tenderness', rules.traits.tenderness.resentmentMultiplier], ['proud', rules.traits.proud.disciplineResentmentMultiplier]] as const;
+-      relationship.fear = clamp(relationship.fear + rules.actions.discipline.fear);
+-      relationship.resentment = clamp(relationship.resentment + scale(rules.actions.discipline.resentment, effects));
+-      npc.household.obedience = clamp(npc.household.obedience + rules.actions.discipline.obedience);
+-      npc.life.mind = clamp(npc.life.mind + rules.actions.discipline.mind);
++      relationship.fear = clamp(Math.trunc(relationship.fear + rules.actions.discipline.fear));
++      relationship.resentment = clamp(Math.trunc(relationship.resentment + scale(rules.actions.discipline.resentment, effects)));
++      npc.household.obedience = clamp(Math.trunc(npc.household.obedience + rules.actions.discipline.obedience));
++      npc.life.mind = clamp(Math.trunc(npc.life.mind + rules.actions.discipline.mind));
+     } else npc.interaction.orderedRest = true;
+     const completed = action as SimpleAction;
+     npc.interaction.lastActionWeek[completed] = next.city.world.week;
+diff --git a/packages/simulation/src/npc-interaction-week.ts b/packages/simulation/src/npc-interaction-week.ts
+index 631db2e2..6304cf5b 100644
+--- a/packages/simulation/src/npc-interaction-week.ts
++++ b/packages/simulation/src/npc-interaction-week.ts
+@@ -1,24 +1,31 @@
+-import { createPlayerActionLog, interactionDelta, NPC_INTERACTION, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
++import { createPlayerActionLog, interactionDelta, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
++import { recordNpcLifeEvent } from './npc-life-week.js';
+ 
+ // The dispatcher owns this detached closing session, just as runMansionWeek
+ // owns its Player/NPC inputs. No extra full-session clone is needed here.
+ export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number }): {
+-  session: CharacterLifeSessionState; report: InteractionReport | undefined;
++  session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
+ } {
+   const actions: InteractionReport['actions'] = [];
++  const recovered: string[] = [];
+   for (const { npcId, action, outcome } of session.player.actions.entries) {
+     if (npcId !== null && action !== 'training') actions.push({ npcId, action, outcome });
+   }
+   for (const npc of [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0)) {
+     if (!npc.interaction.orderedRest) continue;
+     const delta = interactionDelta(npc, NPC_INTERACTION.actions.orderRest.stress, [['lazy', NPC_INTERACTION.traits.lazy.restMultiplier]]);
+-    npc.life.stress = Math.min(100, Math.max(0, npc.life.stress + delta));
++    npc.life.stress = Math.min(100, Math.max(0, Math.trunc(npc.life.stress + delta)));
++    if (!npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume) {
++      npc.life.working = true;
++      recordNpcLifeEvent(npc.life, input.week, 'recovered');
++      recovered.push(npc.character.id);
++    }
+     npc.interaction.orderedRest = false;
+   }
+   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
+-  if (!actions.length) return { session, report: undefined };
++  if (!actions.length) return { session, report: undefined, recovered };
+   const report: InteractionReport = { actions, requests: [], expired: [] };
+   for (const row of actions) Object.freeze(row);
+   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired); Object.freeze(report);
+-  return { session, report };
++  return { session, report, recovered };
+ }
+```

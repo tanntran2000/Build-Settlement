@@ -1,0 +1,49 @@
+**HOLD at `run:unit-all`.** The timeout change worked: the simple-action file passed all 17 tests. The required full unit suite then failed **7 existing expectations**, so I stopped before the C1.2 typecheck and commit. No expectation was changed or rerun.
+
+Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-simple-4` | 0 | 0 | **17 passed, 0 failed** |
+| `run:green-simple-5` | N/A | N/A | Not needed |
+| `run:unit-all` | **1** | **1** | **3,755 passed, 7 failed**; 180 files passed, 5 failed |
+| New C1.2 typecheck | N/A | N/A | Blocked by HOLD |
+| `commit:c1-2`, `green-status`, `green-log` | N/A | N/A | Not reached |
+
+Vitest reported **55.70 seconds of test execution and 58.12 seconds total** for the targeted file. Its reporter did not print a separate duration for the determinism case. The full suite took **118.58 seconds** and reported no timeout failure.
+
+The only source change in this continuation was:
+
+```diff
+   const first = replay(), second = replay();
+   expect(second).toStrictEqual(first);
+-});
++}, 120000);
+```
+
+The setup and assertions are unchanged, and the file remains LF. Its new SHA-256 is:
+
+```text
+d571bd494585d9b42442aff958fdb5609fdd3ddc95dbeaaa03be15229378bb1d
+```
+
+The seven full-suite failures are:
+
+| File | Failures | Finding |
+|---|---:|---|
+| `core/src/__tests__/catalog-data.test.ts:151` | 1 | `SOCIETY_TRIAL` retains its old canonical hash despite the ruleset change |
+| `persistence/src/__tests__/item-records.test.ts:36` | 1 | Expects upgraded v15 saves to serialize back to the original v15 bytes |
+| `simulation/src/__tests__/crisis-fixtures.test.ts:10` | 3 | Current production bytes are pinned against three archived v15 fixtures |
+| `simulation/src/__tests__/law-fixture.test.ts:34` | 1 | Current Week 4 production bytes are pinned against the archived v15 fixture |
+| `simulation/src/__tests__/npc-life-week.test.ts:231` | 1 | The delegated-path oracle retains the week-one Player log; End Week now starts it at week two |
+
+These expose gaps in my Step0 inventory. The first four files are outside the current allowlist; the NPC-life oracle is already allowlisted. I recorded the evidence and membership checks without editing any of them.
+
+**C1.1 commit:** `3648acd255959d10f5fbf73d00db5ccebc8d2b2e`  
+**C1.2 commit:** not created; the implementation remains uncommitted.
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) now records both owner quotes—“Cho đo thêm rồi quyết (Recommended)” and “Tăng timeout test (Recommended)”—Claude’s supplied timing figures, the one-line diff, current hashes, all seven failures and remaining work. The timing figures are identified as Claude’s probe results; C1.3 tick-budget judgment remains deferred.
+
+Logs: [green-simple-4.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-simple-4.txt), [unit-all.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/unit-all.txt), and the current [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt).
+
+Recovery stash `810be7a6213e4716724164e514a40db0bb40b1aa` remains preserved for Claude. No Git stash command, push, PR or merge was performed.

@@ -1,0 +1,18 @@
+**HOLD — the first implementation patch failed verification.** Model: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+I ordered the patch hunks incorrectly: after updating a later section of `data/validate.ts`, the patch tried to match the earlier `deepFreeze` declaration. I stopped without retrying, under your rule that an own tool error triggers HOLD.
+
+Read-only inspection afterward confirmed **no product changes were applied**. HEAD remains `4f31c51572b889b0630cf0df0eef57ce7ff08d65`; only the three accepted RED files are untracked.
+
+| Requested result | Status |
+|---|---|
+| Runner/config SHA-256 checks | Both matched |
+| C1.1 commit SHA | Not created |
+| C1.2 commit SHA | Not created |
+| GREEN runner phases / exit codes | None executed; no exit codes |
+| Tests this turn | 0 executed; pass/fail totals unavailable |
+| Fixtures, golden and path diff | Not generated |
+
+The exact error, resulting file state and outstanding deliverables are recorded in [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md).
+
+No accepted RED test was changed. No commit, push, PR or merge occurred. **Stopped at HOLD.**

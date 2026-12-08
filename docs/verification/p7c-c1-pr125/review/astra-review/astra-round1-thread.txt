@@ -1,0 +1,11 @@
+Thread mcp:40bda456-52ba-4dbd-9b8e-3659580daac5
+**VERDICT: FAIL** for [PR #125](https://github.com/tanntran2000/Build-Settlement/pull/125) at `f82ad7483d59710849432a8480372754212f4224`.
+
+**P1 — Order rest can leave an exhausted NPC unable to work.** With her post still assigned, an NPC at Stress 100 receives the ordinary rest reduction to 95. The simulation checks recovery there, then applies the extra 15 points of relief. She finishes at the recovery threshold of 80 with `working` still false, so her post contributes nothing next week. The C1 test starts with a working NPC at Stress 50 and misses this transition. [End Week implementation](https://github.com/tanntran2000/Build-Settlement/blob/f82ad7483d59710849432a8480372754212f4224/packages/simulation/src/npc-interaction-week.ts#L12) · [Recovery check](https://github.com/tanntran2000/Build-Settlement/blob/f82ad7483d59710849432a8480372754212f4224/packages/simulation/src/npc-life-week.ts#L24)
+
+**P2 — Simple actions can write fractional relationship stats.** A valid v15 save can carry familiarity of 50.5. After migration, neutral Talk writes 53.5 despite the plan’s integer requirement. [Talk implementation](https://github.com/tanntran2000/Build-Settlement/blob/f82ad7483d59710849432a8480372754212f4224/packages/simulation/src/npc-interaction-command.ts#L45)
+
+All 89 changed paths were within scope. I agree that unassigning an NPC *after* ordering rest remains a spec question. The P1 occurs while she retains her post throughout. I verified the Builder’s recorded test totals and exit codes. This independent review used static inspection and did not rerun tests.
+
+[Download the full review](C:/Users/Admin/.t3/local-drafts/p7c-prC1/astra-review/astra-round1.md)  
+**SHA-256** `e7ffa2a4f75ec46f624726904e9fbb63241a8758f7be51a8c7dcd6eb44e4a8b1`

@@ -1,0 +1,83 @@
+**HOLD at `run:green-simple-2`.** The file passed 16 tests; the determinism test failed on Vitest’s **5,000 ms timeout**, with a reported duration of **47,454 ms**. No setup-command assertion failure was reported.
+
+The owner’s extra-run exception applies only when the first failure is inside setup. I therefore preserved `HOLD.txt`, did not run `green-simple-3`, and did not change the timeout.
+
+Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:normalize-c1-2-lf` | 0 | 0 | Both requested test files normalized to LF |
+| `run:green-simple-2` | **1** | **1** | **16 passed, 1 failed** — timeout |
+| `run:green-simple-3` | N/A | N/A | Not run; conditional exception does not apply |
+| `run:unit-all` and new C1.2 typecheck | N/A | N/A | Not reached |
+| `commit:c1-2`, `green-status`, `green-log` | N/A | N/A | Not reached |
+
+The exact failure is:
+
+```text
+Error: Test timed out in 5000ms.
+packages/simulation/src/__tests__/npc-interaction-simple.test.ts:387:1
+```
+
+This appears to be a test execution-time configuration issue. The whole-test duration is not a per-tick performance measurement, and I am not claiming deterministic replay acceptance from a timed-out test.
+
+**C1.1 commit:** `3648acd255959d10f5fbf73d00db5ccebc8d2b2e`  
+**C1.2 commit:** not created; the implementation and revised setup remain uncommitted.
+
+The setup now provides **320 Free residents and 100 Makers**, with the cohort count synchronized to the society population. Catalog-based staffing requires 32 basic workers and 10 Makers. Upgrades stop at each building’s maximum; the level-1 processors are no longer upgraded. The first Talk, 100 NPCs, 60-week replay body and every assertion remain unchanged.
+
+The exact setup diff, omitting unchanged funding lines, is:
+
+```diff
+     state.city.goodsStock!.amountMilli = 1000000;
+-    state.city.society!.stocksMilli = { stone: 1000000, wool: 1000000, cloth: 1000000, herbs: 1000000 };
+-    state.city.society!.order = { security: 100, crime: 0, authority: 100 };
+-    state.city.society!.corruption = 0; state.city.society!.desperation = 0; state.city.society!.tension = 0;
+-    for (let index = 1; index <= 9; index++) {
+-      const tileId = 'slum-' + index;
+-      state = ok(state, 'BUILD', { tileId, typeId: 'watch-house' }).next;
+-      state = ok(state, 'UPGRADE', { tileId }).next;
+-      state = ok(state, 'SET_WORKERS', { tileId, workers: 2 }).next;
+-    }
+-    state = ok(state, 'BUILD', { tileId: 'field-2', typeId: 'farm' }).next;
+-    state = ok(state, 'SET_WORKERS', { tileId: 'field-2', workers: 2 }).next;
+-    state = ok(state, 'UPGRADE', { tileId: 'plain-1' }).next;
+-    state = ok(state, 'SET_WORKERS', { tileId: 'plain-1', workers: core.buildingWorkerCap('processor', 2) }).next;
++    const society = state.city.society!;
++    society.classes.free = 320;
++    society.classes.makers.common = 100;
++    const settlement = state.city.world.settlements[state.city.world.activeSettlementId!];
++    settlement.cohorts[0].count = core.societyPopulation(society);
++    society.stocksMilli = { stone: 1000000, wool: 1000000, cloth: 1000000, herbs: 1000000 };
++    society.order = { security: 100, crime: 0, authority: 100 };
++    society.corruption = 0; society.desperation = 0; society.tension = 0;
++    function prepareBuilding(tileId: string, typeId: string) {
++      const building = () => state.city.tiles.find(tile => tile.id === tileId)!.building!;
++      if (!building()) state = ok(state, 'BUILD', { tileId, typeId }).next;
++      const limit = core.TRIAL_BUILDINGS[typeId].maxLevel;
++      while (building().level < limit) state = ok(state, 'UPGRADE', { tileId }).next;
++      const workers = core.buildingWorkerCap(typeId, building().level);
++      if (building().workers !== workers) state = ok(state, 'SET_WORKERS', { tileId, workers }).next;
++    }
++    // 32 basic workers: 18 Watch House + 10 Farm + 4 Tavern.
++    // 10 Makers staff two level-1 Processors; neither can be upgraded.
++    // Housing caps growth at 488 residents, below 20 Food/week production.
++    for (let index = 6; index <= 9; index++) prepareBuilding('house-' + index, 'common-housing');
++    for (const tileId of ['house-2', 'house-10', 'house-11']) prepareBuilding(tileId, 'makers-rowhouses');
++    for (let index = 1; index <= 9; index++) prepareBuilding('slum-' + index, 'watch-house');
++    for (const tileId of ['field-1', 'field-2']) prepareBuilding(tileId, 'farm');
++    for (const tileId of ['plain-1', 'plain-2']) prepareBuilding(tileId, 'processor');
++    prepareBuilding('service-1', 'tavern');
+     state = yard(state);
+```
+
+Both files were verified to contain no CR bytes. Their new SHA-256 values are:
+
+| File | SHA-256 |
+|---|---|
+| [Simulation simple test](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-simple.test.ts) | `c75edb6a27f514f0b5728d721c597db03bf56bf1e7125becc41fdc568b370d66` |
+| [UI forecast test](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/__tests__/npc-interaction-forecast.test.ts) | `15dedd5897f623df6e12fedcb76e624c374920ef3db2420f3d4514e676450f39` |
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) records the release, catalog limits, setup diff, current five-file hashes, timeout and remaining work. It also records one permitted report-patch retry: the rejected patch left the report unchanged, and the retry succeeded.
+
+The failure log is [green-simple-2.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-simple-2.txt); the current runner stop is [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt). Recovery stash `810be7a6213e4716724164e514a40db0bb40b1aa` remains retained for Claude. No Git stash command, push, PR or merge was performed in this continuation.

@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "status": "HOLD",
+  "purpose": "Read-only C1.0 preflight; proposed after-bytes, not generated product output",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "date": "2026-12-07",
+  "checkout": "C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01",
+  "head": "4f31c51572b889b0630cf0df0eef57ce7ff08d65",
+  "tree": "be983c000db1429967ddd187a25c2629ff3b284b",
+  "testsRun": false,
+  "productOrTestEdits": false,
+  "binding": {
+    "plan": { "file": "binding-plan-5b7bae0.md", "sha256": "bd2d28fc44e9ad1857172ec7f0def7803f3e280198fbb2baca71e4834d651858" },
+    "spec": { "file": "binding-spec-75bee8f.md", "sha256": "385d59625d7e384cc9d880a9beb8618942f79f71d0e4f3f68b3f4e24115e2014" }
+  },
+  "pendingDecisions": [
+    { "id": 1, "topic": "Narrow allowlist additions", "recommendation": "Approve only outsideAllowlist entries; existing test edits require Step0 acceptance" },
+    { "id": 2, "topic": "Met end of recognition/intimacy", "recommendation": 100, "establishedBySpecificCurrentBehavior": false },
+    { "id": 3, "topic": "Imported request in C1", "recommendation": "Allow v16 shape; fail closed with WRONG_NOTICE and neutral UI until C2/C3" },
+    { "id": 4, "topic": "History text missing from Decision1 object", "recommendation": "Validated history map; one prose recent.kind per completed action; separate keyed counters" },
+    { "id": 5, "topic": "Training null target vs report string target", "recommendation": "Exclude training-only rows from interactions; preserve existing Mansion training report" },
+    { "id": 6, "topic": "Generator/craft digests", "recommendation": "Keep old literals; prove exact approved new fields separately and normalize only those fields before legacy digest" }
+  ],
+  "exactAdditions": {
+    "worldNpcKeysBefore": ["character", "traits", "postTileId", "life", "household"],
+    "worldNpcKeysAfter": ["character", "traits", "postTileId", "life", "household", "interaction"],
+    "playerKeysBefore": ["character", "profile", "purse", "needs"],
+    "playerKeysAfter": ["character", "profile", "purse", "needs", "actions"],
+    "interaction": { "weeksNeglected": 0, "consentLocked": false, "forcedThisTerm": 0, "orderedRest": false, "lastActionWeek": {} },
+    "interactionPropertyWithLeadingComma": ",\"interaction\":{\"weeksNeglected\":0,\"consentLocked\":false,\"forcedThisTerm\":0,\"orderedRest\":false,\"lastActionWeek\":{}}",
+    "interactionPropertyUtf8Bytes": 116,
+    "emptyActionsWeek1": { "week": 1, "entries": [], "pending": null },
+    "emptyActionsPropertyWeek1WithLeadingComma": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}",
+    "emptyActionsPropertyWeek1Utf8Bytes": 49,
+    "trainingEntry": { "seq": 0, "action": "training", "npcId": null, "outcome": "done" },
+    "currentNoticeDomains": {
+      "slave": [null, "request"],
+      "servant": [null, "renewal", "lifelong", "request"],
+      "lifelong": [null, "request"]
+    },
+    "historicalNoticeDomains": {
+      "slave": [null], "servant": [null, "renewal", "lifelong"], "lifelong": [null]
+    },
+    "noActionReport": "byte-identical; interactions is not an own property",
+    "reportForTwoActions": {
+      "actions": [
+        { "npcId": "<fixture NPC id>", "action": "talk", "outcome": "done" },
+        { "npcId": "<fixture NPC id>", "action": "gift", "outcome": "done" }
+      ],
+      "requests": [], "expired": []
+    }
+  },
+  "ruleLiteralEdits": [
+    { "path": "packages/core/src/trial/society.ts", "line": 20, "before": "export const SOCIETY_RULESET = 'tile-society-15';", "after": "export const SOCIETY_RULESET = 'tile-society-16';" },
+    { "path": "packages/core/src/data/tuning.json", "line": 204, "before": "\"rulesetId\": \"tile-society-15\"", "after": "\"rulesetId\": \"tile-society-16\"" },
+    { "path": "packages/core/src/data/validate.ts", "line": 319, "before": "readonly rulesetId: \"tile-society-15\";", "after": "readonly rulesetId: \"tile-society-16\";" },
+    { "path": "packages/core/src/data/validate.ts", "line": 694, "before": "literal(\"tile-society-15\")", "after": "literal(\"tile-society-16\")" }
+  ],
+  "historicalRegexes": [
+    { "path": "packages/persistence/src/session-records.ts", "line": 12, "before": "/^tile-society-(0[1-9]|1[0-4])$/", "after": "byte-identical; add explicit V15_RULESET branch" },
+    { "path": "packages/persistence/src/session-records.ts", "line": 13, "before": "/^tile-society-1[0-4]$/", "after": "byte-identical" },
+    { "path": "packages/persistence/src/session-records.ts", "line": 14, "before": "/^tile-society-1[234]$/", "after": "byte-identical" },
+    { "path": "packages/persistence/src/session-records.ts", "line": 71, "before": "ruleset === SOCIETY_RULESET || ruleset === V14_RULESET", "after": "ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET" }
+  ],
+  "upgradeContract": {
+    "v14": ["capture detached source", "validate v14 exact shape", "Mansion conversion to ruleset15 intermediate", "validate v15 old shape", "upgrade v15 to16", "validate v16"],
+    "v15": ["capture detached source", "validate v15 with no actions/interaction/request", "replace ruleset15 with16", "append saved-week actions with optional training entry", "append default interaction last", "validate v16"],
+    "v16": "validate without initialization or refill",
+    "older": "byte-identical refusal and original stored-row reading policy",
+    "failure": "null or existing exact codec failure; source/store bytes unchanged"
+  },
+  "fixtures": {
+    "historicalFolders": ["society-v1", "society-v2", "society-v3", "society-v4", "society-v5", "society-v6", "society-v7", "society-v8", "society-v9", "society-v10", "society-v11", "society-v12", "society-v13", "society-v14", "society-v15"],
+    "historicalAfter": "byte-identical; original blobs are pinned by head/tree",
+    "sourceRoot": "packages/persistence/src/__tests__/fixtures/society-v15/",
+    "newRoot": "packages/persistence/src/__tests__/fixtures/society-v16/",
+    "commonExactOperations": [
+      "Replace both literal tile-society-15 occurrences with tile-society-16 in each compact source file",
+      "For life files only, append actions after player.needs with saved city.world.week, entries[], pending:null",
+      "All source NPC arrays are empty and all source trainingSkill values are null; no NPC insertion occurs in these ten static files",
+      "Preserve all other bytes, key order and no-final-newline serialization"
+    ],
+    "files": [
+      { "name": "life-5-weeks.json", "line": 1, "beforeSha256": "cff71067c373f1629747110e9d62ca3d9c918f588977a486c7e46140acee4e55", "beforeBytes": 17792, "savedWeek": 6, "afterBytes": 17841, "append": ",\"actions\":{\"week\":6,\"entries\":[],\"pending\":null}" },
+      { "name": "life-crime-death.json", "line": 1, "beforeSha256": "71e08b2fb544240d55340526d978ae7bce8902f25e7738352536d90bf1766d50", "beforeBytes": 17756, "savedWeek": 1, "afterBytes": 17805, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "life-crime-raid.json", "line": 1, "beforeSha256": "d563e8b5473b90be9b51b91e27812603d2d982e651c46b66a773c9b429e0e76d", "beforeBytes": 17814, "savedWeek": 1, "afterBytes": 17863, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "life-crime-robbery.json", "line": 1, "beforeSha256": "d0c8ae045635e93df86bee6d8dfdb68656f532972a43ecfd98b637db84401118", "beforeBytes": 17754, "savedWeek": 1, "afterBytes": 17803, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "life-crime-wound.json", "line": 1, "beforeSha256": "153aa449c52599a4341bc4ad518e097b139c26607b55b775c80cd62e8b6f93e0", "beforeBytes": 17755, "savedWeek": 1, "afterBytes": 17804, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "life-demand-card.json", "line": 1, "beforeSha256": "46aecac82e637192df65dd2596044e7ae0cc57835ffc6910877769da6641c62d", "beforeBytes": 17829, "savedWeek": 1, "afterBytes": 17878, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "life-laws.json", "line": 1, "beforeSha256": "7c5f2936e2fe3ae664620e8b19879a973dc53625e416c94cc1966ac7d20f806c", "beforeBytes": 17972, "savedWeek": 4, "afterBytes": 18021, "append": ",\"actions\":{\"week\":4,\"entries\":[],\"pending\":null}" },
+      { "name": "life-new-game.json", "line": 1, "beforeSha256": "b680de258594f395620d700c2f8d1a67c7ce680efbd7a367001f1067f1b413dc", "beforeBytes": 17762, "savedWeek": 1, "afterBytes": 17811, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "life-rebellion-last-week.json", "line": 1, "beforeSha256": "9ab00825aef3f8496eb5c9e56eb87b1c5a24898e9b01a7ff9d0993ccfc794a21", "beforeBytes": 17772, "savedWeek": 1, "afterBytes": 17821, "append": ",\"actions\":{\"week\":1,\"entries\":[],\"pending\":null}" },
+      { "name": "new-game.json", "line": 1, "beforeSha256": "07ff7dc737f6fbaf482b556833a564850cbf2653b3b5f9638b50668c7b008d3b", "beforeBytes": 10785, "savedWeek": 1, "afterBytes": 10785, "append": "" }
+    ],
+    "afterSha256": "Not generated in this read-only turn; exact transformations above are the after-bytes contract"
+  },
+  "golden": {
+    "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+    "beforeSha256": "2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1",
+    "seeds": [0, 42, 20261028], "weeks": 60, "finalWorldWeek": 61,
+    "afterOperations": ["In each row.session replace its two ruleset15 literals with16", "Append exact player actions at week61", "Keep all outer summaries and all other session bytes identical", "Serialize outer array with original two-space indentation and final LF"],
+    "innerAppend": ",\"actions\":{\"week\":61,\"entries\":[],\"pending\":null}",
+    "allowedPaths": ["cityRulesetId", "rulesetId", "state.city.society.rulesetId", "state.society.rulesetId", "state.player.actions", "state.npcs[*].interaction"],
+    "historicalTool": "packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts",
+    "historicalToolAfter": "byte-identical",
+    "newTools": ["packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts", "packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt"],
+    "afterSha256": "unmeasured; no generation allowed in Step0"
+  },
+  "currentVersionPins": [
+    { "path": "packages/core/src/mansion/__tests__/shape.test.ts", "lines": [12, 14, 27, 49, 65], "before": "v15 / tile-society-15", "after": "v16 / tile-society-16; needs object at22 byte-identical" },
+    { "path": "packages/core/src/trial/__tests__/crime.test.ts", "lines": [7], "before": "partial object ruleset15/standing50/fallCause null", "after": "exact tuple ['tile-society-16',50,null]" },
+    { "path": "packages/core/src/trial/__tests__/crisis.test.ts", "lines": [6], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/trial/__tests__/items.test.ts", "lines": [9], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/trial/__tests__/law.test.ts", "lines": [12], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/trial/__tests__/order.test.ts", "lines": [33], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/trial/__tests__/outside.test.ts", "lines": [21], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/trial/__tests__/society-p7b.test.ts", "lines": [92], "before": "['tile-society-15','tile-society-15']", "after": "['tile-society-16','tile-society-16']" },
+    { "path": "packages/core/src/trial/__tests__/society.test.ts", "lines": [8], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/world/__tests__/session.test.ts", "lines": [32], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/core/src/world/__tests__/npc-life.test.ts", "lines": [86, 94], "before": "household last; five keys", "after": "interaction last; exact six-key array" },
+    { "path": "packages/core/src/world/__tests__/npc-generator.test.ts", "lines": [23, 24, 25, 26, 27, 66], "before": "sha(generated)", "after": "assert exact interaction, then hash generated without npc.interaction; four digest literals byte-identical" },
+    { "path": "packages/core/src/character/__tests__/validate.test.ts", "lines": [26], "before": "fixture ends needs", "after": "append actions:{week:1,entries:[],pending:null}" },
+    { "path": "packages/persistence/src/__tests__/character-life-save.test.ts", "lines": [19, 93], "before": "tile-society-15", "after": "tile-society-16; exact selected envelope fields" },
+    { "path": "packages/persistence/src/__tests__/items-rebuild-order.test.ts", "lines": [59], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/persistence/src/__tests__/npc-life-records.test.ts", "lines": [64, 65, 70, 81], "before": "current society-v15 and15 results, filenames compared to14", "after": "current society-v16 and16 results, filenames compared to15" },
+    { "path": "packages/persistence/src/__tests__/session-records.test.ts", "lines": [15, 25, 76, 77, 78, 79, 80], "before": "upgrade14 only/current15; strip purse/needs and household room/role/training", "after": "upgrade14or15/current16; also strip player.actions and npc.interaction from synthesized12" },
+    { "path": "packages/persistence/src/__tests__/society-new-game-fixture.test.ts", "lines": [8, 9, 12, 25, 26, 30, 31, 37, 38], "before": "current paths society-v15, ids15, current titles v15", "after": "current paths society-v16, ids16, current titles v16" },
+    { "path": "packages/persistence/src/__tests__/society-v9-fixture.test.ts", "lines": [7], "before": "uses ruleset15 / tile-society-15", "after": "uses ruleset16 / tile-society-16" },
+    { "path": "packages/persistence/src/__tests__/upgrade-v14.test.ts", "lines": [13, 18, 29, 36, 45, 49, 72, 80, 103], "before": "result15; synthetic old state lacks only Mansion fields; damaged current source15", "after": "result16; strip actions/interaction to synthesize and restore v14; damaged current source16" },
+    { "path": "packages/simulation/src/__tests__/household-week.test.ts", "lines": [31], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/simulation/src/__tests__/npc-homes.test.ts", "lines": [118, 160], "before": "pair15/15, current title v15", "after": "pair16/16, current title v16" },
+    { "path": "packages/simulation/src/__tests__/smithy-data.test.ts", "lines": [22], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "packages/simulation/src/__tests__/character-life-command.test.ts", "lines": [38], "before": "oracle carries old actions week", "after": "END_WEEK oracle actions={week:next.city.world.week,entries:[],pending:null}; other next/report values unchanged" },
+    { "path": "packages/simulation/src/__tests__/character-life-observation.test.ts", "lines": [114, 239, 308, 353], "before": "planningActions ends RELEASE_NPC", "after": "append NPC_ACTION; optional ANSWER_NOTICE stays after it" },
+    { "path": "packages/simulation/src/__tests__/craft-week.test.ts", "lines": [41], "before": "city:hash(city)", "after": "city:hash({...city,society:{...city.society,rulesetId:'tile-society-15'}}); separately assert current16; all digest literals identical" },
+    { "path": "packages/ui/src/__tests__/v14-load.test.ts", "lines": [21, 65, 83, 93, 110, 127], "before": "current results15/backups15", "after": "current results16/backups16; retain legacy15 race input and synthetic14 source15; add current16 race counterpart" },
+    { "path": "packages/ui/src/__tests__/world-session.test.ts", "lines": [95], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "tests/e2e/mansion-rooms.spec.ts", "lines": [74, 77, 80, 169, 191, 310, 347], "before": "current result15/current damaged source15/current backup15", "after": "current result16/current damaged source16/current backup16; retain legacy15 cases197,306,308; add16 counterpart" },
+    { "path": "tests/e2e/society.spec.ts", "lines": [17], "before": "tile-society-15", "after": "tile-society-16" },
+    { "path": "tests/e2e/tile-save.spec.ts", "lines": [12], "before": "partial envelope with current id15", "after": "exact selected {format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-16',phase:'planning',week:3}" },
+    { "path": "tests/e2e/world-session.spec.ts", "lines": [23], "before": "tile-society-15", "after": "tile-society-16" }
+  ],
+  "unchangedV15References": [
+    "packages/persistence/src/__tests__/item-records.test.ts:34",
+    "packages/persistence/src/__tests__/money-save.test.ts:28",
+    "packages/persistence/src/__tests__/session-records.test.ts:45",
+    "packages/simulation/src/__tests__/crime-fixtures.test.ts:9",
+    "packages/simulation/src/__tests__/crisis-fixtures.test.ts:7",
+    "packages/simulation/src/__tests__/law-fixture.test.ts:27",
+    "packages/simulation/src/__tests__/law-week.test.ts:88",
+    "packages/simulation/src/__tests__/lord-health.test.ts:32",
+    "packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:201",
+    "packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:10,26,32",
+    "packages/ui/src/__tests__/character-life-session.test.ts:14",
+    "packages/ui/src/__tests__/v14-load.test.ts:37",
+    "tests/e2e/crime.spec.ts:9",
+    "tests/e2e/crisis.spec.ts:9",
+    "tests/e2e/garrison.spec.ts:22",
+    "tests/e2e/items.spec.ts:134",
+    "tests/e2e/laws.spec.ts:24",
+    "tests/e2e/ledger.spec.ts:11",
+    "tests/e2e/storage.spec.ts:14",
+    "tests/e2e/title.spec.ts:149,185"
+  ],
+  "preservedDigests": {
+    "generatorSamples": ["62ef6ef9bdffe9bb28e7b6b3b127837eac0fb1e1e641f9451f72e5749592bd19", "7def8e1daa7a494016aefaa7ebbda1a8678407290b68cde3de727ae61c306bd9", "4a2b44b7d0f7030ff41789452254b09afe7ee618d493c0ec62130f6eb2b4f5bf", "636e1d72e36626fe8052f33f45ff3e99209c4640431b4dd69b1f0c94852f1184"],
+    "v12FixtureSet": "f21b183ab20596596c19357e620213b295bebd539e0ae19fa1f96652c78b8255",
+    "craftCityBySeed": { "0": "e3b100fb8c08944508cf7b5c11370bb1633c0cb0bb4f046e7317475c64f547c4", "42": "d78cc71ec051368389518846e3ed4af72cce714217f55cc690df89f61b943762", "20261028": "37b386c5040d73d91181cfa9fd0e7725a8a7a53d2984b24a1c0593e2f05cb17a" },
+    "others": "All report/item/catalog/priorCity digests byte-identical; no existing numeric digest literal changed under recommendation6"
+  },
+  "outsideAllowlist": [
+    { "path": "packages/core/src/character/session.ts", "lines": [124], "reason": "required new Player actions construction" },
+    { "path": "packages/persistence/src/character-life-save.ts", "lines": [4, 35, 40, 41, 44], "reason": "portable v15 migration and chained v14 upgrade" },
+    { "path": "packages/persistence/src/upgrade-v14.ts", "lines": [44, 85, 89, 93, 107, 111], "reason": "preserve existing upgrade APIs with validated intermediate15 and final16" },
+    { "path": "packages/persistence/src/index.ts", "lines": [9], "reason": "export v15 migration helpers/constants" },
+    { "path": "packages/persistence/src/world-session-save.ts", "lines": [3, 63, 67, 68], "reason": "existing lower-level portable World support across ruleset bump" },
+    { "path": "packages/ui/src/character-life-session.ts", "lines": [2, 46, 67, 71, 95, 105], "reason": "raw preparation and no-write-until-save local v15 upgrade" },
+    { "path": "packages/ui/src/world-session.ts", "lines": [2, 11], "reason": "raw v15 World preparation preserves existing format" },
+    { "path": "packages/ui/src/world-npc-session.ts", "lines": [2, 12], "reason": "raw v15 NPC-world preparation preserves existing format" },
+    { "path": "packages/simulation/src/character-life-observation.ts", "lines": [113, 124], "reason": "new supported NPC_ACTION discoverability" },
+    { "path": "packages/ui/src/mansion-view.ts", "lines": [61], "reason": "replace false free-training copy", "before": "Trains until changed or cleared. Uses no action.", "after": "Trains until changed or cleared. Costs 1 action each week." },
+    { "path": "packages/simulation/src/household-week.ts", "lines": [109, 110], "reason": "conditional decision3 imported request fail-closed guard only" },
+    { "path": "packages/ui/src/HouseholdNotice.svelte", "lines": [12, 27], "reason": "conditional decision3 no false lifelong promotion controls for imported request" }
+  ],
+  "decision1DataPin": {
+    "marker": "TRIAL", "actionPointsPerWeek": 5, "actionPointsMax": 12,
+    "actions": {
+      "talk": { "familiarity": 3, "trust": 2 },
+      "gift": { "affectionByRarity": { "common": 2, "rare": 4, "epic": 6, "legendary": 8 } },
+      "date": { "affection": 5, "stress": -10, "mind": -1, "hobbyMatch": { "tavern": "music" }, "hobbyMultiplier": 2 },
+      "intimacy": { "lust": 2, "sexExp": [5, 10], "playerArousal": -25, "mindByPart": { "hand": 0, "mouth": 0, "breast": 0, "vagina": 1, "ass": 2 } },
+      "praise": { "respect": 3, "mind": -2 },
+      "discipline": { "fear": 5, "resentment": 4, "obedience": 3, "mind": 2 },
+      "orderRest": { "stress": -15 }
+    },
+    "consent": { "base": 0, "clamp": [5, 95], "status": { "slave": 0, "servant": 5, "lifelong": 10 }, "action": { "date": 0, "intimacy": -15 }, "bands": { "likely": 70, "uncertain": 40 }, "acceptRefusalTrust": 2 },
+    "force": { "base": 10, "clamp": [5, 90], "success": { "fear": 5, "resentment": 8, "trust": -5, "mind": 5, "servantAffection": -5 }, "failure": { "resentment": 12, "trust": -8, "obedience": -5 }, "renewalRefusedAt": 2 },
+    "requests": { "arousalMin": 80, "affectionMin": 40, "perWeek": 3, "refuseAffection": -3, "expireAffection": -3 },
+    "jealousy": { "affectionMin": 60, "perAction": 2, "weeklyCap": 10, "decay": 5 },
+    "traits": {
+      "privacy": { "mansionIntimacy": 10, "hallIntimacy": -10, "tavernDate": -10 },
+      "tenderness": { "kindMultiplier": 1.5, "resentmentMultiplier": 2 },
+      "novelty": { "repeatPenalty": -10 }, "roleplay": { "dateMultiplier": 1.5 },
+      "jealous": { "gainMultiplier": 2 }, "lazy": { "restMultiplier": 1.5, "workStressMultiplier": 1.5 },
+      "greedy": { "giftMultiplier": 2, "talkMultiplier": 0.5 }, "impatient": { "requestMultiplier": 2 },
+      "proud": { "praiseMultiplier": 1.5, "disciplineResentmentMultiplier": 2 }
+    }
+  },
+  "proposedHistoryAddition": {
+    "talk": "You talked with her.", "gift": "You gave her a gift.", "date": "You spent time together at the Tavern.",
+    "intimacy": "You shared a private moment.", "praise": "You praised her.", "discipline": "You disciplined her.", "orderRest": "You ordered her to rest."
+  },
+  "proposedDiagnosticMatrix": {
+    "errorClass": "CatalogError",
+    "messageTemplate": "npc-interaction.json#<path>: <rule>",
+    "status": "New API proposal, pending dry-run agreement; no diagnostic observed in Step0",
+    "fixedRows": [
+      { "path": "marker", "bad": "LIVE", "rule": "expected TRIAL" },
+      { "path": "actionPointsPerWeek", "bad": 0, "rule": "expected integer > 0" },
+      { "path": "actionPointsMax", "bad": 4, "rule": "expected integer >= actionPointsPerWeek" },
+      { "path": "actions.gift.affectionByRarity.common", "bad": 2.5, "rule": "expected integer >= 0" },
+      { "path": "actions.orderRest.stress", "bad": 1, "rule": "expected integer <= 0" },
+      { "path": "traits.tenderness.kindMultiplier", "bad": "NaN (actual JS number)", "rule": "expected finite number >= 0" },
+      { "path": "consent.clamp", "bad": [95, 5], "rule": "expected ascending integer bounds in [0, 100]" },
+      { "path": "", "bad": "add own extra:1", "rule": "unexpected key extra" }
+    ],
+    "everyLeafCases": [
+      { "paths": ["actions.talk.familiarity", "actions.talk.trust", "actions.gift.affectionByRarity.common", "actions.gift.affectionByRarity.rare", "actions.gift.affectionByRarity.epic", "actions.gift.affectionByRarity.legendary", "actions.date.affection", "actions.intimacy.lust", "actions.intimacy.mindByPart.hand", "actions.intimacy.mindByPart.mouth", "actions.intimacy.mindByPart.breast", "actions.intimacy.mindByPart.vagina", "actions.intimacy.mindByPart.ass", "actions.praise.respect", "actions.discipline.fear", "actions.discipline.resentment", "actions.discipline.obedience", "actions.discipline.mind", "consent.base", "consent.status.slave", "consent.status.servant", "consent.status.lifelong", "consent.action.date", "consent.bands.likely", "consent.bands.uncertain", "consent.acceptRefusalTrust", "force.base", "force.success.fear", "force.success.resentment", "force.success.mind", "force.failure.resentment", "requests.arousalMin", "requests.affectionMin", "jealousy.affectionMin", "jealousy.perAction", "jealousy.weeklyCap", "jealousy.decay", "traits.privacy.mansionIntimacy"], "mutationsEach": [-1, 0.5, "NaN", "Infinity", "string1"], "rule": "expected integer >= 0" },
+      { "paths": ["actions.date.stress", "actions.date.mind", "actions.intimacy.playerArousal", "actions.praise.mind", "actions.orderRest.stress", "consent.action.intimacy", "force.success.trust", "force.success.servantAffection", "force.failure.trust", "force.failure.obedience", "requests.refuseAffection", "requests.expireAffection", "traits.privacy.hallIntimacy", "traits.privacy.tavernDate", "traits.novelty.repeatPenalty"], "mutationsEach": [1, -0.5, "NaN", "Infinity", "string-1"], "rule": "expected integer <= 0" },
+      { "paths": ["actions.date.hobbyMultiplier", "traits.tenderness.kindMultiplier", "traits.tenderness.resentmentMultiplier", "traits.roleplay.dateMultiplier", "traits.jealous.gainMultiplier", "traits.lazy.restMultiplier", "traits.lazy.workStressMultiplier", "traits.greedy.giftMultiplier", "traits.greedy.talkMultiplier", "traits.impatient.requestMultiplier", "traits.proud.praiseMultiplier", "traits.proud.disciplineResentmentMultiplier"], "mutationsEach": [-1, "NaN", "Infinity", "string1"], "rule": "expected finite number >= 0" },
+      { "paths": ["actionPointsPerWeek", "force.renewalRefusedAt", "requests.perWeek"], "mutationsEach": [0, -1, 0.5, "NaN", "Infinity", "string1"], "rule": "expected integer > 0" }
+    ],
+    "structuredCases": [
+      { "paths": ["consent.clamp", "force.clamp"], "mutationsEach": [[], [5], [5, 95, 100], [-1, 95], [5, 101], [95, 5], [5.5, 95]], "rule": "expected ascending integer bounds in [0, 100]" },
+      { "path": "actions.intimacy.sexExp", "mutationsEach": [[], [5], [5, 10, 15], [-1, 10], [10, 5], [5.5, 10]], "rule": "expected ascending nonnegative integer bounds" },
+      { "path": "actions.date.hobbyMatch.tavern", "bad": "missing", "rule": "expected music" },
+      { "path": "consent.bands", "bad": { "likely": 40, "uncertain": 70 }, "rule": "expected uncertain < likely in [0, 100]" },
+      { "scope": "each exact object in Decision1", "mutationsEach": ["delete each required own key", "add own extra:1", "null", "array", "accessor field"], "rules": ["missing key <key>", "unexpected key extra", "expected data object", "expected data object", "expected plain data fields"] }
+    ],
+    "probe": "Change actual error path from actions.gift.affectionByRarity.common to actions.talk.trust; exact diagnostic checker must fail. Change talk familiarity3 to4; complete shipped-data pin must fail."
+  },
+  "exactTraitExpectations": {
+    "strengths": [0, 50, 100],
+    "greedyTalkFamiliarityTrust": [[3, 2], [2, 1], [1, 1]],
+    "greedyGift": { "common": [2, 3, 4], "rare": [4, 6, 8], "epic": [6, 9, 12], "legendary": [8, 12, 16] },
+    "tendernessTalk": [[3, 2], [3, 2], [4, 3]],
+    "tendernessOrProudPraiseRespectMind": [[3, -2], [3, -2], [4, -3]],
+    "tendernessOrProudDisciplineResentment": [4, 6, 8],
+    "combinedTenderness50Proud50PraiseRespectMind": [4, -3],
+    "lazyExtraRestRelief": [15, 18, 22],
+    "stressAfterNormalRest5AndExtraFrom50": [30, 27, 23]
+  },
+  "proposedCompleteFailures": {
+    "unsupportedBaseline": { "success": false, "error": { "code": "UNSUPPORTED_ACTION", "message": "This action is not supported in Character Life." } },
+    "NO_ACTION_POINTS": { "success": false, "error": { "code": "NO_ACTION_POINTS", "message": "No action points remain this week." } },
+    "NO_ITEM": { "success": false, "error": { "code": "NO_ITEM", "message": "Select an item in storage." } },
+    "REST_USED": { "success": false, "error": { "code": "REST_USED", "message": "This NPC is already resting this week." } },
+    "NO_CITY_POST": { "success": false, "error": { "code": "NO_CITY_POST", "message": "This NPC has no city post." } },
+    "STALE_COMMAND": { "success": false, "error": { "code": "STALE_COMMAND", "message": "The plan changed. Refresh the action before retrying." } },
+    "UNKNOWN_NPC": { "success": false, "error": { "code": "UNKNOWN_NPC", "message": "Select a known NPC." } },
+    "BAD_PART": { "success": false, "error": { "code": "BAD_PART", "message": "Choose a valid part only for Intimacy." } },
+    "REFUSAL_OPEN": { "success": false, "error": { "code": "REFUSAL_OPEN", "message": "Answer the pending refusal first." } },
+    "INVALID_COMMAND_PLAIN_DATA": { "success": false, "error": { "code": "INVALID_COMMAND", "message": "Command must contain plain data fields." } },
+    "INVALID_COMMAND": { "success": false, "error": { "code": "INVALID_COMMAND", "message": "Choose a supported NPC action and its fields." } },
+    "FORBIDDEN": { "success": false, "error": { "code": "FORBIDDEN", "message": "Read the report, then choose Plan next week." } },
+    "WRONG_NOTICE": { "success": false, "error": { "code": "WRONG_NOTICE", "message": "Request notices are not available yet." } },
+    "INVALID_SAVE_STATE": { "success": false, "error": { "code": "INVALID_SAVE_STATE", "message": "Checkpoint must contain a valid complete Character Life session in Planning." } },
+    "INCOMPATIBLE_SAVE": { "success": false, "error": { "code": "INCOMPATIBLE_SAVE", "message": "This checkpoint is from an older version of Haven and can no longer be played. Start a New Game." } },
+    "EXECUTION_ERROR": { "success": false, "error": { "code": "EXECUTION_ERROR", "message": "The action failed validation; the original session was preserved." } }
+  },
+  "redBrief": {
+    "document": "STEP0-HOLD.md section16; numbered cases1-27 include exact test names, assertions and predicted baseline failure",
+    "newFiles": ["packages/core/src/interaction/__tests__/npc-interaction-data.test.ts", "packages/persistence/src/__tests__/upgrade-v15.test.ts", "packages/simulation/src/__tests__/npc-interaction-simple.test.ts"],
+    "baselineControlsNotRedByThemselves": ["slave renewal rejected", "empty report omission", "1MiB size alone", "timing alone"],
+    "firstFailures": ["missing interaction catalog/invariant/upgrade exports", "new fields absent", "NPC_ACTION unsupported", "training joins spend no point"],
+    "runOnlyAfterHoldRelease": true,
+    "runner": "C:/Users/Admin/.t3/local-drafts/_shared/haven-run.cjs"
+  },
+  "performanceEvidence": {
+    "existingSizeTests": ["packages/simulation/src/__tests__/npc-homes.test.ts:222", "packages/simulation/src/__tests__/npc-acquisition.test.ts:119"],
+    "existing100Npc60WeekTest": "packages/simulation/src/__tests__/npc-life-week.test.ts:239",
+    "existingTestMeasuresFullEndWeek": false,
+    "existingTestHas50msAssertion": false,
+    "newRequiredPerTickMsStrictlyLessThan": 50,
+    "existingClonePin": 15,
+    "existingValidationCounts": [2, 1, 0, 0],
+    "defaultAddedBytesFor100Npcs": 11600,
+    "runtimeMeasurement": "not run; prohibited in Step0"
+  },
+  "storage": { "createdWorktrees": 0, "removedWorktrees": 0, "reclaimedBytes": 0, "retained": ["assigned detached QA checkout", "existing docs/p7-npc-design main checkout"] }
+}

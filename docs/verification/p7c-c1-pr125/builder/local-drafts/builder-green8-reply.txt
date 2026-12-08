@@ -1,0 +1,66 @@
+**C1.2b is committed as `f82ad7483d59710849432a8480372754212f4224`; the worktree is clean. HOLD for Claude’s review before C1.3.**
+
+Model: **gpt-6.1-sol**, effort: **xhigh**.
+
+The commit preserves the two observation edits and changes only the determinism test’s timeout from `120000` to `600000`. Its body records the timeout change and the owner’s performance deferral. No setup or existing assertion changed.
+
+| Runner phase | Exit code | Result |
+|---|---:|---|
+| [`run:unit-all-5`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/unit-all-5.txt) | 0 | **3,763 passed, 0 failed; 185 files passed** |
+| [`run:green-typecheck-4`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-typecheck-4.txt) | 0 | All workspace packages passed; Svelte **0 errors, 0 warnings** |
+| [`commit:c1-2b`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/c1-2b.txt) | 0 | Three allowlisted files committed; **16 insertions, 2 deletions** |
+| [`run:green-status-2`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-status-2.txt) | 0 | Empty porcelain output |
+| [`run:green-log-2`](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-log-2.txt) | 0 | Expected three-commit history |
+
+The full suite took **115.12 seconds**. Vitest’s existing cache records **112,043.5144 ms (112.04 seconds)** for the entire 17-test interaction file, which includes the 100-NPC determinism case. The configured reporter/cache did **not** emit that successful case’s individual duration; the report distinguishes the measured file duration from the unavailable case duration. No additional timing probe was run.
+
+The commits are:
+
+| Task | Commit |
+|---|---|
+| C1.1 — data, state and ruleset 16 | `3648acd255959d10f5fbf73d00db5ccebc8d2b2e` |
+| C1.2 — action points and simple actions | `cd41a38015528edac12d227c93491240ca706c7c` |
+| C1.2b — observation guard and timeout | **`f82ad7483d59710849432a8480372754212f4224`** |
+
+Final tree: `63dcc87e11c1612b9fa13107ead00c1eb6d22f87`.
+
+The exact changes in C1.2b are below.
+
+[character-life-observation.ts:123](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/character-life-observation.ts:123):
+
+```diff
+-        ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), 'NPC_ACTION',
++        ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), ...(session.npcs.length ? ['NPC_ACTION'] as const : []),
+```
+
+[character-life-observation.test.ts:305](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/character-life-observation.test.ts:305):
+
+```diff
++it('advertises NPC_ACTION in Planning only when an owned NPC exists', () => {
++  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
++  expect(made.success).toBe(true);
++  if (!made.success) throw Error(made.error.message);
++  const none = made.value;
++  expect([none.city.phase, none.npcs.length]).toStrictEqual(['planning', 0]);
++  expect(isLiveCharacterLifeSessionState(none)).toBe(true);
++  expect(observeCharacterLife(none, null).actionTypes).toStrictEqual(planningActions.filter(type => type !== 'RELEASE_NPC' && type !== 'NPC_ACTION'));
++  const one = withNpcs(none, NPC_TEST_KEYS.slice(0, 1));
++  expect([one.city.phase, one.npcs.length]).toStrictEqual(['planning', 1]);
++  expect(isLiveCharacterLifeSessionState(one)).toBe(true);
++  expect(observeCharacterLife(one, null).actionTypes).toStrictEqual(planningActions);
++});
++
+```
+
+[npc-interaction-simple.test.ts:452](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-simple.test.ts:452):
+
+```diff
+-}, 120000);
++}, 600000);
+```
+
+The simple test file remains **LF**; both observation files retain **CRLF**.
+
+[**GREEN-REPORT.md**](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) now includes HOLD 8 and its release, the exact owner quote, full diff, updated hashes, runner results and duration limits. Its SHA-256 is `46000ae1e0f1aa9b61fb96869a0c87c06477b63e316c3fb604248aef91f3df29`.
+
+The recovery stash `810be7a6213e4716724164e514a40db0bb40b1aa` remains retained for Claude. No stash command, performance implementation, C1.3 gate, push, PR or merge was performed.

@@ -1,0 +1,28 @@
+**HOLD during C1.1.** The shared runner failed in `run:green-upgrade` and created `HOLD.txt`. I stopped implementation and test execution under the brief’s rule: “any runner failure or own tool error is a HOLD.” No fix or rerun followed.
+
+Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-runtime` | 0 | 0 | Node v24.19.0 |
+| `run:green-fixtures` | 0 | 0 | Generated ten v16 fixtures and the golden once; allowed-path proof passed; 123 historical fixture files byte-identical |
+| `run:green-data` | 0 | 0 | **7 passed, 0 failed** |
+| `run:green-upgrade` | 1 | 1 | **6 passed, 1 failed** — HOLD |
+
+The failing test is **`preserves a trained Player and reserves exactly one point when upgrading v15`**. Its first failure is:
+
+```text
+AssertionError: expected null to strictly equal { …(5) }
+packages/persistence/src/__tests__/upgrade-v15.test.ts:104:18
+104|   expect(actual).toStrictEqual(expectedV16(old));
+```
+
+`upgradeV15Session(old, 6)` returned `null`. The cause within validation has not been isolated or repaired. All three accepted RED files retain their supplied SHA-256 values.
+
+- **C1.1 commit SHA:** not created.
+- **C1.2 commit SHA:** not created; implementation not started.
+- **HEAD:** remains `4f31c51572b889b0630cf0df0eef57ce7ff08d65`.
+- **Tests executed:** 14 total — **13 passed, 1 failed**. Simple-action GREEN and the whole suite were not run.
+- One patch retry was used for `session-records.test.ts`: the failed patch left the file unchanged, and the permitted retry with fresh, source-ordered hunks succeeded.
+
+The uncommitted implementation and evidence are preserved. [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) records the failure, inventory disposition, changed paths, hashes, patch retry and outstanding work. The byte proof is in [golden-path-diff.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/golden-path-diff.txt), and the runner stop is preserved in [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/HOLD.txt).

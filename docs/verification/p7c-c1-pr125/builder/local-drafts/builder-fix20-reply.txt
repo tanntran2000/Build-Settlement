@@ -1,0 +1,34 @@
+**Fixture fix verified — HOLD.** Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+Only test 20’s setup changed. The exact test-file diff is:
+
+```diff
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -288,3 +288,4 @@
+ it('ordered rest forecasts use the same paid-wage opening as End Week', () => {
+   let template = fixture(); const npcId = template.npcs[0].character.id;
++  Object.assign(stock(template), { gold: 1000000, wood: 1000000, iron: 1000000 });
+   template = ok(template, 'BUILD', { tileId: 'spec-2', typeId: 'smithy' }).next;
+```
+
+Removing that single added line reproduces the previous file’s SHA-256 exactly, confirming that all assertions and other tests stayed byte-identical. The other two test files are unchanged.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `red:red-simple-2` | 1 | 0 | **1 control passed, 17 failed — 18 tests collected** |
+| `run:red-status-2` | 0 | 0 | Same three untracked test paths; no tracked modifications |
+
+Test 20 passed BUILD, both SET_WORKERS commands, ASSIGN_NPC and all three PLACE_CRAFT_ORDER commands. Its first failure is now at the expected missing-feature boundary:
+
+```text
+AssertionError: Valid v16 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+```
+
+Location: test line **312**, import helper line **78**. No second fixture iteration was needed.
+
+The new test-file SHA-256 is `8e348c8a93b3840e6f94b1e290da64852e4b793deee6a8eaf609c846f6f14f74`.
+
+[RED-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/RED-REPORT.md) now records the owner quote, exact diff, updated test-20 row, new hash and both runner phases. UTF-8/LF was checked.
+
+**Stopped at HOLD for Claude’s check.** No product edit, GREEN work, commit, push, PR or merge occurred.

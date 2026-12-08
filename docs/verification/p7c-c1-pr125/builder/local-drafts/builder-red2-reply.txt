@@ -1,0 +1,29 @@
+**RED-only runs are recorded — HOLD.** Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+Vitest collected all **32 tests** without import, compilation or collection errors:
+
+| File | Passed controls | Failed | Total |
+|---|---:|---:|---:|
+| `npc-interaction-data.test.ts` | 1 | 6 | 7 |
+| `upgrade-v15.test.ts` | 2 | 5 | 7 |
+| `npc-interaction-simple.test.ts` | 1 | 17 | 18 |
+| **Total** | **4** | **28** | **32** |
+
+**One failure differs from the prediction:** the ordered-rest forecast test stops at Smithy setup with `INSUFFICIENT_RESOURCES`, before reaching the intended interaction checks. I recorded this mismatch without fixing or rerunning it. The other 27 feature tests failed at the predicted missing-feature boundary. Every passing test is identified as a control in the report.
+
+| Runner phase | Child exit | Runner exit |
+|---|---:|---:|
+| `run:fetch` — retained preparation | 0 | 0 |
+| `run:status` — retained preparation | 0 | 0 |
+| `run:switch` — retained preparation | 0 | 0 |
+| `run:ci` — retained preparation | 0 | 0 |
+| `red:red-data` | 1 | 0 |
+| `red:red-upgrade` | 1 | 0 |
+| `red:red-simple` | 1 | 0 |
+| `run:red-status` | 0 | 0 |
+
+The RED phases intentionally accept a nonzero test exit. Final status lists only the three new untracked test paths, with Git grouping the core file under its new directory. The two files retained from HOLD 1 are unchanged, confirmed by their SHA-256 hashes.
+
+[RED-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/RED-REPORT.md) now contains the HOLD 1 release note, all 32 per-test rows, observed first failure lines, control explanations, three file hashes and runner evidence. UTF-8/LF and the owner quote were checked.
+
+No product edits, GREEN work, commits, pushes, PRs or merges occurred. **Stopped for Claude’s independent baseline dry-run and disposition of the forecast mismatch.**

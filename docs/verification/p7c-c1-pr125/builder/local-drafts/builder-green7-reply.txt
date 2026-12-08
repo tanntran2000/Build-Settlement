@@ -1,0 +1,64 @@
+**C1.1 and C1.2 are committed, and the checkout is clean. HOLD for Claude’s diff review before C1.3.**
+
+Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+| Commit | SHA |
+|---|---|
+| `feat(core): npc interaction data, state and ruleset 16` | `3648acd255959d10f5fbf73d00db5ccebc8d2b2e` |
+| `feat(simulation): action points and simple npc actions` | `cd41a38015528edac12d227c93491240ca706c7c` |
+
+Final tree: `0abe51ebdd8e4ad15733329317468cfaa592f6de`.
+
+| Runner phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:unit-all-2` | 0 | 0 | **3,762 tests passed across 185 files**, 127.12 seconds |
+| `run:unit-all-3` | N/A | N/A | No retry needed |
+| `run:green-typecheck-3` | 0 | 0 | All workspaces passed; Svelte **0 errors, 0 warnings** |
+| `commit:c1-2` | 0, 0 | 0 | Both Git operations passed; 20 allowlisted paths committed |
+| `run:green-status` | 0 | 0 | Empty porcelain output |
+| `run:green-log` | 0 | 0 | Exactly the two intended commits |
+
+The five authorized edits are committed exactly as requested. All five files retained their existing CRLF line endings.
+
+[**catalog-data.test.ts:142**](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/__tests__/catalog-data.test.ts:142)
+
+```diff
+-  { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: '9e5d2b7ffb25aa63e20dac7eac531a8ee1f72acc7b7110287b7504c077a2cb6a' },
++  { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: 'c66f3286d7e8b72f242028bf2d0bce990c52874ae3f137e8a3bc3faf2ef7d3a7' },
+```
+
+[**item-records.test.ts:33**](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/persistence/src/__tests__/item-records.test.ts:33)
+
+```diff
+-it('loads every v15 Character Life fixture as current and round-trips exact bytes',()=>{
+- const root=new URL('./fixtures/society-v15/',import.meta.url),files=readdirSync(root).filter(f=>f.startsWith('life-'));
++it('loads every v16 Character Life fixture as current and round-trips exact bytes',()=>{
++ const root=new URL('./fixtures/society-v16/',import.meta.url),files=readdirSync(root).filter(f=>f.startsWith('life-'));
+```
+
+[**crisis-fixtures.test.ts:7**](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/crisis-fixtures.test.ts:7)
+
+```diff
+- const url=new URL(`../../../persistence/src/__tests__/fixtures/society-v15/${name}.json`,import.meta.url);
++ const url=new URL(`../../../persistence/src/__tests__/fixtures/society-v16/${name}.json`,import.meta.url);
+```
+
+[**law-fixture.test.ts:27**](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/law-fixture.test.ts:27)
+
+```diff
+-const url=new URL('../../../persistence/src/__tests__/fixtures/society-v15/life-laws.json',import.meta.url);
++const url=new URL('../../../persistence/src/__tests__/fixtures/society-v16/life-laws.json',import.meta.url);
+```
+
+[**npc-life-week.test.ts:228**](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-life-week.test.ts:228)
+
+```diff
+     player.character.emotions.stress = 19;
++    player.actions = { week: 2, entries: [], pending: null };
+```
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md) contains HOLD 7’s release and owner quote, the new config hash, all five diffs and file hashes, files changed per commit, inventory closeout, prior corrections, and the golden path-diff proof. The final diff contains **89 unique paths, all allowlisted**. No fixture or golden was regenerated in this continuation.
+
+The passing logs are [unit-all-2.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/unit-all-2.txt) and [green-typecheck-3.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/green-typecheck-3.txt). These complete the authorized implementation checks; C1.3’s exact-head gates, smoke and timing evidence remain pending.
+
+Recovery stash `810be7a6213e4716724164e514a40db0bb40b1aa` remains retained for Claude. No Git stash command, push, PR or merge was performed in this continuation.

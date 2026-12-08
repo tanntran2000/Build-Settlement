@@ -1,0 +1,85 @@
+{
+  "commit": "f82ad7483d59710849432a8480372754212f4224",
+  "tree": "63dcc87e11c1612b9fa13107ead00c1eb6d22f87",
+  "node": "v24.19.0",
+  "runs": {
+    "warm": 30,
+    "samples": 200,
+    "firsts": 10,
+    "weeks": 60
+  },
+  "utcStart": "2026-12-08T06:09:47.775Z",
+  "cases": {
+    "normal/plain": {
+      "resultSha256": "3f501ffd82f02d1fec76be3a4b65c57a59f6a331bac16b52be3b2592795a930f",
+      "sameState": {
+        "n": 200,
+        "median": 39.3353,
+        "p95": 68.1237,
+        "min": 33.7913,
+        "max": 126.6513,
+        "over50": 50
+      },
+      "coldFirst": {
+        "n": 10,
+        "median": 85.7276,
+        "p95": 172.4699,
+        "min": 70.0843,
+        "max": 172.4699,
+        "over50": 10
+      }
+    },
+    "normal/chain": {
+      "stop": {
+        "weeks": 60,
+        "reason": "completed"
+      },
+      "minNpcs": 0,
+      "perTick": {
+        "n": 60,
+        "median": 9.0078,
+        "p95": 74.2363,
+        "min": 7.2288,
+        "max": 127.6478,
+        "over50": 10
+      }
+    },
+    "easy/plain": {
+      "resultSha256": "fde6dd33d41958d17cad1657c6a7f4d06305907c2b16788f156f8e88ceafb20d",
+      "sameState": {
+        "n": 200,
+        "median": 40.0305,
+        "p95": 127.7154,
+        "min": 32.495,
+        "max": 188.5,
+        "over50": 31
+      },
+      "coldFirst": {
+        "n": 10,
+        "median": 111.4702,
+        "p95": 410.7393,
+        "min": 83.358,
+        "max": 410.7393,
+        "over50": 10
+      }
+    },
+    "easy/chain": {
+      "stop": {
+        "weeks": 60,
+        "reason": "completed"
+      },
+      "minNpcs": 0,
+      "perTick": {
+        "n": 60,
+        "median": 12.8735,
+        "p95": 80.6373,
+        "min": 8.1945,
+        "max": 136.9118,
+        "over50": 12
+      }
+    }
+  },
+  "utcEnd": "2026-12-08T06:14:44.703Z",
+  "anyTickOver50": true,
+  "anyMedianOver50": false
+}

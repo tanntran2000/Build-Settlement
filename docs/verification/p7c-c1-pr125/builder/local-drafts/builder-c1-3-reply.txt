@@ -1,0 +1,20 @@
+**C1.3 passed and the branch is pushed.** The remote head is verified as **`f82ad7483d59710849432a8480372754212f4224`** on `origin/feat/p7c-c1-action-points`.
+
+| Phase | Child exit code(s) | Runner exit | Duration | Result |
+|---|---|---:|---|---|
+| [quiet](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/quiet.txt) | 0 for all 12 sample commands | **0** | **56 min 51.808 s** | Passed on round 12: mean CPU **2.0%**, maximum **6%**, ports 4173/4174 free |
+| [gates](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/gates.txt) | **0 for all seven gates** | **0** | **3 min 49.531 s** | Diff check, lint, typecheck, architecture check, architecture tests, unit tests and build passed |
+| [smoke](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/smoke.txt) | **0** | **0** | **39 min 26.280 s** | Full `CI=1 npm run test:smoke`: **474 passed** |
+| [push](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/runner/push.txt) | **0** for push; **0** for remote verification | **0** | **5.428 s** | Branch pushed, upstream set, remote head equals tested head |
+
+The exact-head test totals are:
+
+- **Unit:** 3,763 passed, 0 failed, across 185 files. Vitest reported **99.35 seconds**.
+- **Architecture:** 154 passed, 0 failed.
+- **Smoke:** 474 passed. Playwright reported **39.2 minutes**.
+
+All phases recorded head `f82ad7483d59710849432a8480372754212f4224` and tree `63dcc87e11c1612b9fa13107ead00c1eb6d22f87`. Gates and smoke confirmed a clean worktree before and after execution; push checked it again.
+
+The C1.3 section is added to [**GREEN-REPORT.md**](C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/GREEN-REPORT.md:9), including phase exits, durations, totals, remote verification and the owner’s tick decision. UTF-8 owner text was verified.
+
+No code or performance changes, new commits, stash commands, PR creation or merge occurred. Ready for Claude’s PR handoff.
