@@ -302,6 +302,20 @@ function reportFixture(): TileTrialReport {
   };
 }
 
+it('advertises NPC_ACTION in Planning only when an owned NPC exists', () => {
+  const made = createCharacterLifeSession(0, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+  expect(made.success).toBe(true);
+  if (!made.success) throw Error(made.error.message);
+  const none = made.value;
+  expect([none.city.phase, none.npcs.length]).toStrictEqual(['planning', 0]);
+  expect(isLiveCharacterLifeSessionState(none)).toBe(true);
+  expect(observeCharacterLife(none, null).actionTypes).toStrictEqual(planningActions.filter(type => type !== 'RELEASE_NPC' && type !== 'NPC_ACTION'));
+  const one = withNpcs(none, NPC_TEST_KEYS.slice(0, 1));
+  expect([one.city.phase, one.npcs.length]).toStrictEqual(['planning', 1]);
+  expect(isLiveCharacterLifeSessionState(one)).toBe(true);
+  expect(observeCharacterLife(one, null).actionTypes).toStrictEqual(planningActions);
+});
+
 it('advertises ANSWER_NOTICE only for pending notices in Planning', () => {
   const session = life();
   session.npcs[0].household.notice = 'lifelong';

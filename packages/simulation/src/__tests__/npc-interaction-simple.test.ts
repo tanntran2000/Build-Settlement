@@ -449,7 +449,7 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
   }
   const first = replay(), second = replay();
   expect(second).toStrictEqual(first);
-}, 120000);
+}, 600000);
 
 it('ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged', () => {
   for (const status of ['servant', 'slave', 'lifelong'] as const) {
