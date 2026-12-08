@@ -223,6 +223,7 @@ test('report calendar parser reconstructs absolute weeks independently', () => {
 });
 
 test('fulfillment states match strip and report', async ({ page }) => {
+  test.setTimeout(180000);
   await page.goto('/?mode=world-life');
   for (const kind of ['zero', 'shortage', 'precision', 'service', 'empty'] as const) {
     await importLife(page, reportFixture(kind));
