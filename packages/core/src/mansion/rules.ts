@@ -22,7 +22,7 @@ export function npcTrainingSkill(npc: WorldNpc): SkillKey | null {
 
 // This transient active-post view keeps the saved post reserved for next week.
 export function npcCityPostActive(npc: WorldNpc): boolean {
-  return npc.postTileId !== null && npcTrainingSkill(npc) === null;
+  return npc.postTileId !== null && npcTrainingSkill(npc) === null && !npc.interaction.orderedRest;
 }
 
 export function trainingYard(city: TileTrialState): MansionRoom | undefined {

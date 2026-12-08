@@ -10,8 +10,10 @@ import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from 
 import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
 import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
 import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+import { executeNpcInteractionCommand } from './npc-interaction-command.js';
+import { runInteractionWeek } from './npc-interaction-week.js';
 
-export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE'
+export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION'
   | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
@@ -32,6 +34,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
   } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (type === 'NPC_ACTION') {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeNpcInteractionCommand(session, raw as Record<string, unknown>);
+  }
   if (ITEM_COMMAND_TYPES.includes(type as ItemCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeItemCommand(session,raw);
@@ -124,6 +130,8 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
         settleDepartingEquipment(next, householdWeek.leftIds);
       }
+      const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed });
+      if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
       const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
       const { left, notices } = householdWeek.report;
       const { wagesPaidMilli, unpaid } = wages!.report;

@@ -9,7 +9,7 @@
   } = $props();
   const id = $props.id();
   const notice = $derived(npc.household.notice);
-  const choices = $derived(notice === 'renewal'
+  const choices = $derived(notice === 'request' ? [] : notice === 'renewal'
     ? [{ value: 'renew', label: 'Renew contract' }, { value: 'release', label: 'Let her go' }]
     : [{ value: 'accept', label: 'Accept lifelong service' }, { value: 'decline', label: 'Decline lifelong service' }]);
   const phaseReason = $derived(locked ? 'Plan next week to answer notices.' : '');
@@ -24,7 +24,8 @@
 
 {#if notice}
   <div role="group" aria-label={'Notice for ' + npc.character.name} class="notice" data-household-notice={notice}>
-    <p><strong>{notice === 'renewal' ? 'Renewal notice' : 'Lifelong service offer'}</strong></p>
+    <p><strong>{notice === 'request' ? 'Request notice' : notice === 'renewal' ? 'Renewal notice' : 'Lifelong service offer'}</strong></p>
+    {#if notice === 'request'}<p>Request responses are not available yet.</p>{/if}
     {#if notice === 'renewal' && releaseReason}
       <p>If she leaves at End Week, she takes equipped gear that cannot be stored together.</p>
     {/if}

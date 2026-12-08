@@ -30,6 +30,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
     ? delegates.executeWorldNpcCommand(world, raw) : delegates.executeWorldNpcCityCommand(world, raw);
   if (!r.success) return r;
   const next = { ...r.next, player: structuredClone(s.player), profiles: structuredClone(s.profiles) };
+  if (raw.type === 'END_WEEK') next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const [index, npc] of next.npcs.entries()) {
     if (s.npcs[index].postTileId !== npc.postTileId) {
       const kind = npc.postTileId === null ? 'post-cleared' : 'post-assigned';

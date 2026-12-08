@@ -225,6 +225,7 @@ describe('item context and Character Life integration', () => {
     expect(old.success).toBe(true); if (!old.success) throw Error(old.error.message);
     const player = structuredClone(s.player);
     player.character.emotions.stress = 19;
+    player.actions = { week: 2, entries: [], pending: null };
     const expected = { ...old, next: { ...old.next, player, profiles: [] },
       report: { ...old.report, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: { before: 20, after: 19 }, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
     const actual = executeCharacterLifeCommand(s, raw);

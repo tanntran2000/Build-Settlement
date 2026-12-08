@@ -1,5 +1,5 @@
 import {
-  canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
+  actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
   isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
@@ -44,10 +44,16 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       if (typeof npcId !== 'string' || (skill !== null && !isSkillKey(skill))) return fail('INVALID_COMMAND', 'Choose a known trainee and skill.');
       const npc = npcId === 'player' ? null : next.npcs.find(row => row.character.id === npcId);
       if (npc === undefined) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+      const joining = npc === null && skill !== null && next.player.needs.trainingSkill === null;
+      if (joining && next.player.actions.pending) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+      if (joining && actionPointsLeft(next) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
       const code = trainingRefusal(city, next.npcs, next.player.needs.trainingSkill, npc, skill);
       if (code) return fail(code, TRAINING_REFUSALS[code]);
       if (npc) npc.household.training = skill;
-      else next.player.needs.trainingSkill = skill;
+      else {
+        if (joining) next.player.actions.entries.push({ seq: next.player.actions.entries.length, action: 'training', npcId: null, outcome: 'done' });
+        next.player.needs.trainingSkill = skill;
+      }
     } else if (type === 'BUY_FURNITURE' || type === 'MOVE_FURNITURE' || type === 'SELL_FURNITURE') {
       const { furnitureId } = raw;
       const source = mansion.rooms.find(row => row.id === (type === 'MOVE_FURNITURE' ? raw.fromRoomId : raw.roomId));
