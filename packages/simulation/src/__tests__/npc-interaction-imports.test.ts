@@ -211,4 +211,4 @@ it('round-trips 100 NPCs with full histories and interaction state within one Mi
     expect(exportText(persistence.recordsToSession(persistence.sessionToRecords('hundred', current)))).toBe(text);
     expect(current.npcs.map(npc => npc.life.history.recent.length)).toStrictEqual(Array<number>(100).fill(20));
   }
-});
+}, 60000);

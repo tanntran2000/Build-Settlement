@@ -467,6 +467,41 @@ it('ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged
   }
 });
 
+it('AstraP1: Order rest recovers an exhausted posted NPC exactly once', () => {
+  for (const [stress, expectedStress] of [[100, 80], [85, 65]]) {
+    let state = fixture();
+    const npcId = state.npcs[0].character.id;
+    state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
+    Object.assign(state.npcs[0].life, { stress, working: false });
+    const opening = imported(state), closed = end(act(opening, 'orderRest'));
+    const npc = closed.next.npcs[0];
+    expect(npc.life.stress).toBe(expectedStress);
+    expect(npc.life.working).toBe(true);
+    expect(npc.life.history.counters.recovered).toBe(1);
+    expect(npc.life.history.recent.filter(event => event.kind === 'recovered'))
+      .toStrictEqual([{ week: closed.next.city.world.week, kind: 'recovered' }]);
+    expect(closed.report!.npcLife).toStrictEqual({ exhausted: [], recovered: [npcId], birthdays: [] });
+    expect(Object.isFrozen(closed.report!.npcLife)).toBe(true);
+    expect(Object.isFrozen(closed.report!.npcLife!.recovered)).toBe(true);
+    expect(npc.interaction.orderedRest).toBe(false);
+    expect(npc.postTileId).toBe('field-1');
+    expect(core.buildItemWeekContext(closed.next).postSkills['field-1']).toStrictEqual(npc.character.skills);
+  }
+});
+
+it('AstraP2: Talk truncates imported fractional familiarity to an integer', () => {
+  const candidate = fixture();
+  candidate.npcs[0].character.relationshipToPlayer.familiarity = 50.5;
+  const state = imported(candidate), before = bytes(state), next = act(state, 'talk');
+  expect(next.npcs[0].character.relationshipToPlayer.familiarity).toBe(53);
+  expect(Number.isInteger(next.npcs[0].character.relationshipToPlayer.familiarity)).toBe(true);
+  expect(next).toStrictEqual(expectedDone(state, 'talk', expected => {
+    expected.npcs[0].character.relationshipToPlayer.familiarity = 53;
+    expected.npcs[0].character.relationshipToPlayer.trust = 52;
+  }));
+  expect(bytes(state)).toBe(before);
+});
+
 it('control: an empty week already omits the interactions property entirely', () => {
   const state = fixture(), before = bytes(state), result = end(state);
   expect(Object.hasOwn(result.report!, 'interactions')).toBe(false);

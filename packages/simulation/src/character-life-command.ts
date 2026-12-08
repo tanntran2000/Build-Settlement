@@ -131,6 +131,12 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         settleDepartingEquipment(next, householdWeek.leftIds);
       }
       const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed });
+      if (interactionWeek.recovered.length) {
+        const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
+          recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
+        Object.freeze(npcLife.exhausted); Object.freeze(npcLife.recovered); Object.freeze(npcLife.birthdays);
+        report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
+      }
       if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
       const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
       const { left, notices } = householdWeek.report;

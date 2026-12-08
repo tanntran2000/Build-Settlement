@@ -42,24 +42,24 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
     if (action === 'talk') {
       const effects = [['tenderness', kind], ['greedy', rules.traits.greedy.talkMultiplier]] as const;
-      relationship.familiarity = clamp(relationship.familiarity + scale(rules.actions.talk.familiarity, effects));
-      relationship.trust = clamp(relationship.trust + scale(rules.actions.talk.trust, effects));
+      relationship.familiarity = clamp(Math.trunc(relationship.familiarity + scale(rules.actions.talk.familiarity, effects)));
+      relationship.trust = clamp(Math.trunc(relationship.trust + scale(rules.actions.talk.trust, effects)));
     } else if (action === 'gift') {
       const items = next.city.society!.items, rarity = ITEM_CATALOG[items.storage[storageIndex].item.defId].rarity;
       const affection = rules.actions.gift.affectionByRarity[rarity];
-      relationship.affection = clamp(relationship.affection + scale(affection, [['greedy', rules.traits.greedy.giftMultiplier]]));
+      relationship.affection = clamp(Math.trunc(relationship.affection + scale(affection, [['greedy', rules.traits.greedy.giftMultiplier]])));
       items.storage.splice(storageIndex, 1);
     } else if (action === 'praise') {
       const effects = [['tenderness', kind], ['proud', rules.traits.proud.praiseMultiplier]] as const;
-      relationship.respect = clamp(relationship.respect + scale(rules.actions.praise.respect, effects));
-      npc.life.mind = clamp(npc.life.mind + scale(rules.actions.praise.mind, effects));
+      relationship.respect = clamp(Math.trunc(relationship.respect + scale(rules.actions.praise.respect, effects)));
+      npc.life.mind = clamp(Math.trunc(npc.life.mind + scale(rules.actions.praise.mind, effects)));
       npc.character.needs.recognition = 100;
     } else if (action === 'discipline') {
       const effects = [['tenderness', rules.traits.tenderness.resentmentMultiplier], ['proud', rules.traits.proud.disciplineResentmentMultiplier]] as const;
-      relationship.fear = clamp(relationship.fear + rules.actions.discipline.fear);
-      relationship.resentment = clamp(relationship.resentment + scale(rules.actions.discipline.resentment, effects));
-      npc.household.obedience = clamp(npc.household.obedience + rules.actions.discipline.obedience);
-      npc.life.mind = clamp(npc.life.mind + rules.actions.discipline.mind);
+      relationship.fear = clamp(Math.trunc(relationship.fear + rules.actions.discipline.fear));
+      relationship.resentment = clamp(Math.trunc(relationship.resentment + scale(rules.actions.discipline.resentment, effects)));
+      npc.household.obedience = clamp(Math.trunc(npc.household.obedience + rules.actions.discipline.obedience));
+      npc.life.mind = clamp(Math.trunc(npc.life.mind + rules.actions.discipline.mind));
     } else npc.interaction.orderedRest = true;
     const completed = action as SimpleAction;
     npc.interaction.lastActionWeek[completed] = next.city.world.week;
