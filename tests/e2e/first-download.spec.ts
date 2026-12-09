@@ -6,8 +6,8 @@ import { go, importLife, keyActivate, makeLifeWithNpcs } from './character-life-
 // R-033: the 200 KB budget counts the first download (owner: "Lần tải đầu").
 const BUDGET = 200_000;
 const failed = 'Could not load this panel.';
-// The six panels that load when opened (WP D2 after Corrections 1–3).
-const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker'];
+// The seven panels that load when opened (WP D2 after Corrections 1–3, plus C2.4 AcquisitionPanel).
+const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker', 'AcquisitionPanel'];
 // Screens a failed load would trap the player on: they stay in the first download (Correction 3).
 const EAGER = ['SoloWeekReport', 'CharacterCreation', 'CityFallen'];
 const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+[.]js$`);
@@ -49,13 +49,13 @@ test('the first download is under 200,000 B gzip', async () => {
   const { files, gzip } = await firstDownload();
   test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
   expect(files.length).toBeGreaterThan(0);
-  expect(gzip).toBeLessThan(BUDGET);
   const assets = (await readdir('packages/ui/dist/assets')).map(name => `assets/${name}`);
   for (const component of PANELS) {
     expect(assets.some(path => chunk(component).test(path)), `${component} has its own file`).toBe(true);
     expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
   }
   for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+  expect(gzip).toBeLessThan(BUDGET);
 });
 
 test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
