@@ -121,6 +121,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
       const index = next.npcs.findIndex(npc => npc.character.id === raw.npcId);
       const npc = next.npcs[index];
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+      if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (type === 'SELL_NPC') {
         if (!acquisitionEnabled(city, 'slave-market')) return refusal('NO_BUILDING');
         if (npc.household.status !== 'slave') return refusal('NOT_A_SLAVE');

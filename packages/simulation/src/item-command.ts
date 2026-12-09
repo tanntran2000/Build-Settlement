@@ -26,6 +26,8 @@ export function executeItemCommand(session:CharacterLifeSessionState,raw:unknown
   if(type==='USE_CONSUMABLE'&&Object.hasOwn(raw,'characterId'))return fail('FORBIDDEN');
   const optionalItem=type==='PLACE_CRAFT_ORDER'&&Object.hasOwn(raw,'itemId')?['itemId']:[];
   if(!hasWeeklyKeys(raw,['type','expectedRevision',...fields[type],...optionalItem]))return fail('FORBIDDEN');
+  if((type==='EQUIP_ITEM'||type==='UNEQUIP_ITEM')&&session.player.actions.pending&&session.player.actions.pending.npcId===raw.characterId)
+    return fail('REFUSAL_OPEN','Answer the pending refusal first.');
   const next=structuredClone(session),s=next.city.society!.items;
   const purse=next.player.purse;
   const stock=next.city.world.settlements[next.city.world.activeSettlementId!].inventory;

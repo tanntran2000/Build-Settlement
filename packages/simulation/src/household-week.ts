@@ -1,10 +1,11 @@
 import {
-  roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+  actionPointsLeft, interactionDelta, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
 import { trialSafe } from './tile-trial-week.js';
+import { completeConsentAction, isInteractionPart } from './npc-interaction-command.js';
 
 const rules = P7B_TRIAL.household;
 const [statMin, statMax] = P7B_TRIAL.statRange;
@@ -100,14 +101,39 @@ export function settleDepartingEquipment(session: CharacterLifeSessionState, ids
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 
 export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
-  if (!hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision']) || typeof raw.npcId !== 'string' ||
+  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]) || typeof raw.npcId !== 'string' ||
       typeof raw.choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
   if (session.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
   const index = session.npcs.findIndex(npc => npc.character.id === raw.npcId);
   const notice = session.npcs[index]?.household.notice;
   if (!notice) return fail('NOTICE_MISSING', 'That NPC has no pending notice.');
-  if (notice === 'request') return fail('WRONG_NOTICE', 'Request notices are not available yet.');
+  if (session.player.actions.pending && (session.player.actions.pending.npcId === raw.npcId || (notice === 'request' && raw.choice === 'accept')))
+    return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+  if (notice === 'request') {
+    if (raw.choice !== 'accept' && raw.choice !== 'decline') return fail('WRONG_NOTICE', 'Choose Accept or Decline for this request.');
+    if (raw.choice === 'accept') {
+      if (session.npcs[index].interaction.consentLocked) return fail('NPC_LOCKED', 'She refuses you until the week ends');
+      if (actionPointsLeft(session) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
+      if (!isInteractionPart(raw.part)) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+    } else if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+    try {
+      const next = structuredClone(session), npc = next.npcs[index];
+      if (raw.choice === 'accept') {
+        const seq = next.player.actions.entries.length;
+        completeConsentAction(next, npc, 'intimacy', raw.part as Parameters<typeof completeConsentAction>[3], seq);
+        next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
+      } else {
+        const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
+        npc.character.relationshipToPlayer.affection = clampStat(Math.trunc(npc.character.relationshipToPlayer.affection + delta));
+      }
+      npc.household.notice = null;
+      next.city.revision = trialSafe(next.city.revision + 1);
+      if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+    } catch { /* keep the original session */ }
+    return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+  }
+  if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   const allowed = notice === 'renewal' ? ['renew', 'release'] : ['accept', 'decline'];
   if (!allowed.includes(raw.choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
   if (raw.choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',

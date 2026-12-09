@@ -4,12 +4,12 @@ import { moveNpcToMansionRoom, type RoomMoveErrorCode } from './mansion-command.
 import type { MansionWeekCharge } from './mansion-week.js';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 
-export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | RoomMoveErrorCode;
+export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | "REFUSAL_OPEN" | RoomMoveErrorCode;
 export type WorldNpcResult = { success: true; next: NpcWorldSessionState } | { success: false; error: { code: WorldNpcErrorCode; message: string } };
 export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; report?: Readonly<TileTrialReport> } | { success: false; error: { code: string; message: string } };
 
 // Assignment uses the NPC's home and post eligibility. Character stats and traits remain outside the assignment check.
-export function executeWorldNpcCommand(session: unknown, raw: unknown): WorldNpcResult {
+export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string): WorldNpcResult {
   const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
   try {
     if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
@@ -31,6 +31,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown): WorldNpc
     const next = structuredClone(session) as NpcWorldSessionState;
     const npc = next.npcs.find(n => n.character.id === c.npcId);
     if (!npc) return fail("UNKNOWN_NPC", "Select a known NPC.");
+    if (npc.character.id === pendingNpcId) return fail("REFUSAL_OPEN", "Answer the pending refusal first.");
     if (c.type === "MOVE_NPC_HOME") {
       const home = c.homeTileId!, capacity = homeBeds(next.city, home);
       if (!capacity) return fail("NOT_A_HOME", "Select the Mansion or a Retainers' Hall.");

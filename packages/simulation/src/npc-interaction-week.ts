@@ -7,11 +7,17 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
 } {
   const actions: InteractionReport['actions'] = [];
-  const recovered: string[] = [];
+  const recovered: string[] = [], requests: string[] = [];
+  const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+  const attention = new Map<string, number>();
+  for (const { npcId, action, outcome } of session.player.actions.entries) {
+    if (npcId !== null && (outcome === 'done' || outcome === 'forced') && ['talk', 'gift', 'date', 'intimacy', 'praise', 'request'].includes(action))
+      attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
+  }
   for (const { npcId, action, outcome } of session.player.actions.entries) {
     if (npcId !== null && action !== 'training') actions.push({ npcId, action, outcome });
   }
-  for (const npc of [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0)) {
+  for (const npc of ordered) {
     if (!npc.interaction.orderedRest) continue;
     const delta = interactionDelta(npc, NPC_INTERACTION.actions.orderRest.stress, [['lazy', NPC_INTERACTION.traits.lazy.restMultiplier]]);
     npc.life.stress = Math.min(100, Math.max(0, Math.trunc(npc.life.stress + delta)));
@@ -22,9 +28,25 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
     }
     npc.interaction.orderedRest = false;
   }
+  const attentionTotal = [...attention.values()].reduce((sum, count) => sum + count, 0);
+  for (const npc of ordered) {
+    if (npc.character.relationshipToPlayer.affection < NPC_INTERACTION.jealousy.affectionMin) continue;
+    const own = attention.get(npc.character.id) ?? 0, others = attentionTotal - own;
+    const base = Math.min(NPC_INTERACTION.jealousy.weeklyCap, NPC_INTERACTION.jealousy.perAction * others);
+    const delta = others > 0 ? interactionDelta(npc, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]])
+      : -NPC_INTERACTION.jealousy.decay;
+    npc.character.emotions.jealousy = Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
+  }
+  const eligible = ordered.filter(npc => npc.household.notice === null && npc.life.arousal >= NPC_INTERACTION.requests.arousalMin &&
+    npc.character.relationshipToPlayer.affection >= NPC_INTERACTION.requests.affectionMin);
+  eligible.sort((a, b) => b.life.arousal - a.life.arousal || (a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0));
+  for (const npc of eligible.slice(0, NPC_INTERACTION.requests.perWeek)) {
+    npc.household.notice = 'request';
+    requests.push(npc.character.id);
+  }
   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
-  if (!actions.length) return { session, report: undefined, recovered };
-  const report: InteractionReport = { actions, requests: [], expired: [] };
+  if (!actions.length && !requests.length) return { session, report: undefined, recovered };
+  const report: InteractionReport = { actions, requests, expired: [] };
   for (const row of actions) Object.freeze(row);
   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired); Object.freeze(report);
   return { session, report, recovered };

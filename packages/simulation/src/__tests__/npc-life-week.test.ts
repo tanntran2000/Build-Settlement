@@ -23,7 +23,10 @@ function session() {
   const made = createCharacterLifeSession(42, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Synthetic Keeper' });
   if (!made.success) throw Error(made.error.message);
   const s = withNpcs(made.value, NPC_TEST_KEYS);
-  for (const npc of s.npcs) npc.life.history = { counters: {}, recent: [] };
+  for (const npc of s.npcs) {
+    npc.life.history = { counters: {}, recent: [] };
+    npc.household.will.flaw.strength = 0;
+  }
   return s;
 }
 function npc(stress = 0, posted = false, working = true) {
