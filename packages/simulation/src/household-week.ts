@@ -70,7 +70,8 @@ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; openin
     if (contract.weeksLeft === 0) {
       household.role = mansionResidentRole(household);
       household.training = null;
-      if (contract.unpaidWeeks >= rules.unpaidRefusalWeeks || contract.stressHits >= rules.stressRefusalHits) {
+      if (contract.unpaidWeeks >= rules.unpaidRefusalWeeks || contract.stressHits >= rules.stressRefusalHits ||
+          npc.interaction.forcedThisTerm >= NPC_INTERACTION.force.renewalRefusedAt) {
         leftIds.add(character.id);
         report.left.push(character.name);
         continue;
@@ -81,7 +82,7 @@ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; openin
         (household.lifelongAskWeek === null || household.lifelongAskWeek <= input.week - rules.lifelongAskGapWeeks)) {
       household.notice = 'lifelong';
     }
-    if (household.notice) report.notices.push(character.name);
+    if (household.notice !== null && household.notice !== 'request') report.notices.push(character.name);
   }
   return { npcs: leftIds.size ? npcs.filter(npc => !leftIds.has(npc.character.id)) : npcs, report, leftIds };
 }
@@ -147,6 +148,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
       const step = rules.renewalWageStepMilli;
       const wageMilli = trialSafe(Math.ceil(household.contract!.wageMilli * rules.renewalWageMultiplier / step) * step);
       household.contract = { weeksLeft: P7B_TRIAL.contractWeeks, wageMilli, unpaidWeeks: 0, stressHits: 0 };
+      next.npcs[index].interaction.forcedThisTerm = 0;
     } else if (raw.choice === 'accept') {
       household.status = 'lifelong';
       household.contract = null;

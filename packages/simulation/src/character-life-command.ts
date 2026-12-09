@@ -82,7 +82,9 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
       : undefined;
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
-      ? executeWorldNpcCommand(world, raw, session.player.actions.pending?.npcId)
+      ? (session.player.actions.pending
+        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
+        : executeWorldNpcCommand(world, raw))
       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
         levySatisfactionCost(opening.player.purse.levyPercent,
           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)

@@ -1,4 +1,4 @@
-﻿import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { createCharacterLifeSession, createSocietyState, DEFAULT_PLAYER_DRAFT, GOODS_STOCK_RULESET, P7A_TRIAL, type TileTrialState } from '@haven/core';
 import { executeTileTrialCommand } from '../tile-trial.js';
@@ -135,6 +135,7 @@ describe('retained society Goods stock flow', () => {
       ...npc,
       life: { ...npc.life, arousal: Math.floor(npc.life.lust / P7A_TRIAL.arousalDivisor) },
       household: { ...npc.household, contract: { ...npc.household.contract!, weeksLeft: 19 } },
+      interaction: { ...npc.interaction, weeksNeglected: npc.interaction.weeksNeglected + 1 },
     })));
   });
 });
