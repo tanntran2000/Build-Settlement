@@ -253,3 +253,14 @@ All quotes are Tân's, verbatim, 2026-12-09. Head after this correction: `0db894
 7. **Lesson for C3 Step 0:** first-download headroom is now about 2 KB. C3 Step 0 measures the first download at base and lists any new eager UI code with its gzip cost before GREEN.
 8. **Focus after lazy load (HOLD 8):** smoke at `dc4cc29` went 472/474; `acquisition.spec.ts:33` (1280 and 1600 px) found the "Guild acquisitions" heading present but not focused, because `focusManage()` looked it up before the lazy panel resolved. Claude re-ran both tests alone: 2/2 failed the same way (not load). "Claude điều tra thêm trước", then "Chờ panel tải rồi focus (Recommended)". `packages/ui/src/CharacterLifeCity.svelte` joins the allowlist (21 paths); commit C2.5 makes `focusManage()` await `AcquisitionPanel.load()` and `tick()` before the lookup (enabled acquisition tile only; a load failure falls back to the management heading). No test changed. At `0db894d`: acquisition 6/6, first download 198,106 B gzip, quiet, gates 1–7 (unit 3,841/3,841) and smoke 474/474 passed; pushed.
 9. **Lesson for lazy panels:** before making a panel lazy, grep every `getElementById` / `querySelector` / `.focus()` that targets an element inside it; such lookups must wait for the panel to load.
+
+### Correction 8 — PR C2 Astra round 1 FAIL (owner, 2026-12-10)
+
+Astra round 1 at `0db894d` (thread `mcp:621b1877-a5cf-45cc-9292-ac8c60786862`, report SHA-256 `949081ad…6e193`): FAIL with two P1 and three P2. Claude confirmed both P1. Owner (Tân), verbatim: "Builder sửa cả 2 P1 + 3 P2 (Recommended)". Fixes go in commit C2.6, inside the existing 21 paths; no new path.
+
+1. **P1, pending refusal vs. acquisition:** an imported pending refusal may name an id that is still an open Guild offer or auction lot. `BUY_NPC`, or a bid that would make the player the leader, that admits the pending id fails `REFUSAL_OPEN` with nothing changed. Unrelated purchases and non-winning bids are unchanged. Pinned by a real-codec test.
+2. **P1, byte scope:** `society-stock-integrity.test.ts` keeps its UTF-8 BOM; its diff against base is one insertion, zero deletions (Correction 6 item 5).
+3. **P2, Player equipment:** the `REFUSAL_OPEN` guard in `item-command.ts` applies only to a roster NPC, never to the Player id.
+4. **P2, focus after lazy load:** `focusManage(true)` moves focus after the load (success or failure) only if focus has not moved since the request.
+5. **P2, Step 0 assertions:** C020 (other NPC renewal; pending target lifelong choices), C030 (allowed unequip on another NPC while pending), W019 (opening charge and upkeep) and W015 (new-recruit control without the fixture overwrite) gain the assertions Step 0 promised; existing assertions stay.
+6. **Record:** Claude Tester at `0db894d`: gates 1–7 exit 0 and `CI=1` smoke 474/474 (46.5 min). Kept as a record; the exact-head Tester run repeats at the C2.6 head.
