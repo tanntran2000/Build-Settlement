@@ -71,8 +71,13 @@
   }
   export async function focusManage(fromTile = false): Promise<void> {
     if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
+      const previousFocus = document.activeElement;
       try { await AcquisitionPanel.load(); await tick(); }
-      catch { managementHeading?.focus(); return; }
+      catch {
+        if (document.activeElement === previousFocus || document.activeElement === document.body) managementHeading?.focus();
+        return;
+      }
+      if (document.activeElement !== previousFocus && document.activeElement !== document.body) return;
     }
     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
     (acquisitionHeading ?? managementHeading)?.focus();

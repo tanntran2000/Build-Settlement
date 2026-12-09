@@ -159,6 +159,12 @@ it('pending NPC cannot change training',()=>{ // C019
 it('notice guards distinguish target mutation from point spending',()=>{ // C020
   const s=fixture(2);npc(s).household.notice='renewal';npc(s).household.contract!.weeksLeft=0;const p=pending(s);deny(p,'ANSWER_NOTICE',{npcId:npc(p).character.id,choice:'renew'},'REFUSAL_OPEN');
   const other=structuredClone(p);npc(other,1).household.notice='request';deny(imported(other),'ANSWER_NOTICE',{npcId:npc(other,1).character.id,choice:'accept',part:'hand'},'REFUSAL_OPEN');const a=ok(other,'ANSWER_NOTICE',{npcId:npc(other,1).character.id,choice:'decline'}).next;expect([npc(a,1).character.relationshipToPlayer.affection,npc(a,1).household.notice]).toStrictEqual([47,null]);expect(a.player.actions).toStrictEqual(other.player.actions);
+  deny(p,'ANSWER_NOTICE',{npcId:npc(p).character.id,choice:'release'},'REFUSAL_OPEN');
+  const lifelong=structuredClone(p);npc(lifelong).household.notice='lifelong';npc(lifelong).household.contract!.weeksLeft=100;npc(lifelong).character.relationshipToPlayer.affection=75;
+  for(const choice of ['accept','decline'])deny(imported(lifelong),'ANSWER_NOTICE',{npcId:npc(lifelong).character.id,choice},'REFUSAL_OPEN');
+  const renewal=structuredClone(p);npc(renewal,1).household.notice='renewal';npc(renewal,1).household.contract!.weeksLeft=0;
+  const expected=structuredClone(renewal);expected.city.revision++;npc(expected,1).household.notice=null;npc(expected,1).household.contract={weeksLeft:20,wageMilli:2000,unpaidWeeks:0,stressHits:0};npc(expected,1).interaction.forcedThisTerm=0;
+  expect(ok(imported(renewal),'ANSWER_NOTICE',{npcId:npc(renewal,1).character.id,choice:'renew'}).next).toStrictEqual(expected);
 });
 it('pending slave cannot be sold or released',()=>{ // C021
   const s=pending(ok(fixture(2,42,'slave'),'BUILD',{tileId:'slum-1',typeId:'slave-market'}).next);for(const type of ['SELL_NPC','RELEASE_NPC'])deny(s,type,{npcId:npc(s).character.id},'REFUSAL_OPEN');expect(ok(s,'RELEASE_NPC',{npcId:npc(s,1).character.id}).next.npcs.map(n=>n.character.id)).toStrictEqual([npc(s).character.id]);
@@ -166,6 +172,36 @@ it('pending slave cannot be sold or released',()=>{ // C021
 it('acquisition of other NPCs does not consume the pending point',()=>{ // C022
   let s=fixture();s=ok(s,'BUILD',{tileId:'service-1',typeId:'guild'}).next;s=ok(s,'BUILD',{tileId:'spec-2',typeId:'auction-house'}).next;const p=pending(s);
   for(const [type,fields] of [['BUY_NPC',{source:'guild',slot:0,homeTileId:'estate-2'}],['BID_NPC',{source:'auction-house',raise:5000,homeTileId:'estate-2'}],['WITHDRAW_BID',{source:'auction-house'}]] as const){const control=structuredClone(p);control.player.actions.pending=null;const expected=ok(control,type,fields);expected.next.player.actions=structuredClone(p.player.actions);expect(command(p,type,fields)).toStrictEqual(expected);}
+});
+it('an orphan refusal blocks buying the matching Guild offer atomically',()=>{ // C2.6 P1-1 purchase
+  const s=ok(fixture(),'BUILD',{tileId:'service-1',typeId:'guild'}).next;
+  const offer=s.city.society!.acquisition.stock.find(row=>row.source==='guild'&&row.slot===0)!;
+  const id=core.acquisitionNpc(s.city.world.worldMetadata.worldSeed,s.city.world.week,'guild',offer.slot,offer.nameSalt).npc.character.id;
+  const p=pending(s);p.player.actions.entries[0].npcId=id;p.player.actions.pending!.npcId=id;
+  const input=imported(p),before=bytes(input),funds=stock(input).gold,market=structuredClone(input.city.society!.acquisition),roster=structuredClone(input.npcs),profiles=structuredClone(input.profiles);
+  expect(input.npcs.some(n=>n.character.id===id)).toBe(false);
+  deny(input,'BUY_NPC',{source:'guild',slot:0,homeTileId:'estate-2'},'REFUSAL_OPEN');
+  expect(bytes(input)).toBe(before);expect(stock(input).gold).toBe(funds);expect(input.city.society!.acquisition).toStrictEqual(market);expect(input.npcs).toStrictEqual(roster);expect(input.profiles).toStrictEqual(profiles);
+  const control=structuredClone(input);control.player.actions.pending=null;const expected=ok(control,'BUY_NPC',{source:'guild',slot:1,homeTileId:'estate-2'});expected.next.player.actions=structuredClone(input.player.actions);
+  expect(command(input,'BUY_NPC',{source:'guild',slot:1,homeTileId:'estate-2'})).toStrictEqual(expected);expect(bytes(input)).toBe(before);
+});
+it('an orphan refusal blocks a matching winning auction bid atomically',()=>{ // C2.6 P1-1 auction
+  const seed=Array.from({length:256},(_,value)=>value).find(value=>{const rivals=core.auctionRivals(value,2,'auction-house'),price=core.auctionOpeningMilli(core.npcValueMilli(core.generateNpc(value,2,'auction-house','lot').npc,'auction-house',true));return core.auctionRound(price,5000,rivals.map(()=>false),rivals).leader!=='player';});
+  expect(seed).not.toBe(undefined);if(seed===undefined)throw Error('No non-winning opening auction seed');
+  const s=ok(fixture(1,seed),'BUILD',{tileId:'spec-2',typeId:'auction-house'}).next;
+  const openingLot=s.city.society!.acquisition.lots.find(row=>row.source==='auction-house')!;
+  const id=core.acquisitionNpc(s.city.world.worldMetadata.worldSeed,s.city.world.week,'auction-house','lot',openingLot.nameSalt).npc.character.id;
+  let p=pending(s);p.player.actions.entries[0].npcId=id;p.player.actions.pending!.npcId=id;p=imported(p);
+  const fields={source:'auction-house',raise:5000,homeTileId:'estate-2'},rivals=core.auctionRivals(p.city.world.worldMetadata.worldSeed,p.city.world.week,'auction-house');let nonWinning=0;
+  for(let turn=0;turn<100;turn++){
+    const lot=p.city.society!.acquisition.lots.find(row=>row.source==='auction-house')!,round=core.auctionRound(lot.priceMilli,5000,lot.out,rivals);
+    if(round.leader==='player')break;
+    const before=bytes(p),control=structuredClone(p);control.player.actions.pending=null;const expected=ok(control,'BID_NPC',fields);expected.next.player.actions=structuredClone(p.player.actions);
+    const actual=command(p,'BID_NPC',fields);expect(actual).toStrictEqual(expected);expect(bytes(p)).toBe(before);expect(actual.success).toBe(true);if(!actual.success)throw Error(actual.error.message);p=imported(actual.next);nonWinning++;
+  }
+  expect(nonWinning>0).toBe(true);const lot=p.city.society!.acquisition.lots.find(row=>row.source==='auction-house')!;expect(core.auctionRound(lot.priceMilli,5000,lot.out,rivals).leader).toBe('player');
+  const before=bytes(p),funds=stock(p).gold,market=structuredClone(p.city.society!.acquisition),roster=structuredClone(p.npcs),profiles=structuredClone(p.profiles);
+  deny(p,'BID_NPC',fields,'REFUSAL_OPEN');expect(bytes(p)).toBe(before);expect(stock(p).gold).toBe(funds);expect(p.city.society!.acquisition).toStrictEqual(market);expect(p.npcs).toStrictEqual(roster);expect(p.profiles).toStrictEqual(profiles);
 });
 it('pending target cannot assign unassign or move home',()=>{ // C023
   const s=pending(fixture(2));deny(s,'ASSIGN_NPC',{npcId:npc(s).character.id,tileId:'field-1'},'REFUSAL_OPEN');const posted=structuredClone(s);npc(posted).postTileId='field-1';deny(imported(posted),'UNASSIGN_NPC',{npcId:npc(posted).character.id},'REFUSAL_OPEN');for(const fields of [{homeTileId:'house-5'},{homeTileId:'estate-1',roomId:'room-3'}])deny(s,'MOVE_NPC_HOME',{npcId:npc(s).character.id,...fields},'REFUSAL_OPEN');expect(ok(s,'MOVE_NPC_HOME',{npcId:npc(s,1).character.id,homeTileId:'house-5'}).next.player.actions).toStrictEqual(s.player.actions);
@@ -192,12 +228,18 @@ it('pending Mansion room movement is refused',()=>{ // C029
 });
 it('pending NPC equipment cannot be changed',()=>{ // C030
   const s=fixture(2);s.city.society!.items.inventory.push({id:100,defId:'common-ring-npc'});s.city.society!.items.nextItemId=101;const p=pending(s);deny(p,'EQUIP_ITEM',{itemId:100,characterId:npc(p).character.id},'REFUSAL_OPEN');const worn=structuredClone(p);worn.city.society!.items.inventory=worn.city.society!.items.inventory.filter(i=>i.id!==100);worn.city.society!.items.equipped[npc(worn).character.id]={ring:{id:100,defId:'common-ring-npc'}};deny(imported(worn),'UNEQUIP_ITEM',{characterId:npc(worn).character.id,slot:'ring'},'REFUSAL_OPEN');expect(ok(p,'EQUIP_ITEM',{itemId:100,characterId:npc(p,1).character.id}).next.player.actions).toStrictEqual(p.player.actions);
+  const equipped=ok(p,'EQUIP_ITEM',{itemId:100,characterId:npc(p,1).character.id}).next;
+  const unequipped=ok(equipped,'UNEQUIP_ITEM',{characterId:npc(p,1).character.id,slot:'ring'}).next;
+  const expected=structuredClone(p);expected.city.revision+=2;expect(unequipped).toStrictEqual(expected);expect(unequipped.player.actions).toStrictEqual(p.player.actions);
 });
 it('unrelated city furniture item and purse commands stay available',()=>{ // C031
   const p=pending();p.player.purse.moneyMilli=1000000;
   const cases:[string,Record<string,unknown>,S][]=[['SET_ENABLED',{tileId:'field-1',enabled:false},p],['SET_WORKERS',{tileId:'field-1',workers:0},p],['BUILD_ROOM',{typeId:'bedroom'},p],['BUY_FURNITURE',{roomId:'room-3',furnitureId:'armchair'},p],['DONATE_MONEY',{amountMilli:1000},p]];
   const placed=structuredClone(p);placed.city.society!.mansion.rooms.find(r=>r.id==='room-3')!.furniture=['armchair'];cases.push(['MOVE_FURNITURE',{fromRoomId:'room-3',toRoomId:'room-1',furnitureId:'armchair'},placed],['SELL_FURNITURE',{roomId:'room-3',furnitureId:'armchair'},placed]);
   const gear=structuredClone(p);gear.city.society!.items.inventory.push({id:100,defId:'rare-shoes-player'});gear.city.society!.items.nextItemId=101;cases.push(['EQUIP_ITEM',{itemId:100,characterId:'player'},gear]);
+  const worn=structuredClone(gear);worn.city.society!.items.inventory=worn.city.society!.items.inventory.filter(item=>item.id!==100);worn.city.society!.items.equipped[worn.player.character.id]={...(worn.city.society!.items.equipped[worn.player.character.id]??{}),shoes:{id:100,defId:'rare-shoes-player'}};
+  cases.push(['UNEQUIP_ITEM',{characterId:'player',slot:'shoes'},worn]);
+  for(const input of [gear,worn]){const orphan=structuredClone(input);expect(orphan.player.character.id).toBe('player');orphan.player.actions.entries[0].npcId='player';orphan.player.actions.pending!.npcId='player';cases.push(input===gear?['EQUIP_ITEM',{itemId:100,characterId:'player'},orphan]:['UNEQUIP_ITEM',{characterId:'player',slot:'shoes'},orphan]);}
   for(const [type,fields,input] of cases){const s=imported(input),control=structuredClone(s);control.player.actions.pending=null;const expected=ok(control,type,fields);expected.next.player.actions=structuredClone(s.player.actions);expect(command(s,type,fields)).toStrictEqual(expected);}
 });
 it('answering a paid Date does not recheck a changed Tavern',()=>{ // C032
