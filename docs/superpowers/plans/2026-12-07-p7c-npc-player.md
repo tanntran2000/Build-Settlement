@@ -227,3 +227,15 @@ Owner (Tân), verbatim dialog answers: "Làm tiếp Step 0 (Recommended)" (HOLD 
 5. **Jealousy order:** base = min(10, 2 × attention on others), then the self-attention half and the scaled jealous multiplier, then one truncation of the combined delta (five others: 10 / 15 / 20 at jealous 0 / 50 / 100).
 6. **Builder tool errors:** an own tool error that changed no file may be retried once by a different method (smaller command, or path checked first); a second failure, or an error that changed a file, is a HOLD. Evidence files are written in parts, each command under about 8 KB.
 7. **RED dry-run:** as Correction 1 item 8 and Correction 2 item 4: the Builder writes the RED tests only (76 named blocks, §15) and HOLDs; Claude runs them at base `95b4a54`, runs typecheck with them in place and checks each fixture with the current validators and the real codec before any product edit.
+
+### Correction 6 — PR C2 GREEN decisions (owner, 2026-12-09)
+
+All quotes are Tân's, verbatim, 2026-12-09. Head after GREEN: `7ed2d1d` (C2.1 `ad4ca99`, C2.2 `7ed2d1d`).
+
+1. **Commit sequencing:** "Implement prerequisites before C2.1 commit (Recommended)". The weekly request and jealousy code that consent tests C033 and C037 need moved into the C2.1 commit; no test changed.
+2. **C009 fixture:** "Sửa ca đó thành tắt + 0 người (Recommended)". The disabled-Tavern case now has 0 workers (`[[false,0],[true,1]]`), since a disabled building must have no workers (`trial/state.ts:60`). Every assertion is unchanged.
+3. **W010 assertion:** "Ca training kiểm report bị bỏ (Recommended)". In the training-only case W010 now expects the report to be omitted (as W032 and Correction 1 item 5 require); every other case still expects `requests` to be `[]`.
+4. **Routing fix:** "Builder sửa code (Recommended)". With no pending refusal, NPC assignment again calls `executeWorldNpcCommand(world, raw)` with two arguments; the target id is passed only while a refusal is pending. No test changed.
+5. **Stock-integrity oracle:** "Thêm file vào phạm vi, sửa 1 dòng (Recommended)". `packages/simulation/src/__tests__/society-stock-integrity.test.ts` joins the C2 allowlist (17 paths). Its whole-NPC oracle gains one line, `interaction.weeksNeglected + 1`, as Decision 6 requires; the full equality stays.
+6. **Unit timeout:** "Chạy lại 1 lần, không sửa (Recommended)". Core `npc.test.ts:46` timed out once at 5,365 ms on a loaded machine (suite 188 s); one unchanged re-run after a quiet check passed 3,841/3,841 (119 s). The timing goes to the deferred performance pass; no timeout changed.
+7. **Lesson for Step 0:** whole-object oracles in tests outside the allowlist (`toEqual` on full NPCs after End Week) must be listed in the Step 0 inventory when a WP adds a weekly counter.
