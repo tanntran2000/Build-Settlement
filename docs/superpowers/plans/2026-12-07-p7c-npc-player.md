@@ -264,3 +264,11 @@ Astra round 1 at `0db894d` (thread `mcp:621b1877-a5cf-45cc-9292-ac8c60786862`, r
 4. **P2, focus after lazy load:** `focusManage(true)` moves focus after the load (success or failure) only if focus has not moved since the request.
 5. **P2, Step 0 assertions:** C020 (other NPC renewal; pending target lifelong choices), C030 (allowed unequip on another NPC while pending), W019 (opening charge and upkeep) and W015 (new-recruit control without the fixture overwrite) gain the assertions Step 0 promised; existing assertions stay.
 6. **Record:** Claude Tester at `0db894d`: gates 1–7 exit 0 and `CI=1` smoke 474/474 (46.5 min). Kept as a record; the exact-head Tester run repeats at the C2.6 head.
+
+### Correction 9 — PR C2 Astra round 2 FAIL (owner, 2026-12-10)
+
+Astra round 2 at `0fd54ab` (thread `mcp:12479d2f-0c56-43e9-a866-e4206f41ec6c`, report SHA-256 `da41aef0…26b8b650`): both P1 and two P2 of round 1 fixed; one P2 open. The focus continuation in `CharacterLifeCity.svelte` treated `document.body` as "focus unchanged", so a click on page text during the load still let the stale request move focus. The body exception came from Claude's C2.6 brief. Second iteration on the same finding (AGENTS.md §4), so it went to the owner. Owner (Tân), verbatim: "Builder sửa 2 dòng + 1 test (Recommended)".
+
+1. **Fix C2.7:** on both the success and the failure path, focus moves only when `document.activeElement` is still the element saved before the load. The only allowed exception: the saved element was removed by the app's own re-render and focus is on body.
+2. **Scope:** `tests/e2e/acquisition.spec.ts` joins the allowlist (22 paths) for one new e2e case that holds the panel chunk, moves focus to body and checks that the heading is not focused. Existing tests and assertions are unchanged.
+3. **Record:** Claude Tester at `0fd54ab`: gates 1–7 exit 0 and `CI=1` smoke 474/474 (47.1 min). Kept as a record; the exact-head Tester run repeats at the C2.7 head.
