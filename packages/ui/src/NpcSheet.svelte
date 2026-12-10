@@ -1,18 +1,21 @@
 <script lang="ts">
-  import type { WorldNpc } from '@haven/core';
+  import type { CharacterLifeSessionState, WorldNpc } from '@haven/core';
   import type { Snippet } from 'svelte';
   import { formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
   import { buildNpcSheetView } from './npc-sheet-view.js';
+  import NpcActionsPanel from './NpcActionsPanel.svelte';
 
   interface Props {
     npc: WorldNpc;
+    session?: CharacterLifeSessionState;
+    oncommand?: (type: string, fields?: Record<string, unknown>) => boolean;
     age: number;
     description: Snippet;
     notice?: Snippet;
   }
 
-  let { npc, description, notice }: Props = $props();
+  let { npc, session, oncommand, description, notice }: Props = $props();
   const id = $props.id();
   const tabs = ['Profile', 'Skills', '18+', 'History'] as const;
   const buttons: HTMLButtonElement[] = [];
@@ -67,6 +70,7 @@
             <div><dt>Life origin</dt><dd>{sheet.origin}</dd></div>
             <div><dt>Hobbies</dt><dd>{sheet.hobbies.join(' · ')}</dd></div>
             <div><dt>Affection</dt><dd>{sheet.affection}</dd></div>
+            <div><dt>Jealousy</dt><dd>{sheet.jealousy.value} · {sheet.jealousy.band}</dd></div>
             <div><dt>Status</dt><dd>{sheet.household.status}</dd></div>
             <div><dt>Home</dt><dd>{sheet.household.home}</dd></div>
             {#if sheet.household.contract}
@@ -77,6 +81,7 @@
             <div><dt>Preference</dt><dd>{sheet.household.preference.label} · {sheet.household.preference.strength}</dd></div>
             <div><dt>Flaw</dt><dd>{sheet.household.flaw.label} · {sheet.household.flaw.strength}</dd></div>
           </dl>
+          <p>Weeks without your attention: {sheet.weeksNeglected}</p>
           {@render description()}
         {:else if name === 'Skills'}
           <dl class="rows">
@@ -159,6 +164,7 @@
       {/if}
     </div>
   {/each}
+  {#if session && oncommand}<NpcActionsPanel {session} {npc} {oncommand} />{/if}
 </div>
 
 <style>

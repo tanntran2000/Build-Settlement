@@ -5,7 +5,7 @@
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
   import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS,
-    type CharacterLifeSessionState, type CharacterView, type MansionRole } from '@haven/core';
+    type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
   import type { CharacterArea, PostDraftEntry } from './character-life-navigation.js';
@@ -65,9 +65,16 @@
     return null;
   }
 
-  function answer(npcId: string, choice: string): boolean {
+  let interactionError: { npcId: string; message: string } | null = null;
+  function interact(type: string, fields: Record<string, unknown> = {}): boolean {
+    const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
+    interactionError = result.success ? null : { npcId: selectedCharacterId, message: result.error.message };
+    if (result.success) onapply(result.next);
+    return result.success;
+  }
+  function answer(npcId: string, choice: string, part?: SexPart): boolean {
     const result = executeCharacterLifeCommand(session, {
-      type: 'ANSWER_NOTICE', expectedRevision: session.city.revision, npcId, choice,
+      type: 'ANSWER_NOTICE', expectedRevision: session.city.revision, npcId, choice, ...(part === undefined ? {} : { part }),
     });
     noticeError = result.success ? null : { npcId, message: result.error.message };
     if (!result.success) return false;
@@ -105,8 +112,8 @@
         <button bind:this={rosterButtons[person.id]} data-testid={`character-${person.id}`} aria-pressed={selectedCharacterId === person.id}
           onclick={() => { requestedCharacterId = person.id; }}>{person.name} · {person.role}</button>
         {#if person.npc?.household.notice}
-          <HouseholdNotice city={session.city} npc={person.npc} {locked}
-            onanswer={choice => answer(person.id, choice)} onanswered={() => (rosterButtons[person.id] ?? playerButton).focus()} />
+          <HouseholdNotice {session} city={session.city} npc={person.npc} {locked}
+            onanswer={(choice, part) => answer(person.id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[person.id] ?? playerButton).focus()} />
           {#if noticeError?.npcId === person.id}<p role="alert">{noticeError.message}</p>{/if}
         {/if}
       </div>
@@ -121,8 +128,9 @@
     <button disabled={selectedIndex === 0} onclick={() => { requestedCharacterId = roster[selectedIndex - 1].id; }}>Previous</button>
     <button disabled={selectedIndex === roster.length - 1} onclick={() => { requestedCharacterId = roster[selectedIndex + 1].id; }}>Next</button>
   </header>
+  {#if interactionError?.npcId === selectedCharacterId}<p role="alert">{interactionError.message}</p>{/if}
   {#key selectedCharacterId}
-    <CharacterProfile {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
+    <CharacterProfile {session} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
       area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>
       {#snippet notice()}
         {#if npc?.household.home === MANSION_TILE_ID}
@@ -131,8 +139,8 @@
         {/if}
         {#if npc?.household.notice}
           {@const id = npc.character.id}
-          <HouseholdNotice city={session.city} {npc} {locked}
-            onanswer={choice => answer(id, choice)} onanswered={() => (rosterButtons[id] ?? playerButton).focus()} />
+          <HouseholdNotice {session} city={session.city} {npc} {locked}
+            onanswer={(choice, part) => answer(id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[id] ?? playerButton).focus()} />
         {/if}
       {/snippet}
       {#snippet inventory()}<LazyPanel panel={EquipmentView} {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}

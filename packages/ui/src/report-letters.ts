@@ -285,3 +285,19 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
     ...(purse.robbery ? [{ label: 'Robbery', value: homeRobberyReportText(purse.robbery) }] : []),
   ];
 }
+
+export const INTERACTION_LABELS = { talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training' } as const;
+export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;
+export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
+  const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+  const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();
+  const add = (npcId: string, line: string) => {
+    let group = groups.get(npcId);
+    if (!group) { group = { npcId, name: names.get(npcId) ?? 'Unknown NPC', lines: [] }; groups.set(npcId, group); }
+    group.lines.push(line);
+  };
+  for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
+  for (const id of report.interactions?.requests ?? []) add(id, 'Request made');
+  for (const id of report.interactions?.expired ?? []) add(id, 'Request expired');
+  return [...groups.keys()].sort().map(id => groups.get(id)!);
+}

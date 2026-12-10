@@ -5,9 +5,11 @@
   import type { CharacterArea } from './character-life-navigation.js';
   import {
     describeLong, describeShort, npcAgeTitle, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS, REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, WORLD_TRAITS,
-    type CharacterView, type Relationship8D, type WorldNpc,
+    type CharacterView, type CharacterLifeSessionState, type Relationship8D, type WorldNpc,
   } from '@haven/core';
 
+  export let session: CharacterLifeSessionState | undefined = undefined;
+  export let oncommand: ((type: string, fields?: Record<string, unknown>) => boolean) | undefined = undefined;
   export let view: CharacterView;
   export let npc: WorldNpc | undefined = undefined;
   export let traitIds: string[] = [];
@@ -79,13 +81,13 @@
           </details>
         {/if}
       {/snippet}
-      {#if npc}<LazyPanel panel={NpcSheet} {npc} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
+      {#if npc}<LazyPanel panel={NpcSheet} {npc} {session} {oncommand} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
     {:else if area === 'inventory'}
       {#if inventory}{@render inventory()}{/if}
     {:else if area === 'work'}
       {#if view.role === 'player'}
         <p>Leader of Haven.</p>
-        <p>Player work and interactions are not available yet.</p>
+        <p>Player work is not available yet.</p>
       {:else if work}{@render work()}{/if}
     {:else if view.role === 'npc' && relationship}
       <p>Toward you:</p>
