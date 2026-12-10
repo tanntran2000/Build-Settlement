@@ -22,6 +22,56 @@ function stocked() {
   return s;
 }
 
+test('acquisition loading respects focus moved to page text on resolve and reject', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const chunk = '**/assets/AcquisitionPanel-*.js';
+  for (const outcome of ['resolve', 'reject'] as const) {
+    let release!: () => void;
+    let requested!: () => void;
+    const held = new Promise<void>(resolve => { release = resolve; });
+    const seen = new Promise<void>(resolve => { requested = resolve; });
+    await page.route(chunk, async route => {
+      requested();
+      await held;
+      if (outcome === 'reject') await route.abort();
+      else await route.continue();
+    });
+    try {
+      await page.goto('/?mode=world-life');
+      await importLife(page, stocked());
+      await go(page, 'city');
+      const tile = page.getByTestId('trial-tile-service-1');
+      await keyActivate(page, tile);
+      await seen;
+      const inside = page.getByRole('region', { name: 'Inside City', exact: true });
+      await expect(inside.getByRole('status')).toHaveText('Loading…');
+      await expect(tile).toBeFocused();
+      const savedFocus = await page.evaluateHandle(() => document.activeElement);
+      expect(await savedFocus.evaluate(element => element?.getAttribute('data-testid'))).toBe('trial-tile-service-1');
+      await inside.locator(':scope > p').first().click();
+      await expect(page.locator('body')).toBeFocused();
+      expect(await savedFocus.evaluate(element => element?.isConnected)).toBe(true);
+      release();
+      const guildHeading = page.getByRole('region', { name: 'Guild acquisitions' }).getByRole('heading', { name: 'Guild acquisitions' });
+      const managementHeading = page.getByRole('region', { name: 'Manage tile' }).getByRole('heading', { name: 'service-1 · town', exact: true });
+      await expect(managementHeading).toBeVisible();
+      if (outcome === 'resolve') await expect(guildHeading).toBeVisible();
+      else await expect(inside.getByText('Could not load this panel.', { exact: true })).toBeVisible();
+      // Let the load continuation and its Svelte tick finish before checking focus.
+      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
+      if (outcome === 'resolve') await expect(guildHeading).not.toBeFocused();
+      else await expect(managementHeading).not.toBeFocused();
+      await expect(page.locator('body')).toBeFocused();
+      expect(await savedFocus.evaluate(element => element?.isConnected)).toBe(true);
+      await savedFocus.dispose();
+      test.info().annotations.push({ type: 'focus-load-outcome', description: outcome });
+    } finally {
+      release();
+      await page.unroute(chunk);
+    }
+  }
+});
+
 for (const width of [1280, 1600]) {
   test(`acquisition panels, keyboard bids and real report rows at ${width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });

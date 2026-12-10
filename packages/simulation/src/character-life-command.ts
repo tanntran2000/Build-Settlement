@@ -10,10 +10,10 @@ import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from 
 import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
 import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
 import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
-import { executeNpcInteractionCommand } from './npc-interaction-command.js';
+import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
 
-export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION'
+export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL'
   | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
@@ -34,9 +34,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
   } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
-  if (type === 'NPC_ACTION') {
+  if (type === 'NPC_ACTION' || type === 'ANSWER_REFUSAL') {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
-    return executeNpcInteractionCommand(session, raw as Record<string, unknown>);
+    return type === 'ANSWER_REFUSAL' ? answerRefusal(session, raw as Record<string, unknown>)
+      : executeNpcInteractionCommand(session, raw as Record<string, unknown>);
   }
   if (ITEM_COMMAND_TYPES.includes(type as ItemCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
@@ -63,6 +64,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
   if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
 
   if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
+  if (type === 'REPLACE' && session.player.actions.pending &&
+      hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&
+      session.npcs.some(npc => npc.character.id === session.player.actions.pending!.npcId && npc.postTileId !== null && npc.postTileId === raw.tileId))
+    return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
   if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
     return fail('CARD_PENDING', session.city.society?.pendingCard ? 'Answer the crisis first.' : 'Answer the robbery first.');
   }
@@ -77,7 +82,9 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
       : undefined;
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
-      ? executeWorldNpcCommand(world, raw)
+      ? (session.player.actions.pending
+        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
+        : executeWorldNpcCommand(world, raw))
       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
         levySatisfactionCost(opening.player.purse.levyPercent,
           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)

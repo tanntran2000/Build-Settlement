@@ -1,8 +1,8 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { MansionPanel } from './lazy-panel.js';
+  import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
   import { tick } from 'svelte';
-  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
   import OutsideCity from './OutsideCity.svelte';
   import CouncilPanel from './CouncilPanel.svelte';
@@ -69,7 +69,16 @@
     const message=assignBuildingWorkers(workers,selectedId,oncommand);
     if(message){workforceError=message;onworkersinvalid();}
   }
-  export function focusManage(fromTile = false): void {
+  export async function focusManage(fromTile = false): Promise<void> {
+    if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
+      const previousFocus = document.activeElement;
+      try { await AcquisitionPanel.load(); await tick(); }
+      catch {
+        if (document.activeElement === previousFocus) managementHeading?.focus();
+        return;
+      }
+      if (document.activeElement !== previousFocus) return;
+    }
     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
     (acquisitionHeading ?? managementHeading)?.focus();
   }

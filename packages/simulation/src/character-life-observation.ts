@@ -121,6 +121,7 @@ export function observeCharacterLife(session: CharacterLifeSessionState, lastRep
         ...(acquisitionEnabled(city, 'auction-house') || acquisitionEnabled(city, 'slave-market') ? ['BID_NPC', 'WITHDRAW_BID'] as const : []),
         ...(acquisitionEnabled(city, 'slave-market') && session.npcs.length ? ['SELL_NPC'] as const : []),
         ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), ...(session.npcs.length ? ['NPC_ACTION'] as const : []),
+        ...(session.player.actions.pending ? ['ANSWER_REFUSAL'] as const : []),
         ...(session.npcs.some(npc => npc.household.notice !== null) ? ['ANSWER_NOTICE'] as const : [])],
     disabledReasons,
     settlement: { stocks: numbers(settlement.inventory, WEEKLY_RESOURCE_KEYS),

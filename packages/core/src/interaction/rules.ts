@@ -1,5 +1,7 @@
 import type { CharacterLifeSessionState } from '../character/types.js';
 import type { WorldNpc } from '../world/npc.js';
+import { npcLifeRandom } from '../world/npc-life.js';
+import { MANSION_TILE_ID } from '../mansion/rules.js';
 import { NPC_INTERACTION } from './catalog.js';
 import type { NpcInteraction, PlayerActionLog } from './types.js';
 
@@ -27,4 +29,54 @@ export function interactionDelta(npc: WorldNpc, delta: number, effects: readonly
     }
   }
   return Math.trunc(numerator / denominator);
+}
+
+export interface InteractionChance {
+  percent: number; band: 'Likely' | 'Uncertain' | 'Unlikely'; factors: string[];
+}
+type ChanceTerm = readonly [label: string, value: number];
+function chance(terms: readonly ChanceTerm[], range: readonly [number, number]): InteractionChance {
+  const percent = Math.min(range[1], Math.max(range[0], Math.trunc(terms.reduce((sum, [, value]) => sum + value, 0))));
+  const { likely, uncertain } = NPC_INTERACTION.consent.bands;
+  return { percent, band: percent >= likely ? 'Likely' : percent >= uncertain ? 'Uncertain' : 'Unlikely',
+    factors: terms.map(([label, value], index) => ({ label, value, index })).filter(term => term.value !== 0)
+      .sort((a, b) => Math.abs(b.value) - Math.abs(a.value) || a.index - b.index).slice(0, 3).map(term => term.label) };
+}
+
+export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc, action: 'date' | 'intimacy'): InteractionChance {
+  const rules = NPC_INTERACTION, relationship = npc.character.relationshipToPlayer, emotions = npc.character.emotions;
+  let privacy = 0, novelty = 0;
+  for (const trait of [npc.household.will.preference, npc.household.will.flaw]) {
+    if (trait.id === 'privacy') {
+      const term = action === 'date' ? rules.traits.privacy.tavernDate
+        : npc.household.home === MANSION_TILE_ID ? rules.traits.privacy.mansionIntimacy : rules.traits.privacy.hallIntimacy;
+      privacy += Math.trunc(term * trait.strength / 100);
+    }
+    if (trait.id === 'novelty' && npc.interaction.lastActionWeek[action] === session.player.actions.week - 1)
+      novelty += Math.trunc(rules.traits.novelty.repeatPenalty * trait.strength / 100);
+  }
+  return chance([
+    ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
+    ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
+    ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
+    ['service status', rules.consent.status[npc.household.status]], ['Intimacy', rules.consent.action[action]],
+    ['privacy', privacy], ['repeat action', novelty],
+  ], rules.consent.clamp);
+}
+
+export function forceChance(npc: WorldNpc): InteractionChance {
+  const relationship = npc.character.relationshipToPlayer;
+  return chance([
+    ['base chance', NPC_INTERACTION.force.base], ['obedience', npc.household.obedience / 2],
+    ['relationship', (relationship.affection + relationship.trust) / 4], ['shame', -npc.character.emotions.shame / 2],
+    ['resentment', -relationship.resentment / 2], ['Stress', -npc.life.stress / 4],
+  ], NPC_INTERACTION.force.clamp);
+}
+
+export function canForce(npc: WorldNpc): boolean {
+  return npc.household.status === 'slave' || npc.household.status === 'servant';
+}
+
+export function actionRoll(seed: number, week: number, seq: number, kind: 'consent' | 'force'): number {
+  return Math.floor(npcLifeRandom(seed, `act:${week}:${seq}:${kind}`)() * 100);
 }

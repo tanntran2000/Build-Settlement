@@ -36,3 +36,4 @@ export const WorkshopPanel = lazyPanel('WorkshopPanel', () => import('./Workshop
 export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'));
 export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
 export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
+export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./AcquisitionPanel.svelte'));

@@ -48,6 +48,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
       expect(npc.household.notice).toBeNull();
       expect(npc.household.contract!.weeksLeft).toBeGreaterThan(1);
       npc.household.contract!.weeksLeft--;
+      npc.interaction.weeksNeglected++;
     }
   }
   if (r.report) {

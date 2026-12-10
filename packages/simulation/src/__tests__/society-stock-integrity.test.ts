@@ -135,6 +135,7 @@ describe('retained society Goods stock flow', () => {
       ...npc,
       life: { ...npc.life, arousal: Math.floor(npc.life.lust / P7A_TRIAL.arousalDivisor) },
       household: { ...npc.household, contract: { ...npc.household.contract!, weeksLeft: 19 } },
+      interaction: { ...npc.interaction, weeksNeglected: npc.interaction.weeksNeglected + 1 },
     })));
   });
 });

@@ -1,7 +1,6 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { MarketPanel, WorkshopPanel } from './lazy-panel.js';
- import AcquisitionPanel from './AcquisitionPanel.svelte';
+  import { AcquisitionPanel, MarketPanel, WorkshopPanel } from './lazy-panel.js';
  import PotionPanel from './PotionPanel.svelte';
  import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
  import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS } from './society-view.js';
@@ -59,7 +58,7 @@
  {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
  {#if source}
   {#key `${selectedId}:${uiEpoch}`}
-   <AcquisitionPanel {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
+   <LazyPanel panel={AcquisitionPanel} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
   {/key}
  {/if}
  <PotionPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />

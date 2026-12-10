@@ -27,7 +27,7 @@ const FAILURE = {
   BAD_PART: 'Choose a valid part only for Intimacy.', INVALID_COMMAND: 'Choose a supported NPC action and its fields.',
   FORBIDDEN: 'Read the report, then choose Plan next week.', REFUSAL_OPEN: 'Answer the pending refusal first.',
   EXECUTION_ERROR: 'The action failed validation; the original session was preserved.',
-  WRONG_NOTICE: 'Request notices are not available yet.',
+  WRONG_NOTICE: 'Choose Accept or Decline for this request.',
 } as const;
 
 function fixture(count = 1): Session {
@@ -451,7 +451,7 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
   expect(second).toStrictEqual(first);
 }, 600000);
 
-it('ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged', () => {
+it('ANSWER_NOTICE on an imported request follows C2 choice rules atomically', () => {
   for (const status of ['servant', 'slave', 'lifelong'] as const) {
     const candidate = handAuthoredV16(fixture());
     if (status === 'slave') {
@@ -461,9 +461,19 @@ it('ANSWER_NOTICE on an imported request fails WRONG_NOTICE with bytes unchanged
       generated.npc.household.home = 'estate-2';
       candidate.npcs = [{ ...generated.npc, interaction: structuredClone(EMPTY) }]; candidate.profiles = [generated.profile];
     } else if (status === 'lifelong') { candidate.npcs[0].household.status = 'lifelong'; candidate.npcs[0].household.contract = null; }
+    candidate.npcs[0].household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
+    candidate.npcs[0].character.relationshipToPlayer.affection = 50;
     Reflect.set(candidate.npcs[0].household, 'notice', 'request');
-    const state = imported(candidate), npcId = state.npcs[0].character.id;
-    for (const choice of ['accept', 'decline', 'renew', 'release']) refuse(state, 'ANSWER_NOTICE', { npcId, choice }, 'WRONG_NOTICE');
+    const state = imported(candidate), npcId = state.npcs[0].character.id, before = bytes(state);
+    refuse(state, 'ANSWER_NOTICE', { npcId, choice: 'accept' }, 'BAD_PART');
+    const declined = ok(state, 'ANSWER_NOTICE', { npcId, choice: 'decline' }).next;
+    const expected = structuredClone(state);
+    expected.npcs[0].character.relationshipToPlayer.affection = 47;
+    expected.npcs[0].household.notice = null;
+    expected.city.revision += 1;
+    expect(declined).toStrictEqual(expected);
+    expect(bytes(state)).toBe(before);
+    for (const choice of ['renew', 'release']) refuse(state, 'ANSWER_NOTICE', { npcId, choice }, 'WRONG_NOTICE');
   }
 });
 

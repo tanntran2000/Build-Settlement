@@ -121,6 +121,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
       const index = next.npcs.findIndex(npc => npc.character.id === raw.npcId);
       const npc = next.npcs[index];
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+      if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (type === 'SELL_NPC') {
         if (!acquisitionEnabled(city, 'slave-market')) return refusal('NO_BUILDING');
         if (npc.household.status !== 'slave') return refusal('NOT_A_SLAVE');
@@ -143,6 +144,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
         const offer = acquisition.stock.find(row => row.source === source && row.slot === raw.slot && row.status === 'open');
         if (!offer) return refusal('OFFER_GONE');
         const generated = acquisitionNpc(seed, week, source, offer.slot, offer.nameSalt);
+        if (next.player.actions.pending?.npcId === generated.npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
         const price = npcValueMilli(generated.npc, source, false);
         const admission = recruitCheck(next, raw.homeTileId, price);
         if ('error' in admission) return refusal(admission.error);
@@ -165,8 +167,10 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
           lot.leader = round.leader;
           lot.priceMilli = round.priceMilli;
           if (round.leader === 'player') {
+            const generated = acquisitionNpc(seed, week, source, 'lot', lot.nameSalt);
+            if (next.player.actions.pending?.npcId === generated.npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
             gold.gold -= round.playerBidMilli;
-            admit(next, acquisitionNpc(seed, week, source, 'lot', lot.nameSalt), raw.homeTileId, admission.roomId);
+            admit(next, generated, raw.homeTileId, admission.roomId);
             lot.status = 'won';
           }
         }
