@@ -74,10 +74,10 @@
       const previousFocus = document.activeElement;
       try { await AcquisitionPanel.load(); await tick(); }
       catch {
-        if (document.activeElement === previousFocus || document.activeElement === document.body) managementHeading?.focus();
+        if (document.activeElement === previousFocus) managementHeading?.focus();
         return;
       }
-      if (document.activeElement !== previousFocus && document.activeElement !== document.body) return;
+      if (document.activeElement !== previousFocus) return;
     }
     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
     (acquisitionHeading ?? managementHeading)?.focus();
