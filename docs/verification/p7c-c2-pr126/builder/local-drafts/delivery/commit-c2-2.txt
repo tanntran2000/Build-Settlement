@@ -1,0 +1,24 @@
+feat(simulation): interaction week, requests and jealousy
+
+Finish pending auto-Accept, neglect, request expiry, lock clearing and the
+weekly report in Decision 6 order. Apply lazy work Stress before P7-A
+exhaustion, enforce forced-term renewal refusal, reset new-term counters
+and preserve household notice precedence.
+
+Keep the original two-argument NPC routing call when no refusal is pending;
+pass pending context only when needed. Owner: "Builder sửa code (Recommended)".
+
+Extend the complete stock-flow NPC oracle with the weekly neglect increment.
+Owner: "Thêm file vào phạm vi, sửa 1 dòng (Recommended)".
+Pin omitted training-only interaction reports in W010 under the owner quote
+"Ca training kiểm report bị bỏ (Recommended)".
+
+After an existing core name test timed out, change nothing and rerun once
+on a quiet machine: "Chạy lại 1 lần, không sửa (Recommended)". Record the
+5365 ms timeout and full-suite durations for the deferred performance pass.
+No timeout or performance implementation changed.
+
+Validation: 3841 unit tests in 187 files; workspace typecheck including
+Svelte 0 errors and 0 warnings. All five targeted C2 files also pass.
+
+Co-Authored-By: Codex <noreply@openai.com>

@@ -1,0 +1,102 @@
+HEAD: 0fd54aba6f2207f05886a711e9b6ee0d8b056c22
+Tree: 3e519cd27cebcc2de6562502f25a1744274208be
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: c27-diff
+UTC start: 2026-12-10T03:26:33.743Z
+
+UTC start: 2026-12-10T03:26:33.746Z
+Command: git diff --stat --patch
+STDOUT:
+ packages/ui/src/CharacterLifeCity.svelte |  4 +--
+ tests/e2e/acquisition.spec.ts            | 50 ++++++++++++++++++++++++++++++++
+ 2 files changed, 52 insertions(+), 2 deletions(-)
+
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 46ff3d13..7208a2cb 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -74,10 +74,10 @@
+       const previousFocus = document.activeElement;
+       try { await AcquisitionPanel.load(); await tick(); }
+       catch {
+-        if (document.activeElement === previousFocus || document.activeElement === document.body) managementHeading?.focus();
++        if (document.activeElement === previousFocus) managementHeading?.focus();
+         return;
+       }
+-      if (document.activeElement !== previousFocus && document.activeElement !== document.body) return;
++      if (document.activeElement !== previousFocus) return;
+     }
+     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
+     (acquisitionHeading ?? managementHeading)?.focus();
+diff --git a/tests/e2e/acquisition.spec.ts b/tests/e2e/acquisition.spec.ts
+index a9162e00..14237adf 100644
+--- a/tests/e2e/acquisition.spec.ts
++++ b/tests/e2e/acquisition.spec.ts
+@@ -22,6 +22,56 @@ function stocked() {
+   return s;
+ }
+ 
++test('acquisition loading respects focus moved to page text on resolve and reject', async ({ page }) => {
++  await page.setViewportSize({ width: 1280, height: 900 });
++  const chunk = '**/assets/AcquisitionPanel-*.js';
++  for (const outcome of ['resolve', 'reject'] as const) {
++    let release!: () => void;
++    let requested!: () => void;
++    const held = new Promise<void>(resolve => { release = resolve; });
++    const seen = new Promise<void>(resolve => { requested = resolve; });
++    await page.route(chunk, async route => {
++      requested();
++      await held;
++      if (outcome === 'reject') await route.abort();
++      else await route.continue();
++    });
++    try {
++      await page.goto('/?mode=world-life');
++      await importLife(page, stocked());
++      await go(page, 'city');
++      const tile = page.getByTestId('trial-tile-service-1');
++      await keyActivate(page, tile);
++      await seen;
++      const inside = page.getByRole('region', { name: 'Inside City', exact: true });
++      await expect(inside.getByRole('status')).toHaveText('Loading…');
++      await expect(tile).toBeFocused();
++      const savedFocus = await page.evaluateHandle(() => document.activeElement);
++      expect(await savedFocus.evaluate(element => element?.getAttribute('data-testid'))).toBe('trial-tile-service-1');
++      await inside.locator(':scope > p').first().click();
++      await expect(page.locator('body')).toBeFocused();
++      expect(await savedFocus.evaluate(element => element?.isConnected)).toBe(true);
++      release();
++      const guildHeading = page.getByRole('region', { name: 'Guild acquisitions' }).getByRole('heading', { name: 'Guild acquisitions' });
++      const managementHeading = page.getByRole('region', { name: 'Manage tile' }).getByRole('heading', { name: 'service-1 · town', exact: true });
++      await expect(managementHeading).toBeVisible();
++      if (outcome === 'resolve') await expect(guildHeading).toBeVisible();
++      else await expect(inside.getByText('Could not load this panel.', { exact: true })).toBeVisible();
++      // Let the load continuation and its Svelte tick finish before checking focus.
++      await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => resolve())));
++      if (outcome === 'resolve') await expect(guildHeading).not.toBeFocused();
++      else await expect(managementHeading).not.toBeFocused();
++      await expect(page.locator('body')).toBeFocused();
++      expect(await savedFocus.evaluate(element => element?.isConnected)).toBe(true);
++      await savedFocus.dispose();
++      test.info().annotations.push({ type: 'focus-load-outcome', description: outcome });
++    } finally {
++      release();
++      await page.unroute(chunk);
++    }
++  }
++});
++
+ for (const width of [1280, 1600]) {
+   test(`acquisition panels, keyboard bids and real report rows at ${width}px`, async ({ page }, testInfo) => {
+     await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });
+
+STDERR:
+warning: in the working copy of 'tests/e2e/acquisition.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/acquisition.spec.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-10T03:26:33.926Z
+
+Phase completed: c27-diff
+UTC end: 2026-12-10T03:26:33.927Z

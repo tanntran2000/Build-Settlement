@@ -1,0 +1,46 @@
+HEAD: dc4cc2900f71748a5ba45509eb1a74835fe3e806
+Tree: 0f03a7ffcb7dbb4a64ae694910568217ec2aa725
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: quiet-c24-2
+UTC start: 2026-12-09T12:55:28.660Z
+
+UTC start: 2026-12-09T12:55:28.663Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[29,10,4,8,0],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T12:55:38.098Z
+PASS: Five valid CPU samples: 29, 10, 4, 8, 0
+Round 1/12: quiet=false; mean 10.2 % (<= 10), max 29 % (<= 15), ports 4173/4174 listeners 0
+
+UTC start: 2026-12-09T13:00:38.103Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[84,3,12,12,0],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T13:00:45.377Z
+PASS: Five valid CPU samples: 84, 3, 12, 12, 0
+Round 2/12: quiet=false; mean 22.2 % (<= 10), max 84 % (<= 15), ports 4173/4174 listeners 0
+
+UTC start: 2026-12-09T13:05:45.390Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[6,0,2,0,6],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T13:05:52.604Z
+PASS: Five valid CPU samples: 6, 0, 2, 0, 6
+Round 3/12: quiet=true; mean 2.8 % (<= 10), max 6 % (<= 15), ports 4173/4174 listeners 0
+PASS: Machine quiet within 12 round(s)
+
+Phase completed: quiet-c24-2
+UTC end: 2026-12-09T13:05:52.606Z

@@ -1,0 +1,46 @@
+HEAD: dc4cc2900f71748a5ba45509eb1a74835fe3e806
+Tree: 0f03a7ffcb7dbb4a64ae694910568217ec2aa725
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: c25-diff
+UTC start: 2026-12-09T14:37:33.471Z
+
+UTC start: 2026-12-09T14:37:33.473Z
+Command: git diff -- packages/ui/src/CharacterLifeCity.svelte
+STDOUT:
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 6f861881..fb8d548b 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -1,8 +1,8 @@
+ <script lang="ts">
+   import LazyPanel from './LazyPanel.svelte';
+-  import { MansionPanel } from './lazy-panel.js';
++  import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
+   import { tick } from 'svelte';
+-  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
++  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
+   import OutsideCity from './OutsideCity.svelte';
+   import CouncilPanel from './CouncilPanel.svelte';
+@@ -69,7 +69,11 @@
+     const message=assignBuildingWorkers(workers,selectedId,oncommand);
+     if(message){workforceError=message;onworkersinvalid();}
+   }
+-  export function focusManage(fromTile = false): void {
++  export async function focusManage(fromTile = false): Promise<void> {
++    if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
++      try { await AcquisitionPanel.load(); await tick(); }
++      catch { managementHeading?.focus(); return; }
++    }
+     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
+     (acquisitionHeading ?? managementHeading)?.focus();
+   }
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T14:37:33.541Z
+
+Phase completed: c25-diff
+UTC end: 2026-12-09T14:37:33.542Z

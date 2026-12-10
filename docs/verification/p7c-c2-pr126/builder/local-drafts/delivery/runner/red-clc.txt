@@ -1,0 +1,146 @@
+HEAD: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Tree: 9b163c847ceaf14fd832550e6858b7b15d60b3ee
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: red-clc
+UTC start: 2026-12-09T01:09:43.737Z
+
+UTC start: 2026-12-09T01:09:43.740Z
+Command: npx vitest run packages/simulation/src/__tests__/character-life-command.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts (35 tests | 2 failed) 3464ms
+   × full-session parity through two week cycles 417ms
+     × accepts null-prototype command data with identical complete results 140ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 33 passed (35)
+   Start at  08:09:47
+   Duration  5.78s (transform 1.45s, setup 0ms, import 1.85s, tests 3.46s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > full-session parity through two week cycles
+AssertionError: expected { success: true, next: { …(5) }, …(1) } to deeply equal { success: true, next: { …(5) }, …(1) }
+
+- Expected
++ Received
+
+@@ -988,11 +988,11 @@
+          "interaction": {
+            "consentLocked": false,
+            "forcedThisTerm": 0,
+            "lastActionWeek": {},
+            "orderedRest": false,
+-           "weeksNeglected": 1,
++           "weeksNeglected": 0,
+          },
+          "life": {
+            "arousal": 2,
+            "beauty": 61,
+            "birthWeek": -1599,
+@@ -1137,11 +1137,11 @@
+          "interaction": {
+            "consentLocked": false,
+            "forcedThisTerm": 0,
+            "lastActionWeek": {},
+            "orderedRest": false,
+-           "weeksNeglected": 1,
++           "weeksNeglected": 0,
+          },
+          "life": {
+            "arousal": 2,
+            "beauty": 49,
+            "birthWeek": -1279,
+@@ -1287,11 +1287,11 @@
+          "interaction": {
+            "consentLocked": false,
+            "forcedThisTerm": 0,
+            "lastActionWeek": {},
+            "orderedRest": false,
+-           "weeksNeglected": 1,
++           "weeksNeglected": 0,
+          },
+          "life": {
+            "arousal": 3,
+            "beauty": 69,
+            "birthWeek": -1079,
+
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts:124:15
+    122|       ...(action.type === 'END_WEEK' ? { expectedWeek: s.city.world.we…
+    123|     const expected = success(legacy(old, raw)), r = success(executeCha…
+    124|     expect(r).toEqual(expected);
+       |               ^
+    125|     expect(Object.keys(r.next).sort()).toEqual(['city', 'npcs', 'outsi…
+    126|     expect(r.next.city.revision).toBe(s.city.revision + 1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > own data and prototype taxonomy precedes session and revision > accepts null-prototype command data with identical complete results
+AssertionError: expected { success: true, next: { …(5) }, …(1) } to deeply equal { success: true, next: { …(5) }, …(1) }
+
+- Expected
++ Received
+
+@@ -983,11 +983,11 @@
+          "interaction": {
+            "consentLocked": false,
+            "forcedThisTerm": 0,
+            "lastActionWeek": {},
+            "orderedRest": false,
+-           "weeksNeglected": 1,
++           "weeksNeglected": 0,
+          },
+          "life": {
+            "arousal": 2,
+            "beauty": 61,
+            "birthWeek": -1599,
+@@ -1121,11 +1121,11 @@
+          "interaction": {
+            "consentLocked": false,
+            "forcedThisTerm": 0,
+            "lastActionWeek": {},
+            "orderedRest": false,
+-           "weeksNeglected": 1,
++           "weeksNeglected": 0,
+          },
+          "life": {
+            "arousal": 2,
+            "beauty": 49,
+            "birthWeek": -1279,
+@@ -1260,11 +1260,11 @@
+          "interaction": {
+            "consentLocked": false,
+            "forcedThisTerm": 0,
+            "lastActionWeek": {},
+            "orderedRest": false,
+-           "weeksNeglected": 1,
++           "weeksNeglected": 0,
+          },
+          "life": {
+            "arousal": 3,
+            "beauty": 69,
+            "birthWeek": -1079,
+
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts:285:21
+    283|       const expected = legacy(s, raw), plain = executeCharacterLifeCom…
+    284|       const nullRaw = Object.assign(Object.create(null), raw), rawBefo…
+    285|       expect(plain).toEqual(expected);
+       |                     ^
+    286|       expect(executeCharacterLifeCommand(s, nullRaw)).toEqual(expected…
+    287|       expect(Object.getOwnPropertyDescriptors(nullRaw)).toEqual(rawBef…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-09T01:09:53.182Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-clc
+UTC end: 2026-12-09T01:09:53.185Z

@@ -1,0 +1,2554 @@
+HEAD: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Tree: 9b163c847ceaf14fd832550e6858b7b15d60b3ee
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: red-week
+UTC start: 2026-12-09T01:08:24.064Z
+
+UTC start: 2026-12-09T01:08:24.067Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests | 25 failed) 1226ms
+   × requests use exact Arousal and affection edges for all statuses 123ms
+   × request cap uses descending Arousal then ordinal id 36ms
+   × request acceptance is no-roll Intimacy with one point 28ms
+   × decline and expiry scale impatient toward zero 26ms
+   × jealousy uses eligibility halving cap and decay exactly 41ms
+   × jealous scaling follows the approved base-cap order 25ms
+   × attention outcomes and departed history have explicit meaning 20ms
+   × neglect resets only for completed attention 21ms
+   × End Week accepts pending before attention and report reset 31ms
+   × an orphan or departing pending target never blocks End Week 41ms
+   × lazy work uses shipped scaled values before rounding 26ms
+   × renewing a servant resets exactly the forced term counter 46ms
+   × forced renewal threshold is one versus two at term end 52ms
+   × lazy exhaustion reaches the household stress-hit term gate 25ms
+   × forced departure reaches closing Mansion roster and equipment 23ms
+   × departure filtering precedes request and neglect processing 22ms
+   × request expiry precedes Mansion light-role eighty check 32ms
+   × expiry eligibility is checked before Bedroom affection gain 25ms
+   × neglect overflow refuses the whole week atomically 39ms
+   × an unanswered lifelong offer can yield a request after cooldown stamp 19ms
+   × an expired eligible request can reissue in the same week 19ms
+   × request notices preserve active Mansion roles and trainees 29ms
+   × lock clearing precedes next Planning and logs reserve training 22ms
+   × interaction reports omit only all-empty and freeze exact arrays 58ms
+   × complete C2 command replays preserve bytes and reports 37ms
+
+ Test Files  1 failed (1)
+      Tests  25 failed | 8 passed (33)
+   Start at  08:08:26
+   Duration  3.53s (transform 1.50s, setup 0ms, import 1.87s, tests 1.23s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > requests use exact Arousal and affection edges for all statuses
+AssertionError: expected null to be 'request' // Object.is equality
+
+- Expected:
+"request"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:35:335
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request cap uses descending Arousal then ordinal id
+AssertionError: expected undefined to strictly equal { actions: [], …(2) }
+
+- Expected:
+{
+  "actions": [],
+  "expired": [],
+  "requests": [
+    "npc_w2_guild_0",
+    "npc_w5_guild_0",
+    "npc_w3_guild_0",
+  ],
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:38:236
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request acceptance is no-roll Intimacy with one point
+AssertionError: ANSWER_NOTICE must succeed: INVALID_COMMAND: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-week.test.ts:23:168
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:44:304
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > decline and expiry scale impatient toward zero
+AssertionError: ANSWER_NOTICE must succeed: WRONG_NOTICE: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-week.test.ts:23:168
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:48:308
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > jealousy uses eligibility halving cap and decay exactly
+AssertionError: expected 20 to be 24 // Object.is equality
+
+- Expected
++ Received
+
+- 24
++ 20
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:57:398
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > jealous scaling follows the approved base-cap order
+AssertionError: expected 20 to be 30 // Object.is equality
+
+- Expected
++ Received
+
+- 30
++ 20
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:61:319
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > attention outcomes and departed history have explicit meaning
+AssertionError: expected 20 to be 22 // Object.is equality
+
+- Expected
++ Received
+
+- 22
++ 20
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:64:507
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > neglect resets only for completed attention
+AssertionError: expected [ 3, +0 ] to strictly equal [ +0, 1 ]
+
+- Expected
++ Received
+
+  [
++   3,
+    0,
+-   1,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:67:291
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > End Week accepts pending before attention and report reset
+AssertionError: expected 50.5 to be 52 // Object.is equality
+
+- Expected
++ Received
+
+- 52
++ 50.5
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:71:191
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > an orphan or departing pending target never blocks End Week
+AssertionError: expected 'refused' to be 'refusalAccepted' // Object.is equality
+
+Expected: "refusalAccepted"
+Received: "refused"
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:74:228
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > lazy work uses shipped scaled values before rounding
+AssertionError: expected 4 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 4
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:77:264
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > renewing a servant resets exactly the forced term counter
+AssertionError: expected { …(5) } to strictly equal { …(5) }
+
+- Expected
++ Received
+
+@@ -985,11 +985,11 @@
+            },
+          },
+        },
+        "interaction": {
+          "consentLocked": false,
+-         "forcedThisTerm": 0,
++         "forcedThisTerm": 2,
+          "lastActionWeek": {},
+          "orderedRest": false,
+          "weeksNeglected": 0,
+        },
+        "life": {
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:80:411
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > forced renewal threshold is one versus two at term end
+AssertionError: expected [ 'npc_w1_guild_0' ] to strictly equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "npc_w1_guild_0",
++ ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:83:200
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > lazy exhaustion reaches the household stress-hit term gate
+AssertionError: expected [] to strictly equal [ 'npc_w1_guild_0' ]
+
+- Expected
++ Received
+
+- [
+-   "npc_w1_guild_0",
+- ]
++ []
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:86:282
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > forced departure reaches closing Mansion roster and equipment
+AssertionError: expected [ 'npc_w1_guild_0', 'npc_w2_guild_0' ] to strictly equal [ 'npc_w2_guild_0' ]
+
+- Expected
++ Received
+
+  [
++   "npc_w1_guild_0",
+    "npc_w2_guild_0",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:93:560
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > departure filtering precedes request and neglect processing
+AssertionError: expected [ 'npc_w1_guild_0', 'npc_w2_guild_0' ] to strictly equal [ 'npc_w2_guild_0' ]
+
+- Expected
++ Received
+
+  [
++   "npc_w1_guild_0",
+    "npc_w2_guild_0",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:96:323
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request expiry precedes Mansion light-role eighty check
+AssertionError: expected 80 to be 77 // Object.is equality
+
+- Expected
++ Received
+
+- 77
++ 80
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:111:269
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > expiry eligibility is checked before Bedroom affection gain
+AssertionError: expected 43 to be 40 // Object.is equality
+
+- Expected
++ Received
+
+- 40
++ 43
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:114:376
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > neglect overflow refuses the whole week atomically
+AssertionError: expected { success: true, next: { …(5) }, …(1) } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-     "message": "The action failed validation; the original session was preserved.",
++   "next": {
++     "city": {
++       "goodsStock": {
++         "amountMilli": 28550,
++         "rulesetId": "tile-population-goods-01",
++       },
++       "happiness": 82,
++       "phase": "report",
++       "revision": 1,
++       "society": {
++         "acquisition": {
++           "departures": [],
++           "lots": [],
++           "stock": [],
++           "week": 0,
++         },
++         "classes": {
++           "bound": {
++             "free": 0,
++             "luminaries": 0,
++             "makers": 0,
++             "merchants": 0,
++           },
++           "free": 55,
++           "luminaries": {
++             "common": 12,
++             "elite": 0,
++           },
++           "makers": {
++             "common": 20,
++             "elite": 0,
++           },
++           "merchants": {
++             "common": 13,
++             "elite": 0,
++           },
++         },
++         "corruption": 48,
++         "crisis": {
++           "calmStreak": 1,
++           "fallCause": null,
++           "hungerStreak": 0,
++           "lastChoice": null,
++           "promise": null,
++           "stage": "none",
++           "weeksInStage": 1,
++         },
++         "debtPressure": {
++           "free": 12,
++           "luminaries": 20,
++           "makers": 0,
++           "merchants": 20,
++         },
++         "desperation": 0,
++         "difficulty": "normal",
++         "items": {
++           "consumables": [],
++           "equipped": {},
++           "goals": {
++             "authority": false,
++             "authorityStreak": 0,
++             "calm": false,
++             "rebellionSeen": false,
++             "research": false,
++             "week52": false,
++           },
++           "inventory": [],
++           "market": [
++             {
++               "defId": "common-ring",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-top",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-hand",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-set-npc",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "rare-shoes",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "rare-earrings",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "epic-weapon",
++               "priceMilli": 40000,
++             },
++             {
++               "defId": "epic-hand-player",
++               "priceMilli": 40000,
++             },
++           ],
++           "materials": {},
++           "nextItemId": 1,
++           "storage": [],
++         },
++         "laws": {
++           "active": [],
++           "promise": null,
++           "repealedUntil": {},
++           "votedWeek": null,
++         },
++         "luxuryStockMilli": 0,
++         "mansion": {
++           "nextRoomSeq": 4,
++           "rooms": [
++             {
++               "furniture": [],
++               "id": "room-1",
++               "level": 1,
++               "typeId": "master-suite",
++             },
++             {
++               "furniture": [],
++               "id": "room-2",
++               "level": 1,
++               "typeId": "throne-room",
++             },
++             {
++               "furniture": [],
++               "id": "room-3",
++               "level": 1,
++               "typeId": "maids-quarters",
++             },
++           ],
++         },
++         "order": {
++           "authority": 47,
++           "crime": 5,
++           "security": 25,
++         },
++         "outside": {
++           "field-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "forest-1": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-2": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-3": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-4": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-5": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "meadow-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
+            },
+-   "success": false,
++           "meadow-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "ore-1": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-2": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-3": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "ore-4": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "pasture-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-6": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-7": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "rock-1": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-2": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-3": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++         },
++         "pendingCard": null,
++         "research": {
++           "completed": [],
++           "paid": [],
++           "progressMilli": {
++             "barracks-drill": 0,
++             "deep-mining": 0,
++             "watch-patrols": 0,
++           },
++           "topic": null,
++         },
++         "rulesetId": "tile-society-16",
++         "satisfaction": {
++           "bound": 80,
++           "free": 82,
++           "luminaries": 82,
++           "makers": 82,
++           "merchants": 82,
++         },
++         "standing": 50,
++         "stocksMilli": {
++           "cloth": 40000,
++           "herbs": 40000,
++           "stone": 40000,
++           "wool": 40000,
++         },
++         "tension": 0,
++         "training": {
++           "progressMilli": 0,
++           "target": null,
++         },
++         "wallRing": 2,
++       },
++       "tiles": [
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "farm",
++             "workers": 2,
++           },
++           "id": "field-1",
++           "terrain": "fertile",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "processor",
++             "workers": 2,
++           },
++           "id": "plain-1",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-1",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-1",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "plain-2",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-3",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-2",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-2",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "field-2",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "plain-4",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-3",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "field-4",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-1",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "pasture-2",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-1",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "meadow-2",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-3",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "rock-1",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "rock-2",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-5",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-5",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-3",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-3",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-4",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "forest-5",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-3",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "ore-4",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "rock-3",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-6",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-7",
++           "terrain": "plain",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "common-housing",
++             "workers": 0,
++           },
++           "id": "house-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "makers-rowhouses",
++             "workers": 0,
++           },
++           "id": "house-2",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "scholars-quarters",
++             "workers": 0,
++           },
++           "id": "house-3",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "merchant-townhouses",
++             "workers": 0,
++           },
++           "id": "house-4",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "house-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-6",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "town-market",
++             "workers": 0,
++           },
++           "id": "spec-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-13",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-14",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-9",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "mansion",
++             "workers": 0,
++           },
++           "id": "estate-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "estate-2",
++           "terrain": "town",
++         },
++       ],
++       "world": {
++         "activeSettlementId": "settlement_haven_01",
++         "settlements": {
++           "settlement_haven_01": {
++             "cohorts": [
++               {
++                 "averageHealth": 80,
++                 "count": 100,
++                 "id": "weekly_middle",
++                 "legalStatus": "citizen",
++                 "livingStandard": "decent",
++                 "loyalty": 80,
++                 "morale": 80,
++                 "occupation": "worker",
++                 "productivity": 80,
++                 "resentment": 0,
++                 "socialClass": "common",
++               },
++             ],
++             "foodProcessorOperational": true,
++             "id": "settlement_haven_01",
++             "inventory": {
++               "food": 40000,
++               "gold": 1012755,
++               "iron": 40000,
++               "wheat": 40000,
++               "wood": 40000,
++             },
++             "name": "Haven",
++             "status": "active",
++           },
++         },
++         "week": 3,
++         "worldMetadata": {
++           "gameVersion": "0.1.0",
++           "worldSeed": 42,
++         },
++       },
++     },
++     "npcs": [
++       {
++         "character": {
++           "age": 34,
++           "emotions": {
++             "anger": 0,
++             "fear": 10,
++             "hope": 70,
++             "jealousy": 0,
++             "joy": 50,
++             "sadness": 10,
++             "shame": 0,
++             "stress": 20,
++           },
++           "gender": "female",
++           "health": 100,
++           "id": "npc_w1_guild_0",
++           "legalStatus": "contract_bound",
++           "memories": [],
++           "name": "Ardis Frostmere",
++           "needs": {
++             "autonomy": 60,
++             "intimacy": 40,
++             "nutrition": 80,
++             "purpose": 50,
++             "recognition": 50,
++             "safety": 70,
++           },
++           "occupation": "worker",
++           "relationshipToPlayer": {
++             "affection": 50,
++             "attraction": 100,
++             "dependency": 50,
++             "familiarity": 50,
++             "fear": 50,
++             "resentment": 0,
++             "respect": 50,
++             "trust": 50,
++           },
++           "skills": {
++             "combat": 22,
++             "management": 36,
++             "medical": 39,
++             "negotiation": 26,
++             "technical": 35,
++           },
++           "socialClass": "common",
++         },
++         "household": {
++           "boughtWeek": 1,
++           "contract": {
++             "stressHits": 0,
++             "unpaidWeeks": 0,
++             "wageMilli": 1000,
++             "weeksLeft": 99,
++           },
++           "home": "estate-2",
++           "lifelongAskWeek": null,
++           "notice": null,
++           "obedience": 50,
++           "role": null,
++           "room": null,
++           "source": "guild",
++           "status": "servant",
++           "training": null,
++           "will": {
++             "flaw": {
++               "id": "impatient",
++               "strength": 0,
++             },
++             "preference": {
++               "id": "privacy",
++               "strength": 0,
++             },
++           },
++         },
++         "interaction": {
++           "consentLocked": false,
++           "forcedThisTerm": 0,
++           "lastActionWeek": {},
++           "orderedRest": false,
++           "weeksNeglected": 9007199254740991,
++         },
++         "life": {
++           "arousal": 0,
++           "beauty": 62,
++           "birthWeek": -1359,
++           "history": {
++             "counters": {},
++             "recent": [],
++           },
++           "hobbies": [
++             "reading",
++             "cooking",
++           ],
++           "lust": 0,
++           "lustBase": 23,
++           "mind": 50,
++           "origin": "frontier",
++           "sexExp": {
++             "ass": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "breast": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "hand": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "mouth": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "vagina": {
++               "exp": 0,
++               "level": "novice",
++             },
++           },
++           "stress": 45,
++           "working": true,
++         },
++         "postTileId": null,
++         "traits": [
++           "steady_hands",
++         ],
++       },
++     ],
++     "outside": {
++       "actors": [
++         "player",
++         "ai-1",
++         "ai-2",
++       ],
++       "generator": "outside-gen-01",
++       "scenarioId": "outside-trial-01",
++       "seed": 42,
++       "tiles": [
++         {
++           "feature": null,
++           "id": "o01",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o02",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o03",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o04",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o05",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o06",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o07",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o08",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o09",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o10",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o11",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o12",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o13",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o14",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o15",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o16",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o17",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o18",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o19",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o20",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o21",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o22",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "iron",
++           },
++           "id": "o23",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o24",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o25",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o26",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o27",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o28",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o29",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o30",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o31",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o32",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o33",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o34",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o35",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o36",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o37",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o38",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o39",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o40",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o41",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o42",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o43",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o44",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o45",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o46",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o47",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o48",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o49",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o50",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o51",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o52",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o53",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o54",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o55",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o56",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o57",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o58",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o59",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o60",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o61",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o62",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o63",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o64",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o65",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o66",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o67",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o68",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o69",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o70",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o71",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o72",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o73",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o74",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o75",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o76",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o77",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o78",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o79",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o80",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o81",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o82",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o83",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o84",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o85",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o86",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o87",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o88",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o89",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o90",
++           "knownBy": [],
++           "owner": null,
++         },
++       ],
++     },
++     "player": {
++       "actions": {
++         "entries": [],
++         "pending": null,
++         "week": 3,
++       },
++       "character": {
++         "age": 25,
++         "emotions": {
++           "anger": 0,
++           "fear": 10,
++           "hope": 70,
++           "jealousy": 0,
++           "joy": 50,
++           "sadness": 10,
++           "shame": 0,
++           "stress": 19,
++         },
++         "gender": "other",
++         "health": 100,
++         "id": "player",
++         "legalStatus": "citizen",
++         "memories": [],
++         "name": "Market Keeper",
++         "needs": {
++           "autonomy": 60,
++           "intimacy": 40,
++           "nutrition": 80,
++           "purpose": 50,
++           "recognition": 50,
++           "safety": 70,
++         },
++         "occupation": "worker",
++         "relationshipToPlayer": {
++           "affection": 20,
++           "attraction": 10,
++           "dependency": 20,
++           "familiarity": 10,
++           "fear": 10,
++           "resentment": 0,
++           "respect": 30,
++           "trust": 30,
++         },
++         "skills": {
++           "combat": 20,
++           "management": 30,
++           "medical": 20,
++           "negotiation": 30,
++           "technical": 30,
++         },
++         "socialClass": "common",
++       },
++       "needs": {
++         "arousal": 0,
++         "graceEndsWeek": 9,
++         "lust": 0,
++         "trainingSkill": null,
++       },
++       "profile": {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "brown",
++           "face": {
++             "features": [],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "dark_brown",
++             "length": "short",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 170,
++           "outfit": "role_default",
++           "presentation": "androgynous",
++           "skinTone": "olive",
++           "weightKg": 68,
++         },
++         "id": "player",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "they",
++         },
++         "traits": {
++           "attractiveness": 50,
++           "learningAptitude": 50,
++           "warmth": 50,
++         },
++       },
++       "purse": {
++         "donatedThisWeekMilli": 0,
++         "levyPercent": 0,
++         "moneyMilli": 0,
++         "robbery": null,
++       },
++     },
++     "profiles": [
++       {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "green",
++           "face": {
++             "features": [
++               "high_cheekbones",
++             ],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "brown",
++             "length": "shoulder_length",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 168,
++           "measurements": {
++             "chestCm": 88,
++             "disclosure": "unknown",
++             "hipsCm": 96,
++             "waistCm": 67,
++           },
++           "outfit": "role_default",
++           "presentation": "feminine",
++           "skinTone": "light_olive",
++           "weightKg": 55,
++         },
++         "id": "npc_w1_guild_0",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "she",
++         },
++         "traits": {
++           "attractiveness": 62,
++           "learningAptitude": 33,
++           "warmth": 61,
++         },
++       },
++     ],
++   },
++   "report": {
++     "activities": [
++       "field-1: Farm 2 batches; batch Gold credited against this Farm upkeep.",
++       "plain-1: Food Processor 2 batches.",
++     ],
++     "after": {
++       "food": 40000,
++       "gold": 1012755,
++       "iron": 40000,
++       "wheat": 40000,
++       "wood": 40000,
++     },
++     "before": {
++       "food": 1000000,
++       "gold": 1000000,
++       "iron": 1000000,
++       "wheat": 1000000,
++       "wood": 1000000,
++     },
++     "crimeEvent": {
++       "chancePercent": 7,
++       "event": null,
++       "lordHealthLoss": 0,
++       "standingAfter": 50,
++       "standingBefore": 50,
++     },
++     "crisis": {
++       "calmStreak": 1,
++       "cardOpened": null,
++       "hungerStreak": 0,
++       "hungry": false,
++       "lastChoice": null,
++       "promise": null,
++       "stageAfter": "none",
++       "stageBefore": "none",
++       "tensionAfter": 0,
++       "tensionBefore": 0,
++       "weeksInStage": 1,
++     },
++     "farmBatchGoldMilli": 2000,
++     "farmExtraUpkeepMilli": 0,
++     "foodConsumedMilli": 4000,
++     "foodDemandMilli": 4000,
++     "goods": {
++       "demandMilli": 1450,
++       "fulfillmentBps": 10000,
++       "ironUsed": 0,
++       "revenueMilli": 2755,
++       "servedMilli": 1450,
++       "woodUsed": 0,
++     },
++     "goodsStock": {
++       "capacityMilli": 2000,
++       "closingMilli": 28550,
++       "demandMilli": 1450,
++       "distributedMilli": 1450,
++       "limitedBy": "none",
++       "openingMilli": 30000,
++       "producedMilli": 0,
++       "unmetMilli": 0,
++     },
++     "happinessAfter": 82,
++     "happinessBefore": 80,
++     "household": {
++       "bought": [],
++       "left": [],
++       "lotsToRivals": [],
++       "notices": [],
++       "released": [],
++       "sold": [],
++       "unpaid": [],
++       "wagesPaidMilli": 1000,
++     },
++     "householdUpkeep": {
++       "paidMilli": 10000,
++       "unpaidMilli": 0,
++     },
++     "immigration": {
++       "arrivals": 0,
++       "populationAfter": 100,
++       "populationBefore": 100,
++       "reason": "no-capacity",
++       "renewableFoodMilli": 4000,
++       "target": 90,
++       "usefulWorkerSlots": 10,
++     },
++     "items": {
++       "expired": [],
++       "found": null,
++       "hospitalOperated": false,
++       "legendary": null,
++       "materials": [],
++       "regen": 1,
++     },
++     "laws": {
++       "costs": [],
++       "inForce": [],
++       "incomeMilli": 0,
++       "promise": null,
++       "unfunded": [],
++     },
++     "luxuryImportedMilli": 0,
++     "mansion": {
++       "arousal": {
++         "after": 0,
++         "before": 0,
++       },
++       "authority": 0,
++       "comfortNeed": 0,
++       "comfortSupply": 0,
++       "graceActive": true,
++       "lust": 0,
++       "lustPoints": 0,
++       "lustRequirement": 1,
++       "stress": {
++         "after": 19,
++         "before": 20,
++       },
++       "training": [],
++       "upkeepMilli": 6000,
++       "upkeepPaid": true,
++     },
++     "order": {
++       "after": {
++         "authority": 47,
++         "crime": 5,
++         "security": 25,
++       },
++       "arrivalsBudgetAfter": 0,
++       "arrivalsBudgetBefore": 0,
++       "before": {
++         "authority": 50,
++         "crime": 10,
++         "security": 30,
++       },
++       "garrisonSecurity": 0,
++       "satisfactionLost": 0,
++       "soldiers": 0,
++       "targets": {
++         "authority": 40,
++         "crime": 0,
++         "security": 15,
++       },
++       "taxDeltaMilli": 0,
++       "taxModifierBps": 0,
++       "tensionAdded": 0,
++       "theftMilli": {},
++     },
++     "outside": {
++       "cleared": [],
++       "exhausted": [],
++       "hospitalsIdle": [],
++       "producedMilli": {
++         "cloth": 0,
++         "herbs": 0,
++         "iron": 0,
++         "stone": 0,
++         "wood": 0,
++         "wool": 0,
++       },
++       "researchCompleted": [],
++       "spoiledMilli": {
++         "cloth": 960000,
++         "food": 960000,
++         "herbs": 960000,
++         "iron": 960000,
++         "stone": 960000,
++         "wheat": 960000,
++         "wood": 960000,
++         "wool": 960000,
++       },
++       "stocksAfter": {
++         "cloth": 40000,
++         "herbs": 40000,
++         "stone": 40000,
++         "wool": 40000,
++       },
++       "stocksBefore": {
++         "cloth": 1000000,
++         "herbs": 1000000,
++         "stone": 1000000,
++         "wool": 1000000,
++       },
++     },
++     "purse": {
++       "donationGoldMilli": 0,
++       "donationsMilli": 0,
++       "levyDueMilli": 0,
++       "levyPaidMilli": 0,
++       "levyPercent": 0,
++       "moneyAfterMilli": 0,
++     },
++     "society": {
++       "classes": {
++         "bound": {
++           "arrivals": 0,
++           "debtAfter": null,
++           "debtBefore": null,
++           "enslaved": 0,
++           "foodBps": 10000,
++           "goodsBps": 10000,
++           "luxuryBps": null,
++           "notes": [],
++           "satisfactionAfter": 80,
++           "satisfactionBefore": 80,
++           "trained": 0,
++         },
++         "free": {
++           "arrivals": 0,
++           "debtAfter": 12,
++           "debtBefore": 0,
++           "enslaved": 0,
++           "foodBps": 10000,
++           "goodsBps": 10000,
++           "luxuryBps": null,
++           "notes": [
++             "unemployed",
++           ],
++           "satisfactionAfter": 82,
++           "satisfactionBefore": 80,
++           "trained": 0,
++         },
++         "luminaries": {
++           "arrivals": 0,
++           "debtAfter": 20,
++           "debtBefore": 0,
++           "enslaved": 0,
++           "foodBps": 10000,
++           "goodsBps": 10000,
++           "luxuryBps": null,
++           "notes": [
++             "unemployed",
++           ],
++           "satisfactionAfter": 82,
++           "satisfactionBefore": 80,
++           "trained": 0,
++         },
++         "makers": {
++           "arrivals": 0,
++           "debtAfter": 0,
++           "debtBefore": 0,
++           "enslaved": 0,
++           "foodBps": 10000,
++           "goodsBps": 10000,
++           "luxuryBps": null,
++           "notes": [],
++           "satisfactionAfter": 82,
++           "satisfactionBefore": 80,
++           "trained": 0,
++         },
++         "merchants": {
++           "arrivals": 0,
++           "debtAfter": 20,
++           "debtBefore": 0,
++           "enslaved": 0,
++           "foodBps": 10000,
++           "goodsBps": 10000,
++           "luxuryBps": null,
++           "notes": [
++             "unemployed",
++           ],
++           "satisfactionAfter": 82,
++           "satisfactionBefore": 80,
++           "trained": 0,
++         },
++       },
++       "corruptionAfter": 48,
++       "desperationAfter": 0,
++       "desperationBefore": 0,
++       "eliteArrived": null,
++       "tensionAfter": 0,
++       "tensionBefore": 0,
++     },
++     "taxMilli": 24000,
++     "trainingGoldMilli": 0,
++     "unpaidUpkeepMilli": 0,
++     "upkeepPaidMilli": 2000,
++     "week": 2,
++   },
++   "success": true,
+  }
+
+ ❯ deny packages/simulation/src/__tests__/npc-interaction-week.test.ts:24:127
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:117:79
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > an unanswered lifelong offer can yield a request after cooldown stamp
+AssertionError: expected null to be 'request' // Object.is equality
+
+- Expected:
+"request"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:120:131
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > an expired eligible request can reissue in the same week
+AssertionError: expected 50 to be 47 // Object.is equality
+
+- Expected
++ Received
+
+- 47
++ 50
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:123:158
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request notices preserve active Mansion roles and trainees
+AssertionError: expected [ null, null ] to strictly equal [ 'request', 'request' ]
+
+- Expected
++ Received
+
+  [
+-   "request",
+-   "request",
++   null,
++   null,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:126:344
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > lock clearing precedes next Planning and logs reserve training
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:129:124
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > interaction reports omit only all-empty and freeze exact arrays
+AssertionError: expected undefined to strictly equal { actions: [], …(2) }
+
+- Expected:
+{
+  "actions": [],
+  "expired": [],
+  "requests": [
+    "npc_w1_guild_0",
+  ],
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:133:277
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > complete C2 command replays preserve bytes and reports
+AssertionError: NPC_ACTION must succeed: INVALID_COMMAND: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-week.test.ts:23:168
+
+ ❯ replay packages/simulation/src/__tests__/npc-interaction-week.test.ts:136:202
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:136:1089
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-09T01:08:30.202Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-week
+UTC end: 2026-12-09T01:08:30.204Z

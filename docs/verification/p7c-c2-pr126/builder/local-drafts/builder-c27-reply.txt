@@ -1,0 +1,50 @@
+**C2.7 is committed and pushed. All required local checks passed, including full smoke 475/475.** It is ready for Astra round 3 and the independent Tester.
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+Commit and verified remote head: **`df56612e630f5e49e1471806ba42562b7d160c40`**  
+Tested tree: `aeabeef4fca59dca8658ced730deaa58feffe3e8`  
+Branch: `feat/p7c-c2-consent`
+
+The product diff in [CharacterLifeCity.svelte](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/CharacterLifeCity.svelte:74) is exactly the two requested condition changes:
+
+```diff
+-        if (document.activeElement === previousFocus || document.activeElement === document.body) managementHeading?.focus();
++        if (document.activeElement === previousFocus) managementHeading?.focus();
+
+-      if (document.activeElement !== previousFocus && document.activeElement !== document.body) return;
++      if (document.activeElement !== previousFocus) return;
+```
+
+One test was added in [acquisition.spec.ts:25](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/acquisition.spec.ts:25). It holds the AcquisitionPanel JS request, keyboard-activates Guild, clicks non-focusable page text, proves `body` is focused and the original button remains connected, then checks focus after both chunk resolution and request abort.
+
+**The detached-element exception was not needed or added.** All six existing acquisition cases passed unchanged with equality-only conditions. The new test also proves the saved Guild button remains connected after both outcomes.
+
+The complete patch is preserved in [c27-diff.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/runner/c27-diff.txt): **2 files, 52 insertions, 2 deletions**—50 lines for the new test and the two product-line replacements.
+
+RED matched the prediction at `0fd54ab`: the new test failed at `acquisition.spec.ts:62:65` with **“Expected: not focused; Received: focused”** for the Guild heading. It passed every setup assertion first, including `body` focus and the connected original button. The RED trace and error context are preserved in the delivery folder and linked from the report.
+
+| Phase | Child exit(s) | Runner exit | Result |
+| --- | --- | --- | --- |
+| `run:c27-status` | 0 | 0 | Clean reviewed head |
+| `run:c27-red-build` | 0 | 0 | Fresh build before RED |
+| `red:red-c27-focus` | **1, expected** | 0 | One failure at the intended focus assertion |
+| `run:c27-green-build` | 0 | 0 | Rebuilt the two-line fix |
+| `run:c27-acquisition` | 0 | 0 | **7/7 passed**, including both new outcomes and both existing viewport cases |
+| `run:c27-first-download` | 0 | 0 | **4/4 passed**; no skipped, unexpected or flaky tests |
+| `run:c27-typecheck` | 0 | 0 | Five packages passed; Svelte **0 errors / 0 warnings** |
+| `run:c27-unit-all` | 0 | 0 | **3,843 passed in 187 files**, 138.12s |
+| `run:c27-diff` | 0 | 0 | Two-file patch and stat recorded |
+| `commit:c2-7` | git add 0; git commit 0 | 0 | Commit created; clean; tested-head record updated |
+| `quiet:quiet-c27` | 0 | 0 | Passed first check: mean **7.4%**, peak **11%**; **9.847s** |
+| `gates:gates-c27` | 0 × 7 | 0 | All seven gates passed; **4m 48.773s** |
+| `smoke:smoke-c27` | 0 | 0 | **475/475 passed**; **49m 48.348s** |
+| `push:push-c27` | git push 0; git ls-remote 0 | 0 | Fast-forward push and remote verification; **7.006s** |
+
+The targeted first-download measurement is **198,141 B gzip**, leaving **1,859 B** below the unchanged 200,000 B limit. All four first-download tests also passed in full smoke.
+
+At the committed head, unit totals were **3,843 passed in 187 files** in **127.03s**, and architecture totals were **154/154**. The new focus regression passed in full smoke in **7.8s**. No existing assertion or timeout changed, and no phase retry was used.
+
+Updated [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md) with the diff, exception decision, RED/GREEN evidence, artifacts, timings, hashes and pushed head. UTF-8/LF validation passed. No active HOLD remains; no review verdict, independent Tester result or merge is claimed.
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/126, head `df56612e630f5e49e1471806ba42562b7d160c40`, checks: local gates and smoke passed; reviews: Astra round 3 and independent Tester pending.

@@ -1,0 +1,41 @@
+HEAD: 0db894d508b38342282880ccd1ef43f26ca2de0f
+Tree: 1d0ae135576903feb564aa13066d9900846cf415
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: push-c25
+UTC start: 2026-12-09T15:50:41.330Z
+PASS: At tested HEAD 0db894d508b38342282880ccd1ef43f26ca2de0f
+PASS: Worktree clean
+PASS: gates-c25.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: smoke-c25.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/p7c-c2-consent
+
+UTC start: 2026-12-09T15:50:41.853Z
+Command: git push -u origin feat/p7c-c2-consent
+STDOUT:
+branch 'feat/p7c-c2-consent' set up to track 'origin/feat/p7c-c2-consent'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'feat/p7c-c2-consent' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/feat/p7c-c2-consent        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        feat/p7c-c2-consent -> feat/p7c-c2-consent
+
+Exit code: 0
+UTC end: 2026-12-09T15:50:45.961Z
+
+UTC start: 2026-12-09T15:50:45.962Z
+Command: git ls-remote --heads origin feat/p7c-c2-consent
+STDOUT:
+0db894d508b38342282880ccd1ef43f26ca2de0f	refs/heads/feat/p7c-c2-consent
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T15:50:48.543Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: push-c25
+UTC end: 2026-12-09T15:50:48.546Z

@@ -1,0 +1,23 @@
+**HOLD 8: full smoke failed; push was not attempted.** Quiet and all seven gates passed at the required head. I stopped after the smoke failure, with no retry or source/test changes.
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+Tested HEAD: `dc4cc2900f71748a5ba45509eb1a74835fe3e806`  
+Tested tree: `0f03a7ffcb7dbb4a64ae694910568217ec2aa725`
+
+| Phase | Child exit(s) | Runner exit | Duration | Result |
+| --- | --- | --- | --- | --- |
+| [quiet-c24-2](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/runner/quiet-c24-2.txt) | 0, 0, 0 | 0 | 10m 23.946s | Passed on round 3; CPU mean 2.8%, peak 6%; ports free |
+| [gates-c24-2](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/runner/gates-c24-2.txt) | 0 for all 7 gates | 0 | 4m 43.454s | All gates passed |
+| [smoke-c24-2](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/runner/smoke-c24-2.txt) | 1 | 1 | 48m 2.243s | **472 passed, 2 failed out of 474** |
+| push-c24-2 | Not run | Not run | — | Stopped at smoke HOLD |
+
+Unit totals: **3,841 passed in 187 files**, zero failures; Vitest duration **126.05s**. Architecture tests: **154 passed**, zero failures. Typecheck passed, including Svelte **0 errors / 0 warnings**.
+
+Both smoke failures are `acquisition panels, keyboard bids and real report rows`, at **1280px** and **1600px**. The assertion in [acquisition.spec.ts:33](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/acquisition.spec.ts:33) expected the **“Guild acquisitions”** heading to receive focus. The heading was present, but Playwright reported **received: inactive** after the unchanged **5,000ms** assertion timeout.
+
+All four first-download tests passed in this full smoke. The previously recorded exact measurement remains **198,037 B gzip**.
+
+**Pushed remote head: none.** Push was not attempted, and no remote head was queried or verified.
+
+Updated [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md) with the owner quote, phase exits and durations, failure details, log and artifact hashes, and HOLD 8 disposition. UTF-8 and LF checks passed. [HOLD.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/runner/HOLD.txt) remains in place for the next release.

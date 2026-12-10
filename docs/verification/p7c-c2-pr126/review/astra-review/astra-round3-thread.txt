@@ -1,0 +1,9 @@
+Thread mcp:b845b522-ff4c-4196-a24a-677b98ad51d3
+**VERDICT: PASS** — PR #126, round 3, at `df56612e630f5e49e1471806ba42562b7d160c40`.
+
+The round-2 P2 is fixed. Both load continuations now move focus only when the originally focused element still owns it. The new test holds the panel request, moves focus from the Guild tile to the body, and checks that focus stays there after both a successful load and an abort. The previous implementation would fail the resolve iteration first.
+
+Existing tests and assertions are unchanged. The PR touches exactly the 22 approved paths. I found no new defect in C2.7. This was a read-only source review. The independent Tester’s rerun was still in progress at handoff.
+
+[Round 3 review report](C:/Users/Admin/.t3/local-drafts/p7c-prC2/astra-review/astra-round3.md)  
+**SHA-256** `968429AD60E7B709E2011FBB74CA96DBF36135AA6ADA84A2A3EC9AE2FA3EC6DA`

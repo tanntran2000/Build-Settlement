@@ -1,0 +1,23 @@
+// Claude dry-run (Correction 2 item 4 / Correction 5 item 7): validate every session a RED test hands to product code directly.
+import { vi, expect } from 'vitest';
+import { appendFileSync, writeFileSync } from 'node:fs';
+import * as core from 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts';
+import * as per from 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/persistence/src/index.ts';
+const LOG = 'C:/Users/Admin/.t3/local-drafts/p7c-prC2/claude-dryrun/fixture-check.ndjson';
+let depth = 0;
+function check(where: string, session: any) {
+  if (depth > 0) return;
+  const valid = (core as any).isCharacterLifeSessionState(session);
+  const ser = (per as any).serializeCharacterLifeSave(session);
+  const de = ser.success ? (per as any).deserializeCharacterLifeSave(ser.text) : ser;
+  if (!valid) { try { writeFileSync('C:/Users/Admin/.t3/local-drafts/p7c-prC2/claude-dryrun/bad-' + Date.now() + Math.random().toString(36).slice(2,6) + '.json', JSON.stringify({ test: expect.getState().currentTestName, where, session })); } catch {} }
+  appendFileSync(LOG, JSON.stringify({ test: expect.getState().currentTestName ?? '?', where, phase: session?.phase ?? session?.trial?.phase ?? null, valid, codec: de.success ? 'ok' : (de.error?.code ?? 'fail') + ':' + (de.error?.message ?? '') }) + '\n');
+}
+vi.mock('C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/character-life-command.ts', async (orig) => {
+  const m: any = await orig();
+  return { ...m, executeCharacterLifeCommand: (s: unknown, c: unknown) => { check('cmd:' + ((c as any)?.type ?? '?'), s); depth++; try { return m.executeCharacterLifeCommand(s, c); } finally { depth--; } } };
+});
+vi.mock('C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/npc-interaction-week.ts', async (orig) => {
+  const m: any = await orig();
+  return { ...m, runInteractionWeek: (s: unknown, i: unknown) => { check('runInteractionWeek', s); return m.runInteractionWeek(s, i); } };
+});

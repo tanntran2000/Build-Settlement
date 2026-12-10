@@ -1,0 +1,344 @@
+HEAD: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Tree: 9b163c847ceaf14fd832550e6858b7b15d60b3ee
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: green-review-1
+UTC start: 2026-12-09T01:42:31.062Z
+
+UTC start: 2026-12-09T01:42:31.066Z
+Command: git diff -- packages/core/src/interaction/rules.ts packages/simulation/src/character-life-command.ts packages/simulation/src/mansion-command.ts packages/simulation/src/world-npc.ts packages/simulation/src/npc-acquisition.ts packages/simulation/src/item-command.ts packages/simulation/src/household-week.ts packages/simulation/src/npc-interaction-week.ts packages/simulation/src/character-life-observation.ts
+STDOUT:
+diff --git a/packages/core/src/interaction/rules.ts b/packages/core/src/interaction/rules.ts
+index b37a470c..22a8379c 100644
+--- a/packages/core/src/interaction/rules.ts
++++ b/packages/core/src/interaction/rules.ts
+@@ -1,5 +1,7 @@
+ import type { CharacterLifeSessionState } from '../character/types.js';
+ import type { WorldNpc } from '../world/npc.js';
++import { npcLifeRandom } from '../world/npc-life.js';
++import { MANSION_TILE_ID } from '../mansion/rules.js';
+ import { NPC_INTERACTION } from './catalog.js';
+ import type { NpcInteraction, PlayerActionLog } from './types.js';
+ 
+@@ -28,3 +30,53 @@ export function interactionDelta(npc: WorldNpc, delta: number, effects: readonly
+   }
+   return Math.trunc(numerator / denominator);
+ }
++
++export interface InteractionChance {
++  percent: number; band: 'Likely' | 'Uncertain' | 'Unlikely'; factors: string[];
++}
++type ChanceTerm = readonly [label: string, value: number];
++function chance(terms: readonly ChanceTerm[], range: readonly [number, number]): InteractionChance {
++  const percent = Math.min(range[1], Math.max(range[0], Math.trunc(terms.reduce((sum, [, value]) => sum + value, 0))));
++  const { likely, uncertain } = NPC_INTERACTION.consent.bands;
++  return { percent, band: percent >= likely ? 'Likely' : percent >= uncertain ? 'Uncertain' : 'Unlikely',
++    factors: terms.map(([label, value], index) => ({ label, value, index })).filter(term => term.value !== 0)
++      .sort((a, b) => Math.abs(b.value) - Math.abs(a.value) || a.index - b.index).slice(0, 3).map(term => term.label) };
++}
++
++export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc, action: 'date' | 'intimacy'): InteractionChance {
++  const rules = NPC_INTERACTION, relationship = npc.character.relationshipToPlayer, emotions = npc.character.emotions;
++  let privacy = 0, novelty = 0;
++  for (const trait of [npc.household.will.preference, npc.household.will.flaw]) {
++    if (trait.id === 'privacy') {
++      const term = action === 'date' ? rules.traits.privacy.tavernDate
++        : npc.household.home === MANSION_TILE_ID ? rules.traits.privacy.mansionIntimacy : rules.traits.privacy.hallIntimacy;
++      privacy += Math.trunc(term * trait.strength / 100);
++    }
++    if (trait.id === 'novelty' && npc.interaction.lastActionWeek[action] === session.player.actions.week - 1)
++      novelty += Math.trunc(rules.traits.novelty.repeatPenalty * trait.strength / 100);
++  }
++  return chance([
++    ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
++    ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
++    ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
++    ['service status', rules.consent.status[npc.household.status]], ['Intimacy', rules.consent.action[action]],
++    ['privacy', privacy], ['repeat action', novelty],
++  ], rules.consent.clamp);
++}
++
++export function forceChance(npc: WorldNpc): InteractionChance {
++  const relationship = npc.character.relationshipToPlayer;
++  return chance([
++    ['base chance', NPC_INTERACTION.force.base], ['obedience', npc.household.obedience / 2],
++    ['relationship', (relationship.affection + relationship.trust) / 4], ['shame', -npc.character.emotions.shame / 2],
++    ['resentment', -relationship.resentment / 2], ['Stress', -npc.life.stress / 4],
++  ], NPC_INTERACTION.force.clamp);
++}
++
++export function canForce(npc: WorldNpc): boolean {
++  return npc.household.status === 'slave' || npc.household.status === 'servant';
++}
++
++export function actionRoll(seed: number, week: number, seq: number, kind: 'consent' | 'force'): number {
++  return Math.floor(npcLifeRandom(seed, `act:${week}:${seq}:${kind}`)() * 100);
++}
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 235f3019..0d6f547a 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -10,10 +10,10 @@ import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from
+ import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
+ import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
+ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+-import { executeNpcInteractionCommand } from './npc-interaction-command.js';
++import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+ import { runInteractionWeek } from './npc-interaction-week.js';
+ 
+-export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION'
++export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL'
+   | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+ export type CharacterLifeCommandResult =
+@@ -34,9 +34,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+   } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
+   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+-  if (type === 'NPC_ACTION') {
++  if (type === 'NPC_ACTION' || type === 'ANSWER_REFUSAL') {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+-    return executeNpcInteractionCommand(session, raw as Record<string, unknown>);
++    return type === 'ANSWER_REFUSAL' ? answerRefusal(session, raw as Record<string, unknown>)
++      : executeNpcInteractionCommand(session, raw as Record<string, unknown>);
+   }
+   if (ITEM_COMMAND_TYPES.includes(type as ItemCommandType)) {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+@@ -63,6 +64,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+   if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+ 
+   if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
++  if (type === 'REPLACE' && session.player.actions.pending &&
++      hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&
++      session.npcs.some(npc => npc.character.id === session.player.actions.pending!.npcId && npc.postTileId !== null && npc.postTileId === raw.tileId))
++    return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+   if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
+     return fail('CARD_PENDING', session.city.society?.pendingCard ? 'Answer the crisis first.' : 'Answer the robbery first.');
+   }
+@@ -77,7 +82,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+       : undefined;
+     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
+-      ? executeWorldNpcCommand(world, raw)
++      ? executeWorldNpcCommand(world, raw, session.player.actions.pending?.npcId)
+       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
+         levySatisfactionCost(opening.player.purse.levyPercent,
+           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
+diff --git a/packages/simulation/src/character-life-observation.ts b/packages/simulation/src/character-life-observation.ts
+index 4e9a045e..278d54e3 100644
+--- a/packages/simulation/src/character-life-observation.ts
++++ b/packages/simulation/src/character-life-observation.ts
+@@ -121,6 +121,7 @@ export function observeCharacterLife(session: CharacterLifeSessionState, lastRep
+         ...(acquisitionEnabled(city, 'auction-house') || acquisitionEnabled(city, 'slave-market') ? ['BID_NPC', 'WITHDRAW_BID'] as const : []),
+         ...(acquisitionEnabled(city, 'slave-market') && session.npcs.length ? ['SELL_NPC'] as const : []),
+         ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), ...(session.npcs.length ? ['NPC_ACTION'] as const : []),
++        ...(session.player.actions.pending ? ['ANSWER_REFUSAL'] as const : []),
+         ...(session.npcs.some(npc => npc.household.notice !== null) ? ['ANSWER_NOTICE'] as const : [])],
+     disabledReasons,
+     settlement: { stocks: numbers(settlement.inventory, WEEKLY_RESOURCE_KEYS),
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index 233b1797..14aee252 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -1,10 +1,11 @@
+ import {
+-  roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
++  actionPointsLeft, interactionDelta, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
+ import { trialSafe } from './tile-trial-week.js';
++import { completeConsentAction, isInteractionPart } from './npc-interaction-command.js';
+ 
+ const rules = P7B_TRIAL.household;
+ const [statMin, statMax] = P7B_TRIAL.statRange;
+@@ -100,14 +101,39 @@ export function settleDepartingEquipment(session: CharacterLifeSessionState, ids
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ 
+ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
+-  if (!hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision']) || typeof raw.npcId !== 'string' ||
++  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]) || typeof raw.npcId !== 'string' ||
+       typeof raw.choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
+   if (session.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
+   const index = session.npcs.findIndex(npc => npc.character.id === raw.npcId);
+   const notice = session.npcs[index]?.household.notice;
+   if (!notice) return fail('NOTICE_MISSING', 'That NPC has no pending notice.');
+-  if (notice === 'request') return fail('WRONG_NOTICE', 'Request notices are not available yet.');
++  if (session.player.actions.pending && (session.player.actions.pending.npcId === raw.npcId || (notice === 'request' && raw.choice === 'accept')))
++    return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
++  if (notice === 'request') {
++    if (raw.choice !== 'accept' && raw.choice !== 'decline') return fail('WRONG_NOTICE', 'Choose Accept or Decline for this request.');
++    if (raw.choice === 'accept') {
++      if (session.npcs[index].interaction.consentLocked) return fail('NPC_LOCKED', 'She refuses you until the week ends');
++      if (actionPointsLeft(session) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
++      if (!isInteractionPart(raw.part)) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
++    } else if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
++    try {
++      const next = structuredClone(session), npc = next.npcs[index];
++      if (raw.choice === 'accept') {
++        const seq = next.player.actions.entries.length;
++        completeConsentAction(next, npc, 'intimacy', raw.part as Parameters<typeof completeConsentAction>[3], seq);
++        next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
++      } else {
++        const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
++        npc.character.relationshipToPlayer.affection = clampStat(Math.trunc(npc.character.relationshipToPlayer.affection + delta));
++      }
++      npc.household.notice = null;
++      next.city.revision = trialSafe(next.city.revision + 1);
++      if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
++    } catch { /* keep the original session */ }
++    return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++  }
++  if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+   const allowed = notice === 'renewal' ? ['renew', 'release'] : ['accept', 'decline'];
+   if (!allowed.includes(raw.choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
+   if (raw.choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',
+diff --git a/packages/simulation/src/item-command.ts b/packages/simulation/src/item-command.ts
+index 048f387a..129ff541 100644
+--- a/packages/simulation/src/item-command.ts
++++ b/packages/simulation/src/item-command.ts
+@@ -26,6 +26,8 @@ export function executeItemCommand(session:CharacterLifeSessionState,raw:unknown
+   if(type==='USE_CONSUMABLE'&&Object.hasOwn(raw,'characterId'))return fail('FORBIDDEN');
+   const optionalItem=type==='PLACE_CRAFT_ORDER'&&Object.hasOwn(raw,'itemId')?['itemId']:[];
+   if(!hasWeeklyKeys(raw,['type','expectedRevision',...fields[type],...optionalItem]))return fail('FORBIDDEN');
++  if((type==='EQUIP_ITEM'||type==='UNEQUIP_ITEM')&&session.player.actions.pending&&session.player.actions.pending.npcId===raw.characterId)
++    return fail('REFUSAL_OPEN','Answer the pending refusal first.');
+   const next=structuredClone(session),s=next.city.society!.items;
+   const purse=next.player.purse;
+   const stock=next.city.world.settlements[next.city.world.activeSettlementId!].inventory;
+diff --git a/packages/simulation/src/mansion-command.ts b/packages/simulation/src/mansion-command.ts
+index ac81f403..6260f1fe 100644
+--- a/packages/simulation/src/mansion-command.ts
++++ b/packages/simulation/src/mansion-command.ts
+@@ -44,6 +44,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
+       if (typeof npcId !== 'string' || (skill !== null && !isSkillKey(skill))) return fail('INVALID_COMMAND', 'Choose a known trainee and skill.');
+       const npc = npcId === 'player' ? null : next.npcs.find(row => row.character.id === npcId);
+       if (npc === undefined) return fail('UNKNOWN_NPC', 'Select a known NPC.');
++      if (npc && next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+       const joining = npc === null && skill !== null && next.player.needs.trainingSkill === null;
+       if (joining && next.player.actions.pending) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+       if (joining && actionPointsLeft(next) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
+@@ -79,8 +80,12 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
+         return fail('INVALID_COMMAND', 'Choose a Mansion staff role.');
+       const npc = next.npcs.find(row => row.character.id === npcId);
+       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
++      if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+       const refusal = mansionRoleRefusal(city, next.npcs, npc, role);
+       if (refusal) return fail(refusal === 'CONCUBINE_SOURCE' ? 'INVALID_COMMAND' : refusal, MANSION_ROLE_REFUSALS[refusal]);
++      const pendingNpc = next.npcs.find(row => row.character.id === next.player.actions.pending?.npcId);
++      if (pendingNpc && pendingNpc.household.role !== mansionResidentRole(pendingNpc.household))
++        return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+       // A v15 checkpoint can carry an expired role until the next household action.
+       for (const { household } of next.npcs) household.role = mansionResidentRole(household);
+       npc.household.role = role;
+@@ -93,6 +98,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
+       const npc = next.npcs.find(row => row.character.id === raw.npcId);
+       if (typeof raw.roomId !== 'string' || typeof raw.npcId !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and Mansion room.');
+       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
++      if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+       if (npc.household.home !== MANSION_TILE_ID) return fail('NOT_A_HOME', 'Choose a Mansion resident.');
+       const failure = moveNpcToMansionRoom(next, npc, raw.roomId);
+       if (failure) return { success: false, error: failure };
+diff --git a/packages/simulation/src/npc-acquisition.ts b/packages/simulation/src/npc-acquisition.ts
+index bfca5caf..3d16e6c1 100644
+--- a/packages/simulation/src/npc-acquisition.ts
++++ b/packages/simulation/src/npc-acquisition.ts
+@@ -121,6 +121,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
+       const index = next.npcs.findIndex(npc => npc.character.id === raw.npcId);
+       const npc = next.npcs[index];
+       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
++      if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+       if (type === 'SELL_NPC') {
+         if (!acquisitionEnabled(city, 'slave-market')) return refusal('NO_BUILDING');
+         if (npc.household.status !== 'slave') return refusal('NOT_A_SLAVE');
+diff --git a/packages/simulation/src/npc-interaction-week.ts b/packages/simulation/src/npc-interaction-week.ts
+index 6304cf5b..dcd99f3e 100644
+--- a/packages/simulation/src/npc-interaction-week.ts
++++ b/packages/simulation/src/npc-interaction-week.ts
+@@ -7,11 +7,17 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: {
+   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
+ } {
+   const actions: InteractionReport['actions'] = [];
+-  const recovered: string[] = [];
++  const recovered: string[] = [], requests: string[] = [];
++  const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
++  const attention = new Map<string, number>();
++  for (const { npcId, action, outcome } of session.player.actions.entries) {
++    if (npcId !== null && (outcome === 'done' || outcome === 'forced') && ['talk', 'gift', 'date', 'intimacy', 'praise', 'request'].includes(action))
++      attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
++  }
+   for (const { npcId, action, outcome } of session.player.actions.entries) {
+     if (npcId !== null && action !== 'training') actions.push({ npcId, action, outcome });
+   }
+-  for (const npc of [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0)) {
++  for (const npc of ordered) {
+     if (!npc.interaction.orderedRest) continue;
+     const delta = interactionDelta(npc, NPC_INTERACTION.actions.orderRest.stress, [['lazy', NPC_INTERACTION.traits.lazy.restMultiplier]]);
+     npc.life.stress = Math.min(100, Math.max(0, Math.trunc(npc.life.stress + delta)));
+@@ -22,9 +28,25 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: {
+     }
+     npc.interaction.orderedRest = false;
+   }
++  const attentionTotal = [...attention.values()].reduce((sum, count) => sum + count, 0);
++  for (const npc of ordered) {
++    if (npc.character.relationshipToPlayer.affection < NPC_INTERACTION.jealousy.affectionMin) continue;
++    const own = attention.get(npc.character.id) ?? 0, others = attentionTotal - own;
++    const base = Math.min(NPC_INTERACTION.jealousy.weeklyCap, NPC_INTERACTION.jealousy.perAction * others);
++    const delta = others > 0 ? interactionDelta(npc, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]])
++      : -NPC_INTERACTION.jealousy.decay;
++    npc.character.emotions.jealousy = Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
++  }
++  const eligible = ordered.filter(npc => npc.household.notice === null && npc.life.arousal >= NPC_INTERACTION.requests.arousalMin &&
++    npc.character.relationshipToPlayer.affection >= NPC_INTERACTION.requests.affectionMin);
++  eligible.sort((a, b) => b.life.arousal - a.life.arousal || (a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0));
++  for (const npc of eligible.slice(0, NPC_INTERACTION.requests.perWeek)) {
++    npc.household.notice = 'request';
++    requests.push(npc.character.id);
++  }
+   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
+-  if (!actions.length) return { session, report: undefined, recovered };
+-  const report: InteractionReport = { actions, requests: [], expired: [] };
++  if (!actions.length && !requests.length) return { session, report: undefined, recovered };
++  const report: InteractionReport = { actions, requests, expired: [] };
+   for (const row of actions) Object.freeze(row);
+   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired); Object.freeze(report);
+   return { session, report, recovered };
+diff --git a/packages/simulation/src/world-npc.ts b/packages/simulation/src/world-npc.ts
+index 179c1bad..9d6f0d46 100644
+--- a/packages/simulation/src/world-npc.ts
++++ b/packages/simulation/src/world-npc.ts
+@@ -4,12 +4,12 @@ import { moveNpcToMansionRoom, type RoomMoveErrorCode } from './mansion-command.
+ import type { MansionWeekCharge } from './mansion-week.js';
+ import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+ 
+-export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | RoomMoveErrorCode;
++export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | "REFUSAL_OPEN" | RoomMoveErrorCode;
+ export type WorldNpcResult = { success: true; next: NpcWorldSessionState } | { success: false; error: { code: WorldNpcErrorCode; message: string } };
+ export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; report?: Readonly<TileTrialReport> } | { success: false; error: { code: string; message: string } };
+ 
+ // Assignment uses the NPC's home and post eligibility. Character stats and traits remain outside the assignment check.
+-export function executeWorldNpcCommand(session: unknown, raw: unknown): WorldNpcResult {
++export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string): WorldNpcResult {
+   const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
+   try {
+     if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+@@ -31,6 +31,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown): WorldNpc
+     const next = structuredClone(session) as NpcWorldSessionState;
+     const npc = next.npcs.find(n => n.character.id === c.npcId);
+     if (!npc) return fail("UNKNOWN_NPC", "Select a known NPC.");
++    if (npc.character.id === pendingNpcId) return fail("REFUSAL_OPEN", "Answer the pending refusal first.");
+     if (c.type === "MOVE_NPC_HOME") {
+       const home = c.homeTileId!, capacity = homeBeds(next.city, home);
+       if (!capacity) return fail("NOT_A_HOME", "Select the Mansion or a Retainers' Hall.");
+
+STDERR:
+warning: in the working copy of 'packages/core/src/interaction/rules.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-interaction-week.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-09T01:42:31.215Z
+
+Phase completed: green-review-1
+UTC end: 2026-12-09T01:42:31.216Z

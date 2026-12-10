@@ -1,0 +1,36 @@
+HEAD: 0db894d508b38342282880ccd1ef43f26ca2de0f
+Tree: 1d0ae135576903feb564aa13066d9900846cf415
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: c26-acquisition
+UTC start: 2026-12-09T23:05:03.516Z
+
+UTC start: 2026-12-09T23:05:03.519Z
+Command: npx playwright test tests/e2e/acquisition.spec.ts
+STDOUT:
+
+Running 6 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\acquisition.spec.ts:26:3 › acquisition panels, keyboard bids and real report rows at 1280px (18.4s)
+  ok 2 [chromium] › tests\e2e\acquisition.spec.ts:26:3 › acquisition panels, keyboard bids and real report rows at 1600px (15.6s)
+  ok 3 [chromium] › tests\e2e\acquisition.spec.ts:100:1 › sells a market slave and releases a servant from the roster with exact weekly rows (10.1s)
+Largest acquisition checkpoint {"saveBytes":310400,"emptyWeekBytes":308380,"acquisitionDeltaBytes":2020,"indexedDbRowJsonBytes":326061,"rowCount":104,"npcCount":100,"stock":12,"lots":2,"actionsPerLot":[4,4],"departures":14,"recentEntriesPerNpc":20}
+  ok 4 [chromium] › tests\e2e\acquisition.spec.ts:133:1 › round-trips the largest representative 100-NPC market checkpoint through IndexedDB and JSON (4.0s)
+  ok 5 [chromium] › tests\e2e\acquisition.spec.ts:205:3 › acquisition tabs fit 320px and selecting an ordinary tile restores management focus (2.4s)
+  ok 6 [chromium] › tests\e2e\acquisition.spec.ts:205:3 › acquisition tabs fit 375px and selecting an ordinary tile restores management focus (2.5s)
+
+  6 passed (1.1m)
+
+STDERR:
+[WebServer] (node:6584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24760) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:18344) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-09T23:06:13.077Z
+
+Phase completed: c26-acquisition
+UTC end: 2026-12-09T23:06:13.083Z

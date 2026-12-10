@@ -1,0 +1,20 @@
+fix(simulation): guard acquisitions against a pending refusal
+
+Owner Tân, 2026-12-10, verbatim:
+"Builder sửa cả 2 P1 + 3 P2 (Recommended)"
+
+Reject matching Guild purchases and winning auction admissions with
+REFUSAL_OPEN without publishing any state change. Keep unrelated purchases
+and non-winning bids available. Restore the stock-integrity test UTF-8 BOM.
+Limit equipment refusal guards to actual roster NPCs, so an orphan pending
+id named player cannot block Player equipment. After an asynchronous panel
+load, retain focus only while the original focus intent remains current,
+including the load-failure fallback.
+
+Add real-codec acquisition regressions and the missing C020/C030/C031,
+W015 and W019 assertions, preserving every existing assertion. RED observed
+only the three predicted failures; GREEN changed-unit 98/98, acquisition
+6/6, first-download 4/4 at 198166 B gzip, full unit 3843/3843 and typecheck
+pass through the shared runner. No timeout or threshold change.
+
+Co-Authored-By: Codex <noreply@openai.com>

@@ -1,0 +1,27 @@
+**The routing fix passed all 173 targeted tests. Work is now on HOLD at the full unit suite because of an unlisted stale expectation.**
+
+**Model / effort:** `gpt-6.1-sol / xhigh`
+
+The normal route again calls `executeWorldNpcCommand(world, raw)` with two arguments; it passes the third argument only while a refusal is pending. No test file changed during this release.
+
+| Runner phase | Child exit | Runner exit | Result |
+| --- | ---: | ---: | --- |
+| `run:green-clc-2` | 0 | 0 | **35/35 passed** |
+| `run:green-life-1` | 0 | 0 | **43/43 passed** |
+| `run:green-consent-3` | 0 | 0 | **43/43 passed** |
+| `run:green-week-3` | 0 | 0 | **33/33 passed** |
+| `run:green-simple-2` | 0 | 0 | **19/19 passed** |
+| `run:unit-all` | 1 | 1 | **3,840 passed, 1 failed** across **187 files**; 138.40 s |
+
+The full-suite failure is **“projects detached stock flow without assigning manager buffs”** at [society-stock-integrity.test.ts:134](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/society-stock-integrity.test.ts:134). Its complete NPC oracle retains `weeksNeglected: 0`; the reported diff shows C2’s required increment to `1` on all three NPCs.
+
+Step 0 missed this expectation, and the file is **outside the approved 16-path allowlist**. I left it unchanged. The report provides the precise proposed oracle addition while preserving the full-NPC equality assertion.
+
+- **C2.1 commit / HEAD:** `ad4ca99e120bd21023126a7d6092110439fe02f7`
+- **HEAD tree:** `04a33b7a585fff021964e32c7710c38bb26382ce`
+- **C2.2 commit:** not created; its implementation and routing fix remain uncommitted.
+- Typecheck, final status and final log were not run after the runner created `HOLD.txt`.
+- All five accepted test hashes still match. No timeout, assertion, runner or config change occurred.
+- No push, PR or merge.
+
+The report includes the owner quote, routing diff, all results, hashes and the required inventory/allowlist correction: [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md).

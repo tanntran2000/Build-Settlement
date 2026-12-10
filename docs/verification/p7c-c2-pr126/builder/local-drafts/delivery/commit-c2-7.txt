@@ -1,0 +1,18 @@
+fix(ui): keep focus where the player moved it during panel load
+
+Owner Tân, 2026-12-10, verbatim:
+"Builder sửa 2 dòng + 1 test (Recommended)"
+
+Remove the document.body exception from both AcquisitionPanel load
+continuations. Move focus only while it remains on the captured element.
+No detached-element exception was needed: all six existing acquisition
+cases stay green and the new regression proves the original Guild button
+remains connected after the player clicks non-focusable page text.
+
+Add one delayed-chunk e2e test covering both resolve and abort. RED at
+0fd54ab fails exactly on the stale Guild focus assertion. GREEN acquisition
+7/7 (both outcomes), first-download 4/4 at 198141 B gzip, typecheck and
+3843/3843 unit tests pass through the shared runner. Existing assertions
+and timeouts are unchanged.
+
+Co-Authored-By: Codex <noreply@openai.com>

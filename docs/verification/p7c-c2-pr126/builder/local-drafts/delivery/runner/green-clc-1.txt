@@ -1,0 +1,73 @@
+HEAD: ad4ca99e120bd21023126a7d6092110439fe02f7
+Tree: 04a33b7a585fff021964e32c7710c38bb26382ce
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: green-clc-1
+UTC start: 2026-12-09T03:50:42.607Z
+
+UTC start: 2026-12-09T03:50:42.612Z
+Command: npx vitest run packages/simulation/src/__tests__/character-life-command.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts (35 tests | 1 failed) 6070ms
+     × 'ASSIGN_NPC' detaches nested mutable session data 118ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  10:50:48
+   Duration  8.54s (transform 1.55s, setup 0ms, import 1.99s, tests 6.07s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > success detaches all five parts > 'ASSIGN_NPC' detaches nested mutable session data
+AssertionError: expected "executeWorldNpcCommand" to be called once with arguments: [ { city: { …(7) }, …(2) }, …(1) ]
+
+Received:
+
+  1st executeWorldNpcCommand call:
+
+@@ -1972,6 +1972,7 @@
+      "expectedRevision": 0,
+      "npcId": "npc_w1_guild_0",
+      "tileId": "field-1",
+      "type": "ASSIGN_NPC",
+    },
++   undefined,
+  ]
+
+
+Number of calls: 1
+
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts:325:51
+    323|     const raw = freeze({ expectedRevision: s.city.revision, ...action …
+    324|     const r = success(executeCharacterLifeCommand(s, raw));
+    325|     if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExac…
+       |                                                   ^
+    326|     else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, o…
+    327|     expect(spy.mock.calls[0][1]).toBe(raw);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-09T03:50:56.789Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/simulation/src/__tests__/character-life-command.test.ts
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-09T03:50:56.801Z

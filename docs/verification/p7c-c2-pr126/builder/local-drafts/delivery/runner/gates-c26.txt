@@ -1,0 +1,1486 @@
+HEAD: 0fd54aba6f2207f05886a711e9b6ee0d8b056c22
+Tree: 3e519cd27cebcc2de6562502f25a1744274208be
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: gates-c26
+UTC start: 2026-12-09T23:16:18.339Z
+PASS: At tested HEAD 0fd54aba6f2207f05886a711e9b6ee0d8b056c22
+PASS: Worktree clean
+
+UTC start: 2026-12-09T23:16:18.575Z
+Command: git diff --check origin/main...HEAD
+STDOUT:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T23:16:18.686Z
+
+UTC start: 2026-12-09T23:16:18.686Z
+Command: npm run lint
+STDOUT:
+
+> build-settlement@0.1.0 lint
+> eslint . --max-warnings=0
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T23:16:40.524Z
+
+UTC start: 2026-12-09T23:16:40.531Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T23:17:25.798Z
+
+UTC start: 2026-12-09T23:17:25.798Z
+Command: npm run check:architecture
+STDOUT:
+
+> build-settlement@0.1.0 check:architecture
+> node tools/check-architecture.mjs
+
+{
+  "status": "PASS",
+  "files": [
+    "packages/content/src/city-design.ts",
+    "packages/content/src/index.ts",
+    "packages/core/src/character/catalog.ts",
+    "packages/core/src/character/describe.ts",
+    "packages/core/src/character/purse.ts",
+    "packages/core/src/character/session.ts",
+    "packages/core/src/character/types.ts",
+    "packages/core/src/character/validate.ts",
+    "packages/core/src/data/validate.ts",
+    "packages/core/src/domain/canonical-state.ts",
+    "packages/core/src/domain/character.ts",
+    "packages/core/src/domain/gamestate.ts",
+    "packages/core/src/domain/memory.ts",
+    "packages/core/src/domain/population.ts",
+    "packages/core/src/domain/relationship.ts",
+    "packages/core/src/index.ts",
+    "packages/core/src/interaction/catalog.ts",
+    "packages/core/src/interaction/invariants.ts",
+    "packages/core/src/interaction/rules.ts",
+    "packages/core/src/interaction/types.ts",
+    "packages/core/src/mansion/catalog.ts",
+    "packages/core/src/mansion/effects.ts",
+    "packages/core/src/mansion/furniture.ts",
+    "packages/core/src/mansion/invariants.ts",
+    "packages/core/src/mansion/needs.ts",
+    "packages/core/src/mansion/rules.ts",
+    "packages/core/src/mansion/types.ts",
+    "packages/core/src/medal/index.ts",
+    "packages/core/src/medal/loadout.ts",
+    "packages/core/src/medal/projection.ts",
+    "packages/core/src/medal/types.ts",
+    "packages/core/src/medal/validation.ts",
+    "packages/core/src/social/calculator.ts",
+    "packages/core/src/social/profile.ts",
+    "packages/core/src/social/types.ts",
+    "packages/core/src/social/workforce.ts",
+    "packages/core/src/status/effects.ts",
+    "packages/core/src/status/types.ts",
+    "packages/core/src/trial/acquisition-replay.ts",
+    "packages/core/src/trial/acquisition.ts",
+    "packages/core/src/trial/catalog.ts",
+    "packages/core/src/trial/crime.ts",
+    "packages/core/src/trial/crisis.ts",
+    "packages/core/src/trial/difficulty.ts",
+    "packages/core/src/trial/event-card.ts",
+    "packages/core/src/trial/goods-stock.ts",
+    "packages/core/src/trial/items.ts",
+    "packages/core/src/trial/law.ts",
+    "packages/core/src/trial/order.ts",
+    "packages/core/src/trial/outside.ts",
+    "packages/core/src/trial/recipes.ts",
+    "packages/core/src/trial/society-map.ts",
+    "packages/core/src/trial/society.ts",
+    "packages/core/src/trial/state.ts",
+    "packages/core/src/trial/types.ts",
+    "packages/core/src/weekly.ts",
+    "packages/core/src/world/arrays.ts",
+    "packages/core/src/world/generate.ts",
+    "packages/core/src/world/npc-content.ts",
+    "packages/core/src/world/npc-generator.ts",
+    "packages/core/src/world/npc-household.ts",
+    "packages/core/src/world/npc-life.ts",
+    "packages/core/src/world/npc-price.ts",
+    "packages/core/src/world/npc.ts",
+    "packages/core/src/world/random.ts",
+    "packages/core/src/world/scenario.ts",
+    "packages/core/src/world/session.ts",
+    "packages/core/src/world/types.ts",
+    "packages/persistence/src/character-life-save.ts",
+    "packages/persistence/src/game-store.ts",
+    "packages/persistence/src/index.ts",
+    "packages/persistence/src/memory-store.ts",
+    "packages/persistence/src/session-records.ts",
+    "packages/persistence/src/tile-trial-save.ts",
+    "packages/persistence/src/upgrade-v14.ts",
+    "packages/persistence/src/upgrade-v15.ts",
+    "packages/persistence/src/world-session-save.ts",
+    "packages/simulation/src/character-life-command.ts",
+    "packages/simulation/src/character-life-observation.ts",
+    "packages/simulation/src/craft-week.ts",
+    "packages/simulation/src/crime-week.ts",
+    "packages/simulation/src/crisis-week.ts",
+    "packages/simulation/src/household-week.ts",
+    "packages/simulation/src/index.ts",
+    "packages/simulation/src/item-command.ts",
+    "packages/simulation/src/law-week.ts",
+    "packages/simulation/src/mansion-command.ts",
+    "packages/simulation/src/mansion-week.ts",
+    "packages/simulation/src/npc-acquisition.ts",
+    "packages/simulation/src/npc-auction.ts",
+    "packages/simulation/src/npc-interaction-command.ts",
+    "packages/simulation/src/npc-interaction-week.ts",
+    "packages/simulation/src/npc-life-week.ts",
+    "packages/simulation/src/order-week.ts",
+    "packages/simulation/src/outside-week.ts",
+    "packages/simulation/src/purse-command.ts",
+    "packages/simulation/src/purse-week.ts",
+    "packages/simulation/src/society-facilities.ts",
+    "packages/simulation/src/society-week.ts",
+    "packages/simulation/src/tile-trial-apply.ts",
+    "packages/simulation/src/tile-trial-immigration.ts",
+    "packages/simulation/src/tile-trial-week.ts",
+    "packages/simulation/src/tile-trial.ts",
+    "packages/simulation/src/weekly.ts",
+    "packages/simulation/src/workshop-operation.ts",
+    "packages/simulation/src/world-npc-apply.ts",
+    "packages/simulation/src/world-npc.ts",
+    "packages/ui/src/AcquisitionPanel.svelte",
+    "packages/ui/src/CharacterCreation.svelte",
+    "packages/ui/src/CharacterLifeApp.svelte",
+    "packages/ui/src/CharacterLifeCharacters.svelte",
+    "packages/ui/src/CharacterLifeCity.svelte",
+    "packages/ui/src/CharacterLifeShell.svelte",
+    "packages/ui/src/CharacterProfile.svelte",
+    "packages/ui/src/CityFallen.svelte",
+    "packages/ui/src/CouncilPanel.svelte",
+    "packages/ui/src/CrisisCard.svelte",
+    "packages/ui/src/DataInspector.svelte",
+    "packages/ui/src/EquipmentView.svelte",
+    "packages/ui/src/ErrorLog.svelte",
+    "packages/ui/src/FurnishPanel.svelte",
+    "packages/ui/src/HomeRobberyCard.svelte",
+    "packages/ui/src/HouseholdNotice.svelte",
+    "packages/ui/src/InsideCity.svelte",
+    "packages/ui/src/ItemCard.svelte",
+    "packages/ui/src/LazyPanel.svelte",
+    "packages/ui/src/LibraryPanel.svelte",
+    "packages/ui/src/MansionPanel.svelte",
+    "packages/ui/src/MarketPanel.svelte",
+    "packages/ui/src/NeedsPanel.svelte",
+    "packages/ui/src/NpcSheet.svelte",
+    "packages/ui/src/OptionsDialog.svelte",
+    "packages/ui/src/OutsideCity.svelte",
+    "packages/ui/src/PotionPanel.svelte",
+    "packages/ui/src/PursePanel.svelte",
+    "packages/ui/src/ReportLetter.svelte",
+    "packages/ui/src/RolePicker.svelte",
+    "packages/ui/src/SocietyPopulation.svelte",
+    "packages/ui/src/SocietyReport.svelte",
+    "packages/ui/src/SoloWeekReport.svelte",
+    "packages/ui/src/TileManagement.svelte",
+    "packages/ui/src/TitleScreen.svelte",
+    "packages/ui/src/WorkshopPanel.svelte",
+    "packages/ui/src/acquisition-view.ts",
+    "packages/ui/src/build-env.d.ts",
+    "packages/ui/src/character-life-navigation.ts",
+    "packages/ui/src/character-life-session.ts",
+    "packages/ui/src/clearing-workers.ts",
+    "packages/ui/src/data-inspector.ts",
+    "packages/ui/src/error-log.ts",
+    "packages/ui/src/indexeddb-store.ts",
+    "packages/ui/src/items-view.ts",
+    "packages/ui/src/lazy-panel.ts",
+    "packages/ui/src/life-calendar.ts",
+    "packages/ui/src/main.ts",
+    "packages/ui/src/mansion-projection.ts",
+    "packages/ui/src/mansion-view.ts",
+    "packages/ui/src/milli-format.ts",
+    "packages/ui/src/npc-sheet-view.ts",
+    "packages/ui/src/options.ts",
+    "packages/ui/src/platform.ts",
+    "packages/ui/src/purse-view.ts",
+    "packages/ui/src/report-letters.ts",
+    "packages/ui/src/society-view.ts",
+    "packages/ui/src/version.ts",
+    "packages/ui/src/world-npc-session.ts",
+    "packages/ui/src/world-session.ts"
+  ],
+  "counts": {
+    "core": 66,
+    "content": 2,
+    "simulation": 30,
+    "persistence": 9,
+    "ui": 60
+  },
+  "edges": [
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/character-life-save.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 1,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 7,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 8,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/upgrade-v14.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/upgrade-v15.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "persistence",
+      "to": "core",
+      "file": "packages/persistence/src/world-session-save.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/character-life-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/character-life-observation.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/craft-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/crime-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/crisis-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/household-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/item-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/law-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/mansion-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/mansion-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-acquisition.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-auction.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-interaction-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-interaction-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/npc-life-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/order-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/outside-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/purse-command.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/purse-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/society-facilities.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/society-week.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-immigration.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-week.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-week.ts",
+      "line": 9,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial-week.ts",
+      "line": 15,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/tile-trial.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/workshop-operation.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/world-npc-apply.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "simulation",
+      "to": "core",
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/AcquisitionPanel.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/AcquisitionPanel.svelte",
+      "line": 4,
+      "column": 3,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterCreation.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeApp.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/CharacterLifeApp.svelte",
+      "line": 4,
+      "column": 3,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "line": 7,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/CharacterLifeCharacters.svelte",
+      "line": 9,
+      "column": 3,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeCity.svelte",
+      "line": 5,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeCity.svelte",
+      "line": 18,
+      "column": 23,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "line": 4,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "line": 24,
+      "column": 46,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterLifeShell.svelte",
+      "line": 74,
+      "column": 55,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CharacterProfile.svelte",
+      "line": 6,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CouncilPanel.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/CrisisCard.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/DataInspector.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/EquipmentView.svelte",
+      "line": 3,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/EquipmentView.svelte",
+      "line": 4,
+      "column": 2,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/FurnishPanel.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/HomeRobberyCard.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/HouseholdNotice.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/InsideCity.svelte",
+      "line": 5,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/ItemCard.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/LibraryPanel.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/MansionPanel.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/MarketPanel.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/NeedsPanel.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/NpcSheet.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/OutsideCity.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/PotionPanel.svelte",
+      "line": 4,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/PursePanel.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/RolePicker.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/SocietyPopulation.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "content",
+      "file": "packages/ui/src/SocietyPopulation.svelte",
+      "line": 3,
+      "column": 2,
+      "specifier": "@haven/content"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/SocietyReport.svelte",
+      "line": 2,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/SocietyReport.svelte",
+      "line": 3,
+      "column": 2,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/SoloWeekReport.svelte",
+      "line": 2,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "line": 14,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "line": 15,
+      "column": 3,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/TileManagement.svelte",
+      "line": 16,
+      "column": 3,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/WorkshopPanel.svelte",
+      "line": 3,
+      "column": 3,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/acquisition-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/acquisition-view.ts",
+      "line": 6,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/character-life-session.ts",
+      "line": 1,
+      "column": 2,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/character-life-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/character-life-session.ts",
+      "line": 127,
+      "column": 78,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/data-inspector.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/data-inspector.ts",
+      "line": 6,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/indexeddb-store.ts",
+      "line": 1,
+      "column": 2,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "../../simulation/src/household-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 4,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/items-view.ts",
+      "line": 5,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "../../simulation/src/household-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "../../simulation/src/tile-trial-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/mansion-projection.ts",
+      "line": 4,
+      "column": 1,
+      "specifier": "../../simulation/src/mansion-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/mansion-view.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/mansion-view.ts",
+      "line": 8,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/npc-sheet-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/purse-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/report-letters.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/report-letters.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/report-letters.ts",
+      "line": 266,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 85,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 86,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 87,
+      "column": 1,
+      "specifier": "../../simulation/src/household-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 88,
+      "column": 1,
+      "specifier": "../../simulation/src/tile-trial-week.js"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 148,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 150,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 205,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 228,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/society-view.ts",
+      "line": 254,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/world-npc-session.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/world-npc-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "core",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 1,
+      "column": 1,
+      "specifier": "@haven/core"
+    },
+    {
+      "from": "ui",
+      "to": "persistence",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 2,
+      "column": 1,
+      "specifier": "@haven/persistence"
+    },
+    {
+      "from": "ui",
+      "to": "simulation",
+      "file": "packages/ui/src/world-session.ts",
+      "line": 3,
+      "column": 1,
+      "specifier": "@haven/simulation"
+    }
+  ],
+  "violations": [],
+  "cycles": [],
+  "errors": []
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T23:17:35.902Z
+
+UTC start: 2026-12-09T23:17:35.903Z
+Command: npm run test:architecture
+STDOUT:
+
+> build-settlement@0.1.0 test:architecture
+> node --test tools/architecture.test.mjs
+
+✔ static multiline: simulation -> core is PASS (72.5394ms)
+✔ static multiline: content -> core is VIOLATION (47.6722ms)
+✔ side effect: simulation -> core is PASS (40.1213ms)
+✔ side effect: content -> core is VIOLATION (39.8603ms)
+✔ default import: simulation -> core is PASS (45.6831ms)
+✔ default import: content -> core is VIOLATION (39.3238ms)
+✔ namespace import: simulation -> core is PASS (38.9465ms)
+✔ namespace import: content -> core is VIOLATION (38.8592ms)
+✔ type import: simulation -> core is PASS (39.442ms)
+✔ type import: content -> core is VIOLATION (39.9199ms)
+✔ inline type import: simulation -> core is PASS (40.0013ms)
+✔ inline type import: content -> core is VIOLATION (39.372ms)
+✔ named re-export: simulation -> core is PASS (40.7504ms)
+✔ named re-export: content -> core is VIOLATION (39.4021ms)
+✔ star re-export: simulation -> core is PASS (38.2169ms)
+✔ star re-export: content -> core is VIOLATION (38.9066ms)
+✔ namespace re-export: simulation -> core is PASS (40.5789ms)
+✔ namespace re-export: content -> core is VIOLATION (38.7773ms)
+✔ type re-export: simulation -> core is PASS (39.1301ms)
+✔ type re-export: content -> core is VIOLATION (39.5774ms)
+✔ type star re-export: simulation -> core is PASS (39.7733ms)
+✔ type star re-export: content -> core is VIOLATION (37.7557ms)
+✔ dynamic import: simulation -> core is PASS (49.0073ms)
+✔ dynamic import: content -> core is VIOLATION (51.2417ms)
+✔ template dynamic import: simulation -> core is PASS (47.5535ms)
+✔ template dynamic import: content -> core is VIOLATION (41.9735ms)
+✔ import type expression: simulation -> core is PASS (42.2778ms)
+✔ import type expression: content -> core is VIOLATION (41.6628ms)
+✔ typeof import expression: simulation -> core is PASS (41.448ms)
+✔ typeof import expression: content -> core is VIOLATION (42.0102ms)
+✔ import equals require: simulation -> core is PASS (43.0073ms)
+✔ import equals require: content -> core is VIOLATION (40.6651ms)
+✔ literal require: simulation -> core is PASS (43.108ms)
+✔ literal require: content -> core is VIOLATION (45.0729ms)
+✔ template require: simulation -> core is PASS (47.7651ms)
+✔ template require: content -> core is VIOLATION (46.8188ms)
+✔ file URL: static multiline retains simulation -> core PASS (73.6921ms)
+✔ file URL: static multiline retains content -> core VIOLATION (70.0041ms)
+✔ file URL: side effect retains simulation -> core PASS (73.3205ms)
+✔ file URL: side effect retains content -> core VIOLATION (69.3646ms)
+✔ file URL: default import retains simulation -> core PASS (69.8782ms)
+✔ file URL: default import retains content -> core VIOLATION (68.9744ms)
+✔ file URL: namespace import retains simulation -> core PASS (64.5904ms)
+✔ file URL: namespace import retains content -> core VIOLATION (72.3535ms)
+✔ file URL: type import retains simulation -> core PASS (68.0948ms)
+✔ file URL: type import retains content -> core VIOLATION (63.7208ms)
+✔ file URL: inline type import retains simulation -> core PASS (62.4186ms)
+✔ file URL: inline type import retains content -> core VIOLATION (64.4749ms)
+✔ file URL: named re-export retains simulation -> core PASS (62.4296ms)
+✔ file URL: named re-export retains content -> core VIOLATION (61.411ms)
+✔ file URL: star re-export retains simulation -> core PASS (61.6059ms)
+✔ file URL: star re-export retains content -> core VIOLATION (63.5965ms)
+✔ file URL: namespace re-export retains simulation -> core PASS (60.763ms)
+✔ file URL: namespace re-export retains content -> core VIOLATION (57.9725ms)
+✔ file URL: type re-export retains simulation -> core PASS (62.2572ms)
+✔ file URL: type re-export retains content -> core VIOLATION (58.5878ms)
+✔ file URL: type star re-export retains simulation -> core PASS (58.1043ms)
+✔ file URL: type star re-export retains content -> core VIOLATION (59.3178ms)
+✔ file URL: dynamic import retains simulation -> core PASS (58.8522ms)
+✔ file URL: dynamic import retains content -> core VIOLATION (66.3078ms)
+✔ file URL: template dynamic import retains simulation -> core PASS (68.5527ms)
+✔ file URL: template dynamic import retains content -> core VIOLATION (61.813ms)
+✔ file URL: import type expression retains simulation -> core PASS (62.2972ms)
+✔ file URL: import type expression retains content -> core VIOLATION (62.9216ms)
+✔ file URL: typeof import expression retains simulation -> core PASS (62.0242ms)
+✔ file URL: typeof import expression retains content -> core VIOLATION (61.3776ms)
+✔ file URL: import equals require retains simulation -> core PASS (59.3725ms)
+✔ file URL: import equals require retains content -> core VIOLATION (57.7367ms)
+✔ file URL: literal require retains simulation -> core PASS (62.0324ms)
+✔ file URL: literal require retains content -> core VIOLATION (61.6404ms)
+✔ file URL: template require retains simulation -> core PASS (61.8455ms)
+✔ file URL: template require retains content -> core VIOLATION (56.9336ms)
+✔ file URL: all supported syntax in Svelte instance body (545.408ms)
+✔ file URL: all supported syntax in Svelte module body (473.7472ms)
+✔ file URL: declarations, encoded names, URL normalization and .js -> .ts never execute source (148.5788ms)
+✔ file URL: malformed and missing targets are located INCOMPLETE, with CLI exit 2 (2740.9254ms)
+✔ file URL: platform paths and remote hosts cannot trigger filesystem lookup outside declared packages (102.8466ms)
+✔ file URL: package cycles retain witness locations and CLI violation exit; local file cycles stay legal (3479.2716ms)
+✔ the complete approved matrix, including type-only edges (621.6499ms)
+✔ normalized relative paths, index resolution, declarations and .js -> .ts (57.1038ms)
+✔ exact package identities, subpaths, escapes and external lookalikes (81.5045ms)
+✔ comments, regex, plain strings, template text and Svelte markup create no edges (56.2925ms)
+✔ Svelte module and instance scripts retain actual source lines (52.7236ms)
+✔ every dependency syntax is scanned in Svelte scripts (509.4638ms)
+✔ scope01: unsupported script generics="T" is explicitly INCOMPLETE (82.088ms)
+✔ scope01: unsupported script generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (71.4925ms)
+✔ scope01: unsupported script generics="" is explicitly INCOMPLETE (70.6169ms)
+✔ scope01: unsupported script generics is explicitly INCOMPLETE (66.0885ms)
+✔ scope01: unsupported script generics="not valid TypeScript" is explicitly INCOMPLETE (68.3668ms)
+✔ scope01: unsupported script module generics="T" is explicitly INCOMPLETE (70.5109ms)
+✔ scope01: unsupported script module generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (65.0246ms)
+✔ scope01: unsupported script module generics="" is explicitly INCOMPLETE (68.5383ms)
+✔ scope01: unsupported script module generics is explicitly INCOMPLETE (64.7839ms)
+✔ scope01: unsupported script module generics="not valid TypeScript" is explicitly INCOMPLETE (76.7783ms)
+✔ scope01: unsupported script context="module" generics="T" is explicitly INCOMPLETE (87.4821ms)
+✔ scope01: unsupported script context="module" generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (81.7738ms)
+✔ scope01: unsupported script context="module" generics="" is explicitly INCOMPLETE (85.7397ms)
+✔ scope01: unsupported script context="module" generics is explicitly INCOMPLETE (97.7185ms)
+✔ scope01: unsupported script context="module" generics="not valid TypeScript" is explicitly INCOMPLETE (77.4543ms)
+✔ scope01: attribute-like comments, script strings, markup and CSS stay excluded (66.1135ms)
+✔ scope01: TypeScript generic/type body dependencies retain ui -> core enforcement (71.1572ms)
+✔ scope01: TypeScript generic/type body dependencies retain content -> core enforcement (72.9452ms)
+✔ scope01: declarations generic/type body dependencies retain ui -> core enforcement (56.9144ms)
+✔ scope01: declarations generic/type body dependencies retain content -> core enforcement (56.6573ms)
+✔ scope01: Svelte instance body generic/type body dependencies retain ui -> core enforcement (62.2415ms)
+✔ scope01: Svelte instance body generic/type body dependencies retain content -> core enforcement (64.0658ms)
+✔ scope01: Svelte module body generic/type body dependencies retain ui -> core enforcement (63.53ms)
+✔ scope01: Svelte module body generic/type body dependencies retain content -> core enforcement (60.5291ms)
+✔ scope01: unsupported attributes preserve proven body edges in both script blocks (61.1699ms)
+✔ scope01: unsupported generics CLI exits 2 with a located error, not a violation (5732.0893ms)
+✔ s1: expression-valued generics={"T"} gets its actual multiline location (91.4323ms)
+✔ s1: expression-valued generics={'T'} gets its actual multiline location (67.1536ms)
+✔ s1: expression-valued generics={`T`} gets its actual multiline location (64.1383ms)
+✔ s1: expression-valued generics={typeName} gets its actual multiline location (67.8458ms)
+✔ s1: expression-valued module generics={"T"} gets its actual multiline location (64.6604ms)
+✔ s1: expression-valued module generics={'T'} gets its actual multiline location (65.4031ms)
+✔ s1: expression-valued module generics={`T`} gets its actual multiline location (65.7093ms)
+✔ s1: expression-valued module generics={typeName} gets its actual multiline location (75.5641ms)
+✔ s1: expression-valued context="module" generics={"T"} gets its actual multiline location (75.5981ms)
+✔ s1: expression-valued context="module" generics={'T'} gets its actual multiline location (64.5199ms)
+✔ s1: expression-valued context="module" generics={`T`} gets its actual multiline location (72.9964ms)
+✔ s1: expression-valued context="module" generics={typeName} gets its actual multiline location (66.3042ms)
+✔ s1: parser fallback retains every required dependency syntax in instance body (499.1282ms)
+✔ s1: parser fallback retains every required dependency syntax in module body (470.7159ms)
+✔ s1: fallback keeps both body type violations and attribute locations across script blocks (49.9963ms)
+✔ s1: BOM ranges preserve multiline attribute and body locations (45.0469ms)
+✔ s1: fallback reports computed body imports alongside the unsupported attribute (48.1657ms)
+✔ s1: fallback distinguishes actual script attributes from comment/string/markup/CSS lookalikes (76.7317ms)
+✔ s1: a malformed body remains an INCOMPLETE parse failure (47.0324ms)
+✔ s1: the reported expression-attribute CLI reproduction exits 2 with line and reason (2572.0079ms)
+✔ scan includes exactly eligible production .ts/.svelte, recursively (73.3845ms)
+✔ computed dependency cannot pass: import(name); (34.8819ms)
+✔ computed dependency cannot pass: import(`@haven/${name}`); (35.0761ms)
+✔ computed dependency cannot pass: import('@haven/' + name); (34.5685ms)
+✔ computed dependency cannot pass: require(name); (33.7739ms)
+✔ computed dependency cannot pass: require(); (33.995ms)
+✔ unresolved internal/relative dependency: import './missing'; (35.3535ms)
+✔ unresolved internal/relative dependency: import '@haven/core/no-such-file'; (36.97ms)
+✔ unresolved internal/relative dependency: import '@haven/core/../../missing'; (37.114ms)
+✔ relative asset imports resolve without expanding the production scan (59.4679ms)
+✔ parse error is incomplete verification: packages/core/src/index.ts const = ; (41.64ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script lang="ts">const = ;</script> (41.4271ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script>import "@haven/core";</script><div> (39.9701ms)
+✔ missing and empty scope fail without fabricated line numbers (31.8941ms)
+✔ a scope containing only excluded files is empty (36.4882ms)
+✔ unreadable root and source preserve path/cause without a line (36.2302ms)
+✔ manifest failure cannot make internal imports appear external (43.0217ms)
+✔ two/three package cycles include a witness and every import location (64.7519ms)
+✔ within-package file cycles are legal, package DAG has no cycles (50.8101ms)
+✔ diagnostics and graph output are stable across scans and creation order (97.0315ms)
+✔ symlink escape is verification failure, never scanned or followed (64.4915ms)
+✔ a source root symlink cannot escape and an internal symlink can be scanned (99.8569ms)
+✔ inspected TypeScript, Svelte and local config code is never executed (55.2168ms)
+✔ CLI exit 0/1/2 means PASS/VIOLATION/INCOMPLETE; output is stable JSON (18255.4772ms)
+ℹ tests 154
+ℹ suites 0
+ℹ pass 154
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 46838.4582
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T23:18:23.652Z
+
+UTC start: 2026-12-09T23:18:23.653Z
+Command: npm test
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+
+ Test Files  187 passed (187)
+      Tests  3843 passed (3843)
+   Start at  06:18:26
+   Duration  127.58s (transform 28.71s, setup 0ms, import 144.81s, tests 445.21s, environment 95ms)
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T23:20:34.111Z
+
+UTC start: 2026-12-09T23:20:34.112Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 318 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/NpcSheet-ByfZgjLt.css                 1.68 kB │ gzip:   0.66 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/index-CP1IBegb.css                   31.99 kB │ gzip:   6.53 kB
+dist/assets/RolePicker-BiSR-Bp7.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-DTQ4wySW.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-BdTLkjjg.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-CF-KFcYi.js             8.01 kB │ gzip:   3.27 kB
+dist/assets/AcquisitionPanel-VuUCAOym.js          9.33 kB │ gzip:   3.75 kB
+dist/assets/NpcSheet-DnMC7_VS.js                  9.69 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-Bgt3WrgX.js            10.36 kB │ gzip:   4.52 kB
+dist/assets/MansionPanel-BDLCRBJH.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/index-DgtnEFyi.js                   599.01 kB │ gzip: 191.63 kB
+✓ built in 6.04s
+
+STDERR:
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit code: 0
+UTC end: 2026-12-09T23:21:06.517Z
+PASS: At tested HEAD 0fd54aba6f2207f05886a711e9b6ee0d8b056c22
+PASS: Worktree clean
+
+Phase completed: gates-c26
+UTC end: 2026-12-09T23:21:06.753Z

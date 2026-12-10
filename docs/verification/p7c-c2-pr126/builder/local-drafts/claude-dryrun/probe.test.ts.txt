@@ -1,0 +1,21 @@
+import { it } from 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/node_modules/vitest/dist/index.js';
+import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import * as core from 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts';
+const c: any = core;
+it('probe', () => {
+  const out: string[] = [];
+  for (const f of readdirSync('C:/Users/Admin/.t3/local-drafts/p7c-prC2/claude-dryrun').filter(n => n.startsWith('bad-'))) {
+    const { test, session: s } = JSON.parse(readFileSync('C:/Users/Admin/.t3/local-drafts/p7c-prC2/claude-dryrun/' + f, 'utf8'));
+    const r: Record<string, unknown> = {};
+    r.keys = Object.keys(s).join(',');
+    r.npcWorld = c.isNpcWorldSessionState({ city: s.city, outside: s.outside, npcs: s.npcs });
+    r.player = c.isPlayerCharacter?.(s.player);
+    r.live = c.isLiveCharacterLifeSessionState?.(s);
+    r.phase = s.city?.phase; r.week = s.city?.world?.week ?? s.city?.week; r.actionsWeek = s.player?.actions?.week;
+    r.actions = c.isPlayerActionLog?.(s.player?.actions);
+    r.npcInter = s.npcs?.map((n: any) => c.isNpcInteraction?.(n.interaction)).join('');
+    r.house = s.npcs?.map((n: any) => c.isNpcHousehold?.(n.household)).join('');
+    out.push(test + ' :: ' + JSON.stringify(r));
+  }
+  writeFileSync('C:/Users/Admin/.t3/local-drafts/p7c-prC2/claude-dryrun/probe-out.txt', out.join('\n') + '\n');
+});

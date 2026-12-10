@@ -1,0 +1,9 @@
+Thread mcp:12479d2f-0c56-43e9-a866-e4206f41ec6c
+**VERDICT: FAIL** at `0fd54ab`. Both P1 findings and two of the three P2 findings are fixed.
+
+**One P2 remains open.** If focus moves from the Guild button to `document.body` while the acquisition panel is loading, the pending request can still move focus to a heading. The rejection path explicitly permits this at line 77. The success path permits it at line 80 and moves focus at line 83. Both paths violate Correction 8’s requirement to respect a focus change. [Reviewed source at `0fd54ab`](https://github.com/tanntran2000/Build-Settlement/blob/0fd54aba6f2207f05886a711e9b6ee0d8b056c22/packages/ui/src/CharacterLifeCity.svelte#L72-L83)
+
+The review confirmed that a rejected winning bid changes only the cloned lot, the stock-integrity test retains its BOM, and the PR still changes the same 21 paths. C2.6 removed or weakened no test assertion. These conclusions come from Git object inspection.
+
+[Round 2 review report](C:/Users/Admin/.t3/local-drafts/p7c-prC2/astra-review/astra-round2.md)  
+**SHA-256** `DA41AEF055BAC740A9DB9FD251253E3D146257E3B647E0B0E82FA5DC26B8B650`

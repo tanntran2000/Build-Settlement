@@ -1,0 +1,38 @@
+**The stock oracle correction passes. Work is now on HOLD because an unchanged core test exceeded its existing timeout.**
+
+**Model / effort:** `gpt-6.1-sol / xhigh`
+
+I verified the new **17-path config**, preserved the released record as `HOLD-4-unit-all-released.txt`, and added exactly the approved expectation line, keeping the file’s LF endings:
+
+```diff
+       household: { ...npc.household, contract: { ...npc.household.contract!, weeksLeft: 19 } },
++      interaction: { ...npc.interaction, weeksNeglected: npc.interaction.weeksNeglected + 1 },
+```
+
+| Runner phase | Child exit | Runner exit | Result |
+| --- | ---: | ---: | --- |
+| `run:green-stock-1` | 0 | 0 | **20/20 passed**; 8.51 s |
+| `run:unit-all-2` | 1 | 1 | **3,840 passed, 1 failed** across **187 files**; 187.71 s |
+
+The stock-integrity test passed in the full suite. The sole failure was **“resolves three distinct English full names from the seeded fixture keys”** at [npc.test.ts:46](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/__tests__/npc.test.ts:46):
+
+```text
+Error: Test timed out in 5000ms.
+```
+
+Vitest reported **5,365 ms** for that unchanged test. It reported no assertion mismatch. The runner created a new `HOLD.txt`; under the binding slow-test rule, I stopped without retrying, changing the timeout or starting performance work.
+
+The stock-test hashes are:
+
+- **Before:** `e858be5b22bc235505e2fccb698330d87ff670b9e62e7b21428885b14c8af961`
+- **After:** `25e78ea818b234542d7529895189dbe6f528039cd08c6d347bd8a814ba6c91d7`
+
+All five accepted RED-file hashes remain unchanged.
+
+- **C2.1 commit / HEAD:** `ad4ca99e120bd21023126a7d6092110439fe02f7`
+- **HEAD tree:** `04a33b7a585fff021964e32c7710c38bb26382ce`
+- **C2.2 commit:** not created.
+- Typecheck, final status and final log have not run.
+- No push, PR or merge.
+
+The report includes the owner quote, exact oracle diff, before/after hashes, config hash and timeout evidence: [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md).

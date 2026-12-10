@@ -1,0 +1,12 @@
+Thread mcp:621b1877-a5cf-45cc-9292-ac8c60786862
+**VERDICT: FAIL** — [PR #126](https://github.com/tanntran2000/Build-Settlement/pull/126) at `0db894d508b38342282880ccd1ef43f26ca2de0f`.
+
+Two findings block merge.
+
+1. An imported pending refusal can name an NPC who is still an open Guild offer or auction lot. Recruiting that NPC leaves the refusal open, so a later Accept or Force applies the old interaction to the new recruit.
+2. The stock-integrity test lost its UTF-8 BOM at line 1. The owner authorized only the `weeksNeglected` oracle insertion at line 138. All 21 changed paths are on the allowlist.
+
+The report also records a Player-equipment guard that can match a missing NPC, a keyboard-focus race during a slow panel load, and gaps in the Step 0 assertions. This was a read-only source review. The reported test results came from the Builder’s exact-head runs.
+
+[Independent review report](C:/Users/Admin/.t3/local-drafts/p7c-prC2/astra-review/astra-round1.md)  
+**SHA-256** `949081ad0d2ce6cfa7f68f148f9deac26c8b33697488ec851ad6aca333e6e193`

@@ -1,0 +1,41 @@
+**W010 is corrected and passes. Work is now on HOLD at an existing Character Life command assertion.**
+
+**Model / effort:** `gpt-6.1-sol / xhigh`
+
+The released HOLD was preserved as `HOLD-2-green-week-1-released.txt`. W010’s only change was the approved final loop statement:
+
+```diff
+- expect(r.report!.requests).toStrictEqual([]);
++ if(action==='training')expect(r.report).toBe(undefined);else expect(r.report!.requests).toStrictEqual([]);
+```
+
+The new accepted week-file SHA-256 is:
+
+```text
+8199559153025397832550c4d70d64516fb943bd44900e6afc054d2b23a12000
+```
+
+| Runner phase | Child exit | Runner exit | Result |
+| --- | ---: | ---: | --- |
+| `run:green-week-2` | 0 | 0 | **33/33 passed**; 6.02 s |
+| `run:green-simple-1` | 0 | 0 | **19/19 passed**; 60.38 s |
+| `run:green-clc-1` | 1 | 1 | **34/35 passed**; 8.54 s; HOLD |
+
+The failing assertion is [character-life-command.test.ts:325](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/character-life-command.test.ts:325). It requires the normal assignment route to call:
+
+```text
+executeWorldNpcCommand(world, raw)
+```
+
+My pending-context routing instead calls it with an explicit third `undefined` argument when no refusal is pending. **This is a product caller regression.** The narrow correction is to retain the two-argument call when no refusal is pending and supply the third argument only when needed. The existing test should remain unchanged.
+
+The shared runner created a new `HOLD.txt`, so I stopped without applying that correction, retrying or running later phases.
+
+- **C2.1 commit / HEAD:** `ad4ca99e120bd21023126a7d6092110439fe02f7`
+- **HEAD tree:** `04a33b7a585fff021964e32c7710c38bb26382ce`
+- **C2.2 commit:** not created.
+- The life-file run, whole-unit suite, typecheck, final status and final log have not run.
+- All five test hashes match their accepted values. No other RED change or timeout change occurred.
+- No push, PR or merge.
+
+The report records the owner quote, exact W010 diff, hashes, results, one-time retries and the proposed caller correction: [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md).

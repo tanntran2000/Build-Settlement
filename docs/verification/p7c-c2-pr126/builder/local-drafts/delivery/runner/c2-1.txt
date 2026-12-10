@@ -1,0 +1,44 @@
+HEAD: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Tree: 9b163c847ceaf14fd832550e6858b7b15d60b3ee
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: c2-1
+UTC start: 2026-12-09T03:36:04.756Z
+PASS: Commit message file C:\Users\Admin\.t3\local-drafts\p7c-prC2\delivery\commit-c2-1.txt
+PASS: On branch feat/p7c-c2-consent
+PASS: Something to commit: 15 path(s)
+PASS: All changed paths in allowlist
+
+UTC start: 2026-12-09T03:36:05.304Z
+Command: git add -A -- packages/core/src/interaction/rules.ts packages/simulation/src/__tests__/character-life-command.test.ts packages/simulation/src/__tests__/npc-interaction-simple.test.ts packages/simulation/src/__tests__/npc-life-week.test.ts packages/simulation/src/character-life-command.ts packages/simulation/src/character-life-observation.ts packages/simulation/src/household-week.ts packages/simulation/src/item-command.ts packages/simulation/src/mansion-command.ts packages/simulation/src/npc-acquisition.ts packages/simulation/src/npc-interaction-command.ts packages/simulation/src/npc-interaction-week.ts packages/simulation/src/world-npc.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/simulation/src/__tests__/npc-interaction-week.test.ts
+STDOUT:
+
+STDERR:
+warning: in the working copy of 'packages/core/src/interaction/rules.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-simple.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-interaction-command.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-interaction-week.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-consent.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-week.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-09T03:36:05.628Z
+
+UTC start: 2026-12-09T03:36:05.629Z
+Command: git commit -F C:\Users\Admin\.t3\local-drafts\p7c-prC2\delivery\commit-c2-1.txt
+STDOUT:
+[feat/p7c-c2-consent ad4ca99e] feat(simulation): consent, refusal and force
+ 15 files changed, 676 insertions(+), 54 deletions(-)
+ create mode 100644 packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+ create mode 100644 packages/simulation/src/__tests__/npc-interaction-week.test.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T03:36:06.188Z
+PASS: Worktree clean after commit
+Committed HEAD: ad4ca99e120bd21023126a7d6092110439fe02f7
+Tree: 04a33b7a585fff021964e32c7710c38bb26382ce
+
+Phase completed: c2-1
+UTC end: 2026-12-09T03:36:06.722Z

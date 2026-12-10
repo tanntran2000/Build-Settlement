@@ -1,0 +1,31 @@
+HEAD: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Tree: 9b163c847ceaf14fd832550e6858b7b15d60b3ee
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: green-commit-format
+UTC start: 2026-12-09T03:35:43.506Z
+
+UTC start: 2026-12-09T03:35:43.511Z
+Command: git log -1 --format=%B d283e53854a8712476379f893fda5768615feb98
+STDOUT:
+fix(simulation): order rest recovery and integer action writes
+
+Resume exhausted NPCs when Order rest reaches the P7-A recovery threshold,
+record one recovery event, and merge sorted unique recovery IDs into the
+frozen weekly NPC-life report. Truncate C1 stat sums before clamping and
+cover both recovery and imported fractional familiarity with regressions.
+
+Give only the 100-NPC import round-trip test a 60000 ms timeout, as approved
+by the owner and recorded for the later performance pass. Its setup and
+assertions are unchanged.
+
+Co-Authored-By: Codex <noreply@openai.com>
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-09T03:35:43.684Z
+
+Phase completed: green-commit-format
+UTC end: 2026-12-09T03:35:43.685Z

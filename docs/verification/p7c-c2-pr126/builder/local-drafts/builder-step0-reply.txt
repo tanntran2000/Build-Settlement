@@ -1,0 +1,16 @@
+**HOLD — C2.0 Step 0 is incomplete.** Model used: **gpt-6.1-sol**, reasoning effort **xhigh**.
+
+I read the binding plan, spec and AGENTS.md, and preserved the partial source audit. Inspection stopped after I attempted to read the nonexistent `packages/core/src/mansion/terms.ts` without checking its existence first. That violated the path-check rule and triggered the earlier own-tool-error HOLD rule. I did not retry.
+
+Evidence is saved here:
+
+- [STEP0-HOLD.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/STEP0-HOLD.md) — partial findings across the 15 requested areas, outstanding work, error record and resume options in §0.1.
+- [STEP0-byte-inventory.json](C:/Users/Admin/.t3/local-drafts/p7c-prC2/STEP0-byte-inventory.json) — explicitly incomplete inventory; no fabricated hashes or after-bytes.
+- [README.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/README.md)
+- [SHA256SUMS.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC2/SHA256SUMS.txt)
+
+Manifest capture encountered another blocker: `builder-step0-reply.txt` is locked by another process. The manifest hashes the six readable files and explicitly marks that reply **UNHASHED**. I did not retry or alter it. The four generated evidence files passed UTF-8 and LF checks.
+
+The worktree remains clean and detached at `95b4a544a229e2608cf0c3ddf414f57d860bd068`, tree `9b163c847ceaf14fd832550e6858b7b15d60b3ee`. No product/test edits, tests, builds, installs, branch operations, commits, pushes, PRs or merges were performed.
+
+**The exact RED contract and complete byte inventory remain unfinished. These files must not be used to start RED.**

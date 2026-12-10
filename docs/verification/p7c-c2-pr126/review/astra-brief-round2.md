@@ -1,0 +1,14 @@
+P7-C PR C2 independent review, round 2 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR #126. Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Branch: feat/p7c-c2-consent, new head 0fd54aba6f2207f05886a711e9b6ee0d8b056c22 (tree 3e519cd27cebcc2de6562502f25a1744274208be), base main 95b4a544a229e2608cf0c3ddf414f57d860bd068. Run `git fetch origin` first. Round 1 (your report C:/Users/Admin/.t3/local-drafts/p7c-prC2/astra-review/astra-round1.md) was FAIL at 0db894d with P1 (pending refusal vs. acquisition; BOM removed) and P2 (orphan 'player' pending blocks Player equipment; focus race after lazy load; missing Step 0 assertions C020, C030, W019, W015). New commit 0fd54ab (C2.6) fixes them: 6 files, +61/−4.
+Binding plan: docs/superpowers/plans/2026-12-07-p7c-npc-player.md on docs/p7-npc-design at 8421a64695c9d473b31f78e55b16a88fb7b133b8; Correction 8 records the owner decision for this round. Spec as in round 1.
+Owner (Tân), verbatim, 2026-12-10: "Builder sửa cả 2 P1 + 3 P2 (Recommended)" (all earlier quotes are listed in round 1's brief and stay in force).
+
+Check and report:
+1. Each round-1 finding: fixed or not, with file:line at 0fd54ab. P1-1: BUY_NPC and a winning bid that would admit the pending id fail REFUSAL_OPEN all-or-nothing (the bid path mutates the lot before the check; confirm it works on the cloned state and the source session is untouched); unrelated purchases and non-winning bids unchanged; the new tests use the real codec and assert unchanged bytes, funds, offer and roster. P1-2: `git diff --numstat 95b4a54 0fd54ab -- packages/simulation/src/__tests__/society-stock-integrity.test.ts` is `1 0` and the blob starts with EF BB BF.
+2. C2.6 introduces no new defect, no scope change (`git diff --name-status 95b4a54 0fd54ab` still the same 21 paths), no weakened or removed assertion (`git diff 0db894d 0fd54ab` on test files is additions only, except the BOM line).
+3. Do not re-open round-1 areas you passed unless C2.6 touches them.
+
+Context (not for you to re-run): Builder at 0fd54ab: RED 75 passed / 3 expected failures; GREEN gates 1–7 exit 0 (unit 3,843/3,843, 187 files; architecture 154/154), CI=1 smoke 474/474, first download 198,166 B gzip. Claude Tester re-run at 0fd54ab is in progress. Claude Tester at 0db894d: gates 1–7 exit 0, smoke 474/474.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/p7c-prC2/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 / P2 / P3) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

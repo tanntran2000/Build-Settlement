@@ -1,0 +1,52 @@
+**C2.6 is committed and pushed. All required local checks passed, including full smoke 474/474.** The changes are ready for Claude’s Astra round 2 review.
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+Commit and verified remote head: **`0fd54aba6f2207f05886a711e9b6ee0d8b056c22`**  
+Tested tree: `3e519cd27cebcc2de6562502f25a1744274208be`  
+Branch: `feat/p7c-c2-consent`
+
+The commit addresses both P1s and all three P2s: matching purchases and winning auction admissions return `REFUSAL_OPEN` atomically; the stock-integrity BOM is restored; equipment guards apply to roster NPCs; asynchronous panel focus stops when focus has moved elsewhere; and the missing assertions are added.
+
+The diff against reviewed parent `0db894d` is **6 files, 61 insertions, 4 deletions**, all within the existing 21-path allowlist:
+
+| File | Added | Removed |
+| --- | ---: | ---: |
+| [npc-interaction-consent.test.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-consent.test.ts) | 42 | 0 |
+| [npc-interaction-week.test.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/npc-interaction-week.test.ts) | 7 | 0 |
+| [society-stock-integrity.test.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/society-stock-integrity.test.ts) | 1 | 1 |
+| [item-command.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/item-command.ts) | 1 | 1 |
+| [npc-acquisition.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/npc-acquisition.ts) | 4 | 1 |
+| [CharacterLifeCity.svelte](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/CharacterLifeCity.svelte) | 6 | 1 |
+
+The stock-integrity row above is the BOM restoration against the reviewed parent. The required committed comparison against `95b4a54` reports exactly **`1 0`**. Its raw prefix is verified as **`EF BB BF`**.
+
+RED matched exactly: **75 passed, 3 failed** across the two affected files. The failures demonstrated the matching Guild purchase, matching winning bid and orphan-player equipment bugs. All were assertion failures at the predicted boundary. Two independent P1 test blocks were added so both acquisition failures could be observed in the single RED run; existing assertions and names were preserved.
+
+| Phase | Child exit(s) | Runner exit | Result |
+| --- | --- | --- | --- |
+| `run:c26-status` | 0 | 0 | Clean worktree at reviewed head |
+| `red:red-c26-unit` | **1, expected** | 0 | **75 passed / 3 expected failures** |
+| `run:green-c26-unit` | 0 | 0 | **98/98 passed** across the three changed unit files |
+| `run:c26-bom-working` | 0 | 0 | Base comparison: **1 insertion / 0 deletions** |
+| `run:c26-build` | 0 | 0 | Fresh build passed |
+| `run:c26-acquisition` | 0 | 0 | **6/6 passed** |
+| `run:c26-first-download` | 0 | 0 | **4/4 passed**; no skipped, unexpected or flaky tests |
+| `run:c26-typecheck` | 0 | 0 | Five packages passed; Svelte **0 errors / 0 warnings** |
+| `run:c26-unit-all` | 0 | 0 | **3,843 passed in 187 files**, 128.32s |
+| `run:c26-diff` | 0 | 0 | Full diff preserved |
+| `run:c26-diff-stat` | 0 | 0 | **6 files, +61 / −4** |
+| `commit:c2-6` | git add 0; git commit 0 | 0 | Commit created; clean; tested-head record updated |
+| `run:c26-bom-head` | 0 | 0 | Required committed comparison: **`1 0`** |
+| `quiet:quiet-c26` | 0 × 2 | 0 | Passed round 2; **5m 17.045s** |
+| `gates:gates-c26` | 0 × 7 | 0 | All gates passed; **4m 48.414s** |
+| `smoke:smoke-c26` | 0 | 0 | **474/474 passed**; **47m 11.564s** |
+| `push:push-c26` | git push 0; git ls-remote 0 | 0 | Fast-forward push; remote head verified |
+
+First-download measurement: **198,166 B gzip**, leaving **1,834 B** below the unchanged 200,000 B limit. This is the targeted GREEN annotation; all four first-download tests also passed in full smoke.
+
+At the committed head, unit totals were **3,843 passed in 187 files** in **127.58s**, and architecture totals were **154/154**. The runner verified the exact head and clean worktree after smoke. No phase retry, new timeout, assertion weakening, stash or force push was used.
+
+Updated [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md) with the owner quote, RED/GREEN results, diff stat, BOM proof, timings and evidence hashes. UTF-8/LF validation passed. No active HOLD remains; no merge was performed.
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/126, head `0fd54aba6f2207f05886a711e9b6ee0d8b056c22`, checks: local gates and smoke passed; reviews: Astra round 2 pending.

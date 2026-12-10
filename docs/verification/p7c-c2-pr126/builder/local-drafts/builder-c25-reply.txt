@@ -1,0 +1,46 @@
+**C2.5 is committed and pushed. All checks passed, including full smoke 474/474.**
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+Commit and verified remote head: **`0db894d508b38342282880ccd1ef43f26ca2de0f`**  
+Tested tree: `1d0ae135576903feb564aa13066d9900846cf415`  
+Branch: `feat/p7c-c2-consent`
+
+Only [CharacterLifeCity.svelte](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/CharacterLifeCity.svelte:72) changed. For an enabled acquisition tile, `focusManage(true)` now waits for the panel loader and a Svelte tick before looking up its heading. A load failure falls back to the management heading. The `fromTile=false` path still performs its focus operation immediately. No tests, assertions or timeouts changed.
+
+```diff
+-  import { MansionPanel } from './lazy-panel.js';
++  import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
+
+-  export function focusManage(fromTile = false): void {
++  export async function focusManage(fromTile = false): Promise<void> {
++    if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
++      try { await AcquisitionPanel.load(); await tick(); }
++      catch { managementHeading?.focus(); return; }
++    }
+     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
+     (acquisitionHeading ?? managementHeading)?.focus();
+   }
+```
+
+The existing core import also gains `isAcquisitionSource`. The complete diff, including that import line, is preserved in [c25-diff.txt](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/runner/c25-diff.txt).
+
+| Phase | Child exit(s) | Runner exit | Result |
+| --- | --- | --- | --- |
+| `run:c25-diff` | 0 | 0 | Confirmed the one-file diff |
+| `run:c25-build` | 0 | 0 | Build passed |
+| `run:c25-acquisition` | 0 | 0 | **6/6 passed**, including both formerly failing focus cases |
+| `run:c25-first-download` | 0 | 0 | **4/4 passed**; no skipped, unexpected or flaky tests |
+| `run:c25-typecheck` | 0 | 0 | All five packages passed; Svelte **0 errors / 0 warnings** |
+| `run:c25-unit-all` | 0 | 0 | **3,841 passed in 187 files**, 126.59s |
+| `commit:c2-5` | git add 0; git commit 0 | 0 | Created `0db894d5`; worktree clean; tested-head record updated |
+| `quiet:quiet-c25` | 0 × 4 | 0 | Passed round 4; CPU mean **4.6%**, peak **10%**; **15m 31.654s** |
+| `gates:gates-c25` | 0 × 7 | 0 | All gates passed; **4m 39.815s** |
+| `smoke:smoke-c25` | 0 | 0 | **474/474 passed**; **46m 22.109s** |
+| `push:push-c25` | git push 0; git ls-remote 0 | 0 | Branch pushed and remote head verified; **7.216s** |
+
+The measured first-download size is **198,106 B gzip**, 69 B above C2.4 and **1,894 B below the unchanged 200,000 B limit**. All four first-download tests also passed in full smoke.
+
+At the committed head, unit totals were **3,841 passed in 187 files** in **125.41s**, and architecture totals were **154 passed**. Full smoke passed both acquisition keyboard cases at 1280px and 1600px. The runner verified the tested head and clean worktree at the end.
+
+Updated [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md) with the C2.5 diff, owner quotes, results, timings, gzip annotation and evidence hashes. UTF-8/LF validation passed. No active `HOLD.txt` remains. **No PR or merge action was taken.**

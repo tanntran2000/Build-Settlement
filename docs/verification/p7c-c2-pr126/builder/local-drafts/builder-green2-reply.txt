@@ -1,0 +1,41 @@
+**C009 is fixed and C2.1 is committed. Work is now on HOLD at C2.2’s W010 test.**
+
+**Model / effort:** `gpt-6.1-sol / xhigh`
+
+The authorized C009 change was exactly:
+
+```diff
+- [[false,2],[true,1]]
++ [[false,0],[true,1]]
+```
+
+The consent file then passed **43/43**, including both Tavern cases. Its new accepted SHA-256 is:
+
+```text
+b5c5692ddfbdd1af2fc7f91eac5b1eea067816542b956d03d3597a5f7431386c
+```
+
+| Phase this continuation | Child exit | Runner exit | Result |
+| --- | ---: | ---: | --- |
+| `run:green-consent-2` | 0 | 0 | **43/43 passed**; 9.85 s |
+| `run:green-commit-format` | 0 | 0 | Existing commit trailer read |
+| `commit:c2-1` | add 0; commit 0 | 0 | C2.1 committed; worktree clean afterward |
+| `run:green-week-1` | 1 | 1 | **32/33 passed**; 9.39 s; HOLD |
+
+W010, **“attention outcomes and departed history have explicit meaning,”** failed with:
+
+```text
+TypeError: Cannot read properties of undefined (reading 'requests')
+npc-interaction-week.test.ts:64:618
+```
+
+Its training-only case reaches `r.report!.requests`. The approved contract—and W032’s passing assertion—requires a training-only interaction report to be omitted. That makes this dereference conflict with the report contract. I preserved W010 unchanged, made no product workaround and did not retry after the runner wrote `HOLD.txt`.
+
+- **C2.1 commit / HEAD:** `ad4ca99e120bd21023126a7d6092110439fe02f7`
+- **HEAD tree:** `04a33b7a585fff021964e32c7710c38bb26382ce`
+- **C2.2 commit:** not created. Its changes remain uncommitted in `npc-interaction-week.ts`, `npc-life-week.ts` and `household-week.ts`.
+- The remaining file runs, whole-unit suite and typecheck have not run.
+- All five test hashes match their accepted values, including the authorized C009 replacement hash. No other RED change or timeout change occurred.
+- No push, PR or merge.
+
+The UTF-8/LF report includes the owner quote, exact C009 diff, commit details, results, current hashes and W010 evidence: [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md).

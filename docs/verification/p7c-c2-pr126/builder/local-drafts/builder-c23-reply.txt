@@ -1,0 +1,27 @@
+**C2.3 is on HOLD at smoke. Push was not attempted.**
+
+| Phase | Child exit(s) | Runner exit | Duration | Result |
+| --- | ---: | ---: | --- | --- |
+| `quiet` | 0, 0 | 0 | 5m 23.369s | Passed on round 2; CPU mean **3.4%**, peak **9%**; ports free |
+| `gates` | 0 × 7 | 0 | 5m 7.800s | All seven gates passed at the tested head |
+| `smoke` | 1 | 1 | 77m 24.220s | **470 passed, 4 failed** out of 474 |
+| `push` | — | — | — | Not run after HOLD |
+
+The gate results include **3,841 unit tests passed in 187 files**, **154 architecture tests passed**, typecheck with **0 Svelte errors or warnings**, and a successful build.
+
+The four smoke failures were:
+
+- **First-download budget:** measured **200,876 B gzip**, against the strict **<200,000 B** assertion at `first-download.spec.ts:52`.
+- **Goods-stock parity at 375px:** 60-second timeout while closing report details, at `character-life-navigation.helpers.ts:666`.
+- **Goods-stock parity at 1280px:** the same 60-second closing-details timeout.
+- **Society New Game:** 60-second timeout while setting up the page.
+
+The download-size failure is distinct from the three timeouts. No root cause for the timeouts has been proved.
+
+**Tested head:** `7ed2d1da4feac51c62c8acd2023b1304e7358698`  
+**Tested tree:** `42cefaed9d5671ab93607713980e31a0b6749c76`  
+**Pushed remote head:** none supplied—push was not attempted, and no remote head was updated or queried in this turn.
+
+No retry, source/test edit, timeout change, push, PR or merge occurred. The runner’s `HOLD.txt` remains in place. The requested report now contains the C2.3 phase table, totals, timings, exact failure details, and links and hashes for all four error contexts and traces:
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md)

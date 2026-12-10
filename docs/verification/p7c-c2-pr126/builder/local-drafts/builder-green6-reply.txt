@@ -1,0 +1,32 @@
+**C2.1 and C2.2 GREEN implementation and validation are complete. The worktree is clean, and work is on HOLD for Claude’s diff review before C2.3.**
+
+**Model / effort:** `gpt-6.1-sol / xhigh`
+
+| Commit | SHA |
+| --- | --- |
+| C2.1 — `feat(simulation): consent, refusal and force` | `ad4ca99e120bd21023126a7d6092110439fe02f7` |
+| C2.2 — `feat(simulation): interaction week, requests and jealousy` | `7ed2d1da4feac51c62c8acd2023b1304e7358698` |
+
+**HEAD:** `7ed2d1da4feac51c62c8acd2023b1304e7358698`  
+**Tree:** `42cefaed9d5671ab93607713980e31a0b6749c76`
+
+| Final runner phase | Child exit(s) | Runner exit | Result |
+| --- | ---: | ---: | --- |
+| `quiet:quiet-unit-3` | 0, 0, 0 | 0 | Passed on round 3: CPU mean **3%**, peak **5%**; ports free |
+| `run:unit-all-3` | 0 | 0 | **3,841/3,841 tests passed in 187 files** |
+| `run:green-typecheck` | 0 | 0 | All five packages passed; Svelte **0 errors / 0 warnings** |
+| `commit:c2-2` | add 0; commit 0 | 0 | Six paths committed; all allowlisted |
+| `run:green-status` | 0 | 0 | Empty porcelain output |
+| `run:green-log` | 0 | 0 | Exactly the two commits above |
+
+The single authorized suite rerun passed in **118.90 seconds**, compared with **187.71 seconds** for the earlier timeout run. No source, test or timeout changed between those runs. For the deferred performance pass, the report preserves the earlier individual name-test timing of **5,365 ms** and the successful run’s cached **whole-file** timing of **4,146.219 ms**. The passing individual-test duration was not emitted.
+
+All five targeted C2 files passed **173/173 tests**, and the corrected stock-integrity file passed **20/20**. The final inventory check found **409 byte-identical baseline files, 15 approved changed files, two new test files, all 46 digest pins unchanged, and no unexpected changes**. All six accepted test hashes match.
+
+The report contains the owner quotes, both commit file lists, exact approved test diffs, every inventory row, all 23 GREEN phase results, released HOLD history and timing evidence:
+
+- [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-REPORT.md)
+- [GREEN-byte-inventory.json](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/GREEN-byte-inventory.json)
+- [Raw successful Vitest results](C:/Users/Admin/.t3/local-drafts/p7c-prC2/delivery/unit-all-3-vitest-results.json)
+
+No push, PR or merge occurred. C2.3 exact-head gates and smoke have not run. The diagnostic mutation probe remains explicitly recorded as pending its separately supplied expected-failure phase.

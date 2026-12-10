@@ -1,0 +1,60 @@
+HEAD: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Tree: 9b163c847ceaf14fd832550e6858b7b15d60b3ee
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: red-simple
+UTC start: 2026-12-09T01:08:41.406Z
+
+UTC start: 2026-12-09T01:08:41.408Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 1 failed) 48369ms
+   × ANSWER_NOTICE on an imported request follows C2 choice rules atomically 51ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  08:08:43
+   Duration  50.41s (transform 1.29s, setup 0ms, import 1.64s, tests 48.37s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request follows C2 choice rules atomically
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "BAD_PART",
+-     "message": "Choose a valid part only for Intimacy.",
++     "code": "WRONG_NOTICE",
++     "message": "Request notices are not available yet.",
+    },
+    "success": false,
+  }
+
+ ❯ refuse packages/simulation/src/__tests__/npc-interaction-simple.test.ts:89:6
+     87|   if (state.city.phase === 'planning') expect(before.success, 'Plannin…
+     88|   expect(executeCharacterLifeCommand(state, { type, expectedRevision: …
+     89|     .toStrictEqual({ success: false, error: { code, message } });
+       |      ^
+     90|   expect(serializeCharacterLifeSave(state)).toStrictEqual(before); exp…
+     91| }
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:468:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-09T01:09:34.407Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-simple
+UTC end: 2026-12-09T01:09:34.409Z

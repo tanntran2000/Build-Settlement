@@ -1,0 +1,14 @@
+fix(ui): focus the acquisition heading after its panel loads
+
+Wait for the enabled acquisition tile panel loader and a Svelte tick before
+looking up its heading. Fall back to the management heading on load failure;
+keep the fromTile=false path immediate. No test or assertion changes.
+
+Owner Tân, 2026-12-09, verbatim:
+"Claude điều tra thêm trước"
+"Chờ panel tải rồi focus (Recommended)"
+
+Acquisition 6/6, first-download 4/4 (198106 B gzip), full unit 3841/3841,
+and workspace typecheck pass through the shared runner.
+
+Co-Authored-By: Codex <noreply@openai.com>

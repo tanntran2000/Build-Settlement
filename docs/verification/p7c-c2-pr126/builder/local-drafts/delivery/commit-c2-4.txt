@@ -1,0 +1,17 @@
+perf(ui): load the acquisition panel on demand
+
+Use the existing lazy-panel loader for AcquisitionPanel while preserving
+InsideCity's keyed lifetime and every component prop. Add the panel to the
+named-chunk and first-download checks; retain the strict 200000 B budget.
+
+Owner decisions: "Claude phân tích trước (Recommended)",
+"Claude điều tra ngay", and "Thêm vào C2 (Recommended)".
+The owner also approved "Move budget assertion after chunk checks (Recommended)"
+so RED reaches the missing AcquisitionPanel chunk without changing an assertion.
+
+Validation: RED failed exactly on "AcquisitionPanel has its own file" with
+3 controls passing; GREEN first-download spec 4/4, annotation 198037 B gzip
+(previously 200876 B). Related UI unit tests 33/33 in 9 files; full unit
+suite 3841/3841 in 187 files; workspace typecheck with Svelte 0/0.
+
+Co-Authored-By: Codex <noreply@openai.com>

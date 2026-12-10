@@ -1,0 +1,67 @@
+HEAD: 7ed2d1da4feac51c62c8acd2023b1304e7358698
+Tree: 42cefaed9d5671ab93607713980e31a0b6749c76
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: red-c24-first-download
+UTC start: 2026-12-09T08:04:31.938Z
+
+UTC start: 2026-12-09T08:04:31.941Z
+Command: npx playwright test tests/e2e/first-download.spec.ts
+STDOUT:
+
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip (66ms)
+  ok 2 [chromium] › tests\e2e\first-download.spec.ts:61:1 › the game screen requests no file beyond the first download until a panel opens (1.7s)
+  ok 3 [chromium] › tests\e2e\first-download.spec.ts:67:1 › opening a panel loads its own file (2.9s)
+  ok 4 [chromium] › tests\e2e\first-download.spec.ts:80:1 › a panel that fails to load shows a message, logs once and the game keeps working (3.5s)
+
+
+  1) [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip 
+
+    Error: AcquisitionPanel has its own file
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      52 |   const assets = (await readdir('packages/ui/dist/assets')).map(name => `assets/${name}`);
+      53 |   for (const component of PANELS) {
+    > 54 |     expect(assets.some(path => chunk(component).test(path)), `${component} has its own file`).toBe(true);
+         |                                                                                               ^
+      55 |     expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
+      56 |   }
+      57 |   for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:54:95
+
+    Error Context: test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  1 failed
+    [chromium] › tests\e2e\first-download.spec.ts:48:1 › the first download is under 200,000 B gzip 
+  3 passed (23.2s)
+
+STDERR:
+[WebServer] (node:16340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:5840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:3012) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-09T08:04:59.549Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-c24-first-download
+UTC end: 2026-12-09T08:04:59.552Z

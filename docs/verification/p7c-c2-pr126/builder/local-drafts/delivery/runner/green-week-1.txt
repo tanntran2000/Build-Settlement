@@ -1,0 +1,51 @@
+HEAD: ad4ca99e120bd21023126a7d6092110439fe02f7
+Tree: 04a33b7a585fff021964e32c7710c38bb26382ce
+Base: 95b4a544a229e2608cf0c3ddf414f57d860bd068
+Branch: feat/p7c-c2-consent
+Phase: green-week-1
+UTC start: 2026-12-09T03:37:11.910Z
+
+UTC start: 2026-12-09T03:37:11.913Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests | 1 failed) 6469ms
+   × attention outcomes and departed history have explicit meaning 160ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (33)
+   Start at  10:37:15
+   Duration  9.39s (transform 1.92s, setup 0ms, import 2.44s, tests 6.47s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > attention outcomes and departed history have explicit meaning
+TypeError: Cannot read properties of undefined (reading 'requests')
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:64:618
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-09T03:37:24.969Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/simulation/src/__tests__/npc-interaction-week.test.ts
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-09T03:37:24.980Z
