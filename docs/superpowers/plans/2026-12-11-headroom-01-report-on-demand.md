@@ -81,3 +81,18 @@ Owner (Tân), verbatim, in order: "Sửa hợp đồng test trước"; then "Foc
 2. **Scope:** exactly the 11 paths of Correction 1; no further file.
 3. **RED contract:** all in `tests/e2e/first-download.spec.ts`, as Step 0 §8 with one change: the held-load focus cases run at 1280 px only (H006–H009); the four 1600 px copies (H010–H013) are dropped. Total 9 cases: H001 budget and lists, H002 start-up requests (control), H003 report loads on first open, H004 Mansion failure (control, unchanged), H005 report file fails (one log entry across weeks, Plan next week, save and End Week keep working), H006–H009 held-load focus (steady, moved control, body after success, body after failure). Expected at base: 7 RED, 2 controls. Full smoke after GREEN: 504.
 4. **Held-load rule:** focus moves to the eager `#life-reports-heading` only if focus is still exactly on the saved element and the reports destination, revision and report still match; no `body` exception; a rejected load is cached so it is logged once.
+
+## Correction 3 — RED recorded and checked at base (Claude, 2026-12-11)
+
+Owner (Tân), verbatim, in order (HOLD 2 release and the read method): "Mở HOLD, đọc file trực tiếp (Recommended)"; "Cho dùng Get-Content (Recommended)".
+
+1. **HOLD 2:** the Builder's `run:red-contract` read phase failed from PowerShell quoting (child/runner 1/1, before any repository edit). Released; the Builder then read files with single literal `Get-Content -LiteralPath … -Encoding UTF8` calls only. Its HOLD is kept as `runner/HOLD-2-red-contract-released.txt`.
+2. **RED (Builder):** branch `feat/headroom-01-report-on-demand` at base `ca6afd9410df451b68a6904d62a14ff9e5c6b85d` (tree `5ee600386e3f92b593e396980b17987d97cb63dc`), not committed. Only `tests/e2e/first-download.spec.ts` changed (168 insertions, 9 deletions; LF, no BOM; SHA-256 `f7e3c04cd98f0a839f19e7bc7cd2ad863076af92a74effc442eaf7bda58ff984`); `BUDGET = 200_000`. Typecheck passes (svelte-check 0 errors, 0 warnings). Report: `local-drafts/headroom-01/delivery/RED-REPORT.md`.
+3. **Claude dry-run (independent rebuild at base, 2026-12-11 14:45–14:46 UTC):** 7 failed, 2 passed, the same as the Builder's run and as Correction 2 §3 predicts. Each failure is at its predicted assertion:
+   - H001: "SoloWeekReport has its own file" expected true, received false (line 55); soft budget check expected < 200000, received 200123 (line 59).
+   - H003: loaded(SoloWeekReport) expected true, received false (line 82).
+   - H005: report-destination alert "Could not load this panel." not found (line 127), after the import, Autosave-off, End Week and reports-destination steps passed.
+   - H006–H009: `expect.poll(() => reportRequests)` expected 1, received 0 (line 215), at 1280 px.
+   - H002 and H004 (controls) pass.
+   No compile error, fixture error or whole-test timeout. Log: `local-drafts/headroom-01/claude-dryrun/dryrun-ca6afd9.txt`.
+4. **Next:** GREEN within the 11 paths of Correction 1, after the owner releases it. Full smoke after GREEN: 504.
