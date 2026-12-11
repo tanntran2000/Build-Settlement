@@ -72,3 +72,12 @@ Owner (Tân), verbatim, in order: "Cho làm tiếp, sửa nháp gọn hơn (Reco
 3. **SoloWeekReport props:** `locked` stays as a display-only prop (it still drives "Previous report · Planning is active." and the planning-week line); only `onnextweek` is removed, with the button. §4 item 3 is read this way.
 4. **Scope (11 paths):** adds `tests/e2e/ledger.spec.ts`, `tests/e2e/items.spec.ts`, `tests/e2e/mansion-needs.spec.ts`. Only the locator that finds Plan next week changes; ledger's last-child check reads the eager reports destination (still `BUTTON`). Every content, order and state assertion stays byte-identical.
 5. **Mount guard (Step 0 finding):** every destination snippet is mounted behind `hidden`, so the lazy report must not mount until the reports destination is first opened, and stays mounted after that (keeps details state, avoids repeated failed imports). Report focus targets the eager shell heading `life-reports-heading`.
+
+## Correction 2 — Step 0 packet and RED contract (owner, 2026-12-11)
+
+Owner (Tân), verbatim, in order: "Sửa hợp đồng test trước"; then "Focus chỉ ở 1280px (Recommended)".
+
+1. **Measured saving (Builder Step 0, throwaway draft, worktree restored clean at `ca6afd9`):** first download 200,123 B → 188,892 B gzip, a saving of 11,231 B; 11,108 B under 200,000 B. The lazy SoloWeekReport JS + CSS is 12,759 B. Packet: `local-drafts/headroom-01/STEP0-HOLD.md` (SHA-256 `12b80cf5c3c01bd06332461553efe2d370fec0cb053e17ad67c262b65b569778`).
+2. **Scope:** exactly the 11 paths of Correction 1; no further file.
+3. **RED contract:** all in `tests/e2e/first-download.spec.ts`, as Step 0 §8 with one change: the held-load focus cases run at 1280 px only (H006–H009); the four 1600 px copies (H010–H013) are dropped. Total 9 cases: H001 budget and lists, H002 start-up requests (control), H003 report loads on first open, H004 Mansion failure (control, unchanged), H005 report file fails (one log entry across weeks, Plan next week, save and End Week keep working), H006–H009 held-load focus (steady, moved control, body after success, body after failure). Expected at base: 7 RED, 2 controls. Full smoke after GREEN: 504.
+4. **Held-load rule:** focus moves to the eager `#life-reports-heading` only if focus is still exactly on the saved element and the reports destination, revision and report still match; no `body` exception; a rejected load is cached so it is logged once.
