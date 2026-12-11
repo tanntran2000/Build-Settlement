@@ -1,0 +1,460 @@
+HEAD: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Tree: aeabeef4fca59dca8658ced730deaa58feffe3e8
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: green-nav
+UTC start: 2026-12-10T14:19:55.274Z
+
+UTC start: 2026-12-10T14:19:55.277Z
+Command: npx playwright test tests/e2e/character-life-navigation-accessibility.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 16 tests using 1 worker
+
+
+[1/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 375px
+  1) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 375px 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      25 |     await writeFile(path, JSON.stringify({ viewport, measurements, focus, failures }, null, 2));
+      26 |     await info.attach('goods-accessibility', { path, contentType: 'application/json' });
+    > 27 |     expect([...new Set(failures)]).toEqual([]);
+         |                                    ^
+      28 |   });
+      29 | }
+      30 |
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:27:36
+
+    attachment #1: goods-accessibility (application/json) ──────────────────────────────────────────
+    test-results\character-life-navigation--7657e-tock-accessibility-at-375px-chromium\attachments\goods-accessibility-884b20812e06fd7a7008dfe1ad74756e7301834f.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--7657e-tock-accessibility-at-375px-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--7657e-tock-accessibility-at-375px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--7657e-tock-accessibility-at-375px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[2/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 1280px
+  2) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 1280px 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      25 |     await writeFile(path, JSON.stringify({ viewport, measurements, focus, failures }, null, 2));
+      26 |     await info.attach('goods-accessibility', { path, contentType: 'application/json' });
+    > 27 |     expect([...new Set(failures)]).toEqual([]);
+         |                                    ^
+      28 |   });
+      29 | }
+      30 |
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:27:36
+
+    attachment #1: goods-accessibility (application/json) ──────────────────────────────────────────
+    test-results\character-life-navigation--afde0-ock-accessibility-at-1280px-chromium\attachments\goods-accessibility-e185f51b75237f435e0fae9b1cda109224e52537.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--afde0-ock-accessibility-at-1280px-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--afde0-ock-accessibility-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--afde0-ock-accessibility-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[3/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 1600px › native control text preserves active and inactive contrast
+[4/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1600px › life shell accessibility baseline
+  3) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1600px › life shell accessibility baseline 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      326 |       await writeFile(path, JSON.stringify({ method: 'CSS viewport widths; no calibrated zoom or screen-reader claim', measurements, tabCounts, focus, failures }, null, 2));
+      327 |       await info.attach('measurements', { path, contentType: 'application/json' });
+    > 328 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      329 |     });
+      330 |
+      331 |     test('long character and report content reflows', async ({ page }, info) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:328:38
+
+    attachment #1: measurements (application/json) ─────────────────────────────────────────────────
+    test-results\character-life-navigation--f621c-hell-accessibility-baseline-chromium\attachments\measurements-783b42cec1572c0db8391aed3abf39e5525409fa.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--f621c-hell-accessibility-baseline-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--f621c-hell-accessibility-baseline-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--f621c-hell-accessibility-baseline-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[5/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1600px › long character and report content reflows
+  4) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1600px › long character and report content reflows 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      396 |       await writeFile(path, JSON.stringify({ measurements, sizes, columns, failures }, null, 2));
+      397 |       await info.attach('reflow', { path, contentType: 'application/json' });
+    > 398 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      399 |     });
+      400 |   });
+      401 | }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:398:38
+
+    attachment #1: reflow (application/json) ───────────────────────────────────────────────────────
+    test-results\character-life-navigation--d9965--and-report-content-reflows-chromium\attachments\reflow-7e7df7f6c1cd916a7161b3237de181b523acceb6.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--d9965--and-report-content-reflows-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--d9965--and-report-content-reflows-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--d9965--and-report-content-reflows-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[6/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 1280px › native control text preserves active and inactive contrast
+[7/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1280px › life shell accessibility baseline
+  5) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1280px › life shell accessibility baseline 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      326 |       await writeFile(path, JSON.stringify({ method: 'CSS viewport widths; no calibrated zoom or screen-reader claim', measurements, tabCounts, focus, failures }, null, 2));
+      327 |       await info.attach('measurements', { path, contentType: 'application/json' });
+    > 328 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      329 |     });
+      330 |
+      331 |     test('long character and report content reflows', async ({ page }, info) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:328:38
+
+    attachment #1: measurements (application/json) ─────────────────────────────────────────────────
+    test-results\character-life-navigation--e57a3-hell-accessibility-baseline-chromium\attachments\measurements-8aa6b4910d4a7cfdabe5dd52e3720c1bc08052e4.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--e57a3-hell-accessibility-baseline-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--e57a3-hell-accessibility-baseline-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--e57a3-hell-accessibility-baseline-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[8/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1280px › long character and report content reflows
+  6) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1280px › long character and report content reflows 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      396 |       await writeFile(path, JSON.stringify({ measurements, sizes, columns, failures }, null, 2));
+      397 |       await info.attach('reflow', { path, contentType: 'application/json' });
+    > 398 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      399 |     });
+      400 |   });
+      401 | }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:398:38
+
+    attachment #1: reflow (application/json) ───────────────────────────────────────────────────────
+    test-results\character-life-navigation--ca2f8--and-report-content-reflows-chromium\attachments\reflow-367d63e350aa8267863d4ec06a4fe6048fb32938.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--ca2f8--and-report-content-reflows-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--ca2f8--and-report-content-reflows-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--ca2f8--and-report-content-reflows-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[9/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 375px › native control text preserves active and inactive contrast
+[10/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 375px › life shell accessibility baseline
+  7) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 375px › life shell accessibility baseline 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      326 |       await writeFile(path, JSON.stringify({ method: 'CSS viewport widths; no calibrated zoom or screen-reader claim', measurements, tabCounts, focus, failures }, null, 2));
+      327 |       await info.attach('measurements', { path, contentType: 'application/json' });
+    > 328 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      329 |     });
+      330 |
+      331 |     test('long character and report content reflows', async ({ page }, info) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:328:38
+
+    attachment #1: measurements (application/json) ─────────────────────────────────────────────────
+    test-results\character-life-navigation--c0613-hell-accessibility-baseline-chromium\attachments\measurements-23707a6d1a4c86dd14f7bb8782de171f02bf0816.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--c0613-hell-accessibility-baseline-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--c0613-hell-accessibility-baseline-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--c0613-hell-accessibility-baseline-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[11/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 375px › long character and report content reflows
+  8) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 375px › long character and report content reflows 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      396 |       await writeFile(path, JSON.stringify({ measurements, sizes, columns, failures }, null, 2));
+      397 |       await info.attach('reflow', { path, contentType: 'application/json' });
+    > 398 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      399 |     });
+      400 |   });
+      401 | }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:398:38
+
+    attachment #1: reflow (application/json) ───────────────────────────────────────────────────────
+    test-results\character-life-navigation--89cf1--and-report-content-reflows-chromium\attachments\reflow-d7cae562f2832b1d593dc644efe05a309423b919.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--89cf1--and-report-content-reflows-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--89cf1--and-report-content-reflows-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--89cf1--and-report-content-reflows-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[12/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:212:5 › accessibility at 320px › native control text preserves active and inactive contrast
+[13/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 320px › life shell accessibility baseline
+  9) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 320px › life shell accessibility baseline 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      326 |       await writeFile(path, JSON.stringify({ method: 'CSS viewport widths; no calibrated zoom or screen-reader claim', measurements, tabCounts, focus, failures }, null, 2));
+      327 |       await info.attach('measurements', { path, contentType: 'application/json' });
+    > 328 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      329 |     });
+      330 |
+      331 |     test('long character and report content reflows', async ({ page }, info) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:328:38
+
+    attachment #1: measurements (application/json) ─────────────────────────────────────────────────
+    test-results\character-life-navigation--0585a-hell-accessibility-baseline-chromium\attachments\measurements-29bb9ff1b222c47946d35b0b1f32550776879e92.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--0585a-hell-accessibility-baseline-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--0585a-hell-accessibility-baseline-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--0585a-hell-accessibility-baseline-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[14/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 320px › long character and report content reflows
+  10) [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 320px › long character and report content reflows 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "control boundary below 3: Actions 5/5",
+    + ]
+
+      396 |       await writeFile(path, JSON.stringify({ measurements, sizes, columns, failures }, null, 2));
+      397 |       await info.attach('reflow', { path, contentType: 'application/json' });
+    > 398 |       expect([...new Set(failures)]).toEqual([]);
+          |                                      ^
+      399 |     });
+      400 |   });
+      401 | }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation-accessibility.spec.ts:398:38
+
+    attachment #1: reflow (application/json) ───────────────────────────────────────────────────────
+    test-results\character-life-navigation--77412--and-report-content-reflows-chromium\attachments\reflow-08639836bafae7dd4832f1edfc7a1d721dba5635.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\character-life-navigation--77412--and-report-content-reflows-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\character-life-navigation--77412--and-report-content-reflows-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\character-life-navigation--77412--and-report-content-reflows-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[15/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:404:1 › ledger font family at 1280px
+[16/16] [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:410:1 › ledger fonts blocked reflows at 375px with 44px buttons
+  10 failed
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 375px 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 1280px 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1600px › life shell accessibility baseline 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1600px › long character and report content reflows 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 1280px › life shell accessibility baseline 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 1280px › long character and report content reflows 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 375px › life shell accessibility baseline 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 375px › long character and report content reflows 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:252:5 › accessibility at 320px › life shell accessibility baseline 
+    [chromium] › tests\e2e\character-life-navigation-accessibility.spec.ts:331:5 › accessibility at 320px › long character and report content reflows 
+  6 passed (13.1m)
+
+STDERR:
+[WebServer] (node:21036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:23316) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25516) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19920) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24212) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27800) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-10T14:33:01.849Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx playwright test tests/e2e/character-life-navigation-accessibility.spec.ts --reporter=line
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-10T14:33:01.853Z

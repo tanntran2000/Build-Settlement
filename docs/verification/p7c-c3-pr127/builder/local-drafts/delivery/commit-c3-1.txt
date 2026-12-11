@@ -1,0 +1,17 @@
+feat(ui): npc actions panel, refusal and request cards
+
+Add the seven NPC action controls, saved-refusal and request cards, the weekly action counter and keyboard tooltip, jealousy and attention profile lines, and grouped household report entries. Keep the Actions panel in the existing lazy NpcSheet chunk. Export the existing read-only semantic guards for dispatchers and UI without changing simulation rules or saved state.
+
+Keep the approved integer A016 fixture and explicit import-revision/notice-instance assertions. Reuse the header's ledger-plaque style for the counter boundary and focus treatment. First download is 199993 B gzip (base 198142 B); the style fix adds 3 B. No budget, timeout or assertion threshold changed.
+
+Validation: 32 view unit tests, 24 actions browser cases, 16 navigation accessibility cases, 16 existing sheet cases, 2 household cases, 8 ledger cases, and the consent/week/simple/household-week suites passed. Workspace typecheck passed; full unit suite passed 3875 tests in 188 files.
+
+Owner decisions, Tân, 2026-12-10, verbatim:
+- "Ok bắt đầu C3 đi"
+- "Duyệt cả 5 theo A (Recommended)"
+- "Use run:red-typecheck (Recommended)"
+- "Rerun size test with JSON (Recommended)"
+- "Sửa A016 + viết lại report, rồi GREEN (Recommended)"
+- "Sửa 2 test rồi đi tiếp (Recommended)"
+- "Giữ C3, xử lý trước P7-D (Recommended)"
+- "Builder sửa style nút (Recommended)"

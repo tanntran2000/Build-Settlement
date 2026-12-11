@@ -1,0 +1,965 @@
+HEAD: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Tree: aeabeef4fca59dca8658ced730deaa58feffe3e8
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: red-e2e
+UTC start: 2026-12-10T13:08:59.968Z
+
+UTC start: 2026-12-10T13:08:59.972Z
+Command: npx playwright test tests/e2e/npc-actions.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 24 tests using 1 worker
+
+
+[1/24] [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px
+  1) [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Actions 3/5', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Actions 3/5', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Actions 3/5', exact: true })
+
+
+      50 |     test('shows the Planning action counter and keyboard week tooltip at ' + width + 'px', async ({ page }) => { // E01
+      51 |       const s = fixture(2); s.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(s).character.id, outcome: 'done' }, { seq: 1, action: 'praise', npcId: npc(s, 1).character.id, outcome: 'done' }]; await open(page, imported(s));
+    > 52 |       const counter = page.getByRole('button', { name: 'Actions 3/5', exact: true }); await expect(counter).toBeVisible(); await tabTo(page, counter); const tip = page.getByRole('tooltip');
+         |                                                                                                             ^
+      53 |       await expect(tip).toBeVisible(); await expect(tip.getByRole('listitem')).toHaveText(['Talk · Rhea · Done', 'Praise · Sela · Done']); await page.keyboard.press('Escape'); await expect(tip).toBeHidden(); await expect(counter).toBeFocused();
+      54 |       await open(page, fixture()); await tabTo(page, page.getByRole('button', { name: 'Actions 5/5', exact: true })); await expect(page.getByRole('tooltip')).toHaveText('No actions used this week.');
+      55 |     });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:52:109
+
+    Error Context: test-results\npc-actions-NPC-actions-at-fdaf7-oard-week-tooltip-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-fdaf7-oard-week-tooltip-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-fdaf7-oard-week-tooltip-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[2/24] [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px
+  2) [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      55 |     });
+      56 |     test('exposes seven action controls with exact disabled descriptions at ' + width + 'px', async ({ page }) => { // E02
+    > 57 |       const ready = fixture(); await open(page, ready); await expect(actions(page)).toBeVisible(); await expect(actions(page).locator('button[data-npc-action]')).toHaveText(actionNames);
+         |                                                                                     ^
+      58 |       const cases: { s: S; names: string[]; reason: string }[] = [{ s: full(fixture()), names: actionNames, reason: 'No action points remain this week.' }];
+      59 |       const noTavern = fixture(); noTavern.city.tiles.find(t => t.id === 'service-1')!.building = null; cases.push({ s: imported(noTavern), names: ['Date (1 action)'], reason: 'An operating Tavern is required for a Date.' });
+      60 |       const noItem = fixture(); noItem.city.society!.items.storage = []; cases.push({ s: imported(noItem), names: ['Gift (1 action)'], reason: 'Select an item in storage.' });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:57:85
+
+    Error Context: test-results\npc-actions-NPC-actions-at-a1db5-bled-descriptions-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-a1db5-bled-descriptions-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-a1db5-bled-descriptions-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[3/24] [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px
+  3) [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      67 |     test('selects one stored Gift by instance and dispatches once at ' + width + 'px', async ({ page }) => { // E03
+      68 |       const s = fixture(), items = s.city.society!.items; items.storage.push({ item: { id: 2, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }); items.inventory = [{ id: 3, defId: 'common-ring' }]; items.nextItemId = 4;
+    > 69 |       const state = imported(s); await open(page, state); await expect(actions(page)).toBeVisible(); await keyActivate(page, actions(page).getByRole('button', { name: 'Gift (1 action)', exact: true })); await expect(actions(page).getByRole('heading', { name: 'Choose a gift', exact: true })).toBeVisible();
+         |                                                                                       ^
+      70 |       const picker = actions(page).getByLabel('Storage item', { exact: true }); await expect(picker.locator('option')).toHaveText(['Plain Ring · Common · Expires week 4', 'Plain Ring · Common · Expires week 4']); expect(await picker.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(['1', '2']);
+      71 |       await choose(page, picker, '2'); await keyActivate(page, actions(page).getByRole('button', { name: 'Give gift (1 action)', exact: true })); const expected = act(state, 'NPC_ACTION', { npcId: npc(state).character.id, action: 'gift', itemId: 2 }).next; expect(expected.city.society!.items.storage.map(x => x.item.id)).toStrictEqual([1]); expect(core.actionPointsLeft(expected)).toBe(4); await saved(page, expected);
+      72 |       await open(page, state); await keyActivate(page, actions(page).getByRole('button', { name: 'Gift (1 action)', exact: true })); await keyActivate(page, actions(page).getByRole('button', { name: 'Cancel gift', exact: true })); await saved(page, state);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:69:87
+
+    Error Context: test-results\npc-actions-NPC-actions-at-a8b27-d-dispatches-once-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-a8b27-d-dispatches-once-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-a8b27-d-dispatches-once-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[4/24] [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px
+  4) [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      73 |     });
+      74 |     test('lists all Intimacy parts and dispatches the selected part at ' + width + 'px', async ({ page }) => { // E04
+    > 75 |       const s = fixture(); await open(page, s); await expect(actions(page)).toBeVisible();
+         |                                                                             ^
+      76 |       await expect(actions(page).locator('[data-consent-action="date"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="date"] [data-consent-factors] li')).toHaveText(['affection', 'attraction', 'Lust']);
+      77 |       await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-factors] li')).toHaveText(['affection', 'Intimacy', 'attraction']); expect(await actions(page).locator('[data-consent-action]').allTextContents()).toStrictEqual((await actions(page).locator('[data-consent-action]').allTextContents()).map(t => t.replace(/\d+%/g, '')));
+      78 |       await keyActivate(page, actions(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })); await expect(actions(page).getByRole('heading', { name: 'Choose a part', exact: true })).toBeVisible(); const picker = actions(page).getByLabel('Intimacy part', { exact: true }); await expect(picker.locator('option')).toHaveText(partNames); expect(await picker.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(partIds);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:75:77
+
+    Error Context: test-results\npc-actions-NPC-actions-at-d4f65-the-selected-part-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-d4f65-the-selected-part-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-d4f65-the-selected-part-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[5/24] [chromium] › tests\e2e\npc-actions.spec.ts:81:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px
+  5) [chromium] › tests\e2e\npc-actions.spec.ts:81:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+
+
+      80 |     });
+      81 |     test('accepts a saved refusal without refunding its point at ' + width + 'px', async ({ page }) => { // E05
+    > 82 |       const s = pending(fixture(2)); await open(page, s, 1); await expect(characterWindow(page).getByText('She refuses.', { exact: true })).toBeVisible(); const card = characterWindow(page).getByRole('group', { name: 'Refusal from Rhea', exact: true });
+         |                                                                                                                                             ^
+      83 |       await expect(card.getByRole('button')).toHaveText(['Accept her answer', 'Force her']); await expect(card.locator('[data-force-band]')).toHaveText('Uncertain');
+      84 |       await keyActivate(page, card.getByRole('button', { name: 'Accept her answer', exact: true })); const next = act(s, 'ANSWER_REFUSAL', { choice: 'accept' }).next; expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'date', npcId: npc(s).character.id, outcome: 'refusalAccepted' }]); expect(npc(next).character.relationshipToPlayer.trust).toBe(42); expect(next.player.actions.pending).toBe(null); await expect(page.getByRole('button', { name: 'Actions 4/5', exact: true })).toBeVisible(); await expect(card).toHaveCount(0); await saved(page, next);
+      85 |     });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:82:141
+
+    Error Context: test-results\npc-actions-NPC-actions-at-0751a-funding-its-point-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-0751a-funding-its-point-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-0751a-funding-its-point-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[6/24] [chromium] › tests\e2e\npc-actions.spec.ts:86:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px
+  6) [chromium] › tests\e2e\npc-actions.spec.ts:86:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+
+
+      85 |     });
+      86 |     test('keeps the same Force result after a checkpoint reload at ' + width + 'px', async ({ page }) => { // E06
+    > 87 |       const s = pending(fixture(), 'intimacy', 'mouth'); await open(page, s); await expect(characterWindow(page).getByText('She refuses.', { exact: true })).toBeVisible();
+         |                                                                                                                                                              ^
+      88 |       const uninterrupted = act(s, 'ANSWER_REFUSAL', { choice: 'force' }).next, checkpoint = await exportLife(page); expect(checkpoint).toStrictEqual(s); await importLife(page, checkpoint); await selectPerson(page, npc(s).character.id); await selectArea(page, 'Description');
+      89 |       const card = characterWindow(page).getByRole('group', { name: 'Refusal from Rhea', exact: true }); await expect(card.locator('[data-force-band]')).toHaveText('Uncertain'); await keyActivate(page, card.getByRole('button', { name: 'Force her', exact: true })); await saved(page, uninterrupted); expect(uninterrupted.player.actions.entries.length).toBe(1); expect(core.actionPointsLeft(uninterrupted)).toBe(4);
+      90 |       for (const status of ['slave', 'servant', 'lifelong'] as const) { const state = pending(fixture(1, status)); await open(page, state); const choice = characterWindow(page).getByRole('group', { name: 'Refusal from Rhea', exact: true }).getByRole('button', { name: 'Force her', exact: true }); if (status === 'lifelong') await expect(choice).toHaveCount(0); else { await expect(choice).toBeVisible(); await expect(choice).toBeEnabled(); } }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:87:158
+
+    Error Context: test-results\npc-actions-NPC-actions-at-2dd1d-checkpoint-reload-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-2dd1d-checkpoint-reload-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-2dd1d-checkpoint-reload-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[7/24] [chromium] › tests\e2e\npc-actions.spec.ts:93:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px
+  7) [chromium] › tests\e2e\npc-actions.spec.ts:93:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Accept (1 action)', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Accept (1 action)', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Accept (1 action)', exact: true })
+
+
+       96 |         if (site === 'roster') group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
+       97 |         if (site === 'homes') { await go(page, 'city'); await keyActivate(page, page.getByTestId('trial-tile-estate-2')); group = page.getByRole('region', { name: 'Home residents', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }); }
+    >  98 |         await expect(group.getByRole('button', { name: 'Accept (1 action)', exact: true })).toBeVisible(); await expect(group.getByRole('button', { name: 'Refuse', exact: true })).toBeVisible(); const select = group.getByLabel('Part', { exact: true }); await expect(select.locator('option')).toHaveText(partNames); expect(await select.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(partIds);
+          |                                                                                             ^
+       99 |         const ids = await page.locator('[data-household-notice] [id]').evaluateAll(nodes => nodes.map(n => n.id)); expect(ids.length).toBeGreaterThanOrEqual(3); expect(new Set(ids).size).toBe(ids.length);
+      100 |         await choose(page, select, part); await keyActivate(page, group.getByRole('button', { name: 'Accept (1 action)', exact: true })); const next = act(s, 'ANSWER_NOTICE', { npcId: npc(s).character.id, choice: 'accept', part }).next; expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'request', npcId: npc(s).character.id, outcome: 'done' }]); expect(core.actionPointsLeft(next)).toBe(4); expect(npc(next).household.notice).toBe(null); await saved(page, next);
+      101 |       }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:98:93
+
+    Error Context: test-results\npc-actions-NPC-actions-at-e2383-r-sheet-and-Homes-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-e2383-r-sheet-and-Homes-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-e2383-r-sheet-and-Homes-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[8/24] [chromium] › tests\e2e\npc-actions.spec.ts:103:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px
+  8) [chromium] › tests\e2e\npc-actions.spec.ts:103:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Refuse', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Refuse', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Refuse', exact: true })
+
+
+      102 |     });
+      103 |     test('refuses a request for free and explains every blocked Accept at ' + width + 'px', async ({ page }) => { // E08
+    > 104 |       const s = fixture(); npc(s).household.notice = 'request'; const state = imported(s); await open(page, state); await expect(notice(page, state).getByRole('button', { name: 'Refuse', exact: true })).toBeVisible(); await keyActivate(page, notice(page, state).getByRole('button', { name: 'Refuse', exact: true })); const declined = act(state, 'ANSWER_NOTICE', { npcId: npc(state).character.id, choice: 'decline' }).next; expect(npc(declined).character.relationshipToPlayer.affection).toBe(57); expect(declined.player.actions.entries).toStrictEqual([]); expect(npc(declined).household.notice).toBe(null); await saved(page, declined);
+          |                                                                                                                                                                                                            ^
+      105 |       const cases: { s: S; index: number; reason: string; refuseEnabled: boolean }[] = [];
+      106 |       const noPoints = full(fixture()); npc(noPoints).household.notice = 'request'; cases.push({ s: imported(noPoints), index: 0, reason: 'No action points remain this week.', refuseEnabled: true });
+      107 |       const locked = fixture(); npc(locked).household.notice = 'request'; npc(locked).interaction.consentLocked = true; cases.push({ s: imported(locked), index: 0, reason: 'She refuses you until the week ends', refuseEnabled: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:104:204
+
+    Error Context: test-results\npc-actions-NPC-actions-at-af9b4-ry-blocked-Accept-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-af9b4-ry-blocked-Accept-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-af9b4-ry-blocked-Accept-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[9/24] [chromium] › tests\e2e\npc-actions.spec.ts:112:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px
+  9) [chromium] › tests\e2e\npc-actions.spec.ts:112:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tabpanel', { name: 'Profile', exact: true }).locator(':scope > dl > div').filter({ has: getByText('Jealousy', { exact: true }) }).locator('dd')
+    Expected: "45 · Moderate"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tabpanel', { name: 'Profile', exact: true }).locator(':scope > dl > div').filter({ has: getByText('Jealousy', { exact: true }) }).locator('dd') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tabpanel', { name: 'Profile', exact: true }).locator(':scope > dl > div').filter({ has: getByText('Jealousy', { exact: true }) }).locator('dd')
+
+
+      111 |     });
+      112 |     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
+    > 113 |       for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^
+      114 |     });
+      115 |     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
+      116 |       for (const result of ['success', 'failure'] as const) {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:113:455
+
+    Error Context: test-results\npc-actions-NPC-actions-at-49614-without-attention-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-49614-without-attention-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-49614-without-attention-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[10/24] [chromium] › tests\e2e\npc-actions.spec.ts:115:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px
+  10) [chromium] › tests\e2e\npc-actions.spec.ts:115:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      117 |         let release!: () => void, requested!: () => void; const held = new Promise<void>(resolve => { release = resolve; }), seen = new Promise<void>(resolve => { requested = resolve; });
+      118 |         await page.route('**/assets/NpcSheet-*.js', async route => { requested(); await held; if (result === 'success') await route.continue(); else await route.abort(); });
+    > 119 |         try { const s = fixture(); await page.goto('/?mode=world-life'); await importLife(page, s); await go(page, 'characters'); await keyActivate(page, charactersView(page).getByTestId('character-' + npc(s).character.id)); await seen; await page.getByTestId('life-shell').locator('aside p').first().click(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); release(); if (result === 'success') { await expect(sheet(page)).toBeVisible(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); await expect(actions(page)).toBeVisible(); } else { await expect(characterWindow(page).getByText('Could not load this panel.', { exact: true })).toBeVisible(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); } expect(await characterWindow(page).getByRole('heading').evaluateAll(nodes => nodes.some(n => n === document.activeElement))).toBe(false); } finally { release(); await page.unroute('**/assets/NpcSheet-*.js'); }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+      120 |       }
+      121 |     });
+      122 |     test('renders household interactions grouped with opening NPC names at ' + width + 'px', async ({ page }) => { // E11
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:119:595
+
+    Error Context: test-results\npc-actions-NPC-actions-at-049c0-eet-load-finishes-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-049c0-eet-load-finishes-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-049c0-eet-load-finishes-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[11/24] [chromium] › tests\e2e\npc-actions.spec.ts:122:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px
+  11) [chromium] › tests\e2e\npc-actions.spec.ts:122:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'With your household', exact: true }).getByRole('heading', { name: 'With your household', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'With your household', exact: true }).getByRole('heading', { name: 'With your household', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'With your household', exact: true }).getByRole('heading', { name: 'With your household', exact: true })
+
+
+      123 |       const s = fixture(2); s.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(s).character.id, outcome: 'done' }, { seq: 1, action: 'date', npcId: npc(s, 1).character.id, outcome: 'refusalAccepted' }]; npc(s).life.arousal = 90;
+      124 |       const state = imported(s), r = act(state, 'END_WEEK', { expectedWeek: state.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, state); await keyActivate(page, page.getByTestId('life-end-week'));
+    > 125 |       const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+          |                                                                                                                                                                                        ^
+      126 |       expect(await section.locator('[data-npc-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-npc-id')))).toStrictEqual([npc(s).character.id, npc(s, 1).character.id].sort());
+      127 |       await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
+      128 |       const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done']);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:125:184
+
+    Error Context: test-results\npc-actions-NPC-actions-at-784f8-opening-NPC-names-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-784f8-opening-NPC-names-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-784f8-opening-NPC-names-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[12/24] [chromium] › tests\e2e\npc-actions.spec.ts:130:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px
+  12) [chromium] › tests\e2e\npc-actions.spec.ts:130:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      129 |     });
+      130 |     test('keeps keyboard focus visible and captures the three action surfaces at ' + width + 'px', async ({ page }, info) => { // E12
+    > 131 |       const s = fixture(), metrics = []; await open(page, s); await expect(actions(page)).toBeVisible();
+          |                                                                                           ^
+      132 |       const audit = async (root: Locator) => { const m = await measure(root); metrics.push(m); await expect(page.locator(':focus')).toBeInViewport({ ratio: 1 }); expect(m.overflow).toBe(false); expect(m.focus.hidden).toBe(false); expect(m.focus.outline).toBeGreaterThanOrEqual(3); expect(m.focus.ratio).toBeGreaterThanOrEqual(3); for (const text of m.text) expect(text.ratio, text.label).toBeGreaterThanOrEqual(4.5); for (const control of m.controls) { expect(control.width, control.label ?? '').toBeGreaterThanOrEqual(44); expect(control.height, control.label ?? '').toBeGreaterThanOrEqual(44); } };
+      133 |       for (const name of actionNames) { await tabTo(page, actions(page).getByRole('button', { name, exact: true })); await audit(actions(page)); }
+      134 |       await capture(page, info, width, 'panel'); await keyActivate(page, actions(page).getByRole('button', { name: 'Gift (1 action)', exact: true })); await choose(page, actions(page).getByLabel('Storage item', { exact: true }), '1'); await keyActivate(page, actions(page).getByRole('button', { name: 'Cancel gift', exact: true }));
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:131:91
+
+    Error Context: test-results\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[13/24] [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px
+  13) [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('button', { name: 'Actions 3/5', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('button', { name: 'Actions 3/5', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Actions 3/5', exact: true })
+
+
+      50 |     test('shows the Planning action counter and keyboard week tooltip at ' + width + 'px', async ({ page }) => { // E01
+      51 |       const s = fixture(2); s.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(s).character.id, outcome: 'done' }, { seq: 1, action: 'praise', npcId: npc(s, 1).character.id, outcome: 'done' }]; await open(page, imported(s));
+    > 52 |       const counter = page.getByRole('button', { name: 'Actions 3/5', exact: true }); await expect(counter).toBeVisible(); await tabTo(page, counter); const tip = page.getByRole('tooltip');
+         |                                                                                                             ^
+      53 |       await expect(tip).toBeVisible(); await expect(tip.getByRole('listitem')).toHaveText(['Talk · Rhea · Done', 'Praise · Sela · Done']); await page.keyboard.press('Escape'); await expect(tip).toBeHidden(); await expect(counter).toBeFocused();
+      54 |       await open(page, fixture()); await tabTo(page, page.getByRole('button', { name: 'Actions 5/5', exact: true })); await expect(page.getByRole('tooltip')).toHaveText('No actions used this week.');
+      55 |     });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:52:109
+
+    Error Context: test-results\npc-actions-NPC-actions-at-acbe9-oard-week-tooltip-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-acbe9-oard-week-tooltip-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-acbe9-oard-week-tooltip-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[14/24] [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px
+  14) [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      55 |     });
+      56 |     test('exposes seven action controls with exact disabled descriptions at ' + width + 'px', async ({ page }) => { // E02
+    > 57 |       const ready = fixture(); await open(page, ready); await expect(actions(page)).toBeVisible(); await expect(actions(page).locator('button[data-npc-action]')).toHaveText(actionNames);
+         |                                                                                     ^
+      58 |       const cases: { s: S; names: string[]; reason: string }[] = [{ s: full(fixture()), names: actionNames, reason: 'No action points remain this week.' }];
+      59 |       const noTavern = fixture(); noTavern.city.tiles.find(t => t.id === 'service-1')!.building = null; cases.push({ s: imported(noTavern), names: ['Date (1 action)'], reason: 'An operating Tavern is required for a Date.' });
+      60 |       const noItem = fixture(); noItem.city.society!.items.storage = []; cases.push({ s: imported(noItem), names: ['Gift (1 action)'], reason: 'Select an item in storage.' });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:57:85
+
+    Error Context: test-results\npc-actions-NPC-actions-at-ec541-bled-descriptions-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-ec541-bled-descriptions-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-ec541-bled-descriptions-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[15/24] [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px
+  15) [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      67 |     test('selects one stored Gift by instance and dispatches once at ' + width + 'px', async ({ page }) => { // E03
+      68 |       const s = fixture(), items = s.city.society!.items; items.storage.push({ item: { id: 2, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }); items.inventory = [{ id: 3, defId: 'common-ring' }]; items.nextItemId = 4;
+    > 69 |       const state = imported(s); await open(page, state); await expect(actions(page)).toBeVisible(); await keyActivate(page, actions(page).getByRole('button', { name: 'Gift (1 action)', exact: true })); await expect(actions(page).getByRole('heading', { name: 'Choose a gift', exact: true })).toBeVisible();
+         |                                                                                       ^
+      70 |       const picker = actions(page).getByLabel('Storage item', { exact: true }); await expect(picker.locator('option')).toHaveText(['Plain Ring · Common · Expires week 4', 'Plain Ring · Common · Expires week 4']); expect(await picker.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(['1', '2']);
+      71 |       await choose(page, picker, '2'); await keyActivate(page, actions(page).getByRole('button', { name: 'Give gift (1 action)', exact: true })); const expected = act(state, 'NPC_ACTION', { npcId: npc(state).character.id, action: 'gift', itemId: 2 }).next; expect(expected.city.society!.items.storage.map(x => x.item.id)).toStrictEqual([1]); expect(core.actionPointsLeft(expected)).toBe(4); await saved(page, expected);
+      72 |       await open(page, state); await keyActivate(page, actions(page).getByRole('button', { name: 'Gift (1 action)', exact: true })); await keyActivate(page, actions(page).getByRole('button', { name: 'Cancel gift', exact: true })); await saved(page, state);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:69:87
+
+    Error Context: test-results\npc-actions-NPC-actions-at-4a858-d-dispatches-once-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-4a858-d-dispatches-once-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-4a858-d-dispatches-once-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[16/24] [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px
+  16) [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      73 |     });
+      74 |     test('lists all Intimacy parts and dispatches the selected part at ' + width + 'px', async ({ page }) => { // E04
+    > 75 |       const s = fixture(); await open(page, s); await expect(actions(page)).toBeVisible();
+         |                                                                             ^
+      76 |       await expect(actions(page).locator('[data-consent-action="date"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="date"] [data-consent-factors] li')).toHaveText(['affection', 'attraction', 'Lust']);
+      77 |       await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-factors] li')).toHaveText(['affection', 'Intimacy', 'attraction']); expect(await actions(page).locator('[data-consent-action]').allTextContents()).toStrictEqual((await actions(page).locator('[data-consent-action]').allTextContents()).map(t => t.replace(/\d+%/g, '')));
+      78 |       await keyActivate(page, actions(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })); await expect(actions(page).getByRole('heading', { name: 'Choose a part', exact: true })).toBeVisible(); const picker = actions(page).getByLabel('Intimacy part', { exact: true }); await expect(picker.locator('option')).toHaveText(partNames); expect(await picker.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(partIds);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:75:77
+
+    Error Context: test-results\npc-actions-NPC-actions-at-7e8a5-the-selected-part-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-7e8a5-the-selected-part-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-7e8a5-the-selected-part-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[17/24] [chromium] › tests\e2e\npc-actions.spec.ts:81:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px
+  17) [chromium] › tests\e2e\npc-actions.spec.ts:81:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+
+
+      80 |     });
+      81 |     test('accepts a saved refusal without refunding its point at ' + width + 'px', async ({ page }) => { // E05
+    > 82 |       const s = pending(fixture(2)); await open(page, s, 1); await expect(characterWindow(page).getByText('She refuses.', { exact: true })).toBeVisible(); const card = characterWindow(page).getByRole('group', { name: 'Refusal from Rhea', exact: true });
+         |                                                                                                                                             ^
+      83 |       await expect(card.getByRole('button')).toHaveText(['Accept her answer', 'Force her']); await expect(card.locator('[data-force-band]')).toHaveText('Uncertain');
+      84 |       await keyActivate(page, card.getByRole('button', { name: 'Accept her answer', exact: true })); const next = act(s, 'ANSWER_REFUSAL', { choice: 'accept' }).next; expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'date', npcId: npc(s).character.id, outcome: 'refusalAccepted' }]); expect(npc(next).character.relationshipToPlayer.trust).toBe(42); expect(next.player.actions.pending).toBe(null); await expect(page.getByRole('button', { name: 'Actions 4/5', exact: true })).toBeVisible(); await expect(card).toHaveCount(0); await saved(page, next);
+      85 |     });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:82:141
+
+    Error Context: test-results\npc-actions-NPC-actions-at-5cbaa-funding-its-point-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-5cbaa-funding-its-point-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-5cbaa-funding-its-point-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[18/24] [chromium] › tests\e2e\npc-actions.spec.ts:86:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px
+  18) [chromium] › tests\e2e\npc-actions.spec.ts:86:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByText('She refuses.', { exact: true })
+
+
+      85 |     });
+      86 |     test('keeps the same Force result after a checkpoint reload at ' + width + 'px', async ({ page }) => { // E06
+    > 87 |       const s = pending(fixture(), 'intimacy', 'mouth'); await open(page, s); await expect(characterWindow(page).getByText('She refuses.', { exact: true })).toBeVisible();
+         |                                                                                                                                                              ^
+      88 |       const uninterrupted = act(s, 'ANSWER_REFUSAL', { choice: 'force' }).next, checkpoint = await exportLife(page); expect(checkpoint).toStrictEqual(s); await importLife(page, checkpoint); await selectPerson(page, npc(s).character.id); await selectArea(page, 'Description');
+      89 |       const card = characterWindow(page).getByRole('group', { name: 'Refusal from Rhea', exact: true }); await expect(card.locator('[data-force-band]')).toHaveText('Uncertain'); await keyActivate(page, card.getByRole('button', { name: 'Force her', exact: true })); await saved(page, uninterrupted); expect(uninterrupted.player.actions.entries.length).toBe(1); expect(core.actionPointsLeft(uninterrupted)).toBe(4);
+      90 |       for (const status of ['slave', 'servant', 'lifelong'] as const) { const state = pending(fixture(1, status)); await open(page, state); const choice = characterWindow(page).getByRole('group', { name: 'Refusal from Rhea', exact: true }).getByRole('button', { name: 'Force her', exact: true }); if (status === 'lifelong') await expect(choice).toHaveCount(0); else { await expect(choice).toBeVisible(); await expect(choice).toBeEnabled(); } }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:87:158
+
+    Error Context: test-results\npc-actions-NPC-actions-at-2e242-checkpoint-reload-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-2e242-checkpoint-reload-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-2e242-checkpoint-reload-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[19/24] [chromium] › tests\e2e\npc-actions.spec.ts:93:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px
+  19) [chromium] › tests\e2e\npc-actions.spec.ts:93:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Accept (1 action)', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Accept (1 action)', exact: true }) with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Accept (1 action)', exact: true })
+
+
+       96 |         if (site === 'roster') group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
+       97 |         if (site === 'homes') { await go(page, 'city'); await keyActivate(page, page.getByTestId('trial-tile-estate-2')); group = page.getByRole('region', { name: 'Home residents', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }); }
+    >  98 |         await expect(group.getByRole('button', { name: 'Accept (1 action)', exact: true })).toBeVisible(); await expect(group.getByRole('button', { name: 'Refuse', exact: true })).toBeVisible(); const select = group.getByLabel('Part', { exact: true }); await expect(select.locator('option')).toHaveText(partNames); expect(await select.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(partIds);
+          |                                                                                             ^
+       99 |         const ids = await page.locator('[data-household-notice] [id]').evaluateAll(nodes => nodes.map(n => n.id)); expect(ids.length).toBeGreaterThanOrEqual(3); expect(new Set(ids).size).toBe(ids.length);
+      100 |         await choose(page, select, part); await keyActivate(page, group.getByRole('button', { name: 'Accept (1 action)', exact: true })); const next = act(s, 'ANSWER_NOTICE', { npcId: npc(s).character.id, choice: 'accept', part }).next; expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'request', npcId: npc(s).character.id, outcome: 'done' }]); expect(core.actionPointsLeft(next)).toBe(4); expect(npc(next).household.notice).toBe(null); await saved(page, next);
+      101 |       }
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:98:93
+
+    Error Context: test-results\npc-actions-NPC-actions-at-31457-r-sheet-and-Homes-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-31457-r-sheet-and-Homes-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-31457-r-sheet-and-Homes-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[20/24] [chromium] › tests\e2e\npc-actions.spec.ts:103:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px
+  20) [chromium] › tests\e2e\npc-actions.spec.ts:103:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Refuse', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Refuse', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByRole('button', { name: 'Refuse', exact: true })
+
+
+      102 |     });
+      103 |     test('refuses a request for free and explains every blocked Accept at ' + width + 'px', async ({ page }) => { // E08
+    > 104 |       const s = fixture(); npc(s).household.notice = 'request'; const state = imported(s); await open(page, state); await expect(notice(page, state).getByRole('button', { name: 'Refuse', exact: true })).toBeVisible(); await keyActivate(page, notice(page, state).getByRole('button', { name: 'Refuse', exact: true })); const declined = act(state, 'ANSWER_NOTICE', { npcId: npc(state).character.id, choice: 'decline' }).next; expect(npc(declined).character.relationshipToPlayer.affection).toBe(57); expect(declined.player.actions.entries).toStrictEqual([]); expect(npc(declined).household.notice).toBe(null); await saved(page, declined);
+          |                                                                                                                                                                                                            ^
+      105 |       const cases: { s: S; index: number; reason: string; refuseEnabled: boolean }[] = [];
+      106 |       const noPoints = full(fixture()); npc(noPoints).household.notice = 'request'; cases.push({ s: imported(noPoints), index: 0, reason: 'No action points remain this week.', refuseEnabled: true });
+      107 |       const locked = fixture(); npc(locked).household.notice = 'request'; npc(locked).interaction.consentLocked = true; cases.push({ s: imported(locked), index: 0, reason: 'She refuses you until the week ends', refuseEnabled: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:104:204
+
+    Error Context: test-results\npc-actions-NPC-actions-at-80fc3-ry-blocked-Accept-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-80fc3-ry-blocked-Accept-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-80fc3-ry-blocked-Accept-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[21/24] [chromium] › tests\e2e\npc-actions.spec.ts:112:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px
+  21) [chromium] › tests\e2e\npc-actions.spec.ts:112:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tabpanel', { name: 'Profile', exact: true }).locator(':scope > dl > div').filter({ has: getByText('Jealousy', { exact: true }) }).locator('dd')
+    Expected: "45 · Moderate"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tabpanel', { name: 'Profile', exact: true }).locator(':scope > dl > div').filter({ has: getByText('Jealousy', { exact: true }) }).locator('dd') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tabpanel', { name: 'Profile', exact: true }).locator(':scope > dl > div').filter({ has: getByText('Jealousy', { exact: true }) }).locator('dd')
+
+
+      111 |     });
+      112 |     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
+    > 113 |       for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^
+      114 |     });
+      115 |     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
+      116 |       for (const result of ['success', 'failure'] as const) {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:113:455
+
+    Error Context: test-results\npc-actions-NPC-actions-at-b5d09-without-attention-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-b5d09-without-attention-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-b5d09-without-attention-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[22/24] [chromium] › tests\e2e\npc-actions.spec.ts:115:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px
+  22) [chromium] › tests\e2e\npc-actions.spec.ts:115:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      117 |         let release!: () => void, requested!: () => void; const held = new Promise<void>(resolve => { release = resolve; }), seen = new Promise<void>(resolve => { requested = resolve; });
+      118 |         await page.route('**/assets/NpcSheet-*.js', async route => { requested(); await held; if (result === 'success') await route.continue(); else await route.abort(); });
+    > 119 |         try { const s = fixture(); await page.goto('/?mode=world-life'); await importLife(page, s); await go(page, 'characters'); await keyActivate(page, charactersView(page).getByTestId('character-' + npc(s).character.id)); await seen; await page.getByTestId('life-shell').locator('aside p').first().click(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); release(); if (result === 'success') { await expect(sheet(page)).toBeVisible(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); await expect(actions(page)).toBeVisible(); } else { await expect(characterWindow(page).getByText('Could not load this panel.', { exact: true })).toBeVisible(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); } expect(await characterWindow(page).getByRole('heading').evaluateAll(nodes => nodes.some(n => n === document.activeElement))).toBe(false); } finally { release(); await page.unroute('**/assets/NpcSheet-*.js'); }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+      120 |       }
+      121 |     });
+      122 |     test('renders household interactions grouped with opening NPC names at ' + width + 'px', async ({ page }) => { // E11
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:119:595
+
+    Error Context: test-results\npc-actions-NPC-actions-at-7f3d7-eet-load-finishes-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-7f3d7-eet-load-finishes-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-7f3d7-eet-load-finishes-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[23/24] [chromium] › tests\e2e\npc-actions.spec.ts:122:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px
+  23) [chromium] › tests\e2e\npc-actions.spec.ts:122:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'With your household', exact: true }).getByRole('heading', { name: 'With your household', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'With your household', exact: true }).getByRole('heading', { name: 'With your household', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'With your household', exact: true }).getByRole('heading', { name: 'With your household', exact: true })
+
+
+      123 |       const s = fixture(2); s.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(s).character.id, outcome: 'done' }, { seq: 1, action: 'date', npcId: npc(s, 1).character.id, outcome: 'refusalAccepted' }]; npc(s).life.arousal = 90;
+      124 |       const state = imported(s), r = act(state, 'END_WEEK', { expectedWeek: state.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, state); await keyActivate(page, page.getByTestId('life-end-week'));
+    > 125 |       const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+          |                                                                                                                                                                                        ^
+      126 |       expect(await section.locator('[data-npc-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-npc-id')))).toStrictEqual([npc(s).character.id, npc(s, 1).character.id].sort());
+      127 |       await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
+      128 |       const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done']);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:125:184
+
+    Error Context: test-results\npc-actions-NPC-actions-at-89aeb-opening-NPC-names-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-89aeb-opening-NPC-names-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-89aeb-opening-NPC-names-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[24/24] [chromium] › tests\e2e\npc-actions.spec.ts:130:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px
+  24) [chromium] › tests\e2e\npc-actions.spec.ts:130:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true })
+
+
+      129 |     });
+      130 |     test('keeps keyboard focus visible and captures the three action surfaces at ' + width + 'px', async ({ page }, info) => { // E12
+    > 131 |       const s = fixture(), metrics = []; await open(page, s); await expect(actions(page)).toBeVisible();
+          |                                                                                           ^
+      132 |       const audit = async (root: Locator) => { const m = await measure(root); metrics.push(m); await expect(page.locator(':focus')).toBeInViewport({ ratio: 1 }); expect(m.overflow).toBe(false); expect(m.focus.hidden).toBe(false); expect(m.focus.outline).toBeGreaterThanOrEqual(3); expect(m.focus.ratio).toBeGreaterThanOrEqual(3); for (const text of m.text) expect(text.ratio, text.label).toBeGreaterThanOrEqual(4.5); for (const control of m.controls) { expect(control.width, control.label ?? '').toBeGreaterThanOrEqual(44); expect(control.height, control.label ?? '').toBeGreaterThanOrEqual(44); } };
+      133 |       for (const name of actionNames) { await tabTo(page, actions(page).getByRole('button', { name, exact: true })); await audit(actions(page)); }
+      134 |       await capture(page, info, width, 'panel'); await keyActivate(page, actions(page).getByRole('button', { name: 'Gift (1 action)', exact: true })); await choose(page, actions(page).getByLabel('Storage item', { exact: true }), '1'); await keyActivate(page, actions(page).getByRole('button', { name: 'Cancel gift', exact: true }));
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:131:91
+
+    Error Context: test-results\npc-actions-NPC-actions-at-35cc6-e-action-surfaces-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-35cc6-e-action-surfaces-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-35cc6-e-action-surfaces-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  24 failed
+    [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:81:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:86:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:93:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:103:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:112:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:115:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:122:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:130:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:81:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:86:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:93:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:103:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:112:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:115:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:122:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:130:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px 
+
+STDERR:
+[WebServer] (node:22856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:3284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4336) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21132) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1836) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13460) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4308) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14372) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-10T13:12:43.607Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-e2e
+UTC end: 2026-12-10T13:12:43.611Z

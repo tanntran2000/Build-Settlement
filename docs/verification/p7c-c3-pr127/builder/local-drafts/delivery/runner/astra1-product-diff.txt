@@ -1,0 +1,137 @@
+HEAD: 749ee1b2bc3a0b96199dd9fefc755bdc30234462
+Tree: 1b40c12c54f461b688e6eb6b60b809ceddb79020
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: astra1-product-diff
+UTC start: 2026-12-11T02:37:34.836Z
+
+UTC start: 2026-12-11T02:37:34.839Z
+Command: git diff -- packages/simulation/src/npc-interaction-command.ts packages/simulation/src/household-week.ts packages/ui/src/NpcActionsPanel.svelte packages/ui/src/HouseholdNotice.svelte
+STDOUT:
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index d97d7e06..9c3c2835 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -121,19 +121,22 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
+ }
+ 
+ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
+-  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]) || typeof raw.npcId !== 'string' ||
+-      typeof raw.choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
++  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]))
++    return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
++  const npcId = raw.npcId, choice = typeof npcId === 'string' ? raw.choice : undefined;
++  if (typeof npcId !== 'string' || typeof choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
+-  const refusal = requestAnswerAvailability(session, raw.npcId, raw.choice, raw.part, Object.hasOwn(raw, 'part'));
++  const part = raw.part;
++  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'));
+   if (refusal) return { success: false, error: refusal };
+-  const index = session.npcs.findIndex(npc => npc.character.id === raw.npcId);
++  const index = session.npcs.findIndex(npc => npc.character.id === npcId);
+   const notice = session.npcs[index].household.notice;
+   if (notice === 'request') {
+     try {
+       const next = structuredClone(session), npc = next.npcs[index];
+-      if (raw.choice === 'accept') {
++      if (choice === 'accept') {
+         const seq = next.player.actions.entries.length;
+-        completeConsentAction(next, npc, 'intimacy', raw.part as Parameters<typeof completeConsentAction>[3], seq);
++        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq);
+         next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
+       } else {
+         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
+@@ -147,20 +150,20 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown):
+   }
+   if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+   const allowed = notice === 'renewal' ? ['renew', 'release'] : ['accept', 'decline'];
+-  if (!allowed.includes(raw.choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
+-  if (raw.choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',
+-    { type: 'RELEASE_NPC', npcId: raw.npcId, expectedRevision: raw.expectedRevision });
++  if (!allowed.includes(choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
++  if (choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',
++    { type: 'RELEASE_NPC', npcId: npcId, expectedRevision: raw.expectedRevision });
+   try {
+     const next = structuredClone(session), household = next.npcs[index].household;
+     household.role = mansionResidentRole(household);
+     if (roleContractEnded(household)) household.training = null;
+     household.notice = null;
+-    if (raw.choice === 'renew') {
++    if (choice === 'renew') {
+       const step = rules.renewalWageStepMilli;
+       const wageMilli = trialSafe(Math.ceil(household.contract!.wageMilli * rules.renewalWageMultiplier / step) * step);
+       household.contract = { weeksLeft: P7B_TRIAL.contractWeeks, wageMilli, unpaidWeeks: 0, stressHits: 0 };
+       next.npcs[index].interaction.forcedThisTerm = 0;
+-    } else if (raw.choice === 'accept') {
++    } else if (choice === 'accept') {
+       household.status = 'lifelong';
+       household.contract = null;
+     } else {
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index 49d4512c..6fe8cd4a 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -150,20 +150,22 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+   const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : [])];
+   if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
+     return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
+-  if (action === 'intimacy' ? !isInteractionPart(raw.part) : Object.hasOwn(raw, 'part'))
++  const selectedPart = action === 'intimacy' ? raw.part : undefined;
++  if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
+     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+-  const refusal = npcActionAvailability(state, raw.npcId, action as InteractionAction, raw.itemId);
++  const { npcId, itemId } = raw;
++  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId);
+   if (refusal) return { success: false, error: refusal };
+-  const index = state.npcs.findIndex(npc => npc.character.id === raw.npcId);
+-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === raw.itemId) : -1;
++  const index = state.npcs.findIndex(npc => npc.character.id === npcId);
++  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
+   try {
+     const next = structuredClone(state), npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
+     const rules = NPC_INTERACTION, kind = rules.traits.tenderness.kindMultiplier;
+     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
+     const seq = next.player.actions.entries.length, week = next.player.actions.week;
+     if (action === 'date' || action === 'intimacy') {
+-      const part = action === 'intimacy' ? raw.part as SexPart : null;
++      const part = action === 'intimacy' ? selectedPart as SexPart : null;
+       const success = actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
+       next.player.actions.entries.push({ seq, action, npcId: npc.character.id, outcome: success ? 'done' : 'refused' });
+       if (success) completeConsentAction(next, npc, action, part, seq);
+diff --git a/packages/ui/src/HouseholdNotice.svelte b/packages/ui/src/HouseholdNotice.svelte
+index 2e276b02..041647e7 100644
+--- a/packages/ui/src/HouseholdNotice.svelte
++++ b/packages/ui/src/HouseholdNotice.svelte
+@@ -31,7 +31,7 @@
+   <div role="group" aria-label={'Notice for ' + npc.character.name} class="notice" data-household-notice={notice}>
+     <p><strong>{notice === 'request' ? 'Request notice' : notice === 'renewal' ? 'Renewal notice' : 'Lifelong service offer'}</strong></p>
+     {#if notice === 'request'}
+-      <label for={id + '-part'}>Part</label><select id={id + '-part'} bind:value={part} disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined}>{#each request.parts as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
++      <label for={id + '-part'}>Part</label><select id={id + '-part'} value={part} aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onchange={event => { if (!acceptReason) part = event.currentTarget.value as SexPart; event.currentTarget.value = part; }}>{#each request.parts as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
+       <button type="button" aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onclick={() => answer('accept', acceptReason, part)}>Accept (1 action)</button>
+       {#if acceptReason}<p id={id + '-accept'}>{acceptReason}</p>{/if}
+       <button type="button" aria-disabled={!!declineReason} aria-describedby={declineReason ? id + '-decline' : undefined} onclick={() => answer('decline', declineReason)}>Refuse</button>
+diff --git a/packages/ui/src/NpcActionsPanel.svelte b/packages/ui/src/NpcActionsPanel.svelte
+index 1d114e04..fa350fc0 100644
+--- a/packages/ui/src/NpcActionsPanel.svelte
++++ b/packages/ui/src/NpcActionsPanel.svelte
+@@ -36,6 +36,7 @@
+         <button type="button" data-npc-action={button.action} aria-disabled={!button.enabled}
+           aria-describedby={button.reason ? 'action-' + npc.character.id + '-' + button.action : undefined}
+           onclick={() => start(button.action)}>{INTERACTION_LABELS[button.action]} (1 action)</button>
++        {#if button.action === 'date' && button.enabled}<p>Tavern</p>{/if}
+         {#if button.reason}<p id={'action-' + npc.character.id + '-' + button.action}>{button.reason}</p>{/if}
+         {#if button.band}<p data-consent-band>{button.band}</p><ul data-consent-factors>{#each button.factors ?? [] as factor}<li>{factor}</li>{/each}</ul>{/if}
+       </div>
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/npc-interaction-command.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/HouseholdNotice.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/NpcActionsPanel.svelte', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-11T02:37:34.915Z
+
+Phase completed: astra1-product-diff
+UTC end: 2026-12-11T02:37:34.916Z

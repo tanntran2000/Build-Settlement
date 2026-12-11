@@ -1,0 +1,37 @@
+**HOLD 3 at `smoke:c3-smoke`: 496 passed / 3 failed.** The counter style fix passed navigation **16/16** and actions **24/24**. All seven exact-head gates passed. Push was not attempted.
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-build-2` | 0 | 0 | PASS |
+| `run:green-first-download-2` | 0 | 0 | **4/4 passed** |
+| `run:green-first-download-size-2` | 0 | 0 | Budget case passed; **199,993 B gzip** |
+| `run:green-nav-2` | 0 | 0 | **16/16 passed** |
+| `run:green-e2e-3` | 0 | 0 | **24/24 passed** |
+| Sheet / household / ledger targeted runs | 0 each | 0 each | **16/16, 2/2, 8/8 passed** |
+| Consent / week / simple / household-week targeted runs | 0 each | 0 each | **45/45, 33/33, 19/19, 16/16 passed** |
+| `run:green-typecheck` | 0 | 0 | PASS; Svelte **0 errors, 0 warnings** |
+| `run:unit-all` | 0 | 0 | **3,875 tests in 188 files passed** |
+| `commit:c3-1` | 0, 0 | 0 | Committed; runner confirmed clean worktree |
+| `quiet:c3-quiet` | 0 | 0 | PASS first round; CPU mean **3.2%**, peak **6%** |
+| `gates:c3-gates` | 0 × 7 | 0 | PASS; **3,875 unit**, **154 architecture**; 257.1 s |
+| `smoke:c3-smoke` | 1 | 1 | **HOLD: 496 passed / 3 failed**, 47.0 min |
+| Push | — | — | Not run after HOLD |
+
+The counter now reuses the existing `ledger-plaque` header style. This added **3 B** to the measured first download: **199,993 B**, leaving **7 B** under the unchanged limit. That exact measurement preceded the commit; all four first-download cases also passed within the committed-head smoke run.
+
+All three smoke failures have the same exact text mismatch:
+
+```diff
+- Player work and interactions are not available yet.
++ Player work is not available yet.
+```
+
+They come from two assertion sites in `character-life-navigation.spec.ts`, at lines 513 and 1299; the latter runs at two widths. I missed these pins in the Step 0 inventory. The shorter product copy was approved in row B09, but this test file is outside the 18-path allowlist. The report records the recommended narrow scope addition and two expectation updates. **No test edit or retry followed the failure.**
+
+Committed HEAD: **`61ea18cccb20c7373b4638755a4193acbca46cf7`**  
+Tree: **`72fafc362080c288de7d936377fc2671dd935ca3`**  
+Pushed remote head: **not pushed**.
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/GREEN-REPORT.md) contains the CSS change, phase results, file hashes, guard-extraction diff, E06/E07 corrections and three exact-head screenshots. The [full smoke log](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/runner/c3-smoke.txt) and [failure artifact manifest](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/hold-3-c3-smoke/SHA256SUMS.txt) preserve the three traces. The active runner HOLD remains in place.

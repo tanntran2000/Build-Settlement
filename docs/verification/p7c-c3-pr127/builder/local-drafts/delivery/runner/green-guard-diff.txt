@@ -1,0 +1,167 @@
+HEAD: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Tree: aeabeef4fca59dca8658ced730deaa58feffe3e8
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: green-guard-diff
+UTC start: 2026-12-10T13:41:18.801Z
+
+UTC start: 2026-12-10T13:41:18.803Z
+Command: git diff -- packages/simulation/src/npc-interaction-command.ts packages/simulation/src/household-week.ts
+STDOUT:
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index 864d47cc..d97d7e06 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -101,23 +101,34 @@ export function settleDepartingEquipment(session: CharacterLifeSessionState, ids
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ 
++const unavailable = (code: string, message: string) => ({ code, message });
++
++export function requestAnswerAvailability(session: CharacterLifeSessionState, npcId: string, choice: string, part?: unknown, hasPart = part !== undefined): { code: string; message: string } | null {
++  if (session.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
++  const index = session.npcs.findIndex(npc => npc.character.id === npcId);
++  const notice = session.npcs[index]?.household.notice;
++  if (!notice) return unavailable('NOTICE_MISSING', 'That NPC has no pending notice.');
++  if (session.player.actions.pending && (session.player.actions.pending.npcId === npcId || (notice === 'request' && choice === 'accept')))
++    return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
++  if (notice !== 'request') return null;
++    if (choice !== 'accept' && choice !== 'decline') return unavailable('WRONG_NOTICE', 'Choose Accept or Decline for this request.');
++    if (choice === 'accept') {
++      if (session.npcs[index].interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
++      if (actionPointsLeft(session) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
++      if (!isInteractionPart(part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
++    } else if (hasPart) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
++  return null;
++}
++
+ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
+   if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]) || typeof raw.npcId !== 'string' ||
+       typeof raw.choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
+-  if (session.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
++  const refusal = requestAnswerAvailability(session, raw.npcId, raw.choice, raw.part, Object.hasOwn(raw, 'part'));
++  if (refusal) return { success: false, error: refusal };
+   const index = session.npcs.findIndex(npc => npc.character.id === raw.npcId);
+-  const notice = session.npcs[index]?.household.notice;
+-  if (!notice) return fail('NOTICE_MISSING', 'That NPC has no pending notice.');
+-  if (session.player.actions.pending && (session.player.actions.pending.npcId === raw.npcId || (notice === 'request' && raw.choice === 'accept')))
+-    return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
++  const notice = session.npcs[index].household.notice;
+   if (notice === 'request') {
+-    if (raw.choice !== 'accept' && raw.choice !== 'decline') return fail('WRONG_NOTICE', 'Choose Accept or Decline for this request.');
+-    if (raw.choice === 'accept') {
+-      if (session.npcs[index].interaction.consentLocked) return fail('NPC_LOCKED', 'She refuses you until the week ends');
+-      if (actionPointsLeft(session) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
+-      if (!isInteractionPart(raw.part)) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+-    } else if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+     try {
+       const next = structuredClone(session), npc = next.npcs[index];
+       if (raw.choice === 'accept') {
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index 8208bd0e..49d4512c 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -7,6 +7,8 @@ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
++export type InteractionUnavailable = { code: string; message: string };
++const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
+ const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+ 
+ export function isInteractionPart(part: unknown): part is SexPart {
+@@ -68,20 +70,48 @@ export function acceptPendingRefusal(session: CharacterLifeSessionState): void {
+   session.player.actions.pending = null;
+ }
+ 
++export function refusalAnswerAvailability(state: CharacterLifeSessionState, choice: 'accept' | 'force'): InteractionUnavailable | null {
++  if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
++  const pending = state.player.actions.pending;
++  if (!pending) return unavailable('NO_REFUSAL', 'There is no pending refusal.');
++  const source = state.npcs.find(npc => npc.character.id === pending.npcId);
++  if (choice === 'force') {
++    if (!source) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
++    if (source.interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
++    if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
++    if (!canForce(source)) return unavailable('CANNOT_FORCE', 'Only a Slave or Servant can be forced.');
++  }
++  return null;
++}
++
++export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown): InteractionUnavailable | null {
++  if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
++  if (state.player.actions.pending) return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
++  const index = state.npcs.findIndex(npc => npc.character.id === npcId);
++  if (index < 0) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
++  const source = state.npcs[index];
++  if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
++    return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
++  if (actionPointsLeft(state) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
++  if (action === 'date' && !state.city.tiles.some(tile => tile.building?.typeId === 'tavern' && tile.building.enabled &&
++      tile.building.workers === buildingWorkerCap('tavern', tile.building.level)))
++    return unavailable('NO_TAVERN', 'An operating Tavern is required for a Date.');
++  if (action === 'orderRest') {
++    if (source.interaction.orderedRest) return unavailable('REST_USED', 'This NPC is already resting this week.');
++    if (source.postTileId === null) return unavailable('NO_CITY_POST', 'This NPC has no city post.');
++  }
++  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
++  if (action === 'gift' && storageIndex < 0) return unavailable('NO_ITEM', 'Select an item in storage.');
++  return null;
++}
++
+ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): CharacterLifeCommandResult {
+   if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'choice']) || !['accept', 'force'].includes(raw.choice as string))
+     return fail('INVALID_COMMAND', 'Choose Accept or Force for the pending refusal.');
+   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+-  if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
+-  const pending = state.player.actions.pending;
+-  if (!pending) return fail('NO_REFUSAL', 'There is no pending refusal.');
+-  const source = state.npcs.find(npc => npc.character.id === pending.npcId);
+-  if (raw.choice === 'force') {
+-    if (!source) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+-    if (source.interaction.consentLocked) return fail('NPC_LOCKED', 'She refuses you until the week ends');
+-    if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+-    if (!canForce(source)) return fail('CANNOT_FORCE', 'Only a Slave or Servant can be forced.');
+-  }
++  const refusal = refusalAnswerAvailability(state, raw.choice as 'accept' | 'force');
++  if (refusal) return { success: false, error: refusal };
++  const pending = state.player.actions.pending!;
+   try {
+     const next = structuredClone(state);
+     if (raw.choice === 'accept') acceptPendingRefusal(next);
+@@ -123,23 +153,10 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+   if (action === 'intimacy' ? !isInteractionPart(raw.part) : Object.hasOwn(raw, 'part'))
+     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+-  if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
+-  if (state.player.actions.pending) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
++  const refusal = npcActionAvailability(state, raw.npcId, action as InteractionAction, raw.itemId);
++  if (refusal) return { success: false, error: refusal };
+   const index = state.npcs.findIndex(npc => npc.character.id === raw.npcId);
+-  if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+-  const source = state.npcs[index];
+-  if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
+-    return fail('NPC_LOCKED', 'She refuses you until the week ends');
+-  if (actionPointsLeft(state) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
+-  if (action === 'date' && !state.city.tiles.some(tile => tile.building?.typeId === 'tavern' && tile.building.enabled &&
+-      tile.building.workers === buildingWorkerCap('tavern', tile.building.level)))
+-    return fail('NO_TAVERN', 'An operating Tavern is required for a Date.');
+-  if (action === 'orderRest') {
+-    if (source.interaction.orderedRest) return fail('REST_USED', 'This NPC is already resting this week.');
+-    if (source.postTileId === null) return fail('NO_CITY_POST', 'This NPC has no city post.');
+-  }
+   const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === raw.itemId) : -1;
+-  if (action === 'gift' && storageIndex < 0) return fail('NO_ITEM', 'Select an item in storage.');
+   try {
+     const next = structuredClone(state), npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
+     const rules = NPC_INTERACTION, kind = rules.traits.tenderness.kindMultiplier;
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/npc-interaction-command.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-10T13:41:18.869Z
+
+Phase completed: green-guard-diff
+UTC end: 2026-12-10T13:41:18.870Z

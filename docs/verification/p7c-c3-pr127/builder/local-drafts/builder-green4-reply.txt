@@ -1,0 +1,25 @@
+**Pushed `feat/p7c-c3-ui` successfully at `749ee1b2bc3a0b96199dd9fefc755bdc30234462`.** Gates 1–7 and full smoke passed at that exact head.
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+Only the two approved expected sentences changed in [character-life-navigation.spec.ts](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/character-life-navigation.spec.ts:513). Both complete assertions remain intact; LF endings and the absence of a BOM were preserved. No product code changed in this release.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:c3-nav-copy` | 0 | 0 | **67/67 passed**, 6.8 min |
+| `run:c3-copy-diff` | 0 | 0 | Exactly the two approved lines |
+| `commit:c3-2` | 0, 0 | 0 | One file; 2 additions / 2 removals; clean worktree |
+| `quiet:c3-quiet-2` | 0 × 5 | 0 | Passed round 5; CPU mean **1.4%**, peak **4%**; ports free |
+| `gates:c3-gates-2` | 0 × 7 | 0 | **All seven gates passed** |
+| `smoke:c3-smoke-2` | 0 | 0 | **499/499 passed**, 42.8 min |
+| `push:c3-push-2` | 0, 0 | 0 | Normal push succeeded; remote head verified |
+
+The exact-head totals are **3,875 unit tests in 188 files**, **154 architecture tests**, and **499 smoke tests**. Svelte typecheck reported **0 errors and 0 warnings**.
+
+The recorded first-download measurement remains **199,993 B gzip**, leaving **7 B** under the unchanged budget. All four first-download cases also passed within the new head’s full smoke run.
+
+- **Commit / pushed remote head:** `749ee1b2bc3a0b96199dd9fefc755bdc30234462`
+- **Tree:** `1b40c12c54f461b688e6eb6b60b809ceddb79020`
+- **Report:** [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/GREEN-REPORT.md)
+
+The report includes the two-line diff, owner quote, hashes, screenshots, phase durations and remote verification. It also records the recovered polling interruption and the successful one-time retry of an evidence-only append. UTF-8 and LF checks passed, prior HOLD records remain preserved, and **no active runner HOLD remains**. No PR or merge operation was performed.

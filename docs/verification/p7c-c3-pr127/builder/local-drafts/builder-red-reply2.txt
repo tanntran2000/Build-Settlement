@@ -1,0 +1,63 @@
+assistant]
+The full navigation accessibility file is still running, including its unchanged control cases. No timeout, assertion or RED file has changed during execution.
+
+
+[assistant]
+Navigation is still running. The browser log confirms missing-element assertions throughout the new spec, with no test-level timeout or setup failure there. The report will distinguish those expected failures from A016’s fixture mismatch.
+
+
+[assistant]
+The navigation run has not returned yet. I’m waiting for its logged result before typecheck and status; I haven’t retried or interrupted it.
+
+
+[assistant]
+Navigation is the remaining long-running check. The shared runner still has no completion output, so typecheck and status remain pending. The approved base-size result is **198,142 B**, with **1,858 B** headroom.
+
+
+[assistant]
+Navigation finished with **12 controls passing and four expected About-paragraph failures**, one at each existing width: 320, 375, 1280 and 1600 px. The run took about 9.8 minutes. Typecheck is next.
+
+
+[assistant]
+Typecheck passed across all five workspaces, with **0 Svelte errors and 0 warnings**. Final status shows exactly the two new RED files and the one modified navigation test. I’m writing the report now, with A016 marked as a mismatch, then holding for Claude’s dry-run.
+
+
+[assistant]
+**HOLD:** the report append hit a PowerShell variable collision: `$error` is read-only. The command had already changed `RED-REPORT.md`, so Correction 5 item 6 prohibits a retry. I’m preserving the partial report and stopping without repairing it. All requested test phases are complete; A016 remains unchanged for Claude’s review.
+
+
+[assistant]
+**HOLD. The RED runs are complete, but the report is incomplete after a partial evidence-write error.** Model used: **gpt-6.1-sol**, **xhigh** reasoning effort.
+
+The exact base first download is **198,142 B gzip**, leaving **1,858 B** below the unchanged 200,000 B limit.
+
+| Runner phase | Child exit | Runner exit |
+|---|---:|---:|
+| `run:fetch` | 0 | 0 |
+| `run:status` | 0 | 0 |
+| `run:switch` | 0 | 0 |
+| `run:ci` | 0 | 0 |
+| `run:base-build` | 0 | 0 |
+| `run:base-first-download` | 0 | 0 |
+| `run:base-first-download-size` — approved JSON measurement | 0 | 0 |
+| `red:red-view` | 1 | 0 |
+| `red:red-e2e` | 1 | 0 |
+| `red:red-nav` | 1 | 0 |
+| `run:red-typecheck` — approved passing-check mode | 0 | 0 |
+| `run:red-status` | 0 | 0 |
+
+| Test file | Passed | Failed | Result |
+|---|---:|---:|---|
+| `npc-actions-view.test.ts` | 2 | 30 | 29 predicted feature failures; **A016 fixture mismatch** |
+| `npc-actions.spec.ts` | 0 | 24 | All failures at predicted missing UI assertions |
+| `character-life-navigation-accessibility.spec.ts` | 12 | 4 | Four expected About-copy failures at 320, 375, 1280 and 1600 px |
+
+The untouched base first-download spec passed **4/4**; the approved focused size rerun passed **1/1**. Typecheck passed all five workspaces, with **0 Svelte errors and 0 warnings**.
+
+A016 fails at `Fixture exports through real codec: expected false to be true`. Its fixture sets affection to `60.5`, while `core/src/world/npc.ts:75` requires integer affection. **I left the test unchanged**, as instructed.
+
+The partial report is at [RED-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/RED-REPORT.md). Its runner and unit tables are intact; the browser table’s observed-error fields are corrupted, and the navigation case/control table remains unfinished. A HOLD notice records the error, all three file hashes and the exact one-sentence edit.
+
+The report append attempted to assign PowerShell’s read-only `$error` variable after it had already modified the report. **Correction 5 item 6 permits a retry only when no file changed**, so I stopped without repairing or retrying that operation.
+
+Final status contains exactly the two new RED files and the one edited navigation file. HEAD remains `b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0`. No product edit, commit, push, PR or merge occurred.

@@ -1,0 +1,25 @@
+**HOLD 2 at `run:green-nav`.** The authorized E06/E07 corrections passed **24/24** browser tests. The next suite returned **6 passed / 10 failed**, with every failure reporting:
+
+```text
+control boundary below 3: Actions 5/5
+```
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-e2e-2` | 0 | 0 | **PASS — 24/24**, 2.9 min |
+| `run:green-nav` | 1 | 1 | **HOLD — 6 passed / 10 failed**, 13.1 min |
+| Remaining targeted suites | — | — | Not run after HOLD |
+| GREEN typecheck and full `npm test` | — | — | Not run after HOLD |
+| Commit, quiet, gates, smoke, push | — | — | Not run after HOLD |
+
+E06 now asserts the exact import revision increment, computes its expected Force result from the re-exported state, and compares entries, pending and the full NPC record against the original Force result. E07 now checks the exact mounted notice count and retains the duplicate-id assertion. No product code changed in this released turn.
+
+The navigation failures cover goods accessibility and shell baseline/reflow checks at 320, 375, 1280 and 1600 px. The measurement identifies the new counter’s control boundary contrast as the blocker. All four native-control-text contrast cases and both ledger-font cases passed. No timeout failure occurred.
+
+First download remains **199,990 B gzip**, **+1,848 B** from base, leaving **10 B** under the 200,000 B limit, as accepted by the owner. The earlier view unit run passed **32/32**; the full unit suite and full smoke have not run.
+
+The updated [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/GREEN-REPORT.md) contains the E06/E07 diff, hashes, phase results and HOLD diagnosis. The [navigation log](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/runner/green-nav.txt) and [artifact manifest](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/hold-2-green-nav/SHA256SUMS.txt) preserve all 49 result files, including 10 traces. The report was checked as UTF-8 with LF endings and intact owner quotes.
+
+**No C3 commit or push occurred.** HEAD remains `b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0`; pushed remote head: **none**. I stopped without retry or further source changes, as required by the brief’s failing-phase HOLD rule.

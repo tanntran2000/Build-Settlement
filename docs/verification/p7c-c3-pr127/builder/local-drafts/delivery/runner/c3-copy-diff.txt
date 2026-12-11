@@ -1,0 +1,41 @@
+HEAD: 61ea18cccb20c7373b4638755a4193acbca46cf7
+Tree: 72fafc362080c288de7d936377fc2671dd935ca3
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: c3-copy-diff
+UTC start: 2026-12-10T22:57:52.596Z
+
+UTC start: 2026-12-10T22:57:52.598Z
+Command: git diff -- tests/e2e/character-life-navigation.spec.ts
+STDOUT:
+diff --git a/tests/e2e/character-life-navigation.spec.ts b/tests/e2e/character-life-navigation.spec.ts
+index 193c63ab..7cbca42b 100644
+--- a/tests/e2e/character-life-navigation.spec.ts
++++ b/tests/e2e/character-life-navigation.spec.ts
+@@ -510,7 +510,7 @@ test('inventory shows equipment and player unavailable areas stay honest', async
+   }
+   await selectPerson(page, 'player');
+   const work = await selectArea(page, 'Work');
+-  await expect(work.locator('p')).toHaveText(['Leader of Haven.', 'Player work and interactions are not available yet.']);
++  await expect(work.locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
+   await expect(work.locator('button,input,select')).toHaveCount(0);
+   const relations = await selectArea(page, 'Relations');
+   await expect(relations).toHaveText('Your own relationships are not tracked yet. Open a person to see how they regard you.');
+@@ -1296,7 +1296,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812
+       await expect(win.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
+       await expect(win.getByRole('combobox')).toHaveCount(0);
+       await person('player'); await work();
+-      await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work and interactions are not available yet.']);
++      await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
+       await expect(win.getByRole('tabpanel').locator('button,input,select')).toHaveCount(0);
+     });
+ 
+
+STDERR:
+warning: in the working copy of 'tests/e2e/character-life-navigation.spec.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-10T22:57:52.675Z
+
+Phase completed: c3-copy-diff
+UTC end: 2026-12-10T22:57:52.675Z

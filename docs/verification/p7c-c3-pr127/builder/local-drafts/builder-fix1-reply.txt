@@ -1,0 +1,26 @@
+**HOLD: the required P1 regression test is outside the 19-path allowlist.** Step 1 explicitly requires me to stop and name the file in this case.
+
+I read Astra’s full review and verified its SHA-256, the runner hash and config hash. The config matches `1e4def52…6bb101` and contains **no simulation test files**.
+
+The recommended minimal addition is:
+
+`packages/simulation/src/__tests__/npc-interaction-consent.test.ts`
+
+That existing file covers the public action and notice command boundary, so one regression block can exercise both P1 paths. Adding it would make the allowlist 20 paths. `packages/simulation/src/__tests__/household-week.test.ts` also exists but is outside the current list.
+
+Model and effort: **gpt-6.1-sol / xhigh**.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| Review and hash checks | — | — | Verified through plain file reads |
+| RED regression and strengthened browser tests | — | — | Not run; no test edits |
+| Product fixes | — | — | Not started |
+| Build and first-download measurement | — | — | Not run |
+| Targeted suites, typecheck and full unit | — | — | Not run |
+| Commit, quiet, gates, smoke and push | — | — | Not run |
+
+There are **no new C3.3 test totals or size measurements**. The prior recorded first download is **199,993 B gzip**, with **7 B headroom**. Prior Builder results at `749ee1b` were **3,875 unit tests in 188 files**, **154 architecture tests** and **499 smoke tests**; those are not new results for this repair.
+
+I made no source or test edits, ran no runner phase, and created no commit or push. The last Builder-pushed head remains `749ee1b2bc3a0b96199dd9fefc755bdc30234462`.
+
+The scope blocker, findings and execution state are recorded in [ASTRA-FIX1-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/ASTRA-FIX1-REPORT.md). The report passed UTF-8/LF checks with both owner quotes intact.

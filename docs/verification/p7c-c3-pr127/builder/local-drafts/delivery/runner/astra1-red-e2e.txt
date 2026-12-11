@@ -1,0 +1,213 @@
+HEAD: 749ee1b2bc3a0b96199dd9fefc755bdc30234462
+Tree: 1b40c12c54f461b688e6eb6b60b809ceddb79020
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: astra1-red-e2e
+UTC start: 2026-12-11T02:31:35.327Z
+
+UTC start: 2026-12-11T02:31:35.330Z
+Command: npx playwright test tests/e2e/npc-actions.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 24 tests using 1 worker
+
+
+[1/24] [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px
+[2/24] [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px
+[3/24] [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px
+[4/24] [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px
+  1) [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }).locator('[data-consent-action="date"]').getByText('Tavern', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }).locator('[data-consent-action="date"]').getByText('Tavern', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }).locator('[data-consent-action="date"]').getByText('Tavern', { exact: true })
+
+
+      74 |     test('lists all Intimacy parts and dispatches the selected part at ' + width + 'px', async ({ page }) => { // E04
+      75 |       const s = fixture(); await open(page, s); await expect(actions(page)).toBeVisible();
+    > 76 |       const date = actions(page).locator('[data-consent-action="date"]'); await expect(date.getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveAttribute('aria-disabled', 'false'); await expect(date.getByText('Tavern', { exact: true })).toBeVisible();
+         |                                                                                                                                                                                                                                                               ^
+      77 |       await expect(actions(page).locator('[data-consent-action="date"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="date"] [data-consent-factors] li')).toHaveText(['affection', 'attraction', 'Lust']);
+      78 |       await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-factors] li')).toHaveText(['affection', 'Intimacy', 'attraction']); expect(await actions(page).locator('[data-consent-action]').allTextContents()).toStrictEqual((await actions(page).locator('[data-consent-action]').allTextContents()).map(t => t.replace(/\d+%/g, '')));
+      79 |       await keyActivate(page, actions(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })); await expect(actions(page).getByRole('heading', { name: 'Choose a part', exact: true })).toBeVisible(); const picker = actions(page).getByLabel('Intimacy part', { exact: true }); await expect(picker.locator('option')).toHaveText(partNames); expect(await picker.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(partIds);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:76:255
+
+    Error Context: test-results\npc-actions-NPC-actions-at-d4f65-the-selected-part-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-d4f65-the-selected-part-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-d4f65-the-selected-part-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[5/24] [chromium] › tests\e2e\npc-actions.spec.ts:82:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px
+[6/24] [chromium] › tests\e2e\npc-actions.spec.ts:87:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px
+[7/24] [chromium] › tests\e2e\npc-actions.spec.ts:98:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px
+[8/24] [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px
+  2) [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByLabel('Part', { exact: true })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByLabel('Part', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByLabel('Part', { exact: true })
+        14 × locator resolved to <select disabled id="c3-part" class="svelte-4fb0ho" aria-describedby="c3-accept">…</select>
+           - unexpected value "null"
+
+
+      112 |       const locked = fixture(); npc(locked).household.notice = 'request'; npc(locked).interaction.consentLocked = true; cases.push({ s: imported(locked), index: 0, reason: 'She refuses you until the week ends', refuseEnabled: true });
+      113 |       for (const index of [0, 1]) { const p = pending(fixture(2)); npc(p, index).household.notice = 'request'; cases.push({ s: imported(p), index, reason: 'Answer the pending refusal first.', refuseEnabled: index === 1 }); }
+    > 114 |       for (const c of cases) { await open(page, c.s, c.index); const group = sheet(page).getByRole('group', { name: 'Notice for ' + npc(c.s, c.index).character.name, exact: true }), accept = group.getByRole('button', { name: 'Accept (1 action)', exact: true }), refuse = group.getByRole('button', { name: 'Refuse', exact: true }); const blockedPart = group.getByLabel('Part', { exact: true }); await expect(blockedPart).toHaveAttribute('aria-disabled', 'true'); await expect(blockedPart).toBeEnabled(); await expect(blockedPart).toHaveAccessibleDescription(c.reason); await tabTo(page, blockedPart); await expect(blockedPart).toBeFocused(); const previousPart = await blockedPart.inputValue(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Tab'); await expect(blockedPart).toHaveValue(previousPart); await expect(accept).toHaveAttribute('aria-disabled', 'true'); await expect(accept).toHaveAccessibleDescription(c.reason); await keyActivate(page, accept); await saved(page, c.s); await selectPerson(page, npc(c.s, c.index).character.id); await selectArea(page, 'Description'); if (c.refuseEnabled) { await expect(refuse).toBeEnabled(); await keyActivate(page, refuse); await saved(page, act(c.s, 'ANSWER_NOTICE', { npcId: npc(c.s, c.index).character.id, choice: 'decline' }).next); } else { await expect(refuse).toHaveAttribute('aria-disabled', 'true'); await expect(refuse).toHaveAccessibleDescription(c.reason); await keyActivate(page, refuse); await saved(page, c.s); } }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                     ^
+      115 |       const opening = fixture(); npc(opening).household.notice = 'request'; npc(opening).life.arousal = 90; const r = act(imported(opening), 'END_WEEK', { expectedWeek: opening.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, opening); await keyActivate(page, page.getByTestId('life-end-week')); await selectPerson(page, npc(opening).character.id); await selectArea(page, 'Description'); for (const name of ['Accept (1 action)', 'Refuse']) { const b = notice(page, opening).getByRole('button', { name, exact: true }); await expect(b).toHaveAttribute('aria-disabled', 'true'); await expect(b).toHaveAccessibleDescription('Plan next week to answer notices.'); }
+      116 |       const reportPart = notice(page, opening).getByLabel('Part', { exact: true }); await expect(reportPart).toHaveAttribute('aria-disabled', 'true'); await expect(reportPart).toBeEnabled(); await expect(reportPart).toHaveAccessibleDescription('Plan next week to answer notices.'); await tabTo(page, reportPart); await expect(reportPart).toBeFocused();
+      117 |     });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:114:421
+
+    Error Context: test-results\npc-actions-NPC-actions-at-af9b4-ry-blocked-Accept-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-af9b4-ry-blocked-Accept-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-af9b4-ry-blocked-Accept-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[9/24] [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px
+[10/24] [chromium] › tests\e2e\npc-actions.spec.ts:121:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px
+[11/24] [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px
+[12/24] [chromium] › tests\e2e\npc-actions.spec.ts:136:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px
+[13/24] [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px
+[14/24] [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px
+[15/24] [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px
+[16/24] [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px
+  3) [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }).locator('[data-consent-action="date"]').getByText('Tavern', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }).locator('[data-consent-action="date"]').getByText('Tavern', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('region', { name: 'Actions for Rhea', exact: true }).locator('[data-consent-action="date"]').getByText('Tavern', { exact: true })
+
+
+      74 |     test('lists all Intimacy parts and dispatches the selected part at ' + width + 'px', async ({ page }) => { // E04
+      75 |       const s = fixture(); await open(page, s); await expect(actions(page)).toBeVisible();
+    > 76 |       const date = actions(page).locator('[data-consent-action="date"]'); await expect(date.getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveAttribute('aria-disabled', 'false'); await expect(date.getByText('Tavern', { exact: true })).toBeVisible();
+         |                                                                                                                                                                                                                                                               ^
+      77 |       await expect(actions(page).locator('[data-consent-action="date"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="date"] [data-consent-factors] li')).toHaveText(['affection', 'attraction', 'Lust']);
+      78 |       await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-band]')).toHaveText('Likely'); await expect(actions(page).locator('[data-consent-action="intimacy"] [data-consent-factors] li')).toHaveText(['affection', 'Intimacy', 'attraction']); expect(await actions(page).locator('[data-consent-action]').allTextContents()).toStrictEqual((await actions(page).locator('[data-consent-action]').allTextContents()).map(t => t.replace(/\d+%/g, '')));
+      79 |       await keyActivate(page, actions(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })); await expect(actions(page).getByRole('heading', { name: 'Choose a part', exact: true })).toBeVisible(); const picker = actions(page).getByLabel('Intimacy part', { exact: true }); await expect(picker.locator('option')).toHaveText(partNames); expect(await picker.locator('option').evaluateAll(nodes => nodes.map(n => (n as HTMLOptionElement).value))).toStrictEqual(partIds);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:76:255
+
+    Error Context: test-results\npc-actions-NPC-actions-at-7e8a5-the-selected-part-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-7e8a5-the-selected-part-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-7e8a5-the-selected-part-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[17/24] [chromium] › tests\e2e\npc-actions.spec.ts:82:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px
+[18/24] [chromium] › tests\e2e\npc-actions.spec.ts:87:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px
+[19/24] [chromium] › tests\e2e\npc-actions.spec.ts:98:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px
+[20/24] [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px
+  4) [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByLabel('Part', { exact: true })
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByLabel('Part', { exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('group', { name: 'Notice for Rhea', exact: true }).getByLabel('Part', { exact: true })
+        14 × locator resolved to <select disabled id="c3-part" class="svelte-4fb0ho" aria-describedby="c3-accept">…</select>
+           - unexpected value "null"
+
+
+      112 |       const locked = fixture(); npc(locked).household.notice = 'request'; npc(locked).interaction.consentLocked = true; cases.push({ s: imported(locked), index: 0, reason: 'She refuses you until the week ends', refuseEnabled: true });
+      113 |       for (const index of [0, 1]) { const p = pending(fixture(2)); npc(p, index).household.notice = 'request'; cases.push({ s: imported(p), index, reason: 'Answer the pending refusal first.', refuseEnabled: index === 1 }); }
+    > 114 |       for (const c of cases) { await open(page, c.s, c.index); const group = sheet(page).getByRole('group', { name: 'Notice for ' + npc(c.s, c.index).character.name, exact: true }), accept = group.getByRole('button', { name: 'Accept (1 action)', exact: true }), refuse = group.getByRole('button', { name: 'Refuse', exact: true }); const blockedPart = group.getByLabel('Part', { exact: true }); await expect(blockedPart).toHaveAttribute('aria-disabled', 'true'); await expect(blockedPart).toBeEnabled(); await expect(blockedPart).toHaveAccessibleDescription(c.reason); await tabTo(page, blockedPart); await expect(blockedPart).toBeFocused(); const previousPart = await blockedPart.inputValue(); await page.keyboard.press('ArrowDown'); await page.keyboard.press('Tab'); await expect(blockedPart).toHaveValue(previousPart); await expect(accept).toHaveAttribute('aria-disabled', 'true'); await expect(accept).toHaveAccessibleDescription(c.reason); await keyActivate(page, accept); await saved(page, c.s); await selectPerson(page, npc(c.s, c.index).character.id); await selectArea(page, 'Description'); if (c.refuseEnabled) { await expect(refuse).toBeEnabled(); await keyActivate(page, refuse); await saved(page, act(c.s, 'ANSWER_NOTICE', { npcId: npc(c.s, c.index).character.id, choice: 'decline' }).next); } else { await expect(refuse).toHaveAttribute('aria-disabled', 'true'); await expect(refuse).toHaveAccessibleDescription(c.reason); await keyActivate(page, refuse); await saved(page, c.s); } }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                     ^
+      115 |       const opening = fixture(); npc(opening).household.notice = 'request'; npc(opening).life.arousal = 90; const r = act(imported(opening), 'END_WEEK', { expectedWeek: opening.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, opening); await keyActivate(page, page.getByTestId('life-end-week')); await selectPerson(page, npc(opening).character.id); await selectArea(page, 'Description'); for (const name of ['Accept (1 action)', 'Refuse']) { const b = notice(page, opening).getByRole('button', { name, exact: true }); await expect(b).toHaveAttribute('aria-disabled', 'true'); await expect(b).toHaveAccessibleDescription('Plan next week to answer notices.'); }
+      116 |       const reportPart = notice(page, opening).getByLabel('Part', { exact: true }); await expect(reportPart).toHaveAttribute('aria-disabled', 'true'); await expect(reportPart).toBeEnabled(); await expect(reportPart).toHaveAccessibleDescription('Plan next week to answer notices.'); await tabTo(page, reportPart); await expect(reportPart).toBeFocused();
+      117 |     });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:114:421
+
+    Error Context: test-results\npc-actions-NPC-actions-at-80fc3-ry-blocked-Accept-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-80fc3-ry-blocked-Accept-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-80fc3-ry-blocked-Accept-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[21/24] [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px
+[22/24] [chromium] › tests\e2e\npc-actions.spec.ts:121:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px
+[23/24] [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px
+[24/24] [chromium] › tests\e2e\npc-actions.spec.ts:136:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px
+  4 failed
+    [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px 
+  20 passed (3.5m)
+
+STDERR:
+[WebServer] (node:16200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:23976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:4156) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2440) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24256) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-11T02:35:09.091Z
+PASS: RED: command exits non-zero
+
+Phase completed: astra1-red-e2e
+UTC end: 2026-12-11T02:35:09.094Z

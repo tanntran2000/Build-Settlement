@@ -1,0 +1,31 @@
+**HOLD at `run:green-e2e`.** Model used: **gpt-6.1-sol**, **xhigh** reasoning effort.
+
+The approved UI and shared guard extraction are implemented within the **18-path allowlist**. A016 was corrected exactly as authorized, and the RED report was rebuilt; the partial report is preserved.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `red:red-view-2` | 1 | 0 | Expected RED: 30 failures / 2 controls; A016 reaches the missing-view assertion |
+| `run:green-guard-diff` | 0 | 0 | Guard-extraction diff captured |
+| `run:green-prebuild-status` | 0 | 0 | Exactly 18 approved paths |
+| `run:green-diff-stat` | 0 | 0 | Per-file diff recorded |
+| `run:green-diff-check` | 0 | 0 | Clean |
+| `run:green-build` | 0 | 0 | Passed |
+| `run:green-first-download` | 0 | 0 | 4/4 passed |
+| `run:green-first-download-size` | 0 | 0 | Exact gzip annotation captured |
+| `run:green-view` | 0 | 0 | **32/32 unit tests passed** |
+| `run:green-e2e` | 1 | 1 | **20 passed / 4 failed — HOLD** |
+
+The first download is **199,990 B gzip**, **+1,848 B** from the 198,142 B base, leaving **10 B headroom** under the unchanged limit.
+
+The four browser failures are two cases at both widths:
+
+- **E06, Force after reload:** whole-state equality differs only in `revision`, expected **3**, received **4**. The test’s oracle appears to omit the existing in-game import revision step.
+- **E07, request cards:** the assertion expects at least **3** mounted notice IDs but receives **2**. The first iteration still has `forest-1` selected, so the Homes notice is not mounted.
+
+Both appear to be test setup/oracle issues, pending Claude’s confirmation. **No test or product change and no retry followed the failure.**
+
+The remaining targeted suites, GREEN typecheck, full unit suite, quiet/gates, smoke, commit and push were **not run**. Full-unit and smoke totals are **N/A**. No C3 commit or pushed remote head exists from this turn; HEAD remains `b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0`.
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/GREEN-REPORT.md) contains the full guard diff, file stats and hashes, phase results, failure diagnosis, and the three preserved 1280 screenshots with SHA-256. The completed [RED-REPORT.md](C:/Users/Admin/.t3/local-drafts/p7c-prC3/delivery/RED-REPORT.md) contains every original case row and the authorized A016 rerun.
+
+`runner/HOLD.txt` remains in place, as required by the brief’s no-retry rule.

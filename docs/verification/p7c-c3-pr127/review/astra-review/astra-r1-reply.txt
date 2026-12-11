@@ -1,0 +1,11 @@
+Thread mcp:dcae2e51-abd2-42da-b1d4-82a63f7f70af
+**VERDICT: FAIL** for [PR #127](https://github.com/tanntran2000/Build-Settlement/pull/127) at `749ee1b2bc3a0b96199dd9fefc755bdc30234462`.
+
+**One P1 blocks merge.** The action and notice dispatchers check one NPC ID, then read the command field again to select the NPC that receives the effect. A live JavaScript command object can return different values on those reads. The notice path can also throw if the second lookup finds no NPC. The base implementation reused the checked index. This finding comes from static inspection of the public dispatcher and both changed handlers.
+
+Four P2 findings cover the missing Tavern venue on an available Date, the blocked request selector dropping out of keyboard navigation, E07 deriving its expected notice count from the observed DOM, and E12 skipping accessibility measurements while the action pickers are open.
+
+All 19 changed paths match the approved scope. The BOM and CR checks found no changes. I verified the authorized RED test edits against their recorded hashes and did not rerun builds or tests.
+
+[Read the independent review report](C:/Users/Admin/.t3/local-drafts/p7c-prC3/astra-review/astra-round1.md)  
+**SHA-256** `13cd1dc4534b5c92947c64a0a5401273ab0114d539186da1e7eb5530bfbb3e49`

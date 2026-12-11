@@ -1,0 +1,39 @@
+HEAD: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Tree: aeabeef4fca59dca8658ced730deaa58feffe3e8
+Base: b4f9e6e5b5c7d46f6d765125cc9c9dd0325e2de0
+Branch: feat/p7c-c3-ui
+Phase: green-ledger
+UTC start: 2026-12-10T14:59:04.565Z
+
+UTC start: 2026-12-10T14:59:04.570Z
+Command: npx playwright test tests/e2e/ledger.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 8 tests using 1 worker
+
+
+[1/8] [chromium] › tests\e2e\ledger.spec.ts:62:1 › B3 empty Report and blocked fonts retain the fallback at both widths
+[2/8] [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 new-game letters preserve rows, Details and complete report parity
+[3/8] [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 crime-raid letters preserve rows, Details and complete report parity
+[4/8] [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 crime-wound letters preserve rows, Details and complete report parity
+[5/8] [chromium] › tests\e2e\ledger.spec.ts:77:3 › B3 laws letters preserve rows, Details and complete report parity
+[6/8] [chromium] › tests\e2e\ledger.spec.ts:124:1 › B3 urgent letter precedes reports and keeps crisis command behavior
+[7/8] [chromium] › tests\e2e\ledger.spec.ts:145:3 › B3 rebellion is one sealed letter with unchanged fall behavior
+[8/8] [chromium] › tests\e2e\ledger.spec.ts:145:3 › B3 assassination is one sealed letter with unchanged fall behavior
+  8 passed (1.1m)
+
+STDERR:
+[WebServer] (node:26036) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:21324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:16160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-10T15:00:12.600Z
+
+Phase completed: green-ledger
+UTC end: 2026-12-10T15:00:12.601Z
