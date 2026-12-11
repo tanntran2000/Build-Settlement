@@ -36,6 +36,7 @@
         <button type="button" data-npc-action={button.action} aria-disabled={!button.enabled}
           aria-describedby={button.reason ? 'action-' + npc.character.id + '-' + button.action : undefined}
           onclick={() => start(button.action)}>{INTERACTION_LABELS[button.action]} (1 action)</button>
+        {#if button.action === 'date' && button.enabled}<p>Tavern</p>{/if}
         {#if button.reason}<p id={'action-' + npc.character.id + '-' + button.action}>{button.reason}</p>{/if}
         {#if button.band}<p data-consent-band>{button.band}</p><ul data-consent-factors>{#each button.factors ?? [] as factor}<li>{factor}</li>{/each}</ul>{/if}
       </div>

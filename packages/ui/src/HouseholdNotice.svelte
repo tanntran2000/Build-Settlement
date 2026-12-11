@@ -31,7 +31,7 @@
   <div role="group" aria-label={'Notice for ' + npc.character.name} class="notice" data-household-notice={notice}>
     <p><strong>{notice === 'request' ? 'Request notice' : notice === 'renewal' ? 'Renewal notice' : 'Lifelong service offer'}</strong></p>
     {#if notice === 'request'}
-      <label for={id + '-part'}>Part</label><select id={id + '-part'} bind:value={part} disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined}>{#each request.parts as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
+      <label for={id + '-part'}>Part</label><select id={id + '-part'} value={part} aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onchange={event => { if (!acceptReason) part = event.currentTarget.value as SexPart; event.currentTarget.value = part; }}>{#each request.parts as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
       <button type="button" aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onclick={() => answer('accept', acceptReason, part)}>Accept (1 action)</button>
       {#if acceptReason}<p id={id + '-accept'}>{acceptReason}</p>{/if}
       <button type="button" aria-disabled={!!declineReason} aria-describedby={declineReason ? id + '-decline' : undefined} onclick={() => answer('decline', declineReason)}>Refuse</button>

@@ -150,20 +150,22 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
   const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : [])];
   if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
     return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
-  if (action === 'intimacy' ? !isInteractionPart(raw.part) : Object.hasOwn(raw, 'part'))
+  const selectedPart = action === 'intimacy' ? raw.part : undefined;
+  if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
-  const refusal = npcActionAvailability(state, raw.npcId, action as InteractionAction, raw.itemId);
+  const { npcId, itemId } = raw;
+  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId);
   if (refusal) return { success: false, error: refusal };
-  const index = state.npcs.findIndex(npc => npc.character.id === raw.npcId);
-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === raw.itemId) : -1;
+  const index = state.npcs.findIndex(npc => npc.character.id === npcId);
+  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
   try {
     const next = structuredClone(state), npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
     const rules = NPC_INTERACTION, kind = rules.traits.tenderness.kindMultiplier;
     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
     const seq = next.player.actions.entries.length, week = next.player.actions.week;
     if (action === 'date' || action === 'intimacy') {
-      const part = action === 'intimacy' ? raw.part as SexPart : null;
+      const part = action === 'intimacy' ? selectedPart as SexPart : null;
       const success = actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
       next.player.actions.entries.push({ seq, action, npcId: npc.character.id, outcome: success ? 'done' : 'refused' });
       if (success) completeConsentAction(next, npc, action, part, seq);

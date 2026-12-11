@@ -121,19 +121,22 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
 }
 
 export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
-  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]) || typeof raw.npcId !== 'string' ||
-      typeof raw.choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]))
+    return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+  const npcId = raw.npcId, choice = typeof npcId === 'string' ? raw.choice : undefined;
+  if (typeof npcId !== 'string' || typeof choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
-  const refusal = requestAnswerAvailability(session, raw.npcId, raw.choice, raw.part, Object.hasOwn(raw, 'part'));
+  const part = raw.part;
+  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'));
   if (refusal) return { success: false, error: refusal };
-  const index = session.npcs.findIndex(npc => npc.character.id === raw.npcId);
+  const index = session.npcs.findIndex(npc => npc.character.id === npcId);
   const notice = session.npcs[index].household.notice;
   if (notice === 'request') {
     try {
       const next = structuredClone(session), npc = next.npcs[index];
-      if (raw.choice === 'accept') {
+      if (choice === 'accept') {
         const seq = next.player.actions.entries.length;
-        completeConsentAction(next, npc, 'intimacy', raw.part as Parameters<typeof completeConsentAction>[3], seq);
+        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq);
         next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
       } else {
         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
@@ -147,20 +150,20 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
   }
   if (Object.hasOwn(raw, 'part')) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   const allowed = notice === 'renewal' ? ['renew', 'release'] : ['accept', 'decline'];
-  if (!allowed.includes(raw.choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
-  if (raw.choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',
-    { type: 'RELEASE_NPC', npcId: raw.npcId, expectedRevision: raw.expectedRevision });
+  if (!allowed.includes(choice)) return fail('NOTICE_CHOICE', 'Choose a response for this notice.');
+  if (choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',
+    { type: 'RELEASE_NPC', npcId: npcId, expectedRevision: raw.expectedRevision });
   try {
     const next = structuredClone(session), household = next.npcs[index].household;
     household.role = mansionResidentRole(household);
     if (roleContractEnded(household)) household.training = null;
     household.notice = null;
-    if (raw.choice === 'renew') {
+    if (choice === 'renew') {
       const step = rules.renewalWageStepMilli;
       const wageMilli = trialSafe(Math.ceil(household.contract!.wageMilli * rules.renewalWageMultiplier / step) * step);
       household.contract = { weeksLeft: P7B_TRIAL.contractWeeks, wageMilli, unpaidWeeks: 0, stressHits: 0 };
       next.npcs[index].interaction.forcedThisTerm = 0;
-    } else if (raw.choice === 'accept') {
+    } else if (choice === 'accept') {
       household.status = 'lifelong';
       household.contract = null;
     } else {
