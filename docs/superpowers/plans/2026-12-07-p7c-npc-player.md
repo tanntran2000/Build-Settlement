@@ -293,3 +293,12 @@ Owner (Tân), verbatim, in order: "Sửa A016 + viết lại report, rồi GREEN
 3. **First download:** 199,993 B gzip at C3 (7 B under 200,000 B, unchanged). Accepted for C3. Before P7-D a separate small WP creates headroom. If a future build goes over, Claude reports the overage, what it buys for gameplay and the cheaper alternative; the owner sets any new number before the test threshold changes.
 4. **Counter contrast:** the new "Actions n/5" shell button reuses the existing `ledger-plaque` style (boundary ≥ 3:1). Tests and thresholds unchanged.
 5. **Scope (19 paths):** adds `tests/e2e/character-life-navigation.spec.ts`. Only the two pins of the old About sentence change, to the approved B09 copy "Player work is not available yet."; Step 0 had missed them.
+
+### Correction 12 — PR C3 Astra round 1 fixes and HOLDs 4–6 (owner, 2026-12-11)
+
+Owner (Tân), verbatim, in order: "Builder sửa P1 + 4 P2 (Recommended)"; "Thêm file thứ 20, chỉ thêm 1 block (Recommended)"; "Cho vượt: mức mới 200.250 B (Recommended)"; "Sửa 2 assertion rồi đi tiếp (Recommended)".
+
+1. **Astra round 1 (FAIL at `749ee1b`):** P1: `NPC_ACTION` and `ANSWER_NOTICE` re-read `npcId`, `itemId`, `choice` and `part` from the raw command after the shared guard had checked them. Both dispatchers now read each field once and reuse the checked value. P2: the available Date shows its venue "Tavern"; the blocked Part select stays keyboard-focusable (`aria-disabled`, value held, no native `disabled`); E07 takes its expected count from state, not the DOM; E12 covers the open pickers.
+2. **Scope (20 paths):** adds `packages/simulation/src/__tests__/npc-interaction-consent.test.ts`, one appended Proxy-getter regression block for P1; no existing test changes.
+3. **First download (21 paths):** the fix measured 200,123 B gzip, over 200,000 B. What the bytes buy: the P1 guard reuse and the four P2 accessibility fixes. The owner set the new cap to 200,250 B; `tests/e2e/first-download.spec.ts` changes only the constant and the test title. Measured at `e0cfcd5`: 200,126 B. The headroom WP before P7-D (Correction 11 item 3) stays.
+4. **E08:** its two `toBeEnabled()` checks on the Part selects contradicted the `aria-disabled` fix (Playwright treats `aria-disabled` as disabled). They now assert `HTMLSelectElement.disabled === false`; every other E08 assertion is unchanged.
