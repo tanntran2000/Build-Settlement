@@ -282,3 +282,41 @@ it('imported fractional force stats become clamped integers',()=>{ // C042
 it('observation advertises refusal only while pending in Planning',()=>{ // C043
   const s=fixture(),P=['BUILD','REPLACE','UPGRADE','SET_WORKERS','SET_ENABLED','END_WEEK','ASSIGN_NPC','UNASSIGN_NPC','EXTEND_WALL','SET_TRAINING','SET_LEVY','DONATE_MONEY','RELEASE_NPC','NPC_ACTION'];expect(observeCharacterLife(s,null).actionTypes).toStrictEqual(P);const p=pending(s);expect(observeCharacterLife(p,null).actionTypes).toStrictEqual([...P,'ANSWER_REFUSAL']);npc(p).household.notice='request';expect(observeCharacterLife(p,null).actionTypes).toStrictEqual([...P,'ANSWER_REFUSAL','ANSWER_NOTICE']);p.city.phase='report';expect(observeCharacterLife(p,null).actionTypes).toStrictEqual(['NEXT_WEEK']);
 });
+
+it('reuses checked action and notice fields through the public command boundary', () => { // C3.3 P1
+  const scenarios = [
+    ['action target', 'NPC_ACTION', 'talk', 'npcId', 1, 'other'],
+    ['gift item', 'NPC_ACTION', 'gift', 'itemId', 1, 101],
+    ['intimacy part', 'NPC_ACTION', 'intimacy', 'part', 1, 'mouth'],
+    ['notice target', 'ANSWER_NOTICE', null, 'npcId', 1, 'other'],
+    ['notice missing after guard', 'ANSWER_NOTICE', null, 'npcId', 2, 'missing'],
+    ['notice choice', 'ANSWER_NOTICE', null, 'choice', 2, 'decline'],
+    ['notice part', 'ANSWER_NOTICE', null, 'part', 1, 'mouth'],
+  ] as const;
+  for (const [label, type, action, changingKey, stableReads, alternative] of scenarios) {
+    const setup = fixture(2);
+    for (const row of setup.npcs) row.household.notice = 'request';
+    setup.city.society!.items.storage = [100, 101].map(id => ({ item: { id, defId: 'common-ring' }, expiresWeek: 1000 }));
+    setup.city.society!.items.nextItemId = 102;
+    const input = imported(setup), before = bytes(input), firstId = npc(input).character.id;
+    const fields: Record<string, unknown> = { type, expectedRevision: input.city.revision, npcId: firstId };
+    if (type === 'NPC_ACTION') {
+      fields.action = action;
+      if (action === 'gift') fields.itemId = 100;
+      if (action === 'intimacy') fields.part = 'hand';
+    } else { fields.choice = 'accept'; fields.part = 'hand'; }
+    const expected = executeCharacterLifeCommand(input, fields);
+    expect(expected.success, label + ' stable control succeeds').toBe(true);
+    let reads = 0;
+    const raw = new Proxy(fields, {
+      get(target, key, receiver) {
+        if (key === changingKey && ++reads > stableReads) return alternative === 'other' ? npc(input, 1).character.id : alternative;
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    let actual: ReturnType<typeof executeCharacterLifeCommand> | undefined;
+    expect.soft(() => { actual = executeCharacterLifeCommand(input, raw); }, label + ' never throws').not.toThrow();
+    expect.soft(actual, label + ' uses the checked recipient, item, choice and part').toStrictEqual(expected);
+    expect.soft(bytes(input), label + ' preserves input bytes').toBe(before);
+  }
+});

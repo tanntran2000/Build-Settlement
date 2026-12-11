@@ -7,6 +7,8 @@ import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+export type InteractionUnavailable = { code: string; message: string };
+const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
 
 export function isInteractionPart(part: unknown): part is SexPart {
@@ -68,20 +70,48 @@ export function acceptPendingRefusal(session: CharacterLifeSessionState): void {
   session.player.actions.pending = null;
 }
 
+export function refusalAnswerAvailability(state: CharacterLifeSessionState, choice: 'accept' | 'force'): InteractionUnavailable | null {
+  if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
+  const pending = state.player.actions.pending;
+  if (!pending) return unavailable('NO_REFUSAL', 'There is no pending refusal.');
+  const source = state.npcs.find(npc => npc.character.id === pending.npcId);
+  if (choice === 'force') {
+    if (!source) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
+    if (source.interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
+    if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
+    if (!canForce(source)) return unavailable('CANNOT_FORCE', 'Only a Slave or Servant can be forced.');
+  }
+  return null;
+}
+
+export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown): InteractionUnavailable | null {
+  if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
+  if (state.player.actions.pending) return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
+  const index = state.npcs.findIndex(npc => npc.character.id === npcId);
+  if (index < 0) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
+  const source = state.npcs[index];
+  if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
+    return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
+  if (actionPointsLeft(state) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
+  if (action === 'date' && !state.city.tiles.some(tile => tile.building?.typeId === 'tavern' && tile.building.enabled &&
+      tile.building.workers === buildingWorkerCap('tavern', tile.building.level)))
+    return unavailable('NO_TAVERN', 'An operating Tavern is required for a Date.');
+  if (action === 'orderRest') {
+    if (source.interaction.orderedRest) return unavailable('REST_USED', 'This NPC is already resting this week.');
+    if (source.postTileId === null) return unavailable('NO_CITY_POST', 'This NPC has no city post.');
+  }
+  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
+  if (action === 'gift' && storageIndex < 0) return unavailable('NO_ITEM', 'Select an item in storage.');
+  return null;
+}
+
 export function answerRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): CharacterLifeCommandResult {
   if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'choice']) || !['accept', 'force'].includes(raw.choice as string))
     return fail('INVALID_COMMAND', 'Choose Accept or Force for the pending refusal.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
-  if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
-  const pending = state.player.actions.pending;
-  if (!pending) return fail('NO_REFUSAL', 'There is no pending refusal.');
-  const source = state.npcs.find(npc => npc.character.id === pending.npcId);
-  if (raw.choice === 'force') {
-    if (!source) return fail('UNKNOWN_NPC', 'Select a known NPC.');
-    if (source.interaction.consentLocked) return fail('NPC_LOCKED', 'She refuses you until the week ends');
-    if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
-    if (!canForce(source)) return fail('CANNOT_FORCE', 'Only a Slave or Servant can be forced.');
-  }
+  const refusal = refusalAnswerAvailability(state, raw.choice as 'accept' | 'force');
+  if (refusal) return { success: false, error: refusal };
+  const pending = state.player.actions.pending!;
   try {
     const next = structuredClone(state);
     if (raw.choice === 'accept') acceptPendingRefusal(next);
@@ -120,33 +150,22 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
   const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : [])];
   if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
     return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
-  if (action === 'intimacy' ? !isInteractionPart(raw.part) : Object.hasOwn(raw, 'part'))
+  const selectedPart = action === 'intimacy' ? raw.part : undefined;
+  if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
-  if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
-  if (state.player.actions.pending) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
-  const index = state.npcs.findIndex(npc => npc.character.id === raw.npcId);
-  if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
-  const source = state.npcs[index];
-  if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
-    return fail('NPC_LOCKED', 'She refuses you until the week ends');
-  if (actionPointsLeft(state) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
-  if (action === 'date' && !state.city.tiles.some(tile => tile.building?.typeId === 'tavern' && tile.building.enabled &&
-      tile.building.workers === buildingWorkerCap('tavern', tile.building.level)))
-    return fail('NO_TAVERN', 'An operating Tavern is required for a Date.');
-  if (action === 'orderRest') {
-    if (source.interaction.orderedRest) return fail('REST_USED', 'This NPC is already resting this week.');
-    if (source.postTileId === null) return fail('NO_CITY_POST', 'This NPC has no city post.');
-  }
-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === raw.itemId) : -1;
-  if (action === 'gift' && storageIndex < 0) return fail('NO_ITEM', 'Select an item in storage.');
+  const { npcId, itemId } = raw;
+  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId);
+  if (refusal) return { success: false, error: refusal };
+  const index = state.npcs.findIndex(npc => npc.character.id === npcId);
+  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
   try {
     const next = structuredClone(state), npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
     const rules = NPC_INTERACTION, kind = rules.traits.tenderness.kindMultiplier;
     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
     const seq = next.player.actions.entries.length, week = next.player.actions.week;
     if (action === 'date' || action === 'intimacy') {
-      const part = action === 'intimacy' ? raw.part as SexPart : null;
+      const part = action === 'intimacy' ? selectedPart as SexPart : null;
       const success = actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
       next.player.actions.entries.push({ seq, action, npcId: npc.character.id, outcome: success ? 'done' : 'refused' });
       if (success) completeConsentAction(next, npc, action, part, seq);

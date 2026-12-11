@@ -134,9 +134,9 @@
                   <li>
                     <strong>{resident.character.name}</strong>
                     {#if resident.household.notice}
-                      <HouseholdNotice city={state} npc={resident} {locked}
-                        onanswer={choice => oncommand('ANSWER_NOTICE', { npcId: id, choice })}
-                        onanswered={focusManage} />
+                      <HouseholdNotice {session} city={state} npc={resident} {locked}
+                        onanswer={(choice, part) => oncommand('ANSWER_NOTICE', { npcId: id, choice, ...(part === undefined ? {} : { part }) })}
+                        onanswered={() => void focusManage()} />
                     {/if}
                     <label for={`npc-home-destination-${id}`}>Destination for {resident.character.name}</label>
                     <select id={`npc-home-destination-${id}`} value={destination} disabled={locked || !hasDestination}

@@ -291,7 +291,7 @@ for (const viewport of [{ width: 1600, height: 1000 }, { width: 1280, height: 90
           for (const summary of await help.locator('summary').all()) await keyActivate(page, summary);
           await expect(help.locator('details').nth(0).locator('p')).toHaveText("Your 100 residents are Free residents, Makers, Luminaries and Merchants, each with their own housing. Farm and Food Processor start with 2 WF each; the Market on spec-1 distributes stored Goods. Build inside the walls on plots of the matching tier, and extend the wall to open more plots.");
           await expect(help.locator('details').nth(1).locator('p')).toHaveText("TRIAL: each class eats and uses Goods separately; the Bound eat last. Missing Food, Goods or housing lowers that class's satisfaction and stops its arrivals. Each class supplies 1 WF per 10 residents; Elites do not work.");
-          await expect(help.locator('details').nth(2).locator('p')).toHaveText('Balance and building policies are TRIAL. Character profiles are TRIAL content. NPC life events appear in History when they occur. Player interactions are not available yet.');
+          await expect(help.locator('details').nth(2).locator('p')).toHaveText('Balance and building policies are TRIAL. Character profiles are TRIAL content. NPC life events appear in History when they occur. Household interactions are available in the NPC sheet.');
           await expect(help.getByRole('link')).toHaveCount(0);
         }
         await capture();

@@ -1,7 +1,7 @@
 <script lang="ts">
   import './ledger-theme.css';
   import { tick, type Snippet } from 'svelte';
-  import { mansionPlanningEffects, type CharacterLifeSessionState, type TileTrialState, type TileTrialReport, type HomeRobberyOption } from '@haven/core';
+  import { actionPointsLeft, NPC_INTERACTION, mansionPlanningEffects, type CharacterLifeSessionState, type TileTrialState, type TileTrialReport, type HomeRobberyOption } from '@haven/core';
   import { soldiersRow, lawsRow, storageView, orderRows, crisisRow, standingRow, crimeChanceRow } from './society-view.js';
   import CrisisCard from './CrisisCard.svelte';
   import HomeRobberyCard from './HomeRobberyCard.svelte';
@@ -10,6 +10,7 @@
   import OptionsDialog from './OptionsDialog.svelte';
   import { formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
+  import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-letters.js';
   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
 
   export let state: TileTrialState;
@@ -34,6 +35,7 @@
   export let help: Snippet;
   let dialog: HTMLDialogElement;
   let optionsOpen = false;
+  let actionsDismissed = false;
   let endWeekClickTime = Number.NEGATIVE_INFINITY;
   let opener: HTMLElement | null = null;
   // Report focus can scroll another control under repeated End Week presses; block focus and activation.
@@ -100,6 +102,12 @@
       <div class="card ledger-board" data-life-nav-zone="top">
     <h1 class="ledger-parchment">Character Life</h1>
     <p>{formatLifeWeek(state.world.week)} · {locked ? 'Report' : 'Planning'}</p>
+    {#if !locked}<div class="actions-meter" class:dismissed={actionsDismissed}>
+      <button class="ledger-plaque" type="button" aria-describedby="life-actions-tip" onfocus={() => { actionsDismissed = false; }} onmouseenter={() => { actionsDismissed = false; }} onkeydown={event => { if (event.key === 'Escape') actionsDismissed = true; }}>Actions {actionPointsLeft(storageSession)}/{NPC_INTERACTION.actionPointsPerWeek}</button>
+      <div id="life-actions-tip" role="tooltip">
+        {#if storageSession.player.actions.entries.length}<ul>{#each storageSession.player.actions.entries as entry}<li>{INTERACTION_LABELS[entry.action]}{entry.npcId ? ' · ' + (storageSession.npcs.find(npc => npc.character.id === entry.npcId)?.character.name ?? 'Unknown NPC') : ''} · {INTERACTION_OUTCOMES[entry.outcome]}</li>{/each}</ul>{:else}<p>No actions used this week.</p>{/if}
+      </div>
+    </div>{/if}
     <p>{recoveryLine}</p>
     <div class="purse-balances">
       <span class="balance-gold">Gold {formatMilli(settlement.inventory.gold)}</span>
@@ -194,6 +202,10 @@
 </main>
 
 <style>
+  .actions-meter { position: relative; }
+  #life-actions-tip { display: none; position: absolute; inset-inline: 0; top: 100%; z-index: 3; box-sizing: border-box; padding: 8px; color: var(--ink); background: var(--bg-secondary); border: 1px solid var(--border-color); }
+  .actions-meter:not(.dismissed):is(:hover, :focus-within) #life-actions-tip { display: block; }
+  #life-actions-tip ul { margin: 0; padding-inline-start: 20px; }
   main {
     --bg-primary: #111b21; --bg-secondary: #1b2930; --bg-tertiary: #21322f;
     --border-color: #3a4c52; --text-main: #eef3ed; --text-muted: #b0c0bf;

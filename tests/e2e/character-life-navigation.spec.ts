@@ -510,7 +510,7 @@ test('inventory shows equipment and player unavailable areas stay honest', async
   }
   await selectPerson(page, 'player');
   const work = await selectArea(page, 'Work');
-  await expect(work.locator('p')).toHaveText(['Leader of Haven.', 'Player work and interactions are not available yet.']);
+  await expect(work.locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
   await expect(work.locator('button,input,select')).toHaveCount(0);
   const relations = await selectArea(page, 'Relations');
   await expect(relations).toHaveText('Your own relationships are not tracked yet. Open a person to see how they regard you.');
@@ -1296,7 +1296,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812 
       await expect(win.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
       await expect(win.getByRole('combobox')).toHaveCount(0);
       await person('player'); await work();
-      await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work and interactions are not available yet.']);
+      await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
       await expect(win.getByRole('tabpanel').locator('button,input,select')).toHaveCount(0);
     });
 

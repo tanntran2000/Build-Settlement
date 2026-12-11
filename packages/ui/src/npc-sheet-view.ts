@@ -1,4 +1,4 @@
-import { NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
+import { NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
 
 const partLabels = {
   hand: 'Hand', mouth: 'Mouth', breast: 'Breast', vagina: 'Vagina', ass: 'Ass',
@@ -54,7 +54,7 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
   };
 }
 
-export function buildNpcSheetView({ character, life, household }: WorldNpc) {
+export function buildNpcSheetView({ character, life, household, interaction }: WorldNpc) {
   const { quadrantSplit } = P7B_TRIAL.household;
   const affection = character.relationshipToPlayer.affection;
   const obedient = household.obedience >= quadrantSplit;
@@ -76,6 +76,8 @@ export function buildNpcSheetView({ character, life, household }: WorldNpc) {
     origin: NPC_ORIGINS[life.origin].name,
     hobbies: life.hobbies.map(id => NPC_HOBBIES[id].name),
     affection,
+    jealousy: { value: character.emotions.jealousy, band: character.emotions.jealousy >= NPC_INTERACTION.consent.bands.likely ? 'High' : character.emotions.jealousy >= NPC_INTERACTION.consent.bands.uncertain ? 'Moderate' : 'Low' },
+    weeksNeglected: interaction.weeksNeglected,
     skills: REQUIRED_SKILLS.map(key => ({ label: title(key), score: character.skills[key] })),
     stress: {
       value: life.stress,
