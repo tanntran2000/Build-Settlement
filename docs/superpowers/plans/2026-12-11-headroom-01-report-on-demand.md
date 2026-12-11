@@ -1,6 +1,6 @@
 # HEADROOM-01: load the week report on demand (first-download headroom)
 
-**Status:** G1 draft, waiting for owner approval. **Base:** `main` `70f7fa974a0e2c7056db964f14cdead5b0ba21cb` (after P7-C C3 #127). **Author:** Claude (Orchestrator). **Date:** 2026-12-11.
+**Status:** G1 approved by the owner on 2026-12-11 (Tân, verbatim: "Ok duyệt"). **Base:** `main` `ca6afd9410df451b68a6904d62a14ff9e5c6b85d` (ROADMAP-02 #128, docs only; product code identical to `70f7fa9`, after P7-C C3 #127). **Author:** Claude (Orchestrator). **Date:** 2026-12-11.
 
 ## 1. Goal
 
