@@ -8,8 +8,9 @@
   import CharacterLifeShell from './CharacterLifeShell.svelte';
   import CharacterLifeCity from './CharacterLifeCity.svelte';
   import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
-  import SoloWeekReport from './SoloWeekReport.svelte';
-  import { homeRobberyReportText } from './report-letters.js';
+  import LazyPanel from './LazyPanel.svelte';
+  import { SoloWeekReport, type PanelLoader } from './lazy-panel.js';
+  import { homeRobberyReportText } from './report-labels.js';
   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
@@ -45,11 +46,19 @@
   let checkpointAction = 0;
   let report: Readonly<TileTrialReport> | null = null;
   let reportNpcs: WorldNpc[] = [];
+  let reportOpened = false;
+  let reportLoad: ReturnType<typeof SoloWeekReport.load> | undefined;
+  const reportPanel: PanelLoader = {
+    name: SoloWeekReport.name,
+    current: SoloWeekReport.current,
+    load: () => (reportLoad ??= SoloWeekReport.load()),
+  };
   let outside: OutsideWorldState | null = null;
   let npcs: WorldNpc[] | null = null;
   let player: PlayerCharacter | null = null;
   let profiles: Profile[] | null = null;
   ({ outside, npcs, player, profiles } = initialLife);
+  $: if (destination === 'reports' && !reportOpened) void focusLoadedReport();
   $: checkpointLocked = locked || !(outside && npcs && player && profiles);
   $: settlement = state.world.settlements[state.world.activeSettlementId!];
   $: selected = state.tiles.find(t => t.id === selectedId)!;
@@ -126,8 +135,7 @@
         return;
       }
       destination = 'reports';
-      await tick();
-      document.getElementById('life-reports-heading')?.focus();
+      await focusLoadedReport();
       if (state.revision === resolvedRevision && report === resolvedReport && destination === 'reports') {
         lifeStatus = `${formatLifeWeek(resolvedReport!.week)} report ready.`;
       }
@@ -160,7 +168,19 @@
     const post = document.getElementById(`npc-slot-${npcId}`) as HTMLSelectElement | null;
     (post && !post.disabled ? post : document.getElementById(`profile-${npcId}-tab-work`))?.focus();
   }
+  async function focusLoadedReport(): Promise<void> {
+    const previousFocus = document.activeElement;
+    const savedRevision = state.revision, savedReport = report;
+    reportOpened = true;
+    try { await reportPanel.load(); } catch { /* LazyPanel renders the shared failure. */ }
+    await tick();
+    if (destination === 'reports' && !activeWindow && state.revision === savedRevision &&
+      report === savedReport && document.activeElement === previousFocus) {
+      document.getElementById('life-reports-heading')?.focus();
+    }
+  }
   async function focusLifeReport(): Promise<void> {
+    if (activeWindow !== 'information' && !reportOpened) { await focusLoadedReport(); return; }
     await tick();
     const id = activeWindow === 'information' ? 'life-window-heading' : 'life-reports-heading';
     document.getElementById(id)?.focus();
@@ -317,7 +337,10 @@
       {/if}
     {/snippet}
     {#snippet reports()}
-      <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+      {#if reportOpened}
+        <LazyPanel panel={reportPanel} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} />
+      {/if}
+      <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) nextLifeWeek(); }}>Plan next week</button>
     {/snippet}
     {#snippet session()}
   <section class="card" aria-label="Planning checkpoints">

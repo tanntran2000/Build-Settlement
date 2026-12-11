@@ -20,7 +20,7 @@ for (const width of [1280, 1600]) {
     await expect(steward.locator('dt:text-is("Needs") + dd')).toHaveText('Stress 20 → 19 · Arousal 0 → 0 · Lust 0 · Points 0 / 1 · Grace active');
     await expect(steward.locator('.letter-rows > div')).toHaveCount(4);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
-    await reportRegion(page).getByRole('button', { name: 'Plan next week', exact: true }).click();
+    await page.locator('[data-life-view="reports"]').getByRole('button', { name: 'Plan next week', exact: true }).click();
     await go(page, 'city');
     await page.getByTestId('trial-tile-estate-1').click();
     await expect(needs.locator('dd')).toHaveText(['19', '0', '0', '0 / 1']);

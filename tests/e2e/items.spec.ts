@@ -213,7 +213,7 @@ test('C1 card preview and keyboard equip on a posted NPC change the next report'
   const wheat=reportRegion(page).getByRole('table',{name:'Weekly stock ledger',exact:true}).getByRole('row').filter({has:page.getByRole('rowheader',{name:'wheat',exact:true})});
   await expect(wheat.getByRole('cell').nth(1)).toHaveText(reportUnits(delta));
   const expectedPlanning=act(expected.next,'NEXT_WEEK');
-  await reportRegion(page).getByRole('button',{name:'Plan next week',exact:true}).click();
+  await page.locator('[data-life-view="reports"]').getByRole('button',{name:'Plan next week',exact:true}).click();
   expect(await exportLife(page)).toEqual(expectedPlanning);
 });
 test('C1 Destroy confirms, cancels and accepts with the keyboard',async({page})=>{
