@@ -62,3 +62,13 @@ Step 0 (Builder, read-only): measure the base first download; build a throwaway 
 
 - Focus regressions around a lazy mount (seen in C2): covered by the focus invariant and existing accessibility suites.
 - The saving may be smaller than estimated (shared code stays in the main chunk). If Step 0 measures less than 2 KB of headroom under 200,000 B, it HOLDs for the owner instead of widening the scope.
+
+## Correction 1 — Step 0 HOLD 1 (owner, 2026-12-11)
+
+Owner (Tân), verbatim, in order: "Cho làm tiếp, sửa nháp gọn hơn (Recommended)"; "Chuyển luôn signedMilli (Recommended)"; "Giữ locked, chỉ bỏ onnextweek (Recommended)"; "Thêm 3 file, chỉ đổi chỗ tìm nút (Recommended)".
+
+1. **HOLD 1:** the Builder measured the base first download at 200,123 B gzip (193,480 JS + 6,643 CSS; 123 B over 200,000 B), then its throwaway draft-edit script failed its own precondition before writing any tracked file. Released for a second, smaller draft attempt; another failure is a HOLD.
+2. **report-labels.ts content:** `homeRobberyReportText` needs `signedMilli` and the private robbery-outcome map. Both move with it; `report-letters.ts` imports `signedMilli` back. No copied code, no text change.
+3. **SoloWeekReport props:** `locked` stays as a display-only prop (it still drives "Previous report · Planning is active." and the planning-week line); only `onnextweek` is removed, with the button. §4 item 3 is read this way.
+4. **Scope (11 paths):** adds `tests/e2e/ledger.spec.ts`, `tests/e2e/items.spec.ts`, `tests/e2e/mansion-needs.spec.ts`. Only the locator that finds Plan next week changes; ledger's last-child check reads the eager reports destination (still `BUTTON`). Every content, order and state assertion stays byte-identical.
+5. **Mount guard (Step 0 finding):** every destination snippet is mounted behind `hidden`, so the lazy report must not mount until the reports destination is first opened, and stays mounted after that (keeps details state, avoids repeated failed imports). Report focus targets the eager shell heading `life-reports-heading`.
