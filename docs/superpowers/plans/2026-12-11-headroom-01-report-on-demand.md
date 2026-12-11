@@ -96,3 +96,11 @@ Owner (Tân), verbatim, in order (HOLD 2 release and the read method): "Mở HOL
    - H002 and H004 (controls) pass.
    No compile error, fixture error or whole-test timeout. Log: `local-drafts/headroom-01/claude-dryrun/dryrun-ca6afd9.txt`.
 4. **Next:** GREEN within the 11 paths of Correction 1, after the owner releases it. Full smoke after GREEN: 504.
+
+## Correction 4 — H005 request count (owner, 2026-12-11)
+
+Owner (Tân), verbatim: "Đếm 'không tải lại' (Recommended)".
+
+1. **GREEN HOLD:** `run:green-first-download` 8 passed / 1 failed. H005 found the expected "Could not load this panel." alert, then failed at `expect(reportRequests).toBe(1)` (line 128): received 2. Nothing committed or pushed.
+2. **Cause (Claude, from the H005 trace):** one load attempt. The Vite preload helper inserts `<link rel="modulepreload" href="/assets/SoloWeekReport-….js">` for the chunk and then runs `import()`; both hit the aborted route, 27 ms apart. The chunk is in its own `__vite__mapDeps` list (as every lazy panel is). The RED contract's count of 1 was wrong for an aborted load; the base dry-run could not show it because base never requests the file. Not a product defect.
+3. **Contract change, `tests/e2e/first-download.spec.ts` only (already in scope):** at line 128, record `const firstLoadRequests = reportRequests` and assert it is greater than 0; at line 187 (after Plan next week, saving and the second End Week), assert `reportRequests` equals `firstLoadRequests`. This keeps the intent (a rejected load is cached and never retried) without depending on how Vite preloads. Every other assertion is unchanged. H006–H009 keep `toBe(1)`: there the route is held, not aborted, and the import reuses the preloaded response (they pass).
