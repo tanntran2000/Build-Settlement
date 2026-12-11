@@ -1,0 +1,13 @@
+ROADMAP-02 PR #128 independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Branch: docs/roadmap-02, head 4b7d1fd77f89f210e48f4f61e2526bff77bebbc0, base main 70f7fa974a0e2c7056db964f14cdead5b0ba21cb. Run `git fetch origin` first. One commit, docs only: docs/MASTER_ROADMAP.md and docs/INTERNAL_PROGRESS_TRACKER.md. The PR body (`gh pr view 128`) states the intent and the owner quotes.
+
+Owner (Tân), verbatim: "Sau P7-E (Recommended)"; "Ngay sau P7-DESC (Recommended)" (2026-12-07; source docs/superpowers/specs/2026-12-07-p7c-npc-player-design.md lines 23–36 on origin/docs/p7-npc-design); "Giữ C3, xử lý trước P7-D (Recommended)" (2026-12-10; docs/verification/p7c-c3-pr127/owner-approval-record.md on origin/docs/p7-npc-design); "tôi chọn A"; "Cứ làm theo hướng cũ miễn thật kỹ và chắc"; "Ok" (2026-12-11, chat with Claude; not in a repo file).
+
+Check and report:
+1. Scope (LAW-01/08): only the two files change; nothing under .github/, no code, package or lockfile; no BOM/CR change versus the base blobs; UTF-8 intact (no "?" or U+FFFD replacing Vietnamese letters, "—", "→", "↔").
+2. Tracker: the five inserted G6 sections (#127, #126, #125, #124, #121, newest first) are byte-identical to the same sections on origin/docs/codex-orchestrator-handoff (tip 5058ace); they sit above the existing #123 entry; no existing line on main changed.
+3. Roadmap facts: Done rows (#124; P7-C #125–#127 finished 2026-12-11) match the merges on main; the Next order matches the P7-C spec order (C → D → E → DESC → H → F → G → P6-C) plus the headroom WP first and ART + UI/UX last; P7-H's description matches docs/superpowers/specs/2026-11-17-p7-npc-direction.md §11 / line 216 on origin/docs/p7-npc-design; quotes verbatim against their sources; the target dates are clearly labelled as estimates, not commitments; nothing claims the March playtest is confirmed.
+4. Public-text rules: no other game is named; the build is not called playable.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/roadmap-02-pr128/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.
