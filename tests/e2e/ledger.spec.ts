@@ -64,6 +64,7 @@ test('B3 empty Report and blocked fonts retain the fallback at both widths', asy
   await page.route('**/assets/ui-pixel/**', route => route.abort());
   await page.route('**/assets/desk/**', route => route.abort());
   await page.goto('/?mode=world-life'); await importLife(page, makeLife()); await go(page, 'reports');
+  await expect(reportRegion(page).getByText('No resolved week yet', { exact: true })).toBeVisible();
   await expect(reportRegion(page).locator('[data-letter]')).toHaveCount(0);
   await expect(reportRegion(page).locator('[data-report-stamp]')).toHaveCount(0);
   await expect(page.locator('[data-life-view="reports"]').getByRole('button', { name: 'Plan next week', exact: true })).toHaveClass(/ledger-wax/);
@@ -81,6 +82,7 @@ for (const kind of ['new-game', 'crime-raid', 'crime-wound', 'laws'] as const) {
     await page.goto('/?mode=world-life'); await importLife(page, initial); await go(page, 'city');
     await page.getByTestId('life-end-week').click();
     const panel = reportRegion(page), projected = reportLetters(result.report);
+    await expect(panel.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
     expect(await panel.locator('[data-letter]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-letter')))).toEqual(projected.map(letter => letter.id));
     expect(await panel.locator('[data-report-stamp]').allTextContents()).toEqual(reportStamps(result.report).map(stamp => `${stamp.label} ${stamp.value}`));
     for (const letter of projected) {

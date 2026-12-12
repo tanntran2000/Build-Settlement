@@ -362,6 +362,7 @@ export async function expectReport(
   page: Page, expected: Readonly<TileTrialReport>, difficulty: DifficultyId = 'normal',
 ): Promise<TileTrialReport> {
   const panel = reportRegion(page), u = reportUnits;
+  await expect(panel.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
   // Open base letters for visible text/table assertions; read other parity attributes while closed.
   const closedLetters = [];
   for (const details of await panel.locator('[data-letter="steward"] > details, [data-letter="quartermaster"] > details, [data-letter="census"] > details').all()) {
