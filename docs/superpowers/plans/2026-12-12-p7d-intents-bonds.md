@@ -257,3 +257,11 @@ GREEN stopped at `run:green-ex-persistence-upgrade-v15` (3 passed / 1 failed). T
 
 1. In any D1-edited or D1-new test, an expected-value oracle may reorder keys so Player `road` follows `actions` and session `bonds` follows `npcs`. No value, assertion kind, name or timeout changes; exact JSON byte comparisons stay.
 2. The Builder lists every such edit (file:line, before → after) in GREEN-REPORT.md; Claude re-checks each. Any failure of another kind is a HOLD.
+
+### Correction 5 — D1 GREEN HOLD at character-life-command.test.ts (2026-12-12)
+
+GREEN stopped at `run:green-ex-simulation-character-life-command` (15 passed / 21 failed). Step 0 missed two expectations: the legacy world projection at line 28 omits `bonds` (now required, Correction 1 item 1) and the sorted session-key pin at line 125 omits `'bonds'`. Owner (Tân), verbatim, 2026-12-12: "Sửa 2 dòng + cùng loại (Recommended)". The fix, test-only:
+
+1. Line 28 adds `bonds: s.bonds`; line 125 adds `'bonds'` to the sorted key list.
+2. Same class elsewhere: when an existing test fails only because a hand-built state, projection or exact key list lacks a D1 field (`bonds`, `player.road`), the Builder adds that field with the session's own value. No other value, assertion kind, name or timeout changes.
+3. The Builder lists every such edit (file:line, before → after) in GREEN-REPORT.md; Claude re-checks each. Any failure of another kind is a HOLD.
