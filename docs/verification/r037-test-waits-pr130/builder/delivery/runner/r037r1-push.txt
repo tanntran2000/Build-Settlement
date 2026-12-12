@@ -1,0 +1,41 @@
+HEAD: bc6d1e324bdc537e65184795d948f2b841503972
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: 3de5dac125679599514bb741231efd5e9a8f2763
+Branch: test/r037-lazy-report-waits
+Phase: r037r1-push
+UTC start: 2026-12-12T08:27:59.069Z
+PASS: At tested HEAD bc6d1e324bdc537e65184795d948f2b841503972
+PASS: Worktree clean
+PASS: r037r1-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: r037r1-smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch test/r037-lazy-report-waits
+
+UTC start: 2026-12-12T08:27:59.352Z
+Command: git push -u origin test/r037-lazy-report-waits
+STDOUT:
+branch 'test/r037-lazy-report-waits' set up to track 'origin/test/r037-lazy-report-waits'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'test/r037-lazy-report-waits' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/test/r037-lazy-report-waits        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        test/r037-lazy-report-waits -> test/r037-lazy-report-waits
+
+Exit code: 0
+UTC end: 2026-12-12T08:28:02.577Z
+
+UTC start: 2026-12-12T08:28:02.578Z
+Command: git ls-remote --heads origin test/r037-lazy-report-waits
+STDOUT:
+bc6d1e324bdc537e65184795d948f2b841503972	refs/heads/test/r037-lazy-report-waits
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T08:28:04.849Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: r037r1-push
+UTC end: 2026-12-12T08:28:04.851Z

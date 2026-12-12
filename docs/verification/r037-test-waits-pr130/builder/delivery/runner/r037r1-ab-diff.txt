@@ -1,0 +1,55 @@
+HEAD: 3de5dac125679599514bb741231efd5e9a8f2763
+Tree: fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69
+Base: 3de5dac125679599514bb741231efd5e9a8f2763
+Branch: test/r037-lazy-report-waits
+Phase: r037r1-ab-diff
+UTC start: 2026-12-12T07:08:42.665Z
+
+UTC start: 2026-12-12T07:08:42.668Z
+Command: git diff -- tests/e2e/character-life-navigation-accessibility.spec.ts tests/e2e/ledger.spec.ts
+STDOUT:
+diff --git a/tests/e2e/character-life-navigation-accessibility.spec.ts b/tests/e2e/character-life-navigation-accessibility.spec.ts
+index afdae1a0..bb064acc 100644
+--- a/tests/e2e/character-life-navigation-accessibility.spec.ts
++++ b/tests/e2e/character-life-navigation-accessibility.spec.ts
+@@ -19,6 +19,7 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 900
+     await capture();
+     await keyGo(page, 'session'); await capture();
+     await keyActivate(page, page.getByTestId('life-end-week'));
++    await expect(reportRegion(page).getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+     for (const summary of await reportRegion(page).locator('summary').all()) await keyActivate(page, summary);
+     await capture();
+     const path = info.outputPath('goods-accessibility.json');
+@@ -315,7 +316,9 @@ for (const viewport of [{ width: 1600, height: 1000 }, { width: 1280, height: 90
+           }
+         }
+       }
+-      await watchTurnStatus(page); await keyActivate(page, page.getByTestId('life-end-week')); await capture();
++      await watchTurnStatus(page); await keyActivate(page, page.getByTestId('life-end-week'));
++      await expect(reportRegion(page).getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
++      await capture();
+       for (const summary of await reportRegion(page).locator('summary').all()) await keyActivate(page, summary);
+       await capture();
+       await keyGo(page, 'city'); await capture(); await keyGo(page, 'characters'); await capture();
+diff --git a/tests/e2e/ledger.spec.ts b/tests/e2e/ledger.spec.ts
+index 2dbbe8d6..ff6aa50e 100644
+--- a/tests/e2e/ledger.spec.ts
++++ b/tests/e2e/ledger.spec.ts
+@@ -132,6 +132,7 @@ test('B3 urgent letter precedes reports and keeps crisis command behavior', asyn
+   await expect(card).toHaveCSS('border-top-color', 'rgb(142, 42, 30)');
+   await expect(card.locator('[data-card-option]')).toHaveClass([/ledger-plaque/, /ledger-plaque/, /ledger-plaque/, /ledger-plaque/]);
+   await expect(page.getByTestId('life-end-week')).toBeDisabled();
++  await expect(reportRegion(page)).toBeVisible();
+   await fit(page);
+   await card.locator('[data-card-option="pay"]').click();
+   await expect(card).toHaveCount(0);
+
+STDERR:
+warning: in the working copy of 'tests/e2e/character-life-navigation-accessibility.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/ledger.spec.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-12T07:08:42.752Z
+
+Phase completed: r037r1-ab-diff
+UTC end: 2026-12-12T07:08:42.753Z

@@ -1,0 +1,7 @@
+R037-TEST-WAITS Builder: Step 0 HOLD released by the owner. Continue from the HOLD on test/r037-lazy-report-waits at 3de5dac.
+
+Owner (Tân), verbatim: "Sửa 133→135, làm tiếp (Recommended)" and "Gộp cả 2 vào Correction 1 (Recommended)". Recorded as WP Correction 1 at ec32626. New binding WP: C:/Users/Admin/.t3/local-drafts/r037/binding-wp-ec32626.md (SHA-256 5fbcadaa061bc1464e9c7fe42e6c3bd2a487b8d1e5fd3517c47ebb141cac10e7) = docs/superpowers/plans/2026-12-12-r037-test-waits.md on docs/r037-test-waits at ec326265aa1aad42fa8a27100e5e2d2c3c8df275. Read Correction 1: ledger fit(page) pin is line 135 (insert the wait directly before it); the first-download held-load loop is lines 195–257. Nothing else changes. Runner config unchanged (SHA-256 522402a6521fe2e27d92bbcbb8c6894a7a18eaef800c043e47926faa6e76fb5b). New phase labels only.
+
+Rename your Step 0 HOLD record as released if your runner wrote one. Then continue with the original brief C:/Users/Admin/.t3/local-drafts/r037/brief-build.md from step 2 (edits A and B, run specs; edit C, run first-download; typecheck; npm test; commit; quiet; gates 1–7; CI=1 smoke expect 506; push; open the PR; REPORT.md). Same rules: any failing phase is a HOLD; no retry; never weaken, skip or re-time a test; no product code.
+
+Reply with the model and effort used, the phase table, unit and smoke totals, the pushed remote head and the PR URL (or the HOLD).

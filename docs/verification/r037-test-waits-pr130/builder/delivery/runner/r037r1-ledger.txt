@@ -1,0 +1,39 @@
+HEAD: 3de5dac125679599514bb741231efd5e9a8f2763
+Tree: fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69
+Base: 3de5dac125679599514bb741231efd5e9a8f2763
+Branch: test/r037-lazy-report-waits
+Phase: r037r1-ledger
+UTC start: 2026-12-12T07:22:40.446Z
+
+UTC start: 2026-12-12T07:22:40.449Z
+Command: npx playwright test tests/e2e/ledger.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 8 tests using 1 worker
+
+
+[1/8] [chromium] › tests\e2e\ledger.spec.ts:62:1 › B3 empty Report and blocked fonts retain the fallback at both widths
+[2/8] [chromium] › tests\e2e\ledger.spec.ts:78:3 › B3 new-game letters preserve rows, Details and complete report parity
+[3/8] [chromium] › tests\e2e\ledger.spec.ts:78:3 › B3 crime-raid letters preserve rows, Details and complete report parity
+[4/8] [chromium] › tests\e2e\ledger.spec.ts:78:3 › B3 crime-wound letters preserve rows, Details and complete report parity
+[5/8] [chromium] › tests\e2e\ledger.spec.ts:78:3 › B3 laws letters preserve rows, Details and complete report parity
+[6/8] [chromium] › tests\e2e\ledger.spec.ts:126:1 › B3 urgent letter precedes reports and keeps crisis command behavior
+[7/8] [chromium] › tests\e2e\ledger.spec.ts:148:3 › B3 rebellion is one sealed letter with unchanged fall behavior
+[8/8] [chromium] › tests\e2e\ledger.spec.ts:148:3 › B3 assassination is one sealed letter with unchanged fall behavior
+  8 passed (1.1m)
+
+STDERR:
+[WebServer] (node:16768) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25524) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:12656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T07:23:49.736Z
+
+Phase completed: r037r1-ledger
+UTC end: 2026-12-12T07:23:49.737Z

@@ -1,0 +1,50 @@
+HEAD: 3de5dac125679599514bb741231efd5e9a8f2763
+Tree: fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69
+Base: 3de5dac125679599514bb741231efd5e9a8f2763
+Branch: test/r037-lazy-report-waits
+Phase: r037r1-typecheck
+UTC start: 2026-12-12T07:25:15.550Z
+
+UTC start: 2026-12-12T07:25:15.553Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T07:25:58.946Z
+
+Phase completed: r037r1-typecheck
+UTC end: 2026-12-12T07:25:58.947Z

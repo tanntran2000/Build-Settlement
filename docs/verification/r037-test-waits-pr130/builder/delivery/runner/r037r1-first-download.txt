@@ -1,0 +1,42 @@
+HEAD: 3de5dac125679599514bb741231efd5e9a8f2763
+Tree: fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69
+Base: 3de5dac125679599514bb741231efd5e9a8f2763
+Branch: test/r037-lazy-report-waits
+Phase: r037r1-first-download
+UTC start: 2026-12-12T07:24:21.857Z
+
+UTC start: 2026-12-12T07:24:21.860Z
+Command: npx playwright test tests/e2e/first-download.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 11 tests using 1 worker
+
+
+[1/11] [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 200,000 B gzip
+[2/11] [chromium] › tests\e2e\first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens
+[3/11] [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file
+[4/11] [chromium] › tests\e2e\first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working
+[5/11] [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable
+[6/11] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load focuses its heading after loading at 1280px
+[7/11] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps the next-week control focused at 1280px
+[8/11] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after success at 1280px
+[9/11] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after failure at 1280px
+[10/11] [chromium] › tests\e2e\first-download.spec.ts:259:1 › a held report load keeps focus inside the Information dialog at 1280px
+[11/11] [chromium] › tests\e2e\first-download.spec.ts:291:1 › a held report load followed by End Week uses the resolved report and focus at 1280px
+  11 passed (39.7s)
+
+STDERR:
+[WebServer] (node:23068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12424) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:24584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T07:25:04.713Z
+
+Phase completed: r037r1-first-download
+UTC end: 2026-12-12T07:25:04.719Z

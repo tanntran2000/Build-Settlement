@@ -1,0 +1,15 @@
+R-037 PR #130 independent review, round 1 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR #130. Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Branch: test/r037-lazy-report-waits, head bc6d1e324bdc537e65184795d948f2b841503972 (tree 5eff3390c73319153171d5cdcb286860e9c56944), base main 3de5dac125679599514bb741231efd5e9a8f2763. Run `git fetch origin` first. One commit.
+Binding WP: docs/superpowers/plans/2026-12-12-r037-test-waits.md on branch docs/r037-test-waits at ec326265aa1aad42fa8a27100e5e2d2c3c8df275 (G1 cd558f6 plus Correction 1: ledger line 133→135, first-download loop 195–256→195–257). Read all of it.
+Owner (Tân), verbatim, in order: "WP test nhỏ cho R-037"; "Duyệt WP R-037 (Recommended)"; "Sửa 133→135, làm tiếp (Recommended)"; "Gộp cả 2 vào Correction 1 (Recommended)".
+
+Check and report:
+1. Scope (LAW-01): `git diff --name-status 3de5dac bc6d1e3` lists exactly tests/e2e/character-life-navigation-accessibility.spec.ts, tests/e2e/ledger.spec.ts, tests/e2e/first-download.spec.ts. No product code, .github/, package.json/lockfile change. No BOM/CR change versus the base blobs (afdae1a0, 2dbbe8d6, 53cc2e0f).
+2. A.1, A.2, B: each wait is placed exactly where the WP says, waits on a signal only the mounted SoloWeekReport renders (check src for the region aria-label "Weekly city report" and the heading), and no existing assertion is removed, weakened, or given a longer timeout or retry. A.2 only splits the line.
+3. C.1 and C.2: match WP §4 C expectations (held route, request count 1, dialog focus kept and #life-reports-heading not focused for C.1; END_WEEK oracle revision, resolved heading, aria-disabled="false" on Plan next week, #life-reports-heading focused for C.2). Check that each test would fail if the behaviour it guards broke (e.g. focus stolen from the modal, End Week blocked by the pending load, a second load request). Check that `release()` in finally cannot hang or leak routes into other tests. Note any extra assertion beyond the WP and say whether it is harmless.
+4. Flake risk: any wait that can pass before the lazy panel mounts, or any race in the new tests. Name gaps as P2/P3, no scope growth.
+
+Context (not for you to re-run): Builder at bc6d1e3: gates 1–7 exit 0 (unit 3,876/3,876, architecture 154), CI=1 smoke 506/506 (47.8 min), targeted accessibility 16/16, ledger 8/8, first-download 11/11. Builder report C:/Users/Admin/.t3/local-drafts/r037/delivery/REPORT.md. Claude Tester re-run is in progress.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/r037/astra-review/astra-round1.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

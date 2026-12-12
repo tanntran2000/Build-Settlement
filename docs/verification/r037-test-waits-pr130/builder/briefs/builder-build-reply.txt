@@ -1,0 +1,27 @@
+**HOLD at Step 0**, using **gpt-6.1-sol with xhigh reasoning effort**. No product or test edits were made.
+
+The [binding WP §4 B](C:/Users/Admin/.t3/local-drafts/r037/binding-wp-cd558f6.md) places `await fit(page);` at ledger line **133**. In the verified base blob, it is at **line 135**:
+
+```text
+133: await expect(card.locator('[data-card-option]')).toHaveClass(...);
+134: await expect(page.getByTestId('life-end-week')).toBeDisabled();
+135: await fit(page);
+```
+
+All three base blob IDs, line counts and blob CR counts match the WP. The accessibility pins at 21–22 and 318–319 also match. This is a cited-line mismatch in the contract. The Step 0 instruction explicitly requires HOLD on any mismatch, so I stopped before edits, build or tests.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `r037-fetch` | 0 | 0 | Fetched origin |
+| `r037-status0` | 0 | 0 | Clean worktree |
+| `r037-main` | 0 | 0 | `origin/main` equals the approved base |
+| `r037-checkout` | 0 | 0 | Created the authorized branch with normal `checkout -b` |
+| `r037-base-blobs` | 0 | 0 | All three blob IDs, line counts, CR counts and BOM checks match |
+
+The worktree remains on `test/r037-lazy-report-waits` at base **`3de5dac125679599514bb741231efd5e9a8f2763`**. No tracked file was written.
+
+- **Unit and smoke totals:** N/A — not run.
+- **New commit, pushed remote head and PR URL:** none for this WP.
+- **Recommended correction:** change the ledger line pin from **133 to 135**, retaining the exact approved insertion before `await fit(page);`, then release the HOLD.
+
+[delivery/REPORT.md](C:/Users/Admin/.t3/local-drafts/r037/delivery/REPORT.md) records the mismatch, completed checks, pending checks and decision options. Its UTF-8/LF readback passed, with no BOM and both owner quotes intact.

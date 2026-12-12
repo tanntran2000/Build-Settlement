@@ -1,0 +1,39 @@
+HEAD: 3de5dac125679599514bb741231efd5e9a8f2763
+Tree: fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69
+Base: 3de5dac125679599514bb741231efd5e9a8f2763
+Branch: test/r037-lazy-report-waits
+Phase: r037r1-tests
+UTC start: 2026-12-12T07:29:15.039Z
+PASS: Commit message file C:\Users\Admin\.t3\local-drafts\r037\delivery\commit-message.txt
+PASS: On branch test/r037-lazy-report-waits
+PASS: Something to commit: 3 path(s)
+PASS: All changed paths in allowlist
+
+UTC start: 2026-12-12T07:29:15.409Z
+Command: git add -A -- tests/e2e/character-life-navigation-accessibility.spec.ts tests/e2e/first-download.spec.ts tests/e2e/ledger.spec.ts
+STDOUT:
+
+STDERR:
+warning: in the working copy of 'tests/e2e/character-life-navigation-accessibility.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/first-download.spec.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/ledger.spec.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-12T07:29:15.527Z
+
+UTC start: 2026-12-12T07:29:15.528Z
+Command: git commit -F C:\Users\Admin\.t3\local-drafts\r037\delivery\commit-message.txt
+STDOUT:
+[test/r037-lazy-report-waits bc6d1e32] test(e2e): wait for the lazy week report in audits; cover held loads
+ 3 files changed, 73 insertions(+), 1 deletion(-)
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T07:29:15.781Z
+PASS: Worktree clean after commit
+Committed HEAD: bc6d1e324bdc537e65184795d948f2b841503972
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+
+Phase completed: r037r1-tests
+UTC end: 2026-12-12T07:29:16.096Z

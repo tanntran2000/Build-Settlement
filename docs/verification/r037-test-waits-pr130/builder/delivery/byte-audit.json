@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-12T07:29:08.090Z",
+  "base": "3de5dac125679599514bb741231efd5e9a8f2763",
+  "branch": "test/r037-lazy-report-waits",
+  "files": [
+    {
+      "file": "tests/e2e/character-life-navigation-accessibility.spec.ts",
+      "baseBlob": "afdae1a041904297570784436ab94a7945c841de",
+      "currentBlob": "bb064acc4e6a743562bcb30a0cbce96b15ce83e4",
+      "sha256": "3240b66ce4dd6da0a02110e9e27f24f97f522d6eb8e6c5aa221a70cd22045e13",
+      "CR": 0,
+      "LF": 423,
+      "BOM": false,
+      "proof": "Exact approved transform; inverse restores base bytes"
+    },
+    {
+      "file": "tests/e2e/ledger.spec.ts",
+      "baseBlob": "2dbbe8d6ffdc8f208e468a878d16bd0fdacf8242",
+      "currentBlob": "ff6aa50eb368acd1a2e27a7ec81beee0cfd849a4",
+      "sha256": "5ef56b2aa454330130cef5bd4d49d7258f123c53769b8a79615544da83e7db14",
+      "CR": 0,
+      "LF": 167,
+      "BOM": false,
+      "proof": "Exact approved transform; inverse restores base bytes"
+    },
+    {
+      "file": "tests/e2e/first-download.spec.ts",
+      "baseBlob": "53cc2e0fb8cf8daa2980e5926e7e6dbe425e0dee",
+      "currentBlob": "205c77dbc93b2677a892ad7723e66034e3ccd81a",
+      "sha256": "4c7a4ff05f0fa299ffd5198e5622aa5d44ea034a3587532720f9a4c4127837e8",
+      "CR": 0,
+      "LF": 325,
+      "BOM": false,
+      "proof": "Only 68 added lines after base line 257; all base bytes retained"
+    }
+  ],
+  "numstat": "4\t1\ttests/e2e/character-life-navigation-accessibility.spec.ts\n68\t0\ttests/e2e/first-download.spec.ts\n1\t0\ttests/e2e/ledger.spec.ts\n",
+  "diff": "diff --git a/tests/e2e/character-life-navigation-accessibility.spec.ts b/tests/e2e/character-life-navigation-accessibility.spec.ts\nindex afdae1a0..bb064acc 100644\n--- a/tests/e2e/character-life-navigation-accessibility.spec.ts\n+++ b/tests/e2e/character-life-navigation-accessibility.spec.ts\n@@ -19,6 +19,7 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 900\n     await capture();\n     await keyGo(page, 'session'); await capture();\n     await keyActivate(page, page.getByTestId('life-end-week'));\n+    await expect(reportRegion(page).getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();\n     for (const summary of await reportRegion(page).locator('summary').all()) await keyActivate(page, summary);\n     await capture();\n     const path = info.outputPath('goods-accessibility.json');\n@@ -315,7 +316,9 @@ for (const viewport of [{ width: 1600, height: 1000 }, { width: 1280, height: 90\n           }\n         }\n       }\n-      await watchTurnStatus(page); await keyActivate(page, page.getByTestId('life-end-week')); await capture();\n+      await watchTurnStatus(page); await keyActivate(page, page.getByTestId('life-end-week'));\n+      await expect(reportRegion(page).getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();\n+      await capture();\n       for (const summary of await reportRegion(page).locator('summary').all()) await keyActivate(page, summary);\n       await capture();\n       await keyGo(page, 'city'); await capture(); await keyGo(page, 'characters'); await capture();\ndiff --git a/tests/e2e/first-download.spec.ts b/tests/e2e/first-download.spec.ts\nindex 53cc2e0f..205c77db 100644\n--- a/tests/e2e/first-download.spec.ts\n+++ b/tests/e2e/first-download.spec.ts\n@@ -255,3 +255,71 @@ for (const [name, move, reject] of [\n     }\n   });\n }\n+\n+test('a held report load keeps focus inside the Information dialog at 1280px', async ({ page }) => {\n+  await page.setViewportSize({ width: 1280, height: 900 });\n+  await startGame(page);\n+  let reportRequests = 0;\n+  let release!: () => void;\n+  const held = new Promise<void>(resolve => { release = resolve; });\n+  await page.route('**/assets/SoloWeekReport-*.js', async route => {\n+    reportRequests++;\n+    await held;\n+    await route.continue();\n+  });\n+  try {\n+    await keyActivate(page, page.locator('#life-nav-report'));\n+    await expect.poll(() => reportRequests).toBe(1);\n+    const nav = page.getByRole('navigation', { name: 'Main', exact: true });\n+    await keyActivate(page, nav.getByRole('button', { name: 'Information', exact: true }));\n+    const dialog = page.getByRole('dialog', { name: 'Information', exact: true });\n+    await expect(dialog).toBeVisible();\n+    await expect.poll(() => dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);\n+    release();\n+    const reports = page.locator('[data-life-view=\"reports\"]');\n+    await expect(reports.getByRole('region', { name: 'Weekly city report', exact: true })).toBeVisible();\n+    expect(reportRequests).toBe(1);\n+    await expect(dialog).toBeVisible();\n+    await expect.poll(() => dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);\n+    await expect(page.locator('#life-reports-heading')).not.toBeFocused();\n+    await expect(page.getByText(failed, { exact: true })).toHaveCount(0);\n+  } finally {\n+    release();\n+  }\n+});\n+\n+test('a held report load followed by End Week uses the resolved report and focus at 1280px', async ({ page }) => {\n+  await page.setViewportSize({ width: 1280, height: 900 });\n+  await startGame(page);\n+  const initial = await exportLife(page);\n+  const ended = executeCharacterLifeCommand(initial, {\n+    type: 'END_WEEK', expectedRevision: initial.city.revision, expectedWeek: initial.city.world.week,\n+  });\n+  expect(ended.success).toBe(true);\n+  if (!ended.success) throw Error(ended.error.message);\n+  let reportRequests = 0;\n+  let release!: () => void;\n+  const held = new Promise<void>(resolve => { release = resolve; });\n+  await page.route('**/assets/SoloWeekReport-*.js', async route => {\n+    reportRequests++;\n+    await held;\n+    await route.continue();\n+  });\n+  try {\n+    await keyActivate(page, page.locator('#life-nav-report'));\n+    await expect.poll(() => reportRequests).toBe(1);\n+    await go(page, 'city');\n+    await keyActivate(page, page.getByTestId('life-end-week'));\n+    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(ended.next.city.revision));\n+    release();\n+    const reports = page.locator('[data-life-view=\"reports\"]');\n+    await expect(reports.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();\n+    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(ended.next.city.revision));\n+    expect(reportRequests).toBe(1);\n+    await expect(reports.getByRole('button', { name: 'Plan next week', exact: true })).toHaveAttribute('aria-disabled', 'false');\n+    await expect(page.locator('#life-reports-heading')).toBeFocused();\n+    await expect(page.getByText(failed, { exact: true })).toHaveCount(0);\n+  } finally {\n+    release();\n+  }\n+});\ndiff --git a/tests/e2e/ledger.spec.ts b/tests/e2e/ledger.spec.ts\nindex 2dbbe8d6..ff6aa50e 100644\n--- a/tests/e2e/ledger.spec.ts\n+++ b/tests/e2e/ledger.spec.ts\n@@ -132,6 +132,7 @@ test('B3 urgent letter precedes reports and keeps crisis command behavior', asyn\n   await expect(card).toHaveCSS('border-top-color', 'rgb(142, 42, 30)');\n   await expect(card.locator('[data-card-option]')).toHaveClass([/ledger-plaque/, /ledger-plaque/, /ledger-plaque/, /ledger-plaque/]);\n   await expect(page.getByTestId('life-end-week')).toBeDisabled();\n+  await expect(reportRegion(page)).toBeVisible();\n   await fit(page);\n   await card.locator('[data-card-option=\"pay\"]').click();\n   await expect(card).toHaveCount(0);\n"
+}
