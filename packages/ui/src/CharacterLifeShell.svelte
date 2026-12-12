@@ -10,7 +10,7 @@
   import OptionsDialog from './OptionsDialog.svelte';
   import { formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
-  import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-letters.js';
+  import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-labels.js';
   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
 
   export let state: TileTrialState;

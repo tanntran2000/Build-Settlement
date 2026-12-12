@@ -1,6 +1,7 @@
 import { applyDifficulty, difficultyProfile, type DifficultyId, type PurseWeekReport } from '@haven/core';
 import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
 import { formatFulfillment, formatMilli } from './milli-format.js';
+import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
 import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
 
 export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
@@ -82,10 +83,6 @@ function letter(id: LetterId, sender: string, [headline, seal]: Headline): Repor
 
 function direction(before: number, after: number, lowerIsBetter = false): LetterRow['tone'] {
   return before === after ? 'muted' : (after > before) !== lowerIsBetter ? 'gain' : 'loss';
-}
-
-function signedMilli(amount: number): string {
-  return amount === 0 ? '0' : `${amount > 0 ? '+' : '−'}${formatMilli(Math.abs(amount))}`;
 }
 
 const materialOrder = ['wood', 'iron', 'stone', 'wool', 'herbs', 'cloth'] as const;
@@ -263,15 +260,6 @@ export function reportStamps(report: Readonly<TileTrialReport>): { label: 'Food'
   ];
 }
 import { itemReportRows } from './items-view.js';
-import type { HomeRobberyReport } from '@haven/core';
-
-const robberyOutcomeText = { pay: 'Paid', 'chase-success': 'Chase succeeded', 'chase-failure': 'Chase failed', 'let-go': 'Let go' } as const;
-export function homeRobberyReportText(robbery: Readonly<HomeRobberyReport>): string {
-  if (robbery.outcome === 'pending') return 'Awaiting answer · ' + formatMilli(robbery.excessMilli) + ' Money at risk';
-  return robberyOutcomeText[robbery.outcome] + ' · ' + signedMilli(-robbery.lossMilli) + ' Money · ' +
-    formatMilli(robbery.excessMilli) + ' Money at risk';
-}
-
 export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: DifficultyId) {
   const { levyPercent, levyDueMilli, levyPaidMilli, donationsMilli, donationGoldMilli, moneyAfterMilli } = purse;
   const credited = applyDifficulty(levyPaidMilli, difficultyProfile(difficulty).levyMoneyBps);
@@ -286,8 +274,6 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
   ];
 }
 
-export const INTERACTION_LABELS = { talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training' } as const;
-export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;
 export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();

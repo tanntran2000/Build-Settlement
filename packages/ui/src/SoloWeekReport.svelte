@@ -13,7 +13,6 @@
   export let planningWeek: number;
   export let difficulty: DifficultyId;
   export let locked: boolean;
-  export let onnextweek: () => void;
 
 </script>
 
@@ -166,7 +165,6 @@
   {:else}
     <p>No resolved week yet</p>
   {/if}
-  <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) onnextweek(); }}>Plan next week</button>
 </section>
 
 <style>
@@ -185,8 +183,6 @@
   th:first-child { text-align: left; }
   details { margin: 8px 0; } .weekly-report summary { cursor: pointer; min-width: 44px; min-height: 44px; padding-block: 10px; }
   ul { padding-left: 1.5rem; }
-  button { font: inherit; padding: 10px; min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; border-radius: 6px; border: 1px solid var(--accent-green); background: var(--accent-green); color: #000; cursor: pointer; }
-  button[aria-disabled='true'] { cursor: default; }
   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; scroll-margin-block: 8px; }
   .report-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: start; }
   .report-stamps { display: flex; flex-wrap: wrap; gap: 8px; font-variant-numeric: tabular-nums; }

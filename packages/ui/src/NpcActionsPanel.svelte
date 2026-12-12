@@ -3,7 +3,7 @@
   import { refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
   import { npcActionsView } from './npc-actions-view.js';
   import { INTERACTION_PARTS } from './npc-request-view.js';
-  import { INTERACTION_LABELS } from './report-letters.js';
+  import { INTERACTION_LABELS } from './report-labels.js';
   export let session: CharacterLifeSessionState;
   export let npc: WorldNpc;
   export let oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
