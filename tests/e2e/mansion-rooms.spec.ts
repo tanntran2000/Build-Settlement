@@ -71,7 +71,7 @@ test('imports a real v14 file at the title and opens the existing Report from th
   await keyActivate(page, rooms.getByRole('button', { name: 'Open Report' }));
   await expect(page.locator('#life-nav-report')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#life-reports-heading')).toBeFocused();
-  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-16');
+  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-17');
 });
 
 test('keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged', async ({ page }) => {
@@ -134,7 +134,7 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
   Object.assign(savedNpc.household, { home: 'estate-1', room: 'room-3' });
 
   // Project the current detached rows to the archived v14 writer layout.
-  const rows = sessionToRecords('main', state);
+  const rows = sessionToRecords('main', state).filter(row => !(row.table === 'world' && row.id === 'bonds'));
   for (const row of rows) {
     if (row.table === 'meta') Object.assign(row.value as object, { rulesetId: 'tile-society-14' });
     if (row.table === 'city') {
@@ -144,9 +144,9 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
     }
     if (row.table === 'characters') {
       const value = row.value as { kind: 'player'; player: Record<string, unknown> } | { kind: 'npc'; npc: { household: Record<string, unknown>; interaction?: unknown } };
-      if (value.kind === 'player') { delete value.player.needs; delete value.player.actions; }
+      if (value.kind === 'player') { delete value.player.needs; delete value.player.actions; delete value.player.road; }
       else {
-        delete value.npc.interaction;
+        delete value.npc.interaction; for (const key of ['intent', 'arc', 'secret']) Reflect.deleteProperty(value.npc, key);
         const { household } = value.npc;
         delete household.room;
         delete household.role;
@@ -167,7 +167,7 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   expect(await readStoredRecords(page)).toEqual(before);
   const loaded = await exportLife(page);
-  expect(loaded.city.society?.rulesetId).toBe('tile-society-16');
+  expect(loaded.city.society?.rulesetId).toBe('tile-society-17');
   expect(loaded.player.needs.graceEndsWeek).toBe(state.city.world.week + 8);
   expect(loaded.npcs).toEqual(state.npcs);
   expect(loaded.city.society?.items.workshops?.['spec-2']).toEqual(workshop);
@@ -189,7 +189,7 @@ test('successfully imports a v14 checkpoint in game without writing the local sl
   const loaded = await exportLife(page);
   expect(loaded.outside.seed).toBe(saved.outside.seed);
   expect(loaded.city.world.week).toBe(saved.city.world.week);
-  expect(loaded.city.society?.rulesetId).toBe('tile-society-16');
+  expect(loaded.city.society?.rulesetId).toBe('tile-society-17');
   expect(loaded.player.needs.graceEndsWeek).toBe(saved.city.world.week + 8);
   expect(await activity()).toEqual({ readwrite: 0, writes: [] });
   expect(await readStoredRecords(page)).toEqual(before);
@@ -345,7 +345,7 @@ for (const incoming of ['intact v14', 'v14 missing city', 'v15 missing city', 'v
     });
 
     if (incoming === 'intact v14') {
-      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-16');
+      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-17');
     } else {
       expect(result).toEqual({
         success: false,

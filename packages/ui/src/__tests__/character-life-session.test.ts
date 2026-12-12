@@ -98,7 +98,7 @@ it.each(['stale', 'NPC-world session', 'invalid player', 'invalid profiles', 're
   if (kind === 'invalid profiles') loaded.profiles.reverse();
   if (kind === 'report phase') loaded.city.phase = 'report';
   const before = structuredClone(live), saved = structuredClone(loaded);
-  const input = kind === 'NPC-world session' ? { city: loaded.city, outside: loaded.outside, npcs: loaded.npcs }
+  const input = kind === 'NPC-world session' ? { city: loaded.city, outside: loaded.outside, npcs: loaded.npcs, bonds: Reflect.get(loaded, 'bonds') }
     : kind === 'original get' ? new Proxy(loaded, { get() { throw Error('must not run'); } }) : loaded;
   const result = prepareCharacterLifeLoad(live, input, expected);
   expect(result.success).toBe(kind === 'original get');

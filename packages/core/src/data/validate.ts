@@ -1,3 +1,5 @@
+import type { NpcBondsCatalog } from '../bonds/types.js';
+import buildingJson from './buildings.json' with { type: 'json' };
 import type { ImmigrationTrialConfig, TrialBuildingDefinition } from '../trial/catalog.js';
 import type { SocietyBuildingInfo } from '../trial/society-map.js';
 import type { LawDefinition } from '../trial/law.js';
@@ -1325,5 +1327,132 @@ export function validateNpcInteraction(value: unknown): NpcInteractionCatalog {
     if (data.actionPointsMax < data.actionPointsPerWeek) interactionBad('actionPointsMax', 'expected integer >= actionPointsPerWeek');
     const { uncertain, likely } = data.consent.bands;
     if (uncertain >= likely || likely > 100) interactionBad('consent.bands', 'expected uncertain < likely in [0, 100]');
+    return data;
+}
+
+type BondsRule = (value: unknown, path: string) => void;
+type BondsSchema = BondsRule | { [key: string]: BondsSchema };
+const bondsBad = (path: string, rule: string): never => {
+    const error = new CatalogError('npc-bonds.json#', path, rule);
+    error.message = `npc-bonds.json#${path}: ${rule}`;
+    throw error;
+};
+function bondsPlain(value: unknown, path: string): Record<string, unknown> {
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return bondsBad(path, 'expected data object');
+    if (!hasWeeklyKeys(value, Object.keys(value))) return bondsBad(path, 'expected plain data fields');
+    return value;
+}
+function checkBondsData(value: unknown, schema: BondsSchema, path = ''): void {
+    if (typeof schema === 'function') return schema(value, path);
+    const data = bondsPlain(value, path);
+    for (const key of Object.keys(schema)) if (!Object.hasOwn(data, key)) bondsBad(path, `missing key ${key}`);
+    for (const key of Object.keys(data)) if (!Object.hasOwn(schema, key)) bondsBad(path, `unexpected key ${key}`);
+    for (const [key, nested] of Object.entries(schema)) checkBondsData(data[key], nested, path ? `${path}.${key}` : key);
+}
+const bondsInteger: BondsRule = (value, path) => {
+    if (!Number.isSafeInteger(value)) bondsBad(path, 'expected safe integer');
+};
+const bondsRange = (min: number, max: number): BondsRule => (value, path) => {
+    if (!Number.isSafeInteger(value) || (value as number) < min || (value as number) > max)
+        bondsBad(path, `expected integer in [${min}, ${max}]`);
+};
+const bondsPositive: BondsRule = (value, path) => {
+    if (!Number.isSafeInteger(value) || (value as number) <= 0) bondsBad(path, 'expected integer > 0');
+};
+const bondsChoice = (...values: (string | boolean)[]): BondsRule => (value, path) => {
+    if (!values.includes(value as string | boolean)) bondsBad(path, `expected ${values.join(' or ')}`);
+};
+const bondsText: BondsRule = (value, path) => {
+    if (typeof value !== 'string' || !value.length || value.trim() !== value || value.length > 80)
+        bondsBad(path, 'expected nonempty trimmed text of at most 80 characters');
+};
+const bondsFactors = ['stress', 'sadness', 'arousal', 'lowStress', 'venueOpen', 'affection', 'attraction',
+    'intimacyUnmet', 'resentment', 'fear', 'refusedRecently', 'recognitionUnmet', 'friends',
+    'loverLonely', 'loverCloseness', 'loverRivalry', 'lust', 'mind'];
+const bondsIntentIds = ['rest', 'hobby', 'seekPlayer', 'socialise', 'seekNpcPartner', 'seekMan'];
+const bondsSecretIds = ['spy', 'debtor', 'noble', 'thief'];
+const bondsWeights: BondsRule = (value, path) => {
+    const data = bondsPlain(value, path);
+    if (Object.keys(data).length < 3) bondsBad(path, 'expected at least 3 weights');
+    for (const [key, weight] of Object.entries(data)) {
+        if (!bondsFactors.includes(key)) bondsBad(`${path}.${key}`, 'unknown factor');
+        bondsInteger(weight, `${path}.${key}`);
+    }
+};
+const bondsVenues: BondsRule = (value, path) => {
+    const data = bondsPlain(value, path);
+    for (const [id, hobby] of Object.entries(data)) {
+        if (!Object.hasOwn(buildingJson.trial, id) && !Object.hasOwn(buildingJson.society, id))
+            bondsBad(`${path}.${id}`, 'unknown building');
+        if (typeof hobby !== 'string' || !Object.hasOwn(npcLifeJson.hobbies, hobby)) bondsBad(`${path}.${id}`, 'unknown hobby');
+    }
+};
+const bondsGateStats = ['familiarity', 'trust', 'obedience', 'affection', 'fear'];
+const bondsGates: BondsRule = (value, path) => {
+    const entries = readDenseArray(value);
+    if (!entries || entries.length !== 5) return bondsBad(path, 'expected array of length 5');
+    entries.forEach((entry, index) => checkBondsData(entry, {
+        any: (raw, nested) => {
+            const pairs = readDenseArray(raw);
+            if (!pairs?.length) return bondsBad(nested, 'expected nonempty dense array');
+            pairs.forEach((pair, i) => {
+                const fields = readDenseArray(pair);
+                if (!fields || fields.length !== 2) return bondsBad(`${nested}.${i}`, 'expected stat and threshold pair');
+                bondsChoice(...bondsGateStats)(fields[0], `${nested}.${i}.0`);
+                bondsRange(0, 100)(fields[1], `${nested}.${i}.1`);
+            });
+        }, weeks: bondsPositive, road: bondsChoice(true, false),
+    }, `${path}.${index}`));
+};
+const bondsStages: BondsRule = (value, path) => {
+    const entries = readDenseArray(value);
+    if (!entries || entries.length !== 5) return bondsBad(path, 'expected array of length 5');
+    entries.forEach((entry, index) => bondsText(entry, `${path}.${index}`));
+};
+const bondsSecretTypes: BondsRule = (value, path) => {
+    const entries = readDenseArray(value);
+    if (!entries || entries.length !== bondsSecretIds.length || entries.some((id, index) => id !== bondsSecretIds[index]))
+        bondsBad(path, 'expected spy, debtor, noble, thief in order');
+};
+const bondsAnswerEffects: BondsRule = (value, path) => {
+    const data = bondsPlain(value, path);
+    if (!Object.keys(data).length) bondsBad(path, 'expected at least one effect');
+    const keys = ['trust', 'fear', 'resentment', 'wages', 'mind', 'affection', 'obedience', 'respect'];
+    for (const [key, delta] of Object.entries(data)) {
+        if (!keys.includes(key)) bondsBad(path, `unexpected key ${key}`);
+        bondsInteger(delta, `${path}.${key}`);
+    }
+};
+export function validateNpcBonds(value: unknown): NpcBondsCatalog {
+    const n = bondsRange(0, Number.MAX_SAFE_INTEGER), p = bondsPositive, stat = bondsRange(0, 100), signed = bondsInteger;
+    const loss = bondsRange(-Number.MAX_SAFE_INTEGER, 0);
+    checkBondsData(value, {
+        marker: bondsChoice('TRIAL'), drives: { needDecay: stat, emotionEase: stat, sadnessOnRefusal: stat },
+        intents: Object.fromEntries(bondsIntentIds.map(id => [id, {
+            enabled: id === 'seekMan' ? bondsChoice(false) : bondsChoice(true, false), base: signed, weights: bondsWeights,
+        }])),
+        outcomes: { restStress: loss, hobbyStress: loss, hobbyJoy: stat, socialiseRecognition: stat, partnerArousalDivisor: p, partnerIntimacy: stat },
+        factorLabels: Object.fromEntries(bondsFactors.map(id => [id, bondsText])), venues: bondsVenues,
+        bonds: {
+            maxPerNpc: p, newPerWeek: p, startCloseness: stat, met: n, sharedHobby: n, notMet: loss,
+            rivalJealousy: { jealousyMin: stat, affectionMin: stat, add: stat }, rivalMind: { gap: stat, add: stat }, rivalDecay: loss,
+            lovers: { closenessMin: stat, neglectMin: n, chancePercent: stat, endBelow: stat },
+            mindPull: { closenessMin: stat, step: stat }, home: { friendMin: stat, friendDivisor: p, rivalMin: stat, rivalAdd: stat },
+            jealousyRival: { rivalryMin: stat, add: stat }, bands: { friend: stat, closeFriend: stat, rival: stat }, friendsFactorPerFriend: stat,
+        },
+        arcs: { templates: Object.fromEntries(['slave', 'servant', 'lifelong'].map(id => [id, { name: bondsText, stages: bondsStages }])),
+            gates: bondsGates, road: { lightMax: stat, darkMin: stat } },
+        lordTraits: {
+            tierMax: p,
+            light: { name: bondsText, newNpcTrust: stat, newNpcAffection: stat, slowNeglectAtTier: p, harshResentment: stat, harshAffectionMin: stat },
+            dark: { name: bondsText, slaveConsent: stat, slaveObedience: stat, jealousyPerTierPercent: n, kindPerTierPercent: loss },
+        },
+        secrets: { sharePercent: stat, types: bondsSecretTypes, revealWeeks: p,
+            skill: { fromWeek: p, trustMin: stat, divisor: p }, reveal: Object.fromEntries(bondsSecretIds.map(id => [id, bondsText])),
+            answers: Object.fromEntries(bondsSecretIds.map(id => [id, { accept: bondsAnswerEffects, punish: bondsAnswerEffects, use: bondsAnswerEffects }])),
+        },
+    });
+    const data = value as NpcBondsCatalog;
+    if (data.arcs.road.lightMax >= data.arcs.road.darkMin) bondsBad('arcs.road', 'expected lightMax < darkMin');
     return data;
 }

@@ -10,12 +10,12 @@ const lifeText = () => fixture('life-new-game.json');
 const parsed = () => JSON.parse(lifeText());
 const encode = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-14', state });
 
-it.each(readdirSync(v14).filter(name => name.startsWith('life-')))('loads %s as v16 with grace from its saved week', name => {
+it.each(readdirSync(v14).filter(name => name.startsWith('life-')))('loads %s as v17 with grace from its saved week', name => {
   const text = fixture(name), old = JSON.parse(text);
   const loaded = persistence.deserializeCharacterLifeSave(text);
   expect(loaded.success).toBe(true);
   if (!loaded.success) throw Error(loaded.error.message);
-  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-16');
+  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-17');
   expect(loaded.state.player.needs.graceEndsWeek).toBe(old.state.city.world.week + 8);
   expect(isCharacterLifeSessionState(loaded.state)).toBe(true);
   expect(fixture(name)).toBe(text);
@@ -26,7 +26,7 @@ it('converts the city-only fixture through its city reader', () => {
   const old = JSON.parse(fixture('new-game.json')).state;
   const before = JSON.stringify(old);
   const city = persistence.upgradeV14City(old);
-  expect(city?.society?.rulesetId).toBe('tile-society-16');
+  expect(city?.society?.rulesetId).toBe('tile-society-17');
   expect(isTileTrialPlanningState(city)).toBe(true);
   expect(JSON.stringify(old)).toBe(before);
 });
@@ -44,12 +44,12 @@ function occupiedV14(level: number, residents: number) {
   old.profiles.reverse();
   for (const [index, npc] of old.npcs.entries()) {
     npc.household.home = index === 0 ? 'estate-2' : 'estate-1';
-    delete npc.interaction;
+    delete npc.interaction; delete npc.intent; delete npc.arc; delete npc.secret;
     delete npc.household.room;
     delete npc.household.role;
     delete npc.household.training;
   }
-  delete old.player.actions;
+  delete old.player.actions; delete old.player.road; delete old.bonds;
   delete old.player.needs;
   delete old.city.society.mansion;
   old.city.society.rulesetId = 'tile-society-14';
@@ -72,10 +72,10 @@ it.each([[1, 3, [3]], [3, 30, [10, 10, 4, 4, 2]]] as const)('places %i-level Man
   const oldFields = JSON.parse(JSON.stringify(upgraded));
   oldFields.city.society.rulesetId = 'tile-society-14';
   delete oldFields.city.society.mansion;
-  delete oldFields.player.actions;
+  delete oldFields.player.actions; delete oldFields.player.road; delete oldFields.bonds;
   delete oldFields.player.needs;
   for (const npc of oldFields.npcs) {
-    delete npc.interaction;
+    delete npc.interaction; delete npc.intent; delete npc.arc; delete npc.secret;
     const { household } = npc;
     delete household.room;
     delete household.role;

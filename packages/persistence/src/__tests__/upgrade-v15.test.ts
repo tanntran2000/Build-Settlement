@@ -5,14 +5,14 @@ import * as persistence from '../index.js';
 
 interface Entry { seq: number; action: core.LogAction; npcId: string | null; outcome: core.ActionOutcome }
 interface ActionLog { week: number; entries: Entry[]; pending: { seq: number; npcId: string; action: 'date' | 'intimacy'; part: core.SexPart | null } | null }
-interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number>; lastRefusedWeek: number | null }
 type Session = Omit<core.CharacterLifeSessionState, 'player' | 'npcs'> & {
   player: core.PlayerCharacter & { actions: ActionLog };
   npcs: (core.WorldNpc & { interaction: Interaction })[];
 };
 type Upgrade = (raw: unknown, week: number) => core.CharacterLifeSessionState | null;
 interface Envelope { format: string; schemaVersion: number; cityRulesetId: string; state: Session }
-const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
 const OLD = { success: false, error: { code: 'INCOMPATIBLE_SAVE', message: 'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.' } };
 const root = new URL('./fixtures/', import.meta.url);
 const source = (name: string, version = 15) => readFileSync(new URL(`society-v${version}/${name}`, root), 'utf8');
@@ -27,16 +27,16 @@ function upgrader(): Upgrade {
 function v15(state: core.CharacterLifeSessionState): Session {
   const old = structuredClone(state) as Session;
   (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
-  Reflect.deleteProperty(old.player, 'actions');
-  for (const npc of old.npcs) Reflect.deleteProperty(npc, 'interaction');
+  Reflect.deleteProperty(old.player, 'actions'); Reflect.deleteProperty(old.player, 'road'); Reflect.deleteProperty(old, 'bonds');
+  for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'interaction'); for (const key of ['intent', 'arc', 'secret']) Reflect.deleteProperty(npc, key); }
   return old;
 }
-function expectedV16(old: core.CharacterLifeSessionState): Session {
+function expectedV17(old: core.CharacterLifeSessionState): Session {
   const next = structuredClone(old) as Session, week = next.city.world.week;
-  next.city.society!.rulesetId = 'tile-society-16';
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17'); Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
   next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null };
-  for (const npc of next.npcs) npc.interaction = structuredClone(EMPTY);
-  return next;
+  for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
+  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session;
 }
 function restoreV15(next: core.CharacterLifeSessionState): string {
   return JSON.stringify(v15(next));
@@ -47,20 +47,20 @@ function exportText(state: unknown): string {
   if (!encoded.success) throw Error(encoded.error.message);
   return encoded.text;
 }
-it('upgrades each v15 fixture to v16 with only version and appended interaction fields', () => {
+it('upgrades each v15 fixture to v17 with only version and appended interaction fields', () => {
   const names = readdirSync(new URL('society-v15/', root)).sort();
   expect(names).toStrictEqual(['life-5-weeks.json', 'life-crime-death.json', 'life-crime-raid.json', 'life-crime-robbery.json', 'life-crime-wound.json', 'life-demand-card.json', 'life-laws.json', 'life-new-game.json', 'life-rebellion-last-week.json', 'new-game.json']);
   for (const name of names.filter(file => file.startsWith('life-'))) {
     const bytes = source(name), old = parse(bytes), before = JSON.stringify(old.state);
     const decoded = persistence.deserializeCharacterLifeSave(bytes);
     expect(decoded.success, name).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
-    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-16');
-    const expected = expectedV16(old.state);
+    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-17');
+    const expected = expectedV17(old.state);
     expect(decoded.state).toStrictEqual(expected);
-    expect(Object.keys(decoded.state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions']);
-    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-16', state: expected });
+    expect(Object.keys(decoded.state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road']);
+    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-17', state: expected });
     expect(exportText(decoded.state)).toBe(wanted);
-    expect(Buffer.byteLength(wanted, 'utf8') - Buffer.byteLength(bytes, 'utf8')).toBe(49);
+    expect(Buffer.byteLength(wanted, 'utf8') - Buffer.byteLength(bytes, 'utf8')).toBe(101);
     expect(restoreV15(decoded.state)).toBe(before);
     expect(JSON.stringify(old.state)).toBe(before); expect(source(name)).toBe(bytes);
     const rows = persistence.sessionToRecords('v15', old.state), rowsBefore = JSON.stringify(rows);
@@ -72,7 +72,7 @@ it('upgrades each v15 fixture to v16 with only version and appended interaction 
   const worldText = JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-15', state: oldWorld });
   const world = persistence.deserializeWorldSessionSave(worldText);
   expect(world.success).toBe(true); if (!world.success) throw Error(world.error.message);
-  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-16' } } });
+  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-17' } } });
   expect(Object.keys(world.state)).toStrictEqual(['city', 'outside']);
   expect(JSON.stringify(oldWorld)).toBe(JSON.stringify({ city: cityOnly.state, outside: parse(source('life-new-game.json')).state.outside }));
 });
@@ -83,7 +83,7 @@ it('preserves a trained Player and reserves exactly one point when upgrading v15
   old.city.society!.mansion.rooms.push({ id: 'room-3', typeId: 'training-yard', level: 1, furniture: [] });
   old.city.society!.mansion.nextRoomSeq = 4; old.player.needs.trainingSkill = 'management';
   const before = JSON.stringify(old), actual = upgrade(old, 6);
-  expect(actual).toStrictEqual(expectedV16(old));
+  expect(actual).toStrictEqual(expectedV17(old));
   expect(Reflect.get(actual!.player, 'actions')).toStrictEqual({ week: 6, entries: [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }], pending: null });
   const left: unknown = Reflect.get(core, 'actionPointsLeft');
   expect(typeof left, 'Missing core export actionPointsLeft').toBe('function');

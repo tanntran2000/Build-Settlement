@@ -171,7 +171,7 @@ function staleOnThirdRead(state: CharacterLifeSessionState) {
 }
 
 it.each([
-  ['the NPC handler', (s: CharacterLifeSessionState, c: unknown) => executeWorldNpcCommand({ city: s.city, outside: s.outside, npcs: s.npcs }, c)],
+  ['the NPC handler', (s: CharacterLifeSessionState, c: unknown) => executeWorldNpcCommand({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, c)],
   ['the Character Life dispatcher', (s: CharacterLifeSessionState, c: unknown) => executeCharacterLifeCommand(s, c)],
 ] as const)('%s reads an NPC command revision as often as main', (_, run) => {
   const state = life();

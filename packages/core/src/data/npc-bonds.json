@@ -1,0 +1,58 @@
+{
+  "marker": "TRIAL",
+  "drives": { "needDecay": 10, "emotionEase": 5, "sadnessOnRefusal": 10 },
+  "intents": {
+    "rest": { "enabled": true, "base": 0, "weights": { "stress": 100, "sadness": 60, "arousal": -40 } },
+    "hobby": { "enabled": true, "base": 30, "weights": { "lowStress": 40, "venueOpen": 20, "arousal": -30 } },
+    "seekPlayer": { "enabled": true, "base": -20, "weights": { "arousal": 60, "affection": 40, "attraction": 30, "intimacyUnmet": 40, "resentment": -60, "fear": -40, "refusedRecently": -50 } },
+    "socialise": { "enabled": true, "base": 10, "weights": { "recognitionUnmet": 50, "friends": 30, "stress": -40 } },
+    "seekNpcPartner": { "enabled": true, "base": -40, "weights": { "loverLonely": 100, "loverCloseness": 30, "loverRivalry": -50 } },
+    "seekMan": { "enabled": false, "base": 0, "weights": { "arousal": 0, "lust": 0, "mind": 0 } }
+  },
+  "outcomes": { "restStress": -8, "hobbyStress": -4, "hobbyJoy": 5, "socialiseRecognition": 10, "partnerArousalDivisor": 2, "partnerIntimacy": 50 },
+  "factorLabels": {
+    "stress": "high Stress", "sadness": "sad", "arousal": "high Arousal", "lowStress": "low Stress", "venueOpen": "a venue is open",
+    "affection": "fond of you", "attraction": "drawn to you", "intimacyUnmet": "longs for closeness", "resentment": "resents you",
+    "fear": "afraid of you", "refusedRecently": "you refused her", "recognitionUnmet": "wants to be noticed", "friends": "has friends here",
+    "loverLonely": "her lover is lonely too", "loverCloseness": "close to her lover", "loverRivalry": "quarrels with her lover", "lust": "high Lust", "mind": "Dark Mind"
+  },
+  "venues": { "tavern": "music" },
+  "bonds": {
+    "maxPerNpc": 5, "newPerWeek": 1, "startCloseness": 10, "met": 2, "sharedHobby": 1, "notMet": -1,
+    "rivalJealousy": { "jealousyMin": 50, "affectionMin": 60, "add": 2 }, "rivalMind": { "gap": 40, "add": 1 }, "rivalDecay": -1,
+    "lovers": { "closenessMin": 80, "neglectMin": 3, "chancePercent": 10, "endBelow": 60 },
+    "mindPull": { "closenessMin": 60, "step": 1 }, "home": { "friendMin": 60, "friendDivisor": 2, "rivalMin": 60, "rivalAdd": 1 },
+    "jealousyRival": { "rivalryMin": 60, "add": 2 }, "bands": { "friend": 40, "closeFriend": 60, "rival": 60 }, "friendsFactorPerFriend": 25
+  },
+  "arcs": {
+    "templates": {
+      "slave": { "name": "Bound", "stages": ["Wary", "Compliant", "Attached", "Devoted|Broken", "Yours"] },
+      "servant": { "name": "Retainer", "stages": ["Stranger", "Trusted", "Confidant", "Loyal", "Sworn"] },
+      "lifelong": { "name": "Beloved", "stages": ["Fond", "Close", "Intimate", "Beloved", "Bound for life"] }
+    },
+    "gates": [
+      { "any": [["familiarity", 20]], "weeks": 2, "road": false },
+      { "any": [["trust", 30], ["obedience", 40]], "weeks": 3, "road": false },
+      { "any": [["affection", 50], ["obedience", 60]], "weeks": 4, "road": false },
+      { "any": [["affection", 65], ["fear", 60]], "weeks": 4, "road": true },
+      { "any": [["affection", 75], ["obedience", 80]], "weeks": 5, "road": true }
+    ],
+    "road": { "lightMax": 40, "darkMin": 60 }
+  },
+  "lordTraits": {
+    "tierMax": 3,
+    "light": { "name": "Beloved Lord", "newNpcTrust": 5, "newNpcAffection": 5, "slowNeglectAtTier": 3, "harshResentment": 2, "harshAffectionMin": 60 },
+    "dark": { "name": "Feared Master", "slaveConsent": 5, "slaveObedience": 1, "jealousyPerTierPercent": 50, "kindPerTierPercent": -10 }
+  },
+  "secrets": {
+    "sharePercent": 15, "types": ["spy", "debtor", "noble", "thief"], "revealWeeks": 8,
+    "skill": { "fromWeek": 3, "trustMin": 40, "divisor": 4 },
+    "reveal": { "spy": "was a spy for a rival house.", "debtor": "fled a debt she cannot pay.", "noble": "is a noble in hiding.", "thief": "has been stealing." },
+    "answers": {
+      "spy": { "accept": { "trust": 10 }, "punish": { "fear": 10, "resentment": 10 }, "use": { "wages": 4, "resentment": 5, "mind": 3 } },
+      "debtor": { "accept": { "wages": -6, "trust": 15, "affection": 5 }, "punish": { "fear": 8, "resentment": 8 }, "use": { "obedience": 15, "resentment": 5 } },
+      "noble": { "accept": { "trust": 10, "respect": 5 }, "punish": { "fear": 10, "resentment": 12 }, "use": { "wages": 8, "resentment": 10, "mind": 3 } },
+      "thief": { "accept": { "trust": 8 }, "punish": { "fear": 8, "resentment": 8, "obedience": 5 }, "use": { "wages": 3, "mind": 5 } }
+    }
+  }
+}

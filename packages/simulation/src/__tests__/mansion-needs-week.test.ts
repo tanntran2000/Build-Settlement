@@ -43,7 +43,7 @@ it('retains the grace boundary from the real v14 upgrade on a v15 round trip', (
 it('preserves Order, crime draws and Gold bytes at zero penalty and threads opening stress into the targets', () => {
   const s = town();
   s.player.needs.graceEndsWeek = 1;
-  const cityOnly = executeWorldNpcCityCommand({ city: s.city, npcs: s.npcs, outside: s.outside },
+  const cityOnly = executeWorldNpcCityCommand({ city: s.city, npcs: s.npcs, outside: s.outside, bonds: Reflect.get(s, 'bonds') },
     { type: 'END_WEEK', expectedWeek: 1, expectedRevision: s.city.revision }, buildItemWeekContext(s));
   if (!cityOnly.success) throw Error(cityOnly.error.message);
   for (const stress of [39, 40]) {

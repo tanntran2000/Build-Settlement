@@ -256,7 +256,7 @@ describe('own data and prototype taxonomy precedes session and revision', () => 
     expect(getter).not.toHaveBeenCalled();
   });
 
-  it.each(['city', 'outside', 'npcs', 'player', 'profiles'] as const)('rejects invalid %s before supported command fields/revision', key => {
+  it.each(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'] as const)('rejects invalid %s before supported command fields/revision', key => {
     const s = { ...life(), [key]: null }, before = structuredClone(s);
     const getter = vi.fn(() => { throw Error('must not run'); });
     const hostile = Object.defineProperty(life(), key, { enumerable: true, get: getter });
@@ -322,8 +322,8 @@ describe('success detaches all five parts', () => {
     const spy = action.type === 'ASSIGN_NPC' ? vi.spyOn(delegates, 'executeWorldNpcCommand') : vi.spyOn(applies, 'applyWorldNpcCityCommand');
     const raw = freeze({ expectedRevision: s.city.revision, ...action });
     const r = success(executeCharacterLifeCommand(s, raw));
-    if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw);
-    else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw, undefined, 0, undefined);
+    if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw);
+    else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw, undefined, 0, undefined);
     expect(spy.mock.calls[0][1]).toBe(raw);
     r.next.city.world.settlements.settlement_haven_01.inventory.gold = -1;
     r.next.outside.tiles[0].knownBy.push('tampered');
@@ -350,7 +350,7 @@ describe('success detaches all five parts', () => {
   it.each(['executeWorldNpcCommand', 'applyWorldNpcCityCommand'] as const)('revalidates invalid successful output from %s', handler => {
     const s = freeze(life()), before = structuredClone(s), invalid = life();
     invalid.npcs[0].character.age = 17;
-    const output = { success: true as const, next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs } };
+    const output = { success: true as const, next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs, bonds: Reflect.get(invalid, 'bonds') } };
     if (handler === 'executeWorldNpcCommand') vi.spyOn(delegates, handler).mockReturnValueOnce(output);
     else vi.spyOn(applies, handler).mockReturnValueOnce(output);
     const raw = handler === 'executeWorldNpcCommand'

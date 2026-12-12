@@ -18,11 +18,11 @@ it('prepares decoded World and NPC World v14 states with their own shapes', () =
   if (!live) throw Error('World fixture refused.');
   const before = JSON.stringify(world);
   const prepared = prepareWorldSessionLoad(live, world, live.city.revision);
-  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-16');
-  const preparedNpc = prepareNpcWorldSessionLoad({ ...live, npcs: [] }, { ...world, npcs: [] }, live.city.revision);
+  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-17');
+  const preparedNpc = prepareNpcWorldSessionLoad({ ...live, npcs: [], ...{ bonds: [] } }, { ...world, npcs: [] }, live.city.revision);
   expect(preparedNpc.success).toBe(true);
   if (!preparedNpc.success) throw Error(preparedNpc.message);
-  expect(Object.keys(preparedNpc.next)).toEqual(['city', 'outside', 'npcs']);
+  expect(Object.keys(preparedNpc.next)).toEqual(['city', 'outside', 'npcs', 'bonds']);
   expect(preparedNpc.next.npcs).toEqual([]);
   expect(JSON.stringify(world)).toBe(before);
 });
@@ -62,7 +62,7 @@ it.each(['legacy', 'rows', 'detached rows'] as const)('loads v14 %s without writ
   expect(removals).toBe(0);
   expect(await saveLocalCharacterLife(loaded.state, deps)).toEqual({ success: true, replaced: medium !== 'legacy' });
   const meta = (await store.read('main'))?.find(row => row.table === 'meta')?.value as { rulesetId?: unknown } | undefined;
-  expect(meta?.rulesetId).toBe('tile-society-16');
+  expect(meta?.rulesetId).toBe('tile-society-17');
 });
 
 it.each(['legacy', 'rows'] as const)('rejects damaged v14 %s without adding a migration marker', async medium => {
@@ -80,7 +80,7 @@ it.each(['missing', 'current'] as const)('does not mark a damaged nested v14 che
   const envelope = parsed(), store = persistence.createMemoryGameStore();
   envelope.state.player.purse.moneyMilli = -1;
   if (version === 'missing') delete envelope.cityRulesetId;
-  else envelope.cityRulesetId = 'tile-society-16';
+  else envelope.cityRulesetId = 'tile-society-17';
   const originalText = JSON.stringify(envelope);
   const deps = { store, legacy: { getItem: () => originalText, removeItem: () => { throw Error('Unexpected localStorage write'); } } };
   const result = await readLocalCharacterLife(deps);
@@ -121,13 +121,13 @@ it('preserves a damaged v14 slot installed after the preliminary read', async ()
   expect(result).toEqual({ success: false, message: oldLocalMessage });
 });
 
-it.each(['intact v14', 'v14 missing city', 'v15 missing city', 'v16 missing city'] as const)(
+it.each(['intact v14', 'v14 missing city', 'v15 missing city', 'v16 missing city', 'v17 missing city'] as const)(
   'R3-01 preserves %s with metadata inserted after the preliminary read in memory',
   async incoming => {
     const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
     const state = incoming === 'v15 missing city'
       ? JSON.parse(readFileSync(new URL('society-v15/life-new-game.json', fixtures), 'utf8')).state
-      : incoming === 'v16 missing city' ? JSON.parse(backup).state : parsed().state;
+      : incoming === 'v16 missing city' ? JSON.parse(readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8')).state : incoming === 'v17 missing city' ? (() => { const current = JSON.parse(backup).state; current.city.society.rulesetId = 'tile-society-17'; current.bonds = []; current.player.road = { light: 0, dark: 0, trait: null }; return current; })() : parsed().state;
     const rows = persistence.sessionToRecords('main', state).filter(row => incoming === 'intact v14' || row.table !== 'city');
     const store = persistence.createMemoryGameStore();
     const wrapped = { ...store, async read(slot: string) {

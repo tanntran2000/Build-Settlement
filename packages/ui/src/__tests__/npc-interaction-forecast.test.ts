@@ -11,7 +11,7 @@ import { projectMansionWeek } from '../mansion-projection.js';
 
 interface Entry { seq: number; action: core.LogAction; npcId: string | null; outcome: core.ActionOutcome }
 interface Log { week: number; entries: Entry[]; pending: { seq: number; npcId: string; action: 'date' | 'intimacy'; part: core.SexPart | null } | null }
-interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number>; lastRefusedWeek: number | null }
 type Session = Omit<core.CharacterLifeSessionState, 'player' | 'npcs'> & {
   player: core.PlayerCharacter & { actions: Log };
   npcs: (core.WorldNpc & { interaction: Interaction })[];
@@ -19,7 +19,7 @@ type Session = Omit<core.CharacterLifeSessionState, 'player' | 'npcs'> & {
 interface InteractionReport { actions: { npcId: string; action: string; outcome: string }[]; requests: string[]; expired: string[] }
 type Report = core.TileTrialReport & { interactions?: InteractionReport };
 type Success = Extract<CharacterLifeCommandResult, { success: true }> & { next: Session; report?: Readonly<Report> };
-const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
 
 function fixture(count = 1): Session {
   const state = town(); populate(state, Array<string>(count).fill('estate-2'));
@@ -54,17 +54,17 @@ function bytes(state: Session): string {
 }
 
 function imported(state: Session): Session {
-  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-16', state });
+  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-17', state });
   const decoded = deserializeCharacterLifeSave(text);
-  expect(decoded.success, 'Valid v16 hand-authored fixture must import through the real codec').toBe(true);
+  expect(decoded.success, 'Valid v17 hand-authored fixture must import through the real codec').toBe(true);
   if (!decoded.success) throw Error(decoded.error.message);
   expect(decoded.state).toStrictEqual(state);
   return decoded.state as Session;
 }
 
-function handAuthoredV16(state: Session): Session {
+function handAuthoredV17(state: Session): Session {
   const next = structuredClone(state);
-  next.city.society!.rulesetId = 'tile-society-16';
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
   if (!next.player.actions) next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
   return next;
@@ -97,7 +97,7 @@ it('ordered rest forecasts use the same paid-wage opening as End Week', () => {
   template.city.society!.items.equipped[npcId] = { necklace: { id: itemId, defId: 'ledger-of-plenty' } };
   expect(template.npcs[0].household.contract!.wageMilli).toBe(2000);
   for (const [gold, wages, capacity, completed, retained] of [[1999, 0, 1, 1, 2], [2000, 2000, 0, 0, 3], [2001, 2000, 0, 0, 3], [1000000, 2000, 1, 1, 2]]) {
-    const candidate = handAuthoredV16(template); candidate.npcs[0].interaction.orderedRest = true; stock(candidate).gold = gold;
+    const candidate = handAuthoredV17(template); candidate.npcs[0].interaction.orderedRest = true; stock(candidate).gold = gold;
     const state = imported(candidate), before = bytes(state), opening = payNpcWages(state).session;
     const context = core.buildItemWeekContext(opening);
     expect({ postSkills: context.postSkills, postTraits: context.postTraits }).toStrictEqual({ postSkills: {}, postTraits: {} });
