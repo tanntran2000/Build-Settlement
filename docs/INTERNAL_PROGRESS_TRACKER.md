@@ -1502,3 +1502,20 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/headroom-01-pr129/`](https://github.com/tanntran2000/Build-Settlement/tree/037ea4792e55cb32ee8a9ff9f8958150311e2d29/docs/verification/headroom-01-pr129) on branch `docs/headroom-01`, at `037ea47` (348 files, `SHA256SUMS.txt` covers all but itself; files over 200 KiB, source maps and one runner log holding a git author email listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
 - **Owner instructions** (verbatim; full table of 20 in `owner-approval-record.md`): "Tải sau màn báo cáo (Recommended)"; "Trả về 200.000 B (Recommended)"; "Tải sau + giữ nút ở ngoài (Recommended)"; "Ok duyệt"; "A2: focusLifeReport về đúng code cũ (Recommended)"; "Thêm file 12, chờ báo cáo hiện (Recommended)"; "Giờ tôi đi ngủ hãy cứ làm đi".
 - **Disclosed.** Risk R-036 (first-download headroom) is closed: 10,977 B under the 200,000 B cap. Astra notes left open as a test follow-up outside the 12 approved paths (risk R-037): two accessibility audits and one ledger layout check can sample before the lazy report mounts; no test opens a modal or advances a week while the report load is held. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## R-037 (tests wait for the lazy week report) — PR #130 G6 (2026-12-12 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c0061fe`. Two accessibility audits and the urgent-letter ledger check now wait for the mounted week report before they read or measure it. Two new 1280 px cases hold the report load: opening Information keeps focus in the dialog, and End Week still resolves to the expected revision with the report heading focused; each sees exactly one report request. Test files only: no product, simulation, core, persistence or content change; no new dependency. Smoke rises from 504 to 506. Next: P7-D.
+
+- **Merge.** PR #130 (`test/r037-lazy-report-waits`, one commit) was merged under G5 at 2026-12-12T09:30:09Z (GitHub account `tanntran2000`).
+  - Merge commit: `c0061fe55cccb49171a696103fa358d15d30fe69` (parents `3de5dac`, `bc6d1e3`).
+  - Accepted head: `bc6d1e324bdc537e65184795d948f2b841503972`. Base: `3de5dac` (HEADROOM-01 #129 merged).
+- **Trees.** The merge tree `5eff3390c73319153171d5cdcb286860e9c56944` is identical to the accepted head tree `5eff3390c73319153171d5cdcb286860e9c56944`. Claude checked this locally.
+- **Main CI.** Quality Gate run [48958005698](https://github.com/tanntran2000/Build-Settlement/actions/runs/48958005698), job 150580436299 (push, at the merge SHA), SUCCESS at 2026-12-12T10:02:31Z: npm audit pass (attempt 1/3), 188/188 unit test files, 506/506 Chromium smoke (28.7 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): WP draft `2a09af7`, G1 `cd558f6`; Step 0 HOLD (ledger line pin 133 was 135) → Correction 1 `ec32626` (also first-download loop end 256 → 257); commit `bc6d1e3`; gates 1–7 exit 0, smoke 506/506.
+  - Astra 6.2 high round 1 PASS at `bc6d1e3` (thread `mcp:418a2052`): no P1/P2; one P3 (C.2 checks focus only after the load is released; within the WP).
+  - Claude Tester at `bc6d1e3`: gates 1–7 exit 0 (154 architecture, 3,876 unit); `CI=1` smoke 506/506 (43.1 min), no re-run. PR CI quality-gate run 48952407510 success at the same head (smoke 506).
+- **Evidence.** [`docs/verification/r037-test-waits-pr130/`](https://github.com/tanntran2000/Build-Settlement/tree/4e2f6883a4e657d4bbbc5025a2307b3dcc924cd6/docs/verification/r037-test-waits-pr130) on branch `docs/r037-test-waits`, at `4e2f688` (56 files, `SHA256SUMS.txt` covers all but itself; the 265 KB PR CI watch log is listed in `LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim): "WP test nhỏ cho R-037"; "Duyệt WP R-037 (Recommended)"; "Sửa 133→135, làm tiếp (Recommended)"; "Gộp cả 2 vào Correction 1 (Recommended)".
+- **Disclosed.** Risk R-037 is closed. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
