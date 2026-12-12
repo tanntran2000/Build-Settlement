@@ -243,3 +243,10 @@ The Builder asked four questions in its T3 thread during RED; the owner (Tân) a
 2. "Defer those fixture/hash edits to GREEN (Recommended)": the existing-test edits that point to `society-v17/` fixtures and the new `SOCIETY_TRIAL` hash literal move to GREEN, when the fixtures exist; all other RED expectation edits stay in RED.
 3. "Approve the 49→101 pin correction (Recommended)": `persistence/src/__tests__/upgrade-v15.test.ts:63` save growth 49 → 101 bytes (bonds 11 + road 41), an edit Step 0 missed; recorded as an inventory correction.
 4. "Preserve the historical input shape (Recommended)": in `v14-load.test.ts:22` only the migrated live argument and the expected output gain `bonds`; the historical v14 loaded argument keeps its original three keys.
+
+### Correction 3 — D1 GREEN HOLD at v16-load.test.ts (2026-12-12)
+
+GREEN stopped at `run:green-ui` (1 passed / 3 failed: L001, L002, L004, "Compared values have no visual difference"). Claude's probe at the GREEN working tree: product key order is correct (`city, outside, npcs, bonds, player, profiles`, as S001 pins); the test helper `expected()` appends `bonds` last; and the existing loaders return null-prototype objects from `captureSaveData` (behaviour on `main`), which `toStrictEqual` rejects while the existing loader tests use `toEqual`. Owner (Tân), verbatim, 2026-12-12: "Sửa 2 chỗ test (Recommended)". The fix, test-only:
+
+1. `expected()` in `ui/src/__tests__/v16-load.test.ts` inserts `bonds: []` directly after `npcs`.
+2. L001, L002 and L004 compare loader results with `toEqual` on the full object plus exact `JSON.stringify` byte equality (value and key order). No product change; no other assertion, value or timeout changes.
