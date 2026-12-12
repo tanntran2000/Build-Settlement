@@ -19,6 +19,7 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 900 
     await capture();
     await keyGo(page, 'session'); await capture();
     await keyActivate(page, page.getByTestId('life-end-week'));
+    await expect(reportRegion(page).getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
     for (const summary of await reportRegion(page).locator('summary').all()) await keyActivate(page, summary);
     await capture();
     const path = info.outputPath('goods-accessibility.json');
@@ -315,7 +316,9 @@ for (const viewport of [{ width: 1600, height: 1000 }, { width: 1280, height: 90
           }
         }
       }
-      await watchTurnStatus(page); await keyActivate(page, page.getByTestId('life-end-week')); await capture();
+      await watchTurnStatus(page); await keyActivate(page, page.getByTestId('life-end-week'));
+      await expect(reportRegion(page).getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+      await capture();
       for (const summary of await reportRegion(page).locator('summary').all()) await keyActivate(page, summary);
       await capture();
       await keyGo(page, 'city'); await capture(); await keyGo(page, 'characters'); await capture();

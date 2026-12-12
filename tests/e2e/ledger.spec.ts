@@ -132,6 +132,7 @@ test('B3 urgent letter precedes reports and keeps crisis command behavior', asyn
   await expect(card).toHaveCSS('border-top-color', 'rgb(142, 42, 30)');
   await expect(card.locator('[data-card-option]')).toHaveClass([/ledger-plaque/, /ledger-plaque/, /ledger-plaque/, /ledger-plaque/]);
   await expect(page.getByTestId('life-end-week')).toBeDisabled();
+  await expect(reportRegion(page)).toBeVisible();
   await fit(page);
   await card.locator('[data-card-option="pay"]').click();
   await expect(card).toHaveCount(0);
