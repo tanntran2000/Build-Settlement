@@ -1,0 +1,48 @@
+**HOLD at full smoke: 503 passed / 1 failed.** I stopped without a retry or push.
+
+**Model: gpt-6.1-sol · reasoning effort: xhigh.**
+
+The failing case is **“imports a real v14 file at the title and opens the existing Report from the Throne Room.”** After “Open Report” selects the Report destination, the existing assertion at [mansion-rooms.spec.ts:73](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/mansion-rooms.spec.ts:73) fails:
+
+```text
+Locator: #life-reports-heading
+Expected: focused
+Received: inactive
+```
+
+This is a focus assertion failure, not a whole-test timeout. No source or test edit was made after the failure.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `green3-build` | 0 | 0 | Passed |
+| `green3-home-robbery` | 0 | 0 | 8/8 passed |
+| `green3-first-download` | 0 | 0 | 9/9 passed |
+| `green3-household` | 0 | 0 | 2/2 passed |
+| `green3-navigation` | 0 | 0 | 67/67 passed |
+| `green3-accessibility` | 0 | 0 | 16/16 passed |
+| `green3-autosave` | 0 | 0 | 4/4 passed |
+| `green3-error-log` | 0 | 0 | 11/11 passed |
+| `green3-ledger` | 0 | 0 | 8/8 passed |
+| `green3-items` | 0 | 0 | 20/20 passed |
+| `green3-mansion-needs` | 0 | 0 | 7/7 passed |
+| `green3-typecheck` | 0 | 0 | 0 errors / 0 warnings |
+| `green3-unit-all` | 0 | 0 | 3,876 tests in 188 files passed |
+| `commit:green` | 0 each | 0 | Committed; clean worktree verified |
+| `green3-diff-stat` | 0 | 0 | 11 files, 223 insertions / 41 deletions |
+| `quiet:green3-quiet` | 0 each | 0 | Passed on round 3 |
+| `gates:green3-gates` | 0 × 7 | 0 | All seven gates passed |
+| `green3-measure` / `green3-measure-head` | 0 each | 0 each | Measurements recorded |
+| `smoke:green3-smoke` | 1 | 1 | **503 passed / 1 failed, 50.8 min — HOLD** |
+| Push | — | — | Not run |
+
+The **exact-head first download is 189,048 B gzip**, saving **11,075 B** from the 200,123 B base and leaving **10,952 B** under the restored 200,000 B cap.
+
+- **Targeted browser total:** 152/152 passed.
+- **Exact-head unit total:** 3,876/3,876 in 188 files.
+- **Architecture tests:** 154/154 passed.
+- **Full smoke:** 503/504 passed.
+- **Commit:** `380834ddfa930a41d5e0c0cd98a13a03daa2b3ea`
+- **Tree:** `f9e6a5deef837b033763e0dc09e670b52bc8946f`
+- **Pushed remote head:** none.
+
+The complete results and failure evidence are in [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/GREEN-REPORT.md), [green3-smoke.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/green3-smoke.txt), and [HOLD.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/HOLD.txt).

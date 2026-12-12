@@ -1,0 +1,42 @@
+Completed and pushed using **gpt-6.1-sol with xhigh reasoning effort**.
+
+The follow-up commit removes exactly the authorized line from `focusLifeReport()`. Its body now matches base `ca6afd9` byte for byte, with CRLF preserved. Commit `380834d` is retained, and no test was changed in this continuation.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `green4-status0` | 0 | 0 | Clean at retained parent |
+| `green4-write-focus-1` through `-8` | 0 each | 0 each | One-line deletion |
+| `green4-focus-base` | 0 | 0 | Exact base-body equality verified |
+| `green4-build` | 0 | 0 | Passed |
+| `green4-mansion-rooms` | 0 | 0 | 16/16 passed, including the former Open Report focus failure |
+| `green4-home-robbery` | 0 | 0 | 8/8 passed |
+| `green4-first-download` | 0 | 0 | 9/9 passed |
+| `green4-navigation` | 0 | 0 | 67/67 passed |
+| `green4-accessibility` | 0 | 0 | 16/16 passed |
+| `green4-household` | 0 | 0 | 2/2 passed |
+| `green4-ledger` | 0 | 0 | 8/8 passed |
+| `green4-items` | 0 | 0 | 20/20 passed |
+| `green4-mansion-needs` | 0 | 0 | 7/7 passed |
+| `green4-autosave` | 0 | 0 | 4/4 passed |
+| `green4-error-log` | 0 | 0 | 11/11 passed |
+| `green4-typecheck` | 0 | 0 | Zero errors and warnings |
+| `green4-unit-all` | 0 | 0 | 3,876 tests in 188 files passed |
+| `commit:green4-focus` | 0 each | 0 | Separate follow-up commit created; clean worktree |
+| `quiet:green4-quiet` | 0 each | 0 | Passed round 3: mean CPU 3.8%, peak 8%, ports free |
+| `gates:green4-gates` | 0 × 7 | 0 | All seven gates passed; 3,876 units and 154 architecture tests |
+| `green4-measure-head` | 0 | 0 | 189,032 B gzip |
+| `smoke:green4-smoke` | 0 | 0 | **504/504 passed in 47.2 minutes** |
+| `push:green4-push` | 0 × 2 | 0 | Normal push; live remote equals tested head |
+| `green4-measure-pushed` | 0 | 0 | 189,032 B gzip confirmed after push; clean worktree |
+
+The final first download is **189,032 B gzip**, down from **200,123 B**: a saving of **11,091 B**, leaving **10,968 B** of headroom under the restored **200,000 B** cap. All **168 targeted browser cases** passed.
+
+The new commit is **`637e91d8433e29313df9f696353fa4f7f7f8ccea`** — `fix(ui): keep base focus when the report opens from the city`.
+
+- **Pushed remote head:** `637e91d8433e29313df9f696353fa4f7f7f8ccea`
+- **Tested tree:** `02249d80bf3a28c91fc25aeaf55378b56f9d09d9`
+- **Branch:** `feat/headroom-01-report-on-demand`
+
+[GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/GREEN-REPORT.md) contains the complete phase results, durations, diff, owner quote and retained HOLD history. The [pushed-head measurement](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/first-download-green4-pushed-head.json) records the exact asset sizes and hashes. The report’s UTF-8/LF readback passed.
+
+The assigned worktree is clean and retained for Claude’s review. No PR or merge was performed.

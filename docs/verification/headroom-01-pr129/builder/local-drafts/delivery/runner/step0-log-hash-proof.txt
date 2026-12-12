@@ -1,0 +1,24 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-log-hash-proof
+UTC start: 2026-12-11T10:10:38.546Z
+
+UTC start: 2026-12-11T10:10:38.553Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$proofPath='C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/step0-log-stream-proof.txt'
+if (Test-Path -LiteralPath $proofPath) { $actualHash=(Get-FileHash -Algorithm SHA256 -LiteralPath $proofPath).Hash.ToLower(); Write-Output ('Completed runner log SHA256: '+$actualHash); Write-Output ('Captured stream matches file: '+($actualHash -eq 'b6c33782cebecdbb86718ed01c973b9ac810950ff05171790fb58718f81bd4cb')) }
+$holdPath='C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/HOLD.txt'; Write-Output ('Active runner HOLD: '+(Test-Path -LiteralPath $holdPath))
+STDOUT:
+Completed runner log SHA256: b6c33782cebecdbb86718ed01c973b9ac810950ff05171790fb58718f81bd4cb
+Captured stream matches file: True
+Active runner HOLD: False
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T10:10:38.957Z
+
+Phase completed: step0-log-hash-proof
+UTC end: 2026-12-11T10:10:38.958Z

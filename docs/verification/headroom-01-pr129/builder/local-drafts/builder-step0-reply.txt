@@ -1,0 +1,27 @@
+**HOLD 1 — Step 0 is incomplete.** The base measurement passed, but my draft-edit command failed its precondition before writing any tracked file. The shared runner wrote `HOLD.txt`, so I stopped without retrying.
+
+Model: **gpt-6.1-sol**, reasoning effort: **xhigh**.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| Base status | 0 | 0 | Clean at `ca6afd9410df451b68a6904d62a14ff9e5c6b85d` |
+| Base build | 0 | 0 | Passed |
+| Base first-download measurement | 0 | 0 | **200,123 B gzip** |
+| Create measurement-only `report-labels.ts` | 0 | 0 | Created |
+| Draft `report-letters.ts` edit | 1 | 1 | `Expected one exact moved block.` — before its write |
+| Draft build and split measurement | — | — | Not run after HOLD |
+
+The measured base comprises **193,480 B JS + 6,643 B CSS**, using the existing first-download test’s asset selection and default `gzipSync` settings. It leaves **127 B** under the temporary 200,250 B cap and exceeds the intended 200,000 B cap by **123 B**. **The split’s saving is not yet measured.**
+
+The partial packet records these findings:
+
+- `homeRobberyReportText` also needs `signedMilli`, the private robbery-outcome map, `formatMilli`, and its type import.
+- `locked` still controls the previous-report copy, so dropping that prop would require another change.
+- Three e2e files scope the next-week control inside the report component; `ledger.spec.ts` also pins its last child to `BUTTON`.
+- All destination snippets currently mount behind `hidden`; a lazy component replacement needs a first-open guard to avoid requesting the report at startup.
+
+The newly created source file was preserved outside the repo and removed through the file-edit cleanup. No tracked file was written. **Final runner-based `git status` verification remains pending**, because the active HOLD blocks further commands. The packet also discloses the initial read-only bootstrap inspection performed outside the runner.
+
+The failure checkpoint is at [STEP0-HOLD.md](C:/Users/Admin/.t3/local-drafts/headroom-01/STEP0-HOLD.md), with [README.md](C:/Users/Admin/.t3/local-drafts/headroom-01/README.md). [SHA256SUMS.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/SHA256SUMS.txt) is explicitly marked partial; the complete tree hash and remaining inventory require release.
+
+The numbered section at the top requests a runner HOLD release for a fresh read, tracked-file verification, one smaller draft edit, and completion of the measurement and cleanup. No commit, push, PR or merge occurred.

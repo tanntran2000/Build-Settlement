@@ -1,0 +1,139 @@
+diff --git a/packages/ui/src/CharacterLifeShell.svelte b/packages/ui/src/CharacterLifeShell.svelte
+index bd7ce60c..d71889e0 100644
+--- a/packages/ui/src/CharacterLifeShell.svelte
++++ b/packages/ui/src/CharacterLifeShell.svelte
+@@ -10,7 +10,7 @@
+   import OptionsDialog from './OptionsDialog.svelte';
+   import { formatMilli } from './milli-format.js';
+   import { formatLifeWeek } from './life-calendar.js';
+-  import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-letters.js';
++  import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-labels.js';
+   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
+ 
+   export let state: TileTrialState;
+diff --git a/packages/ui/src/NpcActionsPanel.svelte b/packages/ui/src/NpcActionsPanel.svelte
+index fa350fc0..a9b13cf0 100644
+--- a/packages/ui/src/NpcActionsPanel.svelte
++++ b/packages/ui/src/NpcActionsPanel.svelte
+@@ -3,7 +3,7 @@
+   import { refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
+   import { npcActionsView } from './npc-actions-view.js';
+   import { INTERACTION_PARTS } from './npc-request-view.js';
+-  import { INTERACTION_LABELS } from './report-letters.js';
++  import { INTERACTION_LABELS } from './report-labels.js';
+   export let session: CharacterLifeSessionState;
+   export let npc: WorldNpc;
+   export let oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
+diff --git a/packages/ui/src/SoloWeekReport.svelte b/packages/ui/src/SoloWeekReport.svelte
+index fe25c445..2565aaa5 100644
+--- a/packages/ui/src/SoloWeekReport.svelte
++++ b/packages/ui/src/SoloWeekReport.svelte
+@@ -13,7 +13,6 @@
+   export let planningWeek: number;
+   export let difficulty: DifficultyId;
+   export let locked: boolean;
+-  export let onnextweek: () => void;
+ 
+ </script>
+ 
+@@ -166,7 +165,6 @@
+   {:else}
+     <p>No resolved week yet</p>
+   {/if}
+-  <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) onnextweek(); }}>Plan next week</button>
+ </section>
+ 
+ <style>
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index a92d4ecb..fc2e1baa 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -8,8 +8,9 @@
+   import CharacterLifeShell from './CharacterLifeShell.svelte';
+   import CharacterLifeCity from './CharacterLifeCity.svelte';
+   import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
+-  import SoloWeekReport from './SoloWeekReport.svelte';
+-  import { homeRobberyReportText } from './report-letters.js';
++  import LazyPanel from './LazyPanel.svelte';
++  import { SoloWeekReport } from './lazy-panel.js';
++  import { homeRobberyReportText } from './report-labels.js';
+   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
+   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+   import { executeCharacterLifeCommand } from '@haven/simulation';
+@@ -31,6 +32,8 @@
+   let workforceError = '';
+   let managementError: { action: string; message: string } | null = null;
+   let destination: LifeDestination = 'city';
++  let reportOpened = false;
++  $: if (destination === 'reports') reportOpened = true;
+   let activeWindow: LifeWindow = null;
+   let lifeShell: CharacterLifeShell;
+   let lifeStatus = '';
+@@ -317,7 +320,10 @@
+       {/if}
+     {/snippet}
+     {#snippet reports()}
+-      <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
++      {#if reportOpened}
++        <LazyPanel panel={SoloWeekReport} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} />
++      {/if}
++      <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) nextLifeWeek(); }}>Plan next week</button>
+     {/snippet}
+     {#snippet session()}
+   <section class="card" aria-label="Planning checkpoints">
+diff --git a/packages/ui/src/lazy-panel.ts b/packages/ui/src/lazy-panel.ts
+index db8660d9..35a3b77a 100644
+--- a/packages/ui/src/lazy-panel.ts
++++ b/packages/ui/src/lazy-panel.ts
+@@ -37,3 +37,4 @@ export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'))
+ export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
+ export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
+ export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./AcquisitionPanel.svelte'));
++export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
+diff --git a/packages/ui/src/report-letters.ts b/packages/ui/src/report-letters.ts
+index cf9842ec..176595e5 100644
+--- a/packages/ui/src/report-letters.ts
++++ b/packages/ui/src/report-letters.ts
+@@ -1,6 +1,7 @@
+ import { applyDifficulty, difficultyProfile, type DifficultyId, type PurseWeekReport } from '@haven/core';
+ import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
+ import { formatFulfillment, formatMilli } from './milli-format.js';
++import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
+ import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
+ 
+ export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
+@@ -84,10 +85,6 @@ function direction(before: number, after: number, lowerIsBetter = false): Letter
+   return before === after ? 'muted' : (after > before) !== lowerIsBetter ? 'gain' : 'loss';
+ }
+ 
+-function signedMilli(amount: number): string {
+-  return amount === 0 ? '0' : `${amount > 0 ? '+' : '−'}${formatMilli(Math.abs(amount))}`;
+-}
+-
+ const materialOrder = ['wood', 'iron', 'stone', 'wool', 'herbs', 'cloth'] as const;
+ 
+ function letterRows(report: Readonly<TileTrialReport>, id: LetterId): LetterRow[] {
+@@ -263,14 +260,6 @@ export function reportStamps(report: Readonly<TileTrialReport>): { label: 'Food'
+   ];
+ }
+ import { itemReportRows } from './items-view.js';
+-import type { HomeRobberyReport } from '@haven/core';
+-
+-const robberyOutcomeText = { pay: 'Paid', 'chase-success': 'Chase succeeded', 'chase-failure': 'Chase failed', 'let-go': 'Let go' } as const;
+-export function homeRobberyReportText(robbery: Readonly<HomeRobberyReport>): string {
+-  if (robbery.outcome === 'pending') return 'Awaiting answer · ' + formatMilli(robbery.excessMilli) + ' Money at risk';
+-  return robberyOutcomeText[robbery.outcome] + ' · ' + signedMilli(-robbery.lossMilli) + ' Money · ' +
+-    formatMilli(robbery.excessMilli) + ' Money at risk';
+-}
+ 
+ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: DifficultyId) {
+   const { levyPercent, levyDueMilli, levyPaidMilli, donationsMilli, donationGoldMilli, moneyAfterMilli } = purse;
+@@ -286,8 +275,6 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
+   ];
+ }
+ 
+-export const INTERACTION_LABELS = { talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training' } as const;
+-export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;
+ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
+   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();

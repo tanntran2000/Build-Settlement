@@ -1,0 +1,384 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-report-and-routing
+UTC start: 2026-12-11T09:32:22.496Z
+
+UTC start: 2026-12-11T09:32:22.499Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readSpec in @(@{path='packages/ui/src/report-letters.ts';first=185;last=310},@{path='packages/ui/src/SoloWeekReport.svelte';first=1;last=36},@{path='packages/ui/src/TileManagement.svelte';first=1;last=210})) { $readPath=$readSpec.path; if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=$readSpec.first-1;$rowIndex -lt [Math]::Min($readSpec.last,$readLines.Length);$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+packages/ui/src/report-letters.ts:185:         const changed = crisis.stageBefore !== crisis.stageAfter;
+packages/ui/src/report-letters.ts:186:         if (changed) sentence(lines[0], stages.indexOf(crisis.stageAfter) > stages.indexOf(crisis.stageBefore) ? 'loss' : 'gain');
+packages/ui/src/report-letters.ts:187:         if (crisis.hungerStreak > 0) sentence(lines[Number(changed)], 'loss');
+packages/ui/src/report-letters.ts:188:       }
+packages/ui/src/report-letters.ts:189:       break;
+packages/ui/src/report-letters.ts:190:     }
+packages/ui/src/report-letters.ts:191:   }
+packages/ui/src/report-letters.ts:192:   return rows;
+packages/ui/src/report-letters.ts:193: }
+packages/ui/src/report-letters.ts:194: 
+packages/ui/src/report-letters.ts:195: export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
+packages/ui/src/report-letters.ts:196:   const letters = [
+packages/ui/src/report-letters.ts:197:     letter('steward', 'Your steward', stewardHeadline(report)),
+packages/ui/src/report-letters.ts:198:     letter('quartermaster', 'Quartermaster', quartermasterHeadline(report)),
+packages/ui/src/report-letters.ts:199:     // Happiness is required report data and belongs to Census Details.
+packages/ui/src/report-letters.ts:200:     letter('census', 'Census clerk', censusHeadline(report)),
+packages/ui/src/report-letters.ts:201:   ];
+packages/ui/src/report-letters.ts:202:   if (report.order || report.crimeEvent) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
+packages/ui/src/report-letters.ts:203:   const laws = report.laws;
+packages/ui/src/report-letters.ts:204:   if (laws && (laws.inForce.length > 0 || laws.unfunded.length > 0 || laws.promise)) {
+packages/ui/src/report-letters.ts:205:     letters.push(letter('council', 'Clerk of the Council', councilHeadline(laws)));
+packages/ui/src/report-letters.ts:206:   }
+packages/ui/src/report-letters.ts:207:   if (report.society || report.crisis) letters.push(letter('streets', 'Word from the streets', streetsHeadline(report)));
+packages/ui/src/report-letters.ts:208:   return letters.map(item => {
+packages/ui/src/report-letters.ts:209:     const candidates = letterRows(report, item.id);
+packages/ui/src/report-letters.ts:210:     // Spec §6.1 four-row amendment: reserve actual crime events, then prioritise city-relative tone.
+packages/ui/src/report-letters.ts:211:     const selected = new Set<number>();
+packages/ui/src/report-letters.ts:212:     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
+packages/ui/src/report-letters.ts:213:     if (item.id === 'steward') {
+packages/ui/src/report-letters.ts:214:       candidates.forEach((row, index) => {
+packages/ui/src/report-letters.ts:215:         if (row.label === 'Household upkeep' || row.label === 'Mansion' || row.label === 'Needs') selected.add(index);
+packages/ui/src/report-letters.ts:216:       });
+packages/ui/src/report-letters.ts:217:     }
+packages/ui/src/report-letters.ts:218:     for (const tone of ['loss', 'gain', 'muted'] as const) {
+packages/ui/src/report-letters.ts:219:       candidates.forEach((row, index) => {
+packages/ui/src/report-letters.ts:220:         if (selected.size < 4 && row.tone === tone) selected.add(index);
+packages/ui/src/report-letters.ts:221:       });
+packages/ui/src/report-letters.ts:222:     }
+packages/ui/src/report-letters.ts:223:     return { ...item, rows: candidates.filter((_, index) => selected.has(index)) };
+packages/ui/src/report-letters.ts:224:   });
+packages/ui/src/report-letters.ts:225: }
+packages/ui/src/report-letters.ts:226: 
+packages/ui/src/report-letters.ts:227: export function householdReportRows(report: Readonly<Pick<TileTrialReport, 'household'>>) {
+packages/ui/src/report-letters.ts:228:   const household = report.household;
+packages/ui/src/report-letters.ts:229:   if (!household) return [];
+packages/ui/src/report-letters.ts:230:   return [
+packages/ui/src/report-letters.ts:231:     ...household.bought.map(value => ({ kind: 'bought', label: 'Recruited', value })),
+packages/ui/src/report-letters.ts:232:     ...household.sold.map(value => ({ kind: 'sold', label: 'Sold', value })),
+packages/ui/src/report-letters.ts:233:     ...household.released.map(value => ({ kind: 'released', label: 'Released', value })),
+packages/ui/src/report-letters.ts:234:     ...household.lotsToRivals.map(({ source, priceMilli }) => ({
+packages/ui/src/report-letters.ts:235:       kind: 'lotsToRivals', label: 'Lot sold to a rival',
+packages/ui/src/report-letters.ts:236:       value: `${source === 'auction-house' ? 'Auction House' : 'Slave Market'} · ${formatMilli(priceMilli)} Gold`,
+packages/ui/src/report-letters.ts:237:     })),
+packages/ui/src/report-letters.ts:238:     ...(household.wagesPaidMilli ? [{ kind: 'wagesPaidMilli', label: 'Wages paid', value: formatMilli(household.wagesPaidMilli) + ' Gold' }] : []),
+packages/ui/src/report-letters.ts:239:     ...household.unpaid.map(value => ({ kind: 'unpaid', label: 'Wage unpaid', value })),
+packages/ui/src/report-letters.ts:240:     ...household.notices.map(value => ({ kind: 'notices', label: 'Contract notice', value })),
+packages/ui/src/report-letters.ts:241:     ...household.left.map(value => ({ kind: 'left', label: 'Left', value })),
+packages/ui/src/report-letters.ts:242:   ];
+packages/ui/src/report-letters.ts:243: }
+packages/ui/src/report-letters.ts:244: 
+packages/ui/src/report-letters.ts:245: export function npcLifeReportRows(
+packages/ui/src/report-letters.ts:246:   report: Readonly<TileTrialReport>,
+packages/ui/src/report-letters.ts:247:   npcs: readonly { character: { id: string; name: string } }[],
+packages/ui/src/report-letters.ts:248: ) {
+packages/ui/src/report-letters.ts:249:   const life = report.npcLife;
+packages/ui/src/report-letters.ts:250:   if (!life) return [];
+packages/ui/src/report-letters.ts:251:   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+packages/ui/src/report-letters.ts:252:   const kinds = [['exhausted', 'Exhausted'], ['recovered', 'Recovered'], ['birthdays', 'Birthday']] as const;
+packages/ui/src/report-letters.ts:253:   return kinds.flatMap(([kind, label]) =>
+packages/ui/src/report-letters.ts:254:     life[kind].map(npcId => ({ kind, label, npcId, name: names.get(npcId) ?? 'Unknown NPC' })));
+packages/ui/src/report-letters.ts:255: }
+packages/ui/src/report-letters.ts:256: 
+packages/ui/src/report-letters.ts:257: export function reportStamps(report: Readonly<TileTrialReport>): { label: 'Food' | 'Goods' | 'Happiness'; value: string }[] {
+packages/ui/src/report-letters.ts:258:   const happinessDelta = report.happinessAfter - report.happinessBefore;
+packages/ui/src/report-letters.ts:259:   return [
+packages/ui/src/report-letters.ts:260:     { label: 'Food', value: formatFulfillment(report.foodConsumedMilli, report.foodDemandMilli) },
+packages/ui/src/report-letters.ts:261:     { label: 'Goods', value: formatFulfillment(report.goods.servedMilli, report.goods.demandMilli) },
+packages/ui/src/report-letters.ts:262:     { label: 'Happiness', value: `${happinessDelta > 0 ? '+' : happinessDelta < 0 ? '−' : ''}${Math.abs(happinessDelta)}` },
+packages/ui/src/report-letters.ts:263:   ];
+packages/ui/src/report-letters.ts:264: }
+packages/ui/src/report-letters.ts:265: import { itemReportRows } from './items-view.js';
+packages/ui/src/report-letters.ts:266: import type { HomeRobberyReport } from '@haven/core';
+packages/ui/src/report-letters.ts:267: 
+packages/ui/src/report-letters.ts:268: const robberyOutcomeText = { pay: 'Paid', 'chase-success': 'Chase succeeded', 'chase-failure': 'Chase failed', 'let-go': 'Let go' } as const;
+packages/ui/src/report-letters.ts:269: export function homeRobberyReportText(robbery: Readonly<HomeRobberyReport>): string {
+packages/ui/src/report-letters.ts:270:   if (robbery.outcome === 'pending') return 'Awaiting answer · ' + formatMilli(robbery.excessMilli) + ' Money at risk';
+packages/ui/src/report-letters.ts:271:   return robberyOutcomeText[robbery.outcome] + ' · ' + signedMilli(-robbery.lossMilli) + ' Money · ' +
+packages/ui/src/report-letters.ts:272:     formatMilli(robbery.excessMilli) + ' Money at risk';
+packages/ui/src/report-letters.ts:273: }
+packages/ui/src/report-letters.ts:274: 
+packages/ui/src/report-letters.ts:275: export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: DifficultyId) {
+packages/ui/src/report-letters.ts:276:   const { levyPercent, levyDueMilli, levyPaidMilli, donationsMilli, donationGoldMilli, moneyAfterMilli } = purse;
+packages/ui/src/report-letters.ts:277:   const credited = applyDifficulty(levyPaidMilli, difficultyProfile(difficulty).levyMoneyBps);
+packages/ui/src/report-letters.ts:278:   const shortfall = levyDueMilli - levyPaidMilli;
+packages/ui/src/report-letters.ts:279:   return [
+packages/ui/src/report-letters.ts:280:     { label: 'Levy', value: signedMilli(credited) + ' Money · ' + levyPercent + '% · ' +
+packages/ui/src/report-letters.ts:281:       formatMilli(levyPaidMilli) + ' of ' + formatMilli(levyDueMilli) + ' Gold paid' +
+packages/ui/src/report-letters.ts:282:       (shortfall ? ' · ' + formatMilli(shortfall) + ' Gold shortfall' : '') },
+packages/ui/src/report-letters.ts:283:     { label: 'Donation', value: `${signedMilli(-donationsMilli)} Money · ${signedMilli(donationGoldMilli)} Gold` },
+packages/ui/src/report-letters.ts:284:     { label: 'Money after', value: formatMilli(moneyAfterMilli) + ' Money' },
+packages/ui/src/report-letters.ts:285:     ...(purse.robbery ? [{ label: 'Robbery', value: homeRobberyReportText(purse.robbery) }] : []),
+packages/ui/src/report-letters.ts:286:   ];
+packages/ui/src/report-letters.ts:287: }
+packages/ui/src/report-letters.ts:288: 
+packages/ui/src/report-letters.ts:289: export const INTERACTION_LABELS = { talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training' } as const;
+packages/ui/src/report-letters.ts:290: export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;
+packages/ui/src/report-letters.ts:291: export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
+packages/ui/src/report-letters.ts:292:   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+packages/ui/src/report-letters.ts:293:   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();
+packages/ui/src/report-letters.ts:294:   const add = (npcId: string, line: string) => {
+packages/ui/src/report-letters.ts:295:     let group = groups.get(npcId);
+packages/ui/src/report-letters.ts:296:     if (!group) { group = { npcId, name: names.get(npcId) ?? 'Unknown NPC', lines: [] }; groups.set(npcId, group); }
+packages/ui/src/report-letters.ts:297:     group.lines.push(line);
+packages/ui/src/report-letters.ts:298:   };
+packages/ui/src/report-letters.ts:299:   for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
+packages/ui/src/report-letters.ts:300:   for (const id of report.interactions?.requests ?? []) add(id, 'Request made');
+packages/ui/src/report-letters.ts:301:   for (const id of report.interactions?.expired ?? []) add(id, 'Request expired');
+packages/ui/src/report-letters.ts:302:   return [...groups.keys()].sort().map(id => groups.get(id)!);
+packages/ui/src/report-letters.ts:303: }
+packages/ui/src/SoloWeekReport.svelte:1: <script lang="ts">
+packages/ui/src/SoloWeekReport.svelte:2:   import { WEEKLY_RESOURCE_KEYS, ITEM_CATALOG, type DifficultyId, type TileTrialReport, type WorldNpc } from '@haven/core';
+packages/ui/src/SoloWeekReport.svelte:3:   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
+packages/ui/src/SoloWeekReport.svelte:4:   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
+packages/ui/src/SoloWeekReport.svelte:5:   import ReportLetter from './ReportLetter.svelte';
+packages/ui/src/SoloWeekReport.svelte:6:   import { interactionReportGroups, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
+packages/ui/src/SoloWeekReport.svelte:7:   import SocietyReport from './SocietyReport.svelte';
+packages/ui/src/SoloWeekReport.svelte:8:   import { formatFulfillment, formatMilli } from './milli-format.js';
+packages/ui/src/SoloWeekReport.svelte:9:   import { formatLifeWeek } from './life-calendar.js';
+packages/ui/src/SoloWeekReport.svelte:10: 
+packages/ui/src/SoloWeekReport.svelte:11:   export let report: Readonly<TileTrialReport> | null;
+packages/ui/src/SoloWeekReport.svelte:12:   export let npcs: readonly WorldNpc[];
+packages/ui/src/SoloWeekReport.svelte:13:   export let planningWeek: number;
+packages/ui/src/SoloWeekReport.svelte:14:   export let difficulty: DifficultyId;
+packages/ui/src/SoloWeekReport.svelte:15:   export let locked: boolean;
+packages/ui/src/SoloWeekReport.svelte:16:   export let onnextweek: () => void;
+packages/ui/src/SoloWeekReport.svelte:17: 
+packages/ui/src/SoloWeekReport.svelte:18: </script>
+packages/ui/src/SoloWeekReport.svelte:19: 
+packages/ui/src/SoloWeekReport.svelte:20: <section class="card weekly-report" class:crafting-report={!!report?.items.crafted?.length||!!report?.items.workshopsIdle?.length} aria-label="Weekly city report">
+packages/ui/src/SoloWeekReport.svelte:21:   {#if report}
+packages/ui/src/SoloWeekReport.svelte:22:     {@const letters = reportLetters(report)}
+packages/ui/src/SoloWeekReport.svelte:23:     {@const npcRows = npcLifeReportRows(report, npcs)}
+packages/ui/src/SoloWeekReport.svelte:24:     {@const householdRows = householdReportRows(report)}
+packages/ui/src/SoloWeekReport.svelte:25:     {#snippet lawsDetails()}
+packages/ui/src/SoloWeekReport.svelte:26:     {#if report.laws}<section aria-label="Laws" data-laws-in-force={JSON.stringify(report.laws.inForce)} data-laws-costs={JSON.stringify(report.laws.costs)} data-laws-unfunded={JSON.stringify(report.laws.unfunded)} data-laws-income-milli={report.laws.incomeMilli} data-laws-promise={JSON.stringify(report.laws.promise)}><h3>Laws</h3>{#each lawReportLines(report) as line}<p>{line}</p>{/each}</section>{/if}
+packages/ui/src/SoloWeekReport.svelte:27:     {/snippet}
+packages/ui/src/SoloWeekReport.svelte:28:     <header class="report-heading">
+packages/ui/src/SoloWeekReport.svelte:29:       <div><h2>{formatLifeWeek(report.week)} report</h2><p aria-hidden="true">To the Lord of Haven</p></div>
+packages/ui/src/SoloWeekReport.svelte:30:       <div class="report-stamps">{#each reportStamps(report) as stamp}<span data-report-stamp={stamp.label}>{stamp.label} {stamp.value}</span>{/each}</div>
+packages/ui/src/SoloWeekReport.svelte:31:     </header>
+packages/ui/src/SoloWeekReport.svelte:32:     {#if !locked}<p>Previous report · Planning is active.</p><p>Planning {formatLifeWeek(planningWeek)}.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:33:     <div class="letters-grid">
+packages/ui/src/SoloWeekReport.svelte:34:       {#each letters as letter (letter.id)}
+packages/ui/src/SoloWeekReport.svelte:35:         <ReportLetter {letter}>
+packages/ui/src/SoloWeekReport.svelte:36:           {#snippet details()}
+packages/ui/src/TileManagement.svelte:1: <script lang="ts">
+packages/ui/src/TileManagement.svelte:2:   import CityFallen from './CityFallen.svelte';
+packages/ui/src/TileManagement.svelte:3:   import { healthLine, itemError } from './items-view.js';
+packages/ui/src/TileManagement.svelte:4:   import { planningOrderCity } from './society-view.js';
+packages/ui/src/TileManagement.svelte:5:   import { tick } from 'svelte';
+packages/ui/src/TileManagement.svelte:6:   import { get } from 'svelte/store';
+packages/ui/src/TileManagement.svelte:7:   import { options } from './options.js';
+packages/ui/src/TileManagement.svelte:8:   import CharacterLifeShell from './CharacterLifeShell.svelte';
+packages/ui/src/TileManagement.svelte:9:   import CharacterLifeCity from './CharacterLifeCity.svelte';
+packages/ui/src/TileManagement.svelte:10:   import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
+packages/ui/src/TileManagement.svelte:11:   import SoloWeekReport from './SoloWeekReport.svelte';
+packages/ui/src/TileManagement.svelte:12:   import { homeRobberyReportText } from './report-letters.js';
+packages/ui/src/TileManagement.svelte:13:   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
+packages/ui/src/TileManagement.svelte:14:   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+packages/ui/src/TileManagement.svelte:15:   import { executeCharacterLifeCommand } from '@haven/simulation';
+packages/ui/src/TileManagement.svelte:16:   import { serializeCharacterLifeSave, deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
+packages/ui/src/TileManagement.svelte:17:   import { errorLog } from './error-log.js';
+packages/ui/src/TileManagement.svelte:18:   import { formatFulfillment, formatMilli as units } from './milli-format.js';
+packages/ui/src/TileManagement.svelte:19:   import { formatLifeWeek } from './life-calendar.js';
+packages/ui/src/TileManagement.svelte:20:   import { clearFallenCharacterLifeCheckpoint, prepareCharacterLifeLoad, readLocalCharacterLife, saveLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
+packages/ui/src/TileManagement.svelte:21: 
+packages/ui/src/TileManagement.svelte:22:   export let onnewgame:()=>void;
+packages/ui/src/TileManagement.svelte:23:   export let onexit:(volatile: boolean)=>void;
+packages/ui/src/TileManagement.svelte:24:   export let lifeMode = true;
+packages/ui/src/TileManagement.svelte:25:   export let initialLife: CharacterLifeSessionState;
+packages/ui/src/TileManagement.svelte:26:   let state = initialLife.city;
+packages/ui/src/TileManagement.svelte:27:   let selectedId = 'forest-1';
+packages/ui/src/TileManagement.svelte:28:   let typeId = 'logging';
+packages/ui/src/TileManagement.svelte:29:   let workers = '0';
+packages/ui/src/TileManagement.svelte:30:   let error = '';
+packages/ui/src/TileManagement.svelte:31:   let workforceError = '';
+packages/ui/src/TileManagement.svelte:32:   let managementError: { action: string; message: string } | null = null;
+packages/ui/src/TileManagement.svelte:33:   let destination: LifeDestination = 'city';
+packages/ui/src/TileManagement.svelte:34:   let activeWindow: LifeWindow = null;
+packages/ui/src/TileManagement.svelte:35:   let lifeShell: CharacterLifeShell;
+packages/ui/src/TileManagement.svelte:36:   let lifeStatus = '';
+packages/ui/src/TileManagement.svelte:37:   let lifeCity: CharacterLifeCity;
+packages/ui/src/TileManagement.svelte:38:   let lifeCharacters: CharacterLifeCharacters;
+packages/ui/src/TileManagement.svelte:39:   let uiEpoch = 0;
+packages/ui/src/TileManagement.svelte:40:   let postDrafts: PostDraftEntry[] = [];
+packages/ui/src/TileManagement.svelte:41:   let saveNotice = '';
+packages/ui/src/TileManagement.svelte:42:   let leaveDialog: HTMLDialogElement;
+packages/ui/src/TileManagement.svelte:43:   let leavePromptOpen = false;
+packages/ui/src/TileManagement.svelte:44:   let importRead = 0;
+packages/ui/src/TileManagement.svelte:45:   let checkpointAction = 0;
+packages/ui/src/TileManagement.svelte:46:   let report: Readonly<TileTrialReport> | null = null;
+packages/ui/src/TileManagement.svelte:47:   let reportNpcs: WorldNpc[] = [];
+packages/ui/src/TileManagement.svelte:48:   let outside: OutsideWorldState | null = null;
+packages/ui/src/TileManagement.svelte:49:   let npcs: WorldNpc[] | null = null;
+packages/ui/src/TileManagement.svelte:50:   let player: PlayerCharacter | null = null;
+packages/ui/src/TileManagement.svelte:51:   let profiles: Profile[] | null = null;
+packages/ui/src/TileManagement.svelte:52:   ({ outside, npcs, player, profiles } = initialLife);
+packages/ui/src/TileManagement.svelte:53:   $: checkpointLocked = locked || !(outside && npcs && player && profiles);
+packages/ui/src/TileManagement.svelte:54:   $: settlement = state.world.settlements[state.world.activeSettlementId!];
+packages/ui/src/TileManagement.svelte:55:   $: selected = state.tiles.find(t => t.id === selectedId)!;
+packages/ui/src/TileManagement.svelte:56:   $: locked = state.phase === 'report';
+packages/ui/src/TileManagement.svelte:57:   $: unapplied = [
+packages/ui/src/TileManagement.svelte:58:     ...(selected.building && workers !== String(selected.building.workers)
+packages/ui/src/TileManagement.svelte:59:       ? [{ id: 'workforce', label: `Workforce · ${selectedId}`, onopen: () => { void openLifeCity(); } }] : []),
+packages/ui/src/TileManagement.svelte:60:     ...postDrafts.map(entry => ({ id: entry.npcId, label: `Post · ${entry.name}`, onopen: () => { void openLifePost(entry.npcId); } })),
+packages/ui/src/TileManagement.svelte:61:   ];
+packages/ui/src/TileManagement.svelte:62:   errorLog.setContext('weekly', { week: state.world.week });
+packages/ui/src/TileManagement.svelte:63: 
+packages/ui/src/TileManagement.svelte:64:   function selectTile(id: string) {
+packages/ui/src/TileManagement.svelte:65:     selectedId = id;
+packages/ui/src/TileManagement.svelte:66:     workers = String(state.tiles.find(t => t.id === id)!.building?.workers ?? 0);
+packages/ui/src/TileManagement.svelte:67:     error = '';
+packages/ui/src/TileManagement.svelte:68:     workforceError = '';
+packages/ui/src/TileManagement.svelte:69:     managementError = null;
+packages/ui/src/TileManagement.svelte:70:   }
+packages/ui/src/TileManagement.svelte:71:   function command(type: string, fields: Record<string, unknown> = {}, expectedRevision = state.revision) {
+packages/ui/src/TileManagement.svelte:72:     saveNotice = '';
+packages/ui/src/TileManagement.svelte:73:     workforceError = '';
+packages/ui/src/TileManagement.svelte:74:     managementError = null;
+packages/ui/src/TileManagement.svelte:75:     const action = { type, expectedRevision, ...fields };
+packages/ui/src/TileManagement.svelte:76:     let result: ReturnType<typeof executeCharacterLifeCommand>;
+packages/ui/src/TileManagement.svelte:77:     try {
+packages/ui/src/TileManagement.svelte:78:       result = executeCharacterLifeCommand({ city: state, outside, npcs, player, profiles }, action);
+packages/ui/src/TileManagement.svelte:79:     } catch {
+packages/ui/src/TileManagement.svelte:80:       error = 'The action failed. Download the error log for review.';
+packages/ui/src/TileManagement.svelte:81:       errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', 'UNEXPECTED_ACTION_ERROR');
+packages/ui/src/TileManagement.svelte:82:       return false;
+packages/ui/src/TileManagement.svelte:83:     }
+packages/ui/src/TileManagement.svelte:84:     if (!result.success) {
+packages/ui/src/TileManagement.svelte:85:       const known = ['INVALID_COMMAND', 'STALE_COMMAND', 'FORBIDDEN', 'UNSUPPORTED_RULESET', 'INVALID_STATE', 'INVALID_WORKFORCE', 'INVALID_PLAN', 'EXECUTION_ERROR', 'WEEK_MISMATCH', 'INVALID_TILE', 'INVALID_BUILDING', 'INVALID_PLACEMENT', 'OCCUPIED', 'EMPTY_TILE', 'MAX_LEVEL', 'INSUFFICIENT_RESOURCES', 'LOCKED_PLOT', 'NOT_AVAILABLE', 'WRONG_TIER', 'WALL_COMPLETE', 'PREREQUISITE_MISSING', 'UNSUPPORTED_ACTION', 'CARD_PENDING', 'CITY_FALLEN', 'UNKNOWN_CARD', 'UNKNOWN_OPTION', 'OPTION_UNAVAILABLE', 'SLOT_MISMATCH', 'KIND_MISMATCH', 'NOT_ENOUGH_GOLD', 'NOT_ENOUGH_MONEY', 'INVALID_AMOUNT', 'INVENTORY_FULL', 'NO_SHOP', 'ITEM_UNKNOWN', 'NOT_SELLABLE', 'RECIPE_UNKNOWN', 'NO_WORKSHOP', 'MISSING_INPUT', 'QUEUE_FULL', 'ORDER_UNKNOWN', 'WORKSHOP_BUSY', 'FIXED_BUILDING', 'HOME_OCCUPIED', 'ONE_PER_CITY', 'HALL_LIMIT', 'UNKNOWN_NPC', 'NO_BED', 'ROOM_LOCKED', 'ROOM_LIMIT', 'ROOM_MAX_LEVEL', 'ROOM_FULL', 'MANSION_FULL', 'SUITE_ROLE_ONLY', 'NOT_A_HOME', 'NO_BUILDING', 'OFFER_GONE', 'NPC_CAP', 'NOT_A_SLAVE', 'STORAGE_FULL', 'NOTICE_MISSING', 'NOTICE_CHOICE', 'CHASE_UNAVAILABLE', 'SLOT_FULL', 'FURNITURE_LIMIT', 'BED_IN_USE', 'TRAINEE_LIMIT', 'REFUSAL_OPEN', 'NPC_LOCKED', 'NO_ACTION_POINTS', 'BAD_PART', 'WRONG_NOTICE'];
+packages/ui/src/TileManagement.svelte:86:       if (!known.includes(result.error.code)) {
+packages/ui/src/TileManagement.svelte:87:         error = 'The action failed. Download the error log for review.';
+packages/ui/src/TileManagement.svelte:88:         errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', 'UNKNOWN_COMMAND_FAILURE');
+packages/ui/src/TileManagement.svelte:89:         return false;
+packages/ui/src/TileManagement.svelte:90:       }
+packages/ui/src/TileManagement.svelte:91:       error = '';
+packages/ui/src/TileManagement.svelte:92:       if (type === 'SET_WORKERS') workforceError = result.error.message;
+packages/ui/src/TileManagement.svelte:93:       else if (['BUY_ITEM','SELL_ITEM','SELL_MATERIAL','BUY_POTION','USE_CONSUMABLE','CLAIM_STORED_ITEM','DESTROY_ITEM','EQUIP_ITEM','UNEQUIP_ITEM','PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'].includes(type)) managementError = {action:type,message:itemError(result.error.code)};
+packages/ui/src/TileManagement.svelte:94:       else if (['BUILD', 'REPLACE', 'UPGRADE', 'SET_ENABLED', 'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'MOVE_NPC_HOME', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE', 'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC', 'ANSWER_NOTICE'].includes(type)) managementError = { action: type, message: result.error.message };
+packages/ui/src/TileManagement.svelte:95:       else error = result.error.message;
+packages/ui/src/TileManagement.svelte:96:       errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', result.error.code === 'INVALID_WORKFORCE' ? 'INVALID_WORKFORCE_INPUT' : 'INVALID_COMMAND');
+packages/ui/src/TileManagement.svelte:97:       return false;
+packages/ui/src/TileManagement.svelte:98:     }
+packages/ui/src/TileManagement.svelte:99:     if (result.report) {
+packages/ui/src/TileManagement.svelte:100:       report = result.report;
+packages/ui/src/TileManagement.svelte:101:       reportNpcs = report.npcLife || report.interactions ? npcs ?? [] : [];
+packages/ui/src/TileManagement.svelte:102:     }
+packages/ui/src/TileManagement.svelte:103:     if (result.robberyResolution) {
+packages/ui/src/TileManagement.svelte:104:       const { week, ...robbery } = result.robberyResolution;
+packages/ui/src/TileManagement.svelte:105:       if (report?.purse?.robbery?.outcome === 'pending' && report.week === week) {
+packages/ui/src/TileManagement.svelte:106:         report = Object.freeze({ ...report, purse: Object.freeze({ ...report.purse, robbery: Object.freeze(robbery) }) });
+packages/ui/src/TileManagement.svelte:107:       }
+packages/ui/src/TileManagement.svelte:108:       lifeStatus = 'Robbery · ' + homeRobberyReportText(robbery);
+packages/ui/src/TileManagement.svelte:109:     }
+packages/ui/src/TileManagement.svelte:110:     ({ city: state, outside, npcs, player, profiles } = result.next);
+packages/ui/src/TileManagement.svelte:111:     // Keep the last report mounted so a repeated pointer click cannot fall onto End Week.
+packages/ui/src/TileManagement.svelte:112:     if (type === 'LOAD_TRIAL') report = null;
+packages/ui/src/TileManagement.svelte:113:     workers = String(state.tiles.find(t => t.id === selectedId)!.building?.workers ?? 0);
+packages/ui/src/TileManagement.svelte:114:     errorLog.setContext('weekly', { week: state.world.week });
+packages/ui/src/TileManagement.svelte:115:     error = '';
+packages/ui/src/TileManagement.svelte:116:     return true;
+packages/ui/src/TileManagement.svelte:117:   }
+packages/ui/src/TileManagement.svelte:118:   async function endLifeWeek(opener: HTMLButtonElement): Promise<void> {
+packages/ui/src/TileManagement.svelte:119:     if (state.phase !== 'planning' || state.society?.pendingCard || player?.purse.robbery) return;
+packages/ui/src/TileManagement.svelte:120:     if (command('END_WEEK', { expectedWeek: state.world.week })) {
+packages/ui/src/TileManagement.svelte:121:       lifeStatus = '';
+packages/ui/src/TileManagement.svelte:122:       const resolvedRevision = state.revision, resolvedReport = report;
+packages/ui/src/TileManagement.svelte:123:       if(state.society?.crisis.stage === 'fallen') {
+packages/ui/src/TileManagement.svelte:124:         const cleared = await clearFallenCharacterLifeCheckpoint(true, state.society.crisis.stage);
+packages/ui/src/TileManagement.svelte:125:         if (!cleared.success) errorLog.record('RUNTIME', 'INVALID_COMMAND');
+packages/ui/src/TileManagement.svelte:126:         return;
+packages/ui/src/TileManagement.svelte:127:       }
+packages/ui/src/TileManagement.svelte:128:       destination = 'reports';
+packages/ui/src/TileManagement.svelte:129:       await tick();
+packages/ui/src/TileManagement.svelte:130:       document.getElementById('life-reports-heading')?.focus();
+packages/ui/src/TileManagement.svelte:131:       if (state.revision === resolvedRevision && report === resolvedReport && destination === 'reports') {
+packages/ui/src/TileManagement.svelte:132:         lifeStatus = `${formatLifeWeek(resolvedReport!.week)} report ready.`;
+packages/ui/src/TileManagement.svelte:133:       }
+packages/ui/src/TileManagement.svelte:134:     }
+packages/ui/src/TileManagement.svelte:135:   }
+packages/ui/src/TileManagement.svelte:136:   async function nextLifeWeek(): Promise<void> {
+packages/ui/src/TileManagement.svelte:137:     if (state.phase !== 'report') return;
+packages/ui/src/TileManagement.svelte:138:     if (!command('NEXT_WEEK')) return;
+packages/ui/src/TileManagement.svelte:139:     const savedRevision = state.revision, savedWeek = state.world.week;
+packages/ui/src/TileManagement.svelte:140:     lifeStatus = `Planning ${formatLifeWeek(state.world.week)}. Previous report retained.`;
+packages/ui/src/TileManagement.svelte:141:     await tick();
+packages/ui/src/TileManagement.svelte:142:     if (get(options).autosave && !checkpointLocked && outside && npcs && player && profiles) {
+packages/ui/src/TileManagement.svelte:143:       const result = await saveLocalCharacterLife({ city: state, outside, npcs, player, profiles });
+packages/ui/src/TileManagement.svelte:144:       if (state.revision === savedRevision && state.world.week === savedWeek) {
+packages/ui/src/TileManagement.svelte:145:         if (!result.success) lifeStatus = 'Autosave failed. Your last save is kept.';
+packages/ui/src/TileManagement.svelte:146:         else if (result.volatile) lifeStatus = 'Autosaved for this session only. Use Export checkpoint to keep your progress.';
+packages/ui/src/TileManagement.svelte:147:       }
+packages/ui/src/TileManagement.svelte:148:     }
+packages/ui/src/TileManagement.svelte:149:   }
+packages/ui/src/TileManagement.svelte:150:   async function openLifeCity(fromTile = false): Promise<void> {
+packages/ui/src/TileManagement.svelte:151:     destination = 'city';
+packages/ui/src/TileManagement.svelte:152:     await tick();
+packages/ui/src/TileManagement.svelte:153:     lifeCity.focusManage(fromTile);
+packages/ui/src/TileManagement.svelte:154:   }
+packages/ui/src/TileManagement.svelte:155:   async function openLifePost(npcId: string): Promise<void> {
+packages/ui/src/TileManagement.svelte:156:     destination = 'characters';
+packages/ui/src/TileManagement.svelte:157:     await tick();
+packages/ui/src/TileManagement.svelte:158:     lifeCharacters.openWork(npcId);
+packages/ui/src/TileManagement.svelte:159:     await tick();
+packages/ui/src/TileManagement.svelte:160:     const post = document.getElementById(`npc-slot-${npcId}`) as HTMLSelectElement | null;
+packages/ui/src/TileManagement.svelte:161:     (post && !post.disabled ? post : document.getElementById(`profile-${npcId}-tab-work`))?.focus();
+packages/ui/src/TileManagement.svelte:162:   }
+packages/ui/src/TileManagement.svelte:163:   async function focusLifeReport(): Promise<void> {
+packages/ui/src/TileManagement.svelte:164:     await tick();
+packages/ui/src/TileManagement.svelte:165:     const id = activeWindow === 'information' ? 'life-window-heading' : 'life-reports-heading';
+packages/ui/src/TileManagement.svelte:166:     document.getElementById(id)?.focus();
+packages/ui/src/TileManagement.svelte:167:   }
+packages/ui/src/TileManagement.svelte:168:   async function focusLifeCityNavigation(): Promise<void> {
+packages/ui/src/TileManagement.svelte:169:     await tick();
+packages/ui/src/TileManagement.svelte:170:     document.getElementById('life-nav-city')?.focus();
+packages/ui/src/TileManagement.svelte:171:   }
+packages/ui/src/TileManagement.svelte:172:   function checkpointError(message: string) {
+packages/ui/src/TileManagement.svelte:173:     error = message; saveNotice = '';
+packages/ui/src/TileManagement.svelte:174:     errorLog.record('RUNTIME', 'INVALID_COMMAND');
+packages/ui/src/TileManagement.svelte:175:   }
+packages/ui/src/TileManagement.svelte:176:   function exportCheckpoint() {
+packages/ui/src/TileManagement.svelte:177:     const result = serializeCharacterLifeSave({ city: state, outside, npcs, player, profiles });
+packages/ui/src/TileManagement.svelte:178:     if (!result.success) { checkpointError(result.error.message); return; }
+packages/ui/src/TileManagement.svelte:179:     let url: string | undefined; let anchor: HTMLAnchorElement | undefined;
+packages/ui/src/TileManagement.svelte:180:     try {
+packages/ui/src/TileManagement.svelte:181:       url = URL.createObjectURL(new Blob([result.text], { type: 'application/json' }));
+packages/ui/src/TileManagement.svelte:182:       anchor = document.createElement('a'); anchor.href = url; anchor.download = `haven-world-life-week-${state.world.week}.json`;
+packages/ui/src/TileManagement.svelte:183:       document.body.append(anchor); anchor.click(); error = ''; saveNotice = 'Checkpoint download requested.';
+packages/ui/src/TileManagement.svelte:184:     } catch { checkpointError('Could not download the checkpoint. Your game was preserved.'); }
+packages/ui/src/TileManagement.svelte:185:     finally { anchor?.remove(); if (url) URL.revokeObjectURL(url); }
+packages/ui/src/TileManagement.svelte:186:   }
+packages/ui/src/TileManagement.svelte:187:   function loadWorldSession(loaded: unknown, expectedRevision: number, notice: string, invalidateReads = false) {
+packages/ui/src/TileManagement.svelte:188:     if (!(outside && npcs && player && profiles)) { checkpointError('A world session is not available. Reload to try New Game again.'); return false; }
+packages/ui/src/TileManagement.svelte:189:     const prepared = prepareCharacterLifeLoad({ city: state, outside, npcs, player, profiles }, loaded, expectedRevision);
+packages/ui/src/TileManagement.svelte:190:     if (!prepared.success) { checkpointError(prepared.message); return false; }
+packages/ui/src/TileManagement.svelte:191:     let nextWorkers: string;
+packages/ui/src/TileManagement.svelte:192:     try { nextWorkers = String(prepared.next.city.tiles.find(t => t.id === selectedId)!.building?.workers ?? 0); }
+packages/ui/src/TileManagement.svelte:193:     catch { checkpointError('Could not prepare the checkpoint. Your game was preserved.'); return false; }
+packages/ui/src/TileManagement.svelte:194:     // Publish all prepared parts before UI effects, with no fallible work between.
+packages/ui/src/TileManagement.svelte:195:     state = prepared.next.city;
+packages/ui/src/TileManagement.svelte:196:     outside = prepared.next.outside;
+packages/ui/src/TileManagement.svelte:197:     if (npcs) npcs = (prepared.next as NpcWorldSessionState).npcs;
+packages/ui/src/TileManagement.svelte:198:     if (lifeMode) ({ player, profiles } = prepared.next as CharacterLifeSessionState);
+packages/ui/src/TileManagement.svelte:199:     if (invalidateReads) importRead++;
+packages/ui/src/TileManagement.svelte:200:     report = null; workers = nextWorkers;
+packages/ui/src/TileManagement.svelte:201:     if (lifeMode) {
+packages/ui/src/TileManagement.svelte:202:       uiEpoch++; postDrafts = []; destination = 'city'; lifeStatus = '';
+packages/ui/src/TileManagement.svelte:203:       lifeShell?.closeWindow();
+packages/ui/src/TileManagement.svelte:204:       void focusLifeCityNavigation();
+packages/ui/src/TileManagement.svelte:205:     }
+packages/ui/src/TileManagement.svelte:206:     errorLog.setContext('weekly', { week: state.world.week });
+packages/ui/src/TileManagement.svelte:207:     error = ''; workforceError = ''; managementError = null; saveNotice = notice;
+packages/ui/src/TileManagement.svelte:208:     return true;
+packages/ui/src/TileManagement.svelte:209:   }
+packages/ui/src/TileManagement.svelte:210:   async function importCheckpoint(event: Event) {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:32:23.013Z
+
+Phase completed: step0-report-and-routing
+UTC end: 2026-12-11T09:32:23.014Z

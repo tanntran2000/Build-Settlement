@@ -1,0 +1,83 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-draft2-build
+UTC start: 2026-12-11T09:46:37.502Z
+
+UTC start: 2026-12-11T09:46:37.506Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 323 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/NpcSheet-jClO8eGk.css                 2.34 kB │ gzip:   0.84 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-C5VI3Zsd.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-CjW8gwPf.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-DPwfkm1m.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-D-hJ02dd.js             8.01 kB │ gzip:   3.28 kB
+dist/assets/AcquisitionPanel-CCLdMQuk.js          9.33 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-Ct9bRw5F.js            10.36 kB │ gzip:   4.52 kB
+dist/assets/MansionPanel-pxC0X1dT.js             15.44 kB │ gzip:   5.04 kB
+dist/assets/NpcSheet-y7uvqFvO.js                 17.72 kB │ gzip:   6.19 kB
+dist/assets/SoloWeekReport-F3lN8ME7.js           38.19 kB │ gzip:  11.56 kB
+dist/assets/index-CkUs4ZHX.js                   567.57 kB │ gzip: 183.03 kB
+✓ built in 5.57s
+
+STDERR:
+4:47:01 PM [vite-plugin-svelte] src/SoloWeekReport.svelte:186:2 Unused CSS selector "button"
+https://svelte.dev/e/css_unused_selector
+184:   details { margin: 8px 0; } .weekly-report summary { cursor: pointer; min-width: 44px; min-height: 44px; padding-block: 10px; }
+185:   ul { padding-left: 1.5rem; }
+186:   button { font: inherit; padding: 10px; min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; border-radius: 6px; border: 1px solid var(--accent-green); background: var(--accent-green); color: #000; cursor: pointer; }
+             ^
+187:   button[aria-disabled='true'] { cursor: default; }
+188:   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; scroll-margin-block: 8px; }
+4:47:01 PM [vite-plugin-svelte] src/SoloWeekReport.svelte:187:2 Unused CSS selector "button[aria-disabled='true']"
+https://svelte.dev/e/css_unused_selector
+185:   ul { padding-left: 1.5rem; }
+186:   button { font: inherit; padding: 10px; min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; border-radius: 6px; border: 1px solid var(--accent-green); background: var(--accent-green); color: #000; cursor: pointer; }
+187:   button[aria-disabled='true'] { cursor: default; }
+                                   ^
+188:   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; scroll-margin-block: 8px; }
+189:   .report-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: start; }
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit code: 0
+UTC end: 2026-12-11T09:47:04.986Z
+
+Phase completed: step0-draft2-build
+UTC end: 2026-12-11T09:47:04.987Z

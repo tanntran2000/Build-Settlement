@@ -1,0 +1,107 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-base-bytes
+UTC start: 2026-12-11T09:36:26.275Z
+
+UTC start: 2026-12-11T09:36:26.278Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$evidencePath='C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/step0/base-byte-inventory.json'
+$inventoryRows=@()
+foreach ($sourcePath in @('packages/ui/src/lazy-panel.ts','packages/ui/src/TileManagement.svelte','packages/ui/src/SoloWeekReport.svelte','packages/ui/src/report-letters.ts','packages/ui/src/CharacterLifeShell.svelte','packages/ui/src/NpcActionsPanel.svelte','tests/e2e/first-download.spec.ts','tests/e2e/ledger.spec.ts','tests/e2e/items.spec.ts','tests/e2e/mansion-needs.spec.ts')) { if (Test-Path -LiteralPath $sourcePath) { $sourceBytes=[IO.File]::ReadAllBytes((Join-Path (Get-Location) $sourcePath)); $sourceText=[Text.Encoding]::UTF8.GetString($sourceBytes); $inventoryRows += [pscustomobject]@{path=$sourcePath;sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $sourcePath).Hash.ToLower();bytes=$sourceBytes.Length;cr=($sourceBytes | Where-Object { $_ -eq 13 }).Count;lf=($sourceBytes | Where-Object { $_ -eq 10 }).Count;bom=($sourceBytes.Length -ge 3 -and $sourceBytes[0] -eq 239 -and $sourceBytes[1] -eq 187 -and $sourceBytes[2] -eq 191)} } }
+[IO.File]::WriteAllText($evidencePath,($inventoryRows | ConvertTo-Json -Depth 5).Replace([Environment]::NewLine,[string][char]10)+[char]10,[Text.UTF8Encoding]::new($false))
+$inventoryRows | ConvertTo-Json -Depth 5
+Write-Output ('New labels file exists: '+(Test-Path -LiteralPath 'packages/ui/src/report-labels.ts'))
+STDOUT:
+[
+    {
+        "path":  "packages/ui/src/lazy-panel.ts",
+        "sha256":  "ece002318b4bb292e1751b0b9c712b05a40102fb75b9f71e85983b88da455106",
+        "bytes":  1562,
+        "cr":  39,
+        "lf":  39,
+        "bom":  false
+    },
+    {
+        "path":  "packages/ui/src/TileManagement.svelte",
+        "sha256":  "73cbdb09ac858afe4e66fb6c1f9c0a351359d5db5fa213a5cfbe448a22942865",
+        "bytes":  24058,
+        "cr":  364,
+        "lf":  364,
+        "bom":  false
+    },
+    {
+        "path":  "packages/ui/src/SoloWeekReport.svelte",
+        "sha256":  "79fc653cff46b8297dbf909a7e63f8d7f84fccfe720e9982aeccfab9b17a5a3e",
+        "bytes":  17495,
+        "cr":  201,
+        "lf":  201,
+        "bom":  false
+    },
+    {
+        "path":  "packages/ui/src/report-letters.ts",
+        "sha256":  "98cda0341bde9ffcb4bf9ba41a8bf920bf4383ada1ab289c41e28d28f0d83c9d",
+        "bytes":  18627,
+        "cr":  303,
+        "lf":  303,
+        "bom":  false
+    },
+    {
+        "path":  "packages/ui/src/CharacterLifeShell.svelte",
+        "sha256":  "c2f52d97fab2cae5ae5542f8b81e814f93b7e84a584bfce418f26ea4ab162453",
+        "bytes":  21336,
+        "cr":  302,
+        "lf":  302,
+        "bom":  false
+    },
+    {
+        "path":  "packages/ui/src/NpcActionsPanel.svelte",
+        "sha256":  "93a51e3777b9888267eaf6e851333f119e5ba08031d7951893cc9aaae0183d00",
+        "bytes":  5709,
+        "cr":  0,
+        "lf":  79,
+        "bom":  false
+    },
+    {
+        "path":  "tests/e2e/first-download.spec.ts",
+        "sha256":  "4006370e1daabd41a9200ee7631061d8c360ffb7beab6e54b6da853ea8467562",
+        "bytes":  5010,
+        "cr":  0,
+        "lf":  97,
+        "bom":  false
+    },
+    {
+        "path":  "tests/e2e/ledger.spec.ts",
+        "sha256":  "b2ed3fcc28f4da923a718c4418d91cf04205fd51c0e3c15acac46bbc3b277e9c",
+        "bytes":  12489,
+        "cr":  164,
+        "lf":  164,
+        "bom":  false
+    },
+    {
+        "path":  "tests/e2e/items.spec.ts",
+        "sha256":  "69f061333a8ecb63218aaa3e9bdeac8d405e97f011f0817ae94590d2dbe510b3",
+        "bytes":  23477,
+        "cr":  248,
+        "lf":  248,
+        "bom":  false
+    },
+    {
+        "path":  "tests/e2e/mansion-needs.spec.ts",
+        "sha256":  "77f85c4bdf086236b6b91f4150cbe7723470c4f02f031a9cbee0fc4372153d07",
+        "bytes":  4809,
+        "cr":  0,
+        "lf":  82,
+        "bom":  false
+    }
+]
+New labels file exists: False
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:36:29.091Z
+
+Phase completed: step0-base-bytes
+UTC end: 2026-12-11T09:36:29.092Z

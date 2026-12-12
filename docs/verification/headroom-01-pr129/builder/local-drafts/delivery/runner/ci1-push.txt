@@ -1,0 +1,37 @@
+HEAD: 83b409a0aec21b1e4501a2ff71b5e33678da5e3a
+Tree: fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: ci1-push
+UTC start: 2026-12-12T04:27:58.770Z
+PASS: At tested HEAD 83b409a0aec21b1e4501a2ff71b5e33678da5e3a
+PASS: Worktree clean
+PASS: ci1-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: ci1-smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/headroom-01-report-on-demand
+
+UTC start: 2026-12-12T04:27:59.122Z
+Command: git push -u origin feat/headroom-01-report-on-demand
+STDOUT:
+branch 'feat/headroom-01-report-on-demand' set up to track 'origin/feat/headroom-01-report-on-demand'.
+
+STDERR:
+To https://github.com/tanntran2000/Build-Settlement.git
+   637e91d8..83b409a0  feat/headroom-01-report-on-demand -> feat/headroom-01-report-on-demand
+
+Exit code: 0
+UTC end: 2026-12-12T04:28:02.251Z
+
+UTC start: 2026-12-12T04:28:02.252Z
+Command: git ls-remote --heads origin feat/headroom-01-report-on-demand
+STDOUT:
+83b409a0aec21b1e4501a2ff71b5e33678da5e3a	refs/heads/feat/headroom-01-report-on-demand
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T04:28:04.452Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: ci1-push
+UTC end: 2026-12-12T04:28:04.454Z

@@ -1,0 +1,50 @@
+HEAD: 637e91d8433e29313df9f696353fa4f7f7f8ccea
+Tree: 02249d80bf3a28c91fc25aeaf55378b56f9d09d9
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: ci1-diff
+UTC start: 2026-12-12T03:03:47.168Z
+
+UTC start: 2026-12-12T03:03:47.172Z
+Command: git diff -- tests/e2e/character-life-navigation.helpers.ts tests/e2e/ledger.spec.ts
+STDOUT:
+diff --git a/tests/e2e/character-life-navigation.helpers.ts b/tests/e2e/character-life-navigation.helpers.ts
+index fa8e6576..b062c85e 100644
+--- a/tests/e2e/character-life-navigation.helpers.ts
++++ b/tests/e2e/character-life-navigation.helpers.ts
+@@ -362,6 +362,7 @@ export async function expectReport(
+   page: Page, expected: Readonly<TileTrialReport>, difficulty: DifficultyId = 'normal',
+ ): Promise<TileTrialReport> {
+   const panel = reportRegion(page), u = reportUnits;
++  await expect(panel.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+   // Open base letters for visible text/table assertions; read other parity attributes while closed.
+   const closedLetters = [];
+   for (const details of await panel.locator('[data-letter="steward"] > details, [data-letter="quartermaster"] > details, [data-letter="census"] > details').all()) {
+diff --git a/tests/e2e/ledger.spec.ts b/tests/e2e/ledger.spec.ts
+index b6537bf5..2dbbe8d6 100644
+--- a/tests/e2e/ledger.spec.ts
++++ b/tests/e2e/ledger.spec.ts
+@@ -64,6 +64,7 @@ test('B3 empty Report and blocked fonts retain the fallback at both widths', asy
+   await page.route('**/assets/ui-pixel/**', route => route.abort());
+   await page.route('**/assets/desk/**', route => route.abort());
+   await page.goto('/?mode=world-life'); await importLife(page, makeLife()); await go(page, 'reports');
++  await expect(reportRegion(page).getByText('No resolved week yet', { exact: true })).toBeVisible();
+   await expect(reportRegion(page).locator('[data-letter]')).toHaveCount(0);
+   await expect(reportRegion(page).locator('[data-report-stamp]')).toHaveCount(0);
+   await expect(page.locator('[data-life-view="reports"]').getByRole('button', { name: 'Plan next week', exact: true })).toHaveClass(/ledger-wax/);
+@@ -81,6 +82,7 @@ for (const kind of ['new-game', 'crime-raid', 'crime-wound', 'laws'] as const) {
+     await page.goto('/?mode=world-life'); await importLife(page, initial); await go(page, 'city');
+     await page.getByTestId('life-end-week').click();
+     const panel = reportRegion(page), projected = reportLetters(result.report);
++    await expect(panel.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+     expect(await panel.locator('[data-letter]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-letter')))).toEqual(projected.map(letter => letter.id));
+     expect(await panel.locator('[data-report-stamp]').allTextContents()).toEqual(reportStamps(result.report).map(stamp => `${stamp.label} ${stamp.value}`));
+     for (const letter of projected) {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T03:03:47.305Z
+
+Phase completed: ci1-diff
+UTC end: 2026-12-12T03:03:47.312Z

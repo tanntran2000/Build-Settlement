@@ -1,0 +1,67 @@
+HEAD: 380834ddfa930a41d5e0c0cd98a13a03daa2b3ea
+Tree: f9e6a5deef837b033763e0dc09e670b52bc8946f
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green4-build
+UTC start: 2026-12-12T00:48:45.916Z
+
+UTC start: 2026-12-12T00:48:45.920Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 323 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/NpcSheet-jClO8eGk.css                 2.34 kB │ gzip:   0.84 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-DRta5GDs.js                1.68 kB │ gzip:   0.91 kB
+dist/assets/MarketPanel-Ta_CeuKM.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-DIbbc3H-.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-BkWpUH3n.js             8.01 kB │ gzip:   3.27 kB
+dist/assets/AcquisitionPanel-DR9sJ76e.js          9.33 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-MmxzEn94.js            10.36 kB │ gzip:   4.52 kB
+dist/assets/MansionPanel-x7vvEpBM.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/NpcSheet-DktOrs7K.js                 17.72 kB │ gzip:   6.19 kB
+dist/assets/SoloWeekReport-BpjstBwm.js           38.19 kB │ gzip:  11.56 kB
+dist/assets/index-DeKan5tE.js                   567.87 kB │ gzip: 183.16 kB
+✓ built in 6.76s
+
+STDERR:
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit code: 0
+UTC end: 2026-12-12T00:49:24.942Z
+
+Phase completed: green4-build
+UTC end: 2026-12-12T00:49:24.948Z

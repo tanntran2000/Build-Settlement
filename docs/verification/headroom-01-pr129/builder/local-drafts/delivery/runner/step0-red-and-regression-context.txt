@@ -1,0 +1,279 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-red-and-regression-context
+UTC start: 2026-12-11T09:52:52.255Z
+
+UTC start: 2026-12-11T09:52:52.257Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readSpec in @(@{path='tests/e2e/character-life-navigation.helpers.ts';first=1;last=80},@{path='tests/e2e/character-life-navigation.helpers.ts';first=135;last=172},@{path='packages/ui/src/error-log.ts';first=1;last=32},@{path='tests/e2e/order.spec.ts';first=1;last=55},@{path='tests/e2e/garrison.spec.ts';first=1;last=40},@{path='packages/ui/src/__tests__/npc-actions-view.test.ts';first=200;last=235},@{path='packages/ui/src/__tests__/acquisition-view.test.ts';first=24;last=47})) { $readPath=$readSpec.path; if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=$readSpec.first-1;$rowIndex -lt [Math]::Min($readSpec.last,$readLines.Length);$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+tests/e2e/character-life-navigation.helpers.ts:1: import { expect,type Locator,type Page } from '@playwright/test';
+tests/e2e/character-life-navigation.helpers.ts:2: import { readFile } from 'node:fs/promises';
+tests/e2e/character-life-navigation.helpers.ts:3: import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,ITEM_CATALOG,RECIPES,isCharacterLifeSessionState,TRIAL_BUILDINGS,WEEKLY_RESOURCE_KEYS,type CharacterLifeSessionState,type DifficultyId,type TileTrialReport } from '../../packages/core/src/index.ts';
+tests/e2e/character-life-navigation.helpers.ts:4: import { withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
+tests/e2e/character-life-navigation.helpers.ts:5: import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+tests/e2e/character-life-navigation.helpers.ts:6: import { observeCharacterLife } from '../../packages/simulation/src/character-life-observation.ts';
+tests/e2e/character-life-navigation.helpers.ts:7: import type { LifeDestination } from '../../packages/ui/src/character-life-navigation.ts';
+tests/e2e/character-life-navigation.helpers.ts:8: 
+tests/e2e/character-life-navigation.helpers.ts:9: export function makeLife(seed = 12345): CharacterLifeSessionState {
+tests/e2e/character-life-navigation.helpers.ts:10:   const result = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+tests/e2e/character-life-navigation.helpers.ts:11:   expect(result.success).toBe(true);
+tests/e2e/character-life-navigation.helpers.ts:12:   if (!result.success) throw new Error(result.error.message);
+tests/e2e/character-life-navigation.helpers.ts:13:   expect(isCharacterLifeSessionState(result.value)).toBe(true);
+tests/e2e/character-life-navigation.helpers.ts:14:   return result.value;
+tests/e2e/character-life-navigation.helpers.ts:15: }
+tests/e2e/character-life-navigation.helpers.ts:16: 
+tests/e2e/character-life-navigation.helpers.ts:17: export const BROWSER_NPC_KEYS = [
+tests/e2e/character-life-navigation.helpers.ts:18:   { week: 1, source: 'guild', slot: 0 },
+tests/e2e/character-life-navigation.helpers.ts:19:   { week: 1, source: 'guild', slot: 1 },
+tests/e2e/character-life-navigation.helpers.ts:20:   { week: 1, source: 'guild', slot: 2 },
+tests/e2e/character-life-navigation.helpers.ts:21: ] as const;
+tests/e2e/character-life-navigation.helpers.ts:22: export const BROWSER_NPC_IDS = ['npc_w1_guild_0', 'npc_w1_guild_1', 'npc_w1_guild_2'] as const;
+tests/e2e/character-life-navigation.helpers.ts:23: 
+tests/e2e/character-life-navigation.helpers.ts:24: export function withBrowserNpcs(session: CharacterLifeSessionState): CharacterLifeSessionState {
+tests/e2e/character-life-navigation.helpers.ts:25:   return withNpcs(session, BROWSER_NPC_KEYS);
+tests/e2e/character-life-navigation.helpers.ts:26: }
+tests/e2e/character-life-navigation.helpers.ts:27: 
+tests/e2e/character-life-navigation.helpers.ts:28: export function makeLifeWithNpcs(seed = 12345): CharacterLifeSessionState {
+tests/e2e/character-life-navigation.helpers.ts:29:   return withBrowserNpcs(makeLife(seed));
+tests/e2e/character-life-navigation.helpers.ts:30: }
+tests/e2e/character-life-navigation.helpers.ts:31: 
+tests/e2e/character-life-navigation.helpers.ts:32: export async function seedBrowserNpcs(page: Page, prepare: (session: CharacterLifeSessionState) => void = () => {}): Promise<void> {
+tests/e2e/character-life-navigation.helpers.ts:33:   const before = await exportLife(page);
+tests/e2e/character-life-navigation.helpers.ts:34:   const session = withBrowserNpcs(before);
+tests/e2e/character-life-navigation.helpers.ts:35:   prepare(session);
+tests/e2e/character-life-navigation.helpers.ts:36:   await importLife(page, session);
+tests/e2e/character-life-navigation.helpers.ts:37: }
+tests/e2e/character-life-navigation.helpers.ts:38: 
+tests/e2e/character-life-navigation.helpers.ts:39: export const charactersView = (page: Page) => page.locator('[data-life-view="characters"]');
+tests/e2e/character-life-navigation.helpers.ts:40: export const characterWindow = (page: Page) => charactersView(page).getByRole('region', { name: 'Character window', exact: true });
+tests/e2e/character-life-navigation.helpers.ts:41: export const characterTabs = (page: Page) => characterWindow(page).locator('.profile > [role="tablist"]');
+tests/e2e/character-life-navigation.helpers.ts:42: export const characterPanel = (page: Page) => characterWindow(page).locator('.profile > [role="tabpanel"]');
+tests/e2e/character-life-navigation.helpers.ts:43: export const npcSheetTabs = (page: Page) => characterPanel(page).getByRole('tablist', { name: 'NPC sheet', exact: true });
+tests/e2e/character-life-navigation.helpers.ts:44: 
+tests/e2e/character-life-navigation.helpers.ts:45: export function observeSheetLife(session: CharacterLifeSessionState, report: Readonly<TileTrialReport> | null) {
+tests/e2e/character-life-navigation.helpers.ts:46:   const week = session.city.world.week;
+tests/e2e/character-life-navigation.helpers.ts:47:   const npcs = session.npcs.map(npc => ({
+tests/e2e/character-life-navigation.helpers.ts:48:     ...npc,
+tests/e2e/character-life-navigation.helpers.ts:49:     character: { ...npc.character, age: Math.floor((week - npc.life.birthWeek) / 40) },
+tests/e2e/character-life-navigation.helpers.ts:50:   }));
+tests/e2e/character-life-navigation.helpers.ts:51:   return observeCharacterLife({ ...session, npcs }, report);
+tests/e2e/character-life-navigation.helpers.ts:52: }
+tests/e2e/character-life-navigation.helpers.ts:53: 
+tests/e2e/character-life-navigation.helpers.ts:54: // Traverse the real tab order; never manufacture focus or skip hidden-view checks.
+tests/e2e/character-life-navigation.helpers.ts:55: export async function tabTo(page: Page, target: Locator) {
+tests/e2e/character-life-navigation.helpers.ts:56:   await expect(target).toBeVisible();
+tests/e2e/character-life-navigation.helpers.ts:57:   for (let step = 0; step < 160; step++) {
+tests/e2e/character-life-navigation.helpers.ts:58:     if (await target.evaluate(node => node === document.activeElement)) return;
+tests/e2e/character-life-navigation.helpers.ts:59:     await page.keyboard.press('Tab');
+tests/e2e/character-life-navigation.helpers.ts:60:     expect(await page.evaluate(() => !!document.activeElement?.closest('[hidden], [aria-hidden="true"]'))).toBe(false);
+tests/e2e/character-life-navigation.helpers.ts:61:   }
+tests/e2e/character-life-navigation.helpers.ts:62:   throw Error(`Control unreachable after 160 Tabs: ${await target.getAttribute('id') ?? await target.textContent()}`);
+tests/e2e/character-life-navigation.helpers.ts:63: }
+tests/e2e/character-life-navigation.helpers.ts:64: 
+tests/e2e/character-life-navigation.helpers.ts:65: export async function keyActivate(page: Page, target: Locator) {
+tests/e2e/character-life-navigation.helpers.ts:66:   await tabTo(page, target); await page.keyboard.press('Enter');
+tests/e2e/character-life-navigation.helpers.ts:67: }
+tests/e2e/character-life-navigation.helpers.ts:68: 
+tests/e2e/character-life-navigation.helpers.ts:69: export async function keyGo(page: Page, destination: LifeDestination) {
+tests/e2e/character-life-navigation.helpers.ts:70:   if (await page.locator('dialog:modal').count()) await keyActivate(page, page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }));
+tests/e2e/character-life-navigation.helpers.ts:71:   await keyActivate(page, page.locator(`#life-nav-${destination === 'reports' ? 'report' : destination}`));
+tests/e2e/character-life-navigation.helpers.ts:72:   await expect(page.locator(`[data-life-view="${destination}"]`)).toBeVisible();
+tests/e2e/character-life-navigation.helpers.ts:73: }
+tests/e2e/character-life-navigation.helpers.ts:74: 
+tests/e2e/character-life-navigation.helpers.ts:75: export async function keyText(page: Page, target: Locator, value: string) {
+tests/e2e/character-life-navigation.helpers.ts:76:   await tabTo(page, target); await page.keyboard.press('ControlOrMeta+A'); await page.keyboard.type(value);
+tests/e2e/character-life-navigation.helpers.ts:77: }
+tests/e2e/character-life-navigation.helpers.ts:78: 
+tests/e2e/character-life-navigation.helpers.ts:79: export async function keyPost(page: Page, target: Locator, value: string) {
+tests/e2e/character-life-navigation.helpers.ts:80:   await tabTo(page, target);
+tests/e2e/character-life-navigation.helpers.ts:135:   await expect(characters.getByRole('tabpanel')).toHaveCount(hasSheet ? 2 : 1);
+tests/e2e/character-life-navigation.helpers.ts:136:   expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 5 : 1);
+tests/e2e/character-life-navigation.helpers.ts:137:   if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']);
+tests/e2e/character-life-navigation.helpers.ts:138: }
+tests/e2e/character-life-navigation.helpers.ts:139: 
+tests/e2e/character-life-navigation.helpers.ts:140: export async function go(page: Page, destination: LifeDestination): Promise<void> {
+tests/e2e/character-life-navigation.helpers.ts:141:   if (await page.locator('dialog:modal').count()) await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+tests/e2e/character-life-navigation.helpers.ts:142:   await page.locator(`#life-nav-${destination === 'reports' ? 'report' : destination}`).click();
+tests/e2e/character-life-navigation.helpers.ts:143:   await expect(page.locator(`[data-life-view="${destination}"]`)).toBeVisible();
+tests/e2e/character-life-navigation.helpers.ts:144: }
+tests/e2e/character-life-navigation.helpers.ts:145: 
+tests/e2e/character-life-navigation.helpers.ts:146: export async function importLife(page: Page, session: CharacterLifeSessionState): Promise<void> {
+tests/e2e/character-life-navigation.helpers.ts:147:   const encoded = serializeCharacterLifeSave(session);
+tests/e2e/character-life-navigation.helpers.ts:148:   expect(encoded.success).toBe(true);
+tests/e2e/character-life-navigation.helpers.ts:149:   if (!encoded.success) throw new Error(encoded.error.message);
+tests/e2e/character-life-navigation.helpers.ts:150:   const inGame = await page.getByTestId('life-shell').count() > 0;
+tests/e2e/character-life-navigation.helpers.ts:151:   if (inGame) await go(page, 'session');
+tests/e2e/character-life-navigation.helpers.ts:152:   await page.getByLabel('Import checkpoint', { exact: true }).setInputFiles({ name: 'life.json', mimeType: 'application/json', buffer: Buffer.from(encoded.text) });
+tests/e2e/character-life-navigation.helpers.ts:153:   await expect(page.getByTestId('life-shell')).toBeVisible();
+tests/e2e/character-life-navigation.helpers.ts:154:   if (inGame) await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toHaveText('Checkpoint imported. Planning restored.');
+tests/e2e/character-life-navigation.helpers.ts:155: }
+tests/e2e/character-life-navigation.helpers.ts:156: 
+tests/e2e/character-life-navigation.helpers.ts:157: export async function exportLife(page: Page): Promise<CharacterLifeSessionState> {
+tests/e2e/character-life-navigation.helpers.ts:158:   await go(page, 'session');
+tests/e2e/character-life-navigation.helpers.ts:159:   const button = page.getByRole('button', { name: 'Export checkpoint', exact: true });
+tests/e2e/character-life-navigation.helpers.ts:160:   await expect(button).toBeEnabled();
+tests/e2e/character-life-navigation.helpers.ts:161:   const pending = page.waitForEvent('download');
+tests/e2e/character-life-navigation.helpers.ts:162:   await button.click();
+tests/e2e/character-life-navigation.helpers.ts:163:   const download = await pending;
+tests/e2e/character-life-navigation.helpers.ts:164:   expect(download.suggestedFilename()).toMatch(/^haven-world-life-week-\d+\.json$/);
+tests/e2e/character-life-navigation.helpers.ts:165:   const state = JSON.parse(await readFile((await download.path())!, 'utf8')).state;
+tests/e2e/character-life-navigation.helpers.ts:166:   expect(isCharacterLifeSessionState(state)).toBe(true);
+tests/e2e/character-life-navigation.helpers.ts:167:   expect(download.suggestedFilename()).toBe(`haven-world-life-week-${state.city.world.week}.json`);
+tests/e2e/character-life-navigation.helpers.ts:168:   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled',
+tests/e2e/character-life-navigation.helpers.ts:169:     state.city.society?.pendingCard || state.player.purse.robbery ? 'true' : 'false');
+tests/e2e/character-life-navigation.helpers.ts:170:   return state;
+tests/e2e/character-life-navigation.helpers.ts:171: }
+tests/e2e/character-life-navigation.helpers.ts:172: 
+packages/ui/src/error-log.ts:1: import { writable } from 'svelte/store';
+packages/ui/src/error-log.ts:2: import { version as appVersion } from '../package.json';
+packages/ui/src/error-log.ts:3: 
+packages/ui/src/error-log.ts:4: export const ERROR_LOG_KEY = 'haven.runtime-errors.v1';
+packages/ui/src/error-log.ts:5: const MAX_BYTES = 8192;
+packages/ui/src/error-log.ts:6: const CATALOG = {
+packages/ui/src/error-log.ts:7:   PANEL_LOAD_FAILED: ['exception', 'A game panel could not be loaded. Reload the game or download this log for review.'],
+packages/ui/src/error-log.ts:8:   INVALID_WORKFORCE_INPUT: ['validation', 'Enter a valid workforce amount and try again.'],
+packages/ui/src/error-log.ts:9:   INVALID_COMMAND: ['validation', 'The action input was rejected. Check the form and try again.'],
+packages/ui/src/error-log.ts:10:   WEEK_MISMATCH: ['validation', 'The planning week changed. Review the current week before retrying.'],
+packages/ui/src/error-log.ts:11:   NO_ACTIVE_SETTLEMENT: ['validation', 'No active settlement is available for End Week.'],
+packages/ui/src/error-log.ts:12:   FORBIDDEN: ['validation', 'This action is not permitted for the current settlement.'],
+packages/ui/src/error-log.ts:13:   COMMAND_NOT_YET_IMPLEMENTED: ['validation', 'This action is not available in this version.'],
+packages/ui/src/error-log.ts:14:   INVALID_STATE: ['command_failure', 'The current game state failed validation. Download this log for review.'],
+packages/ui/src/error-log.ts:15:   OVERFLOW: ['command_failure', 'The action was rejected because a value exceeded the supported numeric range.'],
+packages/ui/src/error-log.ts:16:   INVARIANT_VIOLATION: ['command_failure', 'The action result failed validation. Download this log for review.'],
+packages/ui/src/error-log.ts:17:   UNKNOWN_COMMAND_FAILURE: ['command_failure', 'The action failed with an unrecognized error code. Download this log for review.'],
+packages/ui/src/error-log.ts:18:   EXECUTION_ERROR: ['exception', 'The simulation could not complete the action. Download this log for review.'],
+packages/ui/src/error-log.ts:19:   UNEXPECTED_ACTION_ERROR: ['exception', 'The action handler encountered an unexpected error. Download this log for review.'],
+packages/ui/src/error-log.ts:20:   UNCAUGHT_ERROR: ['exception', 'An unexpected runtime error occurred. Download this log for review.'],
+packages/ui/src/error-log.ts:21:   UNHANDLED_REJECTION: ['exception', 'An asynchronous operation failed unexpectedly. Download this log for review.'],
+packages/ui/src/error-log.ts:22: } as const;
+packages/ui/src/error-log.ts:23: type Mode = 'weekly' | 'r1';
+packages/ui/src/error-log.ts:24: type Action = 'END_WEEK' | 'ADVANCE_DAY' | 'RUNTIME';
+packages/ui/src/error-log.ts:25: type Code = keyof typeof CATALOG;
+packages/ui/src/error-log.ts:26: type Clock = Readonly<{ week: number }> | Readonly<{ day: number; week: number; year: number }>;
+packages/ui/src/error-log.ts:27: export type ErrorEntry = Readonly<{
+packages/ui/src/error-log.ts:28:   timestampUtc: string; lastSeenUtc: string; occurrences: number; appVersion: string; buildId: null;
+packages/ui/src/error-log.ts:29:   mode: Mode; clock: Clock | null; action: Action; kind: typeof CATALOG[Code][0]; code: Code; message: string; ref?: string;
+packages/ui/src/error-log.ts:30: }>;
+packages/ui/src/error-log.ts:31: type LogState = { entries: readonly ErrorEntry[]; persistence: 'ready' | 'saved' | 'pending' | 'ram-only'; discarded: boolean; download: '' | 'requested' | 'failed' };
+packages/ui/src/error-log.ts:32: const entryKeys = ['timestampUtc', 'lastSeenUtc', 'occurrences', 'appVersion', 'buildId', 'mode', 'clock', 'action', 'kind', 'code', 'message'];
+tests/e2e/order.spec.ts:1: import {test,expect,type Page} from '@playwright/test';
+tests/e2e/order.spec.ts:2: import {executeCharacterLifeCommand} from '../../packages/simulation/src/character-life-command.ts';
+tests/e2e/order.spec.ts:3: import {serializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+tests/e2e/order.spec.ts:4: import {openReportDetails,makeLife,importLife,exportLife,go,expectReport} from './character-life-navigation.helpers.ts';
+tests/e2e/order.spec.ts:5: const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true});
+tests/e2e/order.spec.ts:6: async function start(page:Page,security=30){const s=makeLife(20261028);s.city.society!.order.security=security;Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:200000,wood:100000,iron:50000});await page.goto('/?mode=world-life');await importLife(page,s);await go(page,'city');}
+tests/e2e/order.spec.ts:7: test('Information order rows are unique and fit mobile and desktop',async({page})=>{
+tests/e2e/order.spec.ts:8:  await start(page);await page.locator('#life-nav-information').click();
+tests/e2e/order.spec.ts:9:  for(const [key,value] of [['security',30],['crime',10],['authority',50]])await expect(page.getByTestId(`trial-order-${key}`)).toContainText(`${String(key)[0].toUpperCase()+String(key).slice(1)} ${value} →`);
+tests/e2e/order.spec.ts:10:  const ids=await page.locator('[data-testid]').evaluateAll(nodes=>nodes.map(n=>n.getAttribute('data-testid')));expect(ids.filter((id,i)=>ids.indexOf(id)!==i)).toEqual([]);
+tests/e2e/order.spec.ts:11:  for(const width of [375,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}
+tests/e2e/order.spec.ts:12: });
+tests/e2e/order.spec.ts:13: test('Slum Watch House is staffed and Order report matches engine',async({page})=>{
+tests/e2e/order.spec.ts:14:  await start(page,10);await page.getByTestId('trial-tile-slum-1').click();await page.locator('#trial-type').selectOption('watch-house');await expect(page.locator('#trial-type')).toContainText('+5 Security in the Slum');await button(page,'Build').click();await page.locator('#trial-workers').fill('2');await button(page,'Assign workers').click();
+tests/e2e/order.spec.ts:15:  const before=await exportLife(page);const result=executeCharacterLifeCommand(before,{type:'END_WEEK',expectedRevision:before.city.revision,expectedWeek:before.city.world.week});if(!result.success||!result.report)throw Error('Engine week failed');
+tests/e2e/order.spec.ts:16:  expect(result.report.order!.after.security).toBeGreaterThan(before.city.society!.order.security);
+tests/e2e/order.spec.ts:17:  await go(page,'city');await button(page,'End Week').click();await expectReport(page,result.report);
+tests/e2e/order.spec.ts:18:  await openReportDetails(page,'captain');
+tests/e2e/order.spec.ts:19:  await expect(page.getByRole('region',{name:'Order',exact:true})).toBeVisible();
+tests/e2e/order.spec.ts:20: });
+tests/e2e/order.spec.ts:21: test('Barracks worker digits reject empty and unsafe drafts without dispatch',async({page})=>{
+tests/e2e/order.spec.ts:22:  await start(page);await page.getByTestId('trial-tile-service-1').click();await page.locator('#trial-type').selectOption('military-barracks');await button(page,'Build').click();const before=serializeCharacterLifeSave(await exportLife(page));await go(page,'city');
+tests/e2e/order.spec.ts:23:  const input=page.locator('#trial-workers');await expect(input).toHaveAttribute('type','text');await expect(input).toHaveAttribute('inputmode','numeric');await expect(input).toHaveAttribute('pattern','[0-9]*');await input.fill('');await input.pressSequentially('a2b');await expect(input).toHaveValue('2');
+tests/e2e/order.spec.ts:24:  for(const raw of ['','9007199254740992']){await input.fill(raw);await button(page,'Assign workers').click();await expect(page.getByRole('alert')).toHaveText('Use whole nonnegative workers.');expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(before);await go(page,'city');}
+tests/e2e/order.spec.ts:25: });
+tests/e2e/order.spec.ts:26: test('Library offers all topics and order survives Save Continue Export Import',async({page})=>{
+tests/e2e/order.spec.ts:27:  await start(page);await expect(page.locator('#research-topic option')).toHaveText(['None','Deep Mining','Watch Patrols','Barracks Drill']);const before=await exportLife(page);await button(page,'Save locally').click();
+tests/e2e/order.spec.ts:28:  await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toContainText('Saved in this browser.');
+tests/e2e/order.spec.ts:29:  await page.reload();await button(page,'Continue').click();expect((await exportLife(page)).city.society!.order).toEqual(before.city.society!.order);await importLife(page,before);expect((await exportLife(page)).city.society!.order).toEqual(before.city.society!.order);
+tests/e2e/order.spec.ts:30: });
+tests/e2e/garrison.spec.ts:1: import {test,expect,type Page} from '@playwright/test';
+tests/e2e/garrison.spec.ts:2: import {readFile} from 'node:fs/promises';
+tests/e2e/garrison.spec.ts:3: import {deserializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+tests/e2e/garrison.spec.ts:4: import {executeCharacterLifeCommand} from '../../packages/simulation/src/character-life-command.ts';
+tests/e2e/garrison.spec.ts:5: import {makeLife,importLife,exportLife,go,openReportDetails,expectReport} from './character-life-navigation.helpers.ts';
+tests/e2e/garrison.spec.ts:6: const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true});
+tests/e2e/garrison.spec.ts:7: async function fits(page:Page){for(const width of [375,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}}
+tests/e2e/garrison.spec.ts:8: test('New Game shows zero soldiers and fits both widths',async({page})=>{
+tests/e2e/garrison.spec.ts:9:  await page.goto('/?mode=world-life');await button(page,'New Game').click();await page.getByLabel('Name',{exact:true}).fill('Garrison Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await button(page,'Create character').click();await expect(page.getByTestId('life-shell')).toBeVisible();
+tests/e2e/garrison.spec.ts:10:  await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-soldiers')).toHaveText('Soldiers 0 \u00b7 Garrison +0 Security');await fits(page);
+tests/e2e/garrison.spec.ts:11: });
+tests/e2e/garrison.spec.ts:12: test('Watch House staffing, level-two capacity and three-worker refusal',async({page})=>{
+tests/e2e/garrison.spec.ts:13:  const s=makeLife();Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:200000,wood:100000,iron:50000});
+tests/e2e/garrison.spec.ts:14:  await page.goto('/?mode=world-life');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-slum-1').click();await page.locator('#trial-type').selectOption('watch-house');await button(page,'Build').click();
+tests/e2e/garrison.spec.ts:15:  await page.locator('#trial-workers').fill('2');await button(page,'Assign workers').click();await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-soldiers')).toHaveText('Soldiers 2 \u00b7 Garrison +0 Security');await fits(page);await button(page,'Close').click();
+tests/e2e/garrison.spec.ts:16:  await button(page,'Upgrade').click();const manage=page.getByRole('region',{name:'Manage tile',exact:true});await expect(manage.getByText(/^Capacity:/)).toHaveText('Capacity: 2 WF.');
+tests/e2e/garrison.spec.ts:17:  const before=await exportLife(page);await go(page,'city');await page.locator('#trial-workers').fill('3');await button(page,'Assign workers').click();await expect(page.getByRole('alert')).toHaveText('The action exceeds building capacity or the shared workforce pool.');expect(await exportLife(page)).toEqual(before);
+tests/e2e/garrison.spec.ts:18:  await go(page,'city');await page.getByTestId('life-end-week').click();const result=executeCharacterLifeCommand(before,{type:'END_WEEK',expectedRevision:before.city.revision,expectedWeek:before.city.world.week});if(!result.success||!result.report)throw Error('Week failed');
+tests/e2e/garrison.spec.ts:19:  const actual=await expectReport(page,result.report);expect(actual.order).toEqual(result.report.order);await openReportDetails(page,'captain');await expect(page.getByRole('region',{name:'Order',exact:true}).getByText(`Garrison: ${result.report.order!.soldiers} soldiers, Security +${result.report.order!.garrisonSecurity}.`,{exact:true})).toBeVisible();await fits(page);
+tests/e2e/garrison.spec.ts:20: });
+tests/e2e/garrison.spec.ts:21: test('crafted raid reports garrison deaths with complete Order parity',async({page})=>{
+tests/e2e/garrison.spec.ts:22:  const loaded=deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json',import.meta.url),'utf8'));if(!loaded.success)throw Error(loaded.error.message);const s=loaded.state;
+tests/e2e/garrison.spec.ts:23:  const result=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!result.success||!result.report)throw Error('Week failed');
+tests/e2e/garrison.spec.ts:24:  await page.goto('/?mode=world-life');await importLife(page,s);await go(page,'city');await page.getByTestId('life-end-week').click();const actual=await expectReport(page,result.report);expect(actual.order).toEqual(result.report.order);
+tests/e2e/garrison.spec.ts:25:  await openReportDetails(page,'captain');const n=result.report.crimeEvent!.event!.soldiersKilled!;expect(n).toBeGreaterThan(0);await expect(page.getByRole('region',{name:'Crime',exact:true}).locator('p')).toHaveText(`A gang attacked the garrison: ${n} soldier${n===1?'':'s'} died.`);await fits(page);
+tests/e2e/garrison.spec.ts:26: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:200:   const names = [{ character: { id: 'a', name: 'Rhea' } }];
+packages/ui/src/__tests__/npc-actions-view.test.ts:201:   for (const [action, label] of [['talk', 'Talk'], ['gift', 'Gift'], ['date', 'Date'], ['intimacy', 'Intimacy'], ['praise', 'Praise'], ['discipline', 'Discipline'], ['orderRest', 'Order rest'], ['request', 'Request']] as const) {
+packages/ui/src/__tests__/npc-actions-view.test.ts:202:     const input = report({ actions: [{ npcId: 'a', action, outcome: 'done' }, { npcId: 'a', action, outcome: 'done' }], requests: [], expired: [] }); expect(groups(input, names)).toStrictEqual([{ npcId: 'a', name: 'Rhea', lines: [label + ' · Done', label + ' · Done'] }]);
+packages/ui/src/__tests__/npc-actions-view.test.ts:203:   }
+packages/ui/src/__tests__/npc-actions-view.test.ts:204:   for (const action of ['date', 'intimacy'] as const) for (const [outcome, label] of [['done', 'Done'], ['refused', 'Refused'], ['refusalAccepted', 'Refusal accepted'], ['forced', 'Forced'], ['forceFailed', 'Force failed']] as const) expect(groups(report({ actions: [{ npcId: 'a', action, outcome }], requests: [], expired: [] }), names)).toStrictEqual([{ npcId: 'a', name: 'Rhea', lines: [(action === 'date' ? 'Date' : 'Intimacy') + ' · ' + label] }]);
+packages/ui/src/__tests__/npc-actions-view.test.ts:205:   expect(groups(report({ actions: [{ npcId: 'a', action: 'training', outcome: 'done' }], requests: [], expired: [] }), names)).toStrictEqual([]);
+packages/ui/src/__tests__/npc-actions-view.test.ts:206: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:207: it('omits empty interaction groups and keeps unknown NPC ids', () => { // A029
+packages/ui/src/__tests__/npc-actions-view.test.ts:208:   expect(groups(report(), [])).toStrictEqual([]); expect(groups(report({ actions: [], requests: [], expired: [] }), [])).toStrictEqual([]);
+packages/ui/src/__tests__/npc-actions-view.test.ts:209:   const r = report({ actions: [], requests: ['missing'], expired: [] }), before = JSON.stringify(r); Object.freeze(r);
+packages/ui/src/__tests__/npc-actions-view.test.ts:210:   expect(groups(r, [])).toStrictEqual([{ npcId: 'missing', name: 'Unknown NPC', lines: ['Request made'] }]); expect(JSON.stringify(r)).toBe(before); expect(letters.reportLetters(r)).toStrictEqual(letters.reportLetters(report()));
+packages/ui/src/__tests__/npc-actions-view.test.ts:211: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:212: it('projects the same pending card after a real save reload', () => { // A030
+packages/ui/src/__tests__/npc-actions-view.test.ts:213:   const s = pending(), loaded = imported(s); expect(project(loaded)).toStrictEqual(project(s)); expect(project(loaded).refusal).toStrictEqual({ canForce: true, forceBand: 'Uncertain' }); expect(project(loaded).left).toBe(4);
+packages/ui/src/__tests__/npc-actions-view.test.ts:214:   for (const choice of ['accept', 'force']) { const a = ok(s, 'ANSWER_REFUSAL', { choice }).next, b = ok(loaded, 'ANSWER_REFUSAL', { choice }).next; expect(bytes(b)).toBe(bytes(a)); expect(b.player.actions.entries.length).toBe(1); }
+packages/ui/src/__tests__/npc-actions-view.test.ts:215: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:216: it('control approved UI payloads preserve C2 command behavior', () => { // A031
+packages/ui/src/__tests__/npc-actions-view.test.ts:217:   for (const action of core.INTERACTION_ACTIONS) {
+packages/ui/src/__tests__/npc-actions-view.test.ts:218:     const s = fixture(), before = bytes(s), fields = { npcId: npc(s).character.id, action, ...(action === 'gift' ? { itemId: 1 } : {}), ...(action === 'intimacy' ? { part: 'hand' } : {}) };
+packages/ui/src/__tests__/npc-actions-view.test.ts:219:     const r = ok(s, 'NPC_ACTION', fields), outcome = action === 'date' || action === 'intimacy' ? core.actionRoll(42, s.player.actions.week, 0, 'consent') < core.consentChance(s, npc(s), action).percent ? 'done' : 'refused' : 'done';
+packages/ui/src/__tests__/npc-actions-view.test.ts:220:     expect(r.next.player.actions.entries).toStrictEqual([{ seq: 0, action, npcId: npc(s).character.id, outcome }]); expect(r.next.city.revision).toBe(s.city.revision + 1); expect(core.actionPointsLeft(r.next)).toBe(4); expect(bytes(s)).toBe(before);
+packages/ui/src/__tests__/npc-actions-view.test.ts:221:   }
+packages/ui/src/__tests__/npc-actions-view.test.ts:222:   const s = fixture(); npc(s).household.notice = 'request'; const state = imported(s), before = bytes(state), decline = ok(state, 'ANSWER_NOTICE', { npcId: npc(s).character.id, choice: 'decline' }).next;
+packages/ui/src/__tests__/npc-actions-view.test.ts:223:   expect(npc(decline).household.notice).toBe(null); expect(npc(decline).character.relationshipToPlayer.affection).toBe(57); expect(decline.player.actions.entries).toStrictEqual([]); expect(core.actionPointsLeft(decline)).toBe(5);
+packages/ui/src/__tests__/npc-actions-view.test.ts:224:   for (const { id: part } of parts) { const next = ok(state, 'ANSWER_NOTICE', { npcId: npc(s).character.id, choice: 'accept', part }).next; expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'request', npcId: npc(s).character.id, outcome: 'done' }]); expect(npc(next).household.notice).toBe(null); expect(npc(next).character.needs.intimacy).toBe(100); expect(core.actionPointsLeft(next)).toBe(4); }
+packages/ui/src/__tests__/npc-actions-view.test.ts:225:   expect(bytes(state)).toBe(before); const p = pending(), accepted = ok(p, 'ANSWER_REFUSAL', { choice: 'accept' }).next; expect(npc(accepted).character.relationshipToPlayer.trust).toBe(42); expect(accepted.player.actions.pending).toBe(null); expect(accepted.player.actions.entries).toStrictEqual([{ seq: 0, action: 'date', npcId: npc(p).character.id, outcome: 'refusalAccepted' }]); expect(core.actionPointsLeft(accepted)).toBe(4);
+packages/ui/src/__tests__/npc-actions-view.test.ts:226:   const life = pending(); npc(life).household.status = 'lifelong'; npc(life).household.contract = null; const loaded = imported(life), encoded = bytes(loaded); expect(call(loaded, 'ANSWER_REFUSAL', { choice: 'force' })).toStrictEqual({ success: false, error: { code: 'CANNOT_FORCE', message: 'Only a Slave or Servant can be forced.' } }); expect(bytes(loaded)).toBe(encoded);
+packages/ui/src/__tests__/npc-actions-view.test.ts:227:   const gift = fixture(), giftBytes = bytes(gift); expect(call(gift, 'NPC_ACTION', { npcId: npc(gift).character.id, action: 'gift', itemId: 999 })).toStrictEqual({ success: false, error: { code: 'NO_ITEM', message: 'Select an item in storage.' } }); expect(bytes(gift)).toBe(giftBytes);
+packages/ui/src/__tests__/npc-actions-view.test.ts:228: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:229: it('control interaction notes do not change the six letter contracts', () => { // A032
+packages/ui/src/__tests__/npc-actions-view.test.ts:230:   const plain = report(), input = report({ actions: [{ npcId: 'a', action: 'talk', outcome: 'done' }], requests: ['a'], expired: [] }), before = JSON.stringify(input);
+packages/ui/src/__tests__/npc-actions-view.test.ts:231:   expect(letters.reportLetters(input)).toStrictEqual(letters.reportLetters(plain)); expect(letters.reportStamps(input)).toStrictEqual(letters.reportStamps(plain)); expect(letters.householdReportRows(input)).toStrictEqual(letters.householdReportRows(plain)); expect(letters.npcLifeReportRows(input, [])).toStrictEqual(letters.npcLifeReportRows(plain, [])); expect(JSON.stringify(input)).toBe(before);
+packages/ui/src/__tests__/npc-actions-view.test.ts:232: });
+packages/ui/src/__tests__/acquisition-view.test.ts:24:   expect(recruitReason(false, true, 5000, 5000, true, 100)).toBe('The NPC roster is full.');
+packages/ui/src/__tests__/acquisition-view.test.ts:25: });
+packages/ui/src/__tests__/acquisition-view.test.ts:26: 
+packages/ui/src/__tests__/acquisition-view.test.ts:27: it('renders named acquisition rows and a 55 Gold lot by source', () => {
+packages/ui/src/__tests__/acquisition-view.test.ts:28:   const report = { household: { bought: ['A'], sold: ['B'], released: ['C'], left: [], unpaid: [],
+packages/ui/src/__tests__/acquisition-view.test.ts:29:     notices: [], wagesPaidMilli: 0, lotsToRivals: [{ source: 'auction-house', priceMilli: 55000 }] } } satisfies Pick<TileTrialReport, 'household'>;
+packages/ui/src/__tests__/acquisition-view.test.ts:30:   expect(householdReportRows(report)).toStrictEqual([
+packages/ui/src/__tests__/acquisition-view.test.ts:31:     { kind: 'bought', label: 'Recruited', value: 'A' },
+packages/ui/src/__tests__/acquisition-view.test.ts:32:     { kind: 'sold', label: 'Sold', value: 'B' },
+packages/ui/src/__tests__/acquisition-view.test.ts:33:     { kind: 'released', label: 'Released', value: 'C' },
+packages/ui/src/__tests__/acquisition-view.test.ts:34:     { kind: 'lotsToRivals', label: 'Lot sold to a rival', value: 'Auction House · 55 Gold' },
+packages/ui/src/__tests__/acquisition-view.test.ts:35:   ]);
+packages/ui/src/__tests__/acquisition-view.test.ts:36:   expect(householdReportRows({})).toStrictEqual([]);
+packages/ui/src/__tests__/acquisition-view.test.ts:37:   const household = { ...report.household, wagesPaidMilli: 2500, unpaid: ['D'], notices: ['E'], left: ['F'] };
+packages/ui/src/__tests__/acquisition-view.test.ts:38:   expect(householdReportRows({ household }).slice(4)).toStrictEqual([
+packages/ui/src/__tests__/acquisition-view.test.ts:39:     { kind: 'wagesPaidMilli', label: 'Wages paid', value: '2.5 Gold' },
+packages/ui/src/__tests__/acquisition-view.test.ts:40:     { kind: 'unpaid', label: 'Wage unpaid', value: 'D' },
+packages/ui/src/__tests__/acquisition-view.test.ts:41:     { kind: 'notices', label: 'Contract notice', value: 'E' },
+packages/ui/src/__tests__/acquisition-view.test.ts:42:     { kind: 'left', label: 'Left', value: 'F' },
+packages/ui/src/__tests__/acquisition-view.test.ts:43:   ]);
+packages/ui/src/__tests__/acquisition-view.test.ts:44: });
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:52:52.714Z
+
+Phase completed: step0-red-and-regression-context
+UTC end: 2026-12-11T09:52:52.715Z

@@ -1,0 +1,33 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green3-household
+UTC start: 2026-12-11T15:32:00.452Z
+
+UTC start: 2026-12-11T15:32:00.455Z
+Command: npx playwright test tests/e2e/household.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 2 tests using 1 worker
+
+
+[1/2] [chromium] › tests\e2e\household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1280
+[2/2] [chromium] › tests\e2e\household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1600
+  2 passed (27.7s)
+
+STDERR:
+[WebServer] (node:7828) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:14032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-11T15:32:31.868Z
+
+Phase completed: green3-household
+UTC end: 2026-12-11T15:32:31.869Z

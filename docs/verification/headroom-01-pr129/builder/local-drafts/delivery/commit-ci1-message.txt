@@ -1,0 +1,13 @@
+test(e2e): wait for the lazy report before reading it
+
+Wait for the existing Week report heading before expectReport collects
+closed letters, and before ledger samples letter rows and report stamps.
+Wait for the exact empty-report text before asserting zero letters/stamps.
+This addresses required CI run 48919582911's report-mount race and Astra's
+ledger sampling note. Keep every existing assertion, timeout and product
+file unchanged. Three added waits in two approved test files only.
+
+Owner Tân, verbatim, 2026-12-12:
+"Thêm file 12, chờ báo cáo hiện (Recommended)"
+
+Co-Authored-By: Codex <noreply@openai.com>

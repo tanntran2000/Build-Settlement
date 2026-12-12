@@ -1,0 +1,41 @@
+HEAD: 637e91d8433e29313df9f696353fa4f7f7f8ccea
+Tree: 02249d80bf3a28c91fc25aeaf55378b56f9d09d9
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green4-push
+UTC start: 2026-12-12T02:27:33.059Z
+PASS: At tested HEAD 637e91d8433e29313df9f696353fa4f7f7f8ccea
+PASS: Worktree clean
+PASS: green4-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: green4-smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/headroom-01-report-on-demand
+
+UTC start: 2026-12-12T02:27:33.536Z
+Command: git push -u origin feat/headroom-01-report-on-demand
+STDOUT:
+branch 'feat/headroom-01-report-on-demand' set up to track 'origin/feat/headroom-01-report-on-demand'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'feat/headroom-01-report-on-demand' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/feat/headroom-01-report-on-demand        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        feat/headroom-01-report-on-demand -> feat/headroom-01-report-on-demand
+
+Exit code: 0
+UTC end: 2026-12-12T02:27:36.962Z
+
+UTC start: 2026-12-12T02:27:36.963Z
+Command: git ls-remote --heads origin feat/headroom-01-report-on-demand
+STDOUT:
+637e91d8433e29313df9f696353fa4f7f7f8ccea	refs/heads/feat/headroom-01-report-on-demand
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T02:27:39.392Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: green4-push
+UTC end: 2026-12-12T02:27:39.394Z

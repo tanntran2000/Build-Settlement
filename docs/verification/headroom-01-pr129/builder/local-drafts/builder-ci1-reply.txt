@@ -1,0 +1,37 @@
+Completed and pushed the PR #129 follow-up using **gpt-6.1-sol with xhigh reasoning effort**.
+
+Created the separate commit **`83b409a` — `test(e2e): wait for the lazy report before reading it`** on top of retained `637e91d`. It adds exactly three waits across the two approved test files: before the helper collects closed letters, before ledger samples report content, and before the empty-report zero-count assertions. Every existing assertion is unchanged. CRLF and the absence of BOM were preserved.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `ci1-status`, `ci1-paths`, `ci1-diff` | 0 each | 0 each | Clean starting head; exactly three added waits |
+| `ci1-write-helper-1` through `-18` | 0 each | 0 each | One helper addition; CRLF preserved |
+| `ci1-write-ledger-1` through `-5` | 0 each | 0 each | Two ledger additions; CRLF preserved |
+| `ci1-build` | 0 | 0 | Passed |
+| `ci1-household` | 0 | 0 | **2/2 passed**, including both CI-failing viewport cases |
+| `ci1-ledger` | 0 | 0 | 8/8 passed |
+| `ci1-first-download` | 0 | 0 | 9/9 passed |
+| `ci1-home-robbery` | 0 | 0 | 8/8 passed |
+| `ci1-mansion-rooms` | 0 | 0 | 16/16 passed |
+| `ci1-navigation` | 0 | 0 | 67/67 passed |
+| `ci1-accessibility` | 0 | 0 | 16/16 passed |
+| `ci1-items` | 0 | 0 | 20/20 passed |
+| `ci1-mansion-needs` | 0 | 0 | 7/7 passed |
+| `ci1-typecheck` | 0 | 0 | Zero errors and warnings |
+| `ci1-unit-all` | 0 | 0 | **3,876 tests in 188 files passed** |
+| `commit:ci1-tests` | 0 each | 0 | Separate commit; 2 files, 3 additions, 0 deletions |
+| `quiet:ci1-quiet` | 0 | 0 | Passed round 1: mean CPU 1.4%, peak 4%, ports free |
+| `gates:ci1-gates` | 0 × 7 | 0 | All seven gates passed; **3,876 units and 154 architecture tests** |
+| `smoke:ci1-smoke` | 0 | 0 | **504/504 passed in 47.7 minutes** |
+| `push:ci1-push` | 0 × 2 | 0 | Normal fast-forward push; live remote equals tested head |
+| `ci1-measure-pushed` | 0 | 0 | **189,023 B gzip** at the pushed head; clean worktree |
+
+All **153 targeted browser cases** passed. The first download leaves **10,977 B** under the **200,000 B** cap and saves **11,100 B** from the measured base.
+
+The tested tree is **`fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69`**. The assigned worktree is clean and retained for Claude.
+
+The [GREEN-REPORT.md addendum](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/GREEN-REPORT.md) contains the diff, owner quote, byte checks, phase exits and durations. The [pushed-head measurement](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/first-download-ci1-pushed-head.json) records the asset sizes, hashes and exact committed diff. The report’s UTF-8/LF readback passed.
+
+At the post-push PR snapshot, `quality-gate` was pending and `claude-review` had passed. Required CI success and the new Tester/Astra re-check are not claimed.
+
+PR [https://github.com/tanntran2000/Build-Settlement/pull/129](https://github.com/tanntran2000/Build-Settlement/pull/129), head **83b409a0aec21b1e4501a2ff71b5e33678da5e3a**, checks and reviews: **local gates/smoke PASS; quality-gate pending; claude-review success; Tester/Astra round 2 pending**.

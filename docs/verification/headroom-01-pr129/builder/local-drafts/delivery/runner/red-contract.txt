@@ -1,0 +1,53 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: red-contract
+UTC start: 2026-12-11T10:19:11.976Z
+
+UTC start: 2026-12-11T10:19:11.978Z
+Command: powershell -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new(False); =@('C:/Users/Admin/.t3/local-drafts/headroom-01/binding-wp-15b2e33.md','C:/Users/Admin/.t3/local-drafts/headroom-01/STEP0-HOLD.md'); foreach( in ){if(-not(Test-Path -LiteralPath )){throw 'Missing contract path'}; Get-FileHash -LiteralPath  -Algorithm SHA256; Get-Content -LiteralPath  -Encoding UTF8}
+STDOUT:
+
+STDERR:
+At line:1 char:52
++ [Console]::OutputEncoding=[Text.UTF8Encoding]::new(False); =@('C:/Use ...
++                                                    ~
+Missing ')' in method call.
+At line:1 char:52
++ [Console]::OutputEncoding=[Text.UTF8Encoding]::new(False); =@('C:/Use ...
++                                                    ~~~~~
+Unexpected token 'False' in expression or statement.
+At line:1 char:57
++ [Console]::OutputEncoding=[Text.UTF8Encoding]::new(False); =@('C:/Use ...
++                                                         ~
+Unexpected token ')' in expression or statement.
+At line:1 char:201
++ ... /Admin/.t3/local-drafts/headroom-01/STEP0-HOLD.md'); foreach( in ){if ...
++                                                                  ~
+Missing variable name after foreach.
+At line:1 char:205
++ ... n/.t3/local-drafts/headroom-01/STEP0-HOLD.md'); foreach( in ){if(-not ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingEndParenthesisInMethodCall
+ 
+
+Exit code: 1
+UTC end: 2026-12-11T10:19:12.302Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: powershell -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new(False); =@('C:/Users/Admin/.t3/local-drafts/headroom-01/binding-wp-15b2e33.md','C:/Users/Admin/.t3/local-drafts/headroom-01/STEP0-HOLD.md'); foreach( in ){if(-not(Test-Path -LiteralPath )){throw 'Missing contract path'}; Get-FileHash -LiteralPath  -Algorithm SHA256; Get-Content -LiteralPath  -Encoding UTF8}
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-11T10:19:12.306Z

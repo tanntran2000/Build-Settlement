@@ -1,0 +1,14 @@
+HEADROOM-01 PR #129 independent review, round 2 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR #129. Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Branch: feat/headroom-01-report-on-demand, new head 83b409a0aec21b1e4501a2ff71b5e33678da5e3a (tree fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69), base main ca6afd9410df451b68a6904d62a14ff9e5c6b85d. Run `git fetch origin` first. Round 1 (your verdict PASS at 637e91d, file C:/Users/Admin/.t3/local-drafts/headroom-01/astra-review/astra-round1.md) reviewed commits 380834d and 637e91d. The only new commit is 83b409a `test(e2e): wait for the lazy report before reading it` (2 files, +3/-0).
+
+Why: required CI run 48919582911 at 637e91d failed smoke 502/504 at tests/e2e/household.spec.ts:23 (1280 and 1600) through tests/e2e/character-life-navigation.helpers.ts:377, because expectReport() read the report before the lazy chunk mounted. Binding WP: docs/superpowers/plans/2026-12-11-headroom-01-report-on-demand.md on branch docs/headroom-01 at 4a40db9 — read Correction 7 (12 paths; tests wait for the lazy report). Owner (Tân), verbatim: "Thêm file 12, chờ báo cáo hiện (Recommended)" and "Giờ tôi đi ngủ hãy cứ làm đi". This also addresses your round-1 P2 (ledger 82–85 sampling before mount) and P3 (ledger 67–70 empty checks during loading).
+
+Check and report:
+1. Scope: `git diff --name-status ca6afd9 83b409a` lists exactly the 11 round-1 paths plus tests/e2e/character-life-navigation.helpers.ts (12, Correction 7). `git diff 637e91d 83b409a` adds only the three waits; no assertion changed or removed, no timeout, retry or skip added; no CR/BOM change versus the parent blobs.
+2. The three waits fix the race: each waits on a signal that only exists after SoloWeekReport mounts (heading /^Week .* report$/, or the "No resolved week yet" text) and before the reads it guards. Say whether any other caller of expectReport/reportRegion still reads before mount; name it as P2/P3, no scope growth.
+3. Whether your round-1 P2/P3 findings are now closed.
+
+Context (not for you to re-run): Builder at 83b409a: gates 1–7 exit 0 (unit 3,876, architecture 154), CI=1 smoke 504/504, first download 189,023 B gzip. Claude Tester re-run and required CI are in progress.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/headroom-01/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

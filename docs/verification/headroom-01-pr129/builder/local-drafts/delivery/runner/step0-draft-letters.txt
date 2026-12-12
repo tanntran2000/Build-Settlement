@@ -1,0 +1,63 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-draft-letters
+UTC start: 2026-12-11T09:37:39.983Z
+
+UTC start: 2026-12-11T09:37:39.991Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$sourcePath='packages/ui/src/report-letters.ts'
+if (!(Test-Path -LiteralPath $sourcePath)) { throw 'Report module is missing.' }
+$absolutePath=Join-Path (Get-Location) $sourcePath
+$sourceText=[IO.File]::ReadAllText($absolutePath); $sourceLines=[IO.File]::ReadAllLines($absolutePath)
+$newLine=[string][char]13+[char]10
+$blocks=@(($sourceLines[86..89] -join $newLine)+$newLine, $sourceLines[265]+$newLine, ($sourceLines[267..273] -join $newLine)+$newLine, ($sourceLines[288..289] -join $newLine)+$newLine)
+foreach ($blockText in $blocks) { if (([regex]::Matches($sourceText,[regex]::Escape($blockText))).Count -ne 1) { throw 'Expected one exact moved block.' } }
+$importText=$sourceLines[2]+$newLine
+if (([regex]::Matches($sourceText,[regex]::Escape($importText))).Count -ne 1) { throw 'Expected one milli-format import.' }
+foreach ($blockText in $blocks) { $sourceText=$sourceText.Replace($blockText,'') }
+$sourceText=$sourceText.Replace($importText,$importText+'import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from ''./report-labels.js'';'+$newLine)
+[IO.File]::WriteAllText($absolutePath,$sourceText,[Text.UTF8Encoding]::new($false))
+Write-Output 'Moved the three public names and shared signedMilli; retained CRLF.'
+STDOUT:
+
+STDERR:
+Expected one exact moved block.
+At line:8 char:114
++ ... ockText))).Count -ne 1) { throw 'Expected one exact moved block.' } }
++                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : OperationStopped: (Expected one exact moved block.:String) [], RuntimeException
+    + FullyQualifiedErrorId : Expected one exact moved block.
+ 
+
+Exit code: 1
+UTC end: 2026-12-11T09:37:40.498Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$sourcePath='packages/ui/src/report-letters.ts'
+if (!(Test-Path -LiteralPath $sourcePath)) { throw 'Report module is missing.' }
+$absolutePath=Join-Path (Get-Location) $sourcePath
+$sourceText=[IO.File]::ReadAllText($absolutePath); $sourceLines=[IO.File]::ReadAllLines($absolutePath)
+$newLine=[string][char]13+[char]10
+$blocks=@(($sourceLines[86..89] -join $newLine)+$newLine, $sourceLines[265]+$newLine, ($sourceLines[267..273] -join $newLine)+$newLine, ($sourceLines[288..289] -join $newLine)+$newLine)
+foreach ($blockText in $blocks) { if (([regex]::Matches($sourceText,[regex]::Escape($blockText))).Count -ne 1) { throw 'Expected one exact moved block.' } }
+$importText=$sourceLines[2]+$newLine
+if (([regex]::Matches($sourceText,[regex]::Escape($importText))).Count -ne 1) { throw 'Expected one milli-format import.' }
+foreach ($blockText in $blocks) { $sourceText=$sourceText.Replace($blockText,'') }
+$sourceText=$sourceText.Replace($importText,$importText+'import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from ''./report-labels.js'';'+$newLine)
+[IO.File]::WriteAllText($absolutePath,$sourceText,[Text.UTF8Encoding]::new($false))
+Write-Output 'Moved the three public names and shared signedMilli; retained CRLF.'
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-11T09:37:40.501Z

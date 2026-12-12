@@ -1,0 +1,523 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-report-source
+UTC start: 2026-12-11T09:32:10.401Z
+
+UTC start: 2026-12-11T09:32:10.404Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readPath in @('packages/ui/src/report-letters.ts','packages/ui/src/SoloWeekReport.svelte')) { if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=0;$rowIndex -lt $readLines.Length;$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+packages/ui/src/report-letters.ts:1: import { applyDifficulty, difficultyProfile, type DifficultyId, type PurseWeekReport } from '@haven/core';
+packages/ui/src/report-letters.ts:2: import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
+packages/ui/src/report-letters.ts:3: import { formatFulfillment, formatMilli } from './milli-format.js';
+packages/ui/src/report-letters.ts:4: import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
+packages/ui/src/report-letters.ts:5: 
+packages/ui/src/report-letters.ts:6: export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
+packages/ui/src/report-letters.ts:7: export type Seal = 'Bad' | 'Watch' | 'News';
+packages/ui/src/report-letters.ts:8: export interface LetterRow { label: string; value: string; tone: 'gain' | 'loss' | 'muted' }
+packages/ui/src/report-letters.ts:9: export interface ReportLetterView { id: LetterId; sender: string; seal: Seal; headline: string; rows: LetterRow[] }
+packages/ui/src/report-letters.ts:10: 
+packages/ui/src/report-letters.ts:11: type Headline = [headline: string, seal: Seal];
+packages/ui/src/report-letters.ts:12: 
+packages/ui/src/report-letters.ts:13: const stages: readonly CrisisStage[] = ['none', 'warning', 'demand', 'protest', 'rebellion', 'fallen'];
+packages/ui/src/report-letters.ts:14: const stageNames: Record<CrisisStage, string> = {
+packages/ui/src/report-letters.ts:15:   none: 'Calm', warning: 'Warning', demand: 'Demand', protest: 'Protest', rebellion: 'Rebellion', fallen: 'Fallen',
+packages/ui/src/report-letters.ts:16: };
+packages/ui/src/report-letters.ts:17: 
+packages/ui/src/report-letters.ts:18: function stewardHeadline(report: Readonly<TileTrialReport>): Headline {
+packages/ui/src/report-letters.ts:19:   if (report.unpaidUpkeepMilli > 0) return ['Upkeep went unpaid', 'Bad'];
+packages/ui/src/report-letters.ts:20:   if (report.after.gold < report.before.gold) return ['The treasury shrank', 'Bad'];
+packages/ui/src/report-letters.ts:21:   if (report.after.gold > report.before.gold) return ['The treasury grew', 'News'];
+packages/ui/src/report-letters.ts:22:   return ['The treasury held', 'News'];
+packages/ui/src/report-letters.ts:23: }
+packages/ui/src/report-letters.ts:24: 
+packages/ui/src/report-letters.ts:25: function quartermasterHeadline(report: Readonly<TileTrialReport>): Headline {
+packages/ui/src/report-letters.ts:26:   if (report.foodConsumedMilli < report.foodDemandMilli) return ['Food ran short', 'Bad'];
+packages/ui/src/report-letters.ts:27:   if (report.goods.servedMilli < report.goods.demandMilli) return ['Goods ran short', 'Watch'];
+packages/ui/src/report-letters.ts:28:   if (Object.values(report.outside?.spoiledMilli ?? {}).some(amount => amount > 0)) return ['Some stores spoiled', 'Watch'];
+packages/ui/src/report-letters.ts:29:   return ['The stores are full', 'News'];
+packages/ui/src/report-letters.ts:30: }
+packages/ui/src/report-letters.ts:31: 
+packages/ui/src/report-letters.ts:32: function censusHeadline(report: Readonly<TileTrialReport>): Headline {
+packages/ui/src/report-letters.ts:33:   const immigration = report.immigration;
+packages/ui/src/report-letters.ts:34:   if (immigration && immigration.populationAfter < immigration.populationBefore) return ['People left the city', 'Bad'];
+packages/ui/src/report-letters.ts:35:   if (immigration && immigration.arrivals > 0) {
+packages/ui/src/report-letters.ts:36:     return [immigration.arrivals === 1 ? 'One newcomer stayed' : `${immigration.arrivals} newcomers stayed`, 'News'];
+packages/ui/src/report-letters.ts:37:   }
+packages/ui/src/report-letters.ts:38:   const order = report.order;
+packages/ui/src/report-letters.ts:39:   if (order && order.arrivalsBudgetBefore > 0 && order.arrivalsBudgetAfter < order.arrivalsBudgetBefore) {
+packages/ui/src/report-letters.ts:40:     return ['Newcomers were turned away', 'Watch'];
+packages/ui/src/report-letters.ts:41:   }
+packages/ui/src/report-letters.ts:42:   return ['The census is unchanged', 'News'];
+packages/ui/src/report-letters.ts:43: }
+packages/ui/src/report-letters.ts:44: 
+packages/ui/src/report-letters.ts:45: function captainHeadline(report: Readonly<TileTrialReport>): Headline {
+packages/ui/src/report-letters.ts:46:   const event = report.crimeEvent?.event;
+packages/ui/src/report-letters.ts:47:   const order = report.order;
+packages/ui/src/report-letters.ts:48:   if (report.crimeEvent?.wifeSaved) return ['The Wife saved the Lord', 'Bad'];
+packages/ui/src/report-letters.ts:49:   if (event?.kind === 'assassination' && event.outcome === 'wounded') return ['An assassin struck the Lord', 'Bad'];
+packages/ui/src/report-letters.ts:50:   if (event?.kind === 'raid') return ['The garrison was attacked', 'Bad'];
+packages/ui/src/report-letters.ts:51:   if (order && order.after.crime >= 67) return ['Crime rules the streets', 'Bad'];
+packages/ui/src/report-letters.ts:52:   if (event?.kind === 'robbery' && (event.lossMilli ?? 0) > 0) return ['Thieves struck', 'Watch'];
+packages/ui/src/report-letters.ts:53:   if (event?.kind === 'smear') return ['Rumours spread', 'Watch'];
+packages/ui/src/report-letters.ts:54:   if (order && order.after.crime > order.before.crime) return ['Crime is creeping up', 'Watch'];
+packages/ui/src/report-letters.ts:55:   if (Object.values(order?.theftMilli ?? {}).some(amount => amount > 0)) return ['Thieves took from the stores', 'Watch'];
+packages/ui/src/report-letters.ts:56:   if (event?.kind === 'assassination' && event.outcome === 'foiled') return ['Guards stopped an assassin', 'News'];
+packages/ui/src/report-letters.ts:57:   return ['The streets are quiet', 'News'];
+packages/ui/src/report-letters.ts:58: }
+packages/ui/src/report-letters.ts:59: 
+packages/ui/src/report-letters.ts:60: function councilHeadline(laws: Readonly<LawWeekReport>): Headline {
+packages/ui/src/report-letters.ts:61:   if (laws.promise?.outcome === 'broken') return ['A promise was broken', 'Bad'];
+packages/ui/src/report-letters.ts:62:   if (laws.unfunded.length > 0) return ['A law went unfunded', 'Watch'];
+packages/ui/src/report-letters.ts:63:   if (laws.promise?.outcome === 'kept') return ['A promise was kept', 'News'];
+packages/ui/src/report-letters.ts:64:   return [laws.inForce.length === 1 ? 'One law in force' : `${laws.inForce.length} laws in force`, 'News'];
+packages/ui/src/report-letters.ts:65: }
+packages/ui/src/report-letters.ts:66: 
+packages/ui/src/report-letters.ts:67: function streetsHeadline(report: Readonly<TileTrialReport>): Headline {
+packages/ui/src/report-letters.ts:68:   const crisis = report.crisis;
+packages/ui/src/report-letters.ts:69:   if (crisis) {
+packages/ui/src/report-letters.ts:70:     const change = stages.indexOf(crisis.stageAfter) - stages.indexOf(crisis.stageBefore);
+packages/ui/src/report-letters.ts:71:     if (change > 0) return [`Unrest rose to ${stageNames[crisis.stageAfter]}`, 'Bad'];
+packages/ui/src/report-letters.ts:72:     if (change < 0) return [`Unrest eased to ${stageNames[crisis.stageAfter]}`, 'News'];
+packages/ui/src/report-letters.ts:73:   }
+packages/ui/src/report-letters.ts:74:   const tensionAfter = report.society?.tensionAfter ?? crisis?.tensionAfter;
+packages/ui/src/report-letters.ts:75:   if (tensionAfter !== undefined && tensionAfter >= 50) return ['Anger is growing', 'Watch'];
+packages/ui/src/report-letters.ts:76:   return ['The streets are calm', 'News'];
+packages/ui/src/report-letters.ts:77: }
+packages/ui/src/report-letters.ts:78: 
+packages/ui/src/report-letters.ts:79: function letter(id: LetterId, sender: string, [headline, seal]: Headline): ReportLetterView {
+packages/ui/src/report-letters.ts:80:   return { id, sender, headline, seal, rows: [] };
+packages/ui/src/report-letters.ts:81: }
+packages/ui/src/report-letters.ts:82: 
+packages/ui/src/report-letters.ts:83: function direction(before: number, after: number, lowerIsBetter = false): LetterRow['tone'] {
+packages/ui/src/report-letters.ts:84:   return before === after ? 'muted' : (after > before) !== lowerIsBetter ? 'gain' : 'loss';
+packages/ui/src/report-letters.ts:85: }
+packages/ui/src/report-letters.ts:86: 
+packages/ui/src/report-letters.ts:87: function signedMilli(amount: number): string {
+packages/ui/src/report-letters.ts:88:   return amount === 0 ? '0' : `${amount > 0 ? '+' : '−'}${formatMilli(Math.abs(amount))}`;
+packages/ui/src/report-letters.ts:89: }
+packages/ui/src/report-letters.ts:90: 
+packages/ui/src/report-letters.ts:91: const materialOrder = ['wood', 'iron', 'stone', 'wool', 'herbs', 'cloth'] as const;
+packages/ui/src/report-letters.ts:92: 
+packages/ui/src/report-letters.ts:93: function letterRows(report: Readonly<TileTrialReport>, id: LetterId): LetterRow[] {
+packages/ui/src/report-letters.ts:94:   const rows: LetterRow[] = [];
+packages/ui/src/report-letters.ts:95:   const value = (label: string, text: string, tone: LetterRow['tone']) => rows.push({ label, value: text, tone });
+packages/ui/src/report-letters.ts:96:   const sentence = (text: string, tone: LetterRow['tone']) => value(text, '', tone);
+packages/ui/src/report-letters.ts:97:   const pair = (label: string, before: number, after: number, lowerIsBetter = false) =>
+packages/ui/src/report-letters.ts:98:     value(label, `${before} → ${after}`, direction(before, after, lowerIsBetter));
+packages/ui/src/report-letters.ts:99:   switch (id) {
+packages/ui/src/report-letters.ts:100:     case 'steward': {
+packages/ui/src/report-letters.ts:101:       rows.push(...itemReportRows(report.items,'steward'));
+packages/ui/src/report-letters.ts:102:       value('Gold', `${formatMilli(report.before.gold)} → ${formatMilli(report.after.gold)}`, direction(report.before.gold, report.after.gold));
+packages/ui/src/report-letters.ts:103:       value('Tax', signedMilli(report.taxMilli), report.taxMilli > 0 ? 'gain' : 'muted');
+packages/ui/src/report-letters.ts:104:       value('Upkeep paid', signedMilli(-report.upkeepPaidMilli), report.upkeepPaidMilli > 0 ? 'loss' : 'muted');
+packages/ui/src/report-letters.ts:105:       if (report.unpaidUpkeepMilli > 0) value('Unpaid upkeep', formatMilli(report.unpaidUpkeepMilli), 'loss');
+packages/ui/src/report-letters.ts:106:       if (report.householdUpkeep) {
+packages/ui/src/report-letters.ts:107:         const { paidMilli, unpaidMilli } = report.householdUpkeep;
+packages/ui/src/report-letters.ts:108:         const unpaid = unpaidMilli > 0 ? ` · ${formatMilli(unpaidMilli)} Gold unpaid` : '';
+packages/ui/src/report-letters.ts:109:         value('Household upkeep', `${formatMilli(paidMilli)} Gold paid${unpaid}`, paidMilli || unpaidMilli ? 'loss' : 'muted');
+packages/ui/src/report-letters.ts:110:       }
+packages/ui/src/report-letters.ts:111:       if (report.mansion) {
+packages/ui/src/report-letters.ts:112:         const { comfortSupply, comfortNeed, upkeepMilli, upkeepPaid, authority, stress, arousal, lust, lustPoints, lustRequirement, graceActive } = report.mansion;
+packages/ui/src/report-letters.ts:113:         const upkeep = formatMilli(upkeepMilli) + ' Gold ' + (upkeepPaid ? 'paid' : 'unpaid');
+packages/ui/src/report-letters.ts:114:         value('Mansion', `Comfort ${comfortSupply} / ${comfortNeed} · Upkeep ${upkeep} · Authority +${authority}`,
+packages/ui/src/report-letters.ts:115:           !upkeepPaid || comfortSupply < comfortNeed ? 'loss' : authority ? 'gain' : 'muted');
+packages/ui/src/report-letters.ts:116:         value('Needs', `Stress ${stress.before} → ${stress.after} · Arousal ${arousal.before} → ${arousal.after} · Lust ${lust} · Points ${lustPoints} / ${lustRequirement} · Grace ${graceActive ? 'active' : 'ended'}`,
+packages/ui/src/report-letters.ts:117:           direction(stress.before, stress.after, true));
+packages/ui/src/report-letters.ts:118:       }
+packages/ui/src/report-letters.ts:119:       const stolen = report.order?.theftMilli.gold;
+packages/ui/src/report-letters.ts:120:       if (stolen !== undefined && stolen > 0) value('Gold stolen', signedMilli(-stolen), 'loss');
+packages/ui/src/report-letters.ts:121:       break;
+packages/ui/src/report-letters.ts:122:     }
+packages/ui/src/report-letters.ts:123:     case 'quartermaster': {
+packages/ui/src/report-letters.ts:124:       rows.push(...itemReportRows(report.items,'quartermaster'));
+packages/ui/src/report-letters.ts:125:       value('Food eaten', `${formatMilli(report.foodConsumedMilli)} of ${formatMilli(report.foodDemandMilli)}`, report.foodConsumedMilli < report.foodDemandMilli ? 'loss' : 'muted');
+packages/ui/src/report-letters.ts:126:       value('Goods served', `${formatMilli(report.goods.servedMilli)} of ${formatMilli(report.goods.demandMilli)}`, report.goods.servedMilli < report.goods.demandMilli ? 'loss' : 'muted');
+packages/ui/src/report-letters.ts:127:       if (report.outside) {
+packages/ui/src/report-letters.ts:128:         const produced = materialOrder.filter(key => report.outside!.producedMilli[key] > 0)
+packages/ui/src/report-letters.ts:129:           .map(key => `${key[0].toUpperCase() + key.slice(1)} ${signedMilli(report.outside!.producedMilli[key])}`);
+packages/ui/src/report-letters.ts:130:         if (produced.length) value('Materials produced', produced.join(' · '), 'gain');
+packages/ui/src/report-letters.ts:131:         const spoiled = Object.entries(report.outside.spoiledMilli).filter(([, amount]) => amount > 0)
+packages/ui/src/report-letters.ts:132:           .map(([key, amount]) => `${key[0].toUpperCase() + key.slice(1)} ${signedMilli(-amount)}`);
+packages/ui/src/report-letters.ts:133:         if (spoiled.length) value('Spoiled', spoiled.join(' · '), 'loss');
+packages/ui/src/report-letters.ts:134:       }
+packages/ui/src/report-letters.ts:135:       break;
+packages/ui/src/report-letters.ts:136:     }
+packages/ui/src/report-letters.ts:137:     case 'census': {
+packages/ui/src/report-letters.ts:138:       const immigration = report.immigration;
+packages/ui/src/report-letters.ts:139:       if (immigration) value('Population', `${immigration.populationBefore} → ${immigration.populationAfter} · ${immigration.arrivals} arrivals · Available next week.`, direction(immigration.populationBefore, immigration.populationAfter));
+packages/ui/src/report-letters.ts:140:       if (report.society) for (const key of Object.keys(CLASS_LABELS) as ClassId[]) {
+packages/ui/src/report-letters.ts:141:         const group = report.society.classes[key];
+packages/ui/src/report-letters.ts:142:         pair(CLASS_LABELS[key], group.satisfactionBefore, group.satisfactionAfter);
+packages/ui/src/report-letters.ts:143:       }
+packages/ui/src/report-letters.ts:144:       break;
+packages/ui/src/report-letters.ts:145:     }
+packages/ui/src/report-letters.ts:146:     case 'captain': {
+packages/ui/src/report-letters.ts:147:       const order = report.order;
+packages/ui/src/report-letters.ts:148:       if (order) {
+packages/ui/src/report-letters.ts:149:         pair('Security', order.before.security, order.after.security);
+packages/ui/src/report-letters.ts:150:         pair('Crime', order.before.crime, order.after.crime, true);
+packages/ui/src/report-letters.ts:151:         pair('Authority', order.before.authority, order.after.authority);
+packages/ui/src/report-letters.ts:152:         sentence(garrisonReportLine(report), 'muted');
+packages/ui/src/report-letters.ts:153:       }
+packages/ui/src/report-letters.ts:154:       if (report.crimeEvent) {
+packages/ui/src/report-letters.ts:155:         const event = report.crimeEvent.event;
+packages/ui/src/report-letters.ts:156:         const tone = event?.kind === 'assassination' ? event.outcome === 'foiled' ? 'gain' : 'loss'
+packages/ui/src/report-letters.ts:157:           : event?.kind === 'raid' || event?.kind === 'smear' || (event?.kind === 'robbery' && (event.lossMilli ?? 0) > 0) ? 'loss' : 'muted';
+packages/ui/src/report-letters.ts:158:         sentence(crimeReportLine(report), tone);
+packages/ui/src/report-letters.ts:159:       }
+packages/ui/src/report-letters.ts:160:       if (order && order.taxModifierBps !== 0) {
+packages/ui/src/report-letters.ts:161:         // Fixed helper order: three metrics, optional theft, tension and satisfaction, then tax.
+packages/ui/src/report-letters.ts:162:         const taxIndex = 3 + Number(Object.values(order.theftMilli).some(amount => amount > 0))
+packages/ui/src/report-letters.ts:163:           + Number(order.tensionAdded > 0) + Number(order.satisfactionLost > 0);
+packages/ui/src/report-letters.ts:164:         sentence(orderReportLines(report)[taxIndex], order.taxModifierBps > 0 ? 'gain' : 'loss');
+packages/ui/src/report-letters.ts:165:       }
+packages/ui/src/report-letters.ts:166:       break;
+packages/ui/src/report-letters.ts:167:     }
+packages/ui/src/report-letters.ts:168:     case 'council': {
+packages/ui/src/report-letters.ts:169:       const laws = report.laws;
+packages/ui/src/report-letters.ts:170:       if (!laws) break;
+packages/ui/src/report-letters.ts:171:       // Match the helper's fixed data-driven order; never infer tone from its copy.
+packages/ui/src/report-letters.ts:172:       const tones: LetterRow['tone'][] = ['muted', ...laws.costs.map(() => 'loss' as const), ...laws.unfunded.map(() => 'loss' as const)];
+packages/ui/src/report-letters.ts:173:       if (laws.incomeMilli) tones.push('gain');
+packages/ui/src/report-letters.ts:174:       if (laws.promise) tones.push(laws.promise.outcome === 'kept' ? 'gain' : 'loss');
+packages/ui/src/report-letters.ts:175:       lawReportLines(report).forEach((line, index) => sentence(line, tones[index]));
+packages/ui/src/report-letters.ts:176:       break;
+packages/ui/src/report-letters.ts:177:     }
+packages/ui/src/report-letters.ts:178:     case 'streets': {
+packages/ui/src/report-letters.ts:179:       const snapshot = report.society ?? report.crisis;
+packages/ui/src/report-letters.ts:180:       if (snapshot) pair('Tension', snapshot.tensionBefore, snapshot.tensionAfter, true);
+packages/ui/src/report-letters.ts:181:       if (report.society) pair('Desperation', report.society.desperationBefore, report.society.desperationAfter, true);
+packages/ui/src/report-letters.ts:182:       const crisis = report.crisis;
+packages/ui/src/report-letters.ts:183:       if (crisis) {
+packages/ui/src/report-letters.ts:184:         const lines = crisisReportLines(report);
+packages/ui/src/report-letters.ts:185:         const changed = crisis.stageBefore !== crisis.stageAfter;
+packages/ui/src/report-letters.ts:186:         if (changed) sentence(lines[0], stages.indexOf(crisis.stageAfter) > stages.indexOf(crisis.stageBefore) ? 'loss' : 'gain');
+packages/ui/src/report-letters.ts:187:         if (crisis.hungerStreak > 0) sentence(lines[Number(changed)], 'loss');
+packages/ui/src/report-letters.ts:188:       }
+packages/ui/src/report-letters.ts:189:       break;
+packages/ui/src/report-letters.ts:190:     }
+packages/ui/src/report-letters.ts:191:   }
+packages/ui/src/report-letters.ts:192:   return rows;
+packages/ui/src/report-letters.ts:193: }
+packages/ui/src/report-letters.ts:194: 
+packages/ui/src/report-letters.ts:195: export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
+packages/ui/src/report-letters.ts:196:   const letters = [
+packages/ui/src/report-letters.ts:197:     letter('steward', 'Your steward', stewardHeadline(report)),
+packages/ui/src/report-letters.ts:198:     letter('quartermaster', 'Quartermaster', quartermasterHeadline(report)),
+packages/ui/src/report-letters.ts:199:     // Happiness is required report data and belongs to Census Details.
+packages/ui/src/report-letters.ts:200:     letter('census', 'Census clerk', censusHeadline(report)),
+packages/ui/src/report-letters.ts:201:   ];
+packages/ui/src/report-letters.ts:202:   if (report.order || report.crimeEvent) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
+packages/ui/src/report-letters.ts:203:   const laws = report.laws;
+packages/ui/src/report-letters.ts:204:   if (laws && (laws.inForce.length > 0 || laws.unfunded.length > 0 || laws.promise)) {
+packages/ui/src/report-letters.ts:205:     letters.push(letter('council', 'Clerk of the Council', councilHeadline(laws)));
+packages/ui/src/report-letters.ts:206:   }
+packages/ui/src/report-letters.ts:207:   if (report.society || report.crisis) letters.push(letter('streets', 'Word from the streets', streetsHeadline(report)));
+packages/ui/src/report-letters.ts:208:   return letters.map(item => {
+packages/ui/src/report-letters.ts:209:     const candidates = letterRows(report, item.id);
+packages/ui/src/report-letters.ts:210:     // Spec §6.1 four-row amendment: reserve actual crime events, then prioritise city-relative tone.
+packages/ui/src/report-letters.ts:211:     const selected = new Set<number>();
+packages/ui/src/report-letters.ts:212:     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
+packages/ui/src/report-letters.ts:213:     if (item.id === 'steward') {
+packages/ui/src/report-letters.ts:214:       candidates.forEach((row, index) => {
+packages/ui/src/report-letters.ts:215:         if (row.label === 'Household upkeep' || row.label === 'Mansion' || row.label === 'Needs') selected.add(index);
+packages/ui/src/report-letters.ts:216:       });
+packages/ui/src/report-letters.ts:217:     }
+packages/ui/src/report-letters.ts:218:     for (const tone of ['loss', 'gain', 'muted'] as const) {
+packages/ui/src/report-letters.ts:219:       candidates.forEach((row, index) => {
+packages/ui/src/report-letters.ts:220:         if (selected.size < 4 && row.tone === tone) selected.add(index);
+packages/ui/src/report-letters.ts:221:       });
+packages/ui/src/report-letters.ts:222:     }
+packages/ui/src/report-letters.ts:223:     return { ...item, rows: candidates.filter((_, index) => selected.has(index)) };
+packages/ui/src/report-letters.ts:224:   });
+packages/ui/src/report-letters.ts:225: }
+packages/ui/src/report-letters.ts:226: 
+packages/ui/src/report-letters.ts:227: export function householdReportRows(report: Readonly<Pick<TileTrialReport, 'household'>>) {
+packages/ui/src/report-letters.ts:228:   const household = report.household;
+packages/ui/src/report-letters.ts:229:   if (!household) return [];
+packages/ui/src/report-letters.ts:230:   return [
+packages/ui/src/report-letters.ts:231:     ...household.bought.map(value => ({ kind: 'bought', label: 'Recruited', value })),
+packages/ui/src/report-letters.ts:232:     ...household.sold.map(value => ({ kind: 'sold', label: 'Sold', value })),
+packages/ui/src/report-letters.ts:233:     ...household.released.map(value => ({ kind: 'released', label: 'Released', value })),
+packages/ui/src/report-letters.ts:234:     ...household.lotsToRivals.map(({ source, priceMilli }) => ({
+packages/ui/src/report-letters.ts:235:       kind: 'lotsToRivals', label: 'Lot sold to a rival',
+packages/ui/src/report-letters.ts:236:       value: `${source === 'auction-house' ? 'Auction House' : 'Slave Market'} · ${formatMilli(priceMilli)} Gold`,
+packages/ui/src/report-letters.ts:237:     })),
+packages/ui/src/report-letters.ts:238:     ...(household.wagesPaidMilli ? [{ kind: 'wagesPaidMilli', label: 'Wages paid', value: formatMilli(household.wagesPaidMilli) + ' Gold' }] : []),
+packages/ui/src/report-letters.ts:239:     ...household.unpaid.map(value => ({ kind: 'unpaid', label: 'Wage unpaid', value })),
+packages/ui/src/report-letters.ts:240:     ...household.notices.map(value => ({ kind: 'notices', label: 'Contract notice', value })),
+packages/ui/src/report-letters.ts:241:     ...household.left.map(value => ({ kind: 'left', label: 'Left', value })),
+packages/ui/src/report-letters.ts:242:   ];
+packages/ui/src/report-letters.ts:243: }
+packages/ui/src/report-letters.ts:244: 
+packages/ui/src/report-letters.ts:245: export function npcLifeReportRows(
+packages/ui/src/report-letters.ts:246:   report: Readonly<TileTrialReport>,
+packages/ui/src/report-letters.ts:247:   npcs: readonly { character: { id: string; name: string } }[],
+packages/ui/src/report-letters.ts:248: ) {
+packages/ui/src/report-letters.ts:249:   const life = report.npcLife;
+packages/ui/src/report-letters.ts:250:   if (!life) return [];
+packages/ui/src/report-letters.ts:251:   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+packages/ui/src/report-letters.ts:252:   const kinds = [['exhausted', 'Exhausted'], ['recovered', 'Recovered'], ['birthdays', 'Birthday']] as const;
+packages/ui/src/report-letters.ts:253:   return kinds.flatMap(([kind, label]) =>
+packages/ui/src/report-letters.ts:254:     life[kind].map(npcId => ({ kind, label, npcId, name: names.get(npcId) ?? 'Unknown NPC' })));
+packages/ui/src/report-letters.ts:255: }
+packages/ui/src/report-letters.ts:256: 
+packages/ui/src/report-letters.ts:257: export function reportStamps(report: Readonly<TileTrialReport>): { label: 'Food' | 'Goods' | 'Happiness'; value: string }[] {
+packages/ui/src/report-letters.ts:258:   const happinessDelta = report.happinessAfter - report.happinessBefore;
+packages/ui/src/report-letters.ts:259:   return [
+packages/ui/src/report-letters.ts:260:     { label: 'Food', value: formatFulfillment(report.foodConsumedMilli, report.foodDemandMilli) },
+packages/ui/src/report-letters.ts:261:     { label: 'Goods', value: formatFulfillment(report.goods.servedMilli, report.goods.demandMilli) },
+packages/ui/src/report-letters.ts:262:     { label: 'Happiness', value: `${happinessDelta > 0 ? '+' : happinessDelta < 0 ? '−' : ''}${Math.abs(happinessDelta)}` },
+packages/ui/src/report-letters.ts:263:   ];
+packages/ui/src/report-letters.ts:264: }
+packages/ui/src/report-letters.ts:265: import { itemReportRows } from './items-view.js';
+packages/ui/src/report-letters.ts:266: import type { HomeRobberyReport } from '@haven/core';
+packages/ui/src/report-letters.ts:267: 
+packages/ui/src/report-letters.ts:268: const robberyOutcomeText = { pay: 'Paid', 'chase-success': 'Chase succeeded', 'chase-failure': 'Chase failed', 'let-go': 'Let go' } as const;
+packages/ui/src/report-letters.ts:269: export function homeRobberyReportText(robbery: Readonly<HomeRobberyReport>): string {
+packages/ui/src/report-letters.ts:270:   if (robbery.outcome === 'pending') return 'Awaiting answer · ' + formatMilli(robbery.excessMilli) + ' Money at risk';
+packages/ui/src/report-letters.ts:271:   return robberyOutcomeText[robbery.outcome] + ' · ' + signedMilli(-robbery.lossMilli) + ' Money · ' +
+packages/ui/src/report-letters.ts:272:     formatMilli(robbery.excessMilli) + ' Money at risk';
+packages/ui/src/report-letters.ts:273: }
+packages/ui/src/report-letters.ts:274: 
+packages/ui/src/report-letters.ts:275: export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: DifficultyId) {
+packages/ui/src/report-letters.ts:276:   const { levyPercent, levyDueMilli, levyPaidMilli, donationsMilli, donationGoldMilli, moneyAfterMilli } = purse;
+packages/ui/src/report-letters.ts:277:   const credited = applyDifficulty(levyPaidMilli, difficultyProfile(difficulty).levyMoneyBps);
+packages/ui/src/report-letters.ts:278:   const shortfall = levyDueMilli - levyPaidMilli;
+packages/ui/src/report-letters.ts:279:   return [
+packages/ui/src/report-letters.ts:280:     { label: 'Levy', value: signedMilli(credited) + ' Money · ' + levyPercent + '% · ' +
+packages/ui/src/report-letters.ts:281:       formatMilli(levyPaidMilli) + ' of ' + formatMilli(levyDueMilli) + ' Gold paid' +
+packages/ui/src/report-letters.ts:282:       (shortfall ? ' · ' + formatMilli(shortfall) + ' Gold shortfall' : '') },
+packages/ui/src/report-letters.ts:283:     { label: 'Donation', value: `${signedMilli(-donationsMilli)} Money · ${signedMilli(donationGoldMilli)} Gold` },
+packages/ui/src/report-letters.ts:284:     { label: 'Money after', value: formatMilli(moneyAfterMilli) + ' Money' },
+packages/ui/src/report-letters.ts:285:     ...(purse.robbery ? [{ label: 'Robbery', value: homeRobberyReportText(purse.robbery) }] : []),
+packages/ui/src/report-letters.ts:286:   ];
+packages/ui/src/report-letters.ts:287: }
+packages/ui/src/report-letters.ts:288: 
+packages/ui/src/report-letters.ts:289: export const INTERACTION_LABELS = { talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training' } as const;
+packages/ui/src/report-letters.ts:290: export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;
+packages/ui/src/report-letters.ts:291: export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
+packages/ui/src/report-letters.ts:292:   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+packages/ui/src/report-letters.ts:293:   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();
+packages/ui/src/report-letters.ts:294:   const add = (npcId: string, line: string) => {
+packages/ui/src/report-letters.ts:295:     let group = groups.get(npcId);
+packages/ui/src/report-letters.ts:296:     if (!group) { group = { npcId, name: names.get(npcId) ?? 'Unknown NPC', lines: [] }; groups.set(npcId, group); }
+packages/ui/src/report-letters.ts:297:     group.lines.push(line);
+packages/ui/src/report-letters.ts:298:   };
+packages/ui/src/report-letters.ts:299:   for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
+packages/ui/src/report-letters.ts:300:   for (const id of report.interactions?.requests ?? []) add(id, 'Request made');
+packages/ui/src/report-letters.ts:301:   for (const id of report.interactions?.expired ?? []) add(id, 'Request expired');
+packages/ui/src/report-letters.ts:302:   return [...groups.keys()].sort().map(id => groups.get(id)!);
+packages/ui/src/report-letters.ts:303: }
+packages/ui/src/SoloWeekReport.svelte:1: <script lang="ts">
+packages/ui/src/SoloWeekReport.svelte:2:   import { WEEKLY_RESOURCE_KEYS, ITEM_CATALOG, type DifficultyId, type TileTrialReport, type WorldNpc } from '@haven/core';
+packages/ui/src/SoloWeekReport.svelte:3:   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
+packages/ui/src/SoloWeekReport.svelte:4:   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
+packages/ui/src/SoloWeekReport.svelte:5:   import ReportLetter from './ReportLetter.svelte';
+packages/ui/src/SoloWeekReport.svelte:6:   import { interactionReportGroups, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
+packages/ui/src/SoloWeekReport.svelte:7:   import SocietyReport from './SocietyReport.svelte';
+packages/ui/src/SoloWeekReport.svelte:8:   import { formatFulfillment, formatMilli } from './milli-format.js';
+packages/ui/src/SoloWeekReport.svelte:9:   import { formatLifeWeek } from './life-calendar.js';
+packages/ui/src/SoloWeekReport.svelte:10: 
+packages/ui/src/SoloWeekReport.svelte:11:   export let report: Readonly<TileTrialReport> | null;
+packages/ui/src/SoloWeekReport.svelte:12:   export let npcs: readonly WorldNpc[];
+packages/ui/src/SoloWeekReport.svelte:13:   export let planningWeek: number;
+packages/ui/src/SoloWeekReport.svelte:14:   export let difficulty: DifficultyId;
+packages/ui/src/SoloWeekReport.svelte:15:   export let locked: boolean;
+packages/ui/src/SoloWeekReport.svelte:16:   export let onnextweek: () => void;
+packages/ui/src/SoloWeekReport.svelte:17: 
+packages/ui/src/SoloWeekReport.svelte:18: </script>
+packages/ui/src/SoloWeekReport.svelte:19: 
+packages/ui/src/SoloWeekReport.svelte:20: <section class="card weekly-report" class:crafting-report={!!report?.items.crafted?.length||!!report?.items.workshopsIdle?.length} aria-label="Weekly city report">
+packages/ui/src/SoloWeekReport.svelte:21:   {#if report}
+packages/ui/src/SoloWeekReport.svelte:22:     {@const letters = reportLetters(report)}
+packages/ui/src/SoloWeekReport.svelte:23:     {@const npcRows = npcLifeReportRows(report, npcs)}
+packages/ui/src/SoloWeekReport.svelte:24:     {@const householdRows = householdReportRows(report)}
+packages/ui/src/SoloWeekReport.svelte:25:     {#snippet lawsDetails()}
+packages/ui/src/SoloWeekReport.svelte:26:     {#if report.laws}<section aria-label="Laws" data-laws-in-force={JSON.stringify(report.laws.inForce)} data-laws-costs={JSON.stringify(report.laws.costs)} data-laws-unfunded={JSON.stringify(report.laws.unfunded)} data-laws-income-milli={report.laws.incomeMilli} data-laws-promise={JSON.stringify(report.laws.promise)}><h3>Laws</h3>{#each lawReportLines(report) as line}<p>{line}</p>{/each}</section>{/if}
+packages/ui/src/SoloWeekReport.svelte:27:     {/snippet}
+packages/ui/src/SoloWeekReport.svelte:28:     <header class="report-heading">
+packages/ui/src/SoloWeekReport.svelte:29:       <div><h2>{formatLifeWeek(report.week)} report</h2><p aria-hidden="true">To the Lord of Haven</p></div>
+packages/ui/src/SoloWeekReport.svelte:30:       <div class="report-stamps">{#each reportStamps(report) as stamp}<span data-report-stamp={stamp.label}>{stamp.label} {stamp.value}</span>{/each}</div>
+packages/ui/src/SoloWeekReport.svelte:31:     </header>
+packages/ui/src/SoloWeekReport.svelte:32:     {#if !locked}<p>Previous report · Planning is active.</p><p>Planning {formatLifeWeek(planningWeek)}.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:33:     <div class="letters-grid">
+packages/ui/src/SoloWeekReport.svelte:34:       {#each letters as letter (letter.id)}
+packages/ui/src/SoloWeekReport.svelte:35:         <ReportLetter {letter}>
+packages/ui/src/SoloWeekReport.svelte:36:           {#snippet details()}
+packages/ui/src/SoloWeekReport.svelte:37:             {#if letter.id === 'steward'}
+packages/ui/src/SoloWeekReport.svelte:38:     <section aria-label="Steward item details"><h4>Rewards</h4>
+packages/ui/src/SoloWeekReport.svelte:39:       <table><caption>Legendary rewards</caption><thead><tr><th scope="col">Goal</th><th scope="col">Item</th></tr></thead><tbody>{#if report.items.legendary}<tr><td>{ITEM_GOAL_LABELS[report.items.legendary.goal]}</td><td>{ITEM_CATALOG[report.items.legendary.defId].name}</td></tr>{/if}</tbody></table>
+packages/ui/src/SoloWeekReport.svelte:40:       {#if !report.items.legendary}<p>No Legendary reward delivered this week.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:41:       <table><caption>Rewards waiting</caption><thead><tr><th scope="col">Goal</th><th scope="col">Status</th></tr></thead><tbody>{#each report.items.pendingLegendary??[] as goal}<tr><td>{ITEM_GOAL_LABELS[goal]}</td><td>Make room in inventory or temporary storage.</td></tr>{/each}</tbody></table>
+packages/ui/src/SoloWeekReport.svelte:42:       {#if !report.items.pendingLegendary?.length}<p>No rewards waiting.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:43:     </section>
+packages/ui/src/SoloWeekReport.svelte:44:     <section>
+packages/ui/src/SoloWeekReport.svelte:45:       <h3>Gold and upkeep</h3>
+packages/ui/src/SoloWeekReport.svelte:46:       {#if report.purse}
+packages/ui/src/SoloWeekReport.svelte:47:         <dl aria-label="Purse report" data-testid="purse-report">
+packages/ui/src/SoloWeekReport.svelte:48:           {#each purseReportRows(report.purse, difficulty) as row}
+packages/ui/src/SoloWeekReport.svelte:49:             <div><dt>{row.label}</dt><dd>{row.value}</dd></div>
+packages/ui/src/SoloWeekReport.svelte:50:           {/each}
+packages/ui/src/SoloWeekReport.svelte:51:         </dl>
+packages/ui/src/SoloWeekReport.svelte:52:       {/if}
+packages/ui/src/SoloWeekReport.svelte:53:       <p>Tax: {formatMilli(report.taxMilli)} Gold. Upkeep covered: {formatMilli(report.upkeepPaidMilli)} Gold; unfunded: {formatMilli(report.unpaidUpkeepMilli)} Gold (no debt). Farm batch payment: {formatMilli(report.farmBatchGoldMilli)} Gold; extra Farm upkeep: {formatMilli(report.farmExtraUpkeepMilli)} Gold.</p>
+packages/ui/src/SoloWeekReport.svelte:54:     </section>
+packages/ui/src/SoloWeekReport.svelte:55:     <details>
+packages/ui/src/SoloWeekReport.svelte:56:       <summary>How this is calculated</summary>
+packages/ui/src/SoloWeekReport.svelte:57:       <p>Stock change is closing stock minus opening stock for this resolved week. It is not gross production or a forecast.</p>
+packages/ui/src/SoloWeekReport.svelte:58:       <p>TRIAL: each class eats and uses Goods separately; the Bound eat last. Missing Food, Goods or housing lowers that class's satisfaction and stops its arrivals. Each class supplies 1 WF per 10 residents; Elites do not work.</p>
+packages/ui/src/SoloWeekReport.svelte:59:       {#if report.immigration}<p>Immigration target: {report.immigration.target}. Useful worker slots: {report.immigration.usefulWorkerSlots}. Renewable Food: {formatMilli(report.immigration.renewableFoodMilli)}. Reason: {report.immigration.reason}.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:60:     </details>
+packages/ui/src/SoloWeekReport.svelte:61:               {#if !letters.some(item => item.id === 'council')}{@render lawsDetails()}{/if}
+packages/ui/src/SoloWeekReport.svelte:62:             {:else if letter.id === 'quartermaster'}
+packages/ui/src/SoloWeekReport.svelte:63:     <section aria-label="Quartermaster item details"><h4>Items this week</h4>
+packages/ui/src/SoloWeekReport.svelte:64:       <table><caption>Materials this week</caption><thead><tr><th scope="col">Plot</th><th scope="col">Material</th><th scope="col">Outcome</th></tr></thead><tbody>{#each report.items.materials as material}<tr><td>{material.tileId}</td><td>{ITEM_CATALOG[material.materialId].name}</td><td>{material.lost?'Lost: stack full (999)':'Kept'}</td></tr>{/each}</tbody></table>
+packages/ui/src/SoloWeekReport.svelte:65:       {#if !report.items.materials.length}<p>No materials found.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:66:       <table><caption>Item found</caption><thead><tr><th scope="col">Item</th><th scope="col">Outcome</th></tr></thead><tbody>{#if report.items.found}<tr><td>{ITEM_CATALOG[report.items.found.defId].name}</td><td>{report.items.found.lost?'Lost: inventory and temporary storage full':report.items.found.stored?'Temporary storage':'Inventory'}</td></tr>{/if}</tbody></table>
+packages/ui/src/SoloWeekReport.svelte:67:       {#if !report.items.found}<p>No item found.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:68:       <table><caption>Expired items</caption><thead><tr><th scope="col">Item</th></tr></thead><tbody>{#each report.items.expired as id}<tr><td>{ITEM_CATALOG[id].name}</td></tr>{/each}</tbody></table>
+packages/ui/src/SoloWeekReport.svelte:69:       {#if !report.items.expired.length}<p>No items expired.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:70:       {#if report.items.crafted?.length}
+packages/ui/src/SoloWeekReport.svelte:71:         <table><caption>Workshop output</caption><thead><tr><th scope="col">Plot</th><th scope="col">Work</th><th scope="col">Output</th><th scope="col">Destination</th></tr></thead><tbody>
+packages/ui/src/SoloWeekReport.svelte:72:           {#each report.items.crafted as output}<tr><td>{output.tileId}</td><td>{craftWork(output)}</td><td>{ITEM_CATALOG[output.output].name}</td><td>{craftDestination(output.place)}</td></tr>{/each}
+packages/ui/src/SoloWeekReport.svelte:73:         </tbody></table>
+packages/ui/src/SoloWeekReport.svelte:74:       {/if}
+packages/ui/src/SoloWeekReport.svelte:75:       {#if report.items.workshopsIdle?.length}
+packages/ui/src/SoloWeekReport.svelte:76:         <table><caption>Idle workshops</caption><thead><tr><th scope="col">Plot</th><th scope="col">Status</th></tr></thead><tbody>
+packages/ui/src/SoloWeekReport.svelte:77:           {#each report.items.workshopsIdle as tileId}<tr><td>{tileId}</td><td>{WORKSHOP_IDLE_COPY}</td></tr>{/each}
+packages/ui/src/SoloWeekReport.svelte:78:         </tbody></table>
+packages/ui/src/SoloWeekReport.svelte:79:       {/if}
+packages/ui/src/SoloWeekReport.svelte:80:       <dl role="group" aria-label="Recovery this week"><div><dt>Hospital operated</dt><dd>{report.items.hospitalOperated?'Yes':'No'}</dd></div><div><dt>Regeneration</dt><dd>+{report.items.regen}</dd></div></dl>
+packages/ui/src/SoloWeekReport.svelte:81:     </section>
+packages/ui/src/SoloWeekReport.svelte:82:     <section>
+packages/ui/src/SoloWeekReport.svelte:83:       <h3>Needs and services</h3>
+packages/ui/src/SoloWeekReport.svelte:84:       <p>Food consumed: {formatMilli(report.foodConsumedMilli)} / {formatMilli(report.foodDemandMilli)} · {formatFulfillment(report.foodConsumedMilli, report.foodDemandMilli)}.</p>
+packages/ui/src/SoloWeekReport.svelte:85:       <p>Food unmet: {formatMilli(report.foodDemandMilli - report.foodConsumedMilli)}.</p>
+packages/ui/src/SoloWeekReport.svelte:86:       <p data-testid="trial-goods">Goods service: {formatMilli(report.goods.servedMilli)} / {formatMilli(report.goods.demandMilli)} · {formatFulfillment(report.goods.servedMilli, report.goods.demandMilli)}. Materials used once: {formatMilli(report.goods.woodUsed)} Wood, {formatMilli(report.goods.ironUsed)} Iron. Revenue: {formatMilli(report.goods.revenueMilli)} Gold.</p>
+packages/ui/src/SoloWeekReport.svelte:87:       {#if report.goodsStock}<p data-testid="goods-stock-flow">Goods stock: opening {formatMilli(report.goodsStock.openingMilli)} · produced {formatMilli(report.goodsStock.producedMilli)} · distributed {formatMilli(report.goodsStock.distributedMilli)} · closing {formatMilli(report.goodsStock.closingMilli)}. Demand {formatMilli(report.goodsStock.demandMilli)}; unmet {formatMilli(report.goodsStock.unmetMilli)}; capacity {formatMilli(report.goodsStock.capacityMilli)}; limited by {report.goodsStock.limitedBy}.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:88:       <p>Goods unmet: {formatMilli(report.goods.demandMilli - report.goods.servedMilli)}.</p>
+packages/ui/src/SoloWeekReport.svelte:89:     </section>
+packages/ui/src/SoloWeekReport.svelte:90:     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users must be able to scroll the table.) -->
+packages/ui/src/SoloWeekReport.svelte:91:     <div class="ledger" role="region" aria-label="Weekly stock ledger scroll area" tabindex="0">
+packages/ui/src/SoloWeekReport.svelte:92:       <table>
+packages/ui/src/SoloWeekReport.svelte:93:         <caption>Weekly stock ledger</caption>
+packages/ui/src/SoloWeekReport.svelte:94:         <thead><tr>{#each ['Stock', 'Before', 'Stock change', 'After'] as column}<th scope="col">{column}</th>{/each}</tr></thead>
+packages/ui/src/SoloWeekReport.svelte:95:         <tbody>
+packages/ui/src/SoloWeekReport.svelte:96:           {#each WEEKLY_RESOURCE_KEYS as key}<tr><th scope="row">{key}</th><td>{formatMilli(report.before[key])}</td><td>{formatMilli(report.after[key] - report.before[key])}</td><td>{formatMilli(report.after[key])}</td></tr>{/each}
+packages/ui/src/SoloWeekReport.svelte:97:         </tbody>
+packages/ui/src/SoloWeekReport.svelte:98:       </table>
+packages/ui/src/SoloWeekReport.svelte:99:     </div>
+packages/ui/src/SoloWeekReport.svelte:100:     <details>
+packages/ui/src/SoloWeekReport.svelte:101:       <summary>Building activity</summary>
+packages/ui/src/SoloWeekReport.svelte:102:       {#if report.activities.length}<ul>{#each report.activities as activity}<li>{activity}</li>{/each}</ul>
+packages/ui/src/SoloWeekReport.svelte:103:       {:else}<p>No building activity recorded.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:104:     </details>
+packages/ui/src/SoloWeekReport.svelte:105:     {#if report.outside}<section aria-label="Outside report"><h3>Outside</h3>
+packages/ui/src/SoloWeekReport.svelte:106:       {#each outsideReportLines(report) as line}<p>{line}</p>{/each}
+packages/ui/src/SoloWeekReport.svelte:107:       <dl>{#each Object.entries(report.outside.producedMilli) as [good,amount]}<div><dt>{good} produced</dt><dd data-outside-produced={good}>{formatMilli(amount)}</dd></div>{/each}
+packages/ui/src/SoloWeekReport.svelte:108:       {#each Object.entries(report.outside.stocksBefore) as [good,amount]}<div><dt>{good} stock before / after</dt><dd data-outside-stock={good}>{formatMilli(amount)} / {formatMilli(report.outside.stocksAfter[good as keyof typeof report.outside.stocksAfter])}</dd></div>{/each}</dl>
+packages/ui/src/SoloWeekReport.svelte:109:     </section>{/if}
+packages/ui/src/SoloWeekReport.svelte:110:             {:else if letter.id === 'census'}
+packages/ui/src/SoloWeekReport.svelte:111:     <section>
+packages/ui/src/SoloWeekReport.svelte:112:       <h3>Population and happiness</h3>
+packages/ui/src/SoloWeekReport.svelte:113:       {#if report.immigration}<p data-testid="trial-immigration">Population: {report.immigration.populationBefore} → {report.immigration.populationAfter} · {report.immigration.arrivals} arrivals · Available next week.</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:114:       <p>Happiness: {report.happinessBefore} → {report.happinessAfter}.</p>
+packages/ui/src/SoloWeekReport.svelte:115:     </section>
+packages/ui/src/SoloWeekReport.svelte:116:     {#if report.society}<SocietyReport {report} />{/if}
+packages/ui/src/SoloWeekReport.svelte:117:             {:else if letter.id === 'captain'}
+packages/ui/src/SoloWeekReport.svelte:118:     {#if report.order}<section aria-label="Order" data-order-soldiers={report.order.soldiers} data-order-garrison-security={report.order.garrisonSecurity}><h3>Order</h3>
+packages/ui/src/SoloWeekReport.svelte:119:       <p>{garrisonReportLine(report)}</p>
+packages/ui/src/SoloWeekReport.svelte:120:       {#each orderReportLines(report) as line,i}<p data-order-value={i<3?['security','crime','authority'][i]:undefined}>{line}</p>{/each}
+packages/ui/src/SoloWeekReport.svelte:121:       <details><summary>Order calculation</summary><dl>
+packages/ui/src/SoloWeekReport.svelte:122:       {#each ORDER_GOODS as good}{#if report.order.theftMilli[good]}<div><dt>{good} stolen</dt><dd data-order-theft={good}>{formatMilli(report.order.theftMilli[good]!)}</dd></div>{/if}{/each}
+packages/ui/src/SoloWeekReport.svelte:123:       {#each ['taxModifierBps','taxDeltaMilli','arrivalsBudgetBefore','arrivalsBudgetAfter','tensionAdded','satisfactionLost'] as key}<div><dt>{key}</dt><dd data-order-detail={key}>{report.order[key as 'taxModifierBps']}</dd></div>{/each}
+packages/ui/src/SoloWeekReport.svelte:124:       </dl></details></section>{/if}
+packages/ui/src/SoloWeekReport.svelte:125:     {#if report.crimeEvent}<section aria-label="Crime" data-crime-standing-before={report.crimeEvent.standingBefore} data-crime-standing-after={report.crimeEvent.standingAfter} data-crime-chance-percent={report.crimeEvent.chancePercent} data-crime-lord-health-loss={report.crimeEvent.lordHealthLoss} data-crime-kind={report.crimeEvent.event?.kind ?? ''} data-crime-severity={report.crimeEvent.event?.severity ?? ''} data-crime-target={report.crimeEvent.event?.target ?? ''} data-crime-loss-milli={report.crimeEvent.event?.lossMilli ?? ''} data-crime-soldiers-killed={report.crimeEvent.event?.soldiersKilled ?? ''} data-crime-outcome={report.crimeEvent.event?.outcome ?? ''} data-crime-standing-loss={report.crimeEvent.event?.standingLoss ?? ''} data-crime-authority-loss={report.crimeEvent.event?.authorityLoss ?? ''}><h3>Crime</h3><p>{crimeReportLine(report)}</p></section>{/if}
+packages/ui/src/SoloWeekReport.svelte:126:             {:else if letter.id === 'council'}
+packages/ui/src/SoloWeekReport.svelte:127:               {@render lawsDetails()}
+packages/ui/src/SoloWeekReport.svelte:128:             {:else if letter.id === 'streets'}
+packages/ui/src/SoloWeekReport.svelte:129:     {#if report.crisis}<section aria-label="Crisis" data-crisis-stage-before={report.crisis.stageBefore} data-crisis-stage-after={report.crisis.stageAfter} data-crisis-hungry={report.crisis.hungry} data-crisis-hunger-streak={report.crisis.hungerStreak} data-crisis-calm-streak={report.crisis.calmStreak} data-crisis-weeks-in-stage={report.crisis.weeksInStage} data-crisis-card-opened={report.crisis.cardOpened ?? ''} data-crisis-tension-before={report.crisis.tensionBefore} data-crisis-tension-after={report.crisis.tensionAfter}>
+packages/ui/src/SoloWeekReport.svelte:130:       <h3>Crisis</h3>{#each crisisReportLines(report) as line}<p>{line}</p>{/each}
+packages/ui/src/SoloWeekReport.svelte:131:       {#if report.crisis.promise}<p data-crisis-promise data-crisis-stage={report.crisis.promise.stage} data-crisis-result={report.crisis.promise.result} data-crisis-tension={report.crisis.promise.tensionDelta} data-crisis-authority={report.crisis.promise.authorityDelta}>Promise: {report.crisis.promise.result}</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:132:       {#if report.crisis.lastChoice}<p data-crisis-choice data-crisis-stage={report.crisis.lastChoice.stage} data-crisis-option={report.crisis.lastChoice.option} data-crisis-gold={report.crisis.lastChoice.goldMilli}>Answer: {report.crisis.lastChoice.option}</p>{/if}
+packages/ui/src/SoloWeekReport.svelte:133:     </section>{/if}
+packages/ui/src/SoloWeekReport.svelte:134:             {/if}
+packages/ui/src/SoloWeekReport.svelte:135:           {/snippet}
+packages/ui/src/SoloWeekReport.svelte:136:         </ReportLetter>
+packages/ui/src/SoloWeekReport.svelte:137:       {/each}
+packages/ui/src/SoloWeekReport.svelte:138:     </div>
+packages/ui/src/SoloWeekReport.svelte:139:     {#if householdRows.length}
+packages/ui/src/SoloWeekReport.svelte:140:       <section aria-label="Household activity">
+packages/ui/src/SoloWeekReport.svelte:141:         <h3>Household activity</h3>
+packages/ui/src/SoloWeekReport.svelte:142:         <ul>
+packages/ui/src/SoloWeekReport.svelte:143:           {#each householdRows as row}
+packages/ui/src/SoloWeekReport.svelte:144:             <li data-household-kind={row.kind}><span>{row.label}</span> · <strong>{row.value}</strong></li>
+packages/ui/src/SoloWeekReport.svelte:145:           {/each}
+packages/ui/src/SoloWeekReport.svelte:146:         </ul>
+packages/ui/src/SoloWeekReport.svelte:147:       </section>
+packages/ui/src/SoloWeekReport.svelte:148:     {/if}
+packages/ui/src/SoloWeekReport.svelte:149:     {#if npcRows.length}
+packages/ui/src/SoloWeekReport.svelte:150:       <section class="ledger-parchment npc-life-notes" aria-labelledby="npc-life-report-title">
+packages/ui/src/SoloWeekReport.svelte:151:         <h3 id="npc-life-report-title">NPC life</h3>
+packages/ui/src/SoloWeekReport.svelte:152:         <ul>
+packages/ui/src/SoloWeekReport.svelte:153:           {#each npcRows as row}
+packages/ui/src/SoloWeekReport.svelte:154:             <li data-npc-life-kind={row.kind} data-npc-id={row.npcId}><span>{row.label}</span> · <strong>{row.name}</strong></li>
+packages/ui/src/SoloWeekReport.svelte:155:           {/each}
+packages/ui/src/SoloWeekReport.svelte:156:         </ul>
+packages/ui/src/SoloWeekReport.svelte:157:       </section>
+packages/ui/src/SoloWeekReport.svelte:158:     {/if}
+packages/ui/src/SoloWeekReport.svelte:159:     {#if report.interactions}
+packages/ui/src/SoloWeekReport.svelte:160:       {@const interactions = interactionReportGroups(report, npcs)}
+packages/ui/src/SoloWeekReport.svelte:161:       {#if interactions.length}<section aria-label="With your household"><h3>With your household</h3>
+packages/ui/src/SoloWeekReport.svelte:162:         {#each interactions as group}<div data-npc-id={group.npcId}><h4>{group.name}</h4><ul>{#each group.lines as line}<li>{line}</li>{/each}</ul></div>{/each}
+packages/ui/src/SoloWeekReport.svelte:163:       </section>{/if}
+packages/ui/src/SoloWeekReport.svelte:164:     {/if}
+packages/ui/src/SoloWeekReport.svelte:165:     <p aria-hidden="true" class="signature">Your steward</p>
+packages/ui/src/SoloWeekReport.svelte:166:   {:else}
+packages/ui/src/SoloWeekReport.svelte:167:     <p>No resolved week yet</p>
+packages/ui/src/SoloWeekReport.svelte:168:   {/if}
+packages/ui/src/SoloWeekReport.svelte:169:   <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) onnextweek(); }}>Plan next week</button>
+packages/ui/src/SoloWeekReport.svelte:170: </section>
+packages/ui/src/SoloWeekReport.svelte:171: 
+packages/ui/src/SoloWeekReport.svelte:172: <style>
+packages/ui/src/SoloWeekReport.svelte:173:   section { min-width: 0; overflow-wrap: anywhere; }
+packages/ui/src/SoloWeekReport.svelte:174:   .card { margin-bottom: 16px; }
+packages/ui/src/SoloWeekReport.svelte:175:   h2 { font-size: 1.2rem; margin-bottom: 12px; } h3 { font-size: 1.1rem; margin-top: 16px; }
+packages/ui/src/SoloWeekReport.svelte:176:   p { margin: 8px 0; line-height: 1.4; }
+packages/ui/src/SoloWeekReport.svelte:177:   .ledger { overflow-x: auto; padding: 8px; }
+packages/ui/src/SoloWeekReport.svelte:178:   table { width: 100%; border-collapse: collapse; }
+packages/ui/src/SoloWeekReport.svelte:179:   caption { text-align: left; font-weight: bold; margin-bottom: 12px; }
+packages/ui/src/SoloWeekReport.svelte:180:   th, td { padding: 8px; text-align: right; border-bottom: 1px solid var(--border-color); min-width: 6rem; max-width: 10rem; }
+packages/ui/src/SoloWeekReport.svelte:181:   section[aria-label='Steward item details'] table,
+packages/ui/src/SoloWeekReport.svelte:182:   section[aria-label='Quartermaster item details'] table { table-layout: fixed; }
+packages/ui/src/SoloWeekReport.svelte:183:   section[aria-label='Steward item details'] :is(th, td),
+packages/ui/src/SoloWeekReport.svelte:184:   section[aria-label='Quartermaster item details'] :is(th, td) { min-width: 0; max-width: none; overflow-wrap: anywhere; }
+packages/ui/src/SoloWeekReport.svelte:185:   th:first-child { text-align: left; }
+packages/ui/src/SoloWeekReport.svelte:186:   details { margin: 8px 0; } .weekly-report summary { cursor: pointer; min-width: 44px; min-height: 44px; padding-block: 10px; }
+packages/ui/src/SoloWeekReport.svelte:187:   ul { padding-left: 1.5rem; }
+packages/ui/src/SoloWeekReport.svelte:188:   button { font: inherit; padding: 10px; min-height: 44px; min-width: 44px; max-width: 100%; white-space: normal; border-radius: 6px; border: 1px solid var(--accent-green); background: var(--accent-green); color: #000; cursor: pointer; }
+packages/ui/src/SoloWeekReport.svelte:189:   button[aria-disabled='true'] { cursor: default; }
+packages/ui/src/SoloWeekReport.svelte:190:   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; scroll-margin-block: 8px; }
+packages/ui/src/SoloWeekReport.svelte:191:   .report-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; align-items: start; }
+packages/ui/src/SoloWeekReport.svelte:192:   .report-stamps { display: flex; flex-wrap: wrap; gap: 8px; font-variant-numeric: tabular-nums; }
+packages/ui/src/SoloWeekReport.svelte:193:   .report-stamps span { border: calc(2 * var(--px)) solid var(--brass-edge); padding: 8px; }
+packages/ui/src/SoloWeekReport.svelte:194:   .letters-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 16px; margin-block: 16px; }
+packages/ui/src/SoloWeekReport.svelte:195:   .crafting-report .letters-grid { grid-template-columns: minmax(0, 1fr); }
+packages/ui/src/SoloWeekReport.svelte:196:   .npc-life-notes { margin-block: 16px; padding: 12px; }
+packages/ui/src/SoloWeekReport.svelte:197:   .npc-life-notes h3 { margin-top: 0; }
+packages/ui/src/SoloWeekReport.svelte:198:   .npc-life-notes li { overflow-wrap: anywhere; }
+packages/ui/src/SoloWeekReport.svelte:199:   .signature { text-align: right; }
+packages/ui/src/SoloWeekReport.svelte:200:   @media (max-width: 750px) { .letters-grid { grid-template-columns: minmax(0, 1fr); } .report-heading { display: block; } }
+packages/ui/src/SoloWeekReport.svelte:201: </style>
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:32:10.894Z
+
+Phase completed: step0-report-source
+UTC end: 2026-12-11T09:32:10.895Z

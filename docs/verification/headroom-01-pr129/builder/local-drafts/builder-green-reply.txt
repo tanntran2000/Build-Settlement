@@ -1,0 +1,34 @@
+**HOLD at `run:green-first-download`: 8 passed, 1 failed.** I stopped without a retry, further test phases, commit or push.
+
+**Model: gpt-6.1-sol · reasoning effort: xhigh.**
+
+H005 found the expected **“Could not load this panel.”** alert, then failed at [first-download.spec.ts:128](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/first-download.spec.ts:128):
+
+```text
+expect(reportRequests).toBe(1);
+Expected: 1
+Received: 2
+```
+
+The cause of the second request is not established. H005’s later next-week, save, log-once and second-End-Week assertions were not reached.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green-start-status` | 0 | 0 | Only accepted RED file modified at entry |
+| `run:green-write-*` — 47 bounded write phases | 0 each | 0 each | Approved product and locator edits applied |
+| `run:green-prebuild-diff` | 0 | 0 | Diff captured |
+| `run:green-build` | 0 | 0 | Passed, 36.382 s |
+| `run:green-first-download` | 1 | 1 | **HOLD: 8 passed / 1 failed**, 35.2 s reported |
+| Remaining targeted suites, typecheck and unit suite | — | — | Not run |
+| Commit, quiet, gates, smoke and push | — | — | Not run |
+
+H001’s **under-200,000 B gzip** check passed, as did the chunk checks and all four held-load focus cases. The exact gzip annotation was not printed by the prescribed line reporter and was not captured before the HOLD; I have not substituted the historical Step 0 measurement.
+
+All 11 edited paths remain within scope. The three locator files and new `report-labels.ts` match their approved Step 0 after-image hashes. The accepted RED file is unchanged. Actual CR/LF counts and absence of BOM were checked before testing.
+
+- **Unit total:** not run.
+- **Smoke total:** not run.
+- **Pushed remote head:** none.
+- **HEAD:** `ca6afd9410df451b68a6904d62a14ff9e5c6b85d`; implementation remains uncommitted on `feat/headroom-01-report-on-demand`.
+
+Evidence: [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/GREEN-REPORT.md), [green-first-download.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/green-first-download.txt), [HOLD.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/HOLD.txt).

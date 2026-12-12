@@ -1,0 +1,84 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green-first-download
+UTC start: 2026-12-11T15:03:03.647Z
+
+UTC start: 2026-12-11T15:03:03.650Z
+Command: npx playwright test tests/e2e/first-download.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 9 tests using 1 worker
+
+
+[1/9] [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 200,000 B gzip
+[2/9] [chromium] › tests\e2e\first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens
+[3/9] [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file
+[4/9] [chromium] › tests\e2e\first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working
+[5/9] [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable
+  1) [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 2
+
+      126 |   await expect(reports).toBeVisible();
+      127 |   await expect(reports.getByRole('alert')).toHaveText(failed);
+    > 128 |   expect(reportRequests).toBe(1);
+          |                          ^
+      129 |   await expect(page.locator('#life-reports-heading')).toBeFocused();
+      130 |   const nextWeek = reports.getByRole('button', { name: 'Plan next week', exact: true });
+      131 |   await expect(nextWeek).toHaveAttribute('aria-disabled', 'false');
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:128:26
+
+    Error Context: test-results\first-download-a-report-fi-0abfd--saving-and-End-Week-usable-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-report-fi-0abfd--saving-and-End-Week-usable-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-report-fi-0abfd--saving-and-End-Week-usable-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[6/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load focuses its heading after loading at 1280px
+[7/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps the next-week control focused at 1280px
+[8/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after success at 1280px
+[9/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after failure at 1280px
+  1 failed
+    [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable 
+  8 passed (35.2s)
+
+STDERR:
+[WebServer] (node:14660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:9244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14096) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-11T15:03:42.459Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx playwright test tests/e2e/first-download.spec.ts --reporter=line
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-11T15:03:42.467Z

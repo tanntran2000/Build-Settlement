@@ -1,0 +1,132 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green2-home-robbery
+UTC start: 2026-12-11T15:20:06.849Z
+
+UTC start: 2026-12-11T15:20:06.852Z
+Command: npx playwright test tests/e2e/home-robbery.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 8 tests using 1 worker
+
+
+[1/8] [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280
+  1) [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('#life-reports-heading')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('#life-reports-heading') with timeout 5000ms
+      - waiting for locator('#life-reports-heading')
+        14 × locator resolved to <h2 tabindex="-1" class="svelte-w9sbey" id="life-reports-heading">Report</h2>
+           - unexpected value "inactive"
+
+
+      61 |     await expect(row(page)).toHaveText('Paid · −' + ransom + ' Money · ' + excess + ' Money at risk');
+      62 |     await expect(page.getByTestId('purse-money')).toHaveText('Money ' + rest);
+    > 63 |     await expect(page.locator('#life-reports-heading')).toBeFocused();
+         |                                                         ^
+      64 |
+      65 |     const low = makeLife(40);
+      66 |     low.city.society!.difficulty = difficulty;
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\home-robbery.spec.ts:63:57
+
+    Error Context: test-results\home-robbery-renders-and-a-49d97-normal-home-robbery-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\home-robbery-renders-and-a-49d97-normal-home-robbery-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\home-robbery-renders-and-a-49d97-normal-home-robbery-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[2/8] [chromium] › tests\e2e\home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1280
+[3/8] [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600
+  2) [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  locator('#life-reports-heading')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" locator('#life-reports-heading') with timeout 5000ms
+      - waiting for locator('#life-reports-heading')
+        14 × locator resolved to <h2 tabindex="-1" class="svelte-w9sbey" id="life-reports-heading">Report</h2>
+           - unexpected value "inactive"
+
+
+      61 |     await expect(row(page)).toHaveText('Paid · −' + ransom + ' Money · ' + excess + ' Money at risk');
+      62 |     await expect(page.getByTestId('purse-money')).toHaveText('Money ' + rest);
+    > 63 |     await expect(page.locator('#life-reports-heading')).toBeFocused();
+         |                                                         ^
+      64 |
+      65 |     const low = makeLife(40);
+      66 |     low.city.society!.difficulty = difficulty;
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\home-robbery.spec.ts:63:57
+
+    Error Context: test-results\home-robbery-renders-and-a-72205-e-easy-home-robbery-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\home-robbery-renders-and-a-72205-e-easy-home-robbery-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\home-robbery-renders-and-a-72205-e-easy-home-robbery-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[4/8] [chromium] › tests\e2e\home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1600
+[5/8] [chromium] › tests\e2e\home-robbery.spec.ts:137:1 › rejects a robbery card one milli above Money and preserves the session and local checkpoint
+[6/8] [chromium] › tests\e2e\home-robbery.spec.ts:160:1 › shows the exact card exposure and option losses after a permitted donation
+[7/8] [chromium] › tests\e2e\home-robbery.spec.ts:181:1 › blocks a 5 Money Market purchase only while the same balance includes a 4 Money hold
+[8/8] [chromium] › tests\e2e\home-robbery.spec.ts:220:1 › shows crisis first and resumes between the two answers from IndexedDB and JSON
+  2 failed
+    [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280 
+    [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600 
+  6 passed (1.1m)
+
+STDERR:
+[WebServer] (node:21616) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:24604) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:13748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-11T15:21:15.219Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx playwright test tests/e2e/home-robbery.spec.ts --reporter=line
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-11T15:21:15.229Z

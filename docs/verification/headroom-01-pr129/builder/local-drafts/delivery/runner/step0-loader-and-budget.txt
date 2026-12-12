@@ -1,0 +1,172 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-loader-and-budget
+UTC start: 2026-12-11T09:31:15.431Z
+
+UTC start: 2026-12-11T09:31:15.433Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readPath in @('tests/e2e/first-download.spec.ts','packages/ui/src/lazy-panel.ts','packages/ui/src/LazyPanel.svelte')) { if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=0;$rowIndex -lt $readLines.Length;$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+tests/e2e/first-download.spec.ts:1: import { readdir, readFile } from 'node:fs/promises';
+tests/e2e/first-download.spec.ts:2: import { gzipSync } from 'node:zlib';
+tests/e2e/first-download.spec.ts:3: import { expect, test, type Page } from '@playwright/test';
+tests/e2e/first-download.spec.ts:4: import { go, importLife, keyActivate, makeLifeWithNpcs } from './character-life-navigation.helpers.ts';
+tests/e2e/first-download.spec.ts:5: 
+tests/e2e/first-download.spec.ts:6: // R-033: the 200 KB budget counts the first download (owner: "Lần tải đầu").
+tests/e2e/first-download.spec.ts:7: const BUDGET = 200_250;
+tests/e2e/first-download.spec.ts:8: const failed = 'Could not load this panel.';
+tests/e2e/first-download.spec.ts:9: // The seven panels that load when opened (WP D2 after Corrections 1–3, plus C2.4 AcquisitionPanel).
+tests/e2e/first-download.spec.ts:10: const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker', 'AcquisitionPanel'];
+tests/e2e/first-download.spec.ts:11: // Screens a failed load would trap the player on: they stay in the first download (Correction 3).
+tests/e2e/first-download.spec.ts:12: const EAGER = ['SoloWeekReport', 'CharacterCreation', 'CityFallen'];
+tests/e2e/first-download.spec.ts:13: const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+[.]js$`);
+tests/e2e/first-download.spec.ts:14: 
+tests/e2e/first-download.spec.ts:15: async function firstDownload() {
+tests/e2e/first-download.spec.ts:16:   const html = await readFile('packages/ui/dist/index.html', 'utf8');
+tests/e2e/first-download.spec.ts:17:   const tags = html.match(/<(script|link)\b[^>]*>/g) ?? [];
+tests/e2e/first-download.spec.ts:18:   const files = tags.flatMap(tag => {
+tests/e2e/first-download.spec.ts:19:     const url = /\s(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/.exec(tag)?.[1];
+tests/e2e/first-download.spec.ts:20:     if (!url) return [];
+tests/e2e/first-download.spec.ts:21:     if (tag.startsWith('<script')) return /\stype="module"/.test(tag) ? [url] : [];
+tests/e2e/first-download.spec.ts:22:     return /\srel="(?:modulepreload|stylesheet)"/.test(tag) ? [url] : [];
+tests/e2e/first-download.spec.ts:23:   });
+tests/e2e/first-download.spec.ts:24:   let gzip = 0;
+tests/e2e/first-download.spec.ts:25:   for (const file of files) gzip += gzipSync(await readFile(`packages/ui/dist/${file}`)).length;
+tests/e2e/first-download.spec.ts:26:   return { files: files.sort(), gzip };
+tests/e2e/first-download.spec.ts:27: }
+tests/e2e/first-download.spec.ts:28: 
+tests/e2e/first-download.spec.ts:29: function watchAssets(page: Page) {
+tests/e2e/first-download.spec.ts:30:   const requested = new Set<string>();
+tests/e2e/first-download.spec.ts:31:   page.on('request', request => {
+tests/e2e/first-download.spec.ts:32:     const path = new URL(request.url()).pathname.slice(1);
+tests/e2e/first-download.spec.ts:33:     if (/^assets\/[^/]+\.(?:js|css)$/.test(path)) requested.add(path);
+tests/e2e/first-download.spec.ts:34:   });
+tests/e2e/first-download.spec.ts:35:   return requested;
+tests/e2e/first-download.spec.ts:36: }
+tests/e2e/first-download.spec.ts:37: 
+tests/e2e/first-download.spec.ts:38: const loaded = (requested: Set<string>, component: string) => [...requested].some(path => chunk(component).test(path));
+tests/e2e/first-download.spec.ts:39: 
+tests/e2e/first-download.spec.ts:40: async function startGame(page: Page) {
+tests/e2e/first-download.spec.ts:41:   const requested = watchAssets(page);
+tests/e2e/first-download.spec.ts:42:   await page.goto('/');
+tests/e2e/first-download.spec.ts:43:   await importLife(page, makeLifeWithNpcs());
+tests/e2e/first-download.spec.ts:44:   await page.waitForLoadState('networkidle');
+tests/e2e/first-download.spec.ts:45:   return requested;
+tests/e2e/first-download.spec.ts:46: }
+tests/e2e/first-download.spec.ts:47: 
+tests/e2e/first-download.spec.ts:48: test('the first download is under 200,250 B gzip', async () => {
+tests/e2e/first-download.spec.ts:49:   const { files, gzip } = await firstDownload();
+tests/e2e/first-download.spec.ts:50:   test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
+tests/e2e/first-download.spec.ts:51:   expect(files.length).toBeGreaterThan(0);
+tests/e2e/first-download.spec.ts:52:   const assets = (await readdir('packages/ui/dist/assets')).map(name => `assets/${name}`);
+tests/e2e/first-download.spec.ts:53:   for (const component of PANELS) {
+tests/e2e/first-download.spec.ts:54:     expect(assets.some(path => chunk(component).test(path)), `${component} has its own file`).toBe(true);
+tests/e2e/first-download.spec.ts:55:     expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
+tests/e2e/first-download.spec.ts:56:   }
+tests/e2e/first-download.spec.ts:57:   for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+tests/e2e/first-download.spec.ts:58:   expect(gzip).toBeLessThan(BUDGET);
+tests/e2e/first-download.spec.ts:59: });
+tests/e2e/first-download.spec.ts:60: 
+tests/e2e/first-download.spec.ts:61: test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+tests/e2e/first-download.spec.ts:62:   const requested = await startGame(page);
+tests/e2e/first-download.spec.ts:63:   expect([...requested].sort()).toEqual((await firstDownload()).files);
+tests/e2e/first-download.spec.ts:64:   for (const component of PANELS) expect(loaded(requested, component), `${component} requested at start-up`).toBe(false);
+tests/e2e/first-download.spec.ts:65: });
+tests/e2e/first-download.spec.ts:66: 
+tests/e2e/first-download.spec.ts:67: test('opening a panel loads its own file', async ({ page }) => {
+tests/e2e/first-download.spec.ts:68:   const requested = await startGame(page);
+tests/e2e/first-download.spec.ts:69:   await go(page, 'city');
+tests/e2e/first-download.spec.ts:70:   expect(loaded(requested, 'MansionPanel')).toBe(false);
+tests/e2e/first-download.spec.ts:71:   await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+tests/e2e/first-download.spec.ts:72:   await expect(page.getByRole('region', { name: 'Mansion rooms' })).toBeVisible();
+tests/e2e/first-download.spec.ts:73:   expect(loaded(requested, 'MansionPanel')).toBe(true);
+tests/e2e/first-download.spec.ts:74:   await go(page, 'session');
+tests/e2e/first-download.spec.ts:75:   await page.getByRole('button', { name: 'Options', exact: true }).click();
+tests/e2e/first-download.spec.ts:76:   await expect(page.getByRole('region', { name: 'Error log', exact: true })).toBeVisible();
+tests/e2e/first-download.spec.ts:77:   await expect(page.getByText(failed)).toHaveCount(0);
+tests/e2e/first-download.spec.ts:78: });
+tests/e2e/first-download.spec.ts:79: 
+tests/e2e/first-download.spec.ts:80: test('a panel that fails to load shows a message, logs once and the game keeps working', async ({ page }) => {
+tests/e2e/first-download.spec.ts:81:   await page.route('**/assets/MansionPanel-*.js', route => route.abort());
+tests/e2e/first-download.spec.ts:82:   await startGame(page);
+tests/e2e/first-download.spec.ts:83:   await go(page, 'city');
+tests/e2e/first-download.spec.ts:84:   await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+tests/e2e/first-download.spec.ts:85:   await expect(page.getByText(failed)).toBeVisible();
+tests/e2e/first-download.spec.ts:86:   await go(page, 'session');
+tests/e2e/first-download.spec.ts:87:   await page.getByRole('button', { name: 'Options', exact: true }).click();
+tests/e2e/first-download.spec.ts:88:   const log = page.getByRole('region', { name: 'Error log', exact: true });
+tests/e2e/first-download.spec.ts:89:   const entry = log.getByRole('listitem').filter({ hasText: 'PANEL_LOAD_FAILED' });
+tests/e2e/first-download.spec.ts:90:   await expect(entry).toHaveCount(1);
+tests/e2e/first-download.spec.ts:91:   await expect(entry).toContainText(/Occurrences: 1 ·/);
+tests/e2e/first-download.spec.ts:92:   await go(page, 'reports');
+tests/e2e/first-download.spec.ts:93:   await page.getByTestId('life-end-week').click();
+tests/e2e/first-download.spec.ts:94:   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+tests/e2e/first-download.spec.ts:95:   await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+tests/e2e/first-download.spec.ts:96:   await expect(page.getByTestId('life-end-week')).toHaveText('End Week');
+tests/e2e/first-download.spec.ts:97: });
+packages/ui/src/lazy-panel.ts:1: import type { Component } from 'svelte';
+packages/ui/src/lazy-panel.ts:2: import { errorLog } from './error-log.js';
+packages/ui/src/lazy-panel.ts:3: 
+packages/ui/src/lazy-panel.ts:4: export type PanelLoader = {
+packages/ui/src/lazy-panel.ts:5:   readonly name: string;
+packages/ui/src/lazy-panel.ts:6:   load(): Promise<Component<any>>;
+packages/ui/src/lazy-panel.ts:7:   current(): Component<any> | undefined;
+packages/ui/src/lazy-panel.ts:8: };
+packages/ui/src/lazy-panel.ts:9: 
+packages/ui/src/lazy-panel.ts:10: export function lazyPanel(name: string, load: () => Promise<{ default: Component<any> }>): PanelLoader {
+packages/ui/src/lazy-panel.ts:11:   let component: Component<any> | undefined;
+packages/ui/src/lazy-panel.ts:12:   let pending: Promise<Component<any>> | undefined;
+packages/ui/src/lazy-panel.ts:13:   return {
+packages/ui/src/lazy-panel.ts:14:     name,
+packages/ui/src/lazy-panel.ts:15:     current: () => component,
+packages/ui/src/lazy-panel.ts:16:     load() {
+packages/ui/src/lazy-panel.ts:17:       if (component) return Promise.resolve(component);
+packages/ui/src/lazy-panel.ts:18:       if (!pending) {
+packages/ui/src/lazy-panel.ts:19:         pending = load().then(module => {
+packages/ui/src/lazy-panel.ts:20:           component = module.default;
+packages/ui/src/lazy-panel.ts:21:           return component;
+packages/ui/src/lazy-panel.ts:22:         }).catch(error => {
+packages/ui/src/lazy-panel.ts:23:           pending = undefined;
+packages/ui/src/lazy-panel.ts:24:           errorLog.record('RUNTIME', 'PANEL_LOAD_FAILED');
+packages/ui/src/lazy-panel.ts:25:           throw error;
+packages/ui/src/lazy-panel.ts:26:         });
+packages/ui/src/lazy-panel.ts:27:       }
+packages/ui/src/lazy-panel.ts:28:       return pending;
+packages/ui/src/lazy-panel.ts:29:     },
+packages/ui/src/lazy-panel.ts:30:   };
+packages/ui/src/lazy-panel.ts:31: }
+packages/ui/src/lazy-panel.ts:32: 
+packages/ui/src/lazy-panel.ts:33: export const MansionPanel = lazyPanel('MansionPanel', () => import('./MansionPanel.svelte'));
+packages/ui/src/lazy-panel.ts:34: export const MarketPanel = lazyPanel('MarketPanel', () => import('./MarketPanel.svelte'));
+packages/ui/src/lazy-panel.ts:35: export const WorkshopPanel = lazyPanel('WorkshopPanel', () => import('./WorkshopPanel.svelte'));
+packages/ui/src/lazy-panel.ts:36: export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'));
+packages/ui/src/lazy-panel.ts:37: export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
+packages/ui/src/lazy-panel.ts:38: export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
+packages/ui/src/lazy-panel.ts:39: export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./AcquisitionPanel.svelte'));
+packages/ui/src/LazyPanel.svelte:1: <script lang="ts">
+packages/ui/src/LazyPanel.svelte:2:   import type { PanelLoader } from './lazy-panel.js';
+packages/ui/src/LazyPanel.svelte:3:   export let panel: PanelLoader;
+packages/ui/src/LazyPanel.svelte:4:   $: component = panel.current();
+packages/ui/src/LazyPanel.svelte:5: </script>
+packages/ui/src/LazyPanel.svelte:6: 
+packages/ui/src/LazyPanel.svelte:7: {#if component}
+packages/ui/src/LazyPanel.svelte:8:   <svelte:component this={component} {...$$restProps} />
+packages/ui/src/LazyPanel.svelte:9: {:else}
+packages/ui/src/LazyPanel.svelte:10:   {#await panel.load()}
+packages/ui/src/LazyPanel.svelte:11:     <p role="status">Loading…</p>
+packages/ui/src/LazyPanel.svelte:12:   {:then loaded}
+packages/ui/src/LazyPanel.svelte:13:     <svelte:component this={loaded} {...$$restProps} />
+packages/ui/src/LazyPanel.svelte:14:   {:catch}
+packages/ui/src/LazyPanel.svelte:15:     <p role="alert">Could not load this panel.</p>
+packages/ui/src/LazyPanel.svelte:16:   {/await}
+packages/ui/src/LazyPanel.svelte:17: {/if}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:31:15.853Z
+
+Phase completed: step0-loader-and-budget
+UTC end: 2026-12-11T09:31:15.853Z

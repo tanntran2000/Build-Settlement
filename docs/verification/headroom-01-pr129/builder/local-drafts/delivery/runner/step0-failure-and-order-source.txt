@@ -1,0 +1,298 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-failure-and-order-source
+UTC start: 2026-12-11T09:52:15.154Z
+
+UTC start: 2026-12-11T09:52:15.156Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readSpec in @(@{path='packages/ui/src/ErrorLog.svelte';first=1;last=150},@{path='packages/ui/src/OptionsDialog.svelte';first=1;last=100},@{path='packages/ui/src/__tests__/lazy-panel.test.ts';first=1;last=100},@{path='packages/ui/src/__tests__/r032-report-order-forecast.test.ts';first=1;last=100},@{path='packages/ui/src/SocietyReport.svelte';first=1;last=30},@{path='packages/ui/src/ReportLetter.svelte';first=1;last=45},@{path='packages/ui/src/main.ts';first=1;last=25},@{path='packages/ui/src/CharacterLifeApp.svelte';first=1;last=20})) { $readPath=$readSpec.path; if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=$readSpec.first-1;$rowIndex -lt [Math]::Min($readSpec.last,$readLines.Length);$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+packages/ui/src/ErrorLog.svelte:1: <script lang="ts">
+packages/ui/src/ErrorLog.svelte:2:   import { errorLog } from './error-log.js';
+packages/ui/src/ErrorLog.svelte:3: </script>
+packages/ui/src/ErrorLog.svelte:4: 
+packages/ui/src/ErrorLog.svelte:5: <section class="card error-log" lang="en" aria-label="Error log">
+packages/ui/src/ErrorLog.svelte:6:   <h2>Error log</h2>
+packages/ui/src/ErrorLog.svelte:7:   <p>Up to five recent groups, oldest to newest. Stored in this browser when available. Nothing is sent automatically.</p>
+packages/ui/src/ErrorLog.svelte:8:   {#if $errorLog.persistence === 'ram-only'}
+packages/ui/src/ErrorLog.svelte:9:     <p role="alert">Not saved — this tab only. Download before closing.</p>
+packages/ui/src/ErrorLog.svelte:10:   {:else if $errorLog.persistence === 'pending'}
+packages/ui/src/ErrorLog.svelte:11:     <p role="status">Saving recent errors…</p>
+packages/ui/src/ErrorLog.svelte:12:   {:else if $errorLog.persistence === 'saved'}
+packages/ui/src/ErrorLog.svelte:13:     <p>Saved locally in this browser.</p>
+packages/ui/src/ErrorLog.svelte:14:   {/if}
+packages/ui/src/ErrorLog.svelte:15:   {#if $errorLog.discarded}<p role="alert">Stored error log was invalid and has been discarded.</p>{/if}
+packages/ui/src/ErrorLog.svelte:16:   {#if $errorLog.download === 'failed'}
+packages/ui/src/ErrorLog.svelte:17:     <p role="alert">Unable to request download. Your error log is unchanged.</p>
+packages/ui/src/ErrorLog.svelte:18:   {:else if $errorLog.download === 'requested'}
+packages/ui/src/ErrorLog.svelte:19:     <p role="status">Download requested.</p>
+packages/ui/src/ErrorLog.svelte:20:   {/if}
+packages/ui/src/ErrorLog.svelte:21:   {#if $errorLog.entries.length === 0}
+packages/ui/src/ErrorLog.svelte:22:     <p>No errors recorded.</p>
+packages/ui/src/ErrorLog.svelte:23:   {:else}
+packages/ui/src/ErrorLog.svelte:24:     <ol aria-label="Recorded errors">
+packages/ui/src/ErrorLog.svelte:25:       {#each $errorLog.entries as entry}
+packages/ui/src/ErrorLog.svelte:26:         <li>
+packages/ui/src/ErrorLog.svelte:27:           <p><strong>{entry.kind} · {entry.code}</strong></p>
+packages/ui/src/ErrorLog.svelte:28:           <p>{entry.message}</p>
+packages/ui/src/ErrorLog.svelte:29:           <p>{entry.mode} · {entry.action} · {#if entry.clock}{#if 'day' in entry.clock}Day {entry.clock.day} · {/if}Week {entry.clock.week}{#if 'year' in entry.clock} · Year {entry.clock.year}{/if}{:else}Clock unavailable{/if}</p>
+packages/ui/src/ErrorLog.svelte:30:           <p>First UTC: <time datetime={entry.timestampUtc}>{entry.timestampUtc}</time><br />Last UTC: <time datetime={entry.lastSeenUtc}>{entry.lastSeenUtc}</time></p>
+packages/ui/src/ErrorLog.svelte:31:           <p>Occurrences: {entry.occurrences} · App version: {entry.appVersion} · Build unavailable</p>
+packages/ui/src/ErrorLog.svelte:32:         </li>
+packages/ui/src/ErrorLog.svelte:33:       {/each}
+packages/ui/src/ErrorLog.svelte:34:     </ol>
+packages/ui/src/ErrorLog.svelte:35:   {/if}
+packages/ui/src/ErrorLog.svelte:36:   <button type="button" onclick={() => errorLog.download()} disabled={$errorLog.entries.length === 0}>Download error log</button>
+packages/ui/src/ErrorLog.svelte:37:   <p>Only a file you choose to share can be reviewed. This log contains no save snapshot or stack trace.</p>
+packages/ui/src/ErrorLog.svelte:38: </section>
+packages/ui/src/ErrorLog.svelte:39: 
+packages/ui/src/ErrorLog.svelte:40: <style>
+packages/ui/src/ErrorLog.svelte:41:   .error-log { margin-top: 24px; overflow-wrap: anywhere; }
+packages/ui/src/ErrorLog.svelte:42:   h2 { margin-top: 0; }
+packages/ui/src/ErrorLog.svelte:43:   p { line-height: 1.5; }
+packages/ui/src/ErrorLog.svelte:44:   ol { padding-left: 24px; }
+packages/ui/src/ErrorLog.svelte:45:   li { padding: 8px 0; border-top: 1px solid currentColor; }
+packages/ui/src/ErrorLog.svelte:46:   li p { margin: 6px 0; }
+packages/ui/src/ErrorLog.svelte:47: </style>
+packages/ui/src/OptionsDialog.svelte:1: <script lang="ts">
+packages/ui/src/OptionsDialog.svelte:2:   import { tick } from 'svelte';
+packages/ui/src/OptionsDialog.svelte:3:   import ErrorLog from './ErrorLog.svelte';
+packages/ui/src/OptionsDialog.svelte:4:   import { options } from './options.js';
+packages/ui/src/OptionsDialog.svelte:5:   import { platform } from './platform.js';
+packages/ui/src/OptionsDialog.svelte:6:   import { APP_VERSION, BUILD_SHA, RELEASE_STAGE, versionLabel } from './version.js';
+packages/ui/src/OptionsDialog.svelte:7:   export let open: boolean;
+packages/ui/src/OptionsDialog.svelte:8:   export let onclose: () => void;
+packages/ui/src/OptionsDialog.svelte:9:   let dialog: HTMLDialogElement;
+packages/ui/src/OptionsDialog.svelte:10:   let fullscreen = false;
+packages/ui/src/OptionsDialog.svelte:11:   let refusal = '';
+packages/ui/src/OptionsDialog.svelte:12:   $: if (open && dialog && !dialog.open) { fullscreen = platform.isFullscreen(); refusal = ''; void tick().then(() => dialog.showModal()); }
+packages/ui/src/OptionsDialog.svelte:13:   $: if (!open && dialog?.open) dialog.close();
+packages/ui/src/OptionsDialog.svelte:14:   async function toggleFullscreen(event: Event) {
+packages/ui/src/OptionsDialog.svelte:15:     const control = event.currentTarget as HTMLInputElement;
+packages/ui/src/OptionsDialog.svelte:16:     const requested = control.checked;
+packages/ui/src/OptionsDialog.svelte:17:     const accepted = await platform.setFullscreen(requested);
+packages/ui/src/OptionsDialog.svelte:18:     fullscreen = platform.isFullscreen(); control.checked = fullscreen; refusal = accepted ? '' : 'Fullscreen is not available here.';
+packages/ui/src/OptionsDialog.svelte:19:   }
+packages/ui/src/OptionsDialog.svelte:20: </script>
+packages/ui/src/OptionsDialog.svelte:21: <svelte:document onfullscreenchange={() => { fullscreen = platform.isFullscreen(); }} />
+packages/ui/src/OptionsDialog.svelte:22: <dialog bind:this={dialog} onclose={onclose} aria-label="Options">
+packages/ui/src/OptionsDialog.svelte:23:   <h2>Options</h2>
+packages/ui/src/OptionsDialog.svelte:24:   <fieldset><legend>Text size</legend>
+packages/ui/src/OptionsDialog.svelte:25:     <label><input type="radio" name="text-size" value="normal" bind:group={$options.textSize}> Normal</label>
+packages/ui/src/OptionsDialog.svelte:26:     <label><input type="radio" name="text-size" value="large" bind:group={$options.textSize}> Large</label>
+packages/ui/src/OptionsDialog.svelte:27:   </fieldset>
+packages/ui/src/OptionsDialog.svelte:28:   <label><input type="checkbox" checked={$options.reduceMotion ?? (typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches)} onchange={event => options.update(o => ({ ...o, reduceMotion: event.currentTarget.checked }))}> Reduce motion</label>
+packages/ui/src/OptionsDialog.svelte:29:   <label><input type="checkbox" checked={fullscreen} onchange={toggleFullscreen}> Fullscreen</label>
+packages/ui/src/OptionsDialog.svelte:30:   {#if refusal}<p role="status">{refusal}</p>{/if}
+packages/ui/src/OptionsDialog.svelte:31:   <label><input type="checkbox" bind:checked={$options.autosave}> Autosave</label>
+packages/ui/src/OptionsDialog.svelte:32:   <section aria-label="About"><h2>About</h2><p>{versionLabel(APP_VERSION, RELEASE_STAGE)}</p><p>Build {BUILD_SHA}</p><p>Pixelify Sans — SIL Open Font License 1.1</p><ErrorLog /></section>
+packages/ui/src/OptionsDialog.svelte:33:   <button onclick={() => dialog.close()}>Close</button>
+packages/ui/src/OptionsDialog.svelte:34: </dialog>
+packages/ui/src/OptionsDialog.svelte:35: <style>
+packages/ui/src/OptionsDialog.svelte:36:   dialog { box-sizing: border-box; width: min(600px, calc(100% - 24px)); max-height: calc(100dvh - 24px); overflow: auto; background: var(--parchment); color: var(--ink); font: inherit; border: 4px solid var(--ink-muted); }
+packages/ui/src/OptionsDialog.svelte:37:   label { display: flex; align-items: center; min-height: 44px; gap: 10px; }
+packages/ui/src/OptionsDialog.svelte:38:   button { min-height: 44px; font: inherit; }
+packages/ui/src/OptionsDialog.svelte:39:   fieldset { min-width: 0; } p { overflow-wrap: anywhere; }
+packages/ui/src/OptionsDialog.svelte:40: </style>
+packages/ui/src/__tests__/lazy-panel.test.ts:1: import { beforeEach, describe, expect, it, vi } from 'vitest';
+packages/ui/src/__tests__/lazy-panel.test.ts:2: import type { Component } from 'svelte';
+packages/ui/src/__tests__/lazy-panel.test.ts:3: import { errorLog } from '../error-log.js';
+packages/ui/src/__tests__/lazy-panel.test.ts:4: import { lazyPanel } from '../lazy-panel.js';
+packages/ui/src/__tests__/lazy-panel.test.ts:5: 
+packages/ui/src/__tests__/lazy-panel.test.ts:6: vi.mock('../error-log.js', () => ({ errorLog: { record: vi.fn() } }));
+packages/ui/src/__tests__/lazy-panel.test.ts:7: 
+packages/ui/src/__tests__/lazy-panel.test.ts:8: const Fake: Component = () => ({});
+packages/ui/src/__tests__/lazy-panel.test.ts:9: beforeEach(() => vi.clearAllMocks());
+packages/ui/src/__tests__/lazy-panel.test.ts:10: 
+packages/ui/src/__tests__/lazy-panel.test.ts:11: describe('lazyPanel', () => {
+packages/ui/src/__tests__/lazy-panel.test.ts:12:   it('caches a loaded component', async () => {
+packages/ui/src/__tests__/lazy-panel.test.ts:13:     const load = vi.fn(async () => ({ default: Fake }));
+packages/ui/src/__tests__/lazy-panel.test.ts:14:     const panel = lazyPanel('Fake', load);
+packages/ui/src/__tests__/lazy-panel.test.ts:15:     expect(panel.current()).toBeUndefined();
+packages/ui/src/__tests__/lazy-panel.test.ts:16:     expect(await panel.load()).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:17:     expect(await panel.load()).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:18:     expect(load).toHaveBeenCalledTimes(1);
+packages/ui/src/__tests__/lazy-panel.test.ts:19:     expect(panel.current()).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:20:     expect(errorLog.record).not.toHaveBeenCalled();
+packages/ui/src/__tests__/lazy-panel.test.ts:21:   });
+packages/ui/src/__tests__/lazy-panel.test.ts:22: 
+packages/ui/src/__tests__/lazy-panel.test.ts:23:   it('does not cache a failure and logs it once', async () => {
+packages/ui/src/__tests__/lazy-panel.test.ts:24:     const load = vi.fn<() => Promise<{ default: Component }>>()
+packages/ui/src/__tests__/lazy-panel.test.ts:25:       .mockRejectedValueOnce(new Error('load failed'))
+packages/ui/src/__tests__/lazy-panel.test.ts:26:       .mockResolvedValueOnce({ default: Fake });
+packages/ui/src/__tests__/lazy-panel.test.ts:27:     const panel = lazyPanel('Fake', load);
+packages/ui/src/__tests__/lazy-panel.test.ts:28:     await expect(panel.load()).rejects.toThrow('load failed');
+packages/ui/src/__tests__/lazy-panel.test.ts:29:     expect(errorLog.record).toHaveBeenCalledTimes(1);
+packages/ui/src/__tests__/lazy-panel.test.ts:30:     expect(errorLog.record).toHaveBeenCalledWith('RUNTIME', 'PANEL_LOAD_FAILED');
+packages/ui/src/__tests__/lazy-panel.test.ts:31:     expect(panel.current()).toBeUndefined();
+packages/ui/src/__tests__/lazy-panel.test.ts:32:     expect(await panel.load()).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:33:     expect(panel.current()).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:34:     expect(load).toHaveBeenCalledTimes(2);
+packages/ui/src/__tests__/lazy-panel.test.ts:35:     expect(errorLog.record).toHaveBeenCalledTimes(1);
+packages/ui/src/__tests__/lazy-panel.test.ts:36:   });
+packages/ui/src/__tests__/lazy-panel.test.ts:37: 
+packages/ui/src/__tests__/lazy-panel.test.ts:38:   it('shares one pending load', async () => {
+packages/ui/src/__tests__/lazy-panel.test.ts:39:     let resolve!: (value: { default: Component }) => void;
+packages/ui/src/__tests__/lazy-panel.test.ts:40:     const load = vi.fn(() => new Promise<{ default: Component }>(done => { resolve = done; }));
+packages/ui/src/__tests__/lazy-panel.test.ts:41:     const panel = lazyPanel('Fake', load);
+packages/ui/src/__tests__/lazy-panel.test.ts:42:     const first = panel.load();
+packages/ui/src/__tests__/lazy-panel.test.ts:43:     const second = panel.load();
+packages/ui/src/__tests__/lazy-panel.test.ts:44:     expect(first).toBe(second);
+packages/ui/src/__tests__/lazy-panel.test.ts:45:     expect(load).toHaveBeenCalledTimes(1);
+packages/ui/src/__tests__/lazy-panel.test.ts:46:     expect(panel.current()).toBeUndefined();
+packages/ui/src/__tests__/lazy-panel.test.ts:47:     resolve({ default: Fake });
+packages/ui/src/__tests__/lazy-panel.test.ts:48:     expect(await first).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:49:     expect(await second).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:50:     expect(panel.current()).toBe(Fake);
+packages/ui/src/__tests__/lazy-panel.test.ts:51:     expect(errorLog.record).not.toHaveBeenCalled();
+packages/ui/src/__tests__/lazy-panel.test.ts:52:   });
+packages/ui/src/__tests__/lazy-panel.test.ts:53: });
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:1: import { expect, it } from 'vitest';
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:2: import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type CharacterLifeSessionState } from '@haven/core';
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:3: import { stock, succeeded } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:4: import { orderRows, planningOrderCity } from '../society-view.js';
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:5: 
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:6: function reportWithCurfew(): CharacterLifeSessionState {
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:7:   const made = createCharacterLifeSession(42, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:8:   if (!made.success) throw Error(made.error.message);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:9:   Object.assign(stock(made.value), { gold: 1_000_000, wood: 100_000, iron: 100_000 });
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:10:   const built = succeeded(made.value, 'BUILD', { tileId: 'service-1', typeId: 'town-hall' }).next;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:11:   const staffed = succeeded(built, 'SET_WORKERS', { tileId: 'service-1', workers: 1 }).next;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:12:   const enacted = succeeded(staffed, 'ENACT_LAW', { lawId: 'curfew', lobby: { free: 'pay' } }).next;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:13:   enacted.player.needs.graceEndsWeek = 1;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:14:   return succeeded(enacted, 'END_WEEK', { expectedWeek: 1 }).next;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:15: }
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:16: 
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:17: it('R-032 report-phase Order targets equal the next Planning forecast and End Week with Curfew', () => {
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:18:   const reported = reportWithCurfew();
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:19:   expect(reported.city.phase).toBe('report');
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:20:   expect(reported.city.society!.laws.active).toStrictEqual(['curfew']);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:21:   const before = JSON.stringify(reported);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:22: 
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:23:   const rows = orderRows(planningOrderCity(reported));
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:24:   expect(JSON.stringify(reported)).toBe(before);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:25: 
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:26:   const planned = succeeded(reported, 'NEXT_WEEK').next;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:27:   const plannedRows = orderRows(planningOrderCity(planned));
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:28:   const closed = succeeded(planned, 'END_WEEK', { expectedWeek: 2 });
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:29:   const targets = closed.report!.order!.targets;
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:30: 
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:31:   expect(rows.map(r => r.target)).toStrictEqual([targets.security, targets.crime, targets.authority]);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:32:   expect(rows).toStrictEqual(plannedRows);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:33:   expect(targets.security).toBe(20);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:34:   expect(rows.map(r => r.value)).toStrictEqual([reported.city.society!.order.security, reported.city.society!.order.crime, reported.city.society!.order.authority]);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:35: });
+packages/ui/src/SocietyReport.svelte:1: <script lang="ts">
+packages/ui/src/SocietyReport.svelte:2:  import type { TileTrialReport } from '@haven/core';
+packages/ui/src/SocietyReport.svelte:3:  import type { SocietyNote } from '@haven/simulation';
+packages/ui/src/SocietyReport.svelte:4:  import { CLASS_LABELS,noteSentence,type ClassId } from './society-view.js';
+packages/ui/src/SocietyReport.svelte:5:  export let report:Readonly<TileTrialReport>;
+packages/ui/src/SocietyReport.svelte:6:  $: society=report.society!;
+packages/ui/src/SocietyReport.svelte:7: </script>
+packages/ui/src/SocietyReport.svelte:8: <section aria-label="Society this week">
+packages/ui/src/SocietyReport.svelte:9:  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard scrolling for the class table.) -->
+packages/ui/src/SocietyReport.svelte:10:  <div class="table-scroll" role="region" aria-label="Classes this week scroll area" tabindex="0">
+packages/ui/src/SocietyReport.svelte:11:  <table><caption>Classes this week</caption><thead><tr>{#each ['Class','Food','Goods','Luxury','Satisfaction','Arrivals','Trained','Enslaved'] as heading}<th scope="col">{heading}</th>{/each}</tr></thead>
+packages/ui/src/SocietyReport.svelte:12:  <tbody>{#each Object.keys(CLASS_LABELS) as key}{@const id=key as ClassId}{@const row=society.classes[id]}
+packages/ui/src/SocietyReport.svelte:13:  <tr data-testid={`society-report-${id}`}><th scope="row">{CLASS_LABELS[id]}</th><td>{row.foodBps/100}%</td><td>{row.goodsBps/100}%</td><td>{row.luxuryBps===null?'—':`${row.luxuryBps/100}%`}</td><td>{row.satisfactionBefore} → {row.satisfactionAfter}</td><td>{row.arrivals}</td><td>{row.trained}</td><td>{row.enslaved}</td></tr>
+packages/ui/src/SocietyReport.svelte:14:  {/each}</tbody></table></div>
+packages/ui/src/SocietyReport.svelte:15:  <ul data-testid="society-why">{#each Object.keys(CLASS_LABELS) as key}{@const id=key as ClassId}{#each society.classes[id].notes as note}<li>{noteSentence(id,note as SocietyNote,society.classes[id].enslaved)}</li>{/each}{/each}</ul>
+packages/ui/src/SocietyReport.svelte:16:  {#if society.eliteArrived}<p>Elite arrival: one {CLASS_LABELS[society.eliteArrived]} Elite arrived.</p>{/if}
+packages/ui/src/SocietyReport.svelte:17:  <p>Bound Desperation: {society.desperationBefore} → {society.desperationAfter}</p>
+packages/ui/src/SocietyReport.svelte:18:  <p>Luxury imported: {(report.luxuryImportedMilli??0)/1000}. Training cost: {(report.trainingGoldMilli??0)/1000} Gold.</p>
+packages/ui/src/SocietyReport.svelte:19: </section>
+packages/ui/src/SocietyReport.svelte:20: <style>section{min-width:0}.table-scroll{overflow-x:auto;max-width:100%;padding:6px}table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--border-color);text-align:right;white-space:nowrap}th:first-child{text-align:left}caption{text-align:left;font-weight:bold}ul{padding-left:24px}p{margin:8px 0}</style>
+packages/ui/src/ReportLetter.svelte:1: <script lang="ts">
+packages/ui/src/ReportLetter.svelte:2:   import type { Snippet } from 'svelte';
+packages/ui/src/ReportLetter.svelte:3:   import type { ReportLetterView } from './report-letters.js';
+packages/ui/src/ReportLetter.svelte:4:   export let letter: ReportLetterView;
+packages/ui/src/ReportLetter.svelte:5:   export let details: Snippet;
+packages/ui/src/ReportLetter.svelte:6: </script>
+packages/ui/src/ReportLetter.svelte:7: 
+packages/ui/src/ReportLetter.svelte:8: <section class="ledger-parchment report-letter" aria-label={letter.sender} data-letter={letter.id}>
+packages/ui/src/ReportLetter.svelte:9:   <p class="sender"><span class="icon-slot" aria-hidden="true"></span>{letter.sender}</p>
+packages/ui/src/ReportLetter.svelte:10:   <span class="letter-seal" class:bad={letter.seal === 'Bad'} class:watch={letter.seal === 'Watch'}>{letter.seal}</span>
+packages/ui/src/ReportLetter.svelte:11:   <h3>{letter.headline}</h3>
+packages/ui/src/ReportLetter.svelte:12:   <dl class="letter-rows">
+packages/ui/src/ReportLetter.svelte:13:     {#each letter.rows as row}
+packages/ui/src/ReportLetter.svelte:14:       <div data-tone={row.tone} data-sentence={row.value === '' ? '' : undefined}>
+packages/ui/src/ReportLetter.svelte:15:         <dt>{row.label}</dt>{#if row.value !== ''}<dd>{row.value}</dd>{/if}
+packages/ui/src/ReportLetter.svelte:16:       </div>
+packages/ui/src/ReportLetter.svelte:17:     {/each}
+packages/ui/src/ReportLetter.svelte:18:   </dl>
+packages/ui/src/ReportLetter.svelte:19:   <details><summary>Details</summary>{@render details()}</details>
+packages/ui/src/ReportLetter.svelte:20: </section>
+packages/ui/src/ReportLetter.svelte:21: 
+packages/ui/src/ReportLetter.svelte:22: <style>
+packages/ui/src/ReportLetter.svelte:23:   .report-letter { min-width: 0; padding: 16px; overflow-wrap: anywhere; }
+packages/ui/src/ReportLetter.svelte:24:   .sender { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; font-weight: bold; }
+packages/ui/src/ReportLetter.svelte:25:   .icon-slot { flex: 0 0 12px; height: 12px; border: var(--px) solid var(--brass-edge); background: var(--brass); }
+packages/ui/src/ReportLetter.svelte:26:   .letter-seal { display: inline-block; border: calc(2 * var(--px)) solid var(--brass-edge); background: var(--brass); color: var(--ink); padding: 4px 8px; }
+packages/ui/src/ReportLetter.svelte:27:   .letter-seal.bad { background: var(--wax); color: var(--wax-text); }
+packages/ui/src/ReportLetter.svelte:28:   .letter-seal.watch { background: var(--oak); color: var(--oak-text); }
+packages/ui/src/ReportLetter.svelte:29:   h3 { margin-block: 12px; font-weight: bold; }
+packages/ui/src/ReportLetter.svelte:30:   .letter-rows { font-variant-numeric: tabular-nums; margin-block: 12px; }
+packages/ui/src/ReportLetter.svelte:31:   .letter-rows > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px; padding-block: 8px; border-bottom: var(--px) solid var(--brass-edge); }
+packages/ui/src/ReportLetter.svelte:32:   .letter-rows > div[data-sentence] { display: block; }
+packages/ui/src/ReportLetter.svelte:33:   [data-tone='gain'] { color: var(--ink-gain); }
+packages/ui/src/ReportLetter.svelte:34:   [data-tone='loss'] { color: var(--ink-loss); }
+packages/ui/src/ReportLetter.svelte:35:   [data-tone='muted'] { color: var(--ink-muted); }
+packages/ui/src/ReportLetter.svelte:36:   dt { align-self: start; overflow-wrap: normal; word-break: normal; }
+packages/ui/src/ReportLetter.svelte:37:   dd { min-width: 0; margin: 0; text-align: right; }
+packages/ui/src/ReportLetter.svelte:38:   details { min-width: 0; }
+packages/ui/src/ReportLetter.svelte:39:   .report-letter > details > summary { cursor: pointer; min-width: 44px; min-height: 44px; padding-block: 10px; }
+packages/ui/src/ReportLetter.svelte:40: </style>
+packages/ui/src/main.ts:1: /// <reference types="vite/client" />
+packages/ui/src/main.ts:2: import './app.css';
+packages/ui/src/main.ts:3: import { mount } from 'svelte';
+packages/ui/src/main.ts:4: import CharacterLifeApp from './CharacterLifeApp.svelte';
+packages/ui/src/main.ts:5: import { errorLog } from './error-log.js';
+packages/ui/src/main.ts:6: 
+packages/ui/src/main.ts:7: const inspectorMode = import.meta.env.DEV && new URLSearchParams(window.location.search).get('mode') === 'data-inspector';
+packages/ui/src/main.ts:8: let app;
+packages/ui/src/main.ts:9: if (inspectorMode) {
+packages/ui/src/main.ts:10:   if (import.meta.env.DEV) {
+packages/ui/src/main.ts:11:     const { default: DataInspector } = await import('./DataInspector.svelte');
+packages/ui/src/main.ts:12:     mount(DataInspector, { target: document.getElementById('app')! });
+packages/ui/src/main.ts:13:   }
+packages/ui/src/main.ts:14: } else {
+packages/ui/src/main.ts:15:   errorLog.initialize('weekly');
+packages/ui/src/main.ts:16:   window.addEventListener('error', event => {
+packages/ui/src/main.ts:17:     if (event instanceof ErrorEvent) errorLog.record('RUNTIME', 'UNCAUGHT_ERROR');
+packages/ui/src/main.ts:18:   });
+packages/ui/src/main.ts:19:   window.addEventListener('unhandledrejection', () => errorLog.record('RUNTIME', 'UNHANDLED_REJECTION'));
+packages/ui/src/main.ts:20:   window.addEventListener('pagehide', () => errorLog.flush());
+packages/ui/src/main.ts:21:   app = mount(CharacterLifeApp, { target: document.getElementById('app')! });
+packages/ui/src/main.ts:22: }
+packages/ui/src/main.ts:23: 
+packages/ui/src/main.ts:24: export default app;
+packages/ui/src/CharacterLifeApp.svelte:1: <script lang="ts">
+packages/ui/src/CharacterLifeApp.svelte:2:   import { onMount } from 'svelte';
+packages/ui/src/CharacterLifeApp.svelte:3:   import { createCharacterLifeSession, type CharacterLifeSessionState, type DifficultyId, type PlayerDraft } from '@haven/core';
+packages/ui/src/CharacterLifeApp.svelte:4:   import { deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
+packages/ui/src/CharacterLifeApp.svelte:5:   import CharacterCreation from './CharacterCreation.svelte';
+packages/ui/src/CharacterLifeApp.svelte:6:   import TitleScreen from './TitleScreen.svelte';
+packages/ui/src/CharacterLifeApp.svelte:7:   import TileManagement from './TileManagement.svelte';
+packages/ui/src/CharacterLifeApp.svelte:8:   import { readLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
+packages/ui/src/CharacterLifeApp.svelte:9: 
+packages/ui/src/CharacterLifeApp.svelte:10:   let screen: 'start' | 'create' = 'start';
+packages/ui/src/CharacterLifeApp.svelte:11:   let session: CharacterLifeSessionState | null = null;
+packages/ui/src/CharacterLifeApp.svelte:12:   let cachedCheckpoint: CharacterLifeSessionState | null = null;
+packages/ui/src/CharacterLifeApp.svelte:13:   let checkpoint: 'playable' | 'none' | 'old' | 'damaged' = 'none';
+packages/ui/src/CharacterLifeApp.svelte:14:   let checkpointReady = false;
+packages/ui/src/CharacterLifeApp.svelte:15:   let volatileCheckpoint = false;
+packages/ui/src/CharacterLifeApp.svelte:16:   let error = '';
+packages/ui/src/CharacterLifeApp.svelte:17:   // Any later choice invalidates a file read still pending.
+packages/ui/src/CharacterLifeApp.svelte:18:   let importRead = 0;
+packages/ui/src/CharacterLifeApp.svelte:19: 
+packages/ui/src/CharacterLifeApp.svelte:20:   async function readSlot() {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:52:15.631Z
+
+Phase completed: step0-failure-and-order-source
+UTC end: 2026-12-11T09:52:15.631Z

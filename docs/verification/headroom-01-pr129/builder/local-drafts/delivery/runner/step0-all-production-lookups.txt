@@ -1,0 +1,50 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-all-production-lookups
+UTC start: 2026-12-11T10:02:50.052Z
+
+UTC start: 2026-12-11T10:02:50.054Z
+Command: git grep -n -E getElementById|querySelector|[.]focus[(] -- packages/ui/src/*.svelte packages/ui/src/*.ts
+STDOUT:
+packages/ui/src/AcquisitionPanel.svelte:30:    tabButtons[active]?.focus();
+packages/ui/src/AcquisitionPanel.svelte:36:    heading.focus();
+packages/ui/src/CharacterCreation.svelte:38:    tabs[tab].focus();
+packages/ui/src/CharacterLifeCharacters.svelte:93:    playerButton.focus();
+packages/ui/src/CharacterLifeCharacters.svelte:116:            onanswer={(choice, part) => answer(person.id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[person.id] ?? playerButton).focus()} />
+packages/ui/src/CharacterLifeCharacters.svelte:143:            onanswer={(choice, part) => answer(id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[id] ?? playerButton).focus()} />
+packages/ui/src/CharacterLifeCity.svelte:77:        if (document.activeElement === previousFocus) managementHeading?.focus();
+packages/ui/src/CharacterLifeCity.svelte:82:    const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
+packages/ui/src/CharacterLifeCity.svelte:83:    (acquisitionHeading ?? managementHeading)?.focus();
+packages/ui/src/CharacterLifeShell.svelte:61:    if (dialog.open && activeWindow === next) dialog.querySelector<HTMLElement>('#life-window-heading')?.focus();
+packages/ui/src/CharacterLifeShell.svelte:68:    source?.focus();
+packages/ui/src/CharacterLifeShell.svelte:80:      if (!state.society?.pendingCard) document.getElementById('home-robbery-title')?.focus();
+packages/ui/src/CharacterProfile.svelte:42:    buttons[index].focus();
+packages/ui/src/DataInspector.svelte:60:    document.getElementById(`inspector-tab-${tab}`)?.focus();
+packages/ui/src/EquipmentView.svelte:27:   const target=inventory?equipment.querySelector<HTMLButtonElement>('[aria-label="Item sections"] button'):previousOpener;
+packages/ui/src/EquipmentView.svelte:28:   if(target?.isConnected)target.focus();
+packages/ui/src/MansionPanel.svelte:32:    heading?.focus();
+packages/ui/src/NpcSheet.svelte:36:    buttons[next].focus();
+packages/ui/src/PotionPanel.svelte:27:  tabs.querySelector<HTMLButtonElement>(`[data-potion-tab="${active}"]`)?.focus();
+packages/ui/src/TileManagement.svelte:130:      document.getElementById('life-reports-heading')?.focus();
+packages/ui/src/TileManagement.svelte:160:    const post = document.getElementById(`npc-slot-${npcId}`) as HTMLSelectElement | null;
+packages/ui/src/TileManagement.svelte:161:    (post && !post.disabled ? post : document.getElementById(`profile-${npcId}-tab-work`))?.focus();
+packages/ui/src/TileManagement.svelte:166:    document.getElementById(id)?.focus();
+packages/ui/src/TileManagement.svelte:170:    document.getElementById('life-nav-city')?.focus();
+packages/ui/src/TitleScreen.svelte:22:  async function focusMenu() { await tick(); menu?.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus(); }
+packages/ui/src/TitleScreen.svelte:27:    event.preventDefault(); const buttons = [...menu.querySelectorAll<HTMLButtonElement>('button:not(:disabled)')];
+packages/ui/src/TitleScreen.svelte:29:    buttons[event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length - 1 : (index + (event.key === 'ArrowUp' ? -1 : 1) + buttons.length) % buttons.length]?.focus();
+packages/ui/src/WorkshopPanel.svelte:32:    if(opener.isConnected&&!opener.disabled)opener.focus();
+packages/ui/src/WorkshopPanel.svelte:33:    else (root.querySelector<HTMLButtonElement>('[data-cancel-order]:not(:disabled)')??recipeToggle).focus();
+packages/ui/src/__tests__/data-inspector.test.ts:135:  vi.stubGlobal('document', { getElementById: vi.fn(() => target) });
+packages/ui/src/main.ts:12:    mount(DataInspector, { target: document.getElementById('app')! });
+packages/ui/src/main.ts:21:  app = mount(CharacterLifeApp, { target: document.getElementById('app')! });
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T10:02:50.125Z
+
+Phase completed: step0-all-production-lookups
+UTC end: 2026-12-11T10:02:50.126Z

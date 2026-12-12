@@ -1,0 +1,31 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-order-regression-pins
+UTC start: 2026-12-11T09:52:29.587Z
+
+UTC start: 2026-12-11T09:52:29.589Z
+Command: git grep -n -E R-032|report-phase|report.*Order|Order.*report|Report.*Order|Order.*Report|report.*order.*forecast|householdReportRows|interactionReportGroups -- packages/ui/src/__tests__ tests/e2e
+STDOUT:
+packages/ui/src/__tests__/acquisition-view.test.ts:4:import { householdReportRows } from '../report-letters.js';
+packages/ui/src/__tests__/acquisition-view.test.ts:30:  expect(householdReportRows(report)).toStrictEqual([
+packages/ui/src/__tests__/acquisition-view.test.ts:36:  expect(householdReportRows({})).toStrictEqual([]);
+packages/ui/src/__tests__/acquisition-view.test.ts:38:  expect(householdReportRows({ household }).slice(4)).toStrictEqual([
+packages/ui/src/__tests__/npc-actions-view.test.ts:58:function groups(r: Readonly<core.TileTrialReport>, names: readonly { character: { id: string; name: string } }[]): Group[] { const fn: unknown = Reflect.get(letters, 'interactionReportGroups'); expect(typeof fn, 'interactionReportGroups export is required').toBe('function'); return (fn as (r: Readonly<core.TileTrialReport>, n: typeof names) => Group[])(r, names); }
+packages/ui/src/__tests__/npc-actions-view.test.ts:231:  expect(letters.reportLetters(input)).toStrictEqual(letters.reportLetters(plain)); expect(letters.reportStamps(input)).toStrictEqual(letters.reportStamps(plain)); expect(letters.householdReportRows(input)).toStrictEqual(letters.householdReportRows(plain)); expect(letters.npcLifeReportRows(input, [])).toStrictEqual(letters.npcLifeReportRows(plain, [])); expect(JSON.stringify(input)).toBe(before);
+packages/ui/src/__tests__/npc-interaction-forecast.test.ts:115:    expect(forecastOrder.map(row => row.target)).toStrictEqual([result.report!.order!.targets.security, result.report!.order!.targets.crime, result.report!.order!.targets.authority]);
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:17:it('R-032 report-phase Order targets equal the next Planning forecast and End Week with Curfew', () => {
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:23:  const rows = orderRows(planningOrderCity(reported));
+tests/e2e/garrison.spec.ts:19: const actual=await expectReport(page,result.report);expect(actual.order).toEqual(result.report.order);await openReportDetails(page,'captain');await expect(page.getByRole('region',{name:'Order',exact:true}).getByText(`Garrison: ${result.report.order!.soldiers} soldiers, Security +${result.report.order!.garrisonSecurity}.`,{exact:true})).toBeVisible();await fits(page);
+tests/e2e/garrison.spec.ts:21:test('crafted raid reports garrison deaths with complete Order parity',async({page})=>{
+tests/e2e/ledger.spec.ts:102:        : letter.id === 'census' ? 'Population and happiness' : letter.id === 'captain' ? result.report.order ? 'Order' : 'Crime'
+tests/e2e/order.spec.ts:13:test('Slum Watch House is staffed and Order report matches engine',async({page})=>{
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:52:29.652Z
+
+Phase completed: step0-order-regression-pins
+UTC end: 2026-12-11T09:52:29.657Z

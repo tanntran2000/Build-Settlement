@@ -1,0 +1,21 @@
+**HOLD — the runner failed before the contract read completed.**
+
+Model: **gpt-6.1-sol**, reasoning effort: **xhigh**.
+
+I caused a PowerShell quoting error: the outer shell expanded variables intended for the runner’s child command, leaving invalid syntax. The child exited **1**, the runner exited **1**, and the runner wrote `HOLD.txt`. I stopped immediately under your runner-failure rule; no retry was attempted.
+
+| Check / phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| Runner and config SHA-256 check | 0 | — | Both match the brief |
+| `run:red-contract` | 1 | 1 | HOLD: PowerShell parser error |
+| Fetch, status, branch creation and base build | — | — | Not started |
+| RED test run and typecheck | — | — | Not started |
+
+**Tests: not run; no pass/fail counts are available.** No product or test file was edited, and no branch, commit, push, PR or merge was made. The runner recorded HEAD as `ca6afd9410df451b68a6904d62a14ff9e5c6b85d`.
+
+Evidence:
+
+- [HOLD.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/HOLD.txt)
+- [red-contract.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/red-contract.txt)
+
+`delivery/RED-REPORT.md` was not written because the instruction requires stopping at once on a runner failure.

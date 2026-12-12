@@ -1,0 +1,43 @@
+{
+  "utc": "2026-12-12T01:39:54.499Z",
+  "head": "637e91d8433e29313df9f696353fa4f7f7f8ccea",
+  "tree": "02249d80bf3a28c91fc25aeaf55378b56f9d09d9",
+  "base": "ca6afd9410df451b68a6904d62a14ff9e5c6b85d",
+  "buildPhase": "green4-gates",
+  "method": "index.html module scripts + modulepreload + stylesheet; gzipSync default per file",
+  "assets": [
+    {
+      "file": "assets/index-CZGK7uYB.js",
+      "bytes": 567871,
+      "gzip": 183167,
+      "sha256": "fe1904a12cc638869233dcd2adecb1c1a9512f50d13a220f45b00ae148291f0c"
+    },
+    {
+      "file": "assets/index-DoJjWli4.css",
+      "bytes": 28059,
+      "gzip": 5865,
+      "sha256": "c8543e24310ecc21a4598969ef4c64614b12c1a594262fd93c8f1bff94b94f5f"
+    }
+  ],
+  "totalGzip": 189032,
+  "baseGzip": 200123,
+  "saving": 11091,
+  "cap": 200000,
+  "headroom": 10968,
+  "lazyReportAssets": [
+    {
+      "file": "assets/SoloWeekReport-Bh_PYYWq.js",
+      "bytes": 38187,
+      "gzip": 11561,
+      "sha256": "52c93b32712d83fdfb6168d72c443f257614c5e99fc4a3303534bbf5a8953830"
+    },
+    {
+      "file": "assets/SoloWeekReport-WaDJP6zV.css",
+      "bytes": 4261,
+      "gzip": 1198,
+      "sha256": "728fbe3ef2b25d177c96916340330187ac021b0dc2568dc2619869797320be14"
+    }
+  ],
+  "numstat": "1\t1\tpackages/ui/src/CharacterLifeShell.svelte\n1\t1\tpackages/ui/src/NpcActionsPanel.svelte\n0\t4\tpackages/ui/src/SoloWeekReport.svelte\n27\t5\tpackages/ui/src/TileManagement.svelte\n1\t0\tpackages/ui/src/lazy-panel.ts\n16\t0\tpackages/ui/src/report-labels.ts\n1\t15\tpackages/ui/src/report-letters.ts\n169\t9\ttests/e2e/first-download.spec.ts\n1\t1\ttests/e2e/items.spec.ts\n4\t4\ttests/e2e/ledger.spec.ts\n1\t1\ttests/e2e/mansion-needs.spec.ts\n",
+  "followupDiff": "diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte\nindex 34141268..8629c689 100644\n--- a/packages/ui/src/TileManagement.svelte\n+++ b/packages/ui/src/TileManagement.svelte\n@@ -180,7 +180,6 @@\n     }\n   }\n   async function focusLifeReport(): Promise<void> {\n-    if (activeWindow !== 'information' && !reportOpened) { await focusLoadedReport(); return; }\n     await tick();\n     const id = activeWindow === 'information' ? 'life-window-heading' : 'life-reports-heading';\n     document.getElementById(id)?.focus();\n"
+}

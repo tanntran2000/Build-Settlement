@@ -1,0 +1,37 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-history-and-final-byte-context
+UTC start: 2026-12-11T09:59:26.874Z
+
+UTC start: 2026-12-11T09:59:26.877Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$packetRoot='C:/Users/Admin/.t3/local-drafts/headroom-01'; $partialPath=Join-Path $packetRoot 'STEP0-HOLD.md'; $historyPath=Join-Path $packetRoot 'STEP0-HOLD-1-partial.md'
+if ((Test-Path -LiteralPath $partialPath) -and !(Test-Path -LiteralPath $historyPath)) { Copy-Item -LiteralPath $partialPath -Destination $historyPath }
+$npcPath='packages/ui/src/NpcActionsPanel.svelte'; if (Test-Path -LiteralPath $npcPath) { $npcBytes=[IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $npcPath).Path); [pscustomobject]@{path=$npcPath;sha256=(Get-FileHash -Algorithm SHA256 -LiteralPath $npcPath).Hash.ToLower();bytes=$npcBytes.Length;cr=($npcBytes | Where-Object { $_ -eq 13 }).Count;lf=($npcBytes | Where-Object { $_ -eq 10 }).Count} | ConvertTo-Json -Compress }
+foreach ($readPath in @('packages/ui/src/__tests__/npc-interaction-forecast.test.ts','packages/ui/src/CharacterLifeCity.svelte')) { if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; if ($readPath.EndsWith('CharacterLifeCity.svelte')) { for ($rowIndex=71;$rowIndex -lt 84;$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } else { Select-String -LiteralPath $readPath -Pattern 'it\(|test\(' | ForEach-Object { Write-Output ('{0}:{1}: {2}' -f $readPath,$_.LineNumber,$_.Line.Trim()) } } } }
+STDOUT:
+{"path":"packages/ui/src/NpcActionsPanel.svelte","sha256":"e08df50c5f9ed0419dda3cc7582d605d02f3a1c0e4810efbdfb92a4b14219e0e","bytes":5788,"cr":79,"lf":79}
+packages/ui/src/__tests__/npc-interaction-forecast.test.ts:77: it('ordered rest forecasts use the same paid-wage opening as End Week', () => {
+packages/ui/src/CharacterLifeCity.svelte:72:   export async function focusManage(fromTile = false): Promise<void> {
+packages/ui/src/CharacterLifeCity.svelte:73:     if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
+packages/ui/src/CharacterLifeCity.svelte:74:       const previousFocus = document.activeElement;
+packages/ui/src/CharacterLifeCity.svelte:75:       try { await AcquisitionPanel.load(); await tick(); }
+packages/ui/src/CharacterLifeCity.svelte:76:       catch {
+packages/ui/src/CharacterLifeCity.svelte:77:         if (document.activeElement === previousFocus) managementHeading?.focus();
+packages/ui/src/CharacterLifeCity.svelte:78:         return;
+packages/ui/src/CharacterLifeCity.svelte:79:       }
+packages/ui/src/CharacterLifeCity.svelte:80:       if (document.activeElement !== previousFocus) return;
+packages/ui/src/CharacterLifeCity.svelte:81:     }
+packages/ui/src/CharacterLifeCity.svelte:82:     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
+packages/ui/src/CharacterLifeCity.svelte:83:     (acquisitionHeading ?? managementHeading)?.focus();
+packages/ui/src/CharacterLifeCity.svelte:84:   }
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:59:27.556Z
+
+Phase completed: step0-history-and-final-byte-context
+UTC end: 2026-12-11T09:59:27.557Z

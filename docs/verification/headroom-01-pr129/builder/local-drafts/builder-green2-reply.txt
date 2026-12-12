@@ -1,0 +1,37 @@
+**HOLD at `run:green2-home-robbery`: 6 passed, 2 failed.** I stopped without a retry, further edits, commit or push.
+
+**Model: gpt-6.1-sol · reasoning effort: xhigh.**
+
+The authorized H005 correction passed, and the first-download suite is now **9/9**. Both home-robbery failures occur at the existing focus assertion in [home-robbery.spec.ts:63](C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/tests/e2e/home-robbery.spec.ts:63):
+
+```text
+Locator: #life-reports-heading
+Expected: focused
+Received: inactive
+```
+
+The failing cases are the normal robbery at 1280 px and easy robbery at 1600 px. Both passed their payment-row and Money-balance assertions before the focus failure. The possible interaction between the guarded load-focus helper and the disappearing robbery control is recorded as a hypothesis for Claude to check; no post-HOLD probe was run.
+
+| Phase | Child exit | Runner exit | Result |
+|---|---:|---:|---|
+| `run:green2-first-download` | 0 | 0 | **9/9 passed** |
+| `run:green2-measure` | 0 | 0 | Exact built-asset measurement recorded |
+| `run:green2-ledger` | 0 | 0 | **8/8 passed** |
+| `run:green2-items` | 0 | 0 | **20/20 passed** |
+| `run:green2-mansion-needs` | 0 | 0 | **7/7 passed** |
+| `run:green2-home-robbery` | 1 | 1 | **6 passed / 2 failed — HOLD** |
+| Remaining targeted suites, typecheck and unit suite | — | — | Not run |
+| Commit, quiet, gates, smoke and push | — | — | Not run |
+
+The first download is **189,013 B gzip**, measured from the built index’s linked assets through the runner:
+
+- JavaScript: **183,148 B**
+- CSS: **5,865 B**
+- Saving from the 200,123 B base: **11,110 B**
+- Headroom under 200,000 B: **10,987 B**
+
+**Unit total:** not run. **Smoke total:** not run. **Pushed remote head:** none.
+
+HEAD remains `ca6afd9410df451b68a6904d62a14ff9e5c6b85d`; changes remain uncommitted on `feat/headroom-01-report-on-demand`.
+
+Evidence: [GREEN-REPORT.md](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/GREEN-REPORT.md), [measurement JSON](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/first-download-green2.json), [home-robbery log](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/green2-home-robbery.txt), [HOLD.txt](C:/Users/Admin/.t3/local-drafts/headroom-01/delivery/runner/HOLD.txt).

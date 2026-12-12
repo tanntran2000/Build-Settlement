@@ -1,0 +1,299 @@
+2026-12-11T14:45:06Z
+ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+5ee600386e3f92b593e396980b17987d97cb63dc
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 322 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.71 kB[22m[1m[22m[2m │ gzip:   0.41 kB[22m
+[2mdist/[22m[32massets/PixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[35massets/RolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[35massets/AcquisitionPanel-UiO7PClW.css       [39m[1m[2m  0.74 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+[2mdist/[22m[35massets/MarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[35massets/ItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[35massets/WorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[35massets/EquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[35massets/NpcSheet-jClO8eGk.css               [39m[1m[2m  2.34 kB[22m[1m[22m[2m │ gzip:   0.84 kB[22m
+[2mdist/[22m[35massets/MansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[35massets/index-D5RZr5EX.css                  [39m[1m[2m 32.60 kB[22m[1m[22m[2m │ gzip:   6.64 kB[22m
+[2mdist/[22m[36massets/RolePicker-DeyqVvDM.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+[2mdist/[22m[36massets/MarketPanel-BSPDLq2X.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[36massets/ItemCard-BcOVN1un.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[36massets/WorkshopPanel-C0AOhXDF.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+[2mdist/[22m[36massets/AcquisitionPanel-DwHtJpty.js        [39m[1m[2m  9.33 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+[2mdist/[22m[36massets/EquipmentView-CnkkWHPe.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.52 kB[22m
+[2mdist/[22m[36massets/MansionPanel-RH_0rwF8.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+[2mdist/[22m[36massets/NpcSheet-DKxsI-Th.js                [39m[1m[2m 17.72 kB[22m[1m[22m[2m │ gzip:   6.19 kB[22m
+[2mdist/[22m[36massets/index-BcRHlIj-.js                   [39m[1m[33m605.23 kB[39m[22m[2m │ gzip: 193.48 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 6.99s[39m
+build exit 0
+2026-12-11T14:45:39Z
+
+Running 9 tests using 1 worker
+
+[1/9] [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 200,000 B gzip
+  1) [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 200,000 B gzip 
+
+    Error: SoloWeekReport has its own file
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      53 |   const assets = (await readdir('packages/ui/dist/assets')).map(name => `assets/${name}`);
+      54 |   for (const component of PANELS) {
+    > 55 |     expect.soft(assets.some(path => chunk(component).test(path)), `${component} has its own file`).toBe(true);
+         |                                                                                                    ^
+      56 |     expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
+      57 |   }
+      58 |   for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:55:100
+
+    Error: expect(received).toBeLessThan(expected)
+
+    Expected: < 200000
+    Received:   200123
+
+      57 |   }
+      58 |   for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+    > 59 |   expect.soft(gzip).toBeLessThan(BUDGET);
+         |                     ^
+      60 | });
+      61 |
+      62 | test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:59:21
+
+    Error Context: test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-the-first-download-is-under-200-000-B-gzip-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[2/9] [chromium] › tests\e2e\first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens
+[3/9] [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file
+  2) [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file ───────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      80 |   await go(page, 'reports');
+      81 |   await expect(page.getByRole('region', { name: 'Weekly city report', exact: true }).getByText('No resolved week yet', { exact: true })).toBeVisible();
+    > 82 |   expect(loaded(requested, 'SoloWeekReport')).toBe(true);
+         |                                               ^
+      83 | });
+      84 |
+      85 | test('a panel that fails to load shows a message, logs once and the game keeps working', async ({ page }) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:82:47
+
+    Error Context: test-results\first-download-opening-a-panel-loads-its-own-file-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-opening-a-panel-loads-its-own-file-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-opening-a-panel-loads-its-own-file-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[4/9] [chromium] › tests\e2e\first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working
+[5/9] [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable
+  3) [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="reports"]').getByRole('alert')
+    Expected: "Could not load this panel."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="reports"]').getByRole('alert') with timeout 5000ms
+      - waiting for locator('[data-life-view="reports"]').getByRole('alert')
+
+
+      125 |   const reports = page.locator('[data-life-view="reports"]');
+      126 |   await expect(reports).toBeVisible();
+    > 127 |   await expect(reports.getByRole('alert')).toHaveText(failed);
+          |                                            ^
+      128 |   expect(reportRequests).toBe(1);
+      129 |   await expect(page.locator('#life-reports-heading')).toBeFocused();
+      130 |   const nextWeek = reports.getByRole('button', { name: 'Plan next week', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:127:44
+
+    Error Context: test-results\first-download-a-report-fi-0abfd--saving-and-End-Week-usable-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-report-fi-0abfd--saving-and-End-Week-usable-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-report-fi-0abfd--saving-and-End-Week-usable-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[6/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load focuses its heading after loading at 1280px
+  4) [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load focuses its heading after loading at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      213 |       const opener = page.locator('#life-nav-report');
+      214 |       await keyActivate(page, opener);
+    > 215 |       await expect.poll(() => reportRequests).toBe(1);
+          |                                               ^
+      216 |       const reports = page.locator('[data-life-view="reports"]');
+      217 |       const loading = reports.getByRole('status');
+      218 |       const region = reports.getByRole('region', { name: 'Weekly city report', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:215:47
+
+    Error Context: test-results\first-download-a-held-repo-2ce62-ing-after-loading-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-held-repo-2ce62-ing-after-loading-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-held-repo-2ce62-ing-after-loading-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[7/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps the next-week control focused at 1280px
+  5) [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps the next-week control focused at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      213 |       const opener = page.locator('#life-nav-report');
+      214 |       await keyActivate(page, opener);
+    > 215 |       await expect.poll(() => reportRequests).toBe(1);
+          |                                               ^
+      216 |       const reports = page.locator('[data-life-view="reports"]');
+      217 |       const loading = reports.getByRole('status');
+      218 |       const region = reports.getByRole('region', { name: 'Weekly city report', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:215:47
+
+    Error Context: test-results\first-download-a-held-repo-a61a9-k-control-focused-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-held-repo-a61a9-k-control-focused-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-held-repo-a61a9-k-control-focused-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[8/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after success at 1280px
+  6) [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after success at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      213 |       const opener = page.locator('#life-nav-report');
+      214 |       await keyActivate(page, opener);
+    > 215 |       await expect.poll(() => reportRequests).toBe(1);
+          |                                               ^
+      216 |       const reports = page.locator('[data-life-view="reports"]');
+      217 |       const loading = reports.getByRole('status');
+      218 |       const region = reports.getByRole('region', { name: 'Weekly city report', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:215:47
+
+    Error Context: test-results\first-download-a-held-repo-bcf62-cus-after-success-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-held-repo-bcf62-cus-after-success-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-held-repo-bcf62-cus-after-success-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+[9/9] [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after failure at 1280px
+  7) [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after failure at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 5000ms exceeded while waiting on the predicate
+
+      213 |       const opener = page.locator('#life-nav-report');
+      214 |       await keyActivate(page, opener);
+    > 215 |       await expect.poll(() => reportRequests).toBe(1);
+          |                                               ^
+      216 |       const reports = page.locator('[data-life-view="reports"]');
+      217 |       const loading = reports.getByRole('status');
+      218 |       const region = reports.getByRole('region', { name: 'Weekly city report', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\first-download.spec.ts:215:47
+
+    Error Context: test-results\first-download-a-held-repo-7df65-cus-after-failure-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\first-download-a-held-repo-7df65-cus-after-failure-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\first-download-a-held-repo-7df65-cus-after-failure-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  7 failed
+    [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 200,000 B gzip 
+    [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file ────────
+    [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable 
+    [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load focuses its heading after loading at 1280px 
+    [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps the next-week control focused at 1280px 
+    [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after success at 1280px 
+    [chromium] › tests\e2e\first-download.spec.ts:200:3 › a held report load keeps body focus after failure at 1280px 
+  2 passed (1.0m)
+playwright exit 1
+2026-12-11T14:46:44Z

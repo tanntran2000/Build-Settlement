@@ -1,0 +1,30 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-order-and-household-tests
+UTC start: 2026-12-11T09:51:53.747Z
+
+UTC start: 2026-12-11T09:51:53.749Z
+Command: git grep -n -E R-032|report-order|report order|With your household|PANEL_LOAD_FAILED|Occurrences: -- packages/ui/src/__tests__ tests/e2e packages/ui/src/OptionsDialog.svelte packages/ui/src/ErrorLogView.svelte
+STDOUT:
+packages/ui/src/__tests__/lazy-panel.test.ts:30:    expect(errorLog.record).toHaveBeenCalledWith('RUNTIME', 'PANEL_LOAD_FAILED');
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:17:it('R-032 report-phase Order targets equal the next Planning forecast and End Week with Curfew', () => {
+tests/e2e/character-life-navigation.helpers.ts:719:    const oldCount = coalesced ? Number(oldParagraphs[4].textContent!.match(/^Occurrences: (\d+)/)![1]) : 0;
+tests/e2e/character-life-navigation.helpers.ts:721:    check(paragraphs[4].textContent === `Occurrences: ${count} · App version: ${version} · Build unavailable`, 'occurrence/version');
+tests/e2e/character-life-navigation.helpers.ts:729:      expected.children[4].textContent = `Occurrences: ${count} · App version: ${version} · Build unavailable`;
+tests/e2e/error-log.spec.ts:54:  await expect(panel(page)).toContainText('INVALID_WORKFORCE_INPUT'); await expect(panel(page)).toContainText('Occurrences: 2');
+tests/e2e/error-log.spec.ts:55:  await page.reload();await importLife(page,makeLife());await go(page,'session');await page.getByRole('button',{name:'Options',exact:true}).click(); await expect(panel(page)).toContainText('Occurrences: 2');
+tests/e2e/error-log.spec.ts:63:  await page.reload();await importLife(page,makeLife());await go(page,'session');await page.getByRole('button',{name:'Options',exact:true}).click(); await expect(page.locator('aside')).toContainText('Week 1'); await expect(panel(page)).toContainText('Occurrences: 2');
+tests/e2e/error-log.spec.ts:126:  expect(prevented).toEqual([false, false]); await expect(panel(page)).toContainText('Occurrences: 10000');
+tests/e2e/first-download.spec.ts:89:  const entry = log.getByRole('listitem').filter({ hasText: 'PANEL_LOAD_FAILED' });
+tests/e2e/first-download.spec.ts:91:  await expect(entry).toContainText(/Occurrences: 1 ·/);
+tests/e2e/npc-actions.spec.ts:131:      const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:51:53.812Z
+
+Phase completed: step0-order-and-household-tests
+UTC end: 2026-12-11T09:51:53.818Z

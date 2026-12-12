@@ -1,0 +1,30 @@
+fix(ui): keep base focus when the report opens from the city
+
+Remove the conditional first-open load branch from focusLifeReport so the
+City Open Report control and robbery answers focus the eager heading as on
+base. Keep the held-load guard for End Week and shell Report navigation.
+The three function-body lines match base ca6afd9 byte for byte, including
+the original checkout line endings. No test changes.
+
+Owner Tân decisions (verbatim):
+"Giữ C3, xử lý trước P7-D (Recommended)"
+"nghiên cứu nếu vượt thì xem điều kiện nó mang lại. Nếu tốt cho gameplay thì có thể cho phép vượt"
+"Tải sau màn báo cáo (Recommended)"
+"Trả về 200.000 B (Recommended)"
+"Tải sau + giữ nút ở ngoài (Recommended)"
+"Ok duyệt"
+"Cho làm tiếp, sửa nháp gọn hơn (Recommended)"
+"Chuyển luôn signedMilli (Recommended)"
+"Giữ locked, chỉ bỏ onnextweek (Recommended)"
+"Thêm 3 file, chỉ đổi chỗ tìm nút (Recommended)"
+"Sửa hợp đồng test trước"
+"Focus chỉ ở 1280px (Recommended)"
+"Mở HOLD, đọc file trực tiếp (Recommended)"
+"Cho dùng Get-Content (Recommended)"
+"Cho làm GREEN (Recommended)"
+"Đếm 'không tải lại' (Recommended)"
+"Dừng, xem lại toàn bộ"
+"A đi"
+"A2: focusLifeReport về đúng code cũ (Recommended)"
+
+Co-Authored-By: Codex <noreply@openai.com>

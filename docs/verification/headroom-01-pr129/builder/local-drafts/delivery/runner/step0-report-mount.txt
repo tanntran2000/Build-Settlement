@@ -1,0 +1,378 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-report-mount
+UTC start: 2026-12-11T09:33:11.316Z
+
+UTC start: 2026-12-11T09:33:11.318Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readSpec in @(@{path='packages/ui/src/TileManagement.svelte';first=255;last=400},@{path='packages/ui/src/CharacterLifeShell.svelte';first=1;last=245},@{path='packages/ui/src/character-life-navigation.ts';first=1;last=150})) { $readPath=$readSpec.path; if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=$readSpec.first-1;$rowIndex -lt [Math]::Min($readSpec.last,$readLines.Length);$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+packages/ui/src/TileManagement.svelte:255:     if (result.volatile) {
+packages/ui/src/TileManagement.svelte:256:       importRead++;
+packages/ui/src/TileManagement.svelte:257:       error = ''; saveNotice = '';
+packages/ui/src/TileManagement.svelte:258:       leavePromptOpen = true;
+packages/ui/src/TileManagement.svelte:259:       await tick();
+packages/ui/src/TileManagement.svelte:260:       leaveDialog.showModal();
+packages/ui/src/TileManagement.svelte:261:       return;
+packages/ui/src/TileManagement.svelte:262:     }
+packages/ui/src/TileManagement.svelte:263:     onexit(false);
+packages/ui/src/TileManagement.svelte:264:   }
+packages/ui/src/TileManagement.svelte:265: </script>
+packages/ui/src/TileManagement.svelte:266: 
+packages/ui/src/TileManagement.svelte:267: {#if state.society?.crisis.stage === 'fallen'}
+packages/ui/src/TileManagement.svelte:268:   <CityFallen fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
+packages/ui/src/TileManagement.svelte:269: {:else if lifeMode && outside && npcs && player && profiles}
+packages/ui/src/TileManagement.svelte:270:   <CharacterLifeShell bind:this={lifeShell}
+packages/ui/src/TileManagement.svelte:271:     state={activeWindow === 'information' ? planningOrderCity({ city: state, outside, npcs, player, profiles }) : state}
+packages/ui/src/TileManagement.svelte:272:     {report} storageSession={{city:state,outside,npcs,player,profiles}} recoveryLine={healthLine({city:state,outside,npcs,player,profiles})} bind:destination bind:activeWindow {error} status={lifeStatus} {unapplied} onchoose={(cardId,option)=>command('CHOOSE_CARD_OPTION',{cardId,option})} onanswerrobbery={option => { if (command('ANSWER_ROBBERY', { option })) void focusLifeReport(); }} onendweek={endLifeWeek} onmainmenu={mainMenu} onpurse={command}>
+packages/ui/src/TileManagement.svelte:273:     {#snippet playerInfo()}
+packages/ui/src/TileManagement.svelte:274:       <p>{player!.character.name}</p><p>Leader of Haven</p>
+packages/ui/src/TileManagement.svelte:275:     {/snippet}
+packages/ui/src/TileManagement.svelte:276:     {#snippet city()}
+packages/ui/src/TileManagement.svelte:277:       <section class="card life-requirements" aria-label="City Requirements">
+packages/ui/src/TileManagement.svelte:278:         <header><h3>City Requirements</h3>
+packages/ui/src/TileManagement.svelte:279:         {#if report}<p>Last resolved week: {formatLifeWeek(report.week)}</p>
+packages/ui/src/TileManagement.svelte:280:         {:else}<p>No resolved week yet</p>{/if}
+packages/ui/src/TileManagement.svelte:281:         </header>
+packages/ui/src/TileManagement.svelte:282:         <div class="requirements-strip">
+packages/ui/src/TileManagement.svelte:283:           <div>
+packages/ui/src/TileManagement.svelte:284:             {#if report}
+packages/ui/src/TileManagement.svelte:285:               {@const fulfillment = formatFulfillment(report.foodConsumedMilli, report.foodDemandMilli)}
+packages/ui/src/TileManagement.svelte:286:               <div class="requirement-heading"><h4>Food</h4><p data-testid="life-requirement-food">{units(report.foodConsumedMilli)} / {units(report.foodDemandMilli)} · {fulfillment}</p></div>
+packages/ui/src/TileManagement.svelte:287:               {#if fulfillment.endsWith('%')}<div class="fulfillment-track" data-fulfillment-track="food" aria-hidden="true"><span style:width={fulfillment}></span></div>{/if}
+packages/ui/src/TileManagement.svelte:288:             {:else}<h4>Food</h4>{/if}
+packages/ui/src/TileManagement.svelte:289:             <details><summary>Food requirements</summary>
+packages/ui/src/TileManagement.svelte:290:               <h3>Current inventory</h3>
+packages/ui/src/TileManagement.svelte:291:               <dl><div><dt>Food stock</dt><dd data-testid="trial-stock-food">{units(settlement.inventory.food)}</dd></div></dl>
+packages/ui/src/TileManagement.svelte:292:             </details>
+packages/ui/src/TileManagement.svelte:293:           </div>
+packages/ui/src/TileManagement.svelte:294:           <div>
+packages/ui/src/TileManagement.svelte:295:             {#if report}
+packages/ui/src/TileManagement.svelte:296:               {@const fulfillment = formatFulfillment(report.goods.servedMilli, report.goods.demandMilli)}
+packages/ui/src/TileManagement.svelte:297:               <div class="requirement-heading"><h4>Goods</h4><p data-testid="life-requirement-goods">{units(report.goods.servedMilli)} / {units(report.goods.demandMilli)} · {fulfillment}</p></div>
+packages/ui/src/TileManagement.svelte:298:               {#if fulfillment.endsWith('%')}<div class="fulfillment-track" data-fulfillment-track="goods" aria-hidden="true"><span style:width={fulfillment}></span></div>{/if}
+packages/ui/src/TileManagement.svelte:299:             {:else}<h4>Goods</h4>{/if}
+packages/ui/src/TileManagement.svelte:300:             {#if state.goodsStock}<details><summary>Goods requirements</summary>
+packages/ui/src/TileManagement.svelte:301:               <h3>Current inventory</h3><dl><div><dt>Goods stock</dt><dd data-testid="trial-stock-goods">{units(state.goodsStock.amountMilli)}</dd></div></dl>
+packages/ui/src/TileManagement.svelte:302:             </details>{/if}
+packages/ui/src/TileManagement.svelte:303:           </div>
+packages/ui/src/TileManagement.svelte:304:         </div>
+packages/ui/src/TileManagement.svelte:305:       </section>
+packages/ui/src/TileManagement.svelte:306:       {#if npcs && outside && player && profiles}
+packages/ui/src/TileManagement.svelte:307:       <CharacterLifeCity session={{city:state,outside,npcs,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
+packages/ui/src/TileManagement.svelte:308:         onselect={id => { selectTile(id); void openLifeCity(true); }} onworkersinput={() => { workforceError = ''; }} onworkersinvalid={() => errorLog.record('RUNTIME','INVALID_WORKFORCE_INPUT')} oncommand={command} onopenreports={() => { destination = 'reports'; activeWindow = null; void focusLifeReport(); }} />
+packages/ui/src/TileManagement.svelte:309:       {/if}
+packages/ui/src/TileManagement.svelte:310:     {/snippet}
+packages/ui/src/TileManagement.svelte:311:     {#snippet characters()}
+packages/ui/src/TileManagement.svelte:312:       {#if outside && npcs && player && profiles}
+packages/ui/src/TileManagement.svelte:313:         {#key uiEpoch}
+packages/ui/src/TileManagement.svelte:314:         <CharacterLifeCharacters bind:this={lifeCharacters} session={{ city: state, outside, npcs, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
+packages/ui/src/TileManagement.svelte:315:           onapply={next => { ({ city: state, outside, npcs, player, profiles } = next); saveNotice = ''; error = ''; }} />
+packages/ui/src/TileManagement.svelte:316:         {/key}
+packages/ui/src/TileManagement.svelte:317:       {/if}
+packages/ui/src/TileManagement.svelte:318:     {/snippet}
+packages/ui/src/TileManagement.svelte:319:     {#snippet reports()}
+packages/ui/src/TileManagement.svelte:320:       <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+packages/ui/src/TileManagement.svelte:321:     {/snippet}
+packages/ui/src/TileManagement.svelte:322:     {#snippet session()}
+packages/ui/src/TileManagement.svelte:323:   <section class="card" aria-label="Planning checkpoints">
+packages/ui/src/TileManagement.svelte:324:     <h3>Planning checkpoint</h3>
+packages/ui/src/TileManagement.svelte:325:     <p>Difficulty: {state.society?.difficulty === 'easy' ? 'Easy' : 'Normal'}</p>
+packages/ui/src/TileManagement.svelte:326:     <p>Save or restore a Planning checkpoint in this browser or a JSON file.</p>
+packages/ui/src/TileManagement.svelte:327:     <details><summary>About checkpoints</summary>
+packages/ui/src/TileManagement.svelte:328:     <p>Save locally keeps one checkpoint in this browser profile and site, replacing the previous one; clearing site data removes it. Export a JSON file as a portable backup; Import replaces the current plan after validation. Version 14 checkpoints upgrade when loaded.</p>
+packages/ui/src/TileManagement.svelte:329: </details>
+packages/ui/src/TileManagement.svelte:330:     {#if locked}<p>Choose Plan next week before saving, continuing, exporting or importing.</p>{/if}
+packages/ui/src/TileManagement.svelte:331:     <button disabled={checkpointLocked} onclick={saveLocally}>Save locally</button>
+packages/ui/src/TileManagement.svelte:332:     <button disabled={checkpointLocked} onclick={() => continueLocally()}>Continue locally</button>
+packages/ui/src/TileManagement.svelte:333:     <button disabled={checkpointLocked} onclick={exportCheckpoint}>Export checkpoint</button>
+packages/ui/src/TileManagement.svelte:334:     <label for="tile-save-file">Import checkpoint</label>
+packages/ui/src/TileManagement.svelte:335:     <input id="tile-save-file" type="file" accept=".json,application/json" disabled={checkpointLocked} onchange={importCheckpoint} />
+packages/ui/src/TileManagement.svelte:336:     {#if saveNotice}<p role="status">{saveNotice}</p>{/if}
+packages/ui/src/TileManagement.svelte:337:   </section>
+packages/ui/src/TileManagement.svelte:338: 
+packages/ui/src/TileManagement.svelte:339:     {/snippet}
+packages/ui/src/TileManagement.svelte:340:     {#snippet help()}
+packages/ui/src/TileManagement.svelte:341: <details class="card"><summary>Getting started</summary><p>Your 100 residents are Free residents, Makers, Luminaries and Merchants, each with their own housing. Farm and Food Processor start with 2 WF each; the Market on spec-1 distributes stored Goods. Build inside the walls on plots of the matching tier, and extend the wall to open more plots.</p></details>
+packages/ui/src/TileManagement.svelte:342: <details class="card"><summary>Weekly rules</summary><p>TRIAL: each class eats and uses Goods separately; the Bound eat last. Missing Food, Goods or housing lowers that class's satisfaction and stops its arrivals. Each class supplies 1 WF per 10 residents; Elites do not work.</p></details>
+packages/ui/src/TileManagement.svelte:343: <details class="card"><summary>About this build</summary><p>Balance and building policies are TRIAL. Character profiles are TRIAL content. NPC life events appear in History when they occur. Household interactions are available in the NPC sheet.</p></details>
+packages/ui/src/TileManagement.svelte:344:     {/snippet}
+packages/ui/src/TileManagement.svelte:345:   </CharacterLifeShell>
+packages/ui/src/TileManagement.svelte:346:   <dialog bind:this={leaveDialog} aria-labelledby="session-only-checkpoint-title" onclose={() => { leavePromptOpen = false; }}>
+packages/ui/src/TileManagement.svelte:347:     {#if leavePromptOpen}
+packages/ui/src/TileManagement.svelte:348:       <h2 id="session-only-checkpoint-title">Session-only checkpoint</h2>
+packages/ui/src/TileManagement.svelte:349:       <p>{SESSION_ONLY_CHECKPOINT_MESSAGE}</p>
+packages/ui/src/TileManagement.svelte:350:       <button onclick={exportCheckpoint}>Export checkpoint</button>
+packages/ui/src/TileManagement.svelte:351:       <button onclick={() => { leaveDialog.close(); onexit(true); }}>Return to title</button>
+packages/ui/src/TileManagement.svelte:352:       <button onclick={() => leaveDialog.close()}>Stay in game</button>
+packages/ui/src/TileManagement.svelte:353:       {#if saveNotice}<p role="status">{saveNotice}</p>{/if}
+packages/ui/src/TileManagement.svelte:354:       {#if error}<p role="alert">{error}</p>{/if}
+packages/ui/src/TileManagement.svelte:355:     {/if}
+packages/ui/src/TileManagement.svelte:356:   </dialog>
+packages/ui/src/TileManagement.svelte:357: {/if}
+packages/ui/src/TileManagement.svelte:358: 
+packages/ui/src/TileManagement.svelte:359: <style>
+packages/ui/src/TileManagement.svelte:360:   dialog { max-width: min(420px, calc(100vw - 32px)); }
+packages/ui/src/TileManagement.svelte:361:   dialog button { margin: 4px; }
+packages/ui/src/TileManagement.svelte:362:   dialog::backdrop { background: rgb(0 0 0 / 65%); }
+packages/ui/src/TileManagement.svelte:363: p{margin:8px 0;line-height:1.5}.card{margin-bottom:16px}.requirements-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.requirements-strip>div{min-width:0;overflow-wrap:anywhere}.life-requirements{background:var(--bg-tertiary);padding:20px;margin-bottom:22px}.life-requirements header{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.requirement-heading{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}.fulfillment-track{height:8px;background:var(--bg-primary);border-radius:4px;overflow:hidden}.fulfillment-track span{display:block;height:100%;background:var(--accent-green)}label{display:block;margin:12px 0}input{max-width:100%}@media(max-width:500px){.requirements-strip{grid-template-columns:minmax(0,1fr)}}
+packages/ui/src/TileManagement.svelte:364: </style>
+packages/ui/src/CharacterLifeShell.svelte:1: <script lang="ts">
+packages/ui/src/CharacterLifeShell.svelte:2:   import './ledger-theme.css';
+packages/ui/src/CharacterLifeShell.svelte:3:   import { tick, type Snippet } from 'svelte';
+packages/ui/src/CharacterLifeShell.svelte:4:   import { actionPointsLeft, NPC_INTERACTION, mansionPlanningEffects, type CharacterLifeSessionState, type TileTrialState, type TileTrialReport, type HomeRobberyOption } from '@haven/core';
+packages/ui/src/CharacterLifeShell.svelte:5:   import { soldiersRow, lawsRow, storageView, orderRows, crisisRow, standingRow, crimeChanceRow } from './society-view.js';
+packages/ui/src/CharacterLifeShell.svelte:6:   import CrisisCard from './CrisisCard.svelte';
+packages/ui/src/CharacterLifeShell.svelte:7:   import HomeRobberyCard from './HomeRobberyCard.svelte';
+packages/ui/src/CharacterLifeShell.svelte:8:   import PursePanel from './PursePanel.svelte';
+packages/ui/src/CharacterLifeShell.svelte:9:   import SocietyPopulation from './SocietyPopulation.svelte';
+packages/ui/src/CharacterLifeShell.svelte:10:   import OptionsDialog from './OptionsDialog.svelte';
+packages/ui/src/CharacterLifeShell.svelte:11:   import { formatMilli } from './milli-format.js';
+packages/ui/src/CharacterLifeShell.svelte:12:   import { formatLifeWeek } from './life-calendar.js';
+packages/ui/src/CharacterLifeShell.svelte:13:   import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-letters.js';
+packages/ui/src/CharacterLifeShell.svelte:14:   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
+packages/ui/src/CharacterLifeShell.svelte:15: 
+packages/ui/src/CharacterLifeShell.svelte:16:   export let state: TileTrialState;
+packages/ui/src/CharacterLifeShell.svelte:17:   export let storageSession: CharacterLifeSessionState;
+packages/ui/src/CharacterLifeShell.svelte:18:   export let recoveryLine: string;
+packages/ui/src/CharacterLifeShell.svelte:19:   export let report: Readonly<TileTrialReport> | null;
+packages/ui/src/CharacterLifeShell.svelte:20:   export let destination: LifeDestination;
+packages/ui/src/CharacterLifeShell.svelte:21:   export let activeWindow: LifeWindow;
+packages/ui/src/CharacterLifeShell.svelte:22:   export let error: string;
+packages/ui/src/CharacterLifeShell.svelte:23:   export let status: string;
+packages/ui/src/CharacterLifeShell.svelte:24:   export let unapplied: { id: string; label: string; onopen: () => void }[];
+packages/ui/src/CharacterLifeShell.svelte:25:   export let onchoose: (cardId:string,option:import('@haven/core').CardOption)=>void;
+packages/ui/src/CharacterLifeShell.svelte:26:   export let onanswerrobbery: (option: HomeRobberyOption) => void;
+packages/ui/src/CharacterLifeShell.svelte:27:   export let onendweek: (opener: HTMLButtonElement) => void;
+packages/ui/src/CharacterLifeShell.svelte:28:   export let onmainmenu: () => void;
+packages/ui/src/CharacterLifeShell.svelte:29:   export let onpurse: (type: 'SET_LEVY' | 'DONATE_MONEY', fields: Record<string, unknown>) => boolean;
+packages/ui/src/CharacterLifeShell.svelte:30:   export let playerInfo: Snippet;
+packages/ui/src/CharacterLifeShell.svelte:31:   export let city: Snippet;
+packages/ui/src/CharacterLifeShell.svelte:32:   export let characters: Snippet;
+packages/ui/src/CharacterLifeShell.svelte:33:   export let reports: Snippet;
+packages/ui/src/CharacterLifeShell.svelte:34:   export let session: Snippet;
+packages/ui/src/CharacterLifeShell.svelte:35:   export let help: Snippet;
+packages/ui/src/CharacterLifeShell.svelte:36:   let dialog: HTMLDialogElement;
+packages/ui/src/CharacterLifeShell.svelte:37:   let optionsOpen = false;
+packages/ui/src/CharacterLifeShell.svelte:38:   let actionsDismissed = false;
+packages/ui/src/CharacterLifeShell.svelte:39:   let endWeekClickTime = Number.NEGATIVE_INFINITY;
+packages/ui/src/CharacterLifeShell.svelte:40:   let opener: HTMLElement | null = null;
+packages/ui/src/CharacterLifeShell.svelte:41:   // Report focus can scroll another control under repeated End Week presses; block focus and activation.
+packages/ui/src/CharacterLifeShell.svelte:42:   function guardEndWeekRepeat(event: MouseEvent): void {
+packages/ui/src/CharacterLifeShell.svelte:43:     const elapsed = event.timeStamp - endWeekClickTime;
+packages/ui/src/CharacterLifeShell.svelte:44:     if (event.detail > 1 && elapsed >= 0 && elapsed <= 500) {
+packages/ui/src/CharacterLifeShell.svelte:45:       event.preventDefault();
+packages/ui/src/CharacterLifeShell.svelte:46:       event.stopPropagation();
+packages/ui/src/CharacterLifeShell.svelte:47:     }
+packages/ui/src/CharacterLifeShell.svelte:48:   }
+packages/ui/src/CharacterLifeShell.svelte:49:   function guardEndWeekMouseDown(event: MouseEvent): void {
+packages/ui/src/CharacterLifeShell.svelte:50:     const elapsed = event.timeStamp - endWeekClickTime;
+packages/ui/src/CharacterLifeShell.svelte:51:     if (event.detail > 1 && elapsed >= 0 && elapsed <= 500) event.preventDefault();
+packages/ui/src/CharacterLifeShell.svelte:52:   }
+packages/ui/src/CharacterLifeShell.svelte:53:   const windowNames = { information: 'Information', player: 'Player', population: 'Population' } as const;
+packages/ui/src/CharacterLifeShell.svelte:54:   export async function openWindow(next: Exclude<LifeWindow, null>, source: HTMLElement): Promise<void> {
+packages/ui/src/CharacterLifeShell.svelte:55:     opener = source;
+packages/ui/src/CharacterLifeShell.svelte:56:     activeWindow = next;
+packages/ui/src/CharacterLifeShell.svelte:57:     await tick();
+packages/ui/src/CharacterLifeShell.svelte:58:     if (activeWindow !== next) return;
+packages/ui/src/CharacterLifeShell.svelte:59:     if (!dialog.open) dialog.showModal();
+packages/ui/src/CharacterLifeShell.svelte:60:     await tick();
+packages/ui/src/CharacterLifeShell.svelte:61:     if (dialog.open && activeWindow === next) dialog.querySelector<HTMLElement>('#life-window-heading')?.focus();
+packages/ui/src/CharacterLifeShell.svelte:62:   }
+packages/ui/src/CharacterLifeShell.svelte:63:   export function closeWindow(): void {
+packages/ui/src/CharacterLifeShell.svelte:64:     if (dialog.open) dialog.close();
+packages/ui/src/CharacterLifeShell.svelte:65:     activeWindow = null;
+packages/ui/src/CharacterLifeShell.svelte:66:     const source = opener;
+packages/ui/src/CharacterLifeShell.svelte:67:     opener = null;
+packages/ui/src/CharacterLifeShell.svelte:68:     source?.focus();
+packages/ui/src/CharacterLifeShell.svelte:69:   }
+packages/ui/src/CharacterLifeShell.svelte:70:   $: settlement = state.world.settlements[state.world.activeSettlementId!];
+packages/ui/src/CharacterLifeShell.svelte:71:   $: locked = state.phase === 'report';
+packages/ui/src/CharacterLifeShell.svelte:72:   $: robbery = storageSession.player.purse.robbery;
+packages/ui/src/CharacterLifeShell.svelte:73:   $: mansion = mansionPlanningEffects(storageSession);
+packages/ui/src/CharacterLifeShell.svelte:74:   $: endWeekReason = state.society?.pendingCard ? 'Answer the crisis first.' : robbery ? 'Answer the robbery first.' : '';
+packages/ui/src/CharacterLifeShell.svelte:75: 
+packages/ui/src/CharacterLifeShell.svelte:76:   async function chooseCrisis(cardId: string, option: import('@haven/core').CardOption) {
+packages/ui/src/CharacterLifeShell.svelte:77:     onchoose(cardId, option);
+packages/ui/src/CharacterLifeShell.svelte:78:     if (robbery) {
+packages/ui/src/CharacterLifeShell.svelte:79:       await tick();
+packages/ui/src/CharacterLifeShell.svelte:80:       if (!state.society?.pendingCard) document.getElementById('home-robbery-title')?.focus();
+packages/ui/src/CharacterLifeShell.svelte:81:     }
+packages/ui/src/CharacterLifeShell.svelte:82:   }
+packages/ui/src/CharacterLifeShell.svelte:83:   $: views = [
+packages/ui/src/CharacterLifeShell.svelte:84:     { id: 'city' as const, label: 'City', content: city },
+packages/ui/src/CharacterLifeShell.svelte:85:     { id: 'characters' as const, label: 'Characters', content: characters },
+packages/ui/src/CharacterLifeShell.svelte:86:     { id: 'reports' as const, label: 'Report', content: reports },
+packages/ui/src/CharacterLifeShell.svelte:87:     { id: 'session' as const, label: 'Session', content: session },
+packages/ui/src/CharacterLifeShell.svelte:88:     { id: 'help' as const, label: 'Help', content: help },
+packages/ui/src/CharacterLifeShell.svelte:89:   ];
+packages/ui/src/CharacterLifeShell.svelte:90: </script>
+packages/ui/src/CharacterLifeShell.svelte:91: 
+packages/ui/src/CharacterLifeShell.svelte:92: {#snippet urgentLetter()}
+packages/ui/src/CharacterLifeShell.svelte:93:   <CrisisCard {state} onchoose={chooseCrisis} />
+packages/ui/src/CharacterLifeShell.svelte:94:   {#if !state.society?.pendingCard && robbery}
+packages/ui/src/CharacterLifeShell.svelte:95:     <HomeRobberyCard purse={storageSession.player.purse} security={state.society!.order.security} {locked} {mansion} onanswer={onanswerrobbery} />
+packages/ui/src/CharacterLifeShell.svelte:96:   {/if}
+packages/ui/src/CharacterLifeShell.svelte:97: {/snippet}
+packages/ui/src/CharacterLifeShell.svelte:98: 
+packages/ui/src/CharacterLifeShell.svelte:99: <main class="ledger-shell" lang="en" data-testid="life-shell" data-revision={state.revision} onclickcapture={guardEndWeekRepeat} onmousedowncapture={guardEndWeekMouseDown}>
+packages/ui/src/CharacterLifeShell.svelte:100:   <aside aria-label="Life status and navigation">
+packages/ui/src/CharacterLifeShell.svelte:101:     <nav aria-label="Main">
+packages/ui/src/CharacterLifeShell.svelte:102:       <div class="card ledger-board" data-life-nav-zone="top">
+packages/ui/src/CharacterLifeShell.svelte:103:     <h1 class="ledger-parchment">Character Life</h1>
+packages/ui/src/CharacterLifeShell.svelte:104:     <p>{formatLifeWeek(state.world.week)} · {locked ? 'Report' : 'Planning'}</p>
+packages/ui/src/CharacterLifeShell.svelte:105:     {#if !locked}<div class="actions-meter" class:dismissed={actionsDismissed}>
+packages/ui/src/CharacterLifeShell.svelte:106:       <button class="ledger-plaque" type="button" aria-describedby="life-actions-tip" onfocus={() => { actionsDismissed = false; }} onmouseenter={() => { actionsDismissed = false; }} onkeydown={event => { if (event.key === 'Escape') actionsDismissed = true; }}>Actions {actionPointsLeft(storageSession)}/{NPC_INTERACTION.actionPointsPerWeek}</button>
+packages/ui/src/CharacterLifeShell.svelte:107:       <div id="life-actions-tip" role="tooltip">
+packages/ui/src/CharacterLifeShell.svelte:108:         {#if storageSession.player.actions.entries.length}<ul>{#each storageSession.player.actions.entries as entry}<li>{INTERACTION_LABELS[entry.action]}{entry.npcId ? ' · ' + (storageSession.npcs.find(npc => npc.character.id === entry.npcId)?.character.name ?? 'Unknown NPC') : ''} · {INTERACTION_OUTCOMES[entry.outcome]}</li>{/each}</ul>{:else}<p>No actions used this week.</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:109:       </div>
+packages/ui/src/CharacterLifeShell.svelte:110:     </div>{/if}
+packages/ui/src/CharacterLifeShell.svelte:111:     <p>{recoveryLine}</p>
+packages/ui/src/CharacterLifeShell.svelte:112:     <div class="purse-balances">
+packages/ui/src/CharacterLifeShell.svelte:113:       <span class="balance-gold">Gold {formatMilli(settlement.inventory.gold)}</span>
+packages/ui/src/CharacterLifeShell.svelte:114:       <span class="balance-money" data-testid="purse-money">Money {formatMilli(storageSession.player.purse.moneyMilli)}</span>
+packages/ui/src/CharacterLifeShell.svelte:115:     </div>
+packages/ui/src/CharacterLifeShell.svelte:116:     <button class="ledger-wax" data-testid="life-end-week" disabled={!!endWeekReason} aria-disabled={locked || !!endWeekReason} onmousedown={event => { if (locked) event.preventDefault(); }} onclick={event => { endWeekClickTime = event.timeStamp; onendweek(event.currentTarget); }}>{endWeekReason || (locked ? 'Report open — Plan next week in Report' : 'End Week')}</button>
+packages/ui/src/CharacterLifeShell.svelte:117:     {#if unapplied.length}
+packages/ui/src/CharacterLifeShell.svelte:118:       <p>Unapplied changes ({unapplied.length})</p>
+packages/ui/src/CharacterLifeShell.svelte:119:       {#each unapplied as entry (entry.id)}<button onclick={entry.onopen}>{entry.label}</button>{/each}
+packages/ui/src/CharacterLifeShell.svelte:120:       <p>End Week uses applied settings only. Unapplied changes are not applied, and workforce input resets after the week.</p>
+packages/ui/src/CharacterLifeShell.svelte:121:     {/if}
+packages/ui/src/CharacterLifeShell.svelte:122:     {#if locked}<p>{report ? `${formatLifeWeek(report.week)} report open. ` : ''}Choose Plan next week in Report before changing the plan.</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:123:     <p role={activeWindow ? undefined : 'status'} aria-live={activeWindow ? undefined : 'polite'} aria-atomic="true">{status}</p>
+packages/ui/src/CharacterLifeShell.svelte:124:     {#if error}<p data-life-error role={activeWindow ? undefined : 'alert'} aria-hidden={activeWindow ? true : undefined}>{error}</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:125:         <button class="ledger-plaque" id="life-nav-information" aria-haspopup="dialog" onclick={event => { void openWindow('information', event.currentTarget); }}>Information</button>
+packages/ui/src/CharacterLifeShell.svelte:126:       </div>
+packages/ui/src/CharacterLifeShell.svelte:127:       <div class="card ledger-board" data-life-nav-zone="middle">
+packages/ui/src/CharacterLifeShell.svelte:128:         {#each ['player', 'population'] as id}
+packages/ui/src/CharacterLifeShell.svelte:129:           <button class="ledger-plaque" id={`life-nav-${id}`} aria-haspopup="dialog" onclick={event => { void openWindow(id as 'player' | 'population', event.currentTarget); }}>{windowNames[id as 'player' | 'population']}</button>
+packages/ui/src/CharacterLifeShell.svelte:130:         {/each}
+packages/ui/src/CharacterLifeShell.svelte:131:       </div>
+packages/ui/src/CharacterLifeShell.svelte:132:       <div class="card ledger-board" data-life-nav-zone="bottom">
+packages/ui/src/CharacterLifeShell.svelte:133:         {#each views.slice(3) as view}
+packages/ui/src/CharacterLifeShell.svelte:134:           <button class="ledger-plaque" id={`life-nav-${view.id}`} aria-current={destination === view.id ? 'page' : undefined} onclick={() => { destination = view.id; }}>{view.label}</button>
+packages/ui/src/CharacterLifeShell.svelte:135:         {/each}
+packages/ui/src/CharacterLifeShell.svelte:136:         <button class="ledger-plaque" id="life-nav-options" aria-haspopup="dialog" onclick={() => { optionsOpen = true; }}>Options</button>
+packages/ui/src/CharacterLifeShell.svelte:137:         <button class="ledger-plaque" id="life-nav-main-menu" aria-disabled={locked} aria-describedby={locked ? 'life-main-menu-reason' : undefined} onclick={() => { if (!locked) onmainmenu(); }}>Main menu</button>
+packages/ui/src/CharacterLifeShell.svelte:138:         {#if locked}<p id="life-main-menu-reason">Plan next week first.</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:139:       </div>
+packages/ui/src/CharacterLifeShell.svelte:140:     </nav>
+packages/ui/src/CharacterLifeShell.svelte:141:   </aside>
+packages/ui/src/CharacterLifeShell.svelte:142:   <div class="content">
+packages/ui/src/CharacterLifeShell.svelte:143:     <header class="content-header">
+packages/ui/src/CharacterLifeShell.svelte:144:       {#each views as view (view.id)}
+packages/ui/src/CharacterLifeShell.svelte:145:         <h2 id={`life-${view.id}-heading`} tabindex="-1" hidden={destination !== view.id}>{view.label}</h2>
+packages/ui/src/CharacterLifeShell.svelte:146:       {/each}
+packages/ui/src/CharacterLifeShell.svelte:147:       <nav aria-label="Views">
+packages/ui/src/CharacterLifeShell.svelte:148:         {#each views.slice(0, 3) as view}
+packages/ui/src/CharacterLifeShell.svelte:149:           <button class="ledger-plaque" id={`life-nav-${view.id === 'reports' ? 'report' : view.id}`} aria-current={destination === view.id ? 'page' : undefined} onclick={() => { destination = view.id; }}>{view.label}{#if view.id === 'reports' && locked}<span aria-hidden="true" class="new-marker">New</span>{/if}</button>
+packages/ui/src/CharacterLifeShell.svelte:150:         {/each}
+packages/ui/src/CharacterLifeShell.svelte:151:       </nav>
+packages/ui/src/CharacterLifeShell.svelte:152:     </header>
+packages/ui/src/CharacterLifeShell.svelte:153:     {#each views as view (view.id)}
+packages/ui/src/CharacterLifeShell.svelte:154:       <section data-life-view={view.id} data-life-window={view.id === 'reports' ? 'report' : undefined} hidden={destination !== view.id} aria-labelledby={`life-${view.id}-heading`}>
+packages/ui/src/CharacterLifeShell.svelte:155:         {#if view.id === 'reports'}
+packages/ui/src/CharacterLifeShell.svelte:156:           {#if report}
+packages/ui/src/CharacterLifeShell.svelte:157:             {#if report.foodDemandMilli > report.foodConsumedMilli}<p>Last week: Food unmet {formatMilli(report.foodDemandMilli - report.foodConsumedMilli)}</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:158:             {#if report.goods.demandMilli > report.goods.servedMilli}<p>Last week: Goods unmet {formatMilli(report.goods.demandMilli - report.goods.servedMilli)}</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:159:             {#if report.unpaidUpkeepMilli}<p>Last week: Unfunded upkeep {formatMilli(report.unpaidUpkeepMilli)}</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:160:           {/if}
+packages/ui/src/CharacterLifeShell.svelte:161:           {#if destination === 'reports' && activeWindow !== 'information'}{@render urgentLetter()}{/if}
+packages/ui/src/CharacterLifeShell.svelte:162:         {/if}
+packages/ui/src/CharacterLifeShell.svelte:163:         {@render view.content()}
+packages/ui/src/CharacterLifeShell.svelte:164:       </section>
+packages/ui/src/CharacterLifeShell.svelte:165:     {/each}
+packages/ui/src/CharacterLifeShell.svelte:166:   </div>
+packages/ui/src/CharacterLifeShell.svelte:167:   <dialog class="card ledger-parchment" bind:this={dialog} aria-labelledby="life-window-heading"
+packages/ui/src/CharacterLifeShell.svelte:168:     oncancel={event => { event.preventDefault(); closeWindow(); }} onclose={() => { if (!dialog.open) closeWindow(); }}>
+packages/ui/src/CharacterLifeShell.svelte:169:     <header><h2 id="life-window-heading" tabindex="-1">{activeWindow ? windowNames[activeWindow] : ''}</h2><button onclick={closeWindow}>Close</button></header>
+packages/ui/src/CharacterLifeShell.svelte:170:     {#if error && activeWindow}<p data-life-error role="alert">{error}</p>{/if}
+packages/ui/src/CharacterLifeShell.svelte:171:     <section hidden={activeWindow !== 'information'} aria-label="City stocks" data-testid="trial-stocks">
+packages/ui/src/CharacterLifeShell.svelte:172:       <div class="information-columns">
+packages/ui/src/CharacterLifeShell.svelte:173:       <div><h3>Resources</h3><dl class="stocks">
+packages/ui/src/CharacterLifeShell.svelte:174:         <div><dt>Gold</dt><dd data-testid="trial-stock-gold">{formatMilli(settlement.inventory.gold)}</dd></div>
+packages/ui/src/CharacterLifeShell.svelte:175:         {#each storageView(state, storageSession) as row}<div><dt>{row.good}</dt><dd><span data-testid={`trial-storage-${row.good.toLowerCase()}`}>{formatMilli(Math.round(row.amount*1000))}</span> / {formatMilli(Math.round(row.capacity*1000))}</dd></div>{/each}
+packages/ui/src/CharacterLifeShell.svelte:176:       </dl></div>
+packages/ui/src/CharacterLifeShell.svelte:177:       <div class="city-status"><h3>City status</h3>
+packages/ui/src/CharacterLifeShell.svelte:178:       <p data-testid="trial-laws">{lawsRow(state)}</p>
+packages/ui/src/CharacterLifeShell.svelte:179:       <p data-testid="trial-soldiers">{soldiersRow(state)}</p>
+packages/ui/src/CharacterLifeShell.svelte:180:       <p data-testid="trial-standing">{standingRow(state)}</p>
+packages/ui/src/CharacterLifeShell.svelte:181:       <p data-testid="trial-crime-chance">{crimeChanceRow(state)}</p>
+packages/ui/src/CharacterLifeShell.svelte:182:       <p data-testid="trial-crisis">Crisis: {crisisRow(state)}</p>
+packages/ui/src/CharacterLifeShell.svelte:183:       <p>Happiness: <strong>{state.happiness}</strong> / 100</p>
+packages/ui/src/CharacterLifeShell.svelte:184:       {#each orderRows(state, mansion?.authority) as row}<p data-testid={`trial-order-${row.label.toLowerCase()}`}>{row.label} {row.value} → {row.target} · {row.band}</p>{/each}<p>Corruption: {state.society!.corruption} / 100 (TRIAL)</p>
+packages/ui/src/CharacterLifeShell.svelte:185:       </div>
+packages/ui/src/CharacterLifeShell.svelte:186:       </div>
+packages/ui/src/CharacterLifeShell.svelte:187:     </section>
+packages/ui/src/CharacterLifeShell.svelte:188:     {#if activeWindow === 'information'}{@render urgentLetter()}{/if}
+packages/ui/src/CharacterLifeShell.svelte:189:     <section hidden={activeWindow !== 'player'}>
+packages/ui/src/CharacterLifeShell.svelte:190:       {@render playerInfo()}
+packages/ui/src/CharacterLifeShell.svelte:191:       {#if activeWindow === 'player'}
+packages/ui/src/CharacterLifeShell.svelte:192:         <PursePanel purse={storageSession.player.purse} difficulty={state.society!.difficulty} security={state.society!.order.security} {locked} {mansion} oncommand={onpurse} />
+packages/ui/src/CharacterLifeShell.svelte:193:       {/if}
+packages/ui/src/CharacterLifeShell.svelte:194:     </section>
+packages/ui/src/CharacterLifeShell.svelte:195:     <section hidden={activeWindow !== 'population'}>
+packages/ui/src/CharacterLifeShell.svelte:196:       <SocietyPopulation {state} />
+packages/ui/src/CharacterLifeShell.svelte:197:     </section>
+packages/ui/src/CharacterLifeShell.svelte:198:     <!-- Announcements follow actions so changing text cannot move a repeated-click target. -->
+packages/ui/src/CharacterLifeShell.svelte:199:     <p id="life-modal-status" role={activeWindow ? 'status' : undefined} aria-live={activeWindow ? 'polite' : undefined} aria-atomic="true">{status}</p>
+packages/ui/src/CharacterLifeShell.svelte:200:   </dialog>
+packages/ui/src/CharacterLifeShell.svelte:201:   <OptionsDialog open={optionsOpen} onclose={() => { optionsOpen = false; }} />
+packages/ui/src/CharacterLifeShell.svelte:202: </main>
+packages/ui/src/CharacterLifeShell.svelte:203: 
+packages/ui/src/CharacterLifeShell.svelte:204: <style>
+packages/ui/src/CharacterLifeShell.svelte:205:   .actions-meter { position: relative; }
+packages/ui/src/CharacterLifeShell.svelte:206:   #life-actions-tip { display: none; position: absolute; inset-inline: 0; top: 100%; z-index: 3; box-sizing: border-box; padding: 8px; color: var(--ink); background: var(--bg-secondary); border: 1px solid var(--border-color); }
+packages/ui/src/CharacterLifeShell.svelte:207:   .actions-meter:not(.dismissed):is(:hover, :focus-within) #life-actions-tip { display: block; }
+packages/ui/src/CharacterLifeShell.svelte:208:   #life-actions-tip ul { margin: 0; padding-inline-start: 20px; }
+packages/ui/src/CharacterLifeShell.svelte:209:   main {
+packages/ui/src/CharacterLifeShell.svelte:210:     --bg-primary: #111b21; --bg-secondary: #1b2930; --bg-tertiary: #21322f;
+packages/ui/src/CharacterLifeShell.svelte:211:     --border-color: #3a4c52; --text-main: #eef3ed; --text-muted: #b0c0bf;
+packages/ui/src/CharacterLifeShell.svelte:212:     --accent-green: #b6d5b6; --accent-blue: #b6d5b6; --accent-gold: #e3c68e; --accent-red: #e3c68e;
+packages/ui/src/CharacterLifeShell.svelte:213:     --life-control-border: #78918b; --life-body-size: 16px; --life-card-heading: 20px;
+packages/ui/src/CharacterLifeShell.svelte:214:     --life-sidebar-width: 280px; --life-gap: 24px;
+packages/ui/src/CharacterLifeShell.svelte:215:     width: 100%; min-height: 100dvh; padding-right: 24px; display: grid;
+packages/ui/src/CharacterLifeShell.svelte:216:     grid-template-columns: var(--life-sidebar-width) minmax(0, 1fr); gap: var(--life-gap);
+packages/ui/src/CharacterLifeShell.svelte:217:     background: var(--bg-primary); color: var(--text-main); font-size: 16px; line-height: 1.4;
+packages/ui/src/CharacterLifeShell.svelte:218:   }
+packages/ui/src/CharacterLifeShell.svelte:219:   .purse-balances { display: flex; flex-wrap: wrap; column-gap: 12px; font-variant-numeric: tabular-nums; }
+packages/ui/src/CharacterLifeShell.svelte:220:   .balance-gold::before, .balance-money::before { content: ''; display: inline-block; width: 0.65em; height: 0.65em; margin-inline-end: 0.35em; border: 1px solid currentColor; }
+packages/ui/src/CharacterLifeShell.svelte:221:   .balance-gold::before { border-radius: 50%; background: var(--accent-gold); }
+packages/ui/src/CharacterLifeShell.svelte:222:   .balance-money::before { background: var(--accent-green); }
+packages/ui/src/CharacterLifeShell.svelte:223:   aside { position: sticky; top: 0; height: 100dvh; overflow-y: auto; align-self: start; padding: 18px 16px; background: #17242a; scroll-padding: 8px; }
+packages/ui/src/CharacterLifeShell.svelte:224:   .content { max-height: 100dvh; overflow-y: auto; margin-inline: -8px; padding: 18px 8px; scroll-padding: 8px; }
+packages/ui/src/CharacterLifeShell.svelte:225:   aside, .content, section { min-width: 0; overflow-wrap: anywhere; font-size: var(--life-body-size); }
+packages/ui/src/CharacterLifeShell.svelte:226:   [hidden] { display: none !important; }
+packages/ui/src/CharacterLifeShell.svelte:227:   h1 { font-size: 22px; } h2 { font-size: 26px; }
+packages/ui/src/CharacterLifeShell.svelte:228:   p { margin: 0; line-height: 1.5; }
+packages/ui/src/CharacterLifeShell.svelte:229:   .content-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; min-height: 42px; margin-bottom: 20px; }
+packages/ui/src/CharacterLifeShell.svelte:230:   .content-header h2 { margin: 0; line-height: 42px; }
+packages/ui/src/CharacterLifeShell.svelte:231:   nav[aria-label='Views'] { display: flex; flex-wrap: wrap; gap: 8px; }
+packages/ui/src/CharacterLifeShell.svelte:232:   nav[aria-label='Main'] { display: flex; flex-direction: column; gap: 20px; min-height: calc(100dvh - 36px); }
+packages/ui/src/CharacterLifeShell.svelte:233:   [data-life-nav-zone] { display: flex; flex-direction: column; gap: 10px; padding: 16px; }
+packages/ui/src/CharacterLifeShell.svelte:234:   [data-life-nav-zone='bottom'] { margin-top: auto; }
+packages/ui/src/CharacterLifeShell.svelte:235:   [data-life-nav-zone] p:empty:not([aria-live]) { display: none; }
+packages/ui/src/CharacterLifeShell.svelte:236:   [data-life-nav-zone] button { text-align: left; }
+packages/ui/src/CharacterLifeShell.svelte:237:   [data-life-nav-zone] p { font-size: var(--life-body-size); }
+packages/ui/src/CharacterLifeShell.svelte:238:   dialog { --life-dialog-top: 12px; position: fixed; inset: var(--life-dialog-top) 0 auto; margin: 0 auto; width: min(1020px, calc(100% - 24px)); max-height: calc(100dvh - var(--life-dialog-top) - 12px); overflow: auto; color: var(--text-main); background: var(--bg-tertiary); border-radius: 14px; padding: 24px; scroll-padding: 12px; font-size: var(--life-body-size); }
+packages/ui/src/CharacterLifeShell.svelte:239:   dialog::backdrop { background: rgb(9 17 20 / .8); }
+packages/ui/src/CharacterLifeShell.svelte:240:   dialog header { display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+packages/ui/src/CharacterLifeShell.svelte:241:   dialog h2 { margin: 0; font-size: 26px; }
+packages/ui/src/CharacterLifeShell.svelte:242:   dialog header button { min-width: 126px; }
+packages/ui/src/CharacterLifeShell.svelte:243:   .information-columns { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 32px; }
+packages/ui/src/CharacterLifeShell.svelte:244:   .information-columns > div { min-width: 0; }
+packages/ui/src/CharacterLifeShell.svelte:245:   .information-columns h3 { margin-bottom: 16px; }
+packages/ui/src/character-life-navigation.ts:1: export type LifeDestination = 'city' | 'characters' | 'reports' | 'session' | 'help';
+packages/ui/src/character-life-navigation.ts:2: export type LifeWindow = 'information' | 'player' | 'population' | null;
+packages/ui/src/character-life-navigation.ts:3: export type CharacterArea = 'description' | 'inventory' | 'work' | 'relations';
+packages/ui/src/character-life-navigation.ts:4: export interface PostDraftEntry { npcId: string; name: string }
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:33:11.791Z
+
+Phase completed: step0-report-mount
+UTC end: 2026-12-11T09:33:11.791Z

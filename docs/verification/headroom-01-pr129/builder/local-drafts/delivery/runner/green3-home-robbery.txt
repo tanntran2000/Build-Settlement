@@ -1,0 +1,39 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green3-home-robbery
+UTC start: 2026-12-11T15:29:33.634Z
+
+UTC start: 2026-12-11T15:29:33.639Z
+Command: npx playwright test tests/e2e/home-robbery.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 8 tests using 1 worker
+
+
+[1/8] [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280
+[2/8] [chromium] › tests\e2e\home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1280
+[3/8] [chromium] › tests\e2e\home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600
+[4/8] [chromium] › tests\e2e\home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1600
+[5/8] [chromium] › tests\e2e\home-robbery.spec.ts:137:1 › rejects a robbery card one milli above Money and preserves the session and local checkpoint
+[6/8] [chromium] › tests\e2e\home-robbery.spec.ts:160:1 › shows the exact card exposure and option losses after a permitted donation
+[7/8] [chromium] › tests\e2e\home-robbery.spec.ts:181:1 › blocks a 5 Money Market purchase only while the same balance includes a 4 Money hold
+[8/8] [chromium] › tests\e2e\home-robbery.spec.ts:220:1 › shows crisis first and resumes between the two answers from IndexedDB and JSON
+  8 passed (1.0m)
+
+STDERR:
+[WebServer] (node:23268) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:1164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-11T15:30:37.665Z
+
+Phase completed: green3-home-robbery
+UTC end: 2026-12-11T15:30:37.666Z

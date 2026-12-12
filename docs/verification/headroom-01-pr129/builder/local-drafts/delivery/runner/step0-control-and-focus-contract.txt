@@ -1,0 +1,162 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-control-and-focus-contract
+UTC start: 2026-12-11T09:56:07.267Z
+
+UTC start: 2026-12-11T09:56:07.270Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readSpec in @(@{path='packages/ui/src/TileManagement.svelte';first=226;last=247},@{path='packages/ui/src/__tests__/npc-actions-view.test.ts';first=187;last=200},@{path='tests/e2e/npc-actions.spec.ts';first=126;last=136},@{path='packages/ui/src/CharacterLifeCity.svelte';first=67;last=93},@{path='tests/e2e/character-life-navigation.spec.ts';first=664;last=732})) { $readPath=$readSpec.path; if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=$readSpec.first-1;$rowIndex -lt [Math]::Min($readSpec.last,$readLines.Length);$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+packages/ui/src/TileManagement.svelte:226:       loadWorldSession(result.state, expectedRevision, 'Checkpoint imported. Planning restored.');
+packages/ui/src/TileManagement.svelte:227:     } catch { if (ticket === importRead) checkpointError('Could not read the checkpoint file. Your game was preserved.'); }
+packages/ui/src/TileManagement.svelte:228:   }
+packages/ui/src/TileManagement.svelte:229:   async function saveLocally() {
+packages/ui/src/TileManagement.svelte:230:     const ticket = ++checkpointAction, fileTicket = importRead, expectedRevision = state.revision;
+packages/ui/src/TileManagement.svelte:231:     const result = await saveLocalCharacterLife({ city: state, outside, npcs, player, profiles });
+packages/ui/src/TileManagement.svelte:232:     if (ticket !== checkpointAction || fileTicket !== importRead || state.revision !== expectedRevision) return;
+packages/ui/src/TileManagement.svelte:233:     if (!result.success) { checkpointError(result.message); return; }
+packages/ui/src/TileManagement.svelte:234:     error = ''; saveNotice = result.volatile ? SESSION_ONLY_CHECKPOINT_MESSAGE
+packages/ui/src/TileManagement.svelte:235:       : result.replaced ? 'Saved in this browser. Replaced the previous local checkpoint.' : 'Saved in this browser.';
+packages/ui/src/TileManagement.svelte:236:   }
+packages/ui/src/TileManagement.svelte:237:   async function continueLocally() {
+packages/ui/src/TileManagement.svelte:238:     const ticket = ++checkpointAction, fileTicket = importRead, expectedRevision = state.revision;
+packages/ui/src/TileManagement.svelte:239:     const result = await readLocalCharacterLife();
+packages/ui/src/TileManagement.svelte:240:     if (ticket !== checkpointAction || fileTicket !== importRead || state.revision !== expectedRevision) return;
+packages/ui/src/TileManagement.svelte:241:     if (!result.success) {
+packages/ui/src/TileManagement.svelte:242:       checkpointError(result.message === DAMAGED_CHECKPOINT_MESSAGE
+packages/ui/src/TileManagement.svelte:243:         ? 'Local checkpoint not loaded; it was left unchanged. ' + result.message
+packages/ui/src/TileManagement.svelte:244:         : result.message);
+packages/ui/src/TileManagement.svelte:245:       return;
+packages/ui/src/TileManagement.svelte:246:     }
+packages/ui/src/TileManagement.svelte:247:     if (loadWorldSession(result.state, expectedRevision, 'Local checkpoint loaded. Planning restored.', true) && result.warning) error = result.warning;
+packages/ui/src/__tests__/npc-actions-view.test.ts:187: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:188: it('preserves the existing profile while adding attention fields', () => { // A026
+packages/ui/src/__tests__/npc-actions-view.test.ts:189:   const s = fixture(), baseline = structuredClone(buildNpcSheetView(npc(s))); npc(s).character.emotions.jealousy = 45; npc(s).interaction.weeksNeglected = 3;
+packages/ui/src/__tests__/npc-actions-view.test.ts:190:   const v = buildNpcSheetView(npc(imported(s))); expect(Reflect.get(v, 'jealousy')).toStrictEqual({ value: 45, band: 'Moderate' }); expect(Reflect.get(v, 'weeksNeglected')).toBe(3);
+packages/ui/src/__tests__/npc-actions-view.test.ts:191:   const old = (value: object) => Object.fromEntries(Object.entries(value).filter(([key]) => !['jealousy', 'weeksNeglected'].includes(key))); expect(old(v)).toStrictEqual(old(baseline));
+packages/ui/src/__tests__/npc-actions-view.test.ts:192: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:193: it('groups actions requests and expiries by NPC id with opening names', () => { // A027
+packages/ui/src/__tests__/npc-actions-view.test.ts:194:   const input = report({ actions: [{ npcId: 'b', action: 'talk', outcome: 'done' }, { npcId: 'a', action: 'date', outcome: 'refusalAccepted' }, { npcId: 'b', action: 'intimacy', outcome: 'forced' }], requests: ['c', 'b'], expired: ['a'] });
+packages/ui/src/__tests__/npc-actions-view.test.ts:195:   const names = [{ character: { id: 'b', name: 'Sela' } }, { character: { id: 'a', name: 'Rhea' } }, { character: { id: 'c', name: 'Tamar' } }], before = JSON.stringify({ input, names });
+packages/ui/src/__tests__/npc-actions-view.test.ts:196:   Object.freeze(input.interactions!.actions); Object.freeze(input.interactions!.requests); Object.freeze(input.interactions!.expired); Object.freeze(input.interactions); Object.freeze(input); names.forEach(n => { Object.freeze(n.character); Object.freeze(n); }); Object.freeze(names);
+packages/ui/src/__tests__/npc-actions-view.test.ts:197:   expect(groups(input, names)).toStrictEqual([{ npcId: 'a', name: 'Rhea', lines: ['Date · Refusal accepted', 'Request expired'] }, { npcId: 'b', name: 'Sela', lines: ['Talk · Done', 'Intimacy · Forced', 'Request made'] }, { npcId: 'c', name: 'Tamar', lines: ['Request made'] }]); expect(JSON.stringify({ input, names })).toBe(before);
+packages/ui/src/__tests__/npc-actions-view.test.ts:198: });
+packages/ui/src/__tests__/npc-actions-view.test.ts:199: it('renders every saved action outcome as exact short copy', () => { // A028
+packages/ui/src/__tests__/npc-actions-view.test.ts:200:   const names = [{ character: { id: 'a', name: 'Rhea' } }];
+tests/e2e/npc-actions.spec.ts:126:       }
+tests/e2e/npc-actions.spec.ts:127:     });
+tests/e2e/npc-actions.spec.ts:128:     test('renders household interactions grouped with opening NPC names at ' + width + 'px', async ({ page }) => { // E11
+tests/e2e/npc-actions.spec.ts:129:       const s = fixture(2); s.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(s).character.id, outcome: 'done' }, { seq: 1, action: 'date', npcId: npc(s, 1).character.id, outcome: 'refusalAccepted' }]; npc(s).life.arousal = 90;
+tests/e2e/npc-actions.spec.ts:130:       const state = imported(s), r = act(state, 'END_WEEK', { expectedWeek: state.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, state); await keyActivate(page, page.getByTestId('life-end-week'));
+tests/e2e/npc-actions.spec.ts:131:       const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+tests/e2e/npc-actions.spec.ts:132:       expect(await section.locator('[data-npc-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-npc-id')))).toStrictEqual([npc(s).character.id, npc(s, 1).character.id].sort());
+tests/e2e/npc-actions.spec.ts:133:       await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
+tests/e2e/npc-actions.spec.ts:134:       const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done']);
+tests/e2e/npc-actions.spec.ts:135:     });
+tests/e2e/npc-actions.spec.ts:136:     test('keeps keyboard focus visible and captures the three action surfaces at ' + width + 'px', async ({ page }, info) => { // E12
+packages/ui/src/CharacterLifeCity.svelte:67: 
+packages/ui/src/CharacterLifeCity.svelte:68:   function assignWorkers():void {
+packages/ui/src/CharacterLifeCity.svelte:69:     const message=assignBuildingWorkers(workers,selectedId,oncommand);
+packages/ui/src/CharacterLifeCity.svelte:70:     if(message){workforceError=message;onworkersinvalid();}
+packages/ui/src/CharacterLifeCity.svelte:71:   }
+packages/ui/src/CharacterLifeCity.svelte:72:   export async function focusManage(fromTile = false): Promise<void> {
+packages/ui/src/CharacterLifeCity.svelte:73:     if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
+packages/ui/src/CharacterLifeCity.svelte:74:       const previousFocus = document.activeElement;
+packages/ui/src/CharacterLifeCity.svelte:75:       try { await AcquisitionPanel.load(); await tick(); }
+packages/ui/src/CharacterLifeCity.svelte:76:       catch {
+packages/ui/src/CharacterLifeCity.svelte:77:         if (document.activeElement === previousFocus) managementHeading?.focus();
+packages/ui/src/CharacterLifeCity.svelte:78:         return;
+packages/ui/src/CharacterLifeCity.svelte:79:       }
+packages/ui/src/CharacterLifeCity.svelte:80:       if (document.activeElement !== previousFocus) return;
+packages/ui/src/CharacterLifeCity.svelte:81:     }
+packages/ui/src/CharacterLifeCity.svelte:82:     const acquisitionHeading = fromTile ? document.getElementById(`acquisition-panel-${selectedId}`) : null;
+packages/ui/src/CharacterLifeCity.svelte:83:     (acquisitionHeading ?? managementHeading)?.focus();
+packages/ui/src/CharacterLifeCity.svelte:84:   }
+packages/ui/src/CharacterLifeCity.svelte:85:   function pickHome(npcId: string, destination: string): void {
+packages/ui/src/CharacterLifeCity.svelte:86:     moveDrafts = { ...moveDrafts, [npcId]: destination };
+packages/ui/src/CharacterLifeCity.svelte:87:     roomDrafts = { ...roomDrafts, [npcId]: '' };
+packages/ui/src/CharacterLifeCity.svelte:88:   }
+packages/ui/src/CharacterLifeCity.svelte:89:   async function moveResident(npcId: string, homeTileId: string, roomId: string): Promise<void> {
+packages/ui/src/CharacterLifeCity.svelte:90:     const fields = homeTileId === MANSION_TILE_ID ? { npcId, homeTileId, roomId } : { npcId, homeTileId };
+packages/ui/src/CharacterLifeCity.svelte:91:     if (!oncommand('MOVE_NPC_HOME', fields)) return;
+packages/ui/src/CharacterLifeCity.svelte:92:     const nextDrafts = { ...moveDrafts };
+packages/ui/src/CharacterLifeCity.svelte:93:     delete nextDrafts[npcId];
+tests/e2e/character-life-navigation.spec.ts:664:   await expect(page.getByTestId('trial-tile-forest-1')).toContainText('Unassigned');
+tests/e2e/character-life-navigation.spec.ts:665: });
+tests/e2e/character-life-navigation.spec.ts:666: 
+tests/e2e/character-life-navigation.spec.ts:667: test('turn repeat is guarded without stealing focus', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:668:   await page.goto('/?mode=world-life');
+tests/e2e/character-life-navigation.spec.ts:669:   await importLife(page, makeLife());
+tests/e2e/character-life-navigation.spec.ts:670:   const shell = page.getByTestId('life-shell'), endWeek = shell.getByTestId('life-end-week');
+tests/e2e/character-life-navigation.spec.ts:671:   const reportsNav = page.locator('#life-nav-report');
+tests/e2e/character-life-navigation.spec.ts:672:   const reportLock = shell.locator('aside').getByText('Week 1 · Year 1 report open. Choose Plan next week in Report before changing the plan.', { exact: true });
+tests/e2e/character-life-navigation.spec.ts:673:   const beforeRevision = Number(await shell.getAttribute('data-revision'));
+tests/e2e/character-life-navigation.spec.ts:674:   await expect(reportLock).toHaveCount(0);
+tests/e2e/character-life-navigation.spec.ts:675:   await go(page, 'reports');
+tests/e2e/character-life-navigation.spec.ts:676:   const nextWeek = page.getByRole('button', { name: 'Plan next week', exact: true });
+tests/e2e/character-life-navigation.spec.ts:677:   await expect(nextWeek).toHaveAttribute('aria-disabled', 'true');
+tests/e2e/character-life-navigation.spec.ts:678:   await nextWeek.click({ force: true }); await nextWeek.press('Enter');
+tests/e2e/character-life-navigation.spec.ts:679:   await expect(shell).toHaveAttribute('data-revision', String(beforeRevision));
+tests/e2e/character-life-navigation.spec.ts:680:   await expect(endWeek).toHaveText('End Week');
+tests/e2e/character-life-navigation.spec.ts:681:   await go(page, 'city');
+tests/e2e/character-life-navigation.spec.ts:682:   await watchTurnStatus(page);
+tests/e2e/character-life-navigation.spec.ts:683:   await endWeek.dblclick();
+tests/e2e/character-life-navigation.spec.ts:684:   await expect(page.locator('#life-reports-heading')).toBeFocused();
+tests/e2e/character-life-navigation.spec.ts:685:   await expect(endWeek).toHaveAttribute('aria-disabled', 'true');
+tests/e2e/character-life-navigation.spec.ts:686:   await expect(endWeek).toHaveText('Report open — Plan next week in Report');
+tests/e2e/character-life-navigation.spec.ts:687:   await expect(reportLock).toBeVisible();
+tests/e2e/character-life-navigation.spec.ts:688:   await expect(reportsNav).toHaveAttribute('aria-current', 'page');
+tests/e2e/character-life-navigation.spec.ts:689:   await expect(reportsNav).not.toHaveAttribute('aria-haspopup');
+tests/e2e/character-life-navigation.spec.ts:690:   await expect(page.locator('aside p[aria-atomic="true"]')).toHaveText('Week 1 · Year 1 report ready.');
+tests/e2e/character-life-navigation.spec.ts:691:   await expect(shell).toHaveAttribute('data-revision', String(beforeRevision + 1));
+tests/e2e/character-life-navigation.spec.ts:692:   await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab');
+tests/e2e/character-life-navigation.spec.ts:693:   expect(await endWeek.evaluate(node => node === document.activeElement)).toBe(false);
+tests/e2e/character-life-navigation.spec.ts:694:   await expect(shell).toHaveAttribute('data-revision', String(beforeRevision + 1));
+tests/e2e/character-life-navigation.spec.ts:695:   await go(page, 'session');
+tests/e2e/character-life-navigation.spec.ts:696:   await expect(page.getByText('Choose Plan next week before saving, continuing, exporting or importing.', { exact: true })).toBeVisible();
+tests/e2e/character-life-navigation.spec.ts:697:   for (const name of ['Save locally', 'Continue locally', 'Export checkpoint']) await expect(page.getByRole('button', { name, exact: true })).toBeDisabled();
+tests/e2e/character-life-navigation.spec.ts:698:   await expect(page.getByLabel('Import checkpoint', { exact: true })).toBeDisabled();
+tests/e2e/character-life-navigation.spec.ts:699:   await go(page, 'reports');
+tests/e2e/character-life-navigation.spec.ts:700:   await nextWeek.dblclick();
+tests/e2e/character-life-navigation.spec.ts:701:   await expect(nextWeek).toBeFocused();
+tests/e2e/character-life-navigation.spec.ts:702:   await expect(nextWeek).toHaveAttribute('aria-disabled', 'true');
+tests/e2e/character-life-navigation.spec.ts:703:   await expect(endWeek).toHaveText('End Week');
+tests/e2e/character-life-navigation.spec.ts:704:   await expect(reportLock).toHaveCount(0);
+tests/e2e/character-life-navigation.spec.ts:705:   await expect(reportsNav).toHaveAttribute('aria-current', 'page');
+tests/e2e/character-life-navigation.spec.ts:706:   await expect(reportsNav).not.toHaveAttribute('aria-haspopup');
+tests/e2e/character-life-navigation.spec.ts:707:   await expect(page.locator('aside p[aria-atomic="true"]')).toHaveText('Planning Week 2 · Year 1. Previous report retained.');
+tests/e2e/character-life-navigation.spec.ts:708:   await nextWeek.click({ force: true }); await nextWeek.press('Enter'); await nextWeek.press('Enter');
+tests/e2e/character-life-navigation.spec.ts:709:   await expect(nextWeek).toBeFocused();
+tests/e2e/character-life-navigation.spec.ts:710:   await expect(shell).toHaveAttribute('data-revision', String(beforeRevision + 2));
+tests/e2e/character-life-navigation.spec.ts:711:   expect(await turnStatuses(page)).toEqual(['Week 1 · Year 1 report ready.', 'Planning Week 2 · Year 1. Previous report retained.']);
+tests/e2e/character-life-navigation.spec.ts:712:   await expect(page.getByRole('alert', { includeHidden: true })).toHaveCount(0);
+tests/e2e/character-life-navigation.spec.ts:713:   await go(page, 'session');
+tests/e2e/character-life-navigation.spec.ts:714:   await page.getByRole('button', { name: 'Options', exact: true }).click();
+tests/e2e/character-life-navigation.spec.ts:715:   await expect(page.getByRole('region', { name: 'Error log', exact: true }).getByText('No errors recorded.', { exact: true })).toBeVisible();
+tests/e2e/character-life-navigation.spec.ts:716:   await expect(page.getByRole('region', { name: 'Error log', exact: true }).locator('ol li')).toHaveCount(0);
+tests/e2e/character-life-navigation.spec.ts:717: });
+tests/e2e/character-life-navigation.spec.ts:718: 
+tests/e2e/character-life-navigation.spec.ts:719: test('unavailable Life Plan next week is visibly inactive', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:720:   await page.goto('/?mode=world-life');
+tests/e2e/character-life-navigation.spec.ts:721:   await importLife(page, makeLife());
+tests/e2e/character-life-navigation.spec.ts:722:   await go(page, 'reports');
+tests/e2e/character-life-navigation.spec.ts:723:   const nextWeek = page.getByRole('button', { name: 'Plan next week', exact: true });
+tests/e2e/character-life-navigation.spec.ts:724:   await expect(nextWeek).toHaveAttribute('aria-disabled', 'true');
+tests/e2e/character-life-navigation.spec.ts:725:   await expect(nextWeek).toHaveCSS('border-style', 'dashed');
+tests/e2e/character-life-navigation.spec.ts:726:   await expect(nextWeek).toHaveCSS('cursor', 'default');
+tests/e2e/character-life-navigation.spec.ts:727:   await go(page, 'city');
+tests/e2e/character-life-navigation.spec.ts:728:   await page.getByTestId('life-end-week').click();
+tests/e2e/character-life-navigation.spec.ts:729:   await expect(nextWeek).toHaveCSS('opacity', '1');
+tests/e2e/character-life-navigation.spec.ts:730:   await expect(nextWeek).toHaveCSS('cursor', 'pointer');
+tests/e2e/character-life-navigation.spec.ts:731:   await nextWeek.click();
+tests/e2e/character-life-navigation.spec.ts:732:   await expect(nextWeek).toBeFocused();
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:56:07.750Z
+
+Phase completed: step0-control-and-focus-contract
+UTC end: 2026-12-11T09:56:07.751Z

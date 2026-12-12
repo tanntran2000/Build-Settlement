@@ -1,0 +1,62 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-report-region-check
+UTC start: 2026-12-11T10:07:57.393Z
+
+UTC start: 2026-12-11T10:07:57.395Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+foreach ($readSpec in @(@{path='tests/e2e/title.spec.ts';first=145;last=175},@{path='tests/e2e/character-life-navigation.helpers.ts';first=264;last=275})) { $readPath=$readSpec.path; if (Test-Path -LiteralPath $readPath) { $readLines=Get-Content -LiteralPath $readPath -Encoding UTF8; for ($rowIndex=$readSpec.first-1;$rowIndex -lt [Math]::Min($readSpec.last,$readLines.Length);$rowIndex++) { Write-Output ('{0}:{1}: {2}' -f $readPath,($rowIndex+1),$readLines[$rowIndex]) } } }
+STDOUT:
+tests/e2e/title.spec.ts:145: // Review Focus 4 is included before the A3 commit so A4 tests its final HEAD.
+tests/e2e/title.spec.ts:146: import { readFile, writeFile } from 'node:fs/promises';
+tests/e2e/title.spec.ts:147: import { deserializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+tests/e2e/title.spec.ts:148: test('Large report at 320px keeps all six letters and stock ledger inside the page', async ({ page }) => {
+tests/e2e/title.spec.ts:149:   const parsed = deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json', import.meta.url), 'utf8'));
+tests/e2e/title.spec.ts:150:   if (!parsed.success) throw Error(parsed.error.message);
+tests/e2e/title.spec.ts:151:   await page.setViewportSize({ width: 320, height: 900 });
+tests/e2e/title.spec.ts:152:   await page.addInitScript(() => localStorage.setItem('haven.options.v1', JSON.stringify({ textSize: 'large', reduceMotion: true, autosave: true })));
+tests/e2e/title.spec.ts:153:   await page.goto('/'); await importLife(page, parsed.state); await page.getByTestId('life-end-week').click();
+tests/e2e/title.spec.ts:154:   const report = page.getByRole('region', { name: 'Weekly city report', exact: true });
+tests/e2e/title.spec.ts:155:   await expect(report.locator('[data-letter]')).toHaveCount(6);
+tests/e2e/title.spec.ts:156:   for (const letter of await report.locator('[data-letter]').all()) await expect(letter).toBeVisible();
+tests/e2e/title.spec.ts:157:   await report.locator('[data-letter="quartermaster"] > details > summary').click();
+tests/e2e/title.spec.ts:158:   const ledger = report.getByRole('region', { name: 'Weekly stock ledger scroll area', exact: true }); await expect(ledger).toBeVisible();
+tests/e2e/title.spec.ts:159:   await page.evaluate(() => document.fonts.ready.then(() => undefined));
+tests/e2e/title.spec.ts:160:   const metrics = await page.evaluate(() => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, px: getComputedStyle(document.querySelector('main')!).getPropertyValue('--px').trim(), letters: [...document.querySelectorAll<HTMLElement>('[data-letter]')].map(el => ({ id: el.dataset.letter, left: el.getBoundingClientRect().left, right: el.getBoundingClientRect().right, scroll: el.scrollWidth, client: el.clientWidth })), ledger: (() => { const el = document.querySelector<HTMLElement>('.ledger')!; return { scroll: el.scrollWidth, client: el.clientWidth }; })() }));
+tests/e2e/title.spec.ts:161:   await test.info().attach('report-layout-metrics', { path: await persistJson(JSON.stringify(metrics, null, 2)), contentType: 'application/json' });
+tests/e2e/title.spec.ts:162:   await test.info().attach('report-large-320', { path: await persistScreenshot(page, 'report-large-320'), contentType: 'image/png' });
+tests/e2e/title.spec.ts:163:   expect(metrics.px).toBe('3px'); expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+tests/e2e/title.spec.ts:164:   for (const letter of metrics.letters) { expect(letter.left).toBeGreaterThanOrEqual(0); expect(letter.right).toBeLessThanOrEqual(metrics.viewport); expect(letter.scroll).toBeLessThanOrEqual(letter.client); }
+tests/e2e/title.spec.ts:165: });
+tests/e2e/title.spec.ts:166: 
+tests/e2e/title.spec.ts:167: async function persistScreenshot(page: import('@playwright/test').Page, name: string) {
+tests/e2e/title.spec.ts:168:   const path = test.info().outputPath(name + '.png'); await page.screenshot({ path, fullPage: true }); return path;
+tests/e2e/title.spec.ts:169: }
+tests/e2e/title.spec.ts:170: async function persistJson(text: string) {
+tests/e2e/title.spec.ts:171:   const path = test.info().outputPath('metrics.json'); await writeFile(path, text, 'utf8'); return path;
+tests/e2e/title.spec.ts:172: }
+tests/e2e/title.spec.ts:173: 
+tests/e2e/title.spec.ts:174: test('Fullscreen reflects live document changes while Options stays open', async ({ page }) => {
+tests/e2e/title.spec.ts:175:   await page.goto('/'); await button(page, 'Options').click();
+tests/e2e/character-life-navigation.helpers.ts:264: export const reportRegion = (page: Page) => page.locator('[data-life-view="reports"][data-life-window="report"] [aria-label="Weekly city report"]');
+tests/e2e/character-life-navigation.helpers.ts:265: 
+tests/e2e/character-life-navigation.helpers.ts:266: export async function openReportDetails(page: Page, ...ids: string[]): Promise<void> {
+tests/e2e/character-life-navigation.helpers.ts:267:   for (const id of ids) {
+tests/e2e/character-life-navigation.helpers.ts:268:     const details = reportRegion(page).locator(`[data-letter="${id}"] > details`);
+tests/e2e/character-life-navigation.helpers.ts:269:     if (await details.getAttribute('open') === null) await details.locator(':scope > summary').click();
+tests/e2e/character-life-navigation.helpers.ts:270:   }
+tests/e2e/character-life-navigation.helpers.ts:271: }
+tests/e2e/character-life-navigation.helpers.ts:272: 
+tests/e2e/character-life-navigation.helpers.ts:273: // Read visible tables inside the existing Steward/Quartermaster Details disclosures.
+tests/e2e/character-life-navigation.helpers.ts:274: // Read visible cell text; never copy expected.items or a JSON parity payload.
+tests/e2e/character-life-navigation.helpers.ts:275: async function readItemReport(panel: Locator): Promise<TileTrialReport['items']> {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T10:07:57.771Z
+
+Phase completed: step0-report-region-check
+UTC end: 2026-12-11T10:07:57.772Z

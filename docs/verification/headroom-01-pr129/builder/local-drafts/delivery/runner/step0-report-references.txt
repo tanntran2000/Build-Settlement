@@ -1,0 +1,54 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-report-references
+UTC start: 2026-12-11T09:30:26.479Z
+
+UTC start: 2026-12-11T09:30:26.481Z
+Command: git grep -n -E SoloWeekReport|SocietyReport|ReportLetter|report-letters|homeRobberyReportText|INTERACTION_LABELS|INTERACTION_OUTCOMES -- packages/ui tests/e2e
+STDOUT:
+packages/ui/src/CharacterLifeShell.svelte:13:  import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-letters.js';
+packages/ui/src/CharacterLifeShell.svelte:108:        {#if storageSession.player.actions.entries.length}<ul>{#each storageSession.player.actions.entries as entry}<li>{INTERACTION_LABELS[entry.action]}{entry.npcId ? ' · ' + (storageSession.npcs.find(npc => npc.character.id === entry.npcId)?.character.name ?? 'Unknown NPC') : ''} · {INTERACTION_OUTCOMES[entry.outcome]}</li>{/each}</ul>{:else}<p>No actions used this week.</p>{/if}
+packages/ui/src/NpcActionsPanel.svelte:6:  import { INTERACTION_LABELS } from './report-letters.js';
+packages/ui/src/NpcActionsPanel.svelte:38:          onclick={() => start(button.action)}>{INTERACTION_LABELS[button.action]} (1 action)</button>
+packages/ui/src/ReportLetter.svelte:3:  import type { ReportLetterView } from './report-letters.js';
+packages/ui/src/ReportLetter.svelte:4:  export let letter: ReportLetterView;
+packages/ui/src/SoloWeekReport.svelte:5:  import ReportLetter from './ReportLetter.svelte';
+packages/ui/src/SoloWeekReport.svelte:6:  import { interactionReportGroups, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
+packages/ui/src/SoloWeekReport.svelte:7:  import SocietyReport from './SocietyReport.svelte';
+packages/ui/src/SoloWeekReport.svelte:35:        <ReportLetter {letter}>
+packages/ui/src/SoloWeekReport.svelte:116:    {#if report.society}<SocietyReport {report} />{/if}
+packages/ui/src/SoloWeekReport.svelte:136:        </ReportLetter>
+packages/ui/src/TileManagement.svelte:11:  import SoloWeekReport from './SoloWeekReport.svelte';
+packages/ui/src/TileManagement.svelte:12:  import { homeRobberyReportText } from './report-letters.js';
+packages/ui/src/TileManagement.svelte:108:      lifeStatus = 'Robbery · ' + homeRobberyReportText(robbery);
+packages/ui/src/TileManagement.svelte:320:      <SoloWeekReport {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} onnextweek={nextLifeWeek} />
+packages/ui/src/__tests__/acquisition-view.test.ts:4:import { householdReportRows } from '../report-letters.js';
+packages/ui/src/__tests__/crafting-view.test.ts:4:import { reportLetters } from '../report-letters.js';
+packages/ui/src/__tests__/home-robbery-view.test.ts:3:import { purseReportRows } from '../report-letters.js';
+packages/ui/src/__tests__/items-view.test.ts:5:import { reportLetters } from '../report-letters.js';
+packages/ui/src/__tests__/mansion-needs-view.test.ts:4:import { reportLetters } from '../report-letters.js';
+packages/ui/src/__tests__/mansion-roles-view.test.ts:7:import { reportLetters } from '../report-letters.js';
+packages/ui/src/__tests__/npc-actions-view.test.ts:8:import * as letters from '../report-letters.js';
+packages/ui/src/__tests__/purse-view.test.ts:3:import { purseReportRows } from '../report-letters.js';
+packages/ui/src/__tests__/report-letters.test.ts:5:import { npcLifeReportRows, reportLetters, reportStamps, type LetterId, type LetterRow, type ReportLetterView, type Seal } from '../report-letters.js';
+packages/ui/src/__tests__/report-letters.test.ts:118:    expectTypeOf(reportLetters).toEqualTypeOf<(report: Readonly<TileTrialReport>) => ReportLetterView[]>();
+packages/ui/src/report-letters.ts:9:export interface ReportLetterView { id: LetterId; sender: string; seal: Seal; headline: string; rows: LetterRow[] }
+packages/ui/src/report-letters.ts:79:function letter(id: LetterId, sender: string, [headline, seal]: Headline): ReportLetterView {
+packages/ui/src/report-letters.ts:195:export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
+packages/ui/src/report-letters.ts:269:export function homeRobberyReportText(robbery: Readonly<HomeRobberyReport>): string {
+packages/ui/src/report-letters.ts:285:    ...(purse.robbery ? [{ label: 'Robbery', value: homeRobberyReportText(purse.robbery) }] : []),
+packages/ui/src/report-letters.ts:289:export const INTERACTION_LABELS = { talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training' } as const;
+packages/ui/src/report-letters.ts:290:export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;
+packages/ui/src/report-letters.ts:299:  for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
+tests/e2e/first-download.spec.ts:12:const EAGER = ['SoloWeekReport', 'CharacterCreation', 'CityFallen'];
+tests/e2e/ledger.spec.ts:6:import { reportLetters, reportStamps } from '../../packages/ui/src/report-letters.ts';
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:30:26.551Z
+
+Phase completed: step0-report-references
+UTC end: 2026-12-11T09:30:26.551Z

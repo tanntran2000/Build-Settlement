@@ -1,0 +1,580 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-packet-tree-and-tests
+UTC start: 2026-12-11T09:57:24.527Z
+
+UTC start: 2026-12-11T09:57:24.530Z
+Command: powershell.exe -NoProfile -Command [Console]::OutputEncoding=[Text.UTF8Encoding]::new($false)
+$packetRoot='C:/Users/Admin/.t3/local-drafts/headroom-01'
+if (Test-Path -LiteralPath $packetRoot) { Get-ChildItem -LiteralPath $packetRoot -Recurse -File | ForEach-Object { [pscustomobject]@{path=$_.FullName.Substring($packetRoot.Length+1);bytes=$_.Length} } | ConvertTo-Json -Depth 3 }
+foreach ($sourcePath in @('packages/ui/src/__tests__/report-letters.test.ts','packages/ui/src/__tests__/r032-report-order-forecast.test.ts','packages/ui/src/__tests__/npc-actions-view.test.ts','packages/ui/src/__tests__/home-robbery-view.test.ts','packages/ui/src/__tests__/mansion-needs-view.test.ts','packages/ui/src/__tests__/mansion-roles-view.test.ts','packages/ui/src/__tests__/purse-view.test.ts','tests/e2e/household.spec.ts','tests/e2e/character-life-navigation.spec.ts','tests/e2e/ledger.spec.ts')) { if (Test-Path -LiteralPath $sourcePath) { Select-String -LiteralPath $sourcePath -Pattern '(^|\s)(it|test)\(' | ForEach-Object { Write-Output ('{0}:{1}: {2}' -f $sourcePath,$_.LineNumber,$_.Line.Trim()) } } }
+STDOUT:
+[
+    {
+        "path":  "binding-wp-g1.md",
+        "bytes":  6894
+    },
+    {
+        "path":  "brief-hold1.md",
+        "bytes":  3121
+    },
+    {
+        "path":  "brief-step0.md",
+        "bytes":  6064
+    },
+    {
+        "path":  "builder-hold1-reply.txt",
+        "bytes":  0
+    },
+    {
+        "path":  "builder-step0-reply.txt",
+        "bytes":  2528
+    },
+    {
+        "path":  "README.md",
+        "bytes":  825
+    },
+    {
+        "path":  "runner-config-8paths-ebef1499.json",
+        "bytes":  628
+    },
+    {
+        "path":  "SHA256SUMS.txt",
+        "bytes":  852
+    },
+    {
+        "path":  "STEP0-HOLD.md",
+        "bytes":  7630
+    },
+    {
+        "path":  "delivery\\runner\\headroom-01-run.json",
+        "bytes":  730
+    },
+    {
+        "path":  "delivery\\runner\\HOLD-1-step0-draft-letters-released.txt",
+        "bytes":  2098
+    },
+    {
+        "path":  "delivery\\runner\\step0-base-build.txt",
+        "bytes":  2727
+    },
+    {
+        "path":  "delivery\\runner\\step0-base-bytes.txt",
+        "bytes":  4411
+    },
+    {
+        "path":  "delivery\\runner\\step0-base-head.txt",
+        "bytes":  469
+    },
+    {
+        "path":  "delivery\\runner\\step0-base-measure.txt",
+        "bytes":  2704
+    },
+    {
+        "path":  "delivery\\runner\\step0-binding.txt",
+        "bytes":  31585
+    },
+    {
+        "path":  "delivery\\runner\\step0-clean-status.txt",
+        "bytes":  450
+    },
+    {
+        "path":  "delivery\\runner\\step0-control-and-focus-contract.txt",
+        "bytes":  19333
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft-labels.txt",
+        "bytes":  1870
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft-letters.txt",
+        "bytes":  4146
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-build.txt",
+        "bytes":  4391
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-cleanup.txt",
+        "bytes":  6110
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-diff.txt",
+        "bytes":  8785
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-fresh-source.txt",
+        "bytes":  11963
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-import-paths.txt",
+        "bytes":  1323
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-labels.txt",
+        "bytes":  1154
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-letters.txt",
+        "bytes":  2041
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-loader.txt",
+        "bytes":  1123
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-measure.txt",
+        "bytes":  3981
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-preserve.txt",
+        "bytes":  4108
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-restore.txt",
+        "bytes":  701
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-save-patch.txt",
+        "bytes":  898
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-solo.txt",
+        "bytes":  1448
+    },
+    {
+        "path":  "delivery\\runner\\step0-draft2-tile.txt",
+        "bytes":  2510
+    },
+    {
+        "path":  "delivery\\runner\\step0-exhaustive-importers.txt",
+        "bytes":  4218
+    },
+    {
+        "path":  "delivery\\runner\\step0-failure-and-order-source.txt",
+        "bytes":  29155
+    },
+    {
+        "path":  "delivery\\runner\\step0-focus-and-pins.txt",
+        "bytes":  38638
+    },
+    {
+        "path":  "delivery\\runner\\step0-helper-locations.txt",
+        "bytes":  1677
+    },
+    {
+        "path":  "delivery\\runner\\step0-loader-and-budget.txt",
+        "bytes":  13559
+    },
+    {
+        "path":  "delivery\\runner\\step0-lookups-and-controls.txt",
+        "bytes":  34341
+    },
+    {
+        "path":  "delivery\\runner\\step0-npc-checkout-restore.txt",
+        "bytes":  531
+    },
+    {
+        "path":  "delivery\\runner\\step0-order-and-household-tests.txt",
+        "bytes":  2855
+    },
+    {
+        "path":  "delivery\\runner\\step0-order-regression-pins.txt",
+        "bytes":  3301
+    },
+    {
+        "path":  "delivery\\runner\\step0-packet-tree-and-tests.txt",
+        "bytes":  1401
+    },
+    {
+        "path":  "delivery\\runner\\step0-primary.txt",
+        "bytes":  28591
+    },
+    {
+        "path":  "delivery\\runner\\step0-r033-correction.txt",
+        "bytes":  4867
+    },
+    {
+        "path":  "delivery\\runner\\step0-red-and-regression-context.txt",
+        "bytes":  37884
+    },
+    {
+        "path":  "delivery\\runner\\step0-report-and-routing.txt",
+        "bytes":  38543
+    },
+    {
+        "path":  "delivery\\runner\\step0-report-mount.txt",
+        "bytes":  42811
+    },
+    {
+        "path":  "delivery\\runner\\step0-report-references.txt",
+        "bytes":  5519
+    },
+    {
+        "path":  "delivery\\runner\\step0-report-source.txt",
+        "bytes":  57244
+    },
+    {
+        "path":  "delivery\\runner\\step0-report-test-paths.txt",
+        "bytes":  1014
+    },
+    {
+        "path":  "delivery\\runner\\step0-restored-npc-diff.txt",
+        "bytes":  619
+    },
+    {
+        "path":  "delivery\\runner\\step0-restored-status-2.txt",
+        "bytes":  502
+    },
+    {
+        "path":  "delivery\\runner\\step0-restored-status.txt",
+        "bytes":  498
+    },
+    {
+        "path":  "delivery\\runner\\step0-resume-status.txt",
+        "bytes":  452
+    },
+    {
+        "path":  "delivery\\runner\\step0-status.txt",
+        "bytes":  438
+    },
+    {
+        "path":  "delivery\\step0\\base-byte-inventory.json",
+        "bytes":  2393
+    },
+    {
+        "path":  "delivery\\step0\\base-index.html",
+        "bytes":  708
+    },
+    {
+        "path":  "delivery\\step0\\base-measurement.json",
+        "bytes":  587
+    },
+    {
+        "path":  "delivery\\step0\\draft-byte-inventory.json",
+        "bytes":  1457
+    },
+    {
+        "path":  "delivery\\step0\\draft-complete.patch",
+        "bytes":  9341
+    },
+    {
+        "path":  "delivery\\step0\\draft-index.html",
+        "bytes":  708
+    },
+    {
+        "path":  "delivery\\step0\\draft-measurement.json",
+        "bytes":  1096
+    },
+    {
+        "path":  "delivery\\step0\\draft-report-labels.ts",
+        "bytes":  1157
+    },
+    {
+        "path":  "delivery\\step0\\draft-tracked.patch",
+        "bytes":  7996
+    },
+    {
+        "path":  "delivery\\step0\\restored-byte-verification.json",
+        "bytes":  3266
+    },
+    {
+        "path":  "delivery\\step0\\draft-assets\\SoloWeekReport-F3lN8ME7.js",
+        "bytes":  38187
+    },
+    {
+        "path":  "delivery\\step0\\draft-assets\\SoloWeekReport-WaDJP6zV.css",
+        "bytes":  4261
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\CharacterLifeShell.svelte",
+        "bytes":  21335
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\lazy-panel.ts",
+        "bytes":  1663
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\NpcActionsPanel.svelte",
+        "bytes":  5708
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\report-labels.ts",
+        "bytes":  1157
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\report-letters.ts",
+        "bytes":  17629
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\SoloWeekReport.svelte",
+        "bytes":  17320
+    },
+    {
+        "path":  "delivery\\step0\\draft-sources\\TileManagement.svelte",
+        "bytes":  24363
+    },
+    {
+        "path":  "measure\\attribute.cjs",
+        "bytes":  1903
+    },
+    {
+        "path":  "measure\\attribution-70f7fa9.txt",
+        "bytes":  4158
+    },
+    {
+        "path":  "measure\\dist\\index.html",
+        "bytes":  708
+    },
+    {
+        "path":  "measure\\dist\\assets\\AcquisitionPanel-Beeha3Hm.js",
+        "bytes":  9385
+    },
+    {
+        "path":  "measure\\dist\\assets\\AcquisitionPanel-Beeha3Hm.js.map",
+        "bytes":  21175
+    },
+    {
+        "path":  "measure\\dist\\assets\\AcquisitionPanel-UiO7PClW.css",
+        "bytes":  738
+    },
+    {
+        "path":  "measure\\dist\\assets\\EquipmentView-DlTmhsYu.js",
+        "bytes":  10409
+    },
+    {
+        "path":  "measure\\dist\\assets\\EquipmentView-DlTmhsYu.js.map",
+        "bytes":  19170
+    },
+    {
+        "path":  "measure\\dist\\assets\\EquipmentView-rxclIZqw.css",
+        "bytes":  1939
+    },
+    {
+        "path":  "measure\\dist\\assets\\index-D5RZr5EX.css",
+        "bytes":  32599
+    },
+    {
+        "path":  "measure\\dist\\assets\\index-DBtYojLU.js",
+        "bytes":  605277
+    },
+    {
+        "path":  "measure\\dist\\assets\\index-DBtYojLU.js.map",
+        "bytes":  2093416
+    },
+    {
+        "path":  "measure\\dist\\assets\\ItemCard-Bt_yplY2.js",
+        "bytes":  4823
+    },
+    {
+        "path":  "measure\\dist\\assets\\ItemCard-Bt_yplY2.js.map",
+        "bytes":  9049
+    },
+    {
+        "path":  "measure\\dist\\assets\\ItemCard-CkCUtSXT.css",
+        "bytes":  1023
+    },
+    {
+        "path":  "measure\\dist\\assets\\MansionPanel-BXnyFyze.css",
+        "bytes":  2655
+    },
+    {
+        "path":  "measure\\dist\\assets\\MansionPanel-C6AaPg2q.js",
+        "bytes":  15494
+    },
+    {
+        "path":  "measure\\dist\\assets\\MansionPanel-C6AaPg2q.js.map",
+        "bytes":  33099
+    },
+    {
+        "path":  "measure\\dist\\assets\\MarketPanel-DLsxBeb4.js",
+        "bytes":  4801
+    },
+    {
+        "path":  "measure\\dist\\assets\\MarketPanel-DLsxBeb4.js.map",
+        "bytes":  9077
+    },
+    {
+        "path":  "measure\\dist\\assets\\MarketPanel-DrZ9KgzH.css",
+        "bytes":  888
+    },
+    {
+        "path":  "measure\\dist\\assets\\NpcSheet-C6QKlkSv.js",
+        "bytes":  17770
+    },
+    {
+        "path":  "measure\\dist\\assets\\NpcSheet-C6QKlkSv.js.map",
+        "bytes":  40367
+    },
+    {
+        "path":  "measure\\dist\\assets\\NpcSheet-jClO8eGk.css",
+        "bytes":  2343
+    },
+    {
+        "path":  "measure\\dist\\assets\\PixelifySans-Variable-lrcDQVzA.ttf",
+        "bytes":  79160
+    },
+    {
+        "path":  "measure\\dist\\assets\\RolePicker-BgwNWjpW.css",
+        "bytes":  393
+    },
+    {
+        "path":  "measure\\dist\\assets\\RolePicker-BJNsIB3c.js",
+        "bytes":  1728
+    },
+    {
+        "path":  "measure\\dist\\assets\\RolePicker-BJNsIB3c.js.map",
+        "bytes":  4110
+    },
+    {
+        "path":  "measure\\dist\\assets\\WorkshopPanel-C8IvObKn.css",
+        "bytes":  1808
+    },
+    {
+        "path":  "measure\\dist\\assets\\WorkshopPanel-Cb4xddTd.js",
+        "bytes":  8060
+    },
+    {
+        "path":  "measure\\dist\\assets\\WorkshopPanel-Cb4xddTd.js.map",
+        "bytes":  16022
+    }
+]
+packages/ui/src/__tests__/report-letters.test.ts:89: it('keeps every event in category and NPC order and leaves the report and letters intact', () => {
+packages/ui/src/__tests__/report-letters.test.ts:103: it('omits absent and empty notes and keeps the event id when a name is unresolved', () => {
+packages/ui/src/__tests__/report-letters.test.ts:114: it('exposes the Decision 8 types', () => {
+packages/ui/src/__tests__/report-letters.test.ts:122: it('keeps all six letters in spec order with their exact senders', () => {
+packages/ui/src/__tests__/report-letters.test.ts:134: it('omits absent optional letters without disturbing the remaining order', () => {
+packages/ui/src/__tests__/report-letters.test.ts:138: it('keeps a crime-only Captain without inventing an Order snapshot', () => {
+packages/ui/src/__tests__/report-letters.test.ts:142: it('does not mutate the report and returns independent projections', () => {
+packages/ui/src/__tests__/report-letters.test.ts:170: it('puts a one-milli Food shortfall ahead of Goods and spoilage', () => {
+packages/ui/src/__tests__/report-letters.test.ts:175: it('puts a one-milli Goods shortfall ahead of spoilage when Food is full', () => {
+packages/ui/src/__tests__/report-letters.test.ts:186: it('treats zero demand and zero consumption as no shortage', () => {
+packages/ui/src/__tests__/report-letters.test.ts:195: it('puts population loss ahead of arrivals and turned-away newcomers', () => {
+packages/ui/src/__tests__/report-letters.test.ts:201: it('uses the existing authority-budget reduction predicate for turned away', () => {
+packages/ui/src/__tests__/report-letters.test.ts:251: it('treats zero theft as quiet', () => {
+packages/ui/src/__tests__/report-letters.test.ts:257: it('puts a broken promise ahead of an unfunded law', () => {
+packages/ui/src/__tests__/report-letters.test.ts:260: it('puts an unfunded law ahead of a kept promise', () => {
+packages/ui/src/__tests__/report-letters.test.ts:263: it('keeps a promise-only Council letter', () => {
+packages/ui/src/__tests__/report-letters.test.ts:266: it('keeps an unfunded-only Council letter', () => {
+packages/ui/src/__tests__/report-letters.test.ts:306: it('keeps Streets when all available Tension and Desperation values are zero', () => {
+packages/ui/src/__tests__/report-letters.test.ts:312: it('uses consumption and service, not closing stocks or Goods production', () => {
+packages/ui/src/__tests__/report-letters.test.ts:323: it('preserves No demand for both Food and Goods', () => {
+packages/ui/src/__tests__/report-letters.test.ts:333: it('preserves Unavailable for invalid fulfillment inputs', () => {
+packages/ui/src/__tests__/report-letters.test.ts:368: it('keeps the four losses in a worst week and drops Tax', () => {
+packages/ui/src/__tests__/report-letters.test.ts:387: it('lists each produced material in type order even when insertion order differs', () => {
+packages/ui/src/__tests__/report-letters.test.ts:391: it('omits zero materials within production', () => {
+packages/ui/src/__tests__/report-letters.test.ts:395: it('lists individual positive spoilage entries without adding unlike resources', () => {
+packages/ui/src/__tests__/report-letters.test.ts:401: it('keeps a legacy Census with zero rows and a headline', () => {
+packages/ui/src/__tests__/report-letters.test.ts:407: it('keeps arrivals in the single unchanged immigration value', () => {
+packages/ui/src/__tests__/report-letters.test.ts:421: it('breaks muted ties by candidate order and displays Population first', () => {
+packages/ui/src/__tests__/report-letters.test.ts:424: it('keeps a falling Bound pair over gains and muted classes in class order', () => {
+packages/ui/src/__tests__/report-letters.test.ts:442: it('keeps zero Order metrics and the unchanged garrison sentence', () => {
+packages/ui/src/__tests__/report-letters.test.ts:487: it('keeps the first four losses in helper order ahead of income and promise', () => {
+packages/ui/src/__tests__/report-letters.test.ts:491: it('leaves a later broken promise in Details when four earlier losses fill the summary', () => {
+packages/ui/src/__tests__/report-letters.test.ts:500: it('does not pad a single free-law row', () => {
+packages/ui/src/__tests__/report-letters.test.ts:504: it('omits zero income and absent promise without losing a zero cost', () => {
+packages/ui/src/__tests__/report-letters.test.ts:515: it('uses final society pairs and marks decreases as gains', () => {
+packages/ui/src/__tests__/report-letters.test.ts:519: it('keeps a single crisis-only pair without inventing Desperation', () => {
+packages/ui/src/__tests__/report-letters.test.ts:530: it('keeps stage then hunger while leaving promise and answer in Details', () => {
+packages/ui/src/__tests__/report-letters.test.ts:536: it('caps every letter at four rows for a worst-case report without mutating its Details data', () => {
+packages/ui/src/__tests__/report-letters.test.ts:551: it('B2 keeps Report as a destination and excludes it from modal windows', () => {
+packages/ui/src/__tests__/report-letters.test.ts:556: it('renders one Household upkeep row with paid and optional unpaid amounts', () => {
+packages/ui/src/__tests__/r032-report-order-forecast.test.ts:17: it('R-032 report-phase Order targets equal the next Planning forecast and End Week with Curfew', () => {
+packages/ui/src/__tests__/npc-actions-view.test.ts:61: it('projects all seven actions in the approved order without changing the session', () => { // A001
+packages/ui/src/__tests__/npc-actions-view.test.ts:70: it('reads the five point budget and counts training as one action', () => { // A002
+packages/ui/src/__tests__/npc-actions-view.test.ts:74: it('disables every action when no points remain', () => { // A003
+packages/ui/src/__tests__/npc-actions-view.test.ts:77: it('uses the report phase reason before pending and point checks', () => { // A004
+packages/ui/src/__tests__/npc-actions-view.test.ts:81: it('disables every new action while any refusal is pending', () => { // A005
+packages/ui/src/__tests__/npc-actions-view.test.ts:84: it('locks Date and Intimacy before checking the remaining budget', () => { // A006
+packages/ui/src/__tests__/npc-actions-view.test.ts:88: it('reads the real Tavern guard for Date', () => { // A007
+packages/ui/src/__tests__/npc-actions-view.test.ts:95: it('reads actual storage identity for Gift', () => { // A008
+packages/ui/src/__tests__/npc-actions-view.test.ts:100: it('checks already resting before the city post', () => { // A009
+packages/ui/src/__tests__/npc-actions-view.test.ts:106: it('returns the core consent bands at all four edges', () => { // A010
+packages/ui/src/__tests__/npc-actions-view.test.ts:112: it('returns three largest core factors in stable order', () => { // A011
+packages/ui/src/__tests__/npc-actions-view.test.ts:117: it('computes the Intimacy view through the same core helper', () => { // A012
+packages/ui/src/__tests__/npc-actions-view.test.ts:125: it('shows the pending target force band for Slave and Servant only', () => { // A013
+packages/ui/src/__tests__/npc-actions-view.test.ts:132: it('keeps Accept reachable for locked and orphan pending targets', () => { // A014
+packages/ui/src/__tests__/npc-actions-view.test.ts:141: it('does not invent a refusal card after the answer', () => { // A015
+packages/ui/src/__tests__/npc-actions-view.test.ts:145: it('keeps imported values and random streams untouched', () => { // A016
+packages/ui/src/__tests__/npc-actions-view.test.ts:150: it('projects the five request parts in the approved order', () => { // A017
+packages/ui/src/__tests__/npc-actions-view.test.ts:154: it('disables request Accept at zero points but keeps Refuse free', () => { // A018
+packages/ui/src/__tests__/npc-actions-view.test.ts:158: it('respects target and cross NPC pending request guards', () => { // A019
+packages/ui/src/__tests__/npc-actions-view.test.ts:163: it('locks request Accept without blocking Refuse', () => { // A020
+packages/ui/src/__tests__/npc-actions-view.test.ts:167: it('projects request report phase availability without changing the report', () => { // A021
+packages/ui/src/__tests__/npc-actions-view.test.ts:172: it('does not invent a request when the notice has gone', () => { // A022
+packages/ui/src/__tests__/npc-actions-view.test.ts:175: it('shares request availability with the real answer dispatcher', () => { // A023
+packages/ui/src/__tests__/npc-actions-view.test.ts:182: it('projects every jealousy band boundary from the approved data', () => { // A024
+packages/ui/src/__tests__/npc-actions-view.test.ts:185: it('projects exact weeks without attention including zero', () => { // A025
+packages/ui/src/__tests__/npc-actions-view.test.ts:188: it('preserves the existing profile while adding attention fields', () => { // A026
+packages/ui/src/__tests__/npc-actions-view.test.ts:193: it('groups actions requests and expiries by NPC id with opening names', () => { // A027
+packages/ui/src/__tests__/npc-actions-view.test.ts:199: it('renders every saved action outcome as exact short copy', () => { // A028
+packages/ui/src/__tests__/npc-actions-view.test.ts:207: it('omits empty interaction groups and keeps unknown NPC ids', () => { // A029
+packages/ui/src/__tests__/npc-actions-view.test.ts:212: it('projects the same pending card after a real save reload', () => { // A030
+packages/ui/src/__tests__/npc-actions-view.test.ts:216: it('control approved UI payloads preserve C2 command behavior', () => { // A031
+packages/ui/src/__tests__/npc-actions-view.test.ts:229: it('control interaction notes do not change the six letter contracts', () => { // A032
+packages/ui/src/__tests__/home-robbery-view.test.ts:5: it('shows exact exposure, option costs and chase restriction', () => {
+packages/ui/src/__tests__/home-robbery-view.test.ts:20: it('describes the held amount and keeps the same losses after a debit or credit', () => {
+packages/ui/src/__tests__/home-robbery-view.test.ts:36: it('shows the card excess as At risk after a donation changes Money minus safe', () => {
+packages/ui/src/__tests__/mansion-needs-view.test.ts:6: it('reserves Needs and Mansion when four Steward rows are already competing', () => {
+packages/ui/src/__tests__/mansion-roles-view.test.ts:15: it('labels the fit rooms and derives the same capped role reason as dispatch', () => {
+packages/ui/src/__tests__/mansion-roles-view.test.ts:37: it('shows exact neutral Comfort, Gold upkeep and Money safe amount breakdowns', () => {
+packages/ui/src/__tests__/mansion-roles-view.test.ts:54: it('reserves one exact Mansion row on the Steward letter even with no occupants', () => {
+packages/ui/src/__tests__/mansion-roles-view.test.ts:64: it('itemizes both upgraded rooms in the Homes upkeep breakdown', () => {
+packages/ui/src/__tests__/mansion-roles-view.test.ts:78: it('shows Pay, Chase and Let go loss with the same live Vault cap as the command', () => {
+packages/ui/src/__tests__/purse-view.test.ts:10: it('parses whole digits and explains all disabled purse actions', () => {
+packages/ui/src/__tests__/purse-view.test.ts:43: it('shows both purse transactions and the shortfall in the report', () => {
+tests/e2e/household.spec.ts:23: test('renewal renders in the ledger, roster, sheet and Homes with a keyboard path at ' + width, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:24: test(`reference layout keeps navigation persistent at ${width}px`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:97: test(`city windows preserve state and return focus at ${width}px`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:155: test('leaving Report does not acknowledge the week', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:195: test('food stock remains reachable when sidebar collapses', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:220: test('report calendar parser reconstructs absolute weeks independently', () => {
+tests/e2e/character-life-navigation.spec.ts:225: test('fulfillment states match strip and report', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:252: test('near-full requirement track retains 99.99 percent exactly', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:266: test('all Life calendar surfaces cross year boundaries', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:301: test('rejected load keeps absolute week 41 diagnostic beside Year 2 presentation', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:316: test(`pending load error is visible in active window: ${name}`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:348: test(`full-body placeholder preserves profile disclosure at ${width}px`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:412: test('age-17 checkpoint rejection preserves the valid profile and open adult disclosure', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:439: test('one character window remembers areas and closes new-person disclosures', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:497: test('inventory shows equipment and player unavailable areas stay honest', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:520: test('NPC Work uses the displayed post and reports stale choices locally', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:588: test('life shell navigation is read-only', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:620: test('city actions retain costs and targeted errors', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:667: test('turn repeat is guarded without stealing focus', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:719: test('unavailable Life Plan next week is visibly inactive', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:756: test('report oracle formatter preserves grouped exact milli values', () => {
+tests/e2e/character-life-navigation.spec.ts:762: test('report oracle parser preserves grouped exact milli integers', () => {
+tests/e2e/character-life-navigation.spec.ts:768: test('report oracle parser rejects malformed grouping and sub-milli precision', () => {
+tests/e2e/character-life-navigation.spec.ts:772: test('UI snapshots retain ErrorLog history, counts and diagnostic feedback', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:793: test('checkpoint feedback normalization rejects unrelated diagnostic changes', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:823: test('unapplied drafts survive navigation with committed-only resolution', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:881: test('unapplied drafts follow distinct workforce and post lifetimes', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:939: test(`same-id load resets UI only after publication: ${route}`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:966: test(`same-ID Player private disclosure resets on successful ${route}`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1015: test(`rejected and superseded loads preserve UI intent: ${kind}`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1083: test('rejected and superseded loads preserve UI intent: open Player disclosure', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1096: test('rejected and superseded loads preserve UI intent: targeted workforce error', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1110: test(`report matches complete executor projection: ${kind}`, async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1161: test('F1 weekly turn — keyboard', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1232: test('turn pointer repeats remain guarded', async ({ page }, info) => {
+tests/e2e/character-life-navigation.spec.ts:1263: test('F2 manager assignment — keyboard', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1303: test('F3 read people', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1371: test('F4 session reset and atomic failures', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1440: test('B2 Report view switches after End Week and guards double Enter', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1463: test('B2 City Report City preserves export and saved checkpoint', async ({ page }) => {
+tests/e2e/character-life-navigation.spec.ts:1480: test('B2 pending load error remains visible while Report is selected', async ({ page }) => {
+tests/e2e/ledger.spec.ts:62: test('B3 empty Report and blocked fonts retain the fallback at both widths', async ({ page }) => {
+tests/e2e/ledger.spec.ts:77: test(`B3 ${kind} letters preserve rows, Details and complete report parity`, async ({ page }) => {
+tests/e2e/ledger.spec.ts:124: test('B3 urgent letter precedes reports and keeps crisis command behavior', async ({ page }) => {
+tests/e2e/ledger.spec.ts:145: test(`B3 ${cause} is one sealed letter with unchanged fall behavior`, async ({ page }) => {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:57:25.085Z
+
+Phase completed: step0-packet-tree-and-tests
+UTC end: 2026-12-11T09:57:25.086Z

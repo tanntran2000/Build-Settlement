@@ -1,0 +1,54 @@
+HEAD: 637e91d8433e29313df9f696353fa4f7f7f8ccea
+Tree: 02249d80bf3a28c91fc25aeaf55378b56f9d09d9
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: ci1-items
+UTC start: 2026-12-12T03:30:14.009Z
+
+UTC start: 2026-12-12T03:30:14.013Z
+Command: npx playwright test tests/e2e/items.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 20 tests using 1 worker
+
+
+[1/20] [chromium] › tests\e2e\items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state
+[2/20] [chromium] › tests\e2e\items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects
+[3/20] [chromium] › tests\e2e\items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels
+[4/20] [chromium] › tests\e2e\items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect
+[5/20] [chromium] › tests\e2e\items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell
+[6/20] [chromium] › tests\e2e\items.spec.ts:104:1 › C2 claims temporary storage through the command path
+[7/20] [chromium] › tests\e2e\items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health
+[8/20] [chromium] › tests\e2e\items.spec.ts:125:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards
+[9/20] [chromium] › tests\e2e\items.spec.ts:131:1 › C2 health line and wounds death letter use the exact approved copy
+[10/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility equipment at 1280
+[11/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility market at 1280
+[12/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility potions at 1280
+[13/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility letters at 1280
+[14/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility equipment at 1600
+[15/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility market at 1600
+[16/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility potions at 1600
+[17/20] [chromium] › tests\e2e\items.spec.ts:173:93 › C2 accessibility letters at 1600
+[18/20] [chromium] › tests\e2e\items.spec.ts:189:1 › C1 card preview and keyboard equip on a posted NPC change the next report
+[chromium] › tests\e2e\items.spec.ts:189:1 › C1 card preview and keyboard equip on a posted NPC change the next report
+C1 attempt 3 Farm proof {"effective":61,"percent":2,"extraWheat":80,"visibleWheatDelta":"0.08"}
+
+[19/20] [chromium] › tests\e2e\items.spec.ts:219:1 › C1 Destroy confirms, cancels and accepts with the keyboard
+[20/20] [chromium] › tests\e2e\items.spec.ts:229:1 › Review F1 Destroy restores keyboard focus after removal, Cancel and Escape
+  20 passed (1.4m)
+
+STDERR:
+[WebServer] (node:16944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19980) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:17028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T03:31:39.253Z
+
+Phase completed: ci1-items
+UTC end: 2026-12-12T03:31:39.259Z

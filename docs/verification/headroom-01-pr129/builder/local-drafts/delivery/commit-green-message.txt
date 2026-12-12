@@ -1,0 +1,36 @@
+feat(ui): load the week report on first open
+
+Load SoloWeekReport and its report content on first visit, retain the load
+result, and keep Plan next week available outside the deferred content.
+Share the load promise with focus handling and preserve focus the player
+moved during a load. Move the shared labels and formatter without changing
+copy, report order, rules or saved state. Restore the 200,000 B gzip cap.
+
+H005 records the first aborted-load request count and verifies it never grows
+after next-week planning, saving and another End Week. Vite can issue both a
+modulepreload and an import request for one aborted load attempt.
+
+Precommit validation: 152 targeted browser cases, typecheck, and 3,876 unit
+tests in 188 files pass. Built first download is 189,045 B gzip.
+
+Owner Tân decisions (verbatim):
+"Giữ C3, xử lý trước P7-D (Recommended)"
+"nghiên cứu nếu vượt thì xem điều kiện nó mang lại. Nếu tốt cho gameplay thì có thể cho phép vượt"
+"Tải sau màn báo cáo (Recommended)"
+"Trả về 200.000 B (Recommended)"
+"Tải sau + giữ nút ở ngoài (Recommended)"
+"Ok duyệt"
+"Cho làm tiếp, sửa nháp gọn hơn (Recommended)"
+"Chuyển luôn signedMilli (Recommended)"
+"Giữ locked, chỉ bỏ onnextweek (Recommended)"
+"Thêm 3 file, chỉ đổi chỗ tìm nút (Recommended)"
+"Sửa hợp đồng test trước"
+"Focus chỉ ở 1280px (Recommended)"
+"Mở HOLD, đọc file trực tiếp (Recommended)"
+"Cho dùng Get-Content (Recommended)"
+"Cho làm GREEN (Recommended)"
+"Đếm 'không tải lại' (Recommended)"
+"Dừng, xem lại toàn bộ"
+"A đi"
+
+Co-Authored-By: Codex <noreply@openai.com>

@@ -1,0 +1,40 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: green2-first-download
+UTC start: 2026-12-11T15:14:46.614Z
+
+UTC start: 2026-12-11T15:14:46.616Z
+Command: npx playwright test tests/e2e/first-download.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 9 tests using 1 worker
+
+
+[1/9] [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 200,000 B gzip
+[2/9] [chromium] › tests\e2e\first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens
+[3/9] [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file
+[4/9] [chromium] › tests\e2e\first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working
+[5/9] [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable
+[6/9] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load focuses its heading after loading at 1280px
+[7/9] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps the next-week control focused at 1280px
+[8/9] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after success at 1280px
+[9/9] [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after failure at 1280px
+  9 passed (34.0s)
+
+STDERR:
+[WebServer] (node:20152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:6756) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:2504) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-11T15:15:24.179Z
+
+Phase completed: green2-first-download
+UTC end: 2026-12-11T15:15:24.185Z

@@ -1,0 +1,25 @@
+HEAD: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Tree: 5ee600386e3f92b593e396980b17987d97cb63dc
+Base: ca6afd9410df451b68a6904d62a14ff9e5c6b85d
+Branch: feat/headroom-01-report-on-demand
+Phase: step0-helper-locations
+UTC start: 2026-12-11T09:52:41.812Z
+
+UTC start: 2026-12-11T09:52:41.814Z
+Command: git grep -n -E export.*(function|const).*(go|exportLife|importLife|keyActivate|makeLifeWithNpcs|reportRegion)|PANEL_LOAD_FAILED|function record -- tests/e2e/character-life-navigation.helpers.ts packages/ui/src/error-log.ts
+STDOUT:
+packages/ui/src/error-log.ts:7:  PANEL_LOAD_FAILED: ['exception', 'A game panel could not be loaded. Reload the game or download this log for review.'],
+tests/e2e/character-life-navigation.helpers.ts:28:export function makeLifeWithNpcs(seed = 12345): CharacterLifeSessionState {
+tests/e2e/character-life-navigation.helpers.ts:65:export async function keyActivate(page: Page, target: Locator) {
+tests/e2e/character-life-navigation.helpers.ts:140:export async function go(page: Page, destination: LifeDestination): Promise<void> {
+tests/e2e/character-life-navigation.helpers.ts:146:export async function importLife(page: Page, session: CharacterLifeSessionState): Promise<void> {
+tests/e2e/character-life-navigation.helpers.ts:157:export async function exportLife(page: Page): Promise<CharacterLifeSessionState> {
+tests/e2e/character-life-navigation.helpers.ts:264:export const reportRegion = (page: Page) => page.locator('[data-life-view="reports"][data-life-window="report"] [aria-label="Weekly city report"]');
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-11T09:52:41.880Z
+
+Phase completed: step0-helper-locations
+UTC end: 2026-12-11T09:52:41.881Z
