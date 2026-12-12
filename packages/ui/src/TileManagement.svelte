@@ -180,7 +180,6 @@
     }
   }
   async function focusLifeReport(): Promise<void> {
-    if (activeWindow !== 'information' && !reportOpened) { await focusLoadedReport(); return; }
     await tick();
     const id = activeWindow === 'information' ? 'life-window-heading' : 'life-reports-heading';
     document.getElementById(id)?.focus();
