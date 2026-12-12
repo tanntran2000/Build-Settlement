@@ -269,3 +269,11 @@ GREEN stopped at `run:green-ex-simulation-character-life-command` (15 passed / 2
 ### Correction 6 — D1 GREEN HOLD at end-week-checks.test.ts (2026-12-12)
 
 GREEN stopped at `run:green-ex-simulation-end-week-checks` (14 passed / 1 failed): "End Week makes no extra copy" pins 15 `structuredClone` calls; D1 made 16 because `world-npc-apply.ts:20` clones `session.bonds` on its own. Owner (Tân), verbatim, 2026-12-12: "Sửa code, giữ test 15 (Recommended)". The fix is product-only: `world-npc-apply.ts` clones `npcs` and `bonds` together in one `structuredClone` call and returns both detached values; the test and its value 15 stay unchanged.
+
+### Correction 7 — D1 GREEN HOLD at character-life-session.test.ts (2026-12-13)
+
+GREEN stopped at `run:green-ex-ui-character-life-session` (61 passed / 2 failed): the two "fix2 F1: pending migration keeps saved B…" tests pin 7 stored records at line 308; D1 stores 8 because of the approved `world:bonds` row (Correction 1 item 2), which Step 0 missed. Owner (Tân), verbatim: "Sửa 7→8 + cùng loại (Recommended)". The fix, test-only:
+
+1. `ui/src/__tests__/character-life-session.test.ts:308`: 7 → 8.
+2. Same class elsewhere (the four e2e specs included): when an existing test fails only because the stored record count or record list now includes `world:bonds`, the Builder adds 1 to that count or adds `world:bonds` to that list. No other value, assertion kind, name or timeout changes.
+3. The Builder lists every such edit (file:line, before → after) in GREEN-REPORT.md; Claude re-checks each. Any failure of another kind is a HOLD.
