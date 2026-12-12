@@ -255,3 +255,71 @@ for (const [name, move, reject] of [
     }
   });
 }
+
+test('a held report load keeps focus inside the Information dialog at 1280px', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await startGame(page);
+  let reportRequests = 0;
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/assets/SoloWeekReport-*.js', async route => {
+    reportRequests++;
+    await held;
+    await route.continue();
+  });
+  try {
+    await keyActivate(page, page.locator('#life-nav-report'));
+    await expect.poll(() => reportRequests).toBe(1);
+    const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+    await keyActivate(page, nav.getByRole('button', { name: 'Information', exact: true }));
+    const dialog = page.getByRole('dialog', { name: 'Information', exact: true });
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);
+    release();
+    const reports = page.locator('[data-life-view="reports"]');
+    await expect(reports.getByRole('region', { name: 'Weekly city report', exact: true })).toBeVisible();
+    expect(reportRequests).toBe(1);
+    await expect(dialog).toBeVisible();
+    await expect.poll(() => dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);
+    await expect(page.locator('#life-reports-heading')).not.toBeFocused();
+    await expect(page.getByText(failed, { exact: true })).toHaveCount(0);
+  } finally {
+    release();
+  }
+});
+
+test('a held report load followed by End Week uses the resolved report and focus at 1280px', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await startGame(page);
+  const initial = await exportLife(page);
+  const ended = executeCharacterLifeCommand(initial, {
+    type: 'END_WEEK', expectedRevision: initial.city.revision, expectedWeek: initial.city.world.week,
+  });
+  expect(ended.success).toBe(true);
+  if (!ended.success) throw Error(ended.error.message);
+  let reportRequests = 0;
+  let release!: () => void;
+  const held = new Promise<void>(resolve => { release = resolve; });
+  await page.route('**/assets/SoloWeekReport-*.js', async route => {
+    reportRequests++;
+    await held;
+    await route.continue();
+  });
+  try {
+    await keyActivate(page, page.locator('#life-nav-report'));
+    await expect.poll(() => reportRequests).toBe(1);
+    await go(page, 'city');
+    await keyActivate(page, page.getByTestId('life-end-week'));
+    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(ended.next.city.revision));
+    release();
+    const reports = page.locator('[data-life-view="reports"]');
+    await expect(reports.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(ended.next.city.revision));
+    expect(reportRequests).toBe(1);
+    await expect(reports.getByRole('button', { name: 'Plan next week', exact: true })).toHaveAttribute('aria-disabled', 'false');
+    await expect(page.locator('#life-reports-heading')).toBeFocused();
+    await expect(page.getByText(failed, { exact: true })).toHaveCount(0);
+  } finally {
+    release();
+  }
+});
