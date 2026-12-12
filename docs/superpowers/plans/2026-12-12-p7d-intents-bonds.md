@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-12-p7d-intents-bonds-design.md` v0.1 on `docs/p7-npc-design` at `4881a19`, G1 approved by Tân, 2026-12-12, verbatim: "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D". Direction: `2026-11-17-p7-npc-direction.md` v0.5.
 
-**Plan approval:** pending (G1 of this plan).
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-12, verbatim: "Duyệt plan, giao D1". This includes the plan's own calls (Decisions 1–11, the one ruleset bump 16 → 17 in D1, the per-PR allowlist and Review Focus 1–5).
 
 **Base:** `main` `c0061fe` (R-037 #130).
 
