@@ -1,6 +1,6 @@
 # P7-D — NPC intents, NPC ↔ NPC bonds, bond arcs and hidden truths (design spec v0.1)
 
-**Status:** v0.1 draft for G1. Not approved. This document alone does not authorise code, a push or a PR.
+**Status:** v0.1 **G1 approved** by the owner (Tân), 2026-12-12, verbatim: "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D". Claude's calls in §15 stand as written. The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `c0061fe` (R-037 #130). Ruleset today `tile-society-16`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §2–§4 (weekly loop, intents), §6 (bond graph), §9 (P7-D row). P7-C spec: `2026-12-07-p7c-npc-player-design.md`. Input proposal: `docs/proposals/PROPOSAL-NPC-VOICE-01.md` §2 V3 and V4 (local, not committed).
@@ -23,6 +23,7 @@ From the NPC-VOICE proposal and the P7-D G0 dialog (Tân):
 3. 2026-12-12, secret catalog: "Giữ 4 loại, 15% là được" (spy, debtor on the run, noble in hiding, thief; 15 % of NPCs).
 4. 2026-12-12, arc reward: "Chọn A" (the stage-5 lord trait changes how the whole household treats him, with a downside; §8).
 5. 2026-12-12, delivery: "Chọn cách 1" (split by layer: one save bump in D1, then rules, then UI; §13).
+6. 2026-12-12, G1 and NPC-VOICE placement: "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D" (NPC-VOICE follows P7-D, before P7-E).
 
 Earlier decisions this spec builds on:
 - The P7 split v0.2, P7-D row: "Approve v0.2 split (Recommended)" (2026-11-17).
@@ -288,5 +289,5 @@ Each PR: Step 0 read-only preflight HOLD, RED-first tests (Claude dry-runs RED),
 
 The builder check (2026-12-12) raised eight points; Claude settled them as calls 11–18.
 
-1. **NPC-VOICE placement** (proposal §6 Q2): right after P7-D, or at the back of the queue?
+1. **NPC-VOICE placement** (proposal §6 Q2): answered, "NPC-VOICE làm ngay sau P7-D" (§2 item 6).
 2. Proposal §6 Q3 (portrait size and expressions) belongs to the art track and is not asked here.
