@@ -265,3 +265,7 @@ GREEN stopped at `run:green-ex-simulation-character-life-command` (15 passed / 2
 1. Line 28 adds `bonds: s.bonds`; line 125 adds `'bonds'` to the sorted key list.
 2. Same class elsewhere: when an existing test fails only because a hand-built state, projection or exact key list lacks a D1 field (`bonds`, `player.road`), the Builder adds that field with the session's own value. No other value, assertion kind, name or timeout changes.
 3. The Builder lists every such edit (file:line, before → after) in GREEN-REPORT.md; Claude re-checks each. Any failure of another kind is a HOLD.
+
+### Correction 6 — D1 GREEN HOLD at end-week-checks.test.ts (2026-12-12)
+
+GREEN stopped at `run:green-ex-simulation-end-week-checks` (14 passed / 1 failed): "End Week makes no extra copy" pins 15 `structuredClone` calls; D1 made 16 because `world-npc-apply.ts:20` clones `session.bonds` on its own. Owner (Tân), verbatim, 2026-12-12: "Sửa code, giữ test 15 (Recommended)". The fix is product-only: `world-npc-apply.ts` clones `npcs` and `bonds` together in one `structuredClone` call and returns both detached values; the test and its value 15 stay unchanged.
