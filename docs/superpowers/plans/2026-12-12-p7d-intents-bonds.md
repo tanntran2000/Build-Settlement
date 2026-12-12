@@ -250,3 +250,10 @@ GREEN stopped at `run:green-ui` (1 passed / 3 failed: L001, L002, L004, "Compare
 
 1. `expected()` in `ui/src/__tests__/v16-load.test.ts` inserts `bonds: []` directly after `npcs`.
 2. L001, L002 and L004 compare loader results with `toEqual` on the full object plus exact `JSON.stringify` byte equality (value and key order). No product change; no other assertion, value or timeout changes.
+
+### Correction 4 — D1 GREEN HOLD at upgrade-v15.test.ts (2026-12-12)
+
+GREEN stopped at `run:green-ex-persistence-upgrade-v15` (3 passed / 1 failed). The RED-edited oracle `expectedV17` sets Player `road` before `actions`; the product writes `character, profile, purse, needs, actions, road` (Decision 2, S001). Both JSON strings are 17,893 bytes with no value difference; only key order differs. This is the second test-oracle key-order defect (Correction 3 was the first), so it went to the owner under the anti-loop rule. Owner (Tân), verbatim, 2026-12-12: "Cho sửa cả loại lỗi này (Recommended)". The fix, test-only:
+
+1. In any D1-edited or D1-new test, an expected-value oracle may reorder keys so Player `road` follows `actions` and session `bonds` follows `npcs`. No value, assertion kind, name or timeout changes; exact JSON byte comparisons stay.
+2. The Builder lists every such edit (file:line, before → after) in GREEN-REPORT.md; Claude re-checks each. Any failure of another kind is a HOLD.
