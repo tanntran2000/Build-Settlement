@@ -1,0 +1,224 @@
+# P7-D NPC Intents, Bonds, Arcs and Hidden Truths Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Every NPC picks a weekly leisure intent with readable reasons, forms bonds with other NPCs, climbs a five-stage bond arc that ends in a lord road trait, and may hide one of four secrets that the Player answers when it comes out.
+
+**Architecture:**
+- **Data and state (D1):** one new data file `npc-bonds.json`; each NPC gets `intent`, `arc`, `secret` (new last keys of `WorldNpc`) and `interaction.lastRefusedWeek`; the NPC world state gets `bonds`; the Player gets `road`. D1 defines the full v17 shape, so the ruleset moves once (16 → 17) with `upgrade-v16.ts`, and v14/v15 chain through it.
+- **End Week (D2, D3):** new steps inside `runInteractionWeek`, in spec §10 order; bond effects on work Stress live in `npc-life-week.ts` and read last week's bonds.
+- **Commands (D3):** `ANSWER_SECRET`; lord trait effects hook into existing commands.
+- **UI (D4):** NPC sheet rows, a secret card, a Homes marker, the profile trait and report lines.
+
+**Tech Stack:** TypeScript, Svelte 5, Vite, Vitest, Playwright, IndexedDB (DATA-01). No new dependencies.
+
+**Spec:** `docs/superpowers/specs/2026-12-12-p7d-intents-bonds-design.md` v0.1 on `docs/p7-npc-design` at `4881a19`, G1 approved by Tân, 2026-12-12, verbatim: "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D". Direction: `2026-11-17-p7-npc-direction.md` v0.5.
+
+**Plan approval:** pending (G1 of this plan).
+
+**Base:** `main` `c0061fe` (R-037 #130).
+
+---
+
+## Global Constraints
+
+- **LAW-02:** core and simulation stay pure TypeScript; the UI reads state and dispatches commands only.
+- **LAW-03:** every draw uses `npcLifeRandom(worldSeed, <salt>)` with the salts in Decision 4; reload between commands gives the same next result; End Week for 100 NPCs stays under 50 ms per tick. Existing NPC generation draws are unchanged: the secret uses its own salt.
+- **LAW-04:** a refused or invalid command changes nothing; every stat is an integer in [0, 100]; the Decision 3 invariants hold after every command and every End Week.
+- **LAW-06:** ruleset `tile-society-17`; a v16 save upgrades through `upgrade-v16.ts` with the Decision 5 defaults and no other change; v14 and v15 saves chain v14 → v15 → v16 → v17 in every load path that upgrades today; older checkpoints keep their current refusal.
+- **Data:** every number TRIAL and in `npc-bonds.json` (or the existing `npc-interaction.json`), none in code; validator errors `npc-bonds.json#<path>: <rule>`; JSON imports use `with { type: 'json' }`.
+- **Copy:** English only, ledger style, short and non-graphic; public text never names other games; bands have text labels, never colour alone.
+- **UI:** PC first; e2e at 1280 and 1600; existing 320/375 tests keep passing; every new control has a keyboard path and a disabled reason; first download stays under 200,000 B gzip (new UI goes in the lazy NPC sheet and report chunks).
+- **Tests:** RED before product edits (Claude dry-runs RED at the base); no assertion, value, timeout or threshold loosened; a new per-test timeout is an owner decision.
+- **Step 0:** every PR starts with a read-only preflight HOLD listing every existing test, fixture, pin, literal or file outside the allowlist it changes, file:line before → after, each line pinned with `git show origin/main:<file> | sed -n`.
+- **Gates** at the exact head on a quiet machine: `git diff --check origin/main...HEAD`, lint, typecheck, `check:architecture`, `test:architecture`, `npm test`, build; then `CI=1 npm run test:smoke` in the same shell. Builder runs tests only through `_shared/haven-run.cjs`.
+- **Evidence (AGENTS.md §6):** `docs/verification/p7d-pr<N>/`; `SHA256SUMS.txt` covers every file except itself.
+- **Merge:** rebase each PR onto the latest main and re-run gates and smoke at the rebased head before G5. Only dot or Tân merges.
+
+## Decisions
+
+1. **Data** `packages/core/src/data/npc-bonds.json`, validated by `validateNpcBonds` in `data/validate.ts`, exported as `NPC_BONDS` from `core/src/bonds/catalog.ts`. A factor contribution is `trunc(weight × factor / 100)`; every factor is an integer 0–100.
+   ```
+   { "marker": "TRIAL",
+     "drives": { "needDecay": 10, "emotionEase": 5, "sadnessOnRefusal": 10 },
+     "intents": {
+       "rest":           { "enabled": true,  "base": 0,   "weights": { "stress": 100, "sadness": 60, "arousal": -40 } },
+       "hobby":          { "enabled": true,  "base": 30,  "weights": { "lowStress": 40, "venueOpen": 20, "arousal": -30 } },
+       "seekPlayer":     { "enabled": true,  "base": -20, "weights": { "arousal": 60, "affection": 40, "attraction": 30, "intimacyUnmet": 40,
+                                                                       "resentment": -60, "fear": -40, "refusedRecently": -50 } },
+       "socialise":      { "enabled": true,  "base": 10,  "weights": { "recognitionUnmet": 50, "friends": 30, "stress": -40 } },
+       "seekNpcPartner": { "enabled": true,  "base": -40, "weights": { "loverLonely": 100, "loverCloseness": 30, "loverRivalry": -50 } },
+       "seekMan":        { "enabled": false, "base": 0,   "weights": { "arousal": 0, "lust": 0, "mind": 0 } } },
+     "outcomes": { "restStress": -8, "hobbyStress": -4, "hobbyJoy": 5, "socialiseRecognition": 10, "partnerArousalDivisor": 2, "partnerIntimacy": 50 },
+     "factorLabels": { "stress": "high Stress", "sadness": "sad", "arousal": "high Arousal", "lowStress": "low Stress", "venueOpen": "a venue is open",
+                       "affection": "fond of you", "attraction": "drawn to you", "intimacyUnmet": "longs for closeness", "resentment": "resents you",
+                       "fear": "afraid of you", "refusedRecently": "you refused her", "recognitionUnmet": "wants to be noticed", "friends": "has friends here",
+                       "loverLonely": "her lover is lonely too", "loverCloseness": "close to her lover", "loverRivalry": "quarrels with her lover",
+                       "lust": "high Lust", "mind": "Dark Mind" },
+     "venues": { "tavern": "music" },
+     "bonds": { "maxPerNpc": 5, "newPerWeek": 1, "startCloseness": 10, "met": 2, "sharedHobby": 1, "notMet": -1,
+                "rivalJealousy": { "jealousyMin": 50, "affectionMin": 60, "add": 2 }, "rivalMind": { "gap": 40, "add": 1 }, "rivalDecay": -1,
+                "lovers": { "closenessMin": 80, "neglectMin": 3, "chancePercent": 10, "endBelow": 60 },
+                "mindPull": { "closenessMin": 60, "step": 1 },
+                "home": { "friendMin": 60, "friendDivisor": 2, "rivalMin": 60, "rivalAdd": 1 },
+                "jealousyRival": { "rivalryMin": 60, "add": 2 },
+                "bands": { "friend": 40, "closeFriend": 60, "rival": 60 }, "friendsFactorPerFriend": 25 },
+     "arcs": { "templates": { "slave":    { "name": "Bound",    "stages": ["Wary", "Compliant", "Attached", "Devoted|Broken", "Yours"] },
+                              "servant":  { "name": "Retainer", "stages": ["Stranger", "Trusted", "Confidant", "Loyal", "Sworn"] },
+                              "lifelong": { "name": "Beloved",  "stages": ["Fond", "Close", "Intimate", "Beloved", "Bound for life"] } },
+               "gates": [ { "any": [["familiarity", 20]], "weeks": 2, "road": false },
+                          { "any": [["trust", 30], ["obedience", 40]], "weeks": 3, "road": false },
+                          { "any": [["affection", 50], ["obedience", 60]], "weeks": 4, "road": false },
+                          { "any": [["affection", 65], ["fear", 60]], "weeks": 4, "road": true },
+                          { "any": [["affection", 75], ["obedience", 80]], "weeks": 5, "road": true } ],
+               "road": { "lightMax": 40, "darkMin": 60 } },
+     "lordTraits": { "tierMax": 3,
+       "light": { "name": "Beloved Lord", "newNpcTrust": 5, "newNpcAffection": 5, "slowNeglectAtTier": 3,
+                  "harshResentment": 2, "harshAffectionMin": 60 },
+       "dark":  { "name": "Feared Master", "slaveConsent": 5, "slaveObedience": 1, "jealousyPerTierPercent": 50, "kindPerTierPercent": -10 } },
+     "secrets": { "sharePercent": 15, "types": ["spy", "debtor", "noble", "thief"], "revealWeeks": 8,
+                  "skill": { "fromWeek": 3, "trustMin": 40, "divisor": 4 },
+                  "reveal": { "spy": "was a spy for a rival house.", "debtor": "fled a debt she cannot pay.",
+                              "noble": "is a noble in hiding.", "thief": "has been stealing." },
+                  "answers": {
+                    "spy":    { "accept": { "trust": 10 }, "punish": { "fear": 10, "resentment": 10 }, "use": { "wages": 4, "resentment": 5, "mind": 3 } },
+                    "debtor": { "accept": { "wages": -6, "trust": 15, "affection": 5 }, "punish": { "fear": 8, "resentment": 8 }, "use": { "obedience": 15, "resentment": 5 } },
+                    "noble":  { "accept": { "trust": 10, "respect": 5 }, "punish": { "fear": 10, "resentment": 12 }, "use": { "wages": 8, "resentment": 10, "mind": 3 } },
+                    "thief":  { "accept": { "trust": 8 }, "punish": { "fear": 8, "resentment": 8, "obedience": 5 }, "use": { "wages": 3, "mind": 5 } } } } }
+   ```
+   `wages` is a multiple of `wageMilli[0]` in `npc-generator.json` (1,000 milli today), applied to `player.purse.moneyMilli`. "Devoted|Broken" is the stage-4 name for the Light and Dark road. A lord-trait value is per tier (multiplied by tier). Each intent has exactly three weights except `seekPlayer` and the validator requires ≥ 3. Factor values: `stress`, `sadness`, `arousal`, `lust`, `affection`, `attraction`, `resentment`, `fear` as stored; `lowStress = 100 − stress`; `intimacyUnmet = 100 − needs.intimacy`; `recognitionUnmet = 100 − needs.recognition`; `venueOpen`, `refusedRecently`, `loverLonely` are 0 or 100; `friends = min(100, friendsFactorPerFriend × bonds with closeness ≥ bands.friend)`; `loverCloseness`, `loverRivalry` read the lover bond; `mind` is Mind.
+2. **Types** in `core/src/bonds/types.ts`:
+   ```
+   type IntentId = 'rest' | 'hobby' | 'seekPlayer' | 'socialise' | 'seekNpcPartner' | 'seekMan';
+   interface NpcIntent { id: IntentId; week: number; hobby: string | null; factors: [string, string, string] }
+   interface NpcArc { stage: 0 | 1 | 2 | 3 | 4 | 5; stageWeek: number; road: 'light' | 'dark' | null }
+   type SecretId = 'spy' | 'debtor' | 'noble' | 'thief';
+   type SecretAnswer = 'accept' | 'punish' | 'use';
+   interface NpcSecret { id: SecretId; sinceWeek: number; revealed: boolean; answer: SecretAnswer | null }
+   interface NpcBond { a: string; b: string; closeness: number; rivalry: number; lovers: boolean; since: number }
+   interface LordRoad { light: number; dark: number; trait: { road: 'light' | 'dark'; tier: 1 | 2 | 3 } | null }
+   ```
+   `WorldNpc` gains `intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null` after `interaction`; `NpcInteraction` gains `lastRefusedWeek: number | null`; `NpcWorldSessionState` gains `bonds: NpcBond[]` after `npcs` (Character Life inherits it); `PlayerCharacter` gains `road: LordRoad` after `actions`.
+3. **Invariants** in `core/src/bonds/invariants.ts` (`isNpcIntent`, `isNpcArc`, `isNpcSecret`, `isNpcBondList(raw, npcs)`, `isLordRoad`), wired into `validNpcList`, `isNpcWorldSessionState` and `isPlayerCharacter`: intent week ≤ current week and factors are known labels; stage 0–5, `stageWeek` ≤ current week, road non-null iff stage ≥ 4; secret `sinceWeek` ≤ current week, `answer` non-null only when revealed; bonds: both ids owned, `a < b`, unique pairs, closeness and rivalry 0–100 integers, `since` ≤ current week, ≤ `maxPerNpc` per NPC, ≤ 1 lover per NPC; road counts non-negative integers, trait null iff both counts 0, else tier = `min(tierMax, count[trait.road])` and that count > 0.
+4. **Seeded salts** (`npcLifeRandom(worldSeed, salt)`): secret `<npcId>:secret`; intent tie `intent:<week>:<npcId>`; meeting shuffle `bond-meet:<week>`; lovers `lovers:<week>:<a>:<b>`; secret reveal `secret-reveal:<week>:<npcId>`. `secretFor(seed: number, npcId: string): SecretId | null`: first draw `< sharePercent / 100` → `types[floor(second draw × 4)]`, else null.
+5. **Ruleset and upgrade (D1).** `tile-society-16` → `17` in `trial/society.ts`, `data/tuning.json`, `data/validate.ts`. New `persistence/src/upgrade-v16.ts` (`V16_RULESET`, `upgradeV16City`, `upgradeV16WorldSession`, `upgradeV16NpcWorldSession`, `upgradeV16Session(raw, week)`), shaped like `upgrade-v15.ts`: each NPC gets `intent: null`, `arc: { stage: 0, stageWeek: week, road: null }`, `secret` from `secretFor` with `sinceWeek: week`, `interaction.lastRefusedWeek: null`; the state gets `bonds: []`; the Player gets `road: { light: 0, dark: 0, trait: null }`. The v15 functions hand their v16 snapshot to the v16 functions the way the v14 functions use the v15 ones today; `session-records.ts`, `character-life-save.ts`, `world-session-save.ts` and the UI loaders (`ui/src/character-life-session.ts`, `world-npc-session.ts`, `world-session.ts`) accept v16 like v15. `generateNpc` gives new NPCs `intent: null`, arc stage 0 at the generation week, `secret` from `secretFor` with `sinceWeek` = generation week, `lastRefusedWeek: null`. New games start with `bonds: []` and the zero road.
+6. **End Week (D2, D3)** inside `runInteractionWeek` (`simulation/src/npc-interaction-week.ts`, called at `character-life-command.ts:140`), in this order, NPC id order inside each step: (a) existing pending-refusal resolution, Order rest, jealousy (+ `jealousyRival.add` when a rival of hers got attention, from stored bonds), `weeksNeglected`, request expiry (sadness + `sadnessOnRefusal`); (b) drives (Decision 1 `drives`); (c) intents: score, choose, outcomes, `seekPlayer` → requests (cap `requests.perWeek` from `npc-interaction.json`, highest score then id; NPCs over the cap reported as `unasked`); (d) bonds: meetings, new bonds, drift, lovers start/end, removal, Mind pull; (e) arcs and lord road (D3); (f) secret reveals (D3); (g) existing lock clearing and the next week's log. The Stress-at-home effect is applied in `npc-life-week.ts:23` from the stored bonds.
+7. **Requests.** `requests.arousalMin` and `requests.affectionMin` leave `npc-interaction.json` and its validator in D2; `ANSWER_NOTICE` decline sets `lastRefusedWeek = week` and sadness + `sadnessOnRefusal`. `refusedRecently` is 100 when `lastRefusedWeek ≥ week − 1`.
+8. **Leaving.** Every path that removes an NPC (`household-week.ts:87`, `npc-acquisition.ts:135`) also removes her bonds (D2).
+9. **Report.** `InteractionReport` gains optional `unasked: string[]`, `bonds: { a: string; b: string; kind: 'friend' | 'closeFriend' | 'rival' | 'lovers' | 'loversEnded' }[]` (a band first crossed this week), `arcs: { npcId: string; stage: number; road: 'light' | 'dark' | null }[]`, `trait: LordRoad['trait']` (only when it changed), `secrets: string[]` (revealed this week); each omitted when empty, so weeks without these events keep their bytes.
+10. **Commands (D3).** `ANSWER_SECRET { npcId, answer: SecretAnswer }` in new `simulation/src/npc-secret-command.ts`, routed by `character-life-command.ts`, with `expectedRevision`. Codes `UNKNOWN_NPC`, `NO_SECRET` (none or not revealed), `ALREADY_ANSWERED`, `NO_MONEY` (debtor accept with `moneyMilli` below the cost), `STALE_COMMAND`. Effects per Decision 1, once; history counter `secret.<answer>` +1.
+11. **Lord trait hooks (D3).** Light: `npc-acquisition.ts` adds `newNpcTrust × tier` and `newNpcAffection × tier` to a newly acquired NPC; at tier ≥ `slowNeglectAtTier`, `weeksNeglected` rises only on even weeks; Discipline and a force success add `harshResentment × tier` resentment to every other owned NPC with affection ≥ `harshAffectionMin`. Dark: `consentChance` adds `slaveConsent × tier` for slaves; every slave gains `slaveObedience × tier` obedience at End Week; jealousy gains × `(100 + jealousyPerTierPercent × tier) / 100`; Praise and Gift affection × `(100 + kindPerTierPercent × tier) / 100`; all rounded toward zero.
+
+## File allowlist
+
+```
+PR D1  core: data/npc-bonds.json (new), data/validate.ts (validateNpcBonds, ruleset 17), data/tuning.json (ruleset),
+       bonds/catalog.ts, types.ts, invariants.ts, secrets.ts (new), world/npc.ts (keys, validators), world/npc-generator.ts (new NPC fields),
+       createNpcWorldSession in world/npc.ts (bonds), interaction/types.ts + rules.ts + invariants.ts (lastRefusedWeek),
+       character/types.ts + character/validate.ts (road), trial/society.ts (ruleset), index.ts
+       persistence: upgrade-v16.ts (new), upgrade-v15.ts (chain), session-records.ts, character-life-save.ts, world-session-save.ts, index.ts
+       ui: character-life-session.ts, world-npc-session.ts, world-session.ts (accept v16)
+       tests: new; fixtures/society-v17 (new); golden + path diff; edits approved at Step 0
+PR D2  core: bonds/rules.ts (new: factor values, scores, bands), data/npc-interaction.json + validate.ts (drop request thresholds)
+       simulation: npc-bonds-week.ts (new: drives, intents, bonds), npc-interaction-week.ts (order, requests), npc-life-week.ts (Stress at home),
+       household-week.ts (decline: lastRefusedWeek, sadness; leaving drops bonds), npc-acquisition.ts (sell/release drop bonds), trial/types.ts (report)
+       tests: new; edits approved at Step 0
+PR D3  core: bonds/rules.ts (gates, road, trait), interaction/rules.ts (Dark consent term)
+       simulation: npc-arcs-week.ts (new: arcs, road, reveals), npc-secret-command.ts (new), npc-interaction-week.ts, npc-interaction-command.ts (trait hooks),
+       npc-acquisition.ts (Light new-NPC bonus), character-life-command.ts (routing)
+       tests: new; edits approved at Step 0
+PR D4  ui: npc-bonds-view.ts (new), NpcBondsPanel.svelte (new), NpcSecretCard.svelte (new), NpcSheet.svelte, npc-sheet-view.ts, Homes panel marker,
+       CharacterProfile.svelte (trait), report-letters.ts, SoloWeekReport.svelte
+       tests: new unit + tests/e2e/npc-bonds.spec.ts (new); edits approved at Step 0
+```
+
+## Review Focus
+
+1. **Loading a v15 or v14 save with NPCs.** It upgrades straight to v17; every owned NPC gets the same secret as a fresh generation would give her id and seed, with `sinceWeek` = the load week, so no secret reveals at the first End Week (D1).
+2. **A full Retainers' Hall.** With 20 NPCs at one home and empty bonds, one End Week creates at most one new bond per NPC, no NPC passes 5, and 100 NPCs × 60 weeks stays under the tick budget (D2).
+3. **Selling an NPC who has a lover.** Her bonds go with her; her lover's `lovers` flag clears with the bond and the invariants hold on the next save (D2).
+4. **Debtor accept with too little Money.** `ANSWER_SECRET` fails `NO_MONEY` and the state is byte-identical; with exactly enough Money it succeeds and the purse reaches 0 (D3).
+5. **Status change mid-arc.** A servant at stage 3 who becomes lifelong keeps stage 3 and shows the Beloved stage name; a Dark NPC whose Mind returns to 50 stays at stage 4 and does not reach 5 (D3).
+
+---
+
+## PR D1 — Data, state, ruleset 17
+
+### Task D1.0: Step 0 preflight (HOLD)
+List every test, fixture, pin and literal D1 changes (`WorldNpc` key lists, `NpcInteraction` key lists, `NpcWorldSessionState` and `PlayerCharacter` key lists, ruleset 16 literals and `historicalSocietyRuleset`, v15/v14 upgrade tests and path diffs, generator pins and hashes, golden files, UI loaders), file:line before → after, plus any file outside the allowlist. Confirm that no existing generator draw or hash changes. HOLD once.
+
+### Task D1.1: Data file and validator
+**Files:** `core/src/data/npc-bonds.json`, `data/validate.ts`, `bonds/catalog.ts`; test `core/src/bonds/__tests__/npc-bonds-data.test.ts` (new).
+**Produces:** `NPC_BONDS`, `validateNpcBonds(raw: unknown): NpcBondsCatalog`, type `NpcBondsCatalog`.
+- [ ] **Step 1: RED:** the file passes; a pin for every number and string in Decision 1; each malformed field fails with `npc-bonds.json#<path>: <rule>` (unknown factor, intent with < 3 weights, a factor without a label, gates not 5, `lightMax` ≥ `darkMin`, `sharePercent` outside 0–100, secret types not exactly the four, an answer key outside accept/punish/use, a venue building or hobby that does not exist, `seekMan.enabled` true).
+- [ ] **Step 2:** run, expect FAIL (module missing). **Step 3:** implement. **Step 4:** GREEN; commit `feat(core): npc bonds data and validator`.
+
+### Task D1.2: State, invariants, secrets, ruleset 17 and upgrade
+**Files:** per allowlist D1 except Task D1.1's; tests `core/src/bonds/__tests__/npc-bonds-state.test.ts` (new), `persistence/src/__tests__/upgrade-v16.test.ts` (new).
+**Consumes:** `NPC_BONDS`. **Produces:** the Decision 2 types and Decision 3 validators, `secretFor`, ruleset 17, `upgradeV16City`, `upgradeV16WorldSession`, `upgradeV16NpcWorldSession`, `upgradeV16Session(raw: unknown, week: number): CharacterLifeSessionState | null`, `V16_RULESET`.
+- [ ] **Step 1: RED:**
+  - a new game has `bonds: []` and `player.road = { light: 0, dark: 0, trait: null }`;
+  - `generateNpc` keeps every existing field byte-identical to `main` for 50 seeds × 3 sources (compare all keys except the four new ones) and adds `intent: null`, arc stage 0 at the generation week, `lastRefusedWeek: null`, and `secret` equal to `secretFor(seed, id)` with `sinceWeek` = week;
+  - `secretFor` over 2,000 ids gives a share between 13 % and 17 % and all four types; the same (seed, id) always gives the same answer;
+  - each Decision 3 rule rejects its broken case (stage 6, road with stage 3, stage 4 without road, answer on an unrevealed secret, a bond to an unknown NPC, `a > b`, a duplicate pair, a sixth bond, two lovers for one NPC, a trait with both counts 0, tier 2 with count 1);
+  - a v16 save upgrades with only the Decision 5 fields added (path diff), secrets match `secretFor` with `sinceWeek` = the save week; a v15 and a v14 save with NPCs reach v17 through the chain; every load path (Character Life file, IndexedDB records, NPC world file, UI loaders) accepts v16; a v13 save is still refused;
+  - the round trip of 100 NPCs with 250 bonds is byte-identical and ≤ 1 MiB;
+  - Review Focus 1.
+- [ ] **Step 2:** run, expect FAIL. **Step 3:** implement; generate `society-v17/`; regenerate the golden once with the path diff (allowed: `npcs[*].intent|arc|secret`, `npcs[*].interaction.lastRefusedWeek`, `bonds`, `player.road`, ruleset id).
+- [ ] **Step 4:** GREEN; commit `feat(core): npc bonds state and ruleset 17`.
+
+### Task D1.3: D1 gates and evidence (Global Constraints).
+
+---
+
+## PR D2 — Intents and bonds
+
+### Task D2.0: Step 0 preflight (HOLD): END_WEEK order tests, request threshold tests and pins (P7-C C2), `ANSWER_NOTICE` decline tests, npc-life-week Stress tests, sell/release/leave tests, report shape tests, tick budget test.
+
+### Task D2.1: Drives and intents
+**Files:** `bonds/rules.ts`, `npc-bonds-week.ts`, `npc-interaction-week.ts`, `household-week.ts`, `data/npc-interaction.json`, `data/validate.ts`, `trial/types.ts`; test `simulation/src/__tests__/npc-intents.test.ts` (new).
+**Produces:** `intentFactors(session, npc: WorldNpc): Record<string, number>`, `intentScores(session, npc): { id: IntentId; score: number; top: [string, string, string] }[]`, `runIntentStep(session, input: { week: number; seed: number }): { requests: string[]; unasked: string[] }`.
+- [ ] **Step 1: RED:** drives (need −10 to the floor 0, joy and sadness 5 toward 0, sadness +10 on expiry and on decline); each intent's score on a fixture NPC equals the hand-computed `base + Σ trunc(weight × factor / 100)`; a not-working NPC always rests; a `consentLocked` NPC never takes seekPlayer; `seekMan` is never chosen; `seekNpcPartner` only with a lover; ties break by the `intent:<week>:<npcId>` draw and repeat on reload; top three factors by absolute contribution, ties in data order; the week's hobby is the venue hobby, else `hobbies[week % 2]`; each outcome's exact deltas; requests from seekPlayer with cap 3 (score then id), none while another notice is open, the rest in `unasked`; the old Arousal 80 / affection 40 rule no longer creates a request on its own; `lastRefusedWeek` set by decline and read as `refusedRecently` this week and next, not the week after.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): npc weekly drives and intents`.
+
+### Task D2.2: Bonds
+**Files:** `npc-bonds-week.ts`, `npc-life-week.ts`, `household-week.ts`, `npc-acquisition.ts`, `npc-interaction-week.ts`; test `simulation/src/__tests__/npc-bonds-week.test.ts` (new).
+**Consumes:** intents from D2.1. **Produces:** `runBondStep(session, input: { week: number; seed: number }): InteractionReport['bonds']`, `bondBand(bond: NpcBond): 'friend' | 'closeFriend' | 'rival' | 'friendRival' | 'lovers' | null`, `dropNpcBonds(state: NpcWorldSessionState, npcId: string): void`.
+- [ ] **Step 1: RED:** meeting by shared home, by same Hobby intent and hobby, by Socialise at the same home; a first meeting creates closeness 10; the 5-bond and 1-new-per-week caps with the seeded shuffle; drift +2 met, +1 shared hobby, −1 not met; rivalry +2 (jealousy 49/50, affection 59/60), +1 (Mind gap 39/40), −1 otherwise; removal at 0/0; lovers at closeness 79/80, neglect 2/3, the 10 % draw, one lover each, end below 60; Mind pull at closeness 59/60 using start values; Stress at home: friend halves, rival +1, from last week's bonds; rival jealousy +2; selling, releasing or a leaving servant drops her bonds; the report lists bands first crossed; Review Focus 2 and 3; determinism; 100 NPCs × 60 weeks under the tick budget.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): npc bonds week`.
+
+### Task D2.3: D2 gates and evidence.
+
+---
+
+## PR D3 — Arcs, lord trait, secrets
+
+### Task D3.0: Step 0 preflight (HOLD): consent tests (P7-C C2), Praise/Gift/Discipline/force effect tests, acquisition tests, jealousy and neglect tests, command routing tests.
+
+### Task D3.1: Arcs and the lord road trait
+**Files:** `bonds/rules.ts`, `interaction/rules.ts`, `npc-arcs-week.ts`, `npc-interaction-week.ts`, `npc-interaction-command.ts`, `npc-acquisition.ts`; test `simulation/src/__tests__/npc-arcs.test.ts` (new).
+**Produces:** `arcTemplate(npc: WorldNpc): 'slave' | 'servant' | 'lifelong'`, `arcStageName(npc): string`, `nextGate(npc, week): { any: [string, number][]; weeksLeft: number; road: boolean } | null`, `runArcStep(session, input): { arcs: InteractionReport['arcs']; trait: InteractionReport['trait'] }`.
+- [ ] **Step 1: RED:** every gate at its edge (19/20, 29/30 or 39/40, 49/50 or 59/60, 64/65 or 59/60, 74/75 or 79/80) and its week minimum; one stage per week; the road at Mind 40/41 and 59/60; stage 4 waits between 41 and 59; stage 5 needs the road to still hold; stages never fall; the template switches on lifelong with the stage kept; completion counts and trait replace; tier cap 3; each Decision 11 hook at tiers 1 and 3 (Light: new NPC trust and affection, even-week neglect at tier 3, harsh resentment on others at affection 59/60; Dark: slave consent, slave obedience, jealousy multiplier, Praise and Gift multiplier); Review Focus 5.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): bond arcs and lord road trait`.
+
+### Task D3.2: Secret reveal and answer
+**Files:** `npc-arcs-week.ts`, `npc-secret-command.ts`, `character-life-command.ts`; test `simulation/src/__tests__/npc-secrets.test.ts` (new).
+**Produces:** `runSecretStep(session, input): string[]`, `ANSWER_SECRET` (Decision 10).
+- [ ] **Step 1: RED:** reveal at 7/8 weeks from `sinceWeek`; skill reveal only from week 3 and trust 39/40, at chance `negotiation / 4` % from its salt, repeatable on reload; every answer's exact effects for all four secrets (Money by `wageMilli[0]` multiples); each error code with the state byte-identical; a second answer fails `ALREADY_ANSWERED`; history counter; Review Focus 4.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): hidden truths reveal and answer`.
+
+### Task D3.3: D3 gates and evidence.
+
+---
+
+## PR D4 — UI
+
+### Task D4.0: Step 0 preflight (HOLD): NpcSheet tests, Homes panel tests, profile tests, report letter tests, first-download pins.
+
+### Task D4.1: Sheet rows, secret card, profile trait, report lines
+**Files:** per allowlist D4; tests `ui/src/__tests__/npc-bonds-view.test.ts` (new), `tests/e2e/npc-bonds.spec.ts` (new).
+**Produces:** `npcBondsView(session, npcId): { intent: { label: string; reasons: string[] } | null; arc: { template: string; stage: string; road: string | null; next: string | null }; bonds: { name: string; band: string; closeness: number; rivalry: number }[]; secret: { text: string; answered: string | null; choices: { answer: SecretAnswer; effect: string; enabled: boolean; reason: string | null }[] } | null }`.
+- [ ] **Step 1: RED:** the sheet shows "This week: <intent>" with three reasons, the arc row with the next gate in words, up to 5 bond rows with band text, nothing about an unrevealed secret, a revealed one as a card with Accept, Punish, Use and their effects (debtor Accept disabled "Not enough Money"), an answered one as one line; the Homes panel marks an unanswered secret with icon and text; the profile shows the trait, tier, benefit, downside and road counts; the report's "With your household" section has stage ups, new bands, reveals and "Wanted you; did not ask." lines grouped by NPC; keyboard path; 1280 and 1600; first download under 200,000 B; one 1280 screenshot each of the sheet and the secret card.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(ui): npc intents, bonds, arc and secret on the sheet`.
+
+### Task D4.2: D4 gates and evidence.
