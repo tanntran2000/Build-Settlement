@@ -277,3 +277,10 @@ GREEN stopped at `run:green-ex-ui-character-life-session` (61 passed / 2 failed)
 1. `ui/src/__tests__/character-life-session.test.ts:308`: 7 → 8.
 2. Same class elsewhere (the four e2e specs included): when an existing test fails only because the stored record count or record list now includes `world:bonds`, the Builder adds 1 to that count or adds `world:bonds` to that list. No other value, assertion kind, name or timeout changes.
 3. The Builder lists every such edit (file:line, before → after) in GREEN-REPORT.md; Claude re-checks each. Any failure of another kind is a HOLD.
+
+### Correction 8 — D1 GREEN HOLD at mansion-rooms.spec.ts (2026-12-13)
+
+GREEN stopped at `run:green-e2e-mansion-rooms` (8 passed / 8 failed: "World session is invalid; nothing was changed." after Build room, "Checkpoint must contain a valid complete Character Life session in Planning." on Save and Export). Claude's probe: core and simulation accept the same state and run `BUILD_ROOM`; the defect is `ui/src/TileManagement.svelte`, which holds the session as five variables (`city`, `outside`, `npcs`, `player`, `profiles`) and drops `bonds` on every command, save, export and load. Step 0 missed this production file. Owner (Tân), verbatim: "Thêm file, mang bonds theo (Recommended)". The fix:
+
+1. `packages/ui/src/TileManagement.svelte` joins the PR D1 allowlist, only to carry a `bonds` variable beside `npcs` wherever the session is read, rebuilt, dispatched, saved, exported or loaded. No other UI or behaviour change.
+2. The Builder reads every other `.svelte` and UI `.ts` file for the same defect. Any other hit is a HOLD with its list; the Builder does not fix it on its own.
