@@ -284,3 +284,10 @@ GREEN stopped at `run:green-e2e-mansion-rooms` (8 passed / 8 failed: "World sess
 
 1. `packages/ui/src/TileManagement.svelte` joins the PR D1 allowlist, only to carry a `bonds` variable beside `npcs` wherever the session is read, rebuilt, dispatched, saved, exported or loaded. No other UI or behaviour change.
 2. The Builder reads every other `.svelte` and UI `.ts` file for the same defect. Any other hit is a HOLD with its list; the Builder does not fix it on its own.
+
+### Correction 9 — D1 GREEN HOLD at typecheck (2026-12-13)
+
+Correction 8 passed (mansion-rooms 16/16, the four edited e2e specs 51/51; the Builder audited all 64 non-test UI files and found no other session rebuild losing `bonds` or `road`). Typecheck then failed with 2 errors in `ui/src/__tests__/world-npc-session.test.ts:28,42`: its fixture helper returns `{ city, outside, npcs }` without `bonds`, the Correction 5 class, in a file outside the allowlist. Owner (Tân), verbatim: "Thêm file + gom phần còn lại (Recommended)". The fix:
+
+1. `packages/ui/src/__tests__/world-npc-session.test.ts` joins the PR D1 allowlist; the helper destructures and returns `bonds` as well (two lines). No other change.
+2. The Builder then runs the whole unit suite once. Any other test file outside the allowlist that fails only by the Correction 5 or 7 class is collected, not fixed, and reported in one HOLD with every file:line and proposed edit, for one owner decision.
