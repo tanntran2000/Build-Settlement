@@ -1,0 +1,9 @@
+Thread mcp:17c6f681-3d43-421d-a50b-23d653cbc98c
+**VERDICT: FAIL** at `41f8d75752156986dc880ed7d0706dccdb2c4a97`.
+
+The P1 data-loss finding is closed. Mixed v14/v15/v16 slots are rejected before migration, with both the input and stored rows preserved. The valid historical and v17 load controls remain intact.
+
+Two P2 gaps remain for direct callers of `recordsToSession`. The saved-week check can throw outside the `StoreRecordError('world:bonds')` handler, and a successful clone can change a validated bond’s shape before the reader returns it. Both findings come from static inspection. The Builder’s recorded gates and smoke tests passed.
+
+[Independent review report](C:/Users/Admin/.t3/local-drafts/p7d-prD1/astra-review/astra-round2.md)  
+**SHA-256** `71bfffae37341030d77995a51ede5b7dc735396b9fb43e07bc284038ad6054a4`

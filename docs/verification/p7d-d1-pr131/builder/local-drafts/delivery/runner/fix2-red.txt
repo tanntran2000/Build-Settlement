@@ -1,0 +1,130 @@
+HEAD: 41f8d75752156986dc880ed7d0706dccdb2c4a97
+Tree: 7e969bdeafa5adcd5f257d2b63f4ec232c9c2ee7
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: fix2-red
+UTC start: 2026-12-13T05:00:35.174Z
+
+UTC start: 2026-12-13T05:00:35.177Z
+Command: npx vitest run packages/persistence/src/__tests__/upgrade-v16.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts (7 tests | 1 failed) 386ms
+   × round trips current bond records and preserves historical rows 207ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  12:00:38
+   Duration  2.00s (transform 991ms, setup 0ms, import 1.25s, tests 386ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be an instance of StoreRecordError
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:165:24
+    163|     const before = JSON.stringify(bad), descriptors = Object.getOwnPro…
+    164|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    165|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+       |                        ^
+    166|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    167|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'world:bonds' // Object.is equality
+
+- Expected:
+"world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:166:75
+    164|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    165|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    166|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+       |                                                                           ^
+    167|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+    168|     expect(bad[index].value).toBe(value);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'Invalid store record: world:bonds' // Object.is equality
+
+- Expected:
+"Invalid store record: world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:167:56
+    165|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    166|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    167|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+       |                                                        ^
+    168|     expect(bad[index].value).toBe(value);
+    169|     expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected Error: Cannot read bond element to be an instance of StoreRecordError
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:188:24
+    186|     const before = snapshot(), descriptors = Object.getOwnPropertyDesc…
+    187|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    188|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+       |                        ^
+    189|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    190|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'world:bonds' // Object.is equality
+
+- Expected:
+"world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:189:75
+    187|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    188|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    189|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+       |                                                                           ^
+    190|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+    191|     expect(bad[index].value).toBe(unreadable);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected 'Cannot read bond element' to be 'Invalid store record: world:bonds' // Object.is equality
+
+Expected: "Invalid store record: world:bonds"
+Received: "Cannot read bond element"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:190:56
+    188|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    189|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    190|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+       |                                                        ^
+    191|     expect(bad[index].value).toBe(unreadable);
+    192|     expect(Object.getOwnPropertyDescriptors(entries[0])).toStrictEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T05:00:40.170Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix2-red
+UTC end: 2026-12-13T05:00:40.172Z

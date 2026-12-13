@@ -1,0 +1,53 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-craft-week
+UTC start: 2026-12-12T13:53:17.969Z
+
+UTC start: 2026-12-12T13:53:17.974Z
+Command: npx vitest run packages/simulation/src/__tests__/craft-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/craft-week.test.ts (82 tests | 3 failed) 547ms
+   × preserves all no-order reports and item states for sixty weeks at seed 0 161ms
+   × preserves all no-order reports and item states for sixty weeks at seed 42 112ms
+   × preserves all no-order reports and item states for sixty weeks at seed 20261028 106ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 79 passed (82)
+   Start at  20:53:21
+   Duration  2.66s (transform 1.32s, setup 0ms, import 1.70s, tests 547ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/craft-week.test.ts > preserves all no-order reports and item states for sixty weeks at seed 0
+ FAIL  packages/simulation/src/__tests__/craft-week.test.ts > preserves all no-order reports and item states for sixty weeks at seed 42
+ FAIL  packages/simulation/src/__tests__/craft-week.test.ts > preserves all no-order reports and item states for sixty weeks at seed 20261028
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/simulation/src/__tests__/craft-week.test.ts:40:35
+     38|     city.phase = 'planning';
+     39|   }
+     40|   expect(city.society!.rulesetId).toBe('tile-society-17');
+       |                                   ^
+     41|   const { priorCity, ...expected } = noOrderBaseline[seed];
+     42|   expect({ reports:hash(reports),items:hash(itemStates),city:hash({ ..…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:53:24.287Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-craft-week
+UTC end: 2026-12-12T13:53:24.289Z

@@ -1,0 +1,68 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-session-records
+UTC start: 2026-12-12T13:51:12.650Z
+
+UTC start: 2026-12-12T13:51:12.656Z
+Command: npx vitest run packages/persistence/src/__tests__/session-records.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/session-records.test.ts (134 tests | 9 failed) 2327ms
+   × round trips fixture society-v16/life-5-weeks.json 26ms
+   × round trips fixture society-v16/life-crime-death.json 19ms
+   × round trips fixture society-v16/life-crime-raid.json 23ms
+   × round trips fixture society-v16/life-crime-robbery.json 28ms
+   × round trips fixture society-v16/life-crime-wound.json 24ms
+   × round trips fixture society-v16/life-demand-card.json 21ms
+   × round trips fixture society-v16/life-laws.json 27ms
+   × round trips fixture society-v16/life-new-game.json 31ms
+   × round trips fixture society-v16/life-rebellion-last-week.json 27ms
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 125 passed (134)
+   Start at  20:51:19
+   Duration  4.36s (transform 1.22s, setup 0ms, import 1.55s, tests 2.33s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-5-weeks.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-crime-death.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-crime-raid.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-crime-robbery.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-crime-wound.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-demand-card.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-laws.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-new-game.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v16/life-rebellion-last-week.json
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/persistence/src/__tests__/session-records.test.ts:17:32
+     15|       if (version === 'society-v14' || version === 'society-v15' || ve…
+     16|         const upgraded = deserializeCharacterLifeSave(readFileSync(new…
+     17|         expect(before.success).toBe(false);
+       |                                ^
+     18|         expect(upgraded.success).toBe(true);
+     19|         if (!upgraded.success) throw Error(upgraded.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:51:23.977Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-session-records
+UTC end: 2026-12-12T13:51:23.979Z

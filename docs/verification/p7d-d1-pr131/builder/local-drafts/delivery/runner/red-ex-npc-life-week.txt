@@ -1,0 +1,52 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-npc-life-week
+UTC start: 2026-12-12T13:55:53.685Z
+
+UTC start: 2026-12-12T13:55:53.690Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-life-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts (43 tests | 1 failed) 1130ms
+     × keeps every no-NPC result byte-identical to the delegated path plus Mansion and purse 16ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 42 passed (43)
+   Start at  20:56:00
+   Duration  3.54s (transform 1.52s, setup 0ms, import 1.94s, tests 1.13s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > keeps every no-NPC result byte-identical to the delegated path plus Mansion and purse
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:228:25
+    226|     const raw = { type: 'END_WEEK', expectedRevision: 0, expectedWeek:…
+    227|     const old = executeWorldNpcCityCommand({ city: s.city, outside: s.…
+    228|     expect(old.success).toBe(true); if (!old.success) throw Error(old.…
+       |                         ^
+    229|     const player = structuredClone(s.player);
+    230|     player.character.emotions.stress = 19;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:56:03.698Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-npc-life-week
+UTC end: 2026-12-12T13:56:03.700Z

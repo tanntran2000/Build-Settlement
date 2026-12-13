@@ -1,0 +1,56 @@
+HEAD: 92b91f9ed01d91c5f57fbc91aebcbb37259e459f
+Tree: 8511d496aac89d06a44725b546b3615f405635af
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: fix1-typecheck
+UTC start: 2026-12-13T03:32:22.608Z
+
+UTC start: 2026-12-13T03:32:22.611Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+packages/persistence/src/__tests__/upgrade-v16.test.ts(176,36): error TS2345: Argument of type '(StoredRecord | { slotId: string; id: string; table: "world"; schemaVersion: number; value: Bond[]; })[]' is not assignable to parameter of type 'StoredRecord[]'.
+  Type 'StoredRecord | { slotId: string; id: string; table: "world"; schemaVersion: number; value: Bond[]; }' is not assignable to type 'StoredRecord'.
+    Type '{ slotId: string; id: string; table: "world"; schemaVersion: number; value: Bond[]; }' is not assignable to type 'StoredRecord'.
+      Types of property 'schemaVersion' are incompatible.
+        Type 'number' is not assignable to type '1'.
+packages/persistence/src/__tests__/upgrade-v16.test.ts(178,40): error TS2345: Argument of type '(StoredRecord | { slotId: string; id: string; table: "world"; schemaVersion: number; value: Bond[]; })[]' is not assignable to parameter of type 'StoredRecord[]'.
+  Type 'StoredRecord | { slotId: string; id: string; table: "world"; schemaVersion: number; value: Bond[]; }' is not assignable to type 'StoredRecord'.
+    Type '{ slotId: string; id: string; table: "world"; schemaVersion: number; value: Bond[]; }' is not assignable to type 'StoredRecord'.
+      Types of property 'schemaVersion' are incompatible.
+        Type 'number' is not assignable to type '1'.
+
+STDERR:
+
+Exit code: 2
+UTC end: 2026-12-13T03:32:45.774Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck
+
+2 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-13T03:32:45.777Z

@@ -1,0 +1,72 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-c4-diff
+UTC start: 2026-12-12T15:19:16.989Z
+
+UTC start: 2026-12-12T15:19:16.992Z
+Command: git diff -- packages/persistence/src/__tests__/upgrade-v15.test.ts packages/simulation/src/__tests__/npc-interaction-imports.test.ts packages/persistence/src/__tests__/upgrade-v16.test.ts
+STDOUT:
+diff --git a/packages/persistence/src/__tests__/upgrade-v15.test.ts b/packages/persistence/src/__tests__/upgrade-v15.test.ts
+index b5a2dba1..30912168 100644
+--- a/packages/persistence/src/__tests__/upgrade-v15.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v15.test.ts
+@@ -33,8 +33,8 @@ function v15(state: core.CharacterLifeSessionState): Session {
+ }
+ function expectedV17(old: core.CharacterLifeSessionState): Session {
+   const next = structuredClone(old) as Session, week = next.city.world.week;
+-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17'); Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
+-  next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null };
++  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
++  next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null }; Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
+   for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
+   return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session;
+ }
+diff --git a/packages/persistence/src/__tests__/upgrade-v16.test.ts b/packages/persistence/src/__tests__/upgrade-v16.test.ts
+index 7d204b38..0655fe96 100644
+--- a/packages/persistence/src/__tests__/upgrade-v16.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v16.test.ts
+@@ -56,14 +56,14 @@ const envelope = (state: core.CharacterLifeSessionState, version: number) => JSO
+ function expected(old: core.CharacterLifeSessionState) {
+   const next = structuredClone(old), week = next.city.world.week;
+   Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
+-  Reflect.set(next, 'bonds', []); Reflect.set(next.player, 'road', structuredClone(ZERO_ROAD));
++  Reflect.set(next.player, 'road', structuredClone(ZERO_ROAD));
+   for (const npc of next.npcs) {
+     const id = secret(next.city.world.worldMetadata.worldSeed, npc.character.id);
+     Reflect.set(npc.interaction, 'lastRefusedWeek', null);
+     Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null });
+     Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null });
+   }
+-  return next;
++  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles };
+ }
+ function full(upgrade: Upgrade, old: core.CharacterLifeSessionState) {
+   const next = upgrade(old, old.city.world.week); expect(next).not.toBeNull();
+diff --git a/packages/simulation/src/__tests__/npc-interaction-imports.test.ts b/packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+index 858ff9bf..11c9bb91 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-imports.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+@@ -38,8 +38,8 @@ function v15(state: core.CharacterLifeSessionState): Session {
+ }
+ function expectedV17(old: core.CharacterLifeSessionState): Session {
+   const next = structuredClone(old) as Session, week = next.city.world.week;
+-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17'); Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
+-  next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null };
++  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
++  next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null }; Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
+   for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
+   return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session;
+ }
+
+STDERR:
+warning: in the working copy of 'packages/persistence/src/__tests__/upgrade-v15.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/persistence/src/__tests__/upgrade-v16.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-imports.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-12T15:19:17.057Z
+
+Phase completed: green-c4-diff
+UTC end: 2026-12-12T15:19:17.063Z

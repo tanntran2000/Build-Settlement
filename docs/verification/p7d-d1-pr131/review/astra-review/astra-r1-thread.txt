@@ -1,0 +1,9 @@
+Thread mcp:0be76526-dfe2-4193-b227-a2601326b978
+**VERDICT: FAIL** for [PR #131](https://github.com/tanntran2000/Build-Settlement/pull/131) at `92b91f9`.
+
+**P1 — A mixed-version IndexedDB checkpoint can silently lose bonds.** If an otherwise valid v16 slot contains a nonempty `world:bonds` row, the reader ignores that row and the upgrade supplies `bonds: []`. Loading leaves the stored bytes intact, but a subsequent save can overwrite the surviving bonds. The reader should reject the unexpected row before migration. [Record reconstruction at the reviewed head](https://github.com/tanntran2000/Build-Settlement/blob/92b91f9ed01d91c5f57fbc91aebcbb37259e459f/packages/persistence/src/session-records.ts#L209-L216)
+
+All 97 changed paths were authorized. I found no weakened existing assertion. The recorded Builder gates and 506/506 smoke tests passed at this head. This review was read-only and did not rerun them.
+
+[Full review report](C:/Users/Admin/.t3/local-drafts/p7d-prD1/astra-review/astra-round1.md)  
+**SHA-256** `762fbb38be4f8edcbdf761326bec08a5aabfc3993948fcb9474c335a1b750315`

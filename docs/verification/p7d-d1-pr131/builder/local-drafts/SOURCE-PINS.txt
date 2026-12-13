@@ -1,0 +1,197 @@
+# D1 base source pins
+Base c0061fe55cccb49171a696103fa358d15d30fe69; origin/main verified equal.
+Primary source ranges were read with git show origin/main:<file> | sed -n.
+These supplementary exact Git grep lines retain current text for the inventory.
+
+## Current ruleset and current-fixture literals (historical proof tools excluded)
+Command: git grep -n -e 'tile-society-16' -e 'society-v16' origin/main -- '*.ts' '*.svelte' ':!docs/**' ':!**/fixtures/**'
+origin/main:packages/core/src/data/validate.ts:321:    readonly rulesetId: "tile-society-16";
+origin/main:packages/core/src/data/validate.ts:696:        "rulesetId": literal("tile-society-16"), "standing": nonnegative, "laws": object({
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:14:  expect(state.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:27:  expect(state.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:65:  expect(state.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/trial/__tests__/crime.test.ts:7:it('starts v6 with neutral standing and no fall cause',()=>{const s=createSocietyState().society!;expect([s.rulesetId,s.standing,s.crisis.fallCause]).toEqual(['tile-society-16',50,null]);});
+origin/main:packages/core/src/trial/__tests__/crisis.test.ts:6: expect(s.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/trial/__tests__/items.test.ts:9: expect(createSocietyState().society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/trial/__tests__/law.test.ts:12:  expect(society.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/trial/__tests__/order.test.ts:33: expect(s.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/trial/__tests__/outside.test.ts:21: expect(s.rulesetId).toBe('tile-society-16');
+origin/main:packages/core/src/trial/__tests__/society-p7b.test.ts:92:  expect([envelope.cityRulesetId, envelope.state.city.society.rulesetId]).toStrictEqual(['tile-society-16', 'tile-society-16']);
+origin/main:packages/core/src/trial/__tests__/society.test.ts:8:    rulesetId: 'tile-society-16', difficulty: 'normal', standing:50,
+origin/main:packages/core/src/trial/society.ts:20:export const SOCIETY_RULESET = 'tile-society-16';
+origin/main:packages/core/src/world/__tests__/session.test.ts:32:  ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:20:  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-16' });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:94: expect(value.cityRulesetId).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:34: const root=new URL('./fixtures/society-v16/',import.meta.url),files=readdirSync(root).filter(f=>f.startsWith('life-'));
+origin/main:packages/persistence/src/__tests__/items-rebuild-order.test.ts:59:  const checkpoint = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-16', state: s });
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:65:  const current = new URL('./fixtures/society-v16/', import.meta.url), historical = new URL('./fixtures/society-v15/', import.meta.url);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:70:    expect(decoded.state.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:81:  expect(state.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:25:      if (version === 'society-v16') {
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:8: if(process.env.GENERATE_SOCIETY_FIXTURES==='1')writeFileSync(new URL('./fixtures/society-v16/new-game.json',import.meta.url),JSON.stringify({format:'haven.tile-trial.save',schemaVersion:1,rulesetId:'tile-society-16',state}),'utf8');
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:9: const bytes = readFileSync(new URL('./fixtures/society-v16/new-game.json', import.meta.url), 'utf8');
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:12: const encoded = ({ success: true, text: JSON.stringify({ format: 'haven.tile-trial.save', schemaVersion: 1, rulesetId: 'tile-society-16', state }) });
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:25: if(process.env.GENERATE_SOCIETY_FIXTURES==='1')writeFileSync(new URL('./fixtures/society-v16/life-new-game.json',import.meta.url),encoded.text,'utf8');
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:26: const bytes = readFileSync(new URL('./fixtures/society-v16/life-new-game.json', import.meta.url), 'utf8');
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:31: const bytes=readFileSync(new URL('./fixtures/society-v16/life-new-game.json',import.meta.url),'utf8');
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:38: const bytes = readFileSync(new URL('./fixtures/society-v16/life-new-game.json',import.meta.url),'utf8');
+origin/main:packages/persistence/src/__tests__/society-v9-fixture.test.ts:7:it('uses ruleset 15 for current factories', () => expect(SOCIETY_RULESET).toBe('tile-society-16'));
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:18:  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:29:  expect(city?.society?.rulesetId).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:108:  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v16/life-new-game.json', import.meta.url), 'utf8'));
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:36:  next.city.society!.rulesetId = 'tile-society-16';
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:57:    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-16');
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:61:    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-16', state: expected });
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:75:  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-16' } } });
+origin/main:packages/simulation/src/__tests__/craft-week.test.ts:40:  expect(city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/simulation/src/__tests__/crisis-fixtures.test.ts:7: const url=new URL(`../../../persistence/src/__tests__/fixtures/society-v16/${name}.json`,import.meta.url);
+origin/main:packages/simulation/src/__tests__/household-week.test.ts:31:  expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-16');
+origin/main:packages/simulation/src/__tests__/law-fixture.test.ts:27:const url=new URL('../../../persistence/src/__tests__/fixtures/society-v16/life-laws.json',import.meta.url);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:118:    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-16', 'tile-society-16']);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:41:  next.city.society!.rulesetId = 'tile-society-16';
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:120:    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-16');
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:131:    expect(actual.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:71:  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-16', state });
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:80:  next.city.society!.rulesetId = 'tile-society-16';
+origin/main:packages/simulation/src/__tests__/smithy-data.test.ts:22:  expect(createSocietyState().society!.rulesetId).toBe('tile-society-16');
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:57:  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-16', state });
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:67:  next.city.society!.rulesetId = 'tile-society-16';
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:21:  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-16');
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:65:  expect(meta?.rulesetId).toBe('tile-society-16');
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:83:  else envelope.cityRulesetId = 'tile-society-16';
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:93:  const text = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:110:  const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:127:    const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+origin/main:packages/ui/src/__tests__/world-session.test.ts:95:  const text = () => JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-16', state: loaded });
+origin/main:tests/e2e/mansion-rooms.spec.ts:74:  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-16');
+origin/main:tests/e2e/mansion-rooms.spec.ts:80:  const current = JSON.parse((await file('society-v16/life-new-game.json')).toString('utf8'));
+origin/main:tests/e2e/mansion-rooms.spec.ts:170:  expect(loaded.city.society?.rulesetId).toBe('tile-society-16');
+origin/main:tests/e2e/mansion-rooms.spec.ts:192:  expect(loaded.city.society?.rulesetId).toBe('tile-society-16');
+origin/main:tests/e2e/mansion-rooms.spec.ts:311:    const backup = (await file('society-v16/life-new-game.json')).toString('utf8');
+origin/main:tests/e2e/mansion-rooms.spec.ts:348:      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-16');
+origin/main:tests/e2e/society.spec.ts:17:  const saved=await exportLife(page);expect(saved.city.society!.rulesetId).toBe('tile-society-16');
+origin/main:tests/e2e/tile-save.spec.ts:12: const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-16',phase:'planning',week:3});
+origin/main:tests/e2e/world-session.spec.ts:23: await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{const draw=Number(sessionStorage.getItem('test-world-seed-draw')??'0');sessionStorage.setItem('test-world-seed-draw',String(draw+1));array[0]=draw===0?0:4294967295;return array;}});});await fresh(page);const region=page.getByRole('region',{name:'Outside world',exact:true});const disclosure=region.locator('summary');await disclosure.click();const summary=await region.innerText(),a=await exportLife(page);expect(summary).toContain('90');expect(summary).toContain('80');expect(summary).toContain('Exploration is not available yet.');expect(a.city.society!.rulesetId).toBe('tile-society-16');expect(a.city.goodsStock!.amountMilli).toBe(30000);expect(a.outside.tiles.filter(t=>t.owner!==null)).toHaveLength(10);await go(page,'city');const metadata=await region.evaluate(root=>[root,...root.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='title').map(a=>a.value)));expect(metadata.join(' ')).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);expect(metadata).not.toContain(String(a.outside.seed));expect(summary).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);await page.reload();await fresh(page);await page.getByRole('region',{name:'Outside world',exact:true}).locator('summary').click();expect(await region.innerText()).toBe(summary);const b=await exportLife(page);expect(b.outside.seed).not.toBe(a.outside.seed);
+
+## Closed keys, defaults, explicit projections and historical stripping
+Command: git grep -n -e 'hasWeeklyKeys' -e 'Object.keys' -e 'weeksNeglected: 0' -e 'npcs:' -e 'delete npc.interaction' -e 'delete old.player.actions' -e 'historicalPlayer' -e 'historicalNpcs' origin/main -- packages/core/src/world/npc.ts packages/core/src/character/validate.ts packages/core/src/interaction/invariants.ts packages/core/src/interaction/rules.ts packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/core/src/character/__tests__/validate.test.ts packages/core/src/world/__tests__/npc-life.test.ts packages/persistence/src/__tests__/upgrade-v14.test.ts packages/persistence/src/__tests__/upgrade-v15.test.ts packages/persistence/src/__tests__/session-records.test.ts packages/simulation/src/character-life-command.ts packages/simulation/src/world-npc.ts packages/simulation/src/world-npc-apply.ts packages/simulation/src/__tests__/character-life-command.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts packages/simulation/src/__tests__/mansion-needs-week.test.ts packages/simulation/src/__tests__/npc-acquisition.test.ts packages/simulation/src/__tests__/npc-life-week.test.ts packages/ui/src/__tests__/character-life-session.test.ts packages/ui/src/__tests__/v14-load.test.ts
+origin/main:packages/core/src/character/validate.ts:6:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+origin/main:packages/core/src/character/validate.ts:30:  hasWeeklyKeys(v, [...required, ...optional.filter(k => typeof v === 'object' && v !== null && Object.hasOwn(v, k))]);
+origin/main:packages/core/src/character/validate.ts:112:        !isNpcWorldSessionState({ city: raw.city, outside: raw.outside, npcs: raw.npcs })) return false;
+origin/main:packages/core/src/character/validate.ts:117:    return !city.society || Object.keys(city.society.items.equipped).every(owner =>
+origin/main:packages/core/src/character/validate.ts:135:function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
+origin/main:packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:34:const EMPTY_INTERACTION = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+origin/main:packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:116:    for (const key of Object.keys(object)) {
+origin/main:packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:152:  expect(Object.keys(made.value.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions']);
+origin/main:packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:156:    expect(Object.keys(first)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction']);
+origin/main:packages/core/src/interaction/invariants.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+origin/main:packages/core/src/interaction/invariants.ts:15:    if (!hasWeeklyKeys(raw, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek']) ||
+origin/main:packages/core/src/interaction/invariants.ts:18:    return !!weeks && typeof weeks === 'object' && hasWeeklyKeys(weeks, Object.keys(weeks)) &&
+origin/main:packages/core/src/interaction/invariants.ts:25:    if (!hasWeeklyKeys(raw, ['week', 'entries', 'pending']) || !count(raw.week) || raw.week < 1) return false;
+origin/main:packages/core/src/interaction/invariants.ts:29:      if (!hasWeeklyKeys(entry, ['seq', 'action', 'npcId', 'outcome']) || entry.seq !== index || !logAction(entry.action) ||
+origin/main:packages/core/src/interaction/invariants.ts:35:    if (!hasWeeklyKeys(pending, ['seq', 'npcId', 'action', 'part']) || !count(pending.seq) || !id(pending.npcId) ||
+origin/main:packages/core/src/interaction/rules.ts:9:  return { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+origin/main:packages/core/src/world/__tests__/npc-life.test.ts:19:    expect(Object.keys(api.NPC_ORIGINS)).toHaveLength(6); expect(Object.keys(api.NPC_HOBBIES)).toHaveLength(8);
+origin/main:packages/core/src/world/__tests__/npc-life.test.ts:94:      expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction']);
+origin/main:packages/core/src/world/npc.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+origin/main:packages/core/src/world/npc.ts:22:export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[] }
+origin/main:packages/core/src/world/npc.ts:31:const stats = (v: unknown, keys: readonly string[]) => hasWeeklyKeys(v, keys) && keys.every(k => stat(v[k]));
+origin/main:packages/core/src/world/npc.ts:41:    if (!hasWeeklyKeys(c, CHARACTER_KEYS) || !text(c.id) || !text(c.name) || !oneOf(c.gender, GENDERS) ||
+origin/main:packages/core/src/world/npc.ts:68:      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction']) || !isNpcLife(npc.life) ||
+origin/main:packages/core/src/world/npc.ts:93:    return hasWeeklyKeys(raw, ['city', 'outside', 'npcs']) && isWorldSessionState({ city: raw.city, outside: raw.outside }) &&
+origin/main:packages/core/src/world/npc.ts:102:  return { success: true, value: { ...base.value, npcs: [] } };
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:77:  const { purse, needs, actions, ...historicalPlayer } = playerRow.player;
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:78:  playerRow.player = historicalPlayer;
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:79:  const historicalNpcs = current.npcs.map(({ interaction, household: { room, role, training, ...household }, ...npc }) => ({ ...npc, household }));
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:81:  npcRows.forEach((row, index) => { (row.value as { npc: unknown }).npc = historicalNpcs[index]; });
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:84:  expect(decoded.npcs).toStrictEqual(historicalNpcs);
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:47:    delete npc.interaction;
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:52:  delete old.player.actions;
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:78:    delete npc.interaction;
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:95:  expect(Object.keys(loaded.state)).toEqual(['city', 'outside']);
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:11:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:15:const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:60:    expect(Object.keys(decoded.state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions']);
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:76:  expect(Object.keys(world.state)).toStrictEqual(['city', 'outside']);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:28:  const world = { city, outside: s.outside, npcs: s.npcs };
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:125:    expect(Object.keys(r.next).sort()).toEqual(['city', 'npcs', 'outside', 'player', 'profiles']);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:312:  expect({ outside: s.outside, npcs: s.npcs, player: s.player, profiles: s.profiles })
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:313:    .toEqual({ outside: before.outside, npcs: before.npcs, player: before.player, profiles: before.profiles });
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:325:    if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:326:    else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw, undefined, 0, undefined);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:353:    const output = { success: true as const, next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs } };
+origin/main:packages/simulation/src/__tests__/end-week-checks.test.ts:68:  expect(executeWorldNpcCityCommand({ city: {}, outside: {}, npcs: [] }, { type: 'END_WEEK' })).toEqual({
+origin/main:packages/simulation/src/__tests__/end-week-checks.test.ts:174:  ['the NPC handler', (s: CharacterLifeSessionState, c: unknown) => executeWorldNpcCommand({ city: s.city, outside: s.outside, npcs: s.npcs }, c)],
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:46:  const cityOnly = executeWorldNpcCityCommand({ city: s.city, npcs: s.npcs, outside: s.outside },
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:112:    const baseline = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: s.npcs }, raw, buildItemWeekContext(s));
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:12:type Week = (npcs: WorldNpc[], input: { week: number; authority: number }) => { npcs: WorldNpc[]; report: Notes };
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:18:function run(npcs: WorldNpc[], week = 2, authority = 0) {
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:224:    for (const id of Object.keys(equipped)) if (id !== 'player') delete equipped[id];
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:227:    const old = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: [] }, raw, buildItemWeekContext(s));
+origin/main:packages/simulation/src/character-life-command.ts:1:import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+origin/main:packages/simulation/src/character-life-command.ts:30:    if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
+origin/main:packages/simulation/src/character-life-command.ts:51:      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
+origin/main:packages/simulation/src/character-life-command.ts:68:      hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&
+origin/main:packages/simulation/src/character-life-command.ts:79:    const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs };
+origin/main:packages/simulation/src/character-life-command.ts:94:    const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs,
+origin/main:packages/simulation/src/world-npc.ts:1:import { createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
+origin/main:packages/simulation/src/world-npc.ts:15:    if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+origin/main:packages/simulation/src/world-npc.ts:17:    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw)) || typeof raw.type !== "string" || !Object.hasOwn(keys, raw.type)) {
+origin/main:packages/simulation/src/world-npc.ts:22:    if (!hasWeeklyKeys(raw, expected) || typeof raw.npcId !== "string" ||
+origin/main:packages/simulation/src/world-npc.ts:65:    if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+origin/main:packages/simulation/src/world-npc.ts:69:    return applyWorldNpcCityCommand({ city: session.city, outside: session.outside as NpcWorldSessionState['outside'], npcs: session.npcs }, raw, ctx, levyPenalty, mansion);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:101:  const input = kind === 'NPC-world session' ? { city: loaded.city, outside: loaded.outside, npcs: loaded.npcs }
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:22:  const preparedNpc = prepareNpcWorldSessionLoad({ ...live, npcs: [] }, { ...world, npcs: [] }, live.city.revision);
+origin/main:packages/ui/src/__tests__/v14-load.test.ts:25:  expect(Object.keys(preparedNpc.next)).toEqual(['city', 'outside', 'npcs']);
+
+## Generator pins, byte budgets and production defaults
+Command: git grep -n -e 'hash' -e 'sha(' -e 'lastActionWeek' -e 'interaction' -e '139' -e '116' -e '1048576' -e 'actions: createPlayerActionLog' origin/main -- packages/core/src/world/__tests__/npc-generator.test.ts packages/core/src/character/session.ts packages/simulation/src/__tests__/npc-interaction-imports.test.ts packages/simulation/src/__tests__/npc-interaction-simple.test.ts packages/ui/src/__tests__/npc-interaction-forecast.test.ts
+origin/main:packages/core/src/character/session.ts:6:import { createPlayerActionLog } from '../interaction/rules.js';
+origin/main:packages/core/src/character/session.ts:125:  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek), actions: createPlayerActionLog(startWeek) };
+origin/main:packages/core/src/world/__tests__/npc-generator.test.ts:56:  it.each(samplePins)('pins seed %i week %i from %s slot %s', (seed, week, source, slot, id, name, age, origin, price, hash) => {
+origin/main:packages/core/src/world/__tests__/npc-generator.test.ts:60:    expect(generated.npc.interaction).toStrictEqual({ weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} });
+origin/main:packages/core/src/world/__tests__/npc-generator.test.ts:61:    const { interaction, ...npc } = generated.npc;
+origin/main:packages/core/src/world/__tests__/npc-generator.test.ts:62:    expect(sha({ ...generated, npc })).toBe(hash);
+origin/main:packages/core/src/world/__tests__/npc-generator.test.ts:213:    expect(sha(data)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:11:interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:14:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:18:const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:36:  for (const npc of old.npcs) Reflect.deleteProperty(npc, 'interaction');
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:43:  for (const npc of next.npcs) npc.interaction = structuredClone(EMPTY);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:115:it('chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves', () => {
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:135:      expect(npc.interaction).toStrictEqual(EMPTY);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:136:      expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction']);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:173:    (s: Session) => { s.npcs[0].interaction = structuredClone(EMPTY); },
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:190:it('round-trips 100 NPCs with full histories and interaction state within one MiB', () => {
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:193:    expect(Reflect.get(state.npcs[0], 'interaction'), 'Generated full-history NPC has interaction').toStrictEqual(EMPTY);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:200:      const before = JSON.stringify(npc), projected = structuredClone(npc); Reflect.deleteProperty(projected, 'interaction');
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:201:      expect(Buffer.byteLength(before, 'utf8') - Buffer.byteLength(JSON.stringify(projected), 'utf8')).toBe(116);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:202:      npc.interaction = { weeksNeglected: 12, consentLocked: false, forcedThisTerm: 2, orderedRest: false, lastActionWeek: { talk: 1, gift: 2, date: 3, intimacy: 4, praise: 5, discipline: 6, orderRest: 7 } };
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:208:    expect(Buffer.byteLength(text, 'utf8')).toBeLessThanOrEqual(1048576);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:10:interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:13:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:16:type Report = core.TileTrialReport & { interactions?: InteractionReport };
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:18:const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:82:  for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:97:  npc.interaction.lastActionWeek[action] = week;
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:258:    expect(resting).toStrictEqual(expectedDone(state, 'orderRest', expected => { expected.npcs[0].interaction.orderedRest = true; }));
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:264:    expect([closed.next.npcs[0].life.stress, closed.next.npcs[0].interaction.orderedRest, closed.next.npcs[0].postTileId]).toStrictEqual([stress, false, 'field-1']);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:329:it('reports exact NPC actions and omits interactions on an empty or training-only week', () => {
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:332:  expect(result.report!.interactions).toStrictEqual({ actions: [{ npcId, action: 'talk', outcome: 'done' }, { npcId, action: 'gift', outcome: 'done' }], requests: [], expired: [] });
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:333:  expect(Object.keys(result.report!).sort()).toStrictEqual([...Object.keys(control.report!), 'interactions'].sort());
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:334:  const without = structuredClone(result.report!); Reflect.deleteProperty(without, 'interactions');
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:336:  const interactions = result.report!.interactions!;
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:337:  expect([Object.isFrozen(result.report), Object.isFrozen(interactions), Object.isFrozen(interactions.actions), Object.isFrozen(interactions.requests), Object.isFrozen(interactions.expired), ...interactions.actions.map(Object.isFrozen)])
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:339:  expect(Object.hasOwn(control.report!, 'interactions')).toBe(false);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:342:  expect(Object.hasOwn(trained.report!, 'interactions')).toBe(false);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:462:      candidate.npcs = [{ ...generated.npc, interaction: structuredClone(EMPTY) }]; candidate.profiles = [generated.profile];
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:496:    expect(npc.interaction.orderedRest).toBe(false);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:515:it('control: an empty week already omits the interactions property entirely', () => {
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:517:  expect(Object.hasOwn(result.report!, 'interactions')).toBe(false);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:518:  expect(Object.keys(result.report!).includes('interactions')).toBe(false);
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:14:interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:17:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:20:type Report = core.TileTrialReport & { interactions?: InteractionReport };
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:22:const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:69:  for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:100:    const candidate = handAuthoredV16(template); candidate.npcs[0].interaction.orderedRest = true; stock(candidate).gold = gold;

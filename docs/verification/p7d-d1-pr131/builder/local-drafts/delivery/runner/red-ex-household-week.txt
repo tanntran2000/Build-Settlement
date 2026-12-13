@@ -1,0 +1,112 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-household-week
+UTC start: 2026-12-12T13:53:37.312Z
+
+UTC start: 2026-12-12T13:53:37.317Z
+Command: npx vitest run packages/simulation/src/__tests__/household-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/household-week.test.ts (16 tests | 8 failed) 717ms
+   × at 1 → 0, unpaid 2 and stress hits 0 determine renewal 71ms
+   × at 1 → 0, unpaid 3 and stress hits 0 determine renewal 64ms
+   × at 1 → 0, unpaid 0 and stress hits 2 determine renewal 52ms
+   × at 1 → 0, unpaid 0 and stress hits 3 determine renewal 53ms
+   × renews 20 weeks at wage 1000 rounded up to 2000, clears notice and counters 33ms
+   × renews 20 weeks at wage 2000 rounded up to 3000, clears notice and counters 33ms
+   × accepts lifelong with no wage or term and declines with a current-week cooldown 39ms
+   × reports notice refusals atomically and uses B3 released for an explicit let-go 43ms
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 8 passed (16)
+   Start at  20:53:43
+   Duration  3.13s (transform 1.54s, setup 0ms, import 1.96s, tests 717ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 2 and stress hits 0 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 3 and stress hits 0 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 0 and stress hits 2 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 0 and stress hits 3 determine renewal
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-17…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:69:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > renews 20 weeks at wage 1000 rounded up to 2000, clears notice and counters
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > renews 20 weeks at wage 2000 rounded up to 3000, clears notice and counters
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-17…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:114:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > accepts lifelong with no wage or term and declines with a current-week cooldown
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-17…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:127:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > reports notice refusals atomically and uses B3 released for an explicit let-go
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-17…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:160:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:53:46.777Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-household-week
+UTC end: 2026-12-12T13:53:46.779Z

@@ -1,0 +1,79 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-tile-save
+UTC start: 2026-12-12T14:12:27.628Z
+
+UTC start: 2026-12-12T14:12:27.633Z
+Command: npx playwright test tests/e2e/tile-save.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 6 tests using 1 worker
+
+
+[1/6] [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics
+  1) [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Object {
+    -   "cityRulesetId": "tile-society-17",
+    +   "cityRulesetId": "tile-society-16",
+        "format": "haven.character-life-session.save",
+        "phase": "planning",
+        "schemaVersion": 1,
+        "week": 3,
+      }
+
+      10 |  for(const [tileId,typeId,workers] of [['forest-1','logging',2],['ore-1','mine',1],['plain-2','workshop',1],['spec-2','town-market',0]] as const){s=await act(page,s,'BUILD',{tileId,typeId});if(workers)s=await act(page,s,'SET_WORKERS',{tileId,workers});}
+      11 |  s=await week(page,s);s=await act(page,s,'UPGRADE',{tileId:'spec-2'});s=await week(page,s);s=await act(page,s,'REPLACE',{tileId:'spec-2',typeId:'counting-house'});s=await act(page,s,'SET_ENABLED',{tileId:'forest-1',enabled:false});
+    > 12 |  const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-17',phase:'planning',week:3});
+         |                                                                                                                                                                                                                        ^
+      13 |  const resolved=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:3});if(!resolved.success||!resolved.report)throw Error();await page.getByTestId('life-end-week').click();await expectReport(page,resolved.report);await go(page,'session');await expect(page.getByRole('button',{name:'Export checkpoint',exact:true})).toBeDisabled();await expect(page.getByLabel('Import checkpoint',{exact:true})).toBeDisabled();await go(page,'reports');await page.getByRole('button',{name:'Plan next week',exact:true}).click();await put(page,text);await expect(notice(page)).toContainText('Checkpoint imported');await expect(page.getByTestId('trial-tile-forest-1')).toContainText('Paused');await expect(page.getByTestId('trial-tile-spec-2')).toContainText('Counting House');
+      14 |  await page.getByTestId('life-end-week').click();await expectReport(page,resolved.report);await page.reload();await expect(page.getByRole('button',{name:'New Game',exact:true})).toBeVisible();await put(page,text);const restored=await exportLife(page);expect({...restored,city:{...restored.city,revision:s.city.revision}}).toEqual(s);
+      15 | });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\tile-save.spec.ts:12:216
+
+    Error Context: test-results\tile-save-exports-a-real-f-35ae7--resumes-the-same-economics-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\tile-save-exports-a-real-f-35ae7--resumes-the-same-economics-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\tile-save-exports-a-real-f-35ae7--resumes-the-same-economics-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[2/6] [chromium] › tests\e2e\tile-save.spec.ts:16:1 › invalid, incompatible, report and oversized files preserve the plan
+[3/6] [chromium] › tests\e2e\tile-save.spec.ts:20:1 › a delayed import cannot overwrite gameplay that advanced while reading
+[4/6] [chromium] › tests\e2e\tile-save.spec.ts:23:1 › the latest selected import wins even when an older read completes last
+[5/6] [chromium] › tests\e2e\tile-save.spec.ts:27:1 › a file read failure is recoverable and never changes the game
+[6/6] [chromium] › tests\e2e\tile-save.spec.ts:30:1 › the previous report is UI-only and survives cancel or invalid import until a valid load clears it
+  1 failed
+    [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics 
+  5 passed (57.4s)
+
+STDERR:
+[WebServer] (node:12072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:22532) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:3588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-12T14:13:28.112Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-tile-save
+UTC end: 2026-12-12T14:13:28.119Z

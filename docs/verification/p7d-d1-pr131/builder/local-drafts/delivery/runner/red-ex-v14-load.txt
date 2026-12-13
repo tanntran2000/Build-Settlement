@@ -1,0 +1,70 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-v14-load
+UTC start: 2026-12-12T14:04:14.539Z
+
+UTC start: 2026-12-12T14:04:14.544Z
+Command: npx vitest run packages/ui/src/__tests__/v14-load.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/v14-load.test.ts (15 tests | 4 failed) 250ms
+   × prepares decoded World and NPC World v14 states with their own shapes 48ms
+   × loads v14 legacy without writes until the next successful save 23ms
+   × loads v14 rows without writes until the next successful save 23ms
+   × loads v14 detached rows without writes until the next successful save 26ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 11 passed (15)
+   Start at  21:04:20
+   Duration  2.75s (transform 1.64s, setup 0ms, import 2.07s, tests 250ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > prepares decoded World and NPC World v14 states with their own shapes
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:21:75
+     19|   const before = JSON.stringify(world);
+     20|   const prepared = prepareWorldSessionLoad(live, world, live.city.revi…
+     21|   expect(prepared.success ? prepared.next.city.society?.rulesetId : nu…
+       |                                                                           ^
+     22|   const preparedNpc = prepareNpcWorldSessionLoad({ ...live, npcs: [], …
+     23|   expect(preparedNpc.success).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 legacy without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 rows without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 detached rows without writes until the next successful save
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:65:27
+     63|   expect(await saveLocalCharacterLife(loaded.state, deps)).toEqual({ s…
+     64|   const meta = (await store.read('main'))?.find(row => row.table === '…
+     65|   expect(meta?.rulesetId).toBe('tile-society-17');
+       |                           ^
+     66| });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T14:04:22.984Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-v14-load
+UTC end: 2026-12-12T14:04:22.986Z

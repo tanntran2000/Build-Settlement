@@ -1,0 +1,33 @@
+HEAD: f8fce3859e0a3ea9179dae688487bbb41463efca
+Tree: 15471a5863543fadd6efcd794ec82ea910e62414
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: d1-gates
+UTC start: 2026-12-13T00:28:25.314Z
+PASS: At tested HEAD f8fce3859e0a3ea9179dae688487bbb41463efca
+PASS: Worktree clean
+
+UTC start: 2026-12-13T00:28:25.520Z
+Command: git diff --check origin/main...HEAD
+STDOUT:
+packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:193: new blank line at EOF.
+
+STDERR:
+
+Exit code: 2
+UTC end: 2026-12-13T00:28:25.642Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: git diff --check origin/main...HEAD
+
+2 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:110:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-13T00:28:25.644Z

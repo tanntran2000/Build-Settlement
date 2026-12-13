@@ -1,0 +1,47 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-e2e-mansion-rooms-2
+UTC start: 2026-12-12T23:41:17.833Z
+
+UTC start: 2026-12-12T23:41:17.835Z
+Command: npx playwright test tests/e2e/mansion-rooms.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 16 tests using 1 worker
+
+
+[1/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280
+[2/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600
+[3/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room
+[4/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged
+[5/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only
+[6/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker
+[7/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot
+[8/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is empty
+[9/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v13
+[10/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v15
+[11/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit
+[12/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads
+[13/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads
+[14/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads
+[15/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v16 missing city inserted between IndexedDB reads
+[16/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:363:1 › R3-02 shows a damaged current slot as damaged on the title
+  16 passed (54.8s)
+
+STDERR:
+[WebServer] (node:13584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25824) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:2288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T23:42:15.337Z
+
+Phase completed: green-e2e-mansion-rooms-2
+UTC end: 2026-12-12T23:42:15.344Z

@@ -1,0 +1,11 @@
+style(test): drop trailing blank line in npc bonds data test
+
+Remove only the extra terminal LF byte from npc-bonds-data.test.ts. Keep one
+normal final newline and every preceding byte, test and assertion unchanged.
+
+Owner: "Xóa dòng trống, chạy lại (Recommended)"
+
+Validation: git diff --check origin/main has no whitespace diagnostics and
+exits 0; npc-bonds-data.test.ts passes 15/15. Exact-head gates and smoke follow.
+
+Builder: gpt-6.1-sol, xhigh

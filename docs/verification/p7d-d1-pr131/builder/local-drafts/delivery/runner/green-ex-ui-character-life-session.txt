@@ -1,0 +1,65 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-ex-ui-character-life-session
+UTC start: 2026-12-12T15:41:41.775Z
+
+UTC start: 2026-12-12T15:41:41.779Z
+Command: npx vitest run packages/ui/src/__tests__/character-life-session.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/character-life-session.test.ts (63 tests | 2 failed) 1425ms
+   × fix2 F1: pending migration keeps saved B when legacy A is readable 43ms
+   × fix2 F1: pending migration keeps saved B when legacy A is still blocked 28ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 61 passed (63)
+   Start at  22:41:48
+   Duration  3.65s (transform 1.41s, setup 0ms, import 1.81s, tests 1.43s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > fix2 F1: pending migration keeps saved B when legacy A is readable
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > fix2 F1: pending migration keeps saved B when legacy A is still blocked
+AssertionError: expected [ { slotId: 'main', …(4) }, …(7) ] to have a length of 7 but got 8
+
+- Expected
++ Received
+
+- 7
++ 8
+
+ ❯ packages/ui/src/__tests__/character-life-session.test.ts:308:57
+    306|  expect(await readLocalCharacterLife(d)).toEqual({success:false,messag…
+    307|  expect(await d.store.getSystem(MARKER)).toBeNull();expect(await saveL…
+    308|  const before=await d.store.read('main');expect(before).toHaveLength(7…
+       |                                                         ^
+    309|  const migrate=vi.fn(d.store.migrateSlot?.bind(d.store));Object.assign…
+    310|  blocked=availability==='still blocked';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T15:41:51.836Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/ui/src/__tests__/character-life-session.test.ts
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-12T15:41:51.840Z

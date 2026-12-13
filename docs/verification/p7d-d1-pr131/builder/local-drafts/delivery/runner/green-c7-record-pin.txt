@@ -1,0 +1,45 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-c7-record-pin
+UTC start: 2026-12-12T23:16:55.160Z
+
+UTC start: 2026-12-12T23:16:55.162Z
+Command: powershell.exe -NoProfile -Command $p=C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/__tests__/character-life-session.test.ts; $bytes=[IO.File]::ReadAllBytes($p); $text=[IO.File]::ReadAllText($p); $old=expect(before).toHaveLength(7);const replace=; if(($text.Split([string[]]@($old),[StringSplitOptions]::None).Length-1) -ne 1){throw Expected exactly one approved pin}; $bom=$bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191; $updated=$text.Replace($old,expect(before).toHaveLength(8);const replace=); [IO.File]::WriteAllText($p,$updated,[Text.UTF8Encoding]::new($bom)); $after=[IO.File]::ReadAllBytes($p); Write-Output (CR before=+@($bytes|Where-Object {$_ -eq 13}).Count+ after=+@($after|Where-Object {$_ -eq 13}).Count+ BOM=+$bom); Get-FileHash -Algorithm SHA256 -LiteralPath $p | Format-List
+STDOUT:
+
+STDERR:
+At line:1 char:492
++ ...  -eq 187 -and $bytes[2] -eq 191; $updated=$text.Replace($old,expect(b ...
++                                                                  ~
+Missing expression after ','.
+At line:1 char:492
++ ... 87 -and $bytes[2] -eq 191; $updated=$text.Replace($old,expect(before) ...
++                                                            ~~~~~~
+Unexpected token 'expect' in expression or statement.
+At line:1 char:537
++ ... t.Replace($old,expect(before).toHaveLength(8);const replace=); [IO.Fi ...
++                                                                 ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : MissingExpressionAfterToken
+ 
+
+Exit code: 1
+UTC end: 2026-12-12T23:16:55.577Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: powershell.exe -NoProfile -Command $p=C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/ui/src/__tests__/character-life-session.test.ts; $bytes=[IO.File]::ReadAllBytes($p); $text=[IO.File]::ReadAllText($p); $old=expect(before).toHaveLength(7);const replace=; if(($text.Split([string[]]@($old),[StringSplitOptions]::None).Length-1) -ne 1){throw Expected exactly one approved pin}; $bom=$bytes.Length -ge 3 -and $bytes[0] -eq 239 -and $bytes[1] -eq 187 -and $bytes[2] -eq 191; $updated=$text.Replace($old,expect(before).toHaveLength(8);const replace=); [IO.File]::WriteAllText($p,$updated,[Text.UTF8Encoding]::new($bom)); $after=[IO.File]::ReadAllBytes($p); Write-Output (CR before=+@($bytes|Where-Object {$_ -eq 13}).Count+ after=+@($after|Where-Object {$_ -eq 13}).Count+ BOM=+$bom); Get-FileHash -Algorithm SHA256 -LiteralPath $p | Format-List
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-12T23:16:55.581Z

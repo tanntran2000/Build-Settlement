@@ -1,0 +1,45 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-mansion-needs-week
+UTC start: 2026-12-12T13:53:48.200Z
+
+UTC start: 2026-12-12T13:53:48.205Z
+Command: npx vitest run packages/simulation/src/__tests__/mansion-needs-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts (16 tests | 1 failed) 475ms
+   × preserves Order, crime draws and Gold bytes at zero penalty and threads opening stress into the targets 10ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  20:53:54
+   Duration  2.87s (transform 1.52s, setup 0ms, import 1.94s, tests 475ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-needs-week.test.ts > preserves Order, crime draws and Gold bytes at zero penalty and threads opening stress into the targets
+Error: World session is invalid; nothing was changed.
+ ❯ packages/simulation/src/__tests__/mansion-needs-week.test.ts:48:32
+     46|   const cityOnly = executeWorldNpcCityCommand({ city: s.city, npcs: s.…
+     47|     { type: 'END_WEEK', expectedWeek: 1, expectedRevision: s.city.revi…
+     48|   if (!cityOnly.success) throw Error(cityOnly.error.message);
+       |                                ^
+     49|   for (const stress of [39, 40]) {
+     50|     s.player.character.emotions.stress = stress;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:53:57.892Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-mansion-needs-week
+UTC end: 2026-12-12T13:53:57.894Z

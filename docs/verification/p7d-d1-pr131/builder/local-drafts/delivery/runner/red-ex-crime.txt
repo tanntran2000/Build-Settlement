@@ -1,0 +1,51 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-crime
+UTC start: 2026-12-12T13:48:21.001Z
+
+UTC start: 2026-12-12T13:48:21.006Z
+Command: npx vitest run packages/core/src/trial/__tests__/crime.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/trial/__tests__/crime.test.ts (26 tests | 1 failed) 33ms
+   × starts v6 with neutral standing and no fall cause 11ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  20:48:26
+   Duration  1.55s (transform 888ms, setup 0ms, import 1.14s, tests 33ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/trial/__tests__/crime.test.ts > starts v6 with neutral standing and no fall cause
+AssertionError: expected [ 'tile-society-16', 50, null ] to deeply equal [ 'tile-society-17', 50, null ]
+
+- Expected
++ Received
+
+  [
+-   "tile-society-17",
++   "tile-society-16",
+    50,
+    null,
+  ]
+
+ ❯ packages/core/src/trial/__tests__/crime.test.ts:7:151
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:48:28.334Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-crime
+UTC end: 2026-12-12T13:48:28.336Z

@@ -1,0 +1,246 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-state
+UTC start: 2026-12-12T13:44:43.465Z
+
+UTC start: 2026-12-12T13:44:43.468Z
+Command: npx vitest run packages/core/src/bonds/__tests__/npc-bonds-state.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts (11 tests | 11 failed) 94ms
+   × appends empty bonds and the zero road to new games 37ms
+   × preserves all v16 generator fields for fifty seeds and three sources 17ms
+   × selects deterministic secrets on an isolated identity salt 5ms
+   × validates intent ids hobbies factors and closed data 1ms
+   × validates all six arc stages and road consistency 1ms
+   × allows an answer only on a revealed known secret 1ms
+   × validates canonical owned bond pairs and integer stats 1ms
+   × rejects a sixth bond and a second lover for one NPC 1ms
+   × validates road counts selected road and capped tier exactly 1ms
+   × checks saved week bounds in planning and live session validators 14ms
+   × requires every v17 field without repairing current saves 11ms
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  20:44:46
+   Duration  1.68s (transform 866ms, setup 0ms, import 1.10s, tests 94ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > appends empty bonds and the zero road to new games
+AssertionError: expected undefined to strictly equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:49:39
+     47| it('appends empty bonds and the zero road to new games', () => { // S0…
+     48|   const state = start();
+     49|   expect(Reflect.get(state, 'bonds')).toStrictEqual([]);
+       |                                       ^
+     50|   expect(Reflect.get(state.player, 'road')).toStrictEqual(ZERO_ROAD);
+     51|   expect(Object.keys(state)).toStrictEqual(['city', 'outside', 'npcs',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > preserves all v16 generator fields for fifty seeds and three sources
+AssertionError: expected [ 'character', 'traits', …(4) ] to strictly equal [ 'character', 'traits', …(7) ]
+
+- Expected
++ Received
+
+@@ -3,9 +3,6 @@
+    "traits",
+    "postTileId",
+    "life",
+    "household",
+    "interaction",
+-   "intent",
+-   "arc",
+-   "secret",
+  ]
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:66:35
+     64|     ]);
+     65|     const made = core.generateNpc(row.seed, row.week, row.source, row.…
+     66|     expect(Object.keys(made.npc)).toStrictEqual(NPC_KEYS);
+       |                                   ^
+     67|     const secretFor = required<SecretFor>('secretFor'), id = secretFor…
+     68|     expect(Reflect.get(made.npc, 'intent')).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > selects deterministic secrets on an isolated identity salt
+AssertionError: Missing core export secretFor: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:83:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > validates intent ids hobbies factors and closed data
+AssertionError: Missing core export isNpcIntent: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:96:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > validates all six arc stages and road consistency
+AssertionError: Missing core export isNpcArc: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:108:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > allows an answer only on a revealed known secret
+AssertionError: Missing core export isNpcSecret: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:119:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > validates canonical owned bond pairs and integer stats
+AssertionError: Missing core export isNpcBondList: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:133:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > rejects a sixth bond and a second lover for one NPC
+AssertionError: Missing core export isNpcBondList: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:144:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > validates road counts selected road and capped tier exactly
+AssertionError: Missing core export isLordRoad: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:16:55
+     14| function required<T>(name: string): T {
+     15|   const value: unknown = Reflect.get(core, name);
+     16|   expect(typeof value, `Missing core export ${name}`).toBe('function');
+       |                                                       ^
+     17|   return value as T;
+     18| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:152:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > checks saved week bounds in planning and live session validators
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:164:50
+    162| it('checks saved week bounds in planning and live session validators',…
+    163|   const good = augmented(), before = JSON.stringify(good);
+    164|   expect(core.isCharacterLifeSessionState(good)).toBe(true);
+       |                                                  ^
+    165|   expect(core.isLiveCharacterLifeSessionState(good)).toBe(true);
+    166|   expect(core.isLiveCharacterLifeSessionState({ ...good, city: { ...go…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > requires every v17 field without repairing current saves
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:181:50
+    179| it('requires every v17 field without repairing current saves', () => {…
+    180|   const good = augmented(), before = JSON.stringify(good);
+    181|   expect(core.isCharacterLifeSessionState(good)).toBe(true);
+       |                                                  ^
+    182|   for (const path of ['npcs.0.intent', 'npcs.0.arc', 'npcs.0.secret', …
+    183|     const bad = structuredClone(good); put(bad, path, undefined, true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:44:48.276Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-state
+UTC end: 2026-12-12T13:44:48.278Z

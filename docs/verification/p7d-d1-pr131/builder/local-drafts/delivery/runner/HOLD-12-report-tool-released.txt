@@ -1,0 +1,25 @@
+HOLD 12 — external GREEN report patch verification failed
+
+Date: 2026-12-13 UTC
+HEAD: 92b91f9ed01d91c5f57fbc91aebcbb37259e459f
+Tree: 8511d496aac89d06a44725b546b3615f405635af
+Branch: feat/p7d-d1-bonds-state
+
+The source edit, storage 24/24, commit d1-4, quiet and all seven gates passed.
+While refreshing the external GREEN-REPORT.md per-file-stat section,
+apply_patch failed verification: Failed to find expected lines in the Browser
+tests table and following paragraph. A fresh literal read confirms the five
+tables retain their earlier green-final-numstat.txt / 6e1123 source headers;
+the failed patch changed no report content and touched no repository source.
+
+The current brief says any failure is a HOLD, no retry. No retry was made.
+The active smoke:d1-smoke-3 process tree was stopped before completion. The
+session returned exit 1 without a completed child summary. The termination
+command returned 1 because two descendants had already exited; it confirmed
+termination of the matched runner root and its remaining process tree.
+
+No smoke total is claimed for d1-smoke-3. No push or PR was performed.
+Raw successful gates: d1-gates-3.txt (unit 3929, architecture 154).
+Raw current stats: green-final-numstat-2.txt (97 files, +1606 / -228).
+Raw incomplete smoke: d1-smoke-3.txt.
+See ../GREEN-REPORT.md for the correction diff and all accepted evidence.

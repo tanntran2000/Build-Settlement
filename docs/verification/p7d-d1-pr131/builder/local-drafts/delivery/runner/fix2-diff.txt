@@ -1,0 +1,98 @@
+HEAD: 41f8d75752156986dc880ed7d0706dccdb2c4a97
+Tree: 7e969bdeafa5adcd5f257d2b63f4ec232c9c2ee7
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: fix2-diff
+UTC start: 2026-12-13T05:05:35.177Z
+
+UTC start: 2026-12-13T05:05:35.180Z
+Command: git diff
+STDOUT:
+diff --git a/packages/persistence/src/__tests__/upgrade-v16.test.ts b/packages/persistence/src/__tests__/upgrade-v16.test.ts
+index 695d2546..d1fb8b95 100644
+--- a/packages/persistence/src/__tests__/upgrade-v16.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v16.test.ts
+@@ -149,10 +149,13 @@ it('round trips current bond records and preserves historical rows', async () =>
+     expect((error as persistence.StoreRecordError).ref).toBe('world:bonds');
+     expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
+   }
++  const dateBond = Object.assign(Object.setPrototypeOf(new Date(0), Object.prototype), bonds[0]);
++  expect(core.isNpcBondList([dateBond], next.npcs)).toBe(true);
+   const malformed = [
+     [() => undefined],
+     [Object.defineProperty({ ...bonds[0] }, 'extra', { value: 1 })],
+     [{ ...bonds[0], since: next.city.world.week + 1 }],
++    [dateBond],
+   ];
+   for (const value of malformed) {
+     const bad = structuredClone(rows), index = bad.findIndex(row => row.table === 'world' && row.id === 'bonds');
+@@ -166,6 +169,29 @@ it('round trips current bond records and preserves historical rows', async () =>
+     expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(descriptors);
+     expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
+   }
++  expect(Object.getPrototypeOf(dateBond)).toBe(Object.prototype);
++  expect(Date.prototype.getTime.call(dateBond)).toBe(0);
++  {
++    const entries = [{ ...bonds[0] }];
++    const unreadable = new Proxy(entries, {
++      get(target, key, receiver) {
++        if (key === '0') throw new Error('Cannot read bond element');
++        return Reflect.get(target, key, receiver);
++      },
++    });
++    expect(core.isNpcBondList(unreadable, next.npcs)).toBe(true);
++    const bad = structuredClone(rows), index = bad.findIndex(row => row.table === 'world' && row.id === 'bonds');
++    bad[index].value = unreadable;
++    const snapshot = () => JSON.stringify(bad.map((row, rowIndex) => rowIndex === index ? { ...row, value: entries } : row));
++    const before = snapshot(), descriptors = Object.getOwnPropertyDescriptors(entries[0]); let error: unknown;
++    try { persistence.recordsToSession(bad); } catch (caught) { error = caught; }
++    expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
++    expect.soft((error as persistence.StoreRecordError | undefined)?.ref).toBe('world:bonds');
++    expect.soft((error as Error | undefined)?.message).toBe('Invalid store record: world:bonds');
++    expect(bad[index].value).toBe(unreadable);
++    expect(Object.getOwnPropertyDescriptors(entries[0])).toStrictEqual(descriptors);
++    expect(snapshot()).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
++  }
+   for (const version of [14, 15, 16]) {
+     const old = source(version), historical = persistence.sessionToRecords('old', old), before = JSON.stringify(historical);
+     const decoded = persistence.deserializeCharacterLifeSave(envelope(old, version));
+diff --git a/packages/persistence/src/session-records.ts b/packages/persistence/src/session-records.ts
+index 5fbdff82..52abc97c 100644
+--- a/packages/persistence/src/session-records.ts
++++ b/packages/persistence/src/session-records.ts
+@@ -208,13 +208,19 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+       throw new StoreRecordError('city:city');
+     }
+   }
+-  const state = { city,outside,npcs: npcs.sort((a,b) => a.order-b.order).map(v => v.npc),
+-    ...(current ? { bonds: get('world','bonds') } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+-  if (current) {
+-    if (!isNpcBondList(state.bonds, state.npcs) || !state.bonds.every(bond => bond.since <= city.world.week))
+-      throw new StoreRecordError('world:bonds');
+-    try { state.bonds = structuredClone(state.bonds); } catch { throw new StoreRecordError('world:bonds'); }
+-  }
++  const roster = npcs.sort((a,b) => a.order-b.order).map(v => v.npc);
++  const readBonds = () => {
++    try {
++      const valid = (value: unknown) => isNpcBondList(value, roster) && value.every(bond => bond.since <= city.world.week);
++      const value = get('world','bonds');
++      if (!valid(value)) throw new StoreRecordError('world:bonds');
++      const detached = structuredClone(value);
++      if (!valid(detached)) throw new StoreRecordError('world:bonds');
++      return detached;
++    } catch { throw new StoreRecordError('world:bonds'); }
++  };
++  const state = { city,outside,npcs: roster,
++    ...(current ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+   if (v14 || v15 || v16) {
+     const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : upgradeV16Session(state, city.world.week);
+     if (!upgraded) throw new StoreRecordError('city:city');
+
+STDERR:
+warning: in the working copy of 'packages/persistence/src/__tests__/upgrade-v16.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-13T05:05:35.320Z
+
+Phase completed: fix2-diff
+UTC end: 2026-12-13T05:05:35.321Z

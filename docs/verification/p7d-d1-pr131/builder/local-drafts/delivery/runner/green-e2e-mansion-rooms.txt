@@ -1,0 +1,360 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-e2e-mansion-rooms
+UTC start: 2026-12-12T23:21:47.090Z
+
+UTC start: 2026-12-12T23:21:47.092Z
+Command: npx playwright test tests/e2e/mansion-rooms.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 16 tests using 1 worker
+
+
+[1/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280
+  1) [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Mansion rooms' }).getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByText('2 Gold · 0.5 Wood · 0.2 Iron')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Mansion rooms' }).getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByText('2 Gold · 0.5 Wood · 0.2 Iron') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Mansion rooms' }).getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByText('2 Gold · 0.5 Wood · 0.2 Iron')
+
+
+      40 |     await keyActivate(page, build);
+      41 |     const bedrooms = rooms.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) });
+    > 42 |     await expect(bedrooms.getByText('2 Gold · 0.5 Wood · 0.2 Iron')).toBeVisible();
+         |                                                                      ^
+      43 |     await keyActivate(page, bedrooms.getByRole('button', { name: 'Upgrade Bedrooms' }));
+      44 |     await expect(rooms.getByRole('heading', { name: 'Bedrooms · Level 2' })).toBeVisible();
+      45 |     await selectHome(page, 'estate-2');
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:42:70
+
+    Error Context: test-results\mansion-rooms-builds-and-u-26133-sidents-by-keyboard-at-1280-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-builds-and-u-26133-sidents-by-keyboard-at-1280-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-builds-and-u-26133-sidents-by-keyboard-at-1280-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[2/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600
+  2) [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Mansion rooms' }).getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByText('2 Gold · 0.5 Wood · 0.2 Iron')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Mansion rooms' }).getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByText('2 Gold · 0.5 Wood · 0.2 Iron') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Mansion rooms' }).getByRole('article').filter({ has: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) }).getByText('2 Gold · 0.5 Wood · 0.2 Iron')
+
+
+      40 |     await keyActivate(page, build);
+      41 |     const bedrooms = rooms.getByRole('article').filter({ has: page.getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) });
+    > 42 |     await expect(bedrooms.getByText('2 Gold · 0.5 Wood · 0.2 Iron')).toBeVisible();
+         |                                                                      ^
+      43 |     await keyActivate(page, bedrooms.getByRole('button', { name: 'Upgrade Bedrooms' }));
+      44 |     await expect(rooms.getByRole('heading', { name: 'Bedrooms · Level 2' })).toBeVisible();
+      45 |     await selectHome(page, 'estate-2');
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:42:70
+
+    Error Context: test-results\mansion-rooms-builds-and-u-7a866-sidents-by-keyboard-at-1600-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-builds-and-u-7a866-sidents-by-keyboard-at-1600-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-builds-and-u-7a866-sidents-by-keyboard-at-1600-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[3/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room
+  3) [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForEvent: Test timeout of 60000ms exceeded.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+       at character-life-navigation.helpers.ts:161
+
+      159 |   const button = page.getByRole('button', { name: 'Export checkpoint', exact: true });
+      160 |   await expect(button).toBeEnabled();
+    > 161 |   const pending = page.waitForEvent('download');
+          |                        ^
+      162 |   await button.click();
+      163 |   const download = await pending;
+      164 |   expect(download.suggestedFilename()).toMatch(/^haven-world-life-week-\d+\.json$/);
+        at exportLife (C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation.helpers.ts:161:24)
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:74:11
+
+    Error Context: test-results\mansion-rooms-imports-a-re-7fd6a-Report-from-the-Throne-Room-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-imports-a-re-7fd6a-Report-from-the-Throne-Room-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-imports-a-re-7fd6a-Report-from-the-Throne-Room-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[4/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged
+  4) [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[aria-label="Planning checkpoints"] [role="status"]')
+    Expected: "Saved in this browser."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[aria-label="Planning checkpoints"] [role="status"]') with timeout 5000ms
+      - waiting for locator('[aria-label="Planning checkpoints"] [role="status"]')
+
+
+      89 |   await go(page, 'session');
+      90 |   await page.getByRole('button', { name: 'Save locally', exact: true }).click();
+    > 91 |   await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toHaveText('Saved in this browser.');
+         |                                                                                     ^
+      92 |   const oldRows = await readStoredRecords(page), oldText = await storedSaveText(page), before = await exportLife(page);
+      93 |   for (const [bad, message] of invalid) {
+      94 |     await go(page, 'session');
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:91:85
+
+    Error Context: test-results\mansion-rooms-keeps-both-c-99498-ls-or-a-v16-file-is-damaged-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-keeps-both-c-99498-ls-or-a-v16-file-is-damaged-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-keeps-both-c-99498-ls-or-a-v16-file-is-damaged-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[5/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only
+  5) [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[aria-label="Planning checkpoints"] [role="status"]')
+    Expected: "Saved for this session only. Use Export checkpoint to keep your progress."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[aria-label="Planning checkpoints"] [role="status"]') with timeout 5000ms
+      - waiting for locator('[aria-label="Planning checkpoints"] [role="status"]')
+
+
+      113 |   await go(page, 'session');
+      114 |   await page.getByRole('button', { name: 'Save locally', exact: true }).click();
+    > 115 |   await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toHaveText('Saved for this session only. Use Export checkpoint to keep your progress.');
+          |                                                                                     ^
+      116 |   expect(await page.evaluate(key => localStorage.getItem(key), key)).toBe(text);
+      117 | });
+      118 |
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:115:85
+
+    Error Context: test-results\mansion-rooms-warns-when-c-90c69-atile-saves-as-session-only-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-warns-when-c-90c69-atile-saves-as-session-only-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-warns-when-c-90c69-atile-saves-as-session-only-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[6/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker
+  6) [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: page.waitForEvent: Test timeout of 60000ms exceeded.
+    =========================== logs ===========================
+    waiting for event "download"
+    ============================================================
+
+       at character-life-navigation.helpers.ts:161
+
+      159 |   const button = page.getByRole('button', { name: 'Export checkpoint', exact: true });
+      160 |   await expect(button).toBeEnabled();
+    > 161 |   const pending = page.waitForEvent('download');
+          |                        ^
+      162 |   await button.click();
+      163 |   const download = await pending;
+      164 |   expect(download.suggestedFilename()).toMatch(/^haven-world-life-week-\d+\.json$/);
+        at exportLife (C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\character-life-navigation.helpers.ts:161:24)
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:169:18
+
+    Error Context: test-results\mansion-rooms-continues-a--da74f-n-existing-migration-marker-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-continues-a--da74f-n-existing-migration-marker-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-continues-a--da74f-n-existing-migration-marker-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[7/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot
+  7) [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[aria-label="Planning checkpoints"] [role="status"]')
+    Expected: "Saved in this browser."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[aria-label="Planning checkpoints"] [role="status"]') with timeout 5000ms
+      - waiting for locator('[aria-label="Planning checkpoints"] [role="status"]')
+
+
+      183 |   await go(page, 'session');
+      184 |   await page.getByRole('button', { name: 'Save locally', exact: true }).click();
+    > 185 |   await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toHaveText('Saved in this browser.');
+          |                                                                                     ^
+      186 |   const before = await readStoredRecords(page), activity = await watchMigrationActivity(page);
+      187 |   await upload(page, old);
+      188 |   await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toHaveText('Checkpoint imported. Planning restored.');
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:185:85
+
+    Error Context: test-results\mansion-rooms-successfully-dbd0d-hout-writing-the-local-slot-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-successfully-dbd0d-hout-writing-the-local-slot-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-successfully-dbd0d-hout-writing-the-local-slot-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[8/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is empty
+[9/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v13
+[10/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v15
+[11/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit
+  8) [chromium] › tests\e2e\mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: 'Bedrooms · Level 1', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: 'Bedrooms · Level 1', exact: true }) with timeout 5000ms
+      - waiting for getByRole('heading', { name: 'Bedrooms · Level 1', exact: true })
+
+
+      243 |   await page.getByTestId('trial-tile-estate-1').click();
+      244 |   await page.getByRole('region', { name: 'Mansion rooms' }).getByRole('button', { name: 'Build room', exact: true }).click();
+    > 245 |   await expect(page.getByRole('heading', { name: 'Bedrooms · Level 1', exact: true })).toBeVisible();
+          |                                                                                        ^
+      246 |   await page.getByRole('button', { name: 'Main menu', exact: true }).click();
+      247 |   const prompt = page.getByRole('dialog', { name: 'Session-only checkpoint' });
+      248 |   const title = page.getByRole('heading', { name: 'HAVEN', exact: true });
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:245:88
+
+    Error Context: test-results\mansion-rooms-R2-02-keeps--6dd6e-tile-game-and-warns-on-Quit-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-R2-02-keeps--6dd6e-tile-game-and-warns-on-Quit-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-R2-02-keeps--6dd6e-tile-game-and-warns-on-Quit-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[12/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads
+[13/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads
+[14/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads
+[15/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v16 missing city inserted between IndexedDB reads
+[16/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:363:1 › R3-02 shows a damaged current slot as damaged on the title
+  8 failed
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit 
+  8 passed (3.5m)
+
+STDERR:
+[WebServer] (node:25936) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:11328) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:22840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27040) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12728) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1788) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24068) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:18092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26396) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13292) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-12T23:25:21.372Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx playwright test tests/e2e/mansion-rooms.spec.ts --reporter=line
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-12T23:25:21.376Z

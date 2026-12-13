@@ -1,0 +1,60 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-npc-life
+UTC start: 2026-12-12T13:49:53.538Z
+
+UTC start: 2026-12-12T13:49:53.543Z
+Command: npx vitest run packages/core/src/world/__tests__/npc-life.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/world/__tests__/npc-life.test.ts (58 tests | 1 failed) 325ms
+     × initializes generated live NPC records with interaction last and isolates nested state 34ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 57 passed (58)
+   Start at  20:50:01
+   Duration  2.22s (transform 1.04s, setup 0ms, import 1.32s, tests 325ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-life.test.ts > seeded life and ages > initializes generated live NPC records with interaction last and isolates nested state
+AssertionError: expected [ 'character', 'traits', …(4) ] to deeply equal [ 'character', 'traits', …(7) ]
+
+- Expected
++ Received
+
+@@ -3,9 +3,6 @@
+    "traits",
+    "postTileId",
+    "life",
+    "household",
+    "interaction",
+-   "intent",
+-   "arc",
+-   "secret",
+  ]
+
+ ❯ packages/core/src/world/__tests__/npc-life.test.ts:94:32
+     92|     expect(first.npcs.map(n => api.npcAge(n.life, 1))).toEqual(first.n…
+     93|     for (const npc of first.npcs) {
+     94|       expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTi…
+       |                                ^
+     95|       expect(api.isNpcLife(npc.life)).toBe(true);
+     96|       expect(api.isNpcHousehold(npc.household)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:50:03.698Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-npc-life
+UTC end: 2026-12-12T13:50:03.700Z

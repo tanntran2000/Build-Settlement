@@ -1,0 +1,137 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-simple
+UTC start: 2026-12-12T13:54:51.756Z
+
+UTC start: 2026-12-12T13:54:51.761Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 5 failed) 50940ms
+   × a valid imported full log cannot refill through clear rejoin or reload 19ms
+   × refuses stale revision and invalid payload atomically 164ms
+   × ANSWER_NOTICE on an imported request follows C2 choice rules atomically 11ms
+   × AstraP1: Order rest recovers an exhausted posted NPC exactly once 24ms
+   × AstraP2: Talk truncates imported fractional familiarity to an integer 16ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 14 passed (19)
+   Start at  20:54:58
+   Duration  53.38s (transform 1.54s, setup 0ms, import 1.95s, tests 50.94s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a valid imported full log cannot refill through clear rejoin or reload
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:73:97
+     71|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     72|   const decoded = deserializeCharacterLifeSave(text);
+     73|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     74|   if (!decoded.success) throw Error(decoded.error.message);
+     75|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:317:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > refuses stale revision and invalid payload atomically
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:73:97
+     71|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     72|   const decoded = deserializeCharacterLifeSave(text);
+     73|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     74|   if (!decoded.success) throw Error(decoded.error.message);
+     75|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:382:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request follows C2 choice rules atomically
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:73:97
+     71|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     72|   const decoded = deserializeCharacterLifeSave(text);
+     73|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     74|   if (!decoded.success) throw Error(decoded.error.message);
+     75|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:467:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP1: Order rest recovers an exhausted posted NPC exactly once
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:73:97
+     71|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     72|   const decoded = deserializeCharacterLifeSave(text);
+     73|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     74|   if (!decoded.success) throw Error(decoded.error.message);
+     75|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:486:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP2: Talk truncates imported fractional familiarity to an integer
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:73:97
+     71|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     72|   const decoded = deserializeCharacterLifeSave(text);
+     73|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     74|   if (!decoded.success) throw Error(decoded.error.message);
+     75|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:505:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:55:51.800Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-simple
+UTC end: 2026-12-12T13:55:51.802Z

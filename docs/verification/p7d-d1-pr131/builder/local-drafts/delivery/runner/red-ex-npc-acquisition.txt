@@ -1,0 +1,47 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-npc-acquisition
+UTC start: 2026-12-12T13:53:59.450Z
+
+UTC start: 2026-12-12T13:53:59.456Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-acquisition.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-acquisition.test.ts (9 tests | 1 failed) 1308ms
+     × keeps an empty no-market report byte-identical to the city week plus Mansion and purse 14ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  20:54:06
+   Duration  4.08s (transform 1.85s, setup 0ms, import 2.33s, tests 1.31s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-acquisition.test.ts > P7-B weekly acquisition > keeps an empty no-market report byte-identical to the city week plus Mansion and purse
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-acquisition.test.ts:113:30
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:54:10.496Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-npc-acquisition
+UTC end: 2026-12-12T13:54:10.498Z

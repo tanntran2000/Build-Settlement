@@ -1,0 +1,84 @@
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts (4 tests | 4 failed) 98ms
+   × prepares occupied v14 v15 and v16 life loads at the saved week 60ms
+   × prepares occupied v16 NPC World and plain World with exact shapes 16ms
+   × reads supported historical local rows and backups without rewriting them 11ms
+   × rejects damaged v17 loads and preserves the previous checkpoint 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v14 v15 and v16 life loads at the saved week
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:60:49
+     58|     const result = prepareCharacterLifeLoad(current, old, current.city…
+     59|     expect(result.success).toBe(true); if (!result.success) throw Erro…
+     60|     expect(result.next.city.society!.rulesetId).toBe('tile-society-17'…
+       |                                                 ^
+     61|     const wanted = expected(old, version); wanted.city.revision = Math…
+     62|     expect(result).toStrictEqual({ success: true, next: wanted });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v16 NPC World and plain World with exact shapes
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:72:44
+     70|   const npc = prepareNpcWorldSessionLoad(current, input, current.city.…
+     71|   expect(npc.success).toBe(true); if (!npc.success) throw Error(npc.me…
+     72|   expect(npc.next.city.society!.rulesetId).toBe('tile-society-17');
+       |                                            ^
+     73|   const wanted = expected(old, 16); wanted.city.revision = Math.max(cu…
+     74|   expect(npc).toStrictEqual({ success: true, next: { city: wanted.city…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > reads supported historical local rows and backups without rewriting them
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:87:50
+     85|     const result = await readLocalCharacterLife({ store, legacy: { get…
+     86|     expect(result.success).toBe(true); if (!result.success) throw Erro…
+     87|     expect(result.state.city.society!.rulesetId).toBe('tile-society-17…
+       |                                                  ^
+     88|     expect(result).toStrictEqual({ success: true, state: expected(old,…
+     89|     expect(JSON.stringify(await store.read('main'))).toBe(stored); exp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > rejects damaged v17 loads and preserves the previous checkpoint
+AssertionError: Valid v17 load prepares before negative mutations: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:96:81
+     94|   const current = live(), loaded = expected(source(16), 16);
+     95|   const positive = prepareCharacterLifeLoad(current, loaded, current.c…
+     96|   expect(positive.success, 'Valid v17 load prepares before negative mu…
+       |                                                                                 ^
+     97|   const wanted = structuredClone(loaded); wanted.city.revision = Math.…
+     98|   expect(positive).toStrictEqual({ success: true, next: wanted });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  21:35:08
+   Duration  2.00s (transform 1.19s, setup 0ms, import 1.51s, tests 98ms, environment 0ms)
+

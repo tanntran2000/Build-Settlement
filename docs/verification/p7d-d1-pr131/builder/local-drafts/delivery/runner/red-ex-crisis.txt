@@ -1,0 +1,49 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-crisis
+UTC start: 2026-12-12T13:48:29.766Z
+
+UTC start: 2026-12-12T13:48:29.772Z
+Command: npx vitest run packages/core/src/trial/__tests__/crisis.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/trial/__tests__/crisis.test.ts (17 tests | 1 failed) 29ms
+   × starts v4 calm with no card 13ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  20:48:35
+   Duration  1.66s (transform 967ms, setup 0ms, import 1.24s, tests 29ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/trial/__tests__/crisis.test.ts > starts v4 calm with no card
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/core/src/trial/__tests__/crisis.test.ts:6:22
+      4| it('starts v4 calm with no card', () => {
+      5|  const s=createSocietyState().society!;
+      6|  expect(s.rulesetId).toBe('tile-society-17');
+       |                      ^
+      7|  expect(s.crisis).toEqual({fallCause:null,stage:'none',weeksInStage:0,…
+      8|  expect(s.pendingCard).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:48:37.001Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-crisis
+UTC end: 2026-12-12T13:48:37.003Z

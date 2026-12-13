@@ -1,0 +1,36 @@
+feat(core): npc bonds state and ruleset 17
+
+Add intent, arc, secret, lastRefusedWeek, bonds and Player road with closed
+state validation and isolated secret generation. Upgrade v14/v15/v16 saves
+through genuine historical shapes to v17 in every supported load path, and
+store current bonds in the required world:bonds row. Carry bonds through the
+existing simulation and UI session projections, including TileManagement.
+
+Keep all existing generator draws and four legacy hash pins unchanged. Add
+the approved v17 fixtures and one generated golden with a path-diff proof.
+Apply the owner-approved oracle-order, missing-field and stored-record pins;
+share the NPC/bonds clone while preserving the existing End Week pin of 15.
+No D2/D3 weekly behavior, new dependency or portable format is introduced.
+
+Owner: "Duyệt plan, giao D1"
+Owner: "Duyệt cả 5 theo A (Recommended)"
+Owner: "Use run: for passing checks (Recommended)"
+Owner: "Defer those fixture/hash edits to GREEN (Recommended)"
+Owner: "Approve the 49→101 pin correction (Recommended)"
+Owner: "Preserve the historical input shape (Recommended)"
+Owner: "Sửa 2 chỗ test (Recommended)"
+Owner: "Cho sửa cả loại lỗi này (Recommended)"
+Owner: "Sửa 2 dòng + cùng loại (Recommended)"
+Owner: "Sửa code, giữ test 15 (Recommended)"
+Owner: "Sửa 7→8 + cùng loại (Recommended)"
+Owner: "Thử lại bằng cách khác (Recommended)"
+Owner: "Thêm file, mang bonds theo (Recommended)"
+Owner: "Thêm file + gom phần còn lại (Recommended)"
+Owner: "Thêm file, thêm trường (Recommended)"
+
+Validation: 3,929 unit tests in 193 files; 51 targeted browser tests; full
+typecheck (0 errors/warnings); 40 new D1 tests; 100-NPC/250-bond exact save
+round-trip within one MiB; historical/golden path proof and frozen 150-result
+generator hash verified. Exact-head gates and full smoke follow this commit.
+
+Builder: gpt-6.1-sol, xhigh

@@ -1,0 +1,168 @@
+HEAD: 92b91f9ed01d91c5f57fbc91aebcbb37259e459f
+Tree: 8511d496aac89d06a44725b546b3615f405635af
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: fix1-red
+UTC start: 2026-12-13T03:30:36.239Z
+
+UTC start: 2026-12-13T03:30:36.242Z
+Command: npx vitest run packages/persistence/src/__tests__/upgrade-v16.test.ts packages/ui/src/__tests__/v16-load.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts (7 tests | 1 failed) 547ms
+   × round trips current bond records and preserves historical rows 337ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 10 passed (11)
+   Start at  10:30:39
+   Duration  2.62s (transform 2.39s, setup 0ms, import 3.14s, tests 914ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected DOMException{ stack: 'DataCloneError…' } to be an instance of StoreRecordError
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:162:24
+    160|     const before = JSON.stringify(bad), descriptors = Object.getOwnPro…
+    161|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    162|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+       |                        ^
+    163|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    164|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'world:bonds' // Object.is equality
+
+- Expected:
+"world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:163:75
+    161|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    162|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    163|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+       |                                                                           ^
+    164|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+    165|     expect(bad[index].value).toBe(value);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected '() => void 0 could not be cloned.' to be 'Invalid store record: world:bonds' // Object.is equality
+
+Expected: "Invalid store record: world:bonds"
+Received: "() => void 0 could not be cloned."
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:164:56
+    162|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    163|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    164|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+       |                                                        ^
+    165|     expect(bad[index].value).toBe(value);
+    166|     expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be an instance of StoreRecordError
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:162:24
+    160|     const before = JSON.stringify(bad), descriptors = Object.getOwnPro…
+    161|     try { persistence.recordsToSession(bad); } catch (caught) { error …
+    162|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+       |                        ^
+    163|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    164|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'Invalid store record: world:bonds' // Object.is equality
+
+- Expected:
+"Invalid store record: world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:164:56
+    162|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    163|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    164|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+       |                                                        ^
+    165|     expect(bad[index].value).toBe(value);
+    166|     expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(d…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be an instance of StoreRecordError
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:179:24
+    177|     const mixedBefore = JSON.stringify(mixed), mixedStored = JSON.stri…
+    178|     try { persistence.recordsToSession(mixed); } catch (caught) { erro…
+    179|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+       |                        ^
+    180|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    181|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'world:bonds' // Object.is equality
+
+- Expected:
+"world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:180:75
+    178|     try { persistence.recordsToSession(mixed); } catch (caught) { erro…
+    179|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    180|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+       |                                                                           ^
+    181|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+    182|     expect(JSON.stringify(mixed)).toBe(mixedBefore);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: expected undefined to be 'Invalid store record: world:bonds' // Object.is equality
+
+- Expected:
+"Invalid store record: world:bonds"
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:181:56
+    179|     expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    180|     expect.soft((error as persistence.StoreRecordError | undefined)?.r…
+    181|     expect.soft((error as Error | undefined)?.message).toBe('Invalid s…
+       |                                                        ^
+    182|     expect(JSON.stringify(mixed)).toBe(mixedBefore);
+    183|     expect(JSON.stringify(await store.read('old'))).toBe(mixedStored);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T03:30:42.021Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix1-red
+UTC end: 2026-12-13T03:30:42.023Z

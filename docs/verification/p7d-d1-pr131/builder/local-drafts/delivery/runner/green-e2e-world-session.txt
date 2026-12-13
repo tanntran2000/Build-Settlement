@@ -1,0 +1,41 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-e2e-world-session
+UTC start: 2026-12-12T23:44:33.757Z
+
+UTC start: 2026-12-12T23:44:33.768Z
+Command: npx playwright test tests/e2e/world-session.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 10 tests using 1 worker
+
+
+[1/10] [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data
+[2/10] [chromium] › tests\e2e\world-session.spec.ts:25:1 › U2: End Week while import is pending rejects both halves and preserves all three slots
+[3/10] [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending success and its feedback
+[4/10] [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending invalid JSON and its feedback
+[5/10] [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending read rejection and its feedback
+[6/10] [chromium] › tests\e2e\world-session.spec.ts:31:1 › U3: failed Continue leaves a pending valid import eligible
+[7/10] [chromium] › tests\e2e\world-session.spec.ts:34:1 › U4: only newest reversed import publishes city and outside; older failures cannot replace feedback
+[8/10] [chromium] › tests\e2e\world-session.spec.ts:37:1 › U5/U6b: wrong-slot bytes never overwrite or fall back at any old bookmark
+[9/10] [chromium] › tests\e2e\world-session.spec.ts:40:1 › U8: Report locks all four checkpoint controls
+[10/10] [chromium] › tests\e2e\world-session.spec.ts:43:1 › U9: local and portable saves restore the whole populated session and uninterrupted next week
+  10 passed (1.6m)
+
+STDERR:
+[WebServer] (node:28464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:16208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:26164) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T23:46:11.407Z
+
+Phase completed: green-e2e-world-session
+UTC end: 2026-12-12T23:46:11.414Z

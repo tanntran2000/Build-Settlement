@@ -1,0 +1,49 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-law
+UTC start: 2026-12-12T13:48:57.988Z
+
+UTC start: 2026-12-12T13:48:57.993Z
+Command: npx vitest run packages/core/src/trial/__tests__/law.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/trial/__tests__/law.test.ts (23 tests | 1 failed) 65ms
+   × initializes v6 laws and refuses v5 16ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  20:49:01
+   Duration  1.34s (transform 632ms, setup 0ms, import 820ms, tests 65ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/trial/__tests__/law.test.ts > initializes v6 laws and refuses v5
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/core/src/trial/__tests__/law.test.ts:12:29
+     10| it('initializes v6 laws and refuses v5', () => {
+     11|   const society = createSocietyState().society!;
+     12|   expect(society.rulesetId).toBe('tile-society-17');
+       |                             ^
+     13|   expect(society.laws).toEqual({ active: [], votedWeek: null, repealed…
+     14|   expect(isSocietyState({ ...society, rulesetId: 'tile-society-05' }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:49:02.831Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-law
+UTC end: 2026-12-12T13:49:02.833Z

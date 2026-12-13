@@ -1,0 +1,37 @@
+HEAD: 41f8d75752156986dc880ed7d0706dccdb2c4a97
+Tree: 7e969bdeafa5adcd5f257d2b63f4ec232c9c2ee7
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: fix1-push
+UTC start: 2026-12-13T04:35:01.792Z
+PASS: At tested HEAD 41f8d75752156986dc880ed7d0706dccdb2c4a97
+PASS: Worktree clean
+PASS: fix1-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: fix1-smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/p7d-d1-bonds-state
+
+UTC start: 2026-12-13T04:35:02.156Z
+Command: git push -u origin feat/p7d-d1-bonds-state
+STDOUT:
+branch 'feat/p7d-d1-bonds-state' set up to track 'origin/feat/p7d-d1-bonds-state'.
+
+STDERR:
+To https://github.com/tanntran2000/Build-Settlement.git
+   92b91f9e..41f8d757  feat/p7d-d1-bonds-state -> feat/p7d-d1-bonds-state
+
+Exit code: 0
+UTC end: 2026-12-13T04:35:05.387Z
+
+UTC start: 2026-12-13T04:35:05.388Z
+Command: git ls-remote --heads origin feat/p7d-d1-bonds-state
+STDOUT:
+41f8d75752156986dc880ed7d0706dccdb2c4a97	refs/heads/feat/p7d-d1-bonds-state
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-13T04:35:07.776Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: fix1-push
+UTC end: 2026-12-13T04:35:07.779Z

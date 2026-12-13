@@ -1,0 +1,311 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-data
+UTC start: 2026-12-12T13:44:31.131Z
+
+UTC start: 2026-12-12T13:44:31.134Z
+Command: npx vitest run packages/core/src/bonds/__tests__/npc-bonds-data.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts (15 tests | 15 failed) 27ms
+   × ships the complete npc-bonds trial data 11ms
+   × exports every pinned NPC_BONDS value as frozen detached data 1ms
+   × validates the complete shipped bonds catalog 3ms
+   × rejects an unknown intent factor with its exact path 1ms
+   × requires at least three weights for every intent 1ms
+   × requires a plain label for every known factor 1ms
+   × requires exactly five arc gates 1ms
+   × keeps the light and dark road thresholds apart 1ms
+   × bounds the secret share to an integer percent 1ms
+   × requires the four secret types in their seeded order 1ms
+   × rejects an unknown secret answer key 1ms
+   × checks venue building and hobby ids against shipped catalogs 1ms
+   × keeps seekMan disabled 1ms
+   × rejects malformed catalog data without invoking getters 1ms
+   × detects a changed bonds value and a wrong diagnostic path 1ms
+
+ Test Files  1 failed (1)
+      Tests  15 failed (15)
+   Start at  20:44:34
+   Duration  1.91s (transform 940ms, setup 0ms, import 1.20s, tests 27ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > ships the complete npc-bonds trial data
+AssertionError: Shipped npc-bonds.json exists: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:100:61
+     98| it('ships the complete npc-bonds trial data', () => { // D001
+     99|   const file = new URL('../../data/npc-bonds.json', import.meta.url);
+    100|   expect(existsSync(file), 'Shipped npc-bonds.json exists').toBe(true);
+       |                                                             ^
+    101|   expect(JSON.parse(readFileSync(file, 'utf8'))).toStrictEqual(EXPECTE…
+    102| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > exports every pinned NPC_BONDS value as frozen detached data
+AssertionError: Missing core export NPC_BONDS: expected undefined to be defined
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:106:51
+    104| it('exports every pinned NPC_BONDS value as frozen detached data', () …
+    105|   const actual: unknown = Reflect.get(core, 'NPC_BONDS');
+    106|   expect(actual, 'Missing core export NPC_BONDS').toBeDefined();
+       |                                                   ^
+    107|   expect(actual).toStrictEqual(EXPECTED);
+    108|   expect(allFrozen(actual)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > validates the complete shipped bonds catalog
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:116:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > rejects an unknown intent factor with its exact path
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:123:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > requires at least three weights for every intent
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:127:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > requires a plain label for every known factor
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:131:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > requires exactly five arc gates
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:135:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > keeps the light and dark road thresholds apart
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:139:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > bounds the secret share to an integer percent
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:145:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > requires the four secret types in their seeded order
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:154:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > rejects an unknown secret answer key
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:160:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > checks venue building and hobby ids against shipped catalogs
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:164:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > keeps seekMan disabled
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:169:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > rejects malformed catalog data without invoking getters
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:172:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-data.test.ts > detects a changed bonds value and a wrong diagnostic path
+AssertionError: Missing core export validateNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:69:64
+     67| function required(): Validate {
+     68|   const value: unknown = Reflect.get(core, 'validateNpcBonds');
+     69|   expect(typeof value, 'Missing core export validateNpcBonds').toBe('f…
+       |                                                                ^
+     70|   return value as Validate;
+     71| }
+ ❯ validator packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:89:20
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:184:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:44:36.082Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-data
+UTC end: 2026-12-12T13:44:36.084Z

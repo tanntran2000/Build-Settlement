@@ -1,0 +1,49 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-society-v9
+UTC start: 2026-12-12T13:51:36.615Z
+
+UTC start: 2026-12-12T13:51:36.620Z
+Command: npx vitest run packages/persistence/src/__tests__/society-v9-fixture.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/society-v9-fixture.test.ts (11 tests | 1 failed) 229ms
+   × uses ruleset 17 for current factories 14ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  20:51:42
+   Duration  2.05s (transform 1.14s, setup 0ms, import 1.46s, tests 229ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/society-v9-fixture.test.ts > uses ruleset 17 for current factories
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/persistence/src/__tests__/society-v9-fixture.test.ts:7:75
+      5| import { recordsToSession, sessionToRecords } from '../session-records…
+      6|
+      7| it('uses ruleset 17 for current factories', () => expect(SOCIETY_RULES…
+       |                                                                           ^
+      8|
+      9| const older='This checkpoint is from an older version of Haven and can…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:51:44.488Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-society-v9
+UTC end: 2026-12-12T13:51:44.491Z

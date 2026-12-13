@@ -1,0 +1,115 @@
+HEAD: 92b91f9ed01d91c5f57fbc91aebcbb37259e459f
+Tree: 8511d496aac89d06a44725b546b3615f405635af
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-final-numstat-2
+UTC start: 2026-12-13T02:04:31.143Z
+
+UTC start: 2026-12-13T02:04:31.146Z
+Command: git diff --numstat origin/main...HEAD
+STDOUT:
+1	1	packages/core/src/__tests__/catalog-data.test.ts
+1	0	packages/core/src/bonds/__tests__/fixtures/generator-v16.json
+192	0	packages/core/src/bonds/__tests__/npc-bonds-data.test.ts
+192	0	packages/core/src/bonds/__tests__/npc-bonds-state.test.ts
+4	0	packages/core/src/bonds/catalog.ts
+69	0	packages/core/src/bonds/invariants.ts
+9	0	packages/core/src/bonds/secrets.ts
+39	0	packages/core/src/bonds/types.ts
+2	2	packages/core/src/character/__tests__/validate.test.ts
+1	1	packages/core/src/character/session.ts
+2	1	packages/core/src/character/types.ts
+8	6	packages/core/src/character/validate.ts
+58	0	packages/core/src/data/npc-bonds.json
+1	1	packages/core/src/data/tuning.json
+131	2	packages/core/src/data/validate.ts
+5	0	packages/core/src/index.ts
+4	4	packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+3	2	packages/core/src/interaction/invariants.ts
+1	1	packages/core/src/interaction/rules.ts
+7	0	packages/core/src/interaction/types.ts
+3	3	packages/core/src/mansion/__tests__/shape.test.ts
+1	1	packages/core/src/trial/__tests__/crime.test.ts
+1	1	packages/core/src/trial/__tests__/crisis.test.ts
+1	1	packages/core/src/trial/__tests__/items.test.ts
+1	1	packages/core/src/trial/__tests__/law.test.ts
+1	1	packages/core/src/trial/__tests__/order.test.ts
+1	1	packages/core/src/trial/__tests__/outside.test.ts
+1	1	packages/core/src/trial/__tests__/society-p7b.test.ts
+1	1	packages/core/src/trial/__tests__/society.test.ts
+1	1	packages/core/src/trial/society.ts
+2	2	packages/core/src/world/__tests__/npc-generator.test.ts
+1	1	packages/core/src/world/__tests__/npc-life.test.ts
+1	1	packages/core/src/world/__tests__/session.test.ts
+5	1	packages/core/src/world/npc-generator.ts
+14	7	packages/core/src/world/npc.ts
+2	2	packages/persistence/src/__tests__/character-life-save.test.ts
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-5-weeks.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-crime-death.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-crime-raid.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-crime-robbery.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-crime-wound.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-demand-card.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-laws.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-new-game.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/life-rebellion-last-week.json
+1	0	packages/persistence/src/__tests__/fixtures/society-v17/new-game.json
+2	2	packages/persistence/src/__tests__/item-records.test.ts
+1	1	packages/persistence/src/__tests__/items-rebuild-order.test.ts
+4	4	packages/persistence/src/__tests__/npc-life-records.test.ts
+6	6	packages/persistence/src/__tests__/session-records.test.ts
+7	7	packages/persistence/src/__tests__/society-new-game-fixture.test.ts
+1	1	packages/persistence/src/__tests__/society-v9-fixture.test.ts
+8	8	packages/persistence/src/__tests__/upgrade-v14.test.ts
+17	17	packages/persistence/src/__tests__/upgrade-v15.test.ts
+193	0	packages/persistence/src/__tests__/upgrade-v16.test.ts
+4	3	packages/persistence/src/character-life-save.ts
+1	0	packages/persistence/src/index.ts
+14	6	packages/persistence/src/session-records.ts
+11	11	packages/persistence/src/upgrade-v15.ts
+67	0	packages/persistence/src/upgrade-v16.ts
+4	3	packages/persistence/src/world-session-save.ts
+6	6	packages/simulation/src/__tests__/character-life-command.test.ts
+1	1	packages/simulation/src/__tests__/craft-week.test.ts
+1	1	packages/simulation/src/__tests__/crisis-fixtures.test.ts
+1	1	packages/simulation/src/__tests__/end-week-checks.test.ts
+3	3	packages/simulation/src/__tests__/fixtures/catalog-golden.json
+103	0	packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts
+46	0	packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt
+1	1	packages/simulation/src/__tests__/household-week.test.ts
+1	1	packages/simulation/src/__tests__/law-fixture.test.ts
+1	1	packages/simulation/src/__tests__/mansion-needs-week.test.ts
+1	1	packages/simulation/src/__tests__/npc-acquisition.test.ts
+93	0	packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+1	1	packages/simulation/src/__tests__/npc-homes.test.ts
+29	16	packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+9	9	packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+1	1	packages/simulation/src/__tests__/npc-interaction-week.test.ts
+1	1	packages/simulation/src/__tests__/npc-life-week.test.ts
+1	1	packages/simulation/src/__tests__/smithy-data.test.ts
+2	2	packages/simulation/src/character-life-command.ts
+2	2	packages/simulation/src/world-npc-apply.ts
+5	4	packages/simulation/src/world-npc.ts
+15	14	packages/ui/src/TileManagement.svelte
+2	2	packages/ui/src/__tests__/character-life-session.test.ts
+7	7	packages/ui/src/__tests__/npc-interaction-forecast.test.ts
+10	10	packages/ui/src/__tests__/v14-load.test.ts
+119	0	packages/ui/src/__tests__/v16-load.test.ts
+2	2	packages/ui/src/__tests__/world-npc-session.test.ts
+1	1	packages/ui/src/__tests__/world-session.test.ts
+6	5	packages/ui/src/character-life-session.ts
+3	3	packages/ui/src/world-npc-session.ts
+2	2	packages/ui/src/world-session.ts
+9	9	tests/e2e/mansion-rooms.spec.ts
+1	1	tests/e2e/society.spec.ts
+1	1	tests/e2e/storage.spec.ts
+1	1	tests/e2e/tile-save.spec.ts
+1	1	tests/e2e/world-session.spec.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-13T02:04:31.274Z
+
+Phase completed: green-final-numstat-2
+UTC end: 2026-12-13T02:04:31.280Z

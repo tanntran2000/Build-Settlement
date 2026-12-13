@@ -1,0 +1,73 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-character-life-save
+UTC start: 2026-12-12T13:50:43.614Z
+
+UTC start: 2026-12-12T13:50:43.618Z
+Command: npx vitest run packages/persistence/src/__tests__/character-life-save.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/character-life-save.test.ts (23 tests | 2 failed) 364ms
+   × round-trips a valid session as detached data in its own format 51ms
+   × keeps the generic incompatible message for a v3 envelope with the wrong format 15ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 21 passed (23)
+   Start at  20:50:47
+   Duration  2.05s (transform 984ms, setup 0ms, import 1.26s, tests 364ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/character-life-save.test.ts > round-trips a valid session as detached data in its own format
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+-   "cityRulesetId": "tile-society-17",
++   "cityRulesetId": "tile-society-16",
+    "format": "haven.character-life-session.save",
+    "schemaVersion": 1,
+  }
+
+ ❯ packages/persistence/src/__tests__/character-life-save.test.ts:20:52
+     18|   expect(CHARACTER_LIFE_SAVE_FORMAT).toBe('haven.character-life-sessio…
+     19|   const { format, schemaVersion, cityRulesetId } = JSON.parse(text);
+     20|   expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: C…
+       |                                                    ^
+     21|   expect(Object.keys(JSON.parse(text))).toEqual(['format', 'schemaVers…
+     22|   const loaded = deserializeCharacterLifeSave(text);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/persistence/src/__tests__/character-life-save.test.ts > keeps the generic incompatible message for a v3 envelope with the wrong format
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/persistence/src/__tests__/character-life-save.test.ts:94:30
+     92| it('keeps the generic incompatible message for a v3 envelope with the …
+     93|  const value=envelope();value.format='wrong.format';
+     94|  expect(value.cityRulesetId).toBe('tile-society-17');
+       |                              ^
+     95|  expect(deserializeCharacterLifeSave(JSON.stringify(value))).toEqual({…
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:50:49.197Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-character-life-save
+UTC end: 2026-12-12T13:50:49.199Z

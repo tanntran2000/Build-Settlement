@@ -1,0 +1,95 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-imports
+UTC start: 2026-12-12T13:45:07.071Z
+
+UTC start: 2026-12-12T13:45:07.074Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts (3 tests | 3 failed) 44ms
+   × imports a complete v17 bond session through the real codec 30ms
+   × preserves bonds through existing city and NPC commands 7ms
+   × preserves interaction report bytes while only adding state fields 5ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  20:45:10
+   Duration  2.02s (transform 1.27s, setup 0ms, import 1.59s, tests 44ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > imports a complete v17 bond session through the real codec
+AssertionError: Valid v17 bond fixture imports through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-bonds-imports.test.ts:27:84
+     25| function imported(state: core.CharacterLifeSessionState) {
+     26|   const decoded = persistence.deserializeCharacterLifeSave(envelope(st…
+     27|   expect(decoded.success, 'Valid v17 bond fixture imports through the …
+       |                                                                                    ^
+     28|   if (!decoded.success) throw Error(decoded.error.message); return dec…
+     29| }
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:39:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves bonds through existing city and NPC commands
+AssertionError: Valid v17 bond fixture imports through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-bonds-imports.test.ts:27:84
+     25| function imported(state: core.CharacterLifeSessionState) {
+     26|   const decoded = persistence.deserializeCharacterLifeSave(envelope(st…
+     27|   expect(decoded.success, 'Valid v17 bond fixture imports through the …
+       |                                                                                    ^
+     28|   if (!decoded.success) throw Error(decoded.error.message); return dec…
+     29| }
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:60:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves interaction report bytes while only adding state fields
+AssertionError: Valid v17 bond fixture imports through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-bonds-imports.test.ts:27:84
+     25| function imported(state: core.CharacterLifeSessionState) {
+     26|   const decoded = persistence.deserializeCharacterLifeSave(envelope(st…
+     27|   expect(decoded.success, 'Valid v17 bond fixture imports through the …
+       |                                                                                    ^
+     28|   if (!decoded.success) throw Error(decoded.error.message); return dec…
+     29| }
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:78:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:45:12.617Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-imports
+UTC end: 2026-12-12T13:45:12.619Z

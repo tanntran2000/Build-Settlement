@@ -1,0 +1,33 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-c6-diff
+UTC start: 2026-12-12T15:40:03.571Z
+
+UTC start: 2026-12-12T15:40:03.574Z
+Command: git diff -- packages/simulation/src/world-npc-apply.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+STDOUT:
+diff --git a/packages/simulation/src/world-npc-apply.ts b/packages/simulation/src/world-npc-apply.ts
+index 2f710185..7bb16739 100644
+--- a/packages/simulation/src/world-npc-apply.ts
++++ b/packages/simulation/src/world-npc-apply.ts
+@@ -15,8 +15,8 @@ export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unk
+     if (!result.success) return fail(result.error.code, result.error.message);
+     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
+     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
+-    const npcs = structuredClone(session.npcs);
++    const { npcs, bonds } = structuredClone({ npcs: session.npcs, bonds: session.bonds });
+     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
+-    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs }, ...(result.report ? { report: result.report } : {}) };
++    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
+ }
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T15:40:03.664Z
+
+Phase completed: green-c6-diff
+UTC end: 2026-12-12T15:40:03.665Z

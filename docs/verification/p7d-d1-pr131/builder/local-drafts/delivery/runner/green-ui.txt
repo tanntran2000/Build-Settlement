@@ -1,0 +1,91 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-ui
+UTC start: 2026-12-12T14:57:00.869Z
+
+UTC start: 2026-12-12T14:57:00.871Z
+Command: npx vitest run packages/ui/src/__tests__/v16-load.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts (4 tests | 3 failed) 528ms
+   × prepares occupied v14 v15 and v16 life loads at the saved week 167ms
+   × prepares occupied v16 NPC World and plain World with exact shapes 57ms
+   × rejects damaged v17 loads and preserves the previous checkpoint 72ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+   Start at  21:57:03
+   Duration  2.70s (transform 1.40s, setup 0ms, import 1.78s, tests 528ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v14 v15 and v16 life loads at the saved week
+AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: true, next: { …(6) } }
+
+Compared values have no visual difference.
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:62:20
+     60|     expect(result.next.city.society!.rulesetId).toBe('tile-society-17'…
+     61|     const wanted = expected(old, version); wanted.city.revision = Math…
+     62|     expect(result).toStrictEqual({ success: true, next: wanted });
+       |                    ^
+     63|     expect(result.next.city.world.week).toBe(6);
+     64|     expect(JSON.stringify([current, old])).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v16 NPC World and plain World with exact shapes
+AssertionError: expected { success: true, next: { …(4) } } to strictly equal { success: true, next: { …(4) } }
+
+Compared values have no visual difference.
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:74:15
+     72|   expect(npc.next.city.society!.rulesetId).toBe('tile-society-17');
+     73|   const wanted = expected(old, 16); wanted.city.revision = Math.max(cu…
+     74|   expect(npc).toStrictEqual({ success: true, next: { city: wanted.city…
+       |               ^
+     75|   expect(Object.keys(npc.next)).toStrictEqual(['city', 'outside', 'npc…
+     76|   const world = prepareWorldSessionLoad({ city: current.city, outside:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > rejects damaged v17 loads and preserves the previous checkpoint
+AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: true, next: { …(6) } }
+
+Compared values have no visual difference.
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:98:20
+     96|   expect(positive.success, 'Valid v17 load prepares before negative mu…
+     97|   const wanted = structuredClone(loaded); wanted.city.revision = Math.…
+     98|   expect(positive).toStrictEqual({ success: true, next: wanted });
+       |                    ^
+     99|   const store = persistence.createMemoryGameStore(); await store.repla…
+    100|   const before = JSON.stringify([current, loaded]), stored = JSON.stri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T14:57:06.293Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/ui/src/__tests__/v16-load.test.ts
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-12T14:57:06.298Z

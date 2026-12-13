@@ -1,0 +1,21 @@
+fix(persistence): reject stray bonds row in historical slots; Astra r1
+
+Reject unexpected world:bonds records in v14, v15 and v16 slots before
+migration. Validate original current bond values and their saved-week bound
+before cloning, and preserve the world:bonds diagnostic on clone failure.
+Extend U005 with exact diagnostics and unchanged-input/store checks.
+
+Make the golden proof tool's delivery copy conditional on an explicit
+--destination argument. Keep the current UI carry fixture nondefault, with
+one valid bond and a nonzero valid road; retain full-value and JSON checks.
+
+Owner, Correction 14: "Builder sửa P1 + 2 P2 + P3 (Recommended)"
+Owner, Correction 15: "Sửa `1 as const`, đi tiếp (Recommended)"
+
+Correction 15 changes only the new fixture's schemaVersion literal type.
+Validation: expected RED reproduced both reader defects; touched tests 11/11;
+no-destination proof passed; typecheck clean; unit 3,929/3,929 in 193 files.
+The CR/BOM audit preserves original encodings, and reversing the annotation
+recovers the accepted HOLD-file hash. Fresh exact-head gates and smoke follow.
+
+Builder: gpt-6.1-sol, xhigh

@@ -1,0 +1,73 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-interaction-data
+UTC start: 2026-12-12T13:48:02.696Z
+
+UTC start: 2026-12-12T13:48:02.702Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (5 tests | 2 failed) 215ms
+   × new game appends the Player road and generated NPC intent arc and secret 27ms
+   × validates contiguous five-entry logs and matching pending refusal 4ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  20:48:08
+   Duration  1.71s (transform 854ms, setup 0ms, import 1.09s, tests 215ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > new game appends the Player road and generated NPC intent arc and secret
+AssertionError: expected [ 'character', 'profile', …(3) ] to strictly equal [ 'character', 'profile', …(4) ]
+
+- Expected
++ Received
+
+@@ -2,7 +2,6 @@
+    "character",
+    "profile",
+    "purse",
+    "needs",
+    "actions",
+-   "road",
+  ]
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:152:42
+    150|   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_P…
+    151|   expect(made.success).toBe(true); if (!made.success) throw Error(made…
+    152|   expect(Object.keys(made.value.player)).toStrictEqual(['character', '…
+       |                                          ^
+    153|   expect(Reflect.get(made.value.player, 'actions')).toStrictEqual({ we…
+    154|   for (const source of ['guild', 'auction-house', 'slave-market'] as c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > validates contiguous five-entry logs and matching pending refusal
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:183:42
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:48:09.889Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-interaction-data
+UTC end: 2026-12-12T13:48:09.891Z

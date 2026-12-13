@@ -1,0 +1,56 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-npc-homes
+UTC start: 2026-12-12T13:54:12.150Z
+
+UTC start: 2026-12-12T13:54:12.155Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-homes.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-homes.test.ts (10 tests | 1 failed) 1175ms
+     × starts New Game with no NPCs or profiles, 120 Gold, and both fixed L1 homes 60ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  20:54:19
+   Duration  3.72s (transform 1.61s, setup 0ms, import 2.07s, tests 1.17s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-homes.test.ts > NPC homes and v16 saves > starts New Game with no NPCs or profiles, 120 Gold, and both fixed L1 homes
+AssertionError: expected [ Array(2) ] to strictly equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+-   "tile-society-17",
+-   "tile-society-17",
++   "tile-society-16",
++   "tile-society-16",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-homes.test.ts:118:91
+    116|     expect([homeBeds(session.city, 'estate-1'), homeBeds(session.city,…
+    117|     const loaded = roundTrip(session);
+    118|     expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.s…
+       |                                                                                           ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:54:22.968Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-npc-homes
+UTC end: 2026-12-12T13:54:22.970Z

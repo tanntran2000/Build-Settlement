@@ -1,0 +1,102 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-imports
+UTC start: 2026-12-12T13:54:42.695Z
+
+UTC start: 2026-12-12T13:54:42.699Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts (5 tests | 3 failed) 367ms
+   × chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves 29ms
+   × refuses forged v15 fields and invalid current logs without repairing or refilling 13ms
+   × round-trips 100 NPCs with full histories and interaction state within one MiB 14ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  20:54:47
+   Duration  2.76s (transform 1.47s, setup 0ms, import 1.87s, tests 367ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves
+AssertionError: life-5-weeks.json: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts:120:57
+    118|     const decoded = persistence.deserializeCharacterLifeSave(bytes);
+    119|     expect(decoded.success, name).toBe(true); if (!decoded.success) th…
+    120|     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-soc…
+       |                                                         ^
+    121|     expect(decoded.state.player.needs.graceEndsWeek).toBe(old.city.wor…
+    122|     expect(Reflect.get(decoded.state.player, 'actions')).toStrictEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > refuses forged v15 fields and invalid current logs without repairing or refilling
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INVALID_SAVE_STATE",
+-     "message": "Checkpoint must contain a valid complete Character Life session in Planning.",
++     "code": "INCOMPATIBLE_SAVE",
++     "message": "This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts:161:61
+    159|     const candidate = structuredClone(current); candidate.player.actio…
+    160|     const bytes = envelope(candidate, 17), before = JSON.stringify(can…
+    161|     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEq…
+       |                                                             ^
+    162|     expect(JSON.stringify(candidate)).toBe(before);
+    163|     const rows = persistence.sessionToRecords('invalid-log', candidate…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > round-trips 100 NPCs with full histories and interaction state within one MiB
+AssertionError: Generated full-history NPC has interaction: expected { weeksNeglected: +0, …(4) } to strictly equal { weeksNeglected: +0, …(5) }
+
+- Expected
++ Received
+
+  {
+    "consentLocked": false,
+    "forcedThisTerm": 0,
+    "lastActionWeek": {},
+-   "lastRefusedWeek": null,
+    "orderedRest": false,
+    "weeksNeglected": 0,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts:193:101
+    191|   for (const offers of [false, true]) {
+    192|     let state = town(); populate(state, [...Array<string>(30).fill('es…
+    193|     expect(Reflect.get(state.npcs[0], 'interaction'), 'Generated full-…
+       |                                                                                                     ^
+    194|     if (offers) {
+    195|       for (const [tileId, typeId] of [['service-1', 'guild'], ['spec-2…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:54:50.256Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-imports
+UTC end: 2026-12-12T13:54:50.258Z

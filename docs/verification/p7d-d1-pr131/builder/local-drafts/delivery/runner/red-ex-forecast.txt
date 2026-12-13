@@ -1,0 +1,53 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-forecast
+UTC start: 2026-12-12T14:04:04.363Z
+
+UTC start: 2026-12-12T14:04:04.368Z
+Command: npx vitest run packages/ui/src/__tests__/npc-interaction-forecast.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/ui/src/__tests__/npc-interaction-forecast.test.ts (1 test | 1 failed) 111ms
+   × ordered rest forecasts use the same paid-wage opening as End Week 109ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  21:04:10
+   Duration  2.33s (transform 1.41s, setup 0ms, import 1.77s, tests 111ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/npc-interaction-forecast.test.ts > ordered rest forecasts use the same paid-wage opening as End Week
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/ui/src/__tests__/npc-interaction-forecast.test.ts:59:97
+     57|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     58|   const decoded = deserializeCharacterLifeSave(text);
+     59|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     60|   if (!decoded.success) throw Error(decoded.error.message);
+     61|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/ui/src/__tests__/npc-interaction-forecast.test.ts:101:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T14:04:13.255Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-forecast
+UTC end: 2026-12-12T14:04:13.257Z

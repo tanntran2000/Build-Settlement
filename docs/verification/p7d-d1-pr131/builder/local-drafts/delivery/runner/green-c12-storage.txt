@@ -1,0 +1,53 @@
+HEAD: 6e1123bf199a6b7a56eff72d4c97569d09de17b5
+Tree: 4092a7689e560f317428338c852f012fdabbb920
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-c12-storage
+UTC start: 2026-12-13T01:56:14.515Z
+
+UTC start: 2026-12-13T01:56:14.520Z
+Command: npx playwright test tests/e2e/storage.spec.ts
+STDOUT:
+
+Running 24 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\storage.spec.ts:20:1 › Save locally reload and Continue preserve the identical exportLife (3.9s)
+  ok  2 [chromium] › tests\e2e\storage.spec.ts:23:1 › autosave stores exactly the exported live session (2.0s)
+  ok  3 [chromium] › tests\e2e\storage.spec.ts:26:1 › legacy addInitScript seed migrates once and keeps the legacy bytes (1.8s)
+  ok  4 [chromium] › tests\e2e\storage.spec.ts:31:1 › fallen migrated city clears every table and legacy and cannot resurrect after reload (969ms)
+  ok  5 [chromium] › tests\e2e\storage.spec.ts:36:1 › an injected write abort keeps the last save and exact failure message (1.6s)
+  ok  6 [chromium] › tests\e2e\storage.spec.ts:39:1 › two tabs saving A B A leave exactly the last A session (2.1s)
+  ok  7 [chromium] › tests\e2e\storage.spec.ts:42:1 › blocked IndexedDB stays playable warns once and exports (1.4s)
+  ok  8 [chromium] › tests\e2e\storage.spec.ts:45:1 › title menu waits for the initial async storage read (508ms)
+  ok  9 [chromium] › tests\e2e\storage.spec.ts:50:1 › three started saved and fallen games retain only one marker without record growth (4.8s)
+  ok 10 [chromium] › tests\e2e\storage.spec.ts:59:1 › fix1 F2: pending Continue cannot overwrite a newer Planning command (2.5s)
+  ok 11 [chromium] › tests\e2e\storage.spec.ts:65:1 › fix1 F2: pending Main menu cannot exit after a newer Planning command (2.6s)
+  ok 12 [chromium] › tests\e2e\storage.spec.ts:73:1 › fix1 F2: a newer rejected Import keeps its feedback over pending Continue (2.5s)
+  ok 13 [chromium] › tests\e2e\storage.spec.ts:81:1 › fix1 F2: the latest Continue supersedes an earlier held result (2.5s)
+  ok 14 [chromium] › tests\e2e\storage.spec.ts:89:1 › fix1 F3: temporarily blocked localStorage retries legacy migration without a marker (2.5s)
+  ok 15 [chromium] › tests\e2e\storage.spec.ts:105:1 › fix2 F1: recovered legacy A cannot replace B saved while migration was blocked (3.4s)
+  ok 16 [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale success Save feedback cannot replace a rejected Import (2.0s)
+  ok 17 [chromium] › tests\e2e\storage.spec.ts:121:53 › fix2 F3: stale failure Save feedback cannot replace a rejected Import (1.4s)
+  ok 18 [chromium] › tests\e2e\storage.spec.ts:131:1 › fix2 F3: Save supersedes a pending Continue without changing the live session (1.7s)
+  ok 19 [chromium] › tests\e2e\storage.spec.ts:138:1 › fix2 F3: Save supersedes a pending Main menu and keeps the session open (1.3s)
+  ok 20 [chromium] › tests\e2e\storage.spec.ts:144:1 › fix2 F3: a Planning command supersedes pending Save feedback (2.2s)
+  ok 21 [chromium] › tests\e2e\storage.spec.ts:150:1 › fix2 F3: a delayed autosave failure cannot replace a later week status (2.3s)
+  ok 22 [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after existing B (3.9s)
+  ok 23 [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after empty (3.5s)
+  ok 24 [chromium] › tests\e2e\storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after marker winner (3.1s)
+
+  24 passed (1.2m)
+
+STDERR:
+[WebServer] (node:22684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:18144) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:22124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-13T01:57:27.289Z
+
+Phase completed: green-c12-storage
+UTC end: 2026-12-13T01:57:27.295Z

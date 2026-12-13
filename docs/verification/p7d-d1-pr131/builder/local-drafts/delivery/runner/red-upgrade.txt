@@ -1,0 +1,156 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-upgrade
+UTC start: 2026-12-12T13:44:54.269Z
+
+UTC start: 2026-12-12T13:44:54.274Z
+Command: npx vitest run packages/persistence/src/__tests__/upgrade-v16.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts (7 tests | 7 failed) 60ms
+   × upgrades a v16 life save with only the approved v17 paths 13ms
+   × upgrades v16 City World and NPC World without crossing formats 2ms
+   × carries v14 and v15 owned NPCs through the complete v17 chain 30ms
+   × accepts supported portable v16 and keeps v13 refused 11ms
+   × round trips current bond records and preserves historical rows 1ms
+   × rejects forged or malformed historical shapes atomically 1ms
+   × dates every migrated secret from the saved week rather than the live log 1ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  20:44:57
+   Duration  1.78s (transform 990ms, setup 0ms, import 1.25s, tests 60ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades a v16 life save with only the approved v17 paths
+AssertionError: Missing persistence export upgradeV16Session: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v16.test.ts:13:62
+     11| function required<T>(name: string): T {
+     12|   const value: unknown = Reflect.get(persistence, name);
+     13|   expect(typeof value, `Missing persistence export ${name}`).toBe('fun…
+       |                                                              ^
+     14|   return value as T;
+     15| }
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades v16 City World and NPC World without crossing formats
+AssertionError: Missing persistence export upgradeV16City: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v16.test.ts:13:62
+     11| function required<T>(name: string): T {
+     12|   const value: unknown = Reflect.get(persistence, name);
+     13|   expect(typeof value, `Missing persistence export ${name}`).toBe('fun…
+       |                                                              ^
+     14|   return value as T;
+     15| }
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:86:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > carries v14 and v15 owned NPCs through the complete v17 chain
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:99:43
+     97|     const old = source(version), before = JSON.stringify(old);
+     98|     const next = (version === 14 ? persistence.upgradeV14Session : per…
+     99|     expect(next?.city.society!.rulesetId).toBe('tile-society-17');
+       |                                           ^
+    100|     expect(next).not.toBeNull(); if (!next) throw Error('Supported occ…
+    101|     const intermediate = structuredClone(old);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > accepts supported portable v16 and keeps v13 refused
+AssertionError: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:118:49
+    116|   const old = source(), before = envelope(old, 16), decoded = persiste…
+    117|   expect(decoded.success).toBe(true); if (!decoded.success) throw Erro…
+    118|   expect(decoded.state.city.society!.rulesetId).toBe('tile-society-17'…
+       |                                                 ^
+    119|   expect(decoded).toStrictEqual({ success: true, state: expected(old) …
+    120|   const world = persistence.deserializeWorldSessionSave(JSON.stringify…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+AssertionError: Missing persistence export upgradeV16Session: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v16.test.ts:13:62
+     11| function required<T>(name: string): T {
+     12|   const value: unknown = Reflect.get(persistence, name);
+     13|   expect(typeof value, `Missing persistence export ${name}`).toBe('fun…
+       |                                                              ^
+     14|   return value as T;
+     15| }
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:132:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > rejects forged or malformed historical shapes atomically
+AssertionError: Missing persistence export upgradeV16Session: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v16.test.ts:13:62
+     11| function required<T>(name: string): T {
+     12|   const value: unknown = Reflect.get(persistence, name);
+     13|   expect(typeof value, `Missing persistence export ${name}`).toBe('fun…
+       |                                                              ^
+     14|   return value as T;
+     15| }
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:161:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > dates every migrated secret from the saved week rather than the live log
+AssertionError: Missing persistence export upgradeV16Session: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v16.test.ts:13:62
+     11| function required<T>(name: string): T {
+     12|   const value: unknown = Reflect.get(persistence, name);
+     13|   expect(typeof value, `Missing persistence export ${name}`).toBe('fun…
+       |                                                              ^
+     14|   return value as T;
+     15| }
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:183:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:44:59.352Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-upgrade
+UTC end: 2026-12-12T13:44:59.354Z

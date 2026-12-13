@@ -1,0 +1,74 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-world-session-e2e
+UTC start: 2026-12-12T14:13:34.682Z
+
+UTC start: 2026-12-12T14:13:34.687Z
+Command: npx playwright test tests/e2e/world-session.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 10 tests using 1 worker
+
+
+[1/10] [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data
+  1) [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tile-society-17"
+    Received: "tile-society-16"
+
+      21 | async function fresh(page:Page){await page.goto('/?mode=world');await page.getByRole('button',{name:'New Game',exact:true}).click();await page.getByLabel('Name',{exact:true}).fill('Synthetic Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await page.getByRole('button',{name:'Create character',exact:true}).click();}
+      22 | test('U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data',async({page})=>{
+    > 23 |  await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{const draw=Number(sessionStorage.getItem('test-world-seed-draw')??'0');sessionStorage.setItem('test-world-seed-draw',String(draw+1));array[0]=draw===0?0:4294967295;return array;}});});await fresh(page);const region=page.getByRole('region',{name:'Outside world',exact:true});const disclosure=region.locator('summary');await disclosure.click();const summary=await region.innerText(),a=await exportLife(page);expect(summary).toContain('90');expect(summary).toContain('80');expect(summary).toContain('Exploration is not available yet.');expect(a.city.society!.rulesetId).toBe('tile-society-17');expect(a.city.goodsStock!.amountMilli).toBe(30000);expect(a.outside.tiles.filter(t=>t.owner!==null)).toHaveLength(10);await go(page,'city');const metadata=await region.evaluate(root=>[root,...root.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='title').map(a=>a.value)));expect(metadata.join(' ')).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);expect(metadata).not.toContain(String(a.outside.seed));expect(summary).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);await page.reload();await fresh(page);await page.getByRole('region',{name:'Outside world',exact:true}).locator('summary').click();expect(await region.innerText()).toBe(summary);const b=await exportLife(page);expect(b.outside.seed).not.toBe(a.outside.seed);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   ^
+      24 | });
+      25 | test('U2: End Week while import is pending rejects both halves and preserves all three slots',async({page})=>{
+      26 |  const s=await boot(page);await seedOld(page);await save(page);const data=JSON.parse(await encoded(page));data.state.outside.tiles[10].owner='player';data.state.outside.tiles[10].knownBy=['player'];await delayReads(page);await put(page,JSON.stringify(data));await pending(page,1);await page.getByTestId('life-end-week').click();const before=await observed(page),bytes=await slots(page);await release(page,0);await expect(page.getByRole('alert')).toBeVisible();expect(await observed(page)).toEqual(before);expect(await slots(page)).toEqual(bytes);await go(page,'reports');await page.getByRole('button',{name:'Plan next week',exact:true}).click();const resolved=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:1});if(!resolved.success)throw Error();const next=executeCharacterLifeCommand(resolved.next,{type:'NEXT_WEEK',expectedRevision:resolved.next.city.revision});if(!next.success)throw Error();expect(await exportLife(page)).toEqual(next.next);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\world-session.spec.ts:23:675
+
+    Error Context: test-results\world-session-U7-fresh-see-07007-reveal-no-hidden-world-data-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\world-session-U7-fresh-see-07007-reveal-no-hidden-world-data-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\world-session-U7-fresh-see-07007-reveal-no-hidden-world-data-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[2/10] [chromium] › tests\e2e\world-session.spec.ts:25:1 › U2: End Week while import is pending rejects both halves and preserves all three slots
+[3/10] [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending success and its feedback
+[4/10] [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending invalid JSON and its feedback
+[5/10] [chromium] › tests\e2e\world-session.spec.ts:28:63 › U3: successful Continue invalidates pending read rejection and its feedback
+[6/10] [chromium] › tests\e2e\world-session.spec.ts:31:1 › U3: failed Continue leaves a pending valid import eligible
+[7/10] [chromium] › tests\e2e\world-session.spec.ts:34:1 › U4: only newest reversed import publishes city and outside; older failures cannot replace feedback
+[8/10] [chromium] › tests\e2e\world-session.spec.ts:37:1 › U5/U6b: wrong-slot bytes never overwrite or fall back at any old bookmark
+[9/10] [chromium] › tests\e2e\world-session.spec.ts:40:1 › U8: Report locks all four checkpoint controls
+[10/10] [chromium] › tests\e2e\world-session.spec.ts:43:1 › U9: local and portable saves restore the whole populated session and uninterrupted next week
+  1 failed
+    [chromium] › tests\e2e\world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data 
+  9 passed (1.4m)
+
+STDERR:
+[WebServer] (node:13140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28088) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:22640) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-12T14:15:02.341Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-world-session-e2e
+UTC end: 2026-12-12T14:15:02.348Z

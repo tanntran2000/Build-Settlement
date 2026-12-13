@@ -1,0 +1,40 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-c5-diff
+UTC start: 2026-12-12T15:33:46.537Z
+
+UTC start: 2026-12-12T15:33:46.540Z
+Command: git diff -- packages/simulation/src/__tests__/character-life-command.test.ts
+STDOUT:
+diff --git a/packages/simulation/src/__tests__/character-life-command.test.ts b/packages/simulation/src/__tests__/character-life-command.test.ts
+index 6a02f05a..d6e958ad 100644
+--- a/packages/simulation/src/__tests__/character-life-command.test.ts
++++ b/packages/simulation/src/__tests__/character-life-command.test.ts
+@@ -25,7 +25,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
+     expect(gold.gold).toBeGreaterThanOrEqual(wagesPaidMilli);
+     gold.gold -= wagesPaidMilli;
+   }
+-  const world = { city, outside: s.outside, npcs: s.npcs };
++  const world = { city, outside: s.outside, npcs: s.npcs, bonds: s.bonds };
+   const r: delegates.WorldNpcCityResult = raw.type === 'ASSIGN_NPC' || raw.type === 'UNASSIGN_NPC'
+     ? delegates.executeWorldNpcCommand(world, raw) : delegates.executeWorldNpcCityCommand(world, raw);
+   if (!r.success) return r;
+@@ -122,7 +122,7 @@ it('full-session parity through two week cycles', () => {
+       ...(action.type === 'END_WEEK' ? { expectedWeek: s.city.world.week } : {}) });
+     const expected = success(legacy(old, raw)), r = success(executeCharacterLifeCommand(s, raw));
+     expect(r).toEqual(expected);
+-    expect(Object.keys(r.next).sort()).toEqual(['city', 'npcs', 'outside', 'player', 'profiles']);
++    expect(Object.keys(r.next).sort()).toEqual(['bonds', 'city', 'npcs', 'outside', 'player', 'profiles']);
+     expect(r.next.city.revision).toBe(s.city.revision + 1);
+     expect(s).toEqual(before); expect(old).toEqual(oldBefore);
+     if (action.type === 'SET_ENABLED') {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-12T15:33:46.624Z
+
+Phase completed: green-c5-diff
+UTC end: 2026-12-12T15:33:46.630Z

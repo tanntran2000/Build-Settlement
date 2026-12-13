@@ -1,0 +1,12 @@
+test(e2e): count the bonds record in the storage recovery check
+
+Count the approved world:bonds record in the storage recovery oracle. Change
+only expect(before).toHaveLength(7) to expect(before).toHaveLength(8), preserving
+every other byte, assertion, line ending and the no-BOM state.
+
+Owner: "Sửa 7→8, chạy lại (Recommended)"
+
+Validation: git diff --check origin/main exits 0 without diagnostics;
+storage.spec.ts passes 24/24. Fresh exact-head gates and full smoke follow.
+
+Builder: gpt-6.1-sol, xhigh

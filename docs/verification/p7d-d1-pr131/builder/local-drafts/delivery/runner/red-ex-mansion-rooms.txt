@@ -1,0 +1,173 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-mansion-rooms
+UTC start: 2026-12-12T14:06:01.780Z
+
+UTC start: 2026-12-12T14:06:01.783Z
+Command: npx playwright test tests/e2e/mansion-rooms.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 16 tests using 1 worker
+
+
+[1/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280
+[2/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600
+[3/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room
+  1) [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tile-society-17"
+    Received: "tile-society-16"
+
+      72 |   await expect(page.locator('#life-nav-report')).toHaveAttribute('aria-current', 'page');
+      73 |   await expect(page.locator('#life-reports-heading')).toBeFocused();
+    > 74 |   expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-17');
+         |                                                            ^
+      75 | });
+      76 |
+      77 | test('keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged', async ({ page }) => {
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:74:60
+
+    Error Context: test-results\mansion-rooms-imports-a-re-7fd6a-Report-from-the-Throne-Room-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-imports-a-re-7fd6a-Report-from-the-Throne-Room-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-imports-a-re-7fd6a-Report-from-the-Throne-Room-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[4/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged
+[5/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only
+[6/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker
+  2) [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tile-society-17"
+    Received: "tile-society-16"
+
+      168 |   expect(await readStoredRecords(page)).toEqual(before);
+      169 |   const loaded = await exportLife(page);
+    > 170 |   expect(loaded.city.society?.rulesetId).toBe('tile-society-17');
+          |                                          ^
+      171 |   expect(loaded.player.needs.graceEndsWeek).toBe(state.city.world.week + 8);
+      172 |   expect(loaded.npcs).toEqual(state.npcs);
+      173 |   expect(loaded.city.society?.items.workshops?.['spec-2']).toEqual(workshop);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:170:42
+
+    Error Context: test-results\mansion-rooms-continues-a--da74f-n-existing-migration-marker-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-continues-a--da74f-n-existing-migration-marker-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-continues-a--da74f-n-existing-migration-marker-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[7/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot
+  3) [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tile-society-17"
+    Received: "tile-society-16"
+
+      190 |   expect(loaded.outside.seed).toBe(saved.outside.seed);
+      191 |   expect(loaded.city.world.week).toBe(saved.city.world.week);
+    > 192 |   expect(loaded.city.society?.rulesetId).toBe('tile-society-17');
+          |                                          ^
+      193 |   expect(loaded.player.needs.graceEndsWeek).toBe(saved.city.world.week + 8);
+      194 |   expect(await activity()).toEqual({ readwrite: 0, writes: [] });
+      195 |   expect(await readStoredRecords(page)).toEqual(before);
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:192:42
+
+    Error Context: test-results\mansion-rooms-successfully-dbd0d-hout-writing-the-local-slot-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-successfully-dbd0d-hout-writing-the-local-slot-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-successfully-dbd0d-hout-writing-the-local-slot-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[8/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is empty
+[9/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v13
+[10/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v15
+[11/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit
+[12/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads
+  4) [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tile-society-17"
+    Received: "tile-society-16"
+
+      346 |
+      347 |     if (incoming === 'intact v14') {
+    > 348 |       expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-17');
+          |                                                                            ^
+      349 |     } else {
+      350 |       expect(result).toEqual({
+      351 |         success: false,
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\mansion-rooms.spec.ts:348:76
+
+    Error Context: test-results\mansion-rooms-R3-01-preser-d2fb0-ted-between-IndexedDB-reads-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\mansion-rooms-R3-01-preser-d2fb0-ted-between-IndexedDB-reads-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\mansion-rooms-R3-01-preser-d2fb0-ted-between-IndexedDB-reads-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+
+[13/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads
+[14/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads
+[15/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves v16 missing city inserted between IndexedDB reads
+[16/16] [chromium] › tests\e2e\mansion-rooms.spec.ts:363:1 › R3-02 shows a damaged current slot as damaged on the title
+  4 failed
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot 
+    [chromium] › tests\e2e\mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads 
+  12 passed (1.1m)
+
+STDERR:
+[WebServer] (node:3464) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:1384) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:28628) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:1648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17588) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-12T14:07:16.441Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-mansion-rooms
+UTC end: 2026-12-12T14:07:16.443Z

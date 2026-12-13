@@ -1,0 +1,84 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-typecheck
+UTC start: 2026-12-12T23:46:17.588Z
+
+UTC start: 2026-12-12T23:46:17.593Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+Getting Svelte diagnostics...
+
+c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui\src\__tests__\world-npc-session.test.ts:28:77
+Error: Argument of type '{ city: TileTrialState; outside: OutsideWorldState; npcs: WorldNpc[]; }' is not assignable to parameter of type 'NpcWorldSessionState'.
+  Property 'bonds' is missing in type '{ city: TileTrialState; outside: OutsideWorldState; npcs: WorldNpc[]; }' but required in type 'NpcWorldSessionState'. 
+  const live = session(), loaded = session(7); live.city.revision = 5; loaded.city.revision = 2; loaded.npcs[1].postTileId = 'field-1';
+  const before = structuredClone(live), result = prepareNpcWorldSessionLoad(live, loaded, 5);
+  expect(result.success).toBe(true); if (!result.success) return;
+
+c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui\src\__tests__\world-npc-session.test.ts:42:45
+Error: Argument of type '{ city: TileTrialState; outside: OutsideWorldState; npcs: WorldNpc[]; }' is not assignable to parameter of type 'NpcWorldSessionState'.
+  Property 'bonds' is missing in type '{ city: TileTrialState; outside: OutsideWorldState; npcs: WorldNpc[]; }' but required in type 'NpcWorldSessionState'. 
+    : kind === 'original get' ? new Proxy(loaded, { get() { throw Error('must not run'); } }) : loaded;
+  const result = prepareNpcWorldSessionLoad(live, input, expected);
+  expect(result.success).toBe(kind === 'original get');
+
+====================================
+svelte-check found 2 errors and 0 warnings in 1 file
+
+STDERR:
+npm error Lifecycle script `check` failed with error:
+npm error code 1
+npm error path C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+npm error workspace @haven/ui@0.1.0
+npm error location C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c svelte-check --tsconfig ./tsconfig.json
+
+Exit code: 1
+UTC end: 2026-12-12T23:47:06.284Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-12T23:47:06.288Z

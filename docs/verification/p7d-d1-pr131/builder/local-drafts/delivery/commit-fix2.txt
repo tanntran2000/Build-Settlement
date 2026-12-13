@@ -1,0 +1,18 @@
+fix(persistence): keep bonds row checks inside the row boundary; Astra r2
+
+Keep original bonds retrieval, shape validation, saved-week checking and
+cloning inside the world:bonds error boundary. Reuse the same shape and
+week contract to validate the detached copy before publishing it.
+
+Extend U005 with a proxy whose element read throws and a Date-backed bond
+whose fields are lost during cloning. Pin the exact row error class, ref
+and message, and preserve original rows, descriptors and stored rows.
+
+Owner, Correction 16: "Sửa 2 P2 rồi review vòng 3 (Recommended)"
+
+Validation: expected RED reproduced both paths; upgrade-v16 tests 7/7;
+persistence and full workspace typechecks pass; unit 3,929/3,929 in 193 files.
+Only the two permitted persistence files changed; original CR/BOM retained.
+Fresh exact-head gates and full smoke follow.
+
+Builder: gpt-6.1-sol, xhigh

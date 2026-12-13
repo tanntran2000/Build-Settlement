@@ -1,0 +1,122 @@
+HEAD: 92b91f9ed01d91c5f57fbc91aebcbb37259e459f
+Tree: 8511d496aac89d06a44725b546b3615f405635af
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: fix1-diff
+UTC start: 2026-12-13T03:43:41.615Z
+
+UTC start: 2026-12-13T03:43:41.618Z
+Command: git diff -- packages/persistence/src/session-records.ts packages/persistence/src/__tests__/upgrade-v16.test.ts packages/ui/src/__tests__/v16-load.test.ts packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts
+STDOUT:
+diff --git a/packages/persistence/src/__tests__/upgrade-v16.test.ts b/packages/persistence/src/__tests__/upgrade-v16.test.ts
+index 0655fe96..695d2546 100644
+--- a/packages/persistence/src/__tests__/upgrade-v16.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v16.test.ts
+@@ -149,12 +149,39 @@ it('round trips current bond records and preserves historical rows', async () =>
+     expect((error as persistence.StoreRecordError).ref).toBe('world:bonds');
+     expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
+   }
++  const malformed = [
++    [() => undefined],
++    [Object.defineProperty({ ...bonds[0] }, 'extra', { value: 1 })],
++    [{ ...bonds[0], since: next.city.world.week + 1 }],
++  ];
++  for (const value of malformed) {
++    const bad = structuredClone(rows), index = bad.findIndex(row => row.table === 'world' && row.id === 'bonds');
++    bad[index].value = value;
++    const before = JSON.stringify(bad), descriptors = Object.getOwnPropertyDescriptors(value[0]); let error: unknown;
++    try { persistence.recordsToSession(bad); } catch (caught) { error = caught; }
++    expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
++    expect.soft((error as persistence.StoreRecordError | undefined)?.ref).toBe('world:bonds');
++    expect.soft((error as Error | undefined)?.message).toBe('Invalid store record: world:bonds');
++    expect(bad[index].value).toBe(value);
++    expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(descriptors);
++    expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
++  }
+   for (const version of [14, 15, 16]) {
+     const old = source(version), historical = persistence.sessionToRecords('old', old), before = JSON.stringify(historical);
+     const decoded = persistence.deserializeCharacterLifeSave(envelope(old, version));
+     expect(decoded.success).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
+     expect(persistence.recordsToSession(historical)).toStrictEqual(decoded.state);
+     expect(JSON.stringify(historical)).toBe(before);
++    const mixed = [...historical, { slotId: 'old', id: 'bonds', table: 'world' as const, schemaVersion: 1 as const, value: structuredClone(bonds) }];
++    await store.replaceSlot('old', mixed);
++    const mixedBefore = JSON.stringify(mixed), mixedStored = JSON.stringify(await store.read('old')); let error: unknown;
++    try { persistence.recordsToSession(mixed); } catch (caught) { error = caught; }
++    expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
++    expect.soft((error as persistence.StoreRecordError | undefined)?.ref).toBe('world:bonds');
++    expect.soft((error as Error | undefined)?.message).toBe('Invalid store record: world:bonds');
++    expect(JSON.stringify(mixed)).toBe(mixedBefore);
++    expect(JSON.stringify(await store.read('old'))).toBe(mixedStored);
++    expect(JSON.stringify(historical)).toBe(before);
+   }
+ });
+ it('rejects forged or malformed historical shapes atomically', () => { // U006
+diff --git a/packages/persistence/src/session-records.ts b/packages/persistence/src/session-records.ts
+index 00c6839f..5fbdff82 100644
+--- a/packages/persistence/src/session-records.ts
++++ b/packages/persistence/src/session-records.ts
+@@ -111,6 +111,8 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+   const meta = get('meta','session');
+   if (!hasWeeklyKeys(meta, ['saveFormat','rulesetId','revision','phase']) || meta.saveFormat !== CHARACTER_LIFE_SAVE_FORMAT ||
+       typeof meta.rulesetId !== 'string' || !count(meta.revision) || !['planning','report'].includes(meta.phase as string)) throw new StoreRecordError('meta:session');
++  if ((meta.rulesetId === V14_RULESET || meta.rulesetId === V15_RULESET || meta.rulesetId === V16_RULESET) && seen.has('world:bonds'))
++    throw new StoreRecordError('world:bonds');
+   const city = structuredClone(get('city','city'));
+   const storedSociety=Object.getOwnPropertyDescriptor(city,'society')?.value;
+   const storedRuleset=storedSociety&&typeof storedSociety==='object'?Object.getOwnPropertyDescriptor(storedSociety,'rulesetId')?.value:undefined;
+@@ -207,9 +209,12 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+     }
+   }
+   const state = { city,outside,npcs: npcs.sort((a,b) => a.order-b.order).map(v => v.npc),
+-    ...(current ? { bonds: structuredClone(get('world','bonds')) } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+-  if (current && (!isNpcBondList(state.bonds, state.npcs) || !state.bonds.every(bond => bond.since <= city.world.week)))
+-    throw new StoreRecordError('world:bonds');
++    ...(current ? { bonds: get('world','bonds') } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
++  if (current) {
++    if (!isNpcBondList(state.bonds, state.npcs) || !state.bonds.every(bond => bond.since <= city.world.week))
++      throw new StoreRecordError('world:bonds');
++    try { state.bonds = structuredClone(state.bonds); } catch { throw new StoreRecordError('world:bonds'); }
++  }
+   if (v14 || v15 || v16) {
+     const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : upgradeV16Session(state, city.world.week);
+     if (!upgraded) throw new StoreRecordError('city:city');
+diff --git a/packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts b/packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts
+index 5cef3732..e29a1aad 100644
+--- a/packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts
++++ b/packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts
+@@ -99,5 +99,6 @@ lines.push('Nine current life fixtures and three golden scenarios contain no NPC
+ lines.push('Plain new-game fixture changes only the two ruleset ids. All summaries and every other session byte are unchanged.');
+ const proof = lines.join('\n') + '\n';
+ writeFileSync(proofPath, proof, 'utf8');
+-writeFileSync('C:/Users/Admin/.t3/local-drafts/p7d-prD1/delivery/golden-path-diff.txt', proof, 'utf8');
++const destination = process.argv.find(argument => argument.startsWith('--destination='))?.slice('--destination='.length);
++if (destination) writeFileSync(destination, proof, 'utf8');
+ process.stdout.write(proof);
+diff --git a/packages/ui/src/__tests__/v16-load.test.ts b/packages/ui/src/__tests__/v16-load.test.ts
+index 044c2b47..60bd44aa 100644
+--- a/packages/ui/src/__tests__/v16-load.test.ts
++++ b/packages/ui/src/__tests__/v16-load.test.ts
+@@ -94,7 +94,10 @@ it('reads supported historical local rows and backups without rewriting them', a
+   }
+ });
+ it('rejects damaged v17 loads and preserves the previous checkpoint', async () => { // L004
+-  const current = live(), loaded = expected(source(16), 16);
++  const current = live(), loaded: core.CharacterLifeSessionState = expected(source(16), 16);
++  const ids = loaded.npcs.map(npc => npc.character.id).sort();
++  loaded.bonds = [{ a: ids[0], b: ids[1], closeness: 37, rivalry: 12, lovers: false, since: 6 }];
++  loaded.player.road = { light: 1, dark: 0, trait: { road: 'light', tier: 1 } };
+   const positive = prepareCharacterLifeLoad(current, loaded, current.city.revision);
+   expect(positive.success, 'Valid v17 load prepares before negative mutations').toBe(true);
+   const wanted = structuredClone(loaded); wanted.city.revision = Math.max(current.city.revision, loaded.city.revision) + 1;
+
+STDERR:
+warning: in the working copy of 'packages/persistence/src/__tests__/upgrade-v16.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/ui/src/__tests__/v16-load.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-13T03:43:41.727Z
+
+Phase completed: fix1-diff
+UTC end: 2026-12-13T03:43:41.728Z

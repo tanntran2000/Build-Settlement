@@ -1,0 +1,50 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-e2e-society
+UTC start: 2026-12-12T23:42:22.459Z
+
+UTC start: 2026-12-12T23:42:22.465Z
+Command: npx playwright test tests/e2e/society.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 19 tests using 1 worker
+
+
+[1/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /
+[2/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=weekly
+[3/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=tiles
+[4/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=population
+[5/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world
+[6/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-npc
+[7/19] [chromium] › tests\e2e\society.spec.ts:15:2 › one society New Game at /?mode=world-life
+[8/19] [chromium] › tests\e2e\society.spec.ts:22:1 › tier lists and locked plots enforce the engine rules
+[9/19] [chromium] › tests\e2e\society.spec.ts:29:1 › Builders Yard opens Ring 2 and its plots
+[10/19] [chromium] › tests\e2e\society.spec.ts:32:1 › Academy trains exactly two residents each of two weeks
+[11/19] [chromium] › tests\e2e\society.spec.ts:36:1 › hungry Bound report matches the seeded executor result
+[12/19] [chromium] › tests\e2e\society.spec.ts:39:1 › one slot round-trips and rejects older or other-mode imports atomically
+[13/19] [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 320px
+[14/19] [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 375px
+[15/19] [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1280px
+[16/19] [chromium] › tests\e2e\society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1600px
+[17/19] [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1280px
+[18/19] [chromium] › tests\e2e\society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1600px
+[19/19] [chromium] › tests\e2e\society.spec.ts:81:1 › NPC choices include the inside Market and a built Town Hall
+  19 passed (53.0s)
+
+STDERR:
+[WebServer] (node:10704) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:9032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:21140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T23:43:18.650Z
+
+Phase completed: green-e2e-society
+UTC end: 2026-12-12T23:43:18.651Z

@@ -1,0 +1,19 @@
+feat(core): npc bonds data and validator
+
+Add the approved TRIAL catalog, closed data validation with exact file/path
+diagnostics, immutable NPC_BONDS export, and the catalog/state type contract.
+The accepted RED test files and expectation edits are included because the
+mandatory shared commit runner stages every changed allowlisted path.
+D1.2 production state and migration changes follow in the next commit.
+
+Owner: "Duyệt plan, giao D1"
+Owner: "Duyệt cả 5 theo A (Recommended)"
+Owner: "Use run: for passing checks (Recommended)"
+Owner: "Defer those fixture/hash edits to GREEN (Recommended)"
+Owner: "Approve the 49→101 pin correction (Recommended)"
+Owner: "Preserve the historical input shape (Recommended)"
+
+Validation: npc-bonds-data.test.ts, 15 passed; includes the exact diagnostic
+and catalog-value mutation probes. Product rules remain at ruleset 16 here.
+
+Builder: gpt-6.1-sol, xhigh

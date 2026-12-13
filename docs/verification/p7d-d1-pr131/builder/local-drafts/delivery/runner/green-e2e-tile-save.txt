@@ -1,0 +1,37 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-e2e-tile-save
+UTC start: 2026-12-12T23:43:24.418Z
+
+UTC start: 2026-12-12T23:43:24.423Z
+Command: npx playwright test tests/e2e/tile-save.spec.ts --reporter=line
+STDOUT:
+
+
+
+Running 6 tests using 1 worker
+
+
+[1/6] [chromium] › tests\e2e\tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics
+[2/6] [chromium] › tests\e2e\tile-save.spec.ts:16:1 › invalid, incompatible, report and oversized files preserve the plan
+[3/6] [chromium] › tests\e2e\tile-save.spec.ts:20:1 › a delayed import cannot overwrite gameplay that advanced while reading
+[4/6] [chromium] › tests\e2e\tile-save.spec.ts:23:1 › the latest selected import wins even when an older read completes last
+[5/6] [chromium] › tests\e2e\tile-save.spec.ts:27:1 › a file read failure is recoverable and never changes the game
+[6/6] [chromium] › tests\e2e\tile-save.spec.ts:30:1 › the previous report is UI-only and survives cancel or invalid import until a valid load clears it
+  6 passed (59.8s)
+
+STDERR:
+[WebServer] (node:21204) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:12860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:26388) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 0
+UTC end: 2026-12-12T23:44:28.147Z
+
+Phase completed: green-e2e-tile-save
+UTC end: 2026-12-12T23:44:28.153Z

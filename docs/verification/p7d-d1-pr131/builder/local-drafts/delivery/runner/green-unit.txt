@@ -1,0 +1,73 @@
+HEAD: 428159d84a799cae35279477a6c95c8773ecf552
+Tree: bd1751661cc0ae8a87348af570ae9f96cedb9815
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: green-unit
+UTC start: 2026-12-12T23:52:41.357Z
+
+UTC start: 2026-12-12T23:52:41.359Z
+Command: npm test
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests | 1 failed) 10338ms
+   × renewing a servant resets exactly the forced term counter 240ms
+
+ Test Files  1 failed | 192 passed (193)
+      Tests  1 failed | 3928 passed (3929)
+   Start at  06:52:43
+   Duration  132.35s (transform 26.93s, setup 0ms, import 144.29s, tests 459.92s, environment 118ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > renewing a servant resets exactly the forced term counter
+AssertionError: expected { weeksNeglected: +0, …(5) } to strictly equal { lastActionWeek: {}, …(4) }
+
+- Expected
++ Received
+
+  {
+    "consentLocked": false,
+    "forcedThisTerm": 0,
+    "lastActionWeek": {},
++   "lastRefusedWeek": null,
+    "orderedRest": false,
+    "weeksNeglected": 0,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:83:48
+     81|   const market=ok(town(42),'BUILD',{tileId:'service-1',typeId:'guild'}…
+     82|   const recruited=ok(imported(market),'BUY_NPC',{source:'guild',slot:0…
+     83|   expect(npc(imported(recruited)).interaction).toStrictEqual({lastActi…
+       |                                                ^
+     84| });
+     85| it('forced renewal threshold is one versus two at term end',()=>{ // W…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T23:54:55.639Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm test
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-12T23:54:55.643Z

@@ -1,0 +1,58 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-society-p7b
+UTC start: 2026-12-12T13:49:23.430Z
+
+UTC start: 2026-12-12T13:49:23.435Z
+Command: npx vitest run packages/core/src/trial/__tests__/society-p7b.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/trial/__tests__/society-p7b.test.ts (14 tests | 2 failed) 94ms
+   × uses the v16 ruleset and refuses the v10 checkpoint unchanged 38ms
+   × uses the v16 ruleset and refuses the v11 checkpoint unchanged 19ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  20:49:30
+   Duration  2.12s (transform 1.19s, setup 0ms, import 1.52s, tests 94ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/trial/__tests__/society-p7b.test.ts > uses the v16 ruleset and refuses the v10 checkpoint unchanged
+ FAIL  packages/core/src/trial/__tests__/society-p7b.test.ts > uses the v16 ruleset and refuses the v11 checkpoint unchanged
+AssertionError: expected [ Array(2) ] to strictly equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+-   "tile-society-17",
+-   "tile-society-17",
++   "tile-society-16",
++   "tile-society-16",
+  ]
+
+ ❯ packages/core/src/trial/__tests__/society-p7b.test.ts:92:75
+     90|   if (!encoded.success) throw Error(encoded.error.message);
+     91|   const envelope = JSON.parse(encoded.text);
+     92|   expect([envelope.cityRulesetId, envelope.state.city.society.rulesetI…
+       |                                                                           ^
+     93|   const source = readFileSync(oldSave(version), 'utf8');
+     94|   expect(deserializeCharacterLifeSave(source)).toStrictEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:49:32.421Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-society-p7b
+UTC end: 2026-12-12T13:49:32.423Z

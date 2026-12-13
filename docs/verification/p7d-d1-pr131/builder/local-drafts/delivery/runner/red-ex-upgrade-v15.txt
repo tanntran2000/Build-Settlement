@@ -1,0 +1,103 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-upgrade-v15
+UTC start: 2026-12-12T13:51:56.614Z
+
+UTC start: 2026-12-12T13:51:56.619Z
+Command: npx vitest run packages/persistence/src/__tests__/upgrade-v15.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts (4 tests | 2 failed) 156ms
+   × upgrades each v15 fixture to v17 with only version and appended interaction fields 54ms
+   × preserves a trained Player and reserves exactly one point when upgrading v15 82ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  20:52:02
+   Duration  3.49s (transform 2.05s, setup 0ms, import 2.60s, tests 156ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > upgrades each v15 fixture to v17 with only version and appended interaction fields
+AssertionError: life-5-weeks.json: expected 'tile-society-16' to be 'tile-society-17' // Object.is equality
+
+Expected: "tile-society-17"
+Received: "tile-society-16"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:57:57
+     55|     const decoded = persistence.deserializeCharacterLifeSave(bytes);
+     56|     expect(decoded.success, name).toBe(true); if (!decoded.success) th…
+     57|     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-soc…
+       |                                                         ^
+     58|     const expected = expectedV17(old.state);
+     59|     expect(decoded.state).toStrictEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > preserves a trained Player and reserves exactly one point when upgrading v15
+AssertionError: expected { …(5) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,6 @@
+  {
+-   "bonds": [],
+    "city": {
+      "goodsStock": {
+        "amountMilli": 22750,
+        "rulesetId": "tile-population-goods-01",
+      },
+@@ -425,11 +424,11 @@
+            "deep-mining": 0,
+            "watch-patrols": 0,
+          },
+          "topic": null,
+        },
+-       "rulesetId": "tile-society-17",
++       "rulesetId": "tile-society-16",
+        "satisfaction": {
+          "bound": 80,
+          "free": 90,
+          "luminaries": 90,
+          "makers": 90,
+@@ -1644,14 +1643,9 @@
+      "purse": {
+        "donatedThisWeekMilli": 0,
+        "levyPercent": 0,
+        "moneyMilli": 0,
+        "robbery": null,
+-     },
+-     "road": {
+-       "dark": 0,
+-       "light": 0,
+-       "trait": null,
+      },
+    },
+    "profiles": [],
+  }
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:86:18
+     84|   old.city.society!.mansion.nextRoomSeq = 4; old.player.needs.training…
+     85|   const before = JSON.stringify(old), actual = upgrade(old, 6);
+     86|   expect(actual).toStrictEqual(expectedV17(old));
+       |                  ^
+     87|   expect(Reflect.get(actual!.player, 'actions')).toStrictEqual({ week:…
+     88|   const left: unknown = Reflect.get(core, 'actionPointsLeft');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:52:06.607Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-upgrade-v15
+UTC end: 2026-12-12T13:52:06.610Z

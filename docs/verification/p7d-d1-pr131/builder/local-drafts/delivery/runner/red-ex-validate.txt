@@ -1,0 +1,406 @@
+HEAD: c0061fe55cccb49171a696103fa358d15d30fe69
+Tree: 5eff3390c73319153171d5cdcb286860e9c56944
+Base: c0061fe55cccb49171a696103fa358d15d30fe69
+Branch: feat/p7d-d1-bonds-state
+Phase: red-ex-validate
+UTC start: 2026-12-12T13:47:56.502Z
+
+UTC start: 2026-12-12T13:47:56.505Z
+Command: npx vitest run packages/core/src/character/__tests__/validate.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/character/__tests__/validate.test.ts (107 tests | 88 failed) 751ms
+     × accepts a valid profile for each generated NPC 26ms
+     × accepts a valid player 5ms
+     × rejects player occupation "governor" and age 17 2ms
+     × accepts a valid life session 4ms
+     × rejects session with profiles reordered, missing, extra, or extra top-level key 3ms
+     × rejects session with an NPC aged 17 3ms
+     × rejects an NPC with the player id and an invalid player or base 4ms
+     × live phases preserve strict saves 4ms
+       × rejects missing session key in both guards 3ms
+       × rejects extra session key in both guards 3ms
+       × rejects null city in both guards 3ms
+       × rejects invalid city phase in both guards 3ms
+       × rejects negative outside seed in both guards 5ms
+       × rejects unknown outside owner in both guards 3ms
+       × rejects unsupported generator in both guards 3ms
+       × rejects missing outside tiles in both guards 4ms
+       × rejects duplicate posts in both guards 4ms
+       × rejects locked post in both guards 4ms
+       × rejects invalid Player in both guards 4ms
+       × rejects NPC age 17 in both guards 4ms
+       × rejects NPC age 91 in both guards 4ms
+       × rejects Player id on NPC in both guards 4ms
+       × rejects mismatched profile in both guards 4ms
+       × rejects reordered profiles in both guards 3ms
+       × rejects missing profile in both guards 3ms
+       × rejects extra profile in both guards 3ms
+       × rejects sparse profiles in both guards 3ms
+       × rejects invalid profile axis in both guards 4ms
+       × rejects sparse city tiles in both guards 6ms
+       × rejects city accessor without invoking it 5ms
+       × rejects outside accessor without invoking it 4ms
+       × rejects npcs accessor without invoking it 4ms
+       × rejects bonds accessor without invoking it 4ms
+       × rejects player accessor without invoking it 3ms
+       × rejects profiles accessor without invoking it 3ms
+       × rejects city tiles accessor without invoking it 4ms
+       × rejects NPC array entry accessor without invoking it 3ms
+       × rejects profile array entry accessor without invoking it 3ms
+       × rejects outside tile entry accessor without invoking it 4ms
+       × rejects inherited fields, symbols, hidden keys and class instances on session 4ms
+       × rejects inherited fields, symbols, hidden keys and class instances on city 4ms
+       × rejects inherited fields, symbols, hidden keys and class instances on Player 4ms
+       × rejects inherited fields, symbols, hidden keys and class instances on NPC profile 4ms
+       × accepts null-prototype data and adult age endpoints 4ms
+       × live tile index accessors never run 4ms
+       × live map validates changed id while saves stay pinned 4ms
+       × live map validates changed terrain while saves stay pinned 4ms
+       × live map validates changed length while saves stay pinned 4ms
+       × rejects missing session key in both guards 4ms
+       × rejects extra session key in both guards 3ms
+       × rejects null city in both guards 3ms
+       × rejects invalid city phase in both guards 3ms
+       × rejects negative outside seed in both guards 4ms
+       × rejects unknown outside owner in both guards 4ms
+       × rejects unsupported generator in both guards 3ms
+       × rejects missing outside tiles in both guards 4ms
+       × rejects duplicate posts in both guards 4ms
+       × rejects locked post in both guards 6ms
+       × rejects invalid Player in both guards 5ms
+       × rejects NPC age 17 in both guards 3ms
+       × rejects NPC age 91 in both guards 4ms
+       × rejects Player id on NPC in both guards 3ms
+       × rejects mismatched profile in both guards 4ms
+       × rejects reordered profiles in both guards 4ms
+       × rejects missing profile in both guards 4ms
+       × rejects extra profile in both guards 4ms
+       × rejects sparse profiles in both guards 4ms
+       × rejects invalid profile axis in both guards 3ms
+       × rejects sparse city tiles in both guards 3ms
+       × rejects city accessor without invoking it 4ms
+       × rejects outside accessor without invoking it 3ms
+       × rejects npcs accessor without invoking it 3ms
+       × rejects bonds accessor without invoking it 4ms
+       × rejects player accessor without invoking it 4ms
+       × rejects profiles accessor without invoking it 3ms
+       × rejects city tiles accessor without invoking it 4ms
+       × rejects NPC array entry accessor without invoking it 3ms
+       × rejects profile array entry accessor without invoking it 3ms
+       × rejects outside tile entry accessor without invoking it 4ms
+       × rejects inherited fields, symbols, hidden keys and class instances on session 3ms
+       × rejects inherited fields, symbols, hidden keys and class instances on city 3ms
+       × rejects inherited fields, symbols, hidden keys and class instances on Player 3ms
+       × rejects inherited fields, symbols, hidden keys and class instances on NPC profile 5ms
+       × accepts null-prototype data and adult age endpoints 4ms
+       × live tile index accessors never run 3ms
+       × live map validates changed id while saves stay pinned 3ms
+       × live map validates changed terrain while saves stay pinned 4ms
+       × live map validates changed length while saves stay pinned 3ms
+
+ Test Files  1 failed (1)
+      Tests  88 failed | 19 passed (107)
+   Start at  20:47:58
+   Duration  2.57s (transform 646ms, setup 0ms, import 840ms, tests 751ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 88 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterProfile > accepts a valid profile for each generated NPC
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ packages/core/src/character/__tests__/validate.test.ts:35:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isPlayerCharacter > accepts a valid player
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/character/__tests__/validate.test.ts:119:76
+    117|
+    118| describe('isPlayerCharacter', () => {
+    119|   it('accepts a valid player', () => { expect(isPlayerCharacter(player…
+       |                                                                            ^
+    120|   it('rejects player occupation "governor" and age 17', () => {
+    121|     expect(PLAYER_PROFESSIONS).not.toContain('governor');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isPlayerCharacter > rejects player occupation "governor" and age 17
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/character/__tests__/validate.test.ts:128:89
+    126|     expect(isPlayerCharacter(young)).toBe(false);
+    127|     expect(isPlayerCharacter({ ...player(), character: playerCharacter…
+    128|     expect(isPlayerCharacter({ ...player(), character: playerCharacter…
+       |                                                                                         ^
+    129|     expect(isPlayerCharacter({ ...player(), character: playerCharacter…
+    130|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > accepts a valid life session
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ packages/core/src/character/__tests__/validate.test.ts:146:81
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > rejects session with profiles reordered, missing, extra, or extra top-level key
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ packages/core/src/character/__tests__/validate.test.ts:148:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > rejects session with an NPC aged 17
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ packages/core/src/character/__tests__/validate.test.ts:160:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > rejects an NPC with the player id and an invalid player or base
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ packages/core/src/character/__tests__/validate.test.ts:166:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > live phases preserve strict saves
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ packages/core/src/character/__tests__/validate.test.ts:176:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects missing session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects extra session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects null city in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects invalid city phase in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects negative outside seed in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects unknown outside owner in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects unsupported generator in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects missing outside tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects duplicate posts in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects locked post in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects invalid Player in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects NPC age 17 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects NPC age 91 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects Player id on NPC in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects mismatched profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects reordered profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects missing profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects extra profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects sparse profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects invalid profile axis in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects sparse city tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects missing session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects extra session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects null city in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects invalid city phase in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects negative outside seed in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects unknown outside owner in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects unsupported generator in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects missing outside tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects duplicate posts in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects locked post in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects invalid Player in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects NPC age 17 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects NPC age 91 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects Player id on NPC in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects mismatched profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects reordered profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects missing profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects extra profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects sparse profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects invalid profile axis in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects sparse city tiles in both guards
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ session packages/core/src/character/__tests__/validate.test.ts:185:39
+ ❯ packages/core/src/character/__tests__/validate.test.ts:210:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects city accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects outside accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects npcs accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects bonds accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects player accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects profiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects city tiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects NPC array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects profile array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects outside tile entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects city accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects outside accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects npcs accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects bonds accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects player accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects profiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects city tiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects NPC array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects profile array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects outside tile entry accessor without invoking it
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ session packages/core/src/character/__tests__/validate.test.ts:185:39
+ ❯ packages/core/src/character/__tests__/validate.test.ts:224:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on session
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on city
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on Player
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on NPC profile
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on session
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on city
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on Player
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on NPC profile
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ session packages/core/src/character/__tests__/validate.test.ts:185:39
+ ❯ packages/core/src/character/__tests__/validate.test.ts:238:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > accepts null-prototype data and adult age endpoints
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > accepts null-prototype data and adult age endpoints
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ session packages/core/src/character/__tests__/validate.test.ts:185:39
+ ❯ packages/core/src/character/__tests__/validate.test.ts:250:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live tile index accessors never run
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live tile index accessors never run
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ session packages/core/src/character/__tests__/validate.test.ts:185:39
+ ❯ packages/core/src/character/__tests__/validate.test.ts:258:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/88]⎯
+
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live map validates changed id while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live map validates changed terrain while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live map validates changed length while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live map validates changed id while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live map validates changed terrain while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live map validates changed length while saves stay pinned
+Error: Generated NPC fixture is invalid.
+ ❯ withNpcs packages/core/src/__tests__/helpers/npcs.ts:72:21
+     70|   }
+     71|   const valid = life ? isCharacterLifeSessionState(life) : isNpcWorldS…
+     72|   if (!valid) throw new Error('Generated NPC fixture is invalid.');
+       |                     ^
+     73|   return next;
+     74| }
+ ❯ lifeSession packages/core/src/character/__tests__/validate.test.ts:28:118
+ ❯ session packages/core/src/character/__tests__/validate.test.ts:185:39
+ ❯ packages/core/src/character/__tests__/validate.test.ts:275:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/88]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-12T13:48:01.539Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-validate
+UTC end: 2026-12-12T13:48:01.542Z
