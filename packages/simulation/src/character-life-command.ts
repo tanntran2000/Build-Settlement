@@ -1,4 +1,4 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 import { executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
@@ -12,6 +12,7 @@ import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment }
 import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
 import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
+import { dropNpcBonds } from './npc-bonds-week.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL'
   | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
@@ -114,6 +115,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         const index = next.npcs.findIndex(npc => npc.character.id === wifeSaved.id);
         if (index < 0) throw Error('The Wife was absent from the roster.');
         next.npcs.splice(index, 1);
+        dropNpcBonds(next, wifeSaved.id);
         next.profiles.splice(index, 1);
         settleDepartingEquipment(next, new Set([wifeSaved.id]));
       }else if(health<=0){
@@ -124,7 +126,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority });
+      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
@@ -134,6 +136,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       const householdWeek = runHouseholdWeek(next.npcs, { week, opening: householdOpening });
       next.npcs = householdWeek.npcs;
       if (householdWeek.leftIds.size) {
+        for (const id of householdWeek.leftIds) dropNpcBonds(next, id);
         next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
         settleDepartingEquipment(next, householdWeek.leftIds);
       }
@@ -162,6 +165,18 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);
       const closingTerms = rosterChanged ? mansionTerms(next) : mansion?.terms;
       if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion, closingTerms) });
+      const mansionRecovered = next.npcs.filter(npc => !npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume)
+        .sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+      for (const npc of mansionRecovered) {
+        npc.life.working = true;
+        recordNpcLifeEvent(npc.life, week, 'recovered');
+      }
+      if (mansionRecovered.length) {
+        const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
+          recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...mansionRecovered.map(npc => npc.character.id)])].sort() };
+        Object.freeze(npcLife.exhausted); Object.freeze(npcLife.recovered); Object.freeze(npcLife.birthdays);
+        report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
+      }
       const purse = runLevyWeek(next, report.taxMilli + report.goods.revenueMilli + (report.laws?.incomeMilli ?? 0));
       const robbery = runHomeRobberyCheck(next, report.week, mansion?.paid ? closingTerms?.paid : closingTerms?.plain);
       next.player.purse.donatedThisWeekMilli = 0;

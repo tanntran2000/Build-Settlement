@@ -1,4 +1,4 @@
-import { interactionDelta, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+import { NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
 type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
@@ -13,16 +13,31 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind)
   life.history.recent = [...life.history.recent, { week, kind }].slice(-P7A_TRIAL.recentCap);
 }
 
-export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
   const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
+  const residents = new Map(npcs.map(npc => [npc.character.id, npc]));
   for (const npc of next) {
     const life = npc.life, wasWorking = life.working;
     const halved = input.authority >= P7A_TRIAL.stressHalveAuthority &&
       npc.character.relationshipToPlayer.affection >= P7A_TRIAL.stressHalveAffection;
-    const work = halved ? Math.floor(P7A_TRIAL.stressWork / 2) : P7A_TRIAL.stressWork;
-    const delta = npcCityPostActive(npc)
-      ? interactionDelta(npc, work, [['lazy', NPC_INTERACTION.traits.lazy.workStressMultiplier]]) : -P7A_TRIAL.stressRest;
+    const work = halved ? P7A_TRIAL.stressWork / 2 : P7A_TRIAL.stressWork;
+    let delta = -P7A_TRIAL.stressRest;
+    if (npcCityPostActive(npc)) {
+      let numerator = work, denominator = 1;
+      for (const trait of [npc.household.will.preference, npc.household.will.flaw]) if (trait.id === 'lazy') {
+        numerator *= 10000 + (NPC_INTERACTION.traits.lazy.workStressMultiplier * 100 - 100) * trait.strength;
+        denominator *= 10000;
+      }
+      const home = NPC_BONDS.bonds.home;
+      const neighbours = (input.bonds ?? []).filter(bond => {
+        const other = bond.a === npc.character.id ? bond.b : bond.b === npc.character.id ? bond.a : null;
+        return other !== null && residents.get(other)?.household.home === npc.household.home;
+      });
+      if (neighbours.some(bond => bond.closeness >= home.friendMin)) denominator *= home.friendDivisor;
+      if (neighbours.some(bond => bond.rivalry >= home.rivalMin)) numerator += home.rivalAdd * denominator;
+      delta = numerator / denominator;
+    }
     life.stress = Math.max(0, Math.min(100, Math.trunc(life.stress + delta)));
     if (life.stress === 100) life.working = false;
     else if (!life.working && life.stress <= P7A_TRIAL.stressResume) life.working = true;

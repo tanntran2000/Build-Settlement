@@ -2,7 +2,7 @@ import { createPlayerActionLog, interactionDelta, NPC_BONDS, NPC_INTERACTION, P7
 import { recordNpcLifeEvent } from './npc-life-week.js';
 import { acceptPendingRefusal } from './npc-interaction-command.js';
 import { trialSafe } from './tile-trial-week.js';
-import { runIntentStep, runNpcDrives } from './npc-bonds-week.js';
+import { runBondStep, runIntentStep, runNpcDrives } from './npc-bonds-week.js';
 
 // The dispatcher owns this detached closing session, just as runMansionWeek
 // owns its Player/NPC inputs. No extra full-session clone is needed here.
@@ -36,7 +36,10 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   for (const npc of ordered) {
     if (npc.character.relationshipToPlayer.affection < NPC_INTERACTION.jealousy.affectionMin) continue;
     const own = attention.get(npc.character.id) ?? 0, others = attentionTotal - own;
-    const base = Math.min(NPC_INTERACTION.jealousy.weeklyCap, NPC_INTERACTION.jealousy.perAction * others);
+    const rivalAttention = session.bonds.some(bond => bond.rivalry >= NPC_BONDS.bonds.jealousyRival.rivalryMin &&
+      ((bond.a === npc.character.id && attention.has(bond.b)) || (bond.b === npc.character.id && attention.has(bond.a))));
+    const base = Math.min(NPC_INTERACTION.jealousy.weeklyCap, NPC_INTERACTION.jealousy.perAction * others +
+      (rivalAttention ? NPC_BONDS.bonds.jealousyRival.add : 0));
     const delta = others > 0 ? interactionDelta(npc, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]])
       : -NPC_INTERACTION.jealousy.decay;
     npc.character.emotions.jealousy = Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
@@ -61,13 +64,15 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       recovered.push(npc.character.id);
     }
   }
+  const bonds = runBondStep(session, input);
   for (const npc of ordered) npc.interaction.consentLocked = false;
   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
-  if (!actions.length && !requests.length && !expired.length && !unasked.length) return { session, report: undefined, recovered };
-  const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}) };
+  if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length) return { session, report: undefined, recovered };
+  const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}) };
   for (const row of actions) Object.freeze(row);
   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired);
   if (report.unasked) Object.freeze(report.unasked);
+  if (report.bonds) { for (const row of report.bonds) Object.freeze(row); Object.freeze(report.bonds); }
   Object.freeze(report);
   return { session, report, recovered };
 }

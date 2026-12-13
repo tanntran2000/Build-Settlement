@@ -105,7 +105,7 @@ it.each([[2, 50], [3, 50], [3, 100]] as const)
   const s = household('maid');
   const bedroom = addRoom(s, 'bedroom', level);
   s.npcs[0].household.room = bedroom;
-  s.npcs[0].life.stress = 10;
+  s.npcs[0].life.stress = 20;
   s.npcs[0].character.relationshipToPlayer.affection = affection;
   const funded = end(s).next.npcs[0];
   setQuietGold(s, 0);
