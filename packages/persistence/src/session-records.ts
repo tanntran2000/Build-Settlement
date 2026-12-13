@@ -208,13 +208,19 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
       throw new StoreRecordError('city:city');
     }
   }
-  const state = { city,outside,npcs: npcs.sort((a,b) => a.order-b.order).map(v => v.npc),
-    ...(current ? { bonds: get('world','bonds') } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
-  if (current) {
-    if (!isNpcBondList(state.bonds, state.npcs) || !state.bonds.every(bond => bond.since <= city.world.week))
-      throw new StoreRecordError('world:bonds');
-    try { state.bonds = structuredClone(state.bonds); } catch { throw new StoreRecordError('world:bonds'); }
-  }
+  const roster = npcs.sort((a,b) => a.order-b.order).map(v => v.npc);
+  const readBonds = () => {
+    try {
+      const valid = (value: unknown) => isNpcBondList(value, roster) && value.every(bond => bond.since <= city.world.week);
+      const value = get('world','bonds');
+      if (!valid(value)) throw new StoreRecordError('world:bonds');
+      const detached = structuredClone(value);
+      if (!valid(detached)) throw new StoreRecordError('world:bonds');
+      return detached;
+    } catch { throw new StoreRecordError('world:bonds'); }
+  };
+  const state = { city,outside,npcs: roster,
+    ...(current ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
   if (v14 || v15 || v16) {
     const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : upgradeV16Session(state, city.world.week);
     if (!upgraded) throw new StoreRecordError('city:city');

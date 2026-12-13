@@ -149,10 +149,13 @@ it('round trips current bond records and preserves historical rows', async () =>
     expect((error as persistence.StoreRecordError).ref).toBe('world:bonds');
     expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
   }
+  const dateBond = Object.assign(Object.setPrototypeOf(new Date(0), Object.prototype), bonds[0]);
+  expect(core.isNpcBondList([dateBond], next.npcs)).toBe(true);
   const malformed = [
     [() => undefined],
     [Object.defineProperty({ ...bonds[0] }, 'extra', { value: 1 })],
     [{ ...bonds[0], since: next.city.world.week + 1 }],
+    [dateBond],
   ];
   for (const value of malformed) {
     const bad = structuredClone(rows), index = bad.findIndex(row => row.table === 'world' && row.id === 'bonds');
@@ -165,6 +168,29 @@ it('round trips current bond records and preserves historical rows', async () =>
     expect(bad[index].value).toBe(value);
     expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(descriptors);
     expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
+  }
+  expect(Object.getPrototypeOf(dateBond)).toBe(Object.prototype);
+  expect(Date.prototype.getTime.call(dateBond)).toBe(0);
+  {
+    const entries = [{ ...bonds[0] }];
+    const unreadable = new Proxy(entries, {
+      get(target, key, receiver) {
+        if (key === '0') throw new Error('Cannot read bond element');
+        return Reflect.get(target, key, receiver);
+      },
+    });
+    expect(core.isNpcBondList(unreadable, next.npcs)).toBe(true);
+    const bad = structuredClone(rows), index = bad.findIndex(row => row.table === 'world' && row.id === 'bonds');
+    bad[index].value = unreadable;
+    const snapshot = () => JSON.stringify(bad.map((row, rowIndex) => rowIndex === index ? { ...row, value: entries } : row));
+    const before = snapshot(), descriptors = Object.getOwnPropertyDescriptors(entries[0]); let error: unknown;
+    try { persistence.recordsToSession(bad); } catch (caught) { error = caught; }
+    expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    expect.soft((error as persistence.StoreRecordError | undefined)?.ref).toBe('world:bonds');
+    expect.soft((error as Error | undefined)?.message).toBe('Invalid store record: world:bonds');
+    expect(bad[index].value).toBe(unreadable);
+    expect(Object.getOwnPropertyDescriptors(entries[0])).toStrictEqual(descriptors);
+    expect(snapshot()).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
   }
   for (const version of [14, 15, 16]) {
     const old = source(version), historical = persistence.sessionToRecords('old', old), before = JSON.stringify(historical);
