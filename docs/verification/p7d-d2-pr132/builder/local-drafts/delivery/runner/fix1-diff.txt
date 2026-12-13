@@ -1,0 +1,181 @@
+HEAD: 71937da7fb932fc69acb00afd790616ff6e4612a
+Tree: c5cec1acf8d3d5de79b183351f2d82899d8692a0
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: fix1-diff
+UTC start: 2026-12-13T11:57:50.736Z
+
+UTC start: 2026-12-13T11:57:50.738Z
+Command: git diff --no-color --unified=3
+STDOUT:
+diff --git a/packages/simulation/src/__tests__/npc-bonds-week.test.ts b/packages/simulation/src/__tests__/npc-bonds-week.test.ts
+index 257b3d32..9d4ebf14 100644
+--- a/packages/simulation/src/__tests__/npc-bonds-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-bonds-week.test.ts
+@@ -153,3 +153,91 @@ it('repeats complete weekly intent and bond reports after codec reload and roste
+ it('recovers once when later Mansion relief reaches the resume boundary',()=>{ // B034
+   for(const [stress,want,working] of [[95,80,true],[96,81,false]] as const){let s=fixture(1);s=ok(s,'BUILD_ROOM',{typeId:'bedroom'}).next;const room=s.city.society!.mansion.rooms.at(-1)!;room.level=3;s=ok(s,'MOVE_NPC_HOME',{npcId:s.npcs[0].character.id,homeTileId:'estate-1',roomId:room.id}).next;Object.assign(s.npcs[0].life,{stress,working:false});const input=imported(s),before=bytes(input),r=end(input),n=r.next.npcs[0];expect(n.life.stress).toBe(want);expect(n.life.working).toBe(working);expect(r.report!.mansion!.upkeepPaid).toBe(true);expect(n.life.history).toStrictEqual(working?{counters:{recovered:1},recent:[{week:r.next.city.world.week,kind:'recovered'}]}:{counters:{},recent:[]});expect(r.report!.npcLife).toStrictEqual(working?{exhausted:[],recovered:[n.character.id],birthdays:[]}:undefined);if(working){expect(Object.isFrozen(r.report!.npcLife)).toBe(true);expect(Object.isFrozen(r.report!.npcLife!.recovered)).toBe(true);}expect(bytes(input)).toBe(before);}
+ });
++
++it('AstraR1 shared needs keep End Week identical to the codec round trip', () => {
++  const input = fixture();
++  input.npcs[1].character.needs = input.npcs[0].character.needs;
++  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
++  const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
++  expect(input.npcs[0].character.needs).toBe(input.npcs[1].character.needs);
++  expect(reloaded.npcs[0].character.needs).not.toBe(reloaded.npcs[1].character.needs);
++  const live = end(input), restored = end(reloaded);
++  expect(live.next.npcs.map(n => [n.character.needs.intimacy, n.character.needs.recognition]))
++    .toStrictEqual([[90, 90], [90, 90]]);
++  expect(live.next.npcs.map(n => n.intent!.id)).toStrictEqual(['hobby', 'hobby']);
++  expect(live).toStrictEqual(restored);
++  expect(live.next.npcs[0].character.needs).not.toBe(live.next.npcs[1].character.needs);
++  expect(input).toStrictEqual(snapshot);
++  expect(bytes(input)).toBe(before);
++});
++
++it('AstraR1 shared emotions keep End Week and expiry identical to the codec round trip', () => {
++  for (const expires of [false, true]) {
++    const input = fixture();
++    Object.assign(input.npcs[0].character.emotions, { joy: 20, sadness: 20 });
++    input.npcs[1].character.emotions = input.npcs[0].character.emotions;
++    if (expires) input.npcs[0].household.notice = 'request';
++    expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
++    const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
++    expect(input.npcs[0].character.emotions).toBe(input.npcs[1].character.emotions);
++    expect(reloaded.npcs[0].character.emotions).not.toBe(reloaded.npcs[1].character.emotions);
++    const live = end(input), restored = end(reloaded);
++    expect(live.next.npcs.map(n => n.character.emotions.sadness)).toStrictEqual(expires ? [25, 15] : [15, 15]);
++    expect(live.next.npcs.map(n => n.character.emotions.joy)).toStrictEqual([20, 20]);
++    expect(live).toStrictEqual(restored);
++    expect(live.next.npcs[0].character.emotions).not.toBe(live.next.npcs[1].character.emotions);
++    expect(input).toStrictEqual(snapshot);
++    expect(bytes(input)).toBe(before);
++  }
++});
++
++it('AstraR1 declining a request owns only the answered NPC drive records', () => {
++  const input = fixture(), target = input.npcs[0];
++  target.household.notice = 'request';
++  target.character.relationshipToPlayer.affection = 50;
++  target.character.emotions.sadness = 20;
++  input.npcs[1].character.emotions = target.character.emotions;
++  input.npcs[1].character.needs = target.character.needs;
++  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
++  const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
++  const live = ok(input, 'ANSWER_NOTICE', { npcId: target.character.id, choice: 'decline' });
++  const restored = ok(reloaded, 'ANSWER_NOTICE', { npcId: target.character.id, choice: 'decline' });
++  expect(live.next.npcs[1].character.emotions.sadness).toBe(20);
++  expect(live.next.npcs.map(n => n.character.emotions.sadness)).toStrictEqual([30, 20]);
++  expect(live).toStrictEqual(restored);
++  expect(live.next.npcs[0].character.emotions).not.toBe(live.next.npcs[1].character.emotions);
++  expect(live.next.npcs[0].character.needs).not.toBe(live.next.npcs[1].character.needs);
++  expect(input).toStrictEqual(snapshot);
++  expect(bytes(input)).toBe(before);
++});
++
++it('AstraR1 exhaustion and recovery ids are ordinal without reordering the roster', () => {
++  const input = fixture();
++  for (const [index, npc] of input.npcs.entries()) {
++    npc.postTileId = index === 0 ? 'field-1' : 'plain-1';
++    npc.life.stress = 95;
++  }
++  input.city.society!.order.authority = 0;
++  input.bonds = [pair(input, 0, 1, 10, 60)];
++  const ordered = imported(input), reversed = imported(input);
++  reversed.npcs.reverse(); reversed.profiles.reverse();
++  const ids = ordered.npcs.map(n => n.character.id).sort();
++  const a = end(ordered), b = end(reversed);
++  expect(a.report!.npcLife).toStrictEqual({ exhausted: ids, recovered: [], birthdays: [] });
++  expect(b.report!.npcLife!.exhausted).toStrictEqual(ids);
++  expect(b.report!.npcLife).toStrictEqual(a.report!.npcLife);
++  const perId = (s: S) => [...s.npcs].sort((x, y) => x.character.id < y.character.id ? -1 : x.character.id > y.character.id ? 1 : 0);
++  expect(perId(b.next)).toStrictEqual(perId(a.next));
++  expect(a.next.npcs.map(n => n.character.id)).toStrictEqual(ids);
++  expect(b.next.npcs.map(n => n.character.id)).toStrictEqual([...ids].reverse());
++  for (const state of [ordered, reversed]) for (const npc of state.npcs) {
++    npc.postTileId = null; npc.life.stress = 85; npc.life.working = false;
++  }
++  const recovered = end(ordered), recoveredReversed = end(reversed);
++  expect(recovered.report!.npcLife).toStrictEqual({ exhausted: [], recovered: ids, birthdays: [] });
++  expect(recoveredReversed.report!.npcLife).toStrictEqual(recovered.report!.npcLife);
++  expect(perId(recoveredReversed.next)).toStrictEqual(perId(recovered.next));
++  expect(recoveredReversed.next.npcs.map(n => n.character.id)).toStrictEqual([...ids].reverse());
++  expect([a.report!.npcLife, a.report!.npcLife!.exhausted, recoveredReversed.report!.npcLife!.recovered].map(Object.isFrozen))
++    .toStrictEqual([true, true, true]);
++});
+diff --git a/packages/simulation/src/__tests__/npc-life-week.test.ts b/packages/simulation/src/__tests__/npc-life-week.test.ts
+index 4dfdc75b..62eb092d 100644
+--- a/packages/simulation/src/__tests__/npc-life-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-life-week.test.ts
+@@ -174,6 +174,21 @@ describe('item context and Character Life integration', () => {
+     expect(r.next.city.society!.order.authority >= 70).toBe(authority === 100);
+     expect(r.next.npcs[0].life.stress).toBe(want);
+   });
++  it('AstraR1 weekly work uses closing Authority above the Stress floor', () => {
++    const s = session();
++    s.city.society!.order.authority = 70;
++    s.npcs[0].postTileId = 'field-1';
++    s.npcs[0].life.stress = 20;
++    s.npcs[0].character.relationshipToPlayer.affection = 70;
++    const before = structuredClone(s), result = end(s);
++    // Closing Authority 67: Stress20 + work4 - Hobby4 =20.
++    // Opening Authority 70 would halve work:20 +2 -4 =18; neither reaches0.
++    expect(result.next.city.society!.order.authority).toBe(67);
++    expect(result.next.npcs[0].intent!.id).toBe('hobby');
++    expect(result.next.npcs[0].life.stress).toBe(20);
++    expect(result.next.npcs[0].life.stress).not.toBe(18);
++    expect(s).toStrictEqual(before);
++  });
+   it('updates a disabled assigned post and preserves NPC health', () => {
+     let s = session(); s.npcs[0].postTileId = 'field-1'; s.npcs[0].life.stress = 96;
+     s = action(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }).next;
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 31dab291..7d64eb07 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -94,6 +94,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+ 
+     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
+       player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
++    if (type === 'END_WEEK') for (const npc of next.npcs) {
++      npc.character.needs = { ...npc.character.needs };
++      npc.character.emotions = { ...npc.character.emotions };
++    }
+     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
+     for (const npc of next.npcs) {
+       const previous = posts.get(npc.character.id);
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index d0aab665..25ddb2b3 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -142,6 +142,8 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown):
+         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
+         npc.character.relationshipToPlayer.affection = clampStat(Math.trunc(npc.character.relationshipToPlayer.affection + delta));
+         npc.interaction.lastRefusedWeek = next.city.world.week;
++        npc.character.needs = { ...npc.character.needs };
++        npc.character.emotions = { ...npc.character.emotions };
+         npc.character.emotions.sadness = clampStat(Math.trunc(npc.character.emotions.sadness + NPC_BONDS.drives.sadnessOnRefusal));
+       }
+       npc.household.notice = null;
+diff --git a/packages/simulation/src/npc-life-week.ts b/packages/simulation/src/npc-life-week.ts
+index cf430e23..26f42c1a 100644
+--- a/packages/simulation/src/npc-life-week.ts
++++ b/packages/simulation/src/npc-life-week.ts
+@@ -54,5 +54,7 @@ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authorit
+       recordNpcLifeEvent(life, input.week, 'birthday');
+     }
+   }
++  report.exhausted.sort();
++  report.recovered.sort();
+   return { npcs: next, report };
+ }
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-bonds-week.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-13T11:57:50.857Z
+
+Phase completed: fix1-diff
+UTC end: 2026-12-13T11:57:50.863Z

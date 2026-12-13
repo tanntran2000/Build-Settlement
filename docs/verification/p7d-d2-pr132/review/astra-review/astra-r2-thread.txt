@@ -1,0 +1,9 @@
+Thread mcp:b98d66ad-c5d4-4d48-8593-e269d518be0a
+**VERDICT: FAIL** for [PR #132](https://github.com/tanntran2000/Build-Settlement/pull/132) at `e3766f9cf8cd89ca873e9ba844ccdf90e484243f`.
+
+**P1 blocks merge.** Two valid NPCs can share an `interaction` record. Declining only NPC A’s request in week 3 then sets both NPCs’ `lastRefusedWeek` to 3. After saving and reloading the same input, the command yields `[3, null]`, as intended. On the live path, NPC B consequently receives a −50 Seek Player score penalty for a request the player never declined. I traced this through the validator, dispatcher and codec by source inspection. [Refusal write at the reviewed commit](https://github.com/tanntran2000/Build-Settlement/blob/e3766f9cf8cd89ca873e9ba844ccdf90e484243f/packages/simulation/src/household-week.ts#L136-L149)
+
+The fix closes Correction 20’s shared-needs and shared-emotions cases. Exhaustion and recovery IDs are sorted without reordering the roster, and the new Authority test distinguishes the correct final Stress of 20 from 18 using opening Authority. E15 is byte-identical. The Builder’s logs record 3,991/3,991 unit tests and 506/506 smoke tests. The new P1 is a static finding.
+
+[Round 2 review report](C:/Users/Admin/.t3/local-drafts/p7d-prD2/astra-review/astra-round2.md)  
+**SHA-256** `5011c9277319734ccf121cda44d0ae57d8329a83472f5f01d0339bb38eeb7ebb`

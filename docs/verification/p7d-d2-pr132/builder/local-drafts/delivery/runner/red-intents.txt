@@ -1,0 +1,442 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-intents
+UTC start: 2026-12-13T09:07:44.557Z
+
+UTC start: 2026-12-13T09:07:44.565Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-intents.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts (22 tests | 22 failed) 457ms
+   × reads all integer intent factors without mutating the imported session 90ms
+   × scores each eligible intent with the shipped weights and three ordered labels 37ms
+   × truncates each signed contribution before summing 20ms
+   × restores integer factor reads from a valid fractional import without rewriting it 21ms
+   × forces Rest for a not working NPC even when Seek Player scores higher 8ms
+   × keeps a consent locked NPC out of Seek Player and never selects Seek man 10ms
+   × decays drives once before scoring with floors and integer writes 43ms
+   × expires a request before sadness easing and before the intent outcome 34ms
+   × stamps request decline and adds ten sadness without spending a point 25ms
+   × counts a refusal only this week and next week 14ms
+   × uses only an enabled fully staffed matching hobby venue 12ms
+   × stores the venue hobby or the parity hobby with exactly three labels 4ms
+   × applies fixed Rest relief and clamps the bottom 4ms
+   × applies Hobby relief and joy with one final integer write 4ms
+   × socialises for recognition without resetting neglect 5ms
+   × seeks only an existing lonely lover and halves Arousal 4ms
+   × ranks Seek Player requests by score then id with an exact unasked remainder 6ms
+   × keeps renewal and lifelong notices out of requests and unasked 5ms
+   × does not create a request from the old thresholds alone 29ms
+   × resumes work after intent relief and merges one recovered event 46ms
+   × resolves an imported locked pending refusal before late lock clearing 27ms
+   × keeps ties reloads and unrelated random streams deterministic 4ms
+
+ Test Files  1 failed (1)
+      Tests  22 failed (22)
+   Start at  16:07:48
+   Duration  3.47s (transform 1.91s, setup 0ms, import 2.40s, tests 457ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > reads all integer intent factors without mutating the imported session
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:50:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > scores each eligible intent with the shipped weights and three ordered labels
+AssertionError: Missing core export intentScores: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ scores packages/simulation/src/__tests__/npc-intents.test.ts:19:37
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:59:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > truncates each signed contribution before summing
+AssertionError: Missing core export intentScores: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ scores packages/simulation/src/__tests__/npc-intents.test.ts:19:37
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:65:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > restores integer factor reads from a valid fractional import without rewriting it
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:68:267
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > forces Rest for a not working NPC even when Seek Player scores higher
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:72:210
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > keeps a consent locked NPC out of Seek Player and never selects Seek man
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:76:305
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > decays drives once before scoring with floors and integer writes
+AssertionError: expected [ 5, 15, 4, 6 ] to strictly equal [ +0, 5, +0, 1 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+    5,
+-   0,
+-   1,
++   15,
++   4,
++   6,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:80:616
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > expires a request before sadness easing and before the intent outcome
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:83:237
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > stamps request decline and adds ten sadness without spending a point
+AssertionError: expected +0 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 0
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:86:345
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > counts a refusal only this week and next week
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:90:168
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > uses only an enabled fully staffed matching hobby venue
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:94:69
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > stores the venue hobby or the parity hobby with exactly three labels
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:99:216
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > applies fixed Rest relief and clamps the bottom
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:102:95
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > applies Hobby relief and joy with one final integer write
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:105:206
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > socialises for recognition without resetting neglect
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:108:238
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > seeks only an existing lonely lover and halves Arousal
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:111:152
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > ranks Seek Player requests by score then id with an exact unasked remainder
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:118:87
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > keeps renewal and lifelong notices out of requests and unasked
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:122:320
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > does not create a request from the old thresholds alone
+AssertionError: expected 'request' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"request"
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:125:209
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > resumes work after intent relief and merges one recovered event
+AssertionError: expected 84 to be 76 // Object.is equality
+
+- Expected
++ Received
+
+- 76
++ 84
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:129:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > resolves an imported locked pending refusal before late lock clearing
+AssertionError: expected null to strictly equal { id: 'rest', week: 3, …(2) }
+
+- Expected:
+{
+  "factors": [
+    "high Stress",
+    "high Arousal",
+    "sad",
+  ],
+  "hobby": null,
+  "id": "rest",
+  "week": 3,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:135:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/22]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > keeps ties reloads and unrelated random streams deterministic
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:139:247
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/22]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:07:51.625Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-intents
+UTC end: 2026-12-13T09:07:51.627Z

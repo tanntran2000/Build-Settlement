@@ -1,0 +1,125 @@
+HEAD: e3766f9cf8cd89ca873e9ba844ccdf90e484243f
+Tree: 6408c6d764d3832606cb2e4e60f6780f28018029
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: fix2-red
+UTC start: 2026-12-13T13:18:21.496Z
+
+UTC start: 2026-12-13T13:18:21.499Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-bonds-week.test.ts -t AstraR2
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts (42 tests | 4 failed | 38 skipped) 239ms
+   × AstraR2 declining a request owns the answered NPC interaction record 88ms
+   × AstraR2 declining a request owns the answered NPC relationship record 45ms
+   × AstraR2 accepting a request owns the answered NPC needs record 44ms
+   × AstraR2 End Week owns each NPC interaction before neglect and intents 60ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 38 skipped (42)
+   Start at  20:18:24
+   Duration  2.40s (transform 1.40s, setup 0ms, import 1.77s, tests 239ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > AstraR2 declining a request owns the answered NPC interaction record
+AssertionError: expected [ 3, 3 ] to strictly equal [ 3, null ]
+
+- Expected
++ Received
+
+  [
+    3,
+-   null,
++   3,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:256:66
+    254|   const fields = { npcId: target.character.id, choice: 'decline' };
+    255|   const live = ok(input, 'ANSWER_NOTICE', fields), restored = ok(reloa…
+    256|   expect(live.next.npcs.map(n => n.interaction.lastRefusedWeek)).toStr…
+       |                                                                  ^
+    257|   expect(live).toStrictEqual(restored);
+    258|   expect(live.next.npcs[0].interaction).not.toBe(live.next.npcs[1].int…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > AstraR2 declining a request owns the answered NPC relationship record
+AssertionError: expected [ 47, 47 ] to strictly equal [ 47, 50 ]
+
+- Expected
++ Received
+
+  [
+    47,
+-   50,
++   47,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:275:79
+    273|   const fields = { npcId: target.character.id, choice: 'decline' };
+    274|   const live = ok(input, 'ANSWER_NOTICE', fields), restored = ok(reloa…
+    275|   expect(live.next.npcs.map(n => n.character.relationshipToPlayer.affe…
+       |                                                                               ^
+    276|   expect(live).toStrictEqual(restored);
+    277|   expect(live.next.npcs[0].character.relationshipToPlayer).not.toBe(li…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > AstraR2 accepting a request owns the answered NPC needs record
+AssertionError: expected [ 100, 100 ] to strictly equal [ 100, 40 ]
+
+- Expected
++ Received
+
+  [
+    100,
+-   40,
++   100,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:294:63
+    292|   const fields = { npcId: target.character.id, choice: 'accept', part:…
+    293|   const live = ok(input, 'ANSWER_NOTICE', fields), restored = ok(reloa…
+    294|   expect(live.next.npcs.map(n => n.character.needs.intimacy)).toStrict…
+       |                                                               ^
+    295|   expect(live).toStrictEqual(restored);
+    296|   expect(live.next.npcs[0].character.needs).not.toBe(live.next.npcs[1]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > AstraR2 End Week owns each NPC interaction before neglect and intents
+AssertionError: expected [ 2, 2 ] to strictly equal [ 1, 1 ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   1,
++   2,
++   2,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:312:65
+    310|   expect(input.npcs[0].interaction).toBe(input.npcs[1].interaction);
+    311|   const live = end(input), restored = end(reloaded);
+    312|   expect(live.next.npcs.map(n => n.interaction.weeksNeglected)).toStri…
+       |                                                                 ^
+    313|   expect(live).toStrictEqual(restored);
+    314|   expect(live.next.npcs[0].interaction).not.toBe(live.next.npcs[1].int…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T13:18:26.880Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix2-red
+UTC end: 2026-12-13T13:18:26.882Z

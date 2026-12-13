@@ -1,0 +1,49 @@
+HEAD: 71937da7fb932fc69acb00afd790616ff6e4612a
+Tree: c5cec1acf8d3d5de79b183351f2d82899d8692a0
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: fix1-order-data
+UTC start: 2026-12-13T11:49:10.591Z
+
+UTC start: 2026-12-13T11:49:10.593Z
+Command: git grep -n -A30 ORDER_TRIAL -- packages/core/src/data/tuning.json
+STDOUT:
+packages/core/src/data/tuning.json:2:  "ORDER_TRIAL": {
+packages/core/src/data/tuning.json-3-    "newGame": {
+packages/core/src/data/tuning.json-4-      "security": 30,
+packages/core/src/data/tuning.json-5-      "crime": 10,
+packages/core/src/data/tuning.json-6-      "authority": 50
+packages/core/src/data/tuning.json-7-    },
+packages/core/src/data/tuning.json-8-    "drift": {
+packages/core/src/data/tuning.json-9-      "security": 5,
+packages/core/src/data/tuning.json-10-      "crime": 5,
+packages/core/src/data/tuning.json-11-      "authority": 3
+packages/core/src/data/tuning.json-12-    },
+packages/core/src/data/tuning.json-13-    "security": {
+packages/core/src/data/tuning.json-14-      "base": 10,
+packages/core/src/data/tuning.json-15-      "perWallRing": 5,
+packages/core/src/data/tuning.json-16-      "watchHouseByLevel": [
+packages/core/src/data/tuning.json-17-        10,
+packages/core/src/data/tuning.json-18-        15
+packages/core/src/data/tuning.json-19-      ],
+packages/core/src/data/tuning.json-20-      "slumWatchHouseBonus": 5,
+packages/core/src/data/tuning.json-21-      "patrolsNumerator": 3,
+packages/core/src/data/tuning.json-22-      "patrolsDenominator": 2,
+packages/core/src/data/tuning.json-23-      "barracksPerWorker": 2,
+packages/core/src/data/tuning.json-24-      "drilledPerWorker": 3,
+packages/core/src/data/tuning.json-25-      "residentsPerPoint": 20,
+packages/core/src/data/tuning.json-26-      "slumPenalty": 3,
+packages/core/src/data/tuning.json-27-      "darkPenalty": 5
+packages/core/src/data/tuning.json-28-    },
+packages/core/src/data/tuning.json-29-    "crime": {
+packages/core/src/data/tuning.json-30-      "base": 10,
+packages/core/src/data/tuning.json-31-      "perSlum": 5,
+packages/core/src/data/tuning.json-32-      "desperationDivisor": 5,
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-13T11:49:10.664Z
+
+Phase completed: fix1-order-data
+UTC end: 2026-12-13T11:49:10.665Z

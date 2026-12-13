@@ -1,0 +1,139 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-data
+UTC start: 2026-12-13T09:08:44.149Z
+
+UTC start: 2026-12-13T09:08:44.152Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (6 tests | 4 failed) 52ms
+   × pins every shipped NPC_INTERACTION value and freezes nested data 18ms
+   × reports exact diagnostics for malformed interaction catalog fields 5ms
+   × mutation probe catches a wrong diagnostic path and a changed shipped numeric value 6ms
+   × rejects removed request thresholds with exact diagnostic paths 2ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  16:08:46
+   Duration  1.38s (transform 729ms, setup 0ms, import 968ms, tests 52ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > pins every shipped NPC_INTERACTION value and freezes nested data
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -108,10 +108,12 @@
+      "perAction": 2,
+      "weeklyCap": 10,
+    },
+    "marker": "TRIAL",
+    "requests": {
++     "affectionMin": 40,
++     "arousalMin": 80,
+      "expireAffection": -3,
+      "perWeek": 3,
+      "refuseAffection": -3,
+    },
+    "traits": {
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:69:18
+     67| it('pins every shipped NPC_INTERACTION value and freezes nested data',…
+     68|   const actual = shipped();
+     69|   expect(actual).toStrictEqual(EXPECTED);
+       |                  ^
+     70|   const file = new URL('../../data/npc-interaction.json', import.meta.…
+     71|   expect(existsSync(file), 'Shipped npc-interaction.json exists').toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > reports exact diagnostics for malformed interaction catalog fields
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -108,10 +108,12 @@
+      "perAction": 2,
+      "weeklyCap": 10,
+    },
+    "marker": "TRIAL",
+    "requests": {
++     "affectionMin": 40,
++     "arousalMin": 80,
+      "expireAffection": -3,
+      "perWeek": 3,
+      "refuseAffection": -3,
+    },
+    "traits": {
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:82:28
+     80| it('reports exact diagnostics for malformed interaction catalog fields…
+     81|   const validate = required<Validate>('validateNpcInteraction'), actua…
+     82|   expect(validate(actual)).toStrictEqual(EXPECTED);
+       |                            ^
+     83|   const rows: [string, unknown, string][] = [
+     84|     ['marker', 'LIVE', 'expected TRIAL'], ['actionPointsPerWeek', 0, '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > mutation probe catches a wrong diagnostic path and a changed shipped numeric value
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -108,10 +108,12 @@
+      "perAction": 2,
+      "weeklyCap": 10,
+    },
+    "marker": "TRIAL",
+    "requests": {
++     "affectionMin": 40,
++     "arousalMin": 80,
+      "expireAffection": -3,
+      "perWeek": 3,
+      "refuseAffection": -3,
+    },
+    "traits": {
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:146:18
+    144|   const numericMutation = structuredClone(actual); numericMutation.act…
+    145|   expect(() => expect(numericMutation).toStrictEqual(EXPECTED)).toThro…
+    146|   expect(actual).toStrictEqual(EXPECTED);
+       |                  ^
+    147| });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > rejects removed request thresholds with exact diagnostic paths
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ exactError packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:56:17
+     54|   let error: unknown;
+     55|   try { run(); } catch (caught) { error = caught; }
+     56|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+     57|   expect((error as Error).name).toBe('CatalogError');
+     58|   expect((error as Error).message).toBe(message);
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:201:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:08:47.936Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-data
+UTC end: 2026-12-13T09:08:47.938Z

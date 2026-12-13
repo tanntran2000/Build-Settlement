@@ -1,0 +1,20 @@
+UTC start 2026-12-13T11:46:14Z
+d2-tick.mjs SHA-256 6ea287bd799162c8f29103438a8cb4d8483290993837c29153b99cb5a1efa86c
+node:fs:622
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open 'C:\Users\Admin\.t3\local-drafts\mansion-r4\delivery\perf\fixtures\normal-full-mansion-v15.json'
+    at Object.openSync (node:fs:622:18)
+    at readFileSync (node:fs:488:35)
+    at fixture (file:///C:/Users/Admin/.t3/local-drafts/p7d-prD2/claude-tester/d2-tick.mjs:57:17)
+    at file:///C:/Users/Admin/.t3/local-drafts/p7d-prD2/claude-tester/d2-tick.mjs:86:14 {
+  errno: -4058,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'C:\\Users\\Admin\\.t3\\local-drafts\\mansion-r4\\delivery\\perf\\fixtures\\normal-full-mansion-v15.json'
+}
+
+Node.js v24.19.0
+exit=1
+UTC end 2026-12-13T11:46:34Z

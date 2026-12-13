@@ -1,0 +1,11 @@
+Thread mcp:b7681f04-65b8-40b3-b85e-448ba416389e
+**VERDICT: FAIL**
+
+One LAW-03 defect blocks merge. Two NPCs in a valid live session can share the same `needs` record. Starting both at intimacy 100, the weekly drive step subtracts 10 twice from that record, leaving both at **80**. Saving and reloading the same starting state gives each NPC its own record, so both finish at **90**. I traced this through the public End Week path by source inspection. The existing replay test imports its starting fixture and therefore misses the difference.
+
+The review also found that reversing the roster can reverse the IDs in a rival-triggered exhaustion report, meeting generation scans all 4,950 roster pairs at 100 NPCs even across unrelated groups, and the approved E15 fixture now produces zero Stress for both Authority cases. All 25 changed paths matched the approved scope, and the committed files preserved their line endings and BOM. The independent per-tick measurement remains pending.
+
+[Full review and command log](C:/Users/Admin/.t3/local-drafts/p7d-prD2/astra-review/astra-round1.md)  
+**SHA-256** `325451bf18510fcb5f69c7b64e9fbb6f4d0976a63579a63e3986126406ff10b3`
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/132, head `71937da7fb932fc69acb00afd790616ff6e4612a`, checks and reviews at inspection: `quality-gate` in progress, `claude-review` succeeded, no submitted GitHub review, Astra round 1 **FAIL**.

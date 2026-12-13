@@ -1,0 +1,27 @@
+HEAD: 71937da7fb932fc69acb00afd790616ff6e4612a
+Tree: c5cec1acf8d3d5de79b183351f2d82899d8692a0
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: fix1-post-slots
+UTC start: 2026-12-13T11:51:46.229Z
+
+UTC start: 2026-12-13T11:51:46.234Z
+Command: git grep -n -A8 function managerSlotTileIds -- packages/core/src
+STDOUT:
+packages/core/src/world/npc.ts:36:export function managerSlotTileIds(city: TileTrialState): string[] {
+packages/core/src/world/npc.ts-37-  return city.tiles.filter(t => t.building && NPC_MANAGER_BUILDING_TYPES.includes(t.building.typeId)).map(t => t.id);
+packages/core/src/world/npc.ts-38-}
+packages/core/src/world/npc.ts-39-
+packages/core/src/world/npc.ts-40-// Validates one untrusted character record; list rules (unique ids, traits, posts) stay with the caller.
+packages/core/src/world/npc.ts-41-export function isNamedCharacterRecord(c: unknown): c is NamedCharacter {
+packages/core/src/world/npc.ts-42-  try {
+packages/core/src/world/npc.ts-43-    if (!hasWeeklyKeys(c, CHARACTER_KEYS) || !text(c.id) || !text(c.name) || !oneOf(c.gender, GENDERS) ||
+packages/core/src/world/npc.ts-44-        !Number.isSafeInteger(c.age) || (c.age as number) < 0 || !oneOf(c.occupation, OCCUPATIONS) ||
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-13T11:51:46.367Z
+
+Phase completed: fix1-post-slots
+UTC end: 2026-12-13T11:51:46.368Z

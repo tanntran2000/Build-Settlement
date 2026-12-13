@@ -1,0 +1,1452 @@
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts (22 tests | 22 failed) 1210ms
+   × reads all integer intent factors without mutating the imported session 230ms
+   × scores each eligible intent with the shipped weights and three ordered labels 107ms
+   × truncates each signed contribution before summing 34ms
+   × restores integer factor reads from a valid fractional import without rewriting it 72ms
+   × forces Rest for a not working NPC even when Seek Player scores higher 13ms
+   × keeps a consent locked NPC out of Seek Player and never selects Seek man 19ms
+   × decays drives once before scoring with floors and integer writes 104ms
+   × expires a request before sadness easing and before the intent outcome 116ms
+   × stamps request decline and adds ten sadness without spending a point 56ms
+   × counts a refusal only this week and next week 39ms
+   × uses only an enabled fully staffed matching hobby venue 33ms
+   × stores the venue hobby or the parity hobby with exactly three labels 16ms
+   × applies fixed Rest relief and clamps the bottom 9ms
+   × applies Hobby relief and joy with one final integer write 16ms
+   × socialises for recognition without resetting neglect 13ms
+   × seeks only an existing lonely lover and halves Arousal 10ms
+   × ranks Seek Player requests by score then id with an exact unasked remainder 28ms
+   × keeps renewal and lifelong notices out of requests and unasked 11ms
+   × does not create a request from the old thresholds alone 69ms
+   × resumes work after intent relief and merges one recovered event 129ms
+   × resolves an imported locked pending refusal before late lock clearing 69ms
+   × keeps ties reloads and unrelated random streams deterministic 11ms
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts (34 tests | 32 failed) 1916ms
+   × returns exact bond bands at every threshold and combined state 17ms
+   × creates one canonical first meeting bond at ten without same tick drift 60ms
+   × meets across homes only through the same current Hobby and hobby 18ms
+   × meets Socialise neighbours at their shared home 49ms
+   × limits a full twenty person Hall to one new bond per NPC using its seeded shuffle 25ms
+   × never adds a sixth bond and de duplicates overlapping meeting groups 45ms
+   × drifts existing closeness by met shared hobby and absence 25ms
+   × uses both jealousy fifty and affection sixty for rivalry 12ms
+   × uses Mind gap thirty nine and forty for rivalry 18ms
+   × adds simultaneous rivalry causes and otherwise decays once 30ms
+   × removes only zero closeness zero rivalry edges after drift 10ms
+   × starts lovers at post drift closeness eighty but not seventy nine 25ms
+   × requires neglect three on both endpoints for lovers 17ms
+   × uses the exact ten percent lovers salt and skips ineligible draws 2ms
+   × preserves one lover per NPC when several close candidates qualify 14ms
+   × ends lovers below sixty and preserves the edge at sixty 12ms
+   × pulls Mind only at post drift closeness sixty 22ms
+   × aggregates Mind pulls from the start values rather than updated neighbours 17ms
+   × uses last weeks same home friendship and rivalry in work Stress 83ms
+   × rounds work Stress only after Authority lazy and home terms 45ms
+   × applies a newly crossed friendship to the following weeks work only 137ms
+   × adds rival jealousy before cap halving and trait scaling 56ms
+   × uses old rivalry for jealousy before crossing the next band 80ms
+   × drops only incident bonds idempotently without modifying another NPC record 2ms
+   × sells an imported slave with a lover and leaves a valid next save 138ms
+   × releases bonded NPCs through both public release paths 97ms
+   × drops bonds on each term refusal before the surviving intent step 93ms
+   × drops a servants lover edge when an unanswered renewal removes her 76ms
+   × drops a sacrificing Wifes bonds before stored home effects 101ms
+   × reports each newly crossed bond threshold exactly once and freezes all optional rows 10ms
+   × repeats complete weekly intent and bond reports after codec reload and roster reordering 2ms
+   × recovers once when later Mansion relief reaches the resume boundary 96ms
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts (43 tests | 4 failed) 2450ms
+     × uses post-tile Authority after starting at 70 116ms
+     × uses post-tile Authority after starting at 100 41ms
+     × updates a disabled assigned post and preserves NPC health 74ms
+     × reloads a v12 NPC at false/95, rests only after clearing the post, and resumes at 80 101ms
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts (19 tests | 1 failed) 2497ms
+   × suppresses a Hall post context for one closing week then resumes the saved post 165ms
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (6 tests | 4 failed) 171ms
+   × pins every shipped NPC_INTERACTION value and freezes nested data 56ms
+   × reports exact diagnostics for malformed interaction catalog fields 14ms
+   × mutation probe catches a wrong diagnostic path and a changed shipped numeric value 25ms
+   × rejects removed request thresholds with exact diagnostic paths 6ms
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (15 tests | 1 failed) 727ms
+   × two NPCs sharing one life record each get one weekly update 84ms
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts (3 tests | 1 failed) 859ms
+   × preserves bonds through existing city and NPC commands 230ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests | 8 failed) 7177ms
+   × Seek Player can ask below the old Arousal and affection edges 163ms
+   × request cap uses descending Seek Player score then ordinal id 118ms
+   × decline and expiry scale impatient toward zero 146ms
+   × rest recovery does not replay household updates 125ms
+   × ordered rest recovers once and merges report ids 119ms
+   × Order rest then unassign retains relief and clears the flag 104ms
+   × rest recovery feeds the later Bedroom Stress effect 99ms
+   × intent selection precedes Bedroom affection gain 44ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts (46 tests | 1 failed) 9000ms
+   × Date preserves the existing posted recovery rule 67ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 3 failed) 43605ms
+   × Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week 141ms
+   × ANSWER_NOTICE on an imported request follows C2 choice rules atomically 44ms
+   × AstraP1: Order rest recovers an exhausted posted NPC exactly once 25ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 77 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > two NPCs sharing one life record each get one weekly update
+AssertionError: expected [ 45, 45 ] to deeply equal [ 41, 41 ]
+
+- Expected
++ Received
+
+  [
+-   41,
+-   41,
++   45,
++   45,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:158:78
+    156|   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK'…
+    157|   if (!result.success) throw Error(JSON.stringify(result.error));
+    158|   expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.st…
+       |                                                                              ^
+    159|   expect(state.npcs[0].life.stress).toBe(50);
+    160| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > suppresses a Hall post context for one closing week then resumes the saved post
+AssertionError: expected 45 to be 41 // Object.is equality
+
+- Expected
++ Received
+
+- 41
++ 45
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts:57:38
+     55|   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs…
+     56|   expect(r.next.npcs[0].character.skills.management).toBe(81);
+     57|   expect(r.next.npcs[0].life.stress).toBe(41);
+       |                                      ^
+     58|   expect(r.report!.mansion!.training).toStrictEqual([{id,skill:'manage…
+     59|   expect(buildItemWeekContext(r.next).postSkills['field-1'].management…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves bonds through existing city and NPC commands
+AssertionError: expected [ { a: 'npc_w1_guild_0', …(5) } ] to strictly equal [ { a: 'npc_w1_guild_0', …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "a": "npc_w1_guild_0",
+      "b": "npc_w2_guild_0",
+-     "closeness": 12,
++     "closeness": 10,
+      "lovers": false,
+      "rivalry": 0,
+      "since": 1,
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:68:41
+     66|     if (type === 'END_WEEK') bonds = bonds.map((bond: Bond) => ({ ...b…
+     67|     state = act(state, type, fields).next;
+     68|     expect(Reflect.get(state, 'bonds')).toStrictEqual(bonds);
+       |                                         ^
+     69|     expect(Reflect.get(state.player, 'road')).toStrictEqual({ light: 0…
+     70|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > returns exact bond bands at every threshold and combined state
+Error: [vitest] No "bondBand" export is defined on the "@haven/core" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@haven/core"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:84
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:37:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > creates one canonical first meeting bond at ten without same tick drift
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:40:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > meets across homes only through the same current Hobby and hobby
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:43:98
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > meets Socialise neighbours at their shared home
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:46:76
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > limits a full twenty person Hall to one new bond per NPC using its seeded shuffle
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:49:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > never adds a sixth bond and de duplicates overlapping meeting groups
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:52:163
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drifts existing closeness by met shared hobby and absence
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:55:193
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses both jealousy fifty and affection sixty for rivalry
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:58:519
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses Mind gap thirty nine and forty for rivalry
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:61:216
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > adds simultaneous rivalry causes and otherwise decays once
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:64:299
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > removes only zero closeness zero rivalry edges after drift
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:67:148
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > starts lovers at post drift closeness eighty but not seventy nine
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:70:222
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > requires neglect three on both endpoints for lovers
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:73:256
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses the exact ten percent lovers salt and skips ineligible draws
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:76:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > preserves one lover per NPC when several close candidates qualify
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:79:145
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > ends lovers below sixty and preserves the edge at sixty
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:82:131
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > pulls Mind only at post drift closeness sixty
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:85:175
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > aggregates Mind pulls from the start values rather than updated neighbours
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:88:122
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses last weeks same home friendship and rivalry in work Stress
+AssertionError: expected { mind: 50, lust: +0, …(10) } to strictly equal { mind: 50, lust: +0, …(10) }
+
+- Expected
++ Received
+
+@@ -34,8 +34,8 @@
+      "vagina": {
+        "exp": 0,
+        "level": "novice",
+      },
+    },
+-   "stress": 12,
++   "stress": 14,
+    "working": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:92:455
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > rounds work Stress only after Authority lazy and home terms
+AssertionError: expected 16 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 16
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:96:639
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > applies a newly crossed friendship to the following weeks work only
+AssertionError: expected 44 to be 40 // Object.is equality
+
+- Expected
++ Received
+
+- 40
++ 44
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:99:168
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > adds rival jealousy before cap halving and trait scaling
+AssertionError: expected 22 to be 24 // Object.is equality
+
+- Expected
++ Received
+
+- 24
++ 22
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:102:709
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses old rivalry for jealousy before crossing the next band
+AssertionError: expected 59 to be 61 // Object.is equality
+
+- Expected
++ Received
+
+- 61
++ 59
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:105:358
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops only incident bonds idempotently without modifying another NPC record
+AssertionError: Missing simulation export dropNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:108:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > sells an imported slave with a lover and leaves a valid next save
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:112:414
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > releases bonded NPCs through both public release paths
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:115:503
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops bonds on each term refusal before the surviving intent step
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:119:586
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops a servants lover edge when an unanswered renewal removes her
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:123:255
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops a sacrificing Wifes bonds before stored home effects
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:128:278
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > reports each newly crossed bond threshold exactly once and freezes all optional rows
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:138:321
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > repeats complete weekly intent and bond reports after codec reload and roster reordering
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:149:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > recovers once when later Mansion relief reaches the resume boundary
+AssertionError: expected 88 to be 80 // Object.is equality
+
+- Expected
++ Received
+
+- 80
++ 88
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:154:447
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > reads all integer intent factors without mutating the imported session
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:50:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > scores each eligible intent with the shipped weights and three ordered labels
+AssertionError: Missing core export intentScores: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ scores packages/simulation/src/__tests__/npc-intents.test.ts:19:37
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:59:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > truncates each signed contribution before summing
+AssertionError: Missing core export intentScores: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ scores packages/simulation/src/__tests__/npc-intents.test.ts:19:37
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:65:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > restores integer factor reads from a valid fractional import without rewriting it
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:68:267
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > forces Rest for a not working NPC even when Seek Player scores higher
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:72:210
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > keeps a consent locked NPC out of Seek Player and never selects Seek man
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:76:305
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > decays drives once before scoring with floors and integer writes
+AssertionError: expected [ 5, 15, 4, 6 ] to strictly equal [ +0, 5, +0, 1 ]
+
+- Expected
++ Received
+
+  [
+-   0,
+    5,
+-   0,
+-   1,
++   15,
++   4,
++   6,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:80:616
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > expires a request before sadness easing and before the intent outcome
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:83:237
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > stamps request decline and adds ten sadness without spending a point
+AssertionError: expected +0 to be 10 // Object.is equality
+
+- Expected
++ Received
+
+- 10
++ 0
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:86:345
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > counts a refusal only this week and next week
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:90:168
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > uses only an enabled fully staffed matching hobby venue
+AssertionError: Missing core export intentFactors: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ factors packages/simulation/src/__tests__/npc-intents.test.ts:18:38
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:94:69
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > stores the venue hobby or the parity hobby with exactly three labels
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:99:216
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > applies fixed Rest relief and clamps the bottom
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:102:95
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > applies Hobby relief and joy with one final integer write
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:105:206
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > socialises for recognition without resetting neglect
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:108:238
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > seeks only an existing lonely lover and halves Arousal
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:111:152
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > ranks Seek Player requests by score then id with an exact unasked remainder
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:118:87
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > keeps renewal and lifelong notices out of requests and unasked
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:122:320
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > does not create a request from the old thresholds alone
+AssertionError: expected 'request' to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+"request"
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:125:209
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > resumes work after intent relief and merges one recovered event
+AssertionError: expected 84 to be 76 // Object.is equality
+
+- Expected
++ Received
+
+- 76
++ 84
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:129:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > resolves an imported locked pending refusal before late lock clearing
+AssertionError: expected null to strictly equal { id: 'rest', week: 3, …(2) }
+
+- Expected:
+{
+  "factors": [
+    "high Stress",
+    "high Arousal",
+    "sad",
+  ],
+  "hobby": null,
+  "id": "rest",
+  "week": 3,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:135:33
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-intents.test.ts > keeps ties reloads and unrelated random streams deterministic
+AssertionError: Missing simulation export runIntentStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-intents.test.ts:15:57
+     13| function api<T>(owner: object, name: string, source: string): T {
+     14|   const fn: unknown = Reflect.get(owner, name);
+     15|   expect(typeof fn, `Missing ${source} export ${name}`).toBe('function…
+       |                                                         ^
+     16|   return fn as T;
+     17| }
+ ❯ run packages/simulation/src/__tests__/npc-intents.test.ts:40:28
+ ❯ packages/simulation/src/__tests__/npc-intents.test.ts:139:247
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-consent.test.ts > Date preserves the existing posted recovery rule
+AssertionError: expected [ 84, false, 'field-1' ] to strictly equal [ 76, true, 'field-1' ]
+
+- Expected
++ Received
+
+  [
+-   76,
+-   true,
++   84,
++   false,
+    "field-1",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts:256:340
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week
+AssertionError: expected [ 30, false, 'field-1' ] to strictly equal [ 26, false, 'field-1' ]
+
+- Expected
++ Received
+
+  [
+-   26,
++   30,
+    false,
+    "field-1",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:264:124
+    262|     refuse(resting, 'NPC_ACTION', { npcId, action: 'orderRest' }, 'RES…
+    263|     const closed = end(resting);
+    264|     expect([closed.next.npcs[0].life.stress, closed.next.npcs[0].inter…
+       |                                                                                                                            ^
+    265|     expect(closed.next.player.actions).toStrictEqual({ week: state.cit…
+    266|     expect(points(closed.next)).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request follows C2 choice rules atomically
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -923,11 +923,11 @@
+            "anger": 0,
+            "fear": 10,
+            "hope": 70,
+            "jealousy": 0,
+            "joy": 50,
+-           "sadness": 20,
++           "sadness": 10,
+            "shame": 0,
+            "stress": 20,
+          },
+          "gender": "female",
+          "health": 100,
+@@ -994,11 +994,11 @@
+        "intent": null,
+        "interaction": {
+          "consentLocked": false,
+          "forcedThisTerm": 0,
+          "lastActionWeek": {},
+-         "lastRefusedWeek": 2,
++         "lastRefusedWeek": null,
+          "orderedRest": false,
+          "weeksNeglected": 0,
+        },
+        "life": {
+          "arousal": 0,
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:479:22
+    477|     expected.npcs[0].household.notice = null;
+    478|     expected.city.revision += 1;
+    479|     expect(declined).toStrictEqual(expected);
+       |                      ^
+    480|     expect(bytes(state)).toBe(before);
+    481|     for (const choice of ['renew', 'release']) refuse(state, 'ANSWER_N…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP1: Order rest recovers an exhausted posted NPC exactly once
+AssertionError: expected 80 to be 72 // Object.is equality
+
+- Expected
++ Received
+
+- 72
++ 80
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:493:29
+    491|     const opening = imported(state), closed = end(act(opening, 'orderR…
+    492|     const npc = closed.next.npcs[0];
+    493|     expect(npc.life.stress).toBe(expectedStress);
+       |                             ^
+    494|     expect(npc.life.working).toBe(true);
+    495|     expect(npc.life.history.counters.recovered).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > Seek Player can ask below the old Arousal and affection edges
+AssertionError: expected null to be 'request' // Object.is equality
+
+- Expected:
+"request"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:35:332
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request cap uses descending Seek Player score then ordinal id
+AssertionError: expected { actions: [], …(2) } to strictly equal { actions: [], …(3) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,6 @@
+    "requests": [
+      "npc_w2_guild_0",
+      "npc_w5_guild_0",
+      "npc_w3_guild_0",
+    ],
+-   "unasked": [
+-     "npc_w4_guild_0",
+-     "npc_w1_guild_0",
+-     "npc_w6_guild_0",
+-   ],
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:38:236
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > decline and expiry scale impatient toward zero
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -923,11 +923,11 @@
+            "anger": 0,
+            "fear": 10,
+            "hope": 70,
+            "jealousy": 0,
+            "joy": 50,
+-           "sadness": 20,
++           "sadness": 10,
+            "shame": 0,
+            "stress": 20,
+          },
+          "gender": "female",
+          "health": 100,
+@@ -994,11 +994,11 @@
+        "intent": null,
+        "interaction": {
+          "consentLocked": false,
+          "forcedThisTerm": 0,
+          "lastActionWeek": {},
+-         "lastRefusedWeek": 2,
++         "lastRefusedWeek": null,
+          "orderedRest": false,
+          "weeksNeglected": 0,
+        },
+        "life": {
+          "arousal": 0,
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:48:481
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > rest recovery does not replay household updates
+AssertionError: expected [ 99, 11, 75, true ] to strictly equal [ 99, 11, 67, true ]
+
+- Expected
++ Received
+
+  [
+    99,
+    11,
+-   67,
++   75,
+    true,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:106:410
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > ordered rest recovers once and merges report ids
+AssertionError: expected [ 80, true, false, 1 ] to strictly equal [ 72, true, false, 1 ]
+
+- Expected
++ Received
+
+  [
+-   72,
++   80,
+    true,
+    false,
+    1,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:109:288
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > Order rest then unassign retains relief and clears the flag
+AssertionError: expected [ 30, false, null, 5 ] to strictly equal [ 26, false, null, 5 ]
+
+- Expected
++ Received
+
+  [
+-   26,
++   30,
+    false,
+    null,
+    5,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:112:335
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > rest recovery feeds the later Bedroom Stress effect
+AssertionError: expected [ 73, true, 51, 1, false ] to strictly equal [ 65, true, 51, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   65,
++   73,
+    true,
+    51,
+    1,
+    false,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:115:535
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > intent selection precedes Bedroom affection gain
+AssertionError: expected null to be 'request' // Object.is equality
+
+- Expected:
+"request"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:121:422
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > uses post-tile Authority after starting at 70
+AssertionError: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:175:40
+    173|     const r = end(s);
+    174|     expect(r.next.city.society!.order.authority >= 70).toBe(authority …
+    175|     expect(r.next.npcs[0].life.stress).toBe(want);
+       |                                        ^
+    176|   });
+    177|   it('updates a disabled assigned post and preserves NPC health', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > uses post-tile Authority after starting at 100
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:175:40
+    173|     const r = end(s);
+    174|     expect(r.next.city.society!.order.authority >= 70).toBe(authority …
+    175|     expect(r.next.npcs[0].life.stress).toBe(want);
+       |                                        ^
+    176|   });
+    177|   it('updates a disabled assigned post and preserves NPC health', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > updates a disabled assigned post and preserves NPC health
+AssertionError: expected { mind: 70, lust: 23, …(10) } to match object { stress: 92, working: false }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "stress": 92,
++   "stress": 100,
+    "working": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:181:33
+    179|     s = action(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }…
+    180|     const health = s.npcs.map(n => n.character.health), r = end(s);
+    181|     expect(r.next.npcs[0].life).toMatchObject({ stress: 92, working: f…
+       |                                 ^
+    182|     expect(r.next.npcs.map(n => n.character.health)).toEqual(health);
+    183|     expect(r.report).toMatchObject({ npcLife: { exhausted: ['npc_w1_gu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/77]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > reloads a v12 NPC at false/95, rests only after clearing the post, and resumes at 80
+AssertionError: expected { mind: 70, lust: 23, …(10) } to match object { stress: 82, working: false }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "stress": 82,
++   "stress": 90,
+    "working": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:193:53
+    191|     s = action(loaded.state, 'UNASSIGN_NPC', { npcId: 'npc_w1_guild_0'…
+    192|     for (const [stress, working] of [[82, false], [69, true], [56, tru…
+    193|       const r = end(s); expect(r.next.npcs[0].life).toMatchObject({ st…
+       |                                                     ^
+    194|       expect(r.report).toMatchObject(stress === 69 ? { npcLife: { exha…
+    195|       expect(Object.hasOwn(r.report!, 'npcLife')).toBe(stress === 69);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/77]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > pins every shipped NPC_INTERACTION value and freezes nested data
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -108,10 +108,12 @@
+      "perAction": 2,
+      "weeklyCap": 10,
+    },
+    "marker": "TRIAL",
+    "requests": {
++     "affectionMin": 40,
++     "arousalMin": 80,
+      "expireAffection": -3,
+      "perWeek": 3,
+      "refuseAffection": -3,
+    },
+    "traits": {
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:69:18
+     67| it('pins every shipped NPC_INTERACTION value and freezes nested data',…
+     68|   const actual = shipped();
+     69|   expect(actual).toStrictEqual(EXPECTED);
+       |                  ^
+     70|   const file = new URL('../../data/npc-interaction.json', import.meta.…
+     71|   expect(existsSync(file), 'Shipped npc-interaction.json exists').toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/77]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > reports exact diagnostics for malformed interaction catalog fields
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -108,10 +108,12 @@
+      "perAction": 2,
+      "weeklyCap": 10,
+    },
+    "marker": "TRIAL",
+    "requests": {
++     "affectionMin": 40,
++     "arousalMin": 80,
+      "expireAffection": -3,
+      "perWeek": 3,
+      "refuseAffection": -3,
+    },
+    "traits": {
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:82:28
+     80| it('reports exact diagnostics for malformed interaction catalog fields…
+     81|   const validate = required<Validate>('validateNpcInteraction'), actua…
+     82|   expect(validate(actual)).toStrictEqual(EXPECTED);
+       |                            ^
+     83|   const rows: [string, unknown, string][] = [
+     84|     ['marker', 'LIVE', 'expected TRIAL'], ['actionPointsPerWeek', 0, '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/77]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > mutation probe catches a wrong diagnostic path and a changed shipped numeric value
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -108,10 +108,12 @@
+      "perAction": 2,
+      "weeklyCap": 10,
+    },
+    "marker": "TRIAL",
+    "requests": {
++     "affectionMin": 40,
++     "arousalMin": 80,
+      "expireAffection": -3,
+      "perWeek": 3,
+      "refuseAffection": -3,
+    },
+    "traits": {
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:146:18
+    144|   const numericMutation = structuredClone(actual); numericMutation.act…
+    145|   expect(() => expect(numericMutation).toStrictEqual(EXPECTED)).toThro…
+    146|   expect(actual).toStrictEqual(EXPECTED);
+       |                  ^
+    147| });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/77]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > rejects removed request thresholds with exact diagnostic paths
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ exactError packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:56:17
+     54|   let error: unknown;
+     55|   try { run(); } catch (caught) { error = caught; }
+     56|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+     57|   expect((error as Error).name).toBe('CatalogError');
+     58|   expect((error as Error).message).toBe(message);
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:201:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/77]⎯
+
+
+ Test Files  10 failed | 2 passed (12)
+      Tests  77 failed | 219 passed (296)
+   Start at  16:26:07
+   Duration  46.66s (transform 10.13s, setup 0ms, import 19.71s, tests 76.19s, environment 5ms)
+

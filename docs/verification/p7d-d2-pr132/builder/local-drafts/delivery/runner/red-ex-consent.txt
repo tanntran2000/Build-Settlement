@@ -1,0 +1,52 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-consent
+UTC start: 2026-12-13T09:10:22.432Z
+
+UTC start: 2026-12-13T09:10:22.435Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts (46 tests | 1 failed) 5693ms
+   × Date preserves the existing posted recovery rule 59ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 45 passed (46)
+   Start at  16:10:24
+   Duration  7.82s (transform 1.40s, setup 0ms, import 1.78s, tests 5.69s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-consent.test.ts > Date preserves the existing posted recovery rule
+AssertionError: expected [ 84, false, 'field-1' ] to strictly equal [ 76, true, 'field-1' ]
+
+- Expected
++ Received
+
+  [
+-   76,
+-   true,
++   84,
++   false,
+    "field-1",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts:256:340
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:10:32.910Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-consent
+UTC end: 2026-12-13T09:10:32.912Z

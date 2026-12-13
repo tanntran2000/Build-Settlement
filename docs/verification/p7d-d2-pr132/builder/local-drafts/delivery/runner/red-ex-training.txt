@@ -1,0 +1,52 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-training
+UTC start: 2026-12-13T09:10:43.882Z
+
+UTC start: 2026-12-13T09:10:43.884Z
+Command: npx vitest run packages/simulation/src/__tests__/mansion-training.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts (19 tests | 1 failed) 752ms
+   × suppresses a Hall post context for one closing week then resumes the saved post 46ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  16:10:46
+   Duration  2.56s (transform 1.16s, setup 0ms, import 1.48s, tests 752ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > suppresses a Hall post context for one closing week then resumes the saved post
+AssertionError: expected 45 to be 41 // Object.is equality
+
+- Expected
++ Received
+
+- 41
++ 45
+
+ ❯ packages/simulation/src/__tests__/mansion-training.test.ts:57:38
+     55|   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs…
+     56|   expect(r.next.npcs[0].character.skills.management).toBe(81);
+     57|   expect(r.next.npcs[0].life.stress).toBe(41);
+       |                                      ^
+     58|   expect(r.report!.mansion!.training).toStrictEqual([{id,skill:'manage…
+     59|   expect(buildItemWeekContext(r.next).postSkills['field-1'].management…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:10:48.779Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-training
+UTC end: 2026-12-13T09:10:48.781Z

@@ -1,0 +1,17 @@
+fix(simulation): own npc drive records and order report ids; Astra r1
+
+Detach each NPC's needs and emotions before End Week writes, isolate the
+answered NPC's records on a request decline, and sort published exhaustion
+and recovery ids without changing roster order. Add public-boundary alias,
+codec, ordering and above-floor Authority regressions.
+
+RED: four reviewed defects reproduced; one Authority control passed.
+GREEN: touched files 82/82, typecheck clean, full unit 3991/3991.
+
+Owner (Tân), verbatim: "Sửa P1 + P2 (1)(3) (Recommended)".
+
+Correction 20 items 1-3, verbatim:
+
+1. **P1 (shared drive records).** Every End Week and every `ANSWER_NOTICE` decline gives each NPC it writes its own `character.needs` and `character.emotions` objects (shallow copies) before the first write to either, so a live roster whose NPCs share one needs or emotions object gives the same result as its JSON round trip. In End Week the copy happens once for every NPC right after the roster is cloned and before any step that writes needs or emotions (expiry sadness, drives, intents); in the decline path it happens for the answered NPC before the sadness write (`household-week.ts:145`). The command input stays unchanged. Tests in `npc-bonds-week.test.ts`: (a) End Week on two neutral Hall NPCs, both intimacy 100 and Hobby intent, the second sharing the first's `needs` object, equals End Week on `JSON.parse(JSON.stringify(input))` (each finishes at intimacy 90), and the input is deep-equal to a snapshot taken before the call; (b) the same with a shared `emotions` object; (c) a declined request whose NPC shares `emotions` with another NPC raises only the answered NPC's sadness.
+2. **P2 (1) (report order).** The End Week report lists `npcLife.exhausted` and `npcLife.recovered` in ordinal id order, whatever the roster order; the state roster order is not changed. Test in `npc-bonds-week.test.ts`: two working Hall residents on distinct valid posts, both Stress 95, a stored rival bond at rivalry 60 with closeness below 60, neutral traits, no Authority reduction; End Week with the roster and profiles in id order and reversed gives the same `npcLife.exhausted` (both ids, ascending) and the same per-id state.
+3. **P2 (3) (Authority wiring).** An additive public-command test in `npc-life-week.test.ts` after E15 (E15 unchanged): End Week where the opening and closing Authority differ, with the NPC's starting Stress high enough that neither value reaches the 0 floor, asserts the exact final Stress from the closing Authority and that it differs from the opening-Authority value (both numbers worked out in the test comment).

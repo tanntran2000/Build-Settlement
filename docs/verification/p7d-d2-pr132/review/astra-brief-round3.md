@@ -1,0 +1,18 @@
+P7-D PR D2 independent review, round 3 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR #132 (branch feat/p7d-d2-intents-bonds). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+New head: 1b8937452382ab28d7166ec3144a0761be33b111 (tree b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f). Round 2 reviewed head: e3766f9cf8cd89ca873e9ba844ccdf90e484243f. Base main e74dc8f7f7536ffe18bacd183664d4e6b359028c. Run `git fetch origin` first. One new commit: "fix(simulation): clone each npc separately in end week and notices; Astra r2".
+
+Your round 2 verdict (FAIL): C:/Users/Admin/.t3/local-drafts/p7d-prD2/astra-review/astra-round2.md (SHA-256 5011c9277319734ccf121cda44d0ae57d8329a83472f5f01d0339bb38eeb7ebb).
+Binding: plan docs/superpowers/plans/2026-12-12-p7d-intents-bonds.md on docs/p7-npc-design at e8cb3f1fb945c3424935e1b1baeb4ffff7a6d599 — read Corrections 21 and 22 (binding for this round); Corrections 17–20 still apply.
+Owner (Tân), verbatim, in order: "Sửa P1 + P2 (1)(3) (Recommended)" (C20); "Sửa tận gốc (Recommended)" (C21: per-NPC clone at End Week and both ANSWER_NOTICE branches only); "Đổi ghim thành 15 + số NPC (Recommended)" (C22: the End Week clone-count pin becomes 15 + state.npcs.length). C21 item 4 deliberately leaves the same pattern in npc-interaction-command.ts:116,163, world-npc.ts:31, mansion-command.ts:40 and npc-acquisition.ts:117 untouched (pre-existing, logged as a follow-up); you may list them as P3 but they do not block this round. P2 (2) meeting pairs stays deferred: Claude's 100-NPC tick at 1b89374 is head median 41.82 ms (week 1) and 43.59 ms (after 11 weeks, 250 bonds), base 31.47 ms, budget 50 ms met.
+Builder report: C:/Users/Admin/.t3/local-drafts/p7d-prD2/delivery/ASTRA-FIX2-REPORT.md (RED 4/4 at e3766f9, HOLD on the clone pin, release, diff in delivery/runner/fix2-diff.txt).
+
+Check and report:
+1. Round 2 P1 closed: in End Week (character-life-command.ts) and in both ANSWER_NOTICE branches (household-week.ts) no object in the result is reachable from two NPCs; the Correction 20 shallow copies were removed only where now redundant; live results equal the JSON round trip for C21 tests 3(a)–(d); command input unchanged; failure still returns the original session.
+2. C22: only the one assertion at end-week-checks.test.ts:109 changed, to POST_TASK1_END_WEEK_CLONES + state.npcs.length, still exact; POST_TASK1_END_WEEK_CLONES still 15.
+3. The new tests are strong; Correction 20 tests unchanged and still meaningful; scope is the four files C21/C22 allow; no BOM/line-ending change; no .github/, package.json, lockfile or dependency change.
+4. Determinism (LAW-03), invariants (LAW-04) and all-or-nothing commands at the new head; any remaining in-place write in the D2 diff that two NPCs could still share inside End Week or ANSWER_NOTICE.
+
+Context (not for you to re-run): Builder at 1b89374: gates 1–7 exit 0, unit 3,995/3,995, CI=1 smoke 506/506. Claude Tester re-run of gates and smoke is in progress.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/p7d-prD2/astra-review/astra-round3.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

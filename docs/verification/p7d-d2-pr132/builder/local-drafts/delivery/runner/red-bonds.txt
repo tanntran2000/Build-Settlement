@@ -1,0 +1,501 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-bonds
+UTC start: 2026-12-13T09:07:57.985Z
+
+UTC start: 2026-12-13T09:07:57.988Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-bonds-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts (34 tests | 32 failed) 625ms
+   × returns exact bond bands at every threshold and combined state 9ms
+   × creates one canonical first meeting bond at ten without same tick drift 25ms
+   × meets across homes only through the same current Hobby and hobby 5ms
+   × meets Socialise neighbours at their shared home 5ms
+   × limits a full twenty person Hall to one new bond per NPC using its seeded shuffle 8ms
+   × never adds a sixth bond and de duplicates overlapping meeting groups 6ms
+   × drifts existing closeness by met shared hobby and absence 5ms
+   × uses both jealousy fifty and affection sixty for rivalry 4ms
+   × uses Mind gap thirty nine and forty for rivalry 5ms
+   × adds simultaneous rivalry causes and otherwise decays once 7ms
+   × removes only zero closeness zero rivalry edges after drift 4ms
+   × starts lovers at post drift closeness eighty but not seventy nine 7ms
+   × requires neglect three on both endpoints for lovers 6ms
+   × uses the exact ten percent lovers salt and skips ineligible draws 1ms
+   × preserves one lover per NPC when several close candidates qualify 5ms
+   × ends lovers below sixty and preserves the edge at sixty 5ms
+   × pulls Mind only at post drift closeness sixty 4ms
+   × aggregates Mind pulls from the start values rather than updated neighbours 5ms
+   × uses last weeks same home friendship and rivalry in work Stress 32ms
+   × rounds work Stress only after Authority lazy and home terms 14ms
+   × applies a newly crossed friendship to the following weeks work only 42ms
+   × adds rival jealousy before cap halving and trait scaling 21ms
+   × uses old rivalry for jealousy before crossing the next band 22ms
+   × drops only incident bonds idempotently without modifying another NPC record 1ms
+   × sells an imported slave with a lover and leaves a valid next save 51ms
+   × releases bonded NPCs through both public release paths 35ms
+   × drops bonds on each term refusal before the surviving intent step 28ms
+   × drops a servants lover edge when an unanswered renewal removes her 27ms
+   × drops a sacrificing Wifes bonds before stored home effects 34ms
+   × reports each newly crossed bond threshold exactly once and freezes all optional rows 4ms
+   × repeats complete weekly intent and bond reports after codec reload and roster reordering 1ms
+   × recovers once when later Mansion relief reaches the resume boundary 34ms
+
+ Test Files  1 failed (1)
+      Tests  32 failed | 2 passed (34)
+   Start at  16:08:01
+   Duration  2.71s (transform 1.33s, setup 0ms, import 1.69s, tests 625ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 32 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > returns exact bond bands at every threshold and combined state
+Error: [vitest] No "bondBand" export is defined on the "@haven/core" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@haven/core"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:84
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:37:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > creates one canonical first meeting bond at ten without same tick drift
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:40:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > meets across homes only through the same current Hobby and hobby
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:43:98
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > meets Socialise neighbours at their shared home
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:46:76
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > limits a full twenty person Hall to one new bond per NPC using its seeded shuffle
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:49:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > never adds a sixth bond and de duplicates overlapping meeting groups
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:52:163
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drifts existing closeness by met shared hobby and absence
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:55:193
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses both jealousy fifty and affection sixty for rivalry
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:58:519
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses Mind gap thirty nine and forty for rivalry
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:61:216
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > adds simultaneous rivalry causes and otherwise decays once
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:64:299
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > removes only zero closeness zero rivalry edges after drift
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:67:148
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > starts lovers at post drift closeness eighty but not seventy nine
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:70:222
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > requires neglect three on both endpoints for lovers
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:73:256
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses the exact ten percent lovers salt and skips ineligible draws
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:76:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > preserves one lover per NPC when several close candidates qualify
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:79:145
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > ends lovers below sixty and preserves the edge at sixty
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:82:131
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > pulls Mind only at post drift closeness sixty
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:85:175
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > aggregates Mind pulls from the start values rather than updated neighbours
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:88:122
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses last weeks same home friendship and rivalry in work Stress
+AssertionError: expected { mind: 50, lust: +0, …(10) } to strictly equal { mind: 50, lust: +0, …(10) }
+
+- Expected
++ Received
+
+@@ -34,8 +34,8 @@
+      "vagina": {
+        "exp": 0,
+        "level": "novice",
+      },
+    },
+-   "stress": 12,
++   "stress": 14,
+    "working": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:92:455
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > rounds work Stress only after Authority lazy and home terms
+AssertionError: expected 16 to be 13 // Object.is equality
+
+- Expected
++ Received
+
+- 13
++ 16
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:96:639
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > applies a newly crossed friendship to the following weeks work only
+AssertionError: expected 44 to be 40 // Object.is equality
+
+- Expected
++ Received
+
+- 40
++ 44
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:99:168
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > adds rival jealousy before cap halving and trait scaling
+AssertionError: expected 22 to be 24 // Object.is equality
+
+- Expected
++ Received
+
+- 24
++ 22
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:102:709
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > uses old rivalry for jealousy before crossing the next band
+AssertionError: expected 59 to be 61 // Object.is equality
+
+- Expected
++ Received
+
+- 61
++ 59
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:105:358
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops only incident bonds idempotently without modifying another NPC record
+AssertionError: Missing simulation export dropNpcBonds: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:108:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > sells an imported slave with a lover and leaves a valid next save
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:112:414
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > releases bonded NPCs through both public release paths
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:115:503
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops bonds on each term refusal before the surviving intent step
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:119:586
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops a servants lover edge when an unanswered renewal removes her
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:123:255
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > drops a sacrificing Wifes bonds before stored home effects
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:128:278
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > reports each newly crossed bond threshold exactly once and freezes all optional rows
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ run packages/simulation/src/__tests__/npc-bonds-week.test.ts:26:28
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:138:321
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > repeats complete weekly intent and bond reports after codec reload and roster reordering
+AssertionError: Missing simulation export runBondStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-bonds-week.test.ts:18:153
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:149:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/32]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-week.test.ts > recovers once when later Mansion relief reaches the resume boundary
+AssertionError: expected 88 to be 80 // Object.is equality
+
+- Expected
++ Received
+
+- 80
++ 88
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-week.test.ts:154:447
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/32]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:08:04.344Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-bonds
+UTC end: 2026-12-13T09:08:04.346Z

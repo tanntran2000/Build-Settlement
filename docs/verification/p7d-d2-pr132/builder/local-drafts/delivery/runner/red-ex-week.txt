@@ -1,0 +1,207 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-week
+UTC start: 2026-12-13T09:08:55.077Z
+
+UTC start: 2026-12-13T09:08:55.082Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests | 8 failed) 2633ms
+   × Seek Player can ask below the old Arousal and affection edges 57ms
+   × request cap uses descending Seek Player score then ordinal id 35ms
+   × decline and expiry scale impatient toward zero 46ms
+   × rest recovery does not replay household updates 35ms
+   × ordered rest recovers once and merges report ids 30ms
+   × Order rest then unassign retains relief and clears the flag 34ms
+   × rest recovery feeds the later Bedroom Stress effect 37ms
+   × intent selection precedes Bedroom affection gain 20ms
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 25 passed (33)
+   Start at  16:08:58
+   Duration  4.80s (transform 1.39s, setup 0ms, import 1.78s, tests 2.63s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > Seek Player can ask below the old Arousal and affection edges
+AssertionError: expected null to be 'request' // Object.is equality
+
+- Expected:
+"request"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:35:332
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request cap uses descending Seek Player score then ordinal id
+AssertionError: expected { actions: [], …(2) } to strictly equal { actions: [], …(3) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,6 @@
+    "requests": [
+      "npc_w2_guild_0",
+      "npc_w5_guild_0",
+      "npc_w3_guild_0",
+    ],
+-   "unasked": [
+-     "npc_w4_guild_0",
+-     "npc_w1_guild_0",
+-     "npc_w6_guild_0",
+-   ],
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:38:236
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > decline and expiry scale impatient toward zero
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -923,11 +923,11 @@
+            "anger": 0,
+            "fear": 10,
+            "hope": 70,
+            "jealousy": 0,
+            "joy": 50,
+-           "sadness": 20,
++           "sadness": 10,
+            "shame": 0,
+            "stress": 20,
+          },
+          "gender": "female",
+          "health": 100,
+@@ -994,11 +994,11 @@
+        "intent": null,
+        "interaction": {
+          "consentLocked": false,
+          "forcedThisTerm": 0,
+          "lastActionWeek": {},
+-         "lastRefusedWeek": 2,
++         "lastRefusedWeek": null,
+          "orderedRest": false,
+          "weeksNeglected": 0,
+        },
+        "life": {
+          "arousal": 0,
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:48:481
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > rest recovery does not replay household updates
+AssertionError: expected [ 99, 11, 75, true ] to strictly equal [ 99, 11, 67, true ]
+
+- Expected
++ Received
+
+  [
+    99,
+    11,
+-   67,
++   75,
+    true,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:106:410
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > ordered rest recovers once and merges report ids
+AssertionError: expected [ 80, true, false, 1 ] to strictly equal [ 72, true, false, 1 ]
+
+- Expected
++ Received
+
+  [
+-   72,
++   80,
+    true,
+    false,
+    1,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:109:288
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > Order rest then unassign retains relief and clears the flag
+AssertionError: expected [ 30, false, null, 5 ] to strictly equal [ 26, false, null, 5 ]
+
+- Expected
++ Received
+
+  [
+-   26,
++   30,
+    false,
+    null,
+    5,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:112:335
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > rest recovery feeds the later Bedroom Stress effect
+AssertionError: expected [ 73, true, 51, 1, false ] to strictly equal [ 65, true, 51, 1, false ]
+
+- Expected
++ Received
+
+  [
+-   65,
++   73,
+    true,
+    51,
+    1,
+    false,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:115:535
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > intent selection precedes Bedroom affection gain
+AssertionError: expected null to be 'request' // Object.is equality
+
+- Expected:
+"request"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:121:422
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:09:03.422Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-week
+UTC end: 2026-12-13T09:09:03.423Z

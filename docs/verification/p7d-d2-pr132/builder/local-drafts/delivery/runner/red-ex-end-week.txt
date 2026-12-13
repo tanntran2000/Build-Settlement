@@ -1,0 +1,56 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-end-week
+UTC start: 2026-12-13T09:11:08.523Z
+
+UTC start: 2026-12-13T09:11:08.528Z
+Command: npx vitest run packages/simulation/src/__tests__/end-week-checks.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (15 tests | 1 failed) 234ms
+   × two NPCs sharing one life record each get one weekly update 28ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  16:11:11
+   Duration  2.15s (transform 1.18s, setup 0ms, import 1.53s, tests 234ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > two NPCs sharing one life record each get one weekly update
+AssertionError: expected [ 45, 45 ] to deeply equal [ 41, 41 ]
+
+- Expected
++ Received
+
+  [
+-   41,
+-   41,
++   45,
++   45,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:158:78
+    156|   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK'…
+    157|   if (!result.success) throw Error(JSON.stringify(result.error));
+    158|   expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.st…
+       |                                                                              ^
+    159|   expect(state.npcs[0].life.stress).toBe(50);
+    160| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:11:14.007Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-end-week
+UTC end: 2026-12-13T09:11:14.009Z

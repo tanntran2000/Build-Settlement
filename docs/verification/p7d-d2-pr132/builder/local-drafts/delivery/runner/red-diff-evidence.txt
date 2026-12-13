@@ -1,0 +1,322 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-diff-evidence
+UTC start: 2026-12-13T09:16:38.319Z
+
+UTC start: 2026-12-13T09:16:38.323Z
+Command: git diff --no-color --unified=3
+STDOUT:
+diff --git a/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+index 8c5e2db1..ff9a02c2 100644
+--- a/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
++++ b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+@@ -21,7 +21,7 @@ const EXPECTED = {
+   },
+   consent: { base: 0, clamp: [5, 95], status: { slave: 0, servant: 5, lifelong: 10 }, action: { date: 0, intimacy: -15 }, bands: { likely: 70, uncertain: 40 }, acceptRefusalTrust: 2 },
+   force: { base: 10, clamp: [5, 90], success: { fear: 5, resentment: 8, trust: -5, mind: 5, servantAffection: -5 }, failure: { resentment: 12, trust: -8, obedience: -5 }, renewalRefusedAt: 2 },
+-  requests: { arousalMin: 80, affectionMin: 40, perWeek: 3, refuseAffection: -3, expireAffection: -3 },
++  requests: { perWeek: 3, refuseAffection: -3, expireAffection: -3 },
+   jealousy: { affectionMin: 60, perAction: 2, weeklyCap: 10, decay: 5 },
+   traits: {
+     privacy: { mansionIntimacy: 10, hallIntimacy: -10, tavernDate: -10 }, tenderness: { kindMultiplier: 1.5, resentmentMultiplier: 2 },
+@@ -191,3 +191,22 @@ it('validates contiguous five-entry logs and matching pending refusal', () => {
+     for (const value of [-1, 0.5, NaN]) expect(interaction({ ...EMPTY_INTERACTION, lastActionWeek: { [action]: value } })).toBe(false);
+   }
+ });
++
++it('rejects removed request thresholds with exact diagnostic paths', () => { // D001
++  const validate = required<Validate>('validateNpcInteraction');
++  for (const [key, value] of [['arousalMin', 80], ['affectionMin', 40]] as const) {
++    const input = structuredClone(shipped());
++    Reflect.set(input.requests, key, value);
++    const message = `npc-interaction.json#requests: unexpected key ${key}`;
++    exactError(() => validate(input), message);
++    let caught: unknown;
++    try { validate(input); } catch (error) { caught = error; }
++    expect(caught).toBeInstanceOf(CatalogError);
++    const diagnostic = { name: (caught as Error).name, message: (caught as Error).message };
++    expect(diagnostic).toStrictEqual({ name: 'CatalogError', message });
++    expect(() => expect({ ...diagnostic, message: 'npc-interaction.json#actions: unexpected key ' + key })
++      .toStrictEqual({ name: 'CatalogError', message })).toThrowError();
++    const removedAccepted = { ...EXPECTED.requests, [key]: value };
++    expect(() => expect(removedAccepted).toStrictEqual(EXPECTED.requests)).toThrowError();
++  }
++});
+diff --git a/packages/simulation/src/__tests__/character-life-command.test.ts b/packages/simulation/src/__tests__/character-life-command.test.ts
+index d6e958ad..8e644183 100644
+--- a/packages/simulation/src/__tests__/character-life-command.test.ts
++++ b/packages/simulation/src/__tests__/character-life-command.test.ts
+@@ -8,6 +8,7 @@ import { afterEach,describe,expect,it,vi } from 'vitest';
+ import { executeCharacterLifeCommand,type CharacterLifeActionType,type CharacterLifeCommandResult } from '../character-life-command.js';
+ import * as delegates from '../world-npc.js';
+ import * as applies from '../world-npc-apply.js';
++import { runInteractionWeek } from '../npc-interaction-week.js';
+ 
+ function life(seed = 0): CharacterLifeSessionState {
+   const r = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+@@ -48,9 +49,9 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
+       expect(npc.household.notice).toBeNull();
+       expect(npc.household.contract!.weeksLeft).toBeGreaterThan(1);
+       npc.household.contract!.weeksLeft--;
+-      npc.interaction.weeksNeglected++;
+     }
+   }
++  const interactionReport = raw.type === 'END_WEEK' ? runInteractionWeek(next, { week: next.city.world.week, seed: next.city.world.worldMetadata.worldSeed }).report : undefined;
+   if (r.report) {
+     // These cases start with Guild recruits and no enabled market next week.
+     const recruited = s.city.society!.acquisition.week === r.report.week;
+@@ -58,7 +59,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
+     const household = { ...emptyHouseholdReport(), bought: recruited ? s.npcs.map(npc => npc.character.name) : [], wagesPaidMilli };
+     const stress = { before: s.player.character.emotions.stress, after: s.player.character.emotions.stress - 1 };
+     next.player.character.emotions.stress = stress.after;
+-    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
++    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 }, ...(interactionReport ? { interactions: interactionReport } : {}) } };
+   }
+   return { ...r, next };
+ }
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index 920799fa..caafa6e7 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -155,7 +155,7 @@ it('two NPCs sharing one life record each get one weekly update', () => {
+   state.npcs[1].life = state.npcs[0].life;
+   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+   if (!result.success) throw Error(JSON.stringify(result.error));
+-  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([45, 45]);
++  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([41, 41]);
+   expect(state.npcs[0].life.stress).toBe(50);
+ });
+ 
+diff --git a/packages/simulation/src/__tests__/mansion-training.test.ts b/packages/simulation/src/__tests__/mansion-training.test.ts
+index 55902c02..74e5ab72 100644
+--- a/packages/simulation/src/__tests__/mansion-training.test.ts
++++ b/packages/simulation/src/__tests__/mansion-training.test.ts
+@@ -54,12 +54,12 @@ it('suppresses a Hall post context for one closing week then resumes the saved p
+   const r=end(s);
+   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs[0].household.training).toBeNull();
+   expect(r.next.npcs[0].character.skills.management).toBe(81);
+-  expect(r.next.npcs[0].life.stress).toBe(45);
++  expect(r.next.npcs[0].life.stress).toBe(41);
+   expect(r.report!.mansion!.training).toStrictEqual([{id,skill:'management',gain:1}]);
+   expect(buildItemWeekContext(r.next).postSkills['field-1'].management).toBe(81);
+   const next=end(succeeded(r.next,'NEXT_WEEK').next);
+   expect(next.next.npcs[0].character.skills.management).toBe(81);
+-  expect(next.next.npcs[0].life.stress).toBe(49);
++  expect(next.next.npcs[0].life.stress).toBe(41);
+ });
+ it('keeps Mansion/Player training but grants no gain while Mansion upkeep is unpaid',()=>{
+   let s=setup(1);const id=s.npcs[0].character.id;
+diff --git a/packages/simulation/src/__tests__/npc-bonds-imports.test.ts b/packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+index 8f6e6dd3..cd886dc5 100644
+--- a/packages/simulation/src/__tests__/npc-bonds-imports.test.ts
++++ b/packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+@@ -63,6 +63,7 @@ it('preserves bonds through existing city and NPC commands', () => { // I002
+     ['NPC_ACTION', { npcId, action: 'talk' }], ['ASSIGN_NPC', { npcId, tileId: 'field-1' }], ['UNASSIGN_NPC', { npcId }],
+     ['END_WEEK', { expectedWeek: state.city.world.week }], ['NEXT_WEEK', {}],
+   ] as [string, Record<string, unknown>][]) {
++    if (type === 'END_WEEK') bonds = bonds.map((bond: Bond) => ({ ...bond, closeness: bond.closeness + 2 + Number(state.npcs[0].life.hobbies.some(h => state.npcs[1].life.hobbies.includes(h))) }));
+     state = act(state, type, fields).next;
+     expect(Reflect.get(state, 'bonds')).toStrictEqual(bonds);
+     expect(Reflect.get(state.player, 'road')).toStrictEqual({ light: 0, dark: 0, trait: null });
+diff --git a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+index 9232cbe6..d432f762 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+@@ -253,7 +253,7 @@ it('force costs precede the lifelong notice check',()=>{ // C034
+   const f=fixture(1,seedFor(2,0,'force',52,true));npc(f).character.relationshipToPlayer.affection=70;npc(f).household.obedience=50;Object.assign(npc(f).life,{lust:0,arousal:0});const forced=ok(pending(f),'ANSWER_REFUSAL',{choice:'force'}).next;expect(npc(forced).character.relationshipToPlayer.affection).toBe(70);expect(npc(end(forced).next).household.notice).toBe(null);
+ });
+ it('Date preserves the existing posted recovery rule',()=>{ // C035
+-  const s=winDate();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:90,working:false});s.city.society!.order.authority=0;const a=act(imported(s),'date');expect([npc(a).life.stress,npc(a).life.working]).toStrictEqual([80,false]);const r=end(a);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).postTileId]).toStrictEqual([84,false,'field-1']);
++  const s=winDate();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:90,working:false});s.city.society!.order.authority=0;const a=act(imported(s),'date');expect([npc(a).life.stress,npc(a).life.working]).toStrictEqual([80,false]);const r=end(a);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).postTileId]).toStrictEqual([76,true,'field-1']);
+ });
+ it('Intimacy Player Arousal is Mansion opening input',()=>{ // C036
+   const s=fixture(1,seedFor(2,0,'consent',95,true));s.player.needs.graceEndsWeek=1;const a=act(imported(s),'intimacy',{part:'hand'});expect(a.player.needs.arousal).toBe(45);expect(end(a).report!.mansion!.arousal).toStrictEqual({before:45,after:80});
+diff --git a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+index 71bff529..1545d931 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -249,7 +249,7 @@ it('scales tenderness and proud with one final truncation', () => {
+ });
+ 
+ it('Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week', () => {
+-  for (const [strength, stress] of [[0, 30], [50, 27], [100, 23]]) {
++  for (const [strength, stress] of [[0, 26], [50, 23], [100, 19]]) {
+     let state = fixture(); const npcId = state.npcs[0].character.id;
+     state.npcs[0].household.will.flaw = { id: 'lazy', strength };
+     state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
+@@ -265,7 +265,7 @@ it('Order rest suppresses post once and applies rest5 plus scaled extra15 at End
+     expect(closed.next.player.actions).toStrictEqual({ week: state.city.world.week + 1, entries: [], pending: null });
+     expect(points(closed.next)).toBe(5);
+     expect(core.buildItemWeekContext(closed.next).postSkills['field-1']).toStrictEqual(closed.next.npcs[0].character.skills);
+-    if (strength === 0) expect(end(ok(closed.next, 'NEXT_WEEK').next).next.npcs[0].life.stress).toBe(34);
++    if (strength === 0) expect(end(ok(closed.next, 'NEXT_WEEK').next).next.npcs[0].life.stress).toBe(26);
+   }
+   const unposted = fixture(); refuse(unposted, 'NPC_ACTION', { npcId: unposted.npcs[0].character.id, action: 'orderRest' }, 'NO_CITY_POST');
+   const mansion = ok(unposted, 'MOVE_NPC_HOME', { npcId: unposted.npcs[0].character.id, homeTileId: 'estate-1', roomId: 'room-3' }).next;
+@@ -441,6 +441,9 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
+       state = act(state, 'orderRest', { npcId: posted });
+       expect(points(state)).toBe(0);
+       const closed = end(state); expect(closed.next.npcs).toHaveLength(100);
++      expect(core.isNpcBondList(closed.next.bonds, closed.next.npcs)).toBe(true);
++      expect(closed.next.bonds.length <= 250).toBe(true);
++      for (const npc of closed.next.npcs) expect(closed.next.bonds.filter(b => b.since === closed.next.city.world.week && (b.a === npc.character.id || b.b === npc.character.id)).length <= 1).toBe(true);
+       expect(closed.next.player.actions).toStrictEqual({ week: state.city.world.week + 1, entries: [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }], pending: null });
+       reports.push(closed.report!); state = ok(closed.next, 'NEXT_WEEK').next;
+     }
+@@ -469,6 +472,8 @@ it('ANSWER_NOTICE on an imported request follows C2 choice rules atomically', ()
+     const declined = ok(state, 'ANSWER_NOTICE', { npcId, choice: 'decline' }).next;
+     const expected = structuredClone(state);
+     expected.npcs[0].character.relationshipToPlayer.affection = 47;
++    expected.npcs[0].interaction.lastRefusedWeek = state.city.world.week;
++    expected.npcs[0].character.emotions.sadness = 20;
+     expected.npcs[0].household.notice = null;
+     expected.city.revision += 1;
+     expect(declined).toStrictEqual(expected);
+@@ -478,7 +483,7 @@ it('ANSWER_NOTICE on an imported request follows C2 choice rules atomically', ()
+ });
+ 
+ it('AstraP1: Order rest recovers an exhausted posted NPC exactly once', () => {
+-  for (const [stress, expectedStress] of [[100, 80], [85, 65]]) {
++  for (const [stress, expectedStress] of [[100, 72], [85, 57]]) {
+     let state = fixture();
+     const npcId = state.npcs[0].character.id;
+     state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
+diff --git a/packages/simulation/src/__tests__/npc-interaction-week.test.ts b/packages/simulation/src/__tests__/npc-interaction-week.test.ts
+index 51298a78..f0dc1847 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-week.test.ts
+@@ -31,11 +31,11 @@ const act=(s:S,action:string,fields:Record<string,unknown>={})=>ok(s,'NPC_ACTION
+ function yard(s=fixture()){return ok(s,'BUILD_ROOM',{typeId:'training-yard'}).next;}
+ function staffedTavern(s:S){return ok(ok(s,'BUILD',{tileId:'service-1',typeId:'tavern'}).next,'SET_WORKERS',{tileId:'service-1',workers:2}).next;}
+ const notes=(actions:core.InteractionReport['actions']=[],requests:string[]=[],expired:string[]=[])=>({actions,requests,expired});
+-it('requests use exact Arousal and affection edges for all statuses',()=>{ // W001
+-  for(const status of ['servant','slave','lifelong'] as const)for(const [arousal,affection,yes] of [[79,39,false],[79,40,false],[80,39,false],[80,40,true]] as const){const s=fixture(1,status);npc(s).life.arousal=arousal;npc(s).character.relationshipToPlayer.affection=affection;const r=step(s);expect(npc(r.session).household.notice).toBe(yes?'request':null);expect(r.report?.requests??[]).toStrictEqual(yes?[npc(s).character.id]:[]);}
++it('Seek Player can ask below the old Arousal and affection edges',()=>{ // W001
++  for(const status of ['servant','slave','lifelong'] as const)for(const [arousal,affection,yes] of [[79,39,true],[79,40,true],[80,39,true],[80,40,true]] as const){const s=fixture(1,status);npc(s).life.arousal=arousal;npc(s).character.relationshipToPlayer.affection=affection;const r=step(s);expect(npc(r.session).household.notice).toBe(yes?'request':null);expect(r.report?.requests??[]).toStrictEqual(yes?[npc(s).character.id]:[]);}
+ });
+-it('request cap uses descending Arousal then ordinal id',()=>{ // W002
+-  const s=fixture(6),ids=s.npcs.map(n=>n.character.id);[80,100,90,90,99,79].forEach((arousal,i)=>npc(s,i).life.arousal=arousal);s.npcs.reverse();s.profiles.reverse();const order=s.npcs.map(n=>n.character.id),r=step(s);expect(r.report).toStrictEqual(notes([],[ids[1],ids[4],ids[2]]));expect(r.session.npcs.map(n=>n.character.id)).toStrictEqual(order);expect(r.session.npcs.filter(n=>n.household.notice==='request').map(n=>n.character.id).sort()).toStrictEqual([ids[1],ids[2],ids[4]].sort());
++it('request cap uses descending Seek Player score then ordinal id',()=>{ // W002
++  const s=fixture(6),ids=s.npcs.map(n=>n.character.id);[80,100,90,90,99,79].forEach((arousal,i)=>npc(s,i).life.arousal=arousal);s.npcs.reverse();s.profiles.reverse();const order=s.npcs.map(n=>n.character.id),r=step(s);expect(r.report).toStrictEqual({...notes([],[ids[1],ids[4],ids[2]]),unasked:[ids[3],ids[0],ids[5]]});expect(r.session.npcs.map(n=>n.character.id)).toStrictEqual(order);expect(r.session.npcs.filter(n=>n.household.notice==='request').map(n=>n.character.id).sort()).toStrictEqual([ids[1],ids[2],ids[4]].sort());
+ });
+ it('another notice prevents a new request',()=>{ // W003
+   for(const notice of ['renewal','lifelong'] as const){const s=fixture();npc(s).household.notice=notice;npc(s).life.arousal=100;npc(s).character.relationshipToPlayer.affection=100;const r=step(s);expect(npc(r.session).household.notice).toBe(notice);expect(r.report).toBeUndefined();}
+@@ -45,7 +45,7 @@ it('request acceptance is no-roll Intimacy with one point',()=>{ // W004
+     deny(input,'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'accept'},'BAD_PART');const locked=structuredClone(s);npc(locked).interaction.consentLocked=true;deny(imported(locked),'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'accept',part:'ass'},'NPC_LOCKED');const full=structuredClone(s);for(let i=0;i<5;i++)entry(full,0);deny(imported(full),'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'accept',part:'ass'},'NO_ACTION_POINTS');const p=pending(structuredClone(s));deny(p,'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'accept',part:'ass'},'REFUSAL_OPEN');for(const choice of ['renew','release'])deny(input,'ANSWER_NOTICE',{npcId:npc(s).character.id,choice},'WRONG_NOTICE');}
+ });
+ it('decline and expiry scale impatient toward zero',()=>{ // W005
+-  for(const [strength,affection] of [[0,47],[50,46],[100,44]]){const s=fixture();npc(s).household.notice='request';npc(s).household.will.flaw={id:'impatient',strength};const e=structuredClone(s);e.city.revision++;npc(e).household.notice=null;npc(e).character.relationshipToPlayer.affection=affection;expect(ok(imported(s),'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'decline'}).next).toStrictEqual(e);const r=step(s);expect(npc(r.session).character.relationshipToPlayer.affection).toBe(affection);expect(r.report).toStrictEqual(notes([],[],[npc(s).character.id]));expect(npc(r.session).household.notice).toBe(null);}
++  for(const [strength,affection] of [[0,47],[50,46],[100,44]]){const s=fixture();npc(s).household.notice='request';npc(s).household.will.flaw={id:'impatient',strength};const e=structuredClone(s);e.city.revision++;npc(e).household.notice=null;npc(e).character.relationshipToPlayer.affection=affection;npc(e).interaction.lastRefusedWeek=s.city.world.week;npc(e).character.emotions.sadness=20;expect(ok(imported(s),'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'decline'}).next).toStrictEqual(e);const r=step(s);expect(npc(r.session).character.relationshipToPlayer.affection).toBe(affection);expect(r.report).toStrictEqual(notes([],[],[npc(s).character.id]));expect(npc(r.session).household.notice).toBe(null);}
+ });
+ it('term end replaces request without an expiry penalty',()=>{ // W006
+   const s=fixture();npc(s).household.notice='request';npc(s).household.contract!.weeksLeft=1;const r=end(s);expect([npc(r.next).household.notice,npc(r.next).character.relationshipToPlayer.affection,npc(r.next).household.contract!.weeksLeft]).toStrictEqual(['renewal',50,0]);expect(r.report!.household!.notices).toStrictEqual([npc(s).character.name]);expect(r.report!.household!.left).toStrictEqual([]);expect(Object.hasOwn(r.report!,'interactions')).toBe(false);
+@@ -103,22 +103,22 @@ it('departure filtering precedes request and neglect processing',()=>{ // W020
+   const s=fixture(2);for(const n of s.npcs)n.character.relationshipToPlayer.affection=60;npc(s).life.arousal=100;npc(s).household.contract!.weeksLeft=1;npc(s).interaction.forcedThisTerm=2;npc(s,1).life.arousal=80;npc(s,1).character.emotions.jealousy=20;entry(s,0);const r=end(s);expect(r.next.npcs.map(n=>n.character.id)).toStrictEqual([npc(s,1).character.id]);expect(r.report!.interactions).toStrictEqual(notes([{npcId:npc(s).character.id,action:'talk',outcome:'done'}],[npc(s,1).character.id]));expect([npc(r.next).character.emotions.jealousy,npc(r.next).interaction.weeksNeglected]).toStrictEqual([22,1]);
+ });
+ it('rest recovery does not replay household updates',()=>{ // W021
+-  const s=fixture();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:95,working:false});npc(s).household.obedience=10;let p=act(imported(s),'orderRest');p=ok(p,'MOVE_NPC_HOME',{npcId:npc(p).character.id,homeTileId:'estate-1',roomId:'room-3'}).next;const r=end(p);expect([npc(r.next).household.contract!.weeksLeft,npc(r.next).household.obedience,npc(r.next).life.stress,npc(r.next).life.working]).toStrictEqual([99,11,75,true]);
++  const s=fixture();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:95,working:false});npc(s).household.obedience=10;let p=act(imported(s),'orderRest');p=ok(p,'MOVE_NPC_HOME',{npcId:npc(p).character.id,homeTileId:'estate-1',roomId:'room-3'}).next;const r=end(p);expect([npc(r.next).household.contract!.weeksLeft,npc(r.next).household.obedience,npc(r.next).life.stress,npc(r.next).life.working]).toStrictEqual([99,11,67,true]);
+ });
+ it('ordered rest recovers once and merges report ids',()=>{ // W022
+-  const s=fixture();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:100,working:false});const p=act(imported(s),'orderRest'),r=end(p);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).interaction.orderedRest,npc(r.next).life.history.counters.recovered]).toStrictEqual([80,true,false,1]);expect(npc(r.next).life.history.recent.filter(e=>e.kind==='recovered')).toStrictEqual([{week:s.city.world.week+1,kind:'recovered'}]);expect(r.report!.npcLife).toStrictEqual({exhausted:[],recovered:[npc(s).character.id],birthdays:[]});const t=fixture();npc(t).postTileId='field-1';Object.assign(npc(t).life,{stress:100,working:false});npc(t).interaction.orderedRest=true;const isolated=step(t);expect([npc(isolated.session).life.stress,npc(isolated.session).life.working,isolated.recovered]).toStrictEqual([85,false,[]]);
++  const s=fixture();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:100,working:false});const p=act(imported(s),'orderRest'),r=end(p);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).interaction.orderedRest,npc(r.next).life.history.counters.recovered]).toStrictEqual([72,true,false,1]);expect(npc(r.next).life.history.recent.filter(e=>e.kind==='recovered')).toStrictEqual([{week:s.city.world.week+1,kind:'recovered'}]);expect(r.report!.npcLife).toStrictEqual({exhausted:[],recovered:[npc(s).character.id],birthdays:[]});const t=fixture();npc(t).postTileId='field-1';Object.assign(npc(t).life,{stress:100,working:false});npc(t).interaction.orderedRest=true;const isolated=step(t);expect([npc(isolated.session).life.stress,npc(isolated.session).life.working,isolated.recovered]).toStrictEqual([77,true,[npc(t).character.id]]);
+ });
+ it('Order rest then unassign retains relief and clears the flag',()=>{ // W023
+-  const s=fixture();npc(s).postTileId='field-1';const p=act(imported(s),'orderRest');expect(core.actionPointsLeft(p)).toBe(4);const moved=ok(p,'UNASSIGN_NPC',{npcId:npc(p).character.id}).next;const r=end(moved);expect([npc(r.next).life.stress,npc(r.next).interaction.orderedRest,npc(r.next).postTileId,core.actionPointsLeft(r.next)]).toStrictEqual([30,false,null,5]);expect(npc(r.next).life.history).toStrictEqual({counters:{'player.orderRest':1,'post-cleared':1},recent:[{week:s.city.world.week,kind:'You ordered her to rest.'},{week:s.city.world.week,kind:'post-cleared'}]});
++  const s=fixture();npc(s).postTileId='field-1';const p=act(imported(s),'orderRest');expect(core.actionPointsLeft(p)).toBe(4);const moved=ok(p,'UNASSIGN_NPC',{npcId:npc(p).character.id}).next;const r=end(moved);expect([npc(r.next).life.stress,npc(r.next).interaction.orderedRest,npc(r.next).postTileId,core.actionPointsLeft(r.next)]).toStrictEqual([26,false,null,5]);expect(npc(r.next).life.history).toStrictEqual({counters:{'player.orderRest':1,'post-cleared':1},recent:[{week:s.city.world.week,kind:'You ordered her to rest.'},{week:s.city.world.week,kind:'post-cleared'}]});
+ });
+ it('rest recovery feeds the later Bedroom Stress effect',()=>{ // W024
+-  let s=ok(fixture(),'BUILD_ROOM',{typeId:'bedroom'}).next;const room=s.city.society!.mansion.rooms.at(-1)!;room.level=3;npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:95,working:false});s=act(imported(s),'orderRest');s=ok(s,'MOVE_NPC_HOME',{npcId:npc(s).character.id,homeTileId:'estate-1',roomId:room.id}).next;const r=end(s);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).character.relationshipToPlayer.affection,npc(r.next).life.history.counters.recovered,npc(r.next).interaction.orderedRest]).toStrictEqual([73,true,51,1,false]);expect(r.report!.npcLife!.recovered).toStrictEqual([npc(s).character.id]);
++  let s=ok(fixture(),'BUILD_ROOM',{typeId:'bedroom'}).next;const room=s.city.society!.mansion.rooms.at(-1)!;room.level=3;npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:95,working:false});s=act(imported(s),'orderRest');s=ok(s,'MOVE_NPC_HOME',{npcId:npc(s).character.id,homeTileId:'estate-1',roomId:room.id}).next;const r=end(s);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).character.relationshipToPlayer.affection,npc(r.next).life.history.counters.recovered,npc(r.next).interaction.orderedRest]).toStrictEqual([65,true,51,1,false]);expect(r.report!.npcLife!.recovered).toStrictEqual([npc(s).character.id]);
+ });
+ it('request expiry precedes Mansion light-role eighty check',()=>{ // W025
+   const s=staffedTavern(mansion(fixture()));npc(s).household.role='concubine';npc(s).household.obedience=0;npc(s).character.relationshipToPlayer.affection=80;npc(s).household.notice='request';const r=end(s);expect(npc(r.next).character.relationshipToPlayer.affection).toBe(77);expect(r.report!.mansion).toStrictEqual({comfortSupply:0,comfortNeed:1,upkeepMilli:9000,upkeepPaid:true,authority:1,stress:{before:20,after:11},arousal:{before:0,after:0},lust:0,lustRequirement:1,lustPoints:2,graceActive:true,training:[]});expect(r.report!.interactions!.expired).toStrictEqual([npc(s).character.id]);
+ });
+-it('expiry eligibility is checked before Bedroom affection gain',()=>{ // W026
+-  let s=ok(fixture(),'BUILD_ROOM',{typeId:'bedroom'}).next;const room=s.city.society!.mansion.rooms.at(-1)!;room.level=3;mansion(s);npc(s).household.room=room.id;npc(s).household.notice='request';npc(s).household.obedience=0;npc(s).character.relationshipToPlayer.affection=42;npc(s).life.arousal=90;const r=end(s);expect(npc(r.next).character.relationshipToPlayer.affection).toBe(40);expect(npc(r.next).household.notice).toBe(null);expect(r.report!.interactions).toStrictEqual(notes([],[],[npc(s).character.id]));const next=end(ok(r.next,'NEXT_WEEK').next);expect(npc(next.next).household.notice).toBe('request');expect(npc(next.next).character.relationshipToPlayer.affection).toBe(41);
++it('intent selection precedes Bedroom affection gain',()=>{ // W026
++  let s=ok(fixture(),'BUILD_ROOM',{typeId:'bedroom'}).next;const room=s.city.society!.mansion.rooms.at(-1)!;room.level=3;mansion(s);npc(s).household.room=room.id;npc(s).household.notice='request';npc(s).household.obedience=0;npc(s).character.relationshipToPlayer.affection=42;npc(s).life.arousal=90;const r=end(s);expect(npc(r.next).character.relationshipToPlayer.affection).toBe(40);expect(npc(r.next).household.notice).toBe('request');expect(r.report!.interactions).toStrictEqual(notes([],[npc(s).character.id],[npc(s).character.id]));const next=end(ok(r.next,'NEXT_WEEK').next);expect(npc(next.next).household.notice).toBe('request');expect(npc(next.next).character.relationshipToPlayer.affection).toBe(38);
+ });
+ it('neglect overflow refuses the whole week atomically',()=>{ // W027
+   const s=fixture();npc(s).interaction.weeksNeglected=Number.MAX_SAFE_INTEGER;deny(imported(s),'END_WEEK',{expectedWeek:s.city.world.week},'EXECUTION_ERROR');
+diff --git a/packages/simulation/src/__tests__/npc-life-week.test.ts b/packages/simulation/src/__tests__/npc-life-week.test.ts
+index cafca2b3..4dfdc75b 100644
+--- a/packages/simulation/src/__tests__/npc-life-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-life-week.test.ts
+@@ -167,7 +167,7 @@ describe('item context and Character Life integration', () => {
+     expect(s.npcs[0].life.history.recent[0].kind).toBe('post-cleared');
+     expect(s.npcs[0].life.history.recent.at(-1)?.kind).toBe('post-assigned');
+   });
+-  it.each([[70, 4], [100, 2]])('uses post-tile Authority after starting at %i', (authority, want) => {
++  it.each([[70, 0], [100, 0]])('uses post-tile Authority after starting at %i', (authority, want) => {
+     const s = session(); s.city.society!.order.authority = authority; s.npcs[0].postTileId = 'field-1';
+     s.npcs[0].character.relationshipToPlayer.affection = 70;
+     const r = end(s);
+@@ -178,7 +178,7 @@ describe('item context and Character Life integration', () => {
+     let s = session(); s.npcs[0].postTileId = 'field-1'; s.npcs[0].life.stress = 96;
+     s = action(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }).next;
+     const health = s.npcs.map(n => n.character.health), r = end(s);
+-    expect(r.next.npcs[0].life).toMatchObject({ stress: 100, working: false }); expect(r.next.npcs[0].postTileId).toBe('field-1');
++    expect(r.next.npcs[0].life).toMatchObject({ stress: 92, working: false }); expect(r.next.npcs[0].postTileId).toBe('field-1');
+     expect(r.next.npcs.map(n => n.character.health)).toEqual(health);
+     expect(r.report).toMatchObject({ npcLife: { exhausted: ['npc_w1_guild_0'], recovered: [], birthdays: [] } });
+   });
+@@ -189,9 +189,10 @@ describe('item context and Character Life integration', () => {
+     expect(loaded.state.npcs[0].life).toMatchObject({ stress: 95, working: false });
+     expect(buildItemWeekContext(loaded.state).postSkills).toEqual({});
+     s = action(loaded.state, 'UNASSIGN_NPC', { npcId: 'npc_w1_guild_0' }).next;
+-    for (const [stress, working] of [[90, false], [85, false], [80, true]] as const) {
++    for (const [stress, working] of [[82, false], [69, true], [56, true]] as const) {
+       const r = end(s); expect(r.next.npcs[0].life).toMatchObject({ stress, working });
+-      expect(r.report).toMatchObject(working ? { npcLife: { exhausted: [], recovered: ['npc_w1_guild_0'], birthdays: [] } } : {});
++      expect(r.report).toMatchObject(stress === 69 ? { npcLife: { exhausted: [], recovered: ['npc_w1_guild_0'], birthdays: [] } } : {});
++      expect(Object.hasOwn(r.report!, 'npcLife')).toBe(stress === 69);
+       s = action(r.next, 'NEXT_WEEK').next;
+     }
+     s = action(s, 'ASSIGN_NPC', { npcId: 'npc_w1_guild_0', tileId: 'field-1' }).next;
+diff --git a/packages/simulation/src/__tests__/society-stock-integrity.test.ts b/packages/simulation/src/__tests__/society-stock-integrity.test.ts
+index 0e9d992a..b3c97ea8 100644
+--- a/packages/simulation/src/__tests__/society-stock-integrity.test.ts
++++ b/packages/simulation/src/__tests__/society-stock-integrity.test.ts
+@@ -4,6 +4,7 @@ import { createCharacterLifeSession, createSocietyState, DEFAULT_PLAYER_DRAFT, G
+ import { executeTileTrialCommand } from '../tile-trial.js';
+ import { executeCharacterLifeCommand } from '../character-life-command.js';
+ import { observeCharacterLife } from '../character-life-observation.js';
++import { runInteractionWeek } from '../npc-interaction-week.js';
+ import { resolveTrialImmigration, type ImmigrationFacts } from '../tile-trial-immigration.js';
+ 
+ // Keep the original balance inputs for exact-budget stock arithmetic, Gold revenue floors, and the immigration liquidity branch.
+@@ -131,12 +132,11 @@ describe('retained society Goods stock flow', () => {
+     expect(observation.settlement.goodsStock).toEqual({ rulesetId: GOODS_STOCK_RULESET, amountMilli: 8550 });
+     expect(observation.lastReport!.goodsStock).not.toBe(next.report!.goodsStock);
+     expect(s.npcs.map(npc => npc.life.arousal)).toEqual([0, 0, 0]);
+-    expect(next.next.npcs).toEqual(s.npcs.map(npc => ({
+-      ...npc,
+-      life: { ...npc.life, arousal: Math.floor(npc.life.lust / P7A_TRIAL.arousalDivisor) },
+-      household: { ...npc.household, contract: { ...npc.household.contract!, weeksLeft: 19 } },
+-      interaction: { ...npc.interaction, weeksNeglected: npc.interaction.weeksNeglected + 1 },
+-    })));
++    const expected = structuredClone(s);
++    expected.city.world.week++; expected.city.phase = 'report';
++    for (const npc of expected.npcs) { npc.life.arousal = Math.floor(npc.life.lust / P7A_TRIAL.arousalDivisor); npc.household.contract!.weeksLeft = 19; }
++    runInteractionWeek(expected, { week: expected.city.world.week, seed: s.city.world.worldMetadata.worldSeed });
++    expect(next.next.npcs).toEqual(expected.npcs);
+   });
+ });
+ 
+
+STDERR:
+warning: in the working copy of 'packages/core/src/interaction/__tests__/npc-interaction-data.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-bonds-imports.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-consent.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-simple.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-week.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/society-stock-integrity.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-13T09:16:38.594Z
+
+Phase completed: red-diff-evidence
+UTC end: 2026-12-13T09:16:38.595Z

@@ -1,0 +1,61 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-imports
+UTC start: 2026-12-13T09:11:19.424Z
+
+UTC start: 2026-12-13T09:11:19.433Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts (3 tests | 1 failed) 288ms
+   × preserves bonds through existing city and NPC commands 76ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  16:11:22
+   Duration  2.67s (transform 1.49s, setup 0ms, import 1.91s, tests 288ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves bonds through existing city and NPC commands
+AssertionError: expected [ { a: 'npc_w1_guild_0', …(5) } ] to strictly equal [ { a: 'npc_w1_guild_0', …(5) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "a": "npc_w1_guild_0",
+      "b": "npc_w2_guild_0",
+-     "closeness": 12,
++     "closeness": 10,
+      "lovers": false,
+      "rivalry": 0,
+      "since": 1,
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:68:41
+     66|     if (type === 'END_WEEK') bonds = bonds.map((bond: Bond) => ({ ...b…
+     67|     state = act(state, type, fields).next;
+     68|     expect(Reflect.get(state, 'bonds')).toStrictEqual(bonds);
+       |                                         ^
+     69|     expect(Reflect.get(state.player, 'road')).toStrictEqual({ light: 0…
+     70|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:11:25.556Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-imports
+UTC end: 2026-12-13T09:11:25.558Z

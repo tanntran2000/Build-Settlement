@@ -1,0 +1,37 @@
+HEAD: 1b8937452382ab28d7166ec3144a0761be33b111
+Tree: b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: fix2-push
+UTC start: 2026-12-13T15:17:11.802Z
+PASS: At tested HEAD 1b8937452382ab28d7166ec3144a0761be33b111
+PASS: Worktree clean
+PASS: fix2-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: fix2-smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/p7d-d2-intents-bonds
+
+UTC start: 2026-12-13T15:17:12.317Z
+Command: git push -u origin feat/p7d-d2-intents-bonds
+STDOUT:
+branch 'feat/p7d-d2-intents-bonds' set up to track 'origin/feat/p7d-d2-intents-bonds'.
+
+STDERR:
+To https://github.com/tanntran2000/Build-Settlement.git
+   e3766f9c..1b893745  feat/p7d-d2-intents-bonds -> feat/p7d-d2-intents-bonds
+
+Exit code: 0
+UTC end: 2026-12-13T15:17:15.853Z
+
+UTC start: 2026-12-13T15:17:15.854Z
+Command: git ls-remote --heads origin feat/p7d-d2-intents-bonds
+STDOUT:
+1b8937452382ab28d7166ec3144a0761be33b111	refs/heads/feat/p7d-d2-intents-bonds
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-13T15:17:18.402Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: fix2-push
+UTC end: 2026-12-13T15:17:18.405Z

@@ -1,0 +1,41 @@
+HEAD: 71937da7fb932fc69acb00afd790616ff6e4612a
+Tree: c5cec1acf8d3d5de79b183351f2d82899d8692a0
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: d2-push
+UTC start: 2026-12-13T10:47:45.925Z
+PASS: At tested HEAD 71937da7fb932fc69acb00afd790616ff6e4612a
+PASS: Worktree clean
+PASS: d2-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: d2-smoke.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/p7d-d2-intents-bonds
+
+UTC start: 2026-12-13T10:47:46.407Z
+Command: git push -u origin feat/p7d-d2-intents-bonds
+STDOUT:
+branch 'feat/p7d-d2-intents-bonds' set up to track 'origin/feat/p7d-d2-intents-bonds'.
+
+STDERR:
+remote: 
+remote: Create a pull request for 'feat/p7d-d2-intents-bonds' on GitHub by visiting:        
+remote:      https://github.com/tanntran2000/Build-Settlement/pull/new/feat/p7d-d2-intents-bonds        
+remote: 
+To https://github.com/tanntran2000/Build-Settlement.git
+ * [new branch]        feat/p7d-d2-intents-bonds -> feat/p7d-d2-intents-bonds
+
+Exit code: 0
+UTC end: 2026-12-13T10:47:49.827Z
+
+UTC start: 2026-12-13T10:47:49.828Z
+Command: git ls-remote --heads origin feat/p7d-d2-intents-bonds
+STDOUT:
+71937da7fb932fc69acb00afd790616ff6e4612a	refs/heads/feat/p7d-d2-intents-bonds
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-13T10:47:52.148Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: d2-push
+UTC end: 2026-12-13T10:47:52.151Z

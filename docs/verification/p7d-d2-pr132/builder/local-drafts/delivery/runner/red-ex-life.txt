@@ -1,0 +1,120 @@
+HEAD: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Tree: eb22728923ca732157586b8293f89ea8c009100a
+Base: e74dc8f7f7536ffe18bacd183664d4e6b359028c
+Branch: feat/p7d-d2-intents-bonds
+Phase: red-ex-life
+UTC start: 2026-12-13T09:10:54.529Z
+
+UTC start: 2026-12-13T09:10:54.533Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-life-week.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts (43 tests | 4 failed) 1024ms
+     × uses post-tile Authority after starting at 70 47ms
+     × uses post-tile Authority after starting at 100 18ms
+     × updates a disabled assigned post and preserves NPC health 29ms
+     × reloads a v12 NPC at false/95, rests only after clearing the post, and resumes at 80 41ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 39 passed (43)
+   Start at  16:10:58
+   Duration  3.67s (transform 1.75s, setup 0ms, import 2.23s, tests 1.02s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > uses post-tile Authority after starting at 70
+AssertionError: expected 4 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 4
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:175:40
+    173|     const r = end(s);
+    174|     expect(r.next.city.society!.order.authority >= 70).toBe(authority …
+    175|     expect(r.next.npcs[0].life.stress).toBe(want);
+       |                                        ^
+    176|   });
+    177|   it('updates a disabled assigned post and preserves NPC health', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > uses post-tile Authority after starting at 100
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:175:40
+    173|     const r = end(s);
+    174|     expect(r.next.city.society!.order.authority >= 70).toBe(authority …
+    175|     expect(r.next.npcs[0].life.stress).toBe(want);
+       |                                        ^
+    176|   });
+    177|   it('updates a disabled assigned post and preserves NPC health', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > updates a disabled assigned post and preserves NPC health
+AssertionError: expected { mind: 70, lust: 23, …(10) } to match object { stress: 92, working: false }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "stress": 92,
++   "stress": 100,
+    "working": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:181:33
+    179|     s = action(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }…
+    180|     const health = s.npcs.map(n => n.character.health), r = end(s);
+    181|     expect(r.next.npcs[0].life).toMatchObject({ stress: 92, working: f…
+       |                                 ^
+    182|     expect(r.next.npcs.map(n => n.character.health)).toEqual(health);
+    183|     expect(r.report).toMatchObject({ npcLife: { exhausted: ['npc_w1_gu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > reloads a v12 NPC at false/95, rests only after clearing the post, and resumes at 80
+AssertionError: expected { mind: 70, lust: 23, …(10) } to match object { stress: 82, working: false }
+(17 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "stress": 82,
++   "stress": 90,
+    "working": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-life-week.test.ts:193:53
+    191|     s = action(loaded.state, 'UNASSIGN_NPC', { npcId: 'npc_w1_guild_0'…
+    192|     for (const [stress, working] of [[82, false], [69, true], [56, tru…
+    193|       const r = end(s); expect(r.next.npcs[0].life).toMatchObject({ st…
+       |                                                     ^
+    194|       expect(r.report).toMatchObject(stress === 69 ? { npcLife: { exha…
+    195|       expect(Object.hasOwn(r.report!, 'npcLife')).toBe(stress === 69);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-13T09:11:02.489Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-ex-life
+UTC end: 2026-12-13T09:11:02.491Z
