@@ -322,3 +322,12 @@ New commit(s), then quiet, gates 1–7, full smoke and push; then Astra round 2.
 ### Correction 15 — D1 Astra fix HOLD at typecheck (2026-12-13)
 
 Correction 14 RED reproduced both persistence defects; GREEN passed 11/11 on the touched tests; the tool ran in verification mode with no destination. Typecheck then failed (TS2345) at `persistence/src/__tests__/upgrade-v16.test.ts:175–178`: the new U005 row's `schemaVersion: 1` widens to `number`, while `StoredRecord` requires the literal `1`. Owner (Tân), verbatim: "Sửa `1 as const`, đi tiếp (Recommended)". The fix: only `schemaVersion: 1` → `schemaVersion: 1 as const` at that line; no value or assertion changes.
+
+### Correction 16 — D1 Astra round 2 fixes (2026-12-13)
+
+Astra round 2 at `41f8d75`: FAIL (thread mcp:17c6f681-3d43-421d-a50b-23d653cbc98c; report `astra-review/astra-round2.md`, SHA-256 71bfffae…). P1 closed; both open findings are in the `world:bonds` reader of `persistence/src/session-records.ts` for direct in-memory callers. This is the second miss at the same place, so it went to the owner under the anti-loop rule. Owner (Tân), verbatim: "Sửa 2 P2 rồi review vòng 3 (Recommended)". The fixes, in files already on the D1 allowlist:
+
+1. **P2 (week check outside the row boundary).** Every check of the original `world:bonds` value, including the saved-week bound, runs inside the row-specific error boundary; any exception there reports `StoreRecordError('world:bonds')` with the existing message. Test in `persistence/src/__tests__/upgrade-v16.test.ts` (U005): an array whose element access throws reports that exact class, ref and message.
+2. **P2 (clone changes shape).** After the detached copy is made, it is validated against the same bond and saved-week contract before it is returned; a mismatch reports `StoreRecordError('world:bonds')`. Test in U005: a Date-backed object with a plain prototype and the six valid bond fields is rejected with that ref, and the original rows stay unchanged.
+
+RED first, then one new commit; then quiet, gates 1–7, full smoke and push; then Astra round 3.
