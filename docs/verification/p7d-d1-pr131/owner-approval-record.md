@@ -16,14 +16,15 @@ Owner: Tân. Every quote is verbatim, in order, as given in the Claude chat (ans
 | 10 | "Sửa 2 dòng + cùng loại (Recommended)" | GREEN HOLD: missing `bonds` in test projections | Correction 5 `2017890` |
 | 11 | "Sửa code, giữ test 15 (Recommended)" | GREEN HOLD: one `structuredClone` for npcs + bonds | Correction 6 `e5518c5` |
 | 12 | "Sửa 7→8 + cùng loại (Recommended)" | GREEN HOLD: `world:bonds` record count 7 → 8 | Correction 7 `d820329` |
-| 13 | "Thêm file, mang bonds theo (Recommended)" | GREEN HOLD: `TileManagement.svelte` carries `bonds` | Correction 8 `46433fc` |
-| 14 | "Thêm file + gom phần còn lại (Recommended)" | GREEN HOLD: `world-npc-session.test.ts` joins; collect the rest | Correction 9 `b802278` |
-| 15 | "Thêm file, thêm trường (Recommended)" | GREEN HOLD: W015 adds `lastRefusedWeek: null` | Correction 10 `e1d2691` |
-| 16 | "Xóa dòng trống, chạy lại (Recommended)" | Gate 1 HOLD: drop EOF blank line | Correction 11 `ab78e78` |
-| 17 | "Sửa 7→8, chạy lại (Recommended)" | Smoke HOLD: `storage.spec.ts:113` 7 → 8 | Correction 12 `22b7d92` |
-| 18 | "Chạy lại smoke rồi push (Recommended)" | Smoke stopped by a report edit; re-run, then push | Correction 13 `7af6f6a` |
-| 19 | "Builder sửa P1 + 2 P2 + P3 (Recommended)" | Astra round 1 FAIL: fix all four findings | Correction 14 `914d6fd` |
-| 20 | "Sửa `1 as const`, đi tiếp (Recommended)" | Fix HOLD: typecheck literal in U005 fixture | Correction 15 `59a6723` |
-| 21 | "Sửa 2 P2 rồi review vòng 3 (Recommended)" | Astra round 2 FAIL: fix both P2, then round 3 | Correction 16 `88c88e1` |
+| 13 | "Thử lại bằng cách khác (Recommended)" | GREEN HOLD 6: the Builder's 7 → 8 edit command failed in PowerShell before running (no file changed); retry another way | Correction 7 `d820329` (no new correction) |
+| 14 | "Thêm file, mang bonds theo (Recommended)" | GREEN HOLD: `TileManagement.svelte` carries `bonds` | Correction 8 `46433fc` |
+| 15 | "Thêm file + gom phần còn lại (Recommended)" | GREEN HOLD: `world-npc-session.test.ts` joins; collect the rest | Correction 9 `b802278` |
+| 16 | "Thêm file, thêm trường (Recommended)" | GREEN HOLD: W015 adds `lastRefusedWeek: null` | Correction 10 `e1d2691` |
+| 17 | "Xóa dòng trống, chạy lại (Recommended)" | Gate 1 HOLD: drop EOF blank line | Correction 11 `ab78e78` |
+| 18 | "Sửa 7→8, chạy lại (Recommended)" | Smoke HOLD: `storage.spec.ts:113` 7 → 8 | Correction 12 `22b7d92` |
+| 19 | "Chạy lại smoke rồi push (Recommended)" | Smoke stopped by a report edit; re-run, then push | Correction 13 `7af6f6a` |
+| 20 | "Builder sửa P1 + 2 P2 + P3 (Recommended)" | Astra round 1 FAIL: fix all four findings | Correction 14 `914d6fd` |
+| 21 | "Sửa `1 as const`, đi tiếp (Recommended)" | Fix HOLD: typecheck literal in U005 fixture | Correction 15 `59a6723` |
+| 22 | "Sửa 2 P2 rồi review vòng 3 (Recommended)" | Astra round 2 FAIL: fix both P2, then round 3 | Correction 16 `88c88e1` |
 
 Standing rule also applied: "mấy phần hiệu năng nên để làm sau sau khi tổng hợp xong và đầy đủ hết thông tin rồi làm 1 lần giờ tiếp tục build mới đi" (no performance fixes mid-WP).
