@@ -8,14 +8,14 @@ import { market, populate, succeeded, town } from './acquisition-fixture.js';
 
 interface Entry { seq: number; action: core.LogAction; npcId: string | null; outcome: core.ActionOutcome }
 interface ActionLog { week: number; entries: Entry[]; pending: { seq: number; npcId: string; action: 'date' | 'intimacy'; part: core.SexPart | null } | null }
-interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number>; lastRefusedWeek: number | null }
 type Session = Omit<core.CharacterLifeSessionState, 'player' | 'npcs'> & {
   player: core.PlayerCharacter & { actions: ActionLog };
   npcs: (core.WorldNpc & { interaction: Interaction })[];
 };
 type Upgrade = (raw: unknown, week: number) => core.CharacterLifeSessionState | null;
 interface Envelope { format: string; schemaVersion: number; cityRulesetId: string; state: Session }
-const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
 const EMPTY_INTERACTION = EMPTY;
 const INVALID = { success: false, error: { code: 'INVALID_SAVE_STATE', message: 'Checkpoint must contain a valid complete Character Life session in Planning.' } };
 const OLD = { success: false, error: { code: 'INCOMPATIBLE_SAVE', message: 'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.' } };
@@ -32,16 +32,16 @@ function upgrader(): Upgrade {
 function v15(state: core.CharacterLifeSessionState): Session {
   const old = structuredClone(state) as Session;
   (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
-  Reflect.deleteProperty(old.player, 'actions');
-  for (const npc of old.npcs) Reflect.deleteProperty(npc, 'interaction');
+  Reflect.deleteProperty(old.player, 'actions'); Reflect.deleteProperty(old.player, 'road'); Reflect.deleteProperty(old, 'bonds');
+  for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'interaction'); for (const key of ['intent', 'arc', 'secret']) Reflect.deleteProperty(npc, key); }
   return old;
 }
-function expectedV16(old: core.CharacterLifeSessionState): Session {
+function expectedV17(old: core.CharacterLifeSessionState): Session {
   const next = structuredClone(old) as Session, week = next.city.world.week;
-  next.city.society!.rulesetId = 'tile-society-16';
-  next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null };
-  for (const npc of next.npcs) npc.interaction = structuredClone(EMPTY);
-  return next;
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
+  next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null }; Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
+  for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
+  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session;
 }
 function exportText(state: unknown): string {
   const encoded = persistence.serializeCharacterLifeSave(state);
@@ -117,7 +117,7 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
     const bytes = source(name, 14), old = parse(bytes).state;
     const decoded = persistence.deserializeCharacterLifeSave(bytes);
     expect(decoded.success, name).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
-    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-16');
+    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-17');
     expect(decoded.state.player.needs.graceEndsWeek).toBe(old.city.world.week + 8);
     expect(Reflect.get(decoded.state.player, 'actions')).toStrictEqual({ week: old.city.world.week, entries: [], pending: null });
     const rows = persistence.sessionToRecords('v14', old), before = JSON.stringify(rows);
@@ -128,12 +128,12 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
     const old = occupiedV14(level, residents), before = JSON.stringify(old);
     const actual = persistence.upgradeV14Session(old, 35) as Session | null;
     expect(actual).not.toBeNull(); if (!actual) throw Error('Occupied v14 source must upgrade');
-    expect(actual.city.society!.rulesetId).toBe('tile-society-16');
+    expect(actual.city.society!.rulesetId).toBe('tile-society-17');
     expect(actual.city.society!.mansion.rooms.slice(2).map(room => actual.npcs.filter(npc => npc.household.room === room.id).length)).toStrictEqual(counts);
     expect(actual.npcs[0].household.room).toBeNull();
     for (const npc of actual.npcs) {
       expect(npc.interaction).toStrictEqual(EMPTY);
-      expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction']);
+      expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret']);
     }
     expect(actual.player.actions).toStrictEqual({ week: 35, entries: [], pending: null });
     const restored = v15(actual); (restored.city.society! as { rulesetId: string }).rulesetId = 'tile-society-14';
@@ -149,7 +149,7 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
 });
 
 it('refuses forged v15 fields and invalid current logs without repairing or refilling', () => {
-  const current = expectedV16(parse(source('life-new-game.json')).state);
+  const current = expectedV17(parse(source('life-new-game.json')).state);
   const entries: Entry[] = Array.from({ length: 5 }, (_, seq) => ({ seq, action: 'training', npcId: null, outcome: 'done' }));
   for (const log of [
     { week: 1, entries: [...entries, { ...entries[0], seq: 5 }], pending: null },
@@ -157,7 +157,7 @@ it('refuses forged v15 fields and invalid current logs without repairing or refi
     { week: 1, entries: [entries[0]], pending: { seq: 0, npcId: 'npc_w1_guild_0', action: 'date', part: null } },
   ]) {
     const candidate = structuredClone(current); candidate.player.actions = log as core.PlayerActionLog;
-    const bytes = envelope(candidate, 16), before = JSON.stringify(candidate);
+    const bytes = envelope(candidate, 17), before = JSON.stringify(candidate);
     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual(INVALID);
     expect(JSON.stringify(candidate)).toBe(before);
     const rows = persistence.sessionToRecords('invalid-log', candidate), rowBytes = JSON.stringify(rows);
@@ -198,12 +198,25 @@ it('round-trips 100 NPCs with full histories and interaction state within one Mi
     const current = state as Session;
     for (const npc of current.npcs) {
       const before = JSON.stringify(npc), projected = structuredClone(npc); Reflect.deleteProperty(projected, 'interaction');
-      expect(Buffer.byteLength(before, 'utf8') - Buffer.byteLength(JSON.stringify(projected), 'utf8')).toBe(116);
-      npc.interaction = { weeksNeglected: 12, consentLocked: false, forcedThisTerm: 2, orderedRest: false, lastActionWeek: { talk: 1, gift: 2, date: 3, intimacy: 4, praise: 5, discipline: 6, orderRest: 7 } };
+      expect(Buffer.byteLength(before, 'utf8') - Buffer.byteLength(JSON.stringify(projected), 'utf8')).toBe(139);
+      npc.interaction = { weeksNeglected: 12, consentLocked: false, forcedThisTerm: 2, orderedRest: false, lastActionWeek: { talk: 1, gift: 2, date: 3, intimacy: 4, praise: 5, discipline: 6, orderRest: 7 }, lastRefusedWeek: null };
       for (const key of Object.keys(npc.life.history.counters)) npc.life.history.counters[key] = 1000;
       npc.life.history.recent = Array.from({ length: 20 }, (_, index) => ({ week: index + 1, kind: 'post-cleared' }));
     }
     current.player.actions = { week: current.city.world.week, entries: current.npcs.slice(0, 5).map((npc, seq) => ({ seq, action: 'talk', npcId: npc.character.id, outcome: 'done' })), pending: null };
+    const ids = current.npcs.map(npc => npc.character.id).sort();
+    const bonds: { a: string; b: string; closeness: number; rivalry: number; lovers: boolean; since: number }[] = [];
+    const add = (i: number, j: number) => {
+      const [a, b] = [ids[i], ids[j]].sort();
+      bonds.push({ a, b, closeness: 10, rivalry: 0, lovers: false, since: 1 });
+    };
+    for (let i = 0; i < 100; i++) { add(i, (i + 1) % 100); add(i, (i + 2) % 100); }
+    for (let i = 0; i < 50; i++) add(i, i + 50);
+    bonds.sort((a, b) => a.a < b.a ? -1 : a.a > b.a ? 1 : a.b < b.b ? -1 : a.b > b.b ? 1 : 0);
+    expect(bonds.length).toBe(250);
+    expect(new Set(bonds.map(bond => bond.a + '|' + bond.b)).size).toBe(250);
+    expect(ids.map(id => bonds.filter(bond => bond.a === id || bond.b === id).length)).toStrictEqual(Array<number>(100).fill(5));
+    Reflect.set(current, 'bonds', bonds);
     const text = exportText(current);
     expect(Buffer.byteLength(text, 'utf8')).toBeLessThanOrEqual(1048576);
     const decoded = persistence.deserializeCharacterLifeSave(text);

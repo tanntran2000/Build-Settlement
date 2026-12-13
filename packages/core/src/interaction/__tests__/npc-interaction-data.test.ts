@@ -31,7 +31,7 @@ const EXPECTED = {
   },
   history: HISTORY,
 };
-const EMPTY_INTERACTION = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+const EMPTY_INTERACTION = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
 
 function required<T>(name: string): T {
   const value: unknown = Reflect.get(core, name);
@@ -146,14 +146,14 @@ it('mutation probe catches a wrong diagnostic path and a changed shipped numeric
   expect(actual).toStrictEqual(EXPECTED);
 });
 
-it('new game appends a week-one Player log and generated NPC interaction last', () => {
+it('new game appends the Player road and generated NPC intent arc and secret', () => {
   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Synthetic Keeper' });
   expect(made.success).toBe(true); if (!made.success) throw Error(made.error.message);
-  expect(Object.keys(made.value.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions']);
+  expect(Object.keys(made.value.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road']);
   expect(Reflect.get(made.value.player, 'actions')).toStrictEqual({ week: 1, entries: [], pending: null });
   for (const source of ['guild', 'auction-house', 'slave-market'] as const) {
     const first = core.generateNpc(42, 1, source, 0).npc, second = core.generateNpc(42, 1, source, 0).npc;
-    expect(Object.keys(first)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction']);
+    expect(Object.keys(first)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret']);
     expect(Reflect.get(first, 'interaction')).toStrictEqual(EMPTY_INTERACTION);
     const interaction = Reflect.get(first, 'interaction') as { weeksNeglected: number; lastActionWeek: Data };
     interaction.weeksNeglected = 1; interaction.lastActionWeek.talk = 1;

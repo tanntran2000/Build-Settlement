@@ -110,7 +110,7 @@ test('fix2 F1: recovered legacy A cannot replace B saved while migration was blo
  },{key:KEY,legacy});
  await page.goto('/');await expect(page.getByRole('heading',{name:'HAVEN',exact:true})).toBeVisible();
  expect((await readStoredRecords(page)).filter(r=>r.table==='system')).toEqual([]);
- await importLife(page,b);await save(page);const before=(await readStoredRecords(page)).filter(r=>r.table!=='system');expect(before).toHaveLength(7);
+ await importLife(page,b);await save(page);const before=(await readStoredRecords(page)).filter(r=>r.table!=='system');expect(before).toHaveLength(8);
  await page.evaluate(()=>(window as unknown as {restoreLegacyStorage:()=>void}).restoreLegacyStorage());
  await button(page,'Continue locally').click();await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toHaveText('Local checkpoint loaded. Planning restored.');
  expect(await exportLife(page)).toEqual({...b,city:{...b.city,revision:1}});

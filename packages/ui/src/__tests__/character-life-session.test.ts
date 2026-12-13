@@ -98,7 +98,7 @@ it.each(['stale', 'NPC-world session', 'invalid player', 'invalid profiles', 're
   if (kind === 'invalid profiles') loaded.profiles.reverse();
   if (kind === 'report phase') loaded.city.phase = 'report';
   const before = structuredClone(live), saved = structuredClone(loaded);
-  const input = kind === 'NPC-world session' ? { city: loaded.city, outside: loaded.outside, npcs: loaded.npcs }
+  const input = kind === 'NPC-world session' ? { city: loaded.city, outside: loaded.outside, npcs: loaded.npcs, bonds: Reflect.get(loaded, 'bonds') }
     : kind === 'original get' ? new Proxy(loaded, { get() { throw Error('must not run'); } }) : loaded;
   const result = prepareCharacterLifeLoad(live, input, expected);
   expect(result.success).toBe(kind === 'original get');
@@ -305,7 +305,7 @@ it.each(['readable','still blocked'] as const)('fix2 F1: pending migration keeps
  d.legacy.getItem.mockImplementation(()=>{if(blocked)throw Error('temporarily blocked');return original();});
  expect(await readLocalCharacterLife(d)).toEqual({success:false,message:'Could not read browser storage. Your game was preserved. Use Import checkpoint instead.'});
  expect(await d.store.getSystem(MARKER)).toBeNull();expect(await saveLocalCharacterLife(b,d)).toEqual({success:true,replaced:false});
- const before=await d.store.read('main');expect(before).toHaveLength(7);const replace=vi.spyOn(d.store,'replaceSlot');
+ const before=await d.store.read('main');expect(before).toHaveLength(8);const replace=vi.spyOn(d.store,'replaceSlot');
  const migrate=vi.fn(d.store.migrateSlot?.bind(d.store));Object.assign(d.store,{migrateSlot:migrate});dataWrites.reset();
  blocked=availability==='still blocked';
  expect(await readLocalCharacterLife(d)).toEqual({success:true,state:b});

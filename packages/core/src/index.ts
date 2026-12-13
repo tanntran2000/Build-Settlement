@@ -57,3 +57,8 @@ export * from './interaction/catalog.js';
 export * from './interaction/invariants.js';
 export * from './interaction/rules.js';
 export { validateNpcInteraction } from './data/validate.js';
+export * from './bonds/types.js';
+export * from './bonds/catalog.js';
+export * from './bonds/invariants.js';
+export * from './bonds/secrets.js';
+export { validateNpcBonds } from './data/validate.js';

@@ -1,5 +1,5 @@
 import { isWorldSessionState, type WorldSessionState } from '@haven/core';
-import { captureSaveData, savedCityRuleset, upgradeV14WorldSession, upgradeV15WorldSession, V14_RULESET, V15_RULESET } from '@haven/persistence';
+import { captureSaveData, savedCityRuleset, upgradeV14WorldSession, upgradeV15WorldSession, upgradeV16WorldSession, V14_RULESET, V15_RULESET, V16_RULESET } from '@haven/persistence';
 import { executeTileTrialCommand } from '@haven/simulation';
 
 type Failure = { success: false; message: string };
@@ -9,7 +9,7 @@ export function prepareWorldSessionLoad(live: WorldSessionState, loaded: unknown
   try {
     const snapshot = captureSaveData(loaded);
     const version = savedCityRuleset(snapshot);
-    const captured = version === V14_RULESET ? upgradeV14WorldSession(snapshot) : version === V15_RULESET ? upgradeV15WorldSession(snapshot) : snapshot;
+    const captured = version === V14_RULESET ? upgradeV14WorldSession(snapshot) : version === V15_RULESET ? upgradeV15WorldSession(snapshot) : version === V16_RULESET ? upgradeV16WorldSession(snapshot) : snapshot;
     if (!isWorldSessionState(captured)) return fail('Checkpoint must contain a valid complete world session in Planning.');
     const result = executeTileTrialCommand(live.city, { type: 'LOAD_TRIAL', expectedRevision, snapshot: captured.city });
     return result.success ? { success: true, next: { city: result.nextState, outside: captured.outside } } : fail(result.error.message);

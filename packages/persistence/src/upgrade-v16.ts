@@ -1,0 +1,67 @@
+import {
+  hasWeeklyKeys, isCharacterLifeSessionState, isNpcInteraction, isNpcWorldSessionState,
+  isPlayerCharacter, isTileTrialState, isWorldSessionState, secretFor, SOCIETY_RULESET,
+  type CharacterLifeSessionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
+} from '@haven/core';
+import { captureSaveData } from './world-session-save.js';
+
+export const V16_RULESET = 'tile-society-16';
+type Data = Record<string, unknown>;
+const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' && !Array.isArray(raw);
+
+// Historical inputs must have their original closed shape. Never repair v17.
+export function isV16PlayerCharacter(raw: unknown): boolean {
+  return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions']) &&
+    isPlayerCharacter({ ...raw, road: { light: 0, dark: 0, trait: null } });
+}
+function cityToV17(raw: unknown): raw is TileTrialState {
+  if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V16_RULESET) return false;
+  raw.society.rulesetId = SOCIETY_RULESET;
+  return isTileTrialState(raw);
+}
+function npcsToV17(raw: unknown, city: TileTrialState): boolean {
+  if (!Array.isArray(raw)) return false;
+  for (const npc of raw) {
+    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction']) ||
+        !hasWeeklyKeys(npc.interaction, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek']) ||
+        !record(npc.character) || typeof npc.character.id !== 'string') return false;
+    const interaction = { ...npc.interaction, lastRefusedWeek: null };
+    if (!isNpcInteraction(interaction)) return false;
+    const id = secretFor(city.world.worldMetadata.worldSeed, npc.character.id), week = city.world.week;
+    npc.interaction = interaction;
+    Object.assign(npc, { intent: null, arc: { stage: 0, stageWeek: week, road: null },
+      secret: id === null ? null : { id, sinceWeek: week, revealed: false, answer: null } });
+  }
+  return true;
+}
+function convert<T>(raw: unknown, change: (snapshot: Data) => unknown, valid: (value: unknown) => value is T): T | null {
+  try {
+    const snapshot: unknown = structuredClone(captureSaveData(raw));
+    if (!record(snapshot)) return null;
+    const next = change(snapshot);
+    return valid(next) ? next : null;
+  } catch { return null; }
+}
+
+export function upgradeV16City(raw: unknown): TileTrialState | null {
+  return convert(raw, snapshot => cityToV17(snapshot) ? snapshot : null, isTileTrialState);
+}
+export function upgradeV16WorldSession(raw: unknown): WorldSessionState | null {
+  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, isWorldSessionState);
+}
+export function upgradeV16NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
+  return convert(raw, snapshot => {
+    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs']) || !cityToV17(snapshot.city) || !npcsToV17(snapshot.npcs, snapshot.city)) return null;
+    return { city: snapshot.city, outside: snapshot.outside, npcs: snapshot.npcs, bonds: [] };
+  }, isNpcWorldSessionState);
+}
+export function upgradeV16Session(raw: unknown, week: number): CharacterLifeSessionState | null {
+  if (!Number.isSafeInteger(week) || week < 1) return null;
+  return convert(raw, snapshot => {
+    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'player', 'profiles']) || !isV16PlayerCharacter(snapshot.player) ||
+        !record(snapshot.player) || !cityToV17(snapshot.city) || snapshot.city.world.week !== week ||
+        !npcsToV17(snapshot.npcs, snapshot.city)) return null;
+    return { city: snapshot.city, outside: snapshot.outside, npcs: snapshot.npcs, bonds: [],
+      player: { ...snapshot.player, road: { light: 0, dark: 0, trait: null } }, profiles: snapshot.profiles };
+  }, isCharacterLifeSessionState);
+}

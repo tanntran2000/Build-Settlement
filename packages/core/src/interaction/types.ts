@@ -1,3 +1,4 @@
+import type { LordRoad } from '../bonds/types.js';
 import type { SexPart } from '../world/npc-life.js';
 
 export const INTERACTION_ACTIONS = ['talk', 'gift', 'date', 'intimacy', 'praise', 'discipline', 'orderRest'] as const;
@@ -12,10 +13,16 @@ export interface PlayerActionLog {
 export interface NpcInteraction {
   weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean;
   lastActionWeek: Partial<Record<InteractionAction, number>>;
+  lastRefusedWeek: number | null;
 }
 export interface InteractionReport {
   actions: { npcId: string; action: LogAction; outcome: ActionOutcome }[];
   requests: string[]; expired: string[];
+  unasked?: string[];
+  bonds?: { a: string; b: string; kind: 'friend' | 'closeFriend' | 'rival' | 'lovers' | 'loversEnded' }[];
+  arcs?: { npcId: string; stage: number; road: 'light' | 'dark' | null }[];
+  trait?: LordRoad['trait'];
+  secrets?: string[];
 }
 export interface NpcInteractionCatalog {
   marker: 'TRIAL'; actionPointsPerWeek: number; actionPointsMax: number;

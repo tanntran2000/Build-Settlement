@@ -25,7 +25,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
     expect(gold.gold).toBeGreaterThanOrEqual(wagesPaidMilli);
     gold.gold -= wagesPaidMilli;
   }
-  const world = { city, outside: s.outside, npcs: s.npcs };
+  const world = { city, outside: s.outside, npcs: s.npcs, bonds: s.bonds };
   const r: delegates.WorldNpcCityResult = raw.type === 'ASSIGN_NPC' || raw.type === 'UNASSIGN_NPC'
     ? delegates.executeWorldNpcCommand(world, raw) : delegates.executeWorldNpcCityCommand(world, raw);
   if (!r.success) return r;
@@ -122,7 +122,7 @@ it('full-session parity through two week cycles', () => {
       ...(action.type === 'END_WEEK' ? { expectedWeek: s.city.world.week } : {}) });
     const expected = success(legacy(old, raw)), r = success(executeCharacterLifeCommand(s, raw));
     expect(r).toEqual(expected);
-    expect(Object.keys(r.next).sort()).toEqual(['city', 'npcs', 'outside', 'player', 'profiles']);
+    expect(Object.keys(r.next).sort()).toEqual(['bonds', 'city', 'npcs', 'outside', 'player', 'profiles']);
     expect(r.next.city.revision).toBe(s.city.revision + 1);
     expect(s).toEqual(before); expect(old).toEqual(oldBefore);
     if (action.type === 'SET_ENABLED') {
@@ -256,7 +256,7 @@ describe('own data and prototype taxonomy precedes session and revision', () => 
     expect(getter).not.toHaveBeenCalled();
   });
 
-  it.each(['city', 'outside', 'npcs', 'player', 'profiles'] as const)('rejects invalid %s before supported command fields/revision', key => {
+  it.each(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'] as const)('rejects invalid %s before supported command fields/revision', key => {
     const s = { ...life(), [key]: null }, before = structuredClone(s);
     const getter = vi.fn(() => { throw Error('must not run'); });
     const hostile = Object.defineProperty(life(), key, { enumerable: true, get: getter });
@@ -322,8 +322,8 @@ describe('success detaches all five parts', () => {
     const spy = action.type === 'ASSIGN_NPC' ? vi.spyOn(delegates, 'executeWorldNpcCommand') : vi.spyOn(applies, 'applyWorldNpcCityCommand');
     const raw = freeze({ expectedRevision: s.city.revision, ...action });
     const r = success(executeCharacterLifeCommand(s, raw));
-    if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw);
-    else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs }, raw, undefined, 0, undefined);
+    if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw);
+    else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw, undefined, 0, undefined);
     expect(spy.mock.calls[0][1]).toBe(raw);
     r.next.city.world.settlements.settlement_haven_01.inventory.gold = -1;
     r.next.outside.tiles[0].knownBy.push('tampered');
@@ -350,7 +350,7 @@ describe('success detaches all five parts', () => {
   it.each(['executeWorldNpcCommand', 'applyWorldNpcCityCommand'] as const)('revalidates invalid successful output from %s', handler => {
     const s = freeze(life()), before = structuredClone(s), invalid = life();
     invalid.npcs[0].character.age = 17;
-    const output = { success: true as const, next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs } };
+    const output = { success: true as const, next: { city: invalid.city, outside: invalid.outside, npcs: invalid.npcs, bonds: Reflect.get(invalid, 'bonds') } };
     if (handler === 'executeWorldNpcCommand') vi.spyOn(delegates, handler).mockReturnValueOnce(output);
     else vi.spyOn(applies, handler).mockReturnValueOnce(output);
     const raw = handler === 'executeWorldNpcCommand'

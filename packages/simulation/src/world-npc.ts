@@ -1,4 +1,4 @@
-import { createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
+import { isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
 import { moveNpcToMansionRoom, type RoomMoveErrorCode } from './mansion-command.js';
 import type { MansionWeekCharge } from './mansion-week.js';
@@ -12,7 +12,7 @@ export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; re
 export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string): WorldNpcResult {
   const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
   try {
-    if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+    if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
     const keys: Record<string, string[]> = { ASSIGN_NPC: ["npcId", "tileId"], UNASSIGN_NPC: ["npcId"], MOVE_NPC_HOME: ["npcId", "homeTileId"] };
     if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw)) || typeof raw.type !== "string" || !Object.hasOwn(keys, raw.type)) {
       return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
@@ -62,10 +62,11 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
 export function executeWorldNpcCityCommand(session: unknown, raw: unknown,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): WorldNpcCityResult {
   const fail = (code: string, message: string): WorldNpcCityResult => ({ success: false, error: { code, message } });
   try {
-    if (!hasWeeklyKeys(session, ["city", "outside", "npcs"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+    if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city) ||
+        !isNpcBondList(session.bonds, session.npcs) || !session.bonds.every(bond => bond.since <= (session.city as NpcWorldSessionState['city']).world.week)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
     // Outside rules live in the Planning-only session validator; pair outside with a fresh Planning
     // city so only outside is judged, while the live city (Planning or Report) is checked above.
     if (!isWorldSessionState({ city: createSocietyState(), outside: session.outside })) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
-    return applyWorldNpcCityCommand({ city: session.city, outside: session.outside as NpcWorldSessionState['outside'], npcs: session.npcs }, raw, ctx, levyPenalty, mansion);
+    return applyWorldNpcCityCommand({ city: session.city, outside: session.outside as NpcWorldSessionState['outside'], npcs: session.npcs, bonds: session.bonds }, raw, ctx, levyPenalty, mansion);
   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
 }

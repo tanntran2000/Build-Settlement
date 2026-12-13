@@ -1,3 +1,5 @@
+import type { NpcIntent, NpcArc, NpcSecret, NpcBond } from '../bonds/types.js';
+import { isNpcIntent, isNpcArc, isNpcSecret, isNpcBondList } from '../bonds/invariants.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { isNpcInteraction } from '../interaction/invariants.js';
 import type { NpcInteraction } from '../interaction/types.js';
@@ -18,8 +20,8 @@ import type { DifficultyId } from '../trial/difficulty.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction }
-export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[] }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null }
+export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
 const GENDERS = ['female', 'male', 'other'];
@@ -65,8 +67,12 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
     const names = new Set<string>(), residents = new Map<string, number>();
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
-      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction']) || !isNpcLife(npc.life) ||
-          !historical && !isNpcInteraction(npc.interaction)) return false;
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret']) || !isNpcLife(npc.life)) return false;
+      if (!historical && (!isNpcInteraction(npc.interaction) ||
+          !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
+          !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
+          !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
+          !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
       if (!validateHousehold(household)) return false;
@@ -90,8 +96,9 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
 
 export function isNpcWorldSessionState(raw: unknown): raw is NpcWorldSessionState {
   try {
-    return hasWeeklyKeys(raw, ['city', 'outside', 'npcs']) && isWorldSessionState({ city: raw.city, outside: raw.outside }) &&
-      isWorldNpcList(raw.npcs, raw.city as TileTrialState);
+    return hasWeeklyKeys(raw, ['city', 'outside', 'npcs', 'bonds']) && isWorldSessionState({ city: raw.city, outside: raw.outside }) &&
+      isWorldNpcList(raw.npcs, raw.city as TileTrialState) && isNpcBondList(raw.bonds, raw.npcs) &&
+      raw.bonds.every(bond => bond.since <= (raw.city as TileTrialState).world.week);
   } catch { return false; }
 }
 
@@ -99,5 +106,5 @@ export function isNpcWorldSessionState(raw: unknown): raw is NpcWorldSessionStat
 export function createNpcWorldSession(seed: unknown, difficulty: DifficultyId = 'normal'): WorldResult<NpcWorldSessionState> {
   const base = createWorldSession(seed, difficulty);
   if (!base.success) return base;
-  return { success: true, value: { ...base.value, npcs: [] } };
+  return { success: true, value: { ...base.value, npcs: [], bonds: [] } };
 }

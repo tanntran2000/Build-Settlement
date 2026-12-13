@@ -80,7 +80,7 @@ it('renewing a servant resets exactly the forced term counter',()=>{ // W015
   const s=fixture();npc(s).household.notice='renewal';npc(s).household.contract!.weeksLeft=0;npc(s).interaction.forcedThisTerm=2;const e=structuredClone(s);e.city.revision++;npc(e).household.notice=null;npc(e).household.contract={weeksLeft:20,wageMilli:2000,unpaidWeeks:0,stressHits:0};npc(e).interaction.forcedThisTerm=0;expect(ok(imported(s),'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'renew'}).next).toStrictEqual(e);expect(npc(fixture()).interaction.forcedThisTerm).toBe(0);
   const market=ok(town(42),'BUILD',{tileId:'service-1',typeId:'guild'}).next;
   const recruited=ok(imported(market),'BUY_NPC',{source:'guild',slot:0,homeTileId:'estate-1'}).next;
-  expect(npc(imported(recruited)).interaction).toStrictEqual({lastActionWeek:{},weeksNeglected:0,forcedThisTerm:0,consentLocked:false,orderedRest:false});
+  expect(npc(imported(recruited)).interaction).toStrictEqual({lastActionWeek:{},weeksNeglected:0,forcedThisTerm:0,consentLocked:false,orderedRest:false,lastRefusedWeek:null});
 });
 it('forced renewal threshold is one versus two at term end',()=>{ // W016
   for(const count of [1,2]){const s=fixture();npc(s).interaction.forcedThisTerm=count;npc(s).household.contract!.weeksLeft=1;const before=bytes(s),r=end(s);expect(r.next.npcs.map(n=>n.character.id)).toStrictEqual(count===1?[npc(s).character.id]:[]);expect(r.next.profiles.map(p=>p.id)).toStrictEqual(count===1?[npc(s).character.id]:[]);expect(r.report!.household!.left).toStrictEqual(count===1?[]:[npc(s).character.name]);if(count===1)expect(npc(r.next).household.notice).toBe('renewal');expect(bytes(s)).toBe(before);}

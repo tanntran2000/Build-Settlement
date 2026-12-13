@@ -6,7 +6,7 @@ import { NPC_INTERACTION } from './catalog.js';
 import type { NpcInteraction, PlayerActionLog } from './types.js';
 
 export function createNpcInteraction(): NpcInteraction {
-  return { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+  return { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
 }
 
 export function createPlayerActionLog(week: number, training = false): PlayerActionLog {

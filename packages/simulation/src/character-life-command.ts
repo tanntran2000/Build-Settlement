@@ -76,7 +76,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
       ? payNpcWages(session) : undefined;
     const opening = wages?.session ?? session;
-    const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs };
+    const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
     const mansion: MansionWeekCharge | undefined = terms
       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
@@ -91,7 +91,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
     if (!result.success) return result;
 
-    const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs,
+    const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
       player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
     for (const npc of next.npcs) {

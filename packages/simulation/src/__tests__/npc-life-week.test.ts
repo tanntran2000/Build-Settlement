@@ -224,7 +224,7 @@ describe('item context and Character Life integration', () => {
     for (const id of Object.keys(equipped)) if (id !== 'player') delete equipped[id];
     expect(isCharacterLifeSessionState(s)).toBe(true);
     const raw = { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 };
-    const old = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: [] }, raw, buildItemWeekContext(s));
+    const old = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: [], bonds: [] }, raw, buildItemWeekContext(s));
     expect(old.success).toBe(true); if (!old.success) throw Error(old.error.message);
     const player = structuredClone(s.player);
     player.character.emotions.stress = 19;

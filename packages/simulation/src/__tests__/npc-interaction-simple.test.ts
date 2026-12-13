@@ -7,7 +7,7 @@ import { populate, stock, town } from './acquisition-fixture.js';
 type Action = 'talk' | 'gift' | 'praise' | 'discipline' | 'orderRest';
 interface Entry { seq: number; action: core.LogAction; npcId: string | null; outcome: core.ActionOutcome }
 interface Log { week: number; entries: Entry[]; pending: { seq: number; npcId: string; action: 'date' | 'intimacy'; part: core.SexPart | null } | null }
-interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number> }
+interface Interaction { weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean; lastActionWeek: Record<string, number>; lastRefusedWeek: number | null }
 type Session = Omit<core.CharacterLifeSessionState, 'player' | 'npcs'> & {
   player: core.PlayerCharacter & { actions: Log };
   npcs: (core.WorldNpc & { interaction: Interaction })[];
@@ -15,7 +15,7 @@ type Session = Omit<core.CharacterLifeSessionState, 'player' | 'npcs'> & {
 interface InteractionReport { actions: { npcId: string; action: string; outcome: string }[]; requests: string[]; expired: string[] }
 type Report = core.TileTrialReport & { interactions?: InteractionReport };
 type Success = Extract<CharacterLifeCommandResult, { success: true }> & { next: Session; report?: Readonly<Report> };
-const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {} };
+const EMPTY = { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
 const TEXT: Record<Action, string> = {
   talk: 'You talked with her.', gift: 'You gave her a gift.', praise: 'You praised her.',
   discipline: 'You disciplined her.', orderRest: 'You ordered her to rest.',
@@ -68,16 +68,16 @@ function bytes(state: Session): string {
   return encoded.text;
 }
 function imported(state: Session): Session {
-  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-16', state });
+  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-17', state });
   const decoded = deserializeCharacterLifeSave(text);
-  expect(decoded.success, 'Valid v16 hand-authored fixture must import through the real codec').toBe(true);
+  expect(decoded.success, 'Valid v17 hand-authored fixture must import through the real codec').toBe(true);
   if (!decoded.success) throw Error(decoded.error.message);
   expect(decoded.state).toStrictEqual(state);
   return decoded.state as Session;
 }
-function handAuthoredV16(state: Session): Session {
+function handAuthoredV17(state: Session): Session {
   const next = structuredClone(state);
-  next.city.society!.rulesetId = 'tile-society-16';
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
   if (!next.player.actions) next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
   return next;
@@ -312,7 +312,7 @@ it('Player Training Yard join spends one point and leaving refunds none', () => 
 });
 
 it('a valid imported full log cannot refill through clear rejoin or reload', () => {
-  const candidate = handAuthoredV16(yard());
+  const candidate = handAuthoredV17(yard());
   candidate.player.actions = { week: candidate.city.world.week, entries: Array.from({ length: 5 }, (_, seq) => ({ seq, action: 'talk' as const, npcId: candidate.npcs[0].character.id, outcome: 'done' as const })), pending: null };
   const state = imported(candidate), before = bytes(state);
   expect(points(state)).toBe(0);
@@ -377,7 +377,7 @@ it('refuses stale revision and invalid payload atomically', () => {
     expect(bytes(state)).toBe(before);
   }
   const report = end(state).next; refuse(report, 'NPC_ACTION', { npcId, action: 'talk' }, 'FORBIDDEN');
-  const candidate = handAuthoredV16(yard(fixture(2)));
+  const candidate = handAuthoredV17(yard(fixture(2)));
   candidate.player.actions = { week: candidate.city.world.week, entries: [{ seq: 0, action: 'date', npcId: candidate.npcs[0].character.id, outcome: 'refused' }], pending: { seq: 0, npcId: candidate.npcs[0].character.id, action: 'date', part: null } };
   const pending = imported(candidate);
   for (const npc of pending.npcs) refuse(pending, 'NPC_ACTION', { npcId: npc.character.id, action: 'talk' }, 'REFUSAL_OPEN');
@@ -453,7 +453,7 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
 
 it('ANSWER_NOTICE on an imported request follows C2 choice rules atomically', () => {
   for (const status of ['servant', 'slave', 'lifelong'] as const) {
-    const candidate = handAuthoredV16(fixture());
+    const candidate = handAuthoredV17(fixture());
     if (status === 'slave') {
       candidate.npcs[0].household.source = 'slave-market'; candidate.npcs[0].household.status = 'slave';
       candidate.npcs[0].household.contract = null; candidate.npcs[0].character.legalStatus = 'enslaved';

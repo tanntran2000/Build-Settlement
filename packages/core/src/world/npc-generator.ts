@@ -1,3 +1,4 @@
+import { secretFor } from '../bonds/secrets.js';
 import generatorJson from '../data/npc-generator.json' with { type: 'json' };
 import { deepFreeze, validateNpcGenerator } from '../data/validate.js';
 import { createNamedCharacter } from '../domain/character.js';
@@ -138,5 +139,8 @@ export function generateNpc(seed: number, week: number, source: AcquisitionSourc
     traits: { attractiveness: life.beauty, learningAptitude: drawRange(random, P7B_TRIAL.profileAxisRange), warmth: drawRange(random, P7B_TRIAL.profileAxisRange) },
     appearance,
   };
-  return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction() }, profile };
+  const secretId = secretFor(seed, id);
+  return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction(),
+    intent: null, arc: { stage: 0, stageWeek: week, road: null },
+    secret: secretId === null ? null : { id: secretId, sinceWeek: week, revealed: false, answer: null } }, profile };
 }
