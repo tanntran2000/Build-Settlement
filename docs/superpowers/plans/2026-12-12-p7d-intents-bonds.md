@@ -318,3 +318,7 @@ Astra round 1 at `92b91f9`: FAIL (thread mcp:0be76526-dfe2-4193-b227-a2601326b97
 4. **P3.** `ui/src/__tests__/v16-load.test.ts`: the current v17 load case uses a fixture with one valid bond and a nonzero valid road, keeping the full-result and JSON byte comparisons.
 
 New commit(s), then quiet, gates 1–7, full smoke and push; then Astra round 2.
+
+### Correction 15 — D1 Astra fix HOLD at typecheck (2026-12-13)
+
+Correction 14 RED reproduced both persistence defects; GREEN passed 11/11 on the touched tests; the tool ran in verification mode with no destination. Typecheck then failed (TS2345) at `persistence/src/__tests__/upgrade-v16.test.ts:175–178`: the new U005 row's `schemaVersion: 1` widens to `number`, while `StoredRecord` requires the literal `1`. Owner (Tân), verbatim: "Sửa `1 as const`, đi tiếp (Recommended)". The fix: only `schemaVersion: 1` → `schemaVersion: 1 as const` at that line; no value or assertion changes.
