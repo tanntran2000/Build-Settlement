@@ -376,3 +376,10 @@ Astra round 2 at `e3766f9`: FAIL (thread mcp:b98d66ad-c5d4-4d48-8593-e269d518be0
 4. **Out of scope, logged.** Other whole-session clones with the same pattern predate D2 and are not changed here: `npc-interaction-command.ts:116,163`, `world-npc.ts:31`, `mansion-command.ts:40`, `npc-acquisition.ts:117`. Claude logs them in `docs/verification/PLAYTEST-RISK-REGISTER.md` as a follow-up; they are not fixed in D2. A new path beyond the 25-path allowlist is a HOLD.
 
 RED first: tests 3(a)–(d) fail at `e3766f9` for the stated reason (record each first failure). Then GREEN, the full unit run, one commit, quiet, gates 1–7, full smoke and push. Claude re-measures the 100-NPC End Week tick at the new head (median must stay under 50 ms; a miss is a HOLD to the owner), then Astra round 3.
+
+### Correction 22 — D2 fix 2 HOLD: End Week clone-count pin (2026-12-13)
+
+`run:fix2-green` held at `end-week-checks.test.ts:109` (`End Week makes no extra copy`): expected 18 to be 15. The four Correction 21 tests pass; the pin counts `structuredClone` calls, and the per-NPC clone of Correction 21 item 1 adds one per NPC (the fixture has 3). Step 0 missed this pin. Owner (Tân), verbatim: "Đổi ghim thành 15 + số NPC (Recommended)".
+
+1. In `end-week-checks.test.ts` change only the assertion at `:109` to `expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);` with a one-line comment that Correction 21 clones each NPC once. `POST_TASK1_END_WEEK_CLONES` stays 15; the test stays exact, so any further copy still fails. This file is on the 25-path allowlist.
+2. Then continue the fix 2 brief from GREEN: the five targeted files, typecheck, full unit run, one commit, quiet, gates 1–7, full smoke, push. Claude re-measures the 100-NPC End Week tick at the new head; a median at or above 50 ms is a HOLD to the owner.
