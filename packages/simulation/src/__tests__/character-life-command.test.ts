@@ -25,7 +25,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
     expect(gold.gold).toBeGreaterThanOrEqual(wagesPaidMilli);
     gold.gold -= wagesPaidMilli;
   }
-  const world = { city, outside: s.outside, npcs: s.npcs };
+  const world = { city, outside: s.outside, npcs: s.npcs, bonds: s.bonds };
   const r: delegates.WorldNpcCityResult = raw.type === 'ASSIGN_NPC' || raw.type === 'UNASSIGN_NPC'
     ? delegates.executeWorldNpcCommand(world, raw) : delegates.executeWorldNpcCityCommand(world, raw);
   if (!r.success) return r;
@@ -122,7 +122,7 @@ it('full-session parity through two week cycles', () => {
       ...(action.type === 'END_WEEK' ? { expectedWeek: s.city.world.week } : {}) });
     const expected = success(legacy(old, raw)), r = success(executeCharacterLifeCommand(s, raw));
     expect(r).toEqual(expected);
-    expect(Object.keys(r.next).sort()).toEqual(['city', 'npcs', 'outside', 'player', 'profiles']);
+    expect(Object.keys(r.next).sort()).toEqual(['bonds', 'city', 'npcs', 'outside', 'player', 'profiles']);
     expect(r.next.city.revision).toBe(s.city.revision + 1);
     expect(s).toEqual(before); expect(old).toEqual(oldBefore);
     if (action.type === 'SET_ENABLED') {

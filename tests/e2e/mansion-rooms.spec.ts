@@ -77,7 +77,7 @@ test('imports a real v14 file at the title and opens the existing Report from th
 test('keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged', async ({ page }) => {
   const earlier = JSON.parse((await file('society-v14/life-new-game.json')).toString('utf8'));
   earlier.state.player.purse.moneyMilli = -1;
-  const current = JSON.parse((await file('society-v16/life-new-game.json')).toString('utf8'));
+  const current = JSON.parse((await file('society-v17/life-new-game.json')).toString('utf8'));
   current.state.player.needs.lust = 101;
   const invalid = [[earlier, oldMessage], [current, damagedMessage]] as const;
   await page.goto('/');
@@ -308,7 +308,7 @@ for (const incoming of ['intact v14', 'v14 missing city', 'v15 missing city', 'v
   test(`R3-01 preserves ${incoming} inserted between IndexedDB reads`, async ({ page }) => {
     const version = incoming === 'v15 missing city' ? 'v15' : incoming === 'v16 missing city' ? 'v16' : 'v14';
     const envelope = JSON.parse((await file(`society-${version}/life-new-game.json`)).toString('utf8'));
-    const backup = (await file('society-v16/life-new-game.json')).toString('utf8');
+    const backup = (await file('society-v17/life-new-game.json')).toString('utf8');
     const rows = sessionToRecords('main', envelope.state).filter(row => incoming === 'intact v14' || row.table !== 'city');
 
     await page.route('**/checkpoint-adapter-probe', route => route.fulfill({

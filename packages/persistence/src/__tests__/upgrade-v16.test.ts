@@ -56,14 +56,14 @@ const envelope = (state: core.CharacterLifeSessionState, version: number) => JSO
 function expected(old: core.CharacterLifeSessionState) {
   const next = structuredClone(old), week = next.city.world.week;
   Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
-  Reflect.set(next, 'bonds', []); Reflect.set(next.player, 'road', structuredClone(ZERO_ROAD));
+  Reflect.set(next.player, 'road', structuredClone(ZERO_ROAD));
   for (const npc of next.npcs) {
     const id = secret(next.city.world.worldMetadata.worldSeed, npc.character.id);
     Reflect.set(npc.interaction, 'lastRefusedWeek', null);
     Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null });
     Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null });
   }
-  return next;
+  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles };
 }
 function full(upgrade: Upgrade, old: core.CharacterLifeSessionState) {
   const next = upgrade(old, old.city.world.week); expect(next).not.toBeNull();

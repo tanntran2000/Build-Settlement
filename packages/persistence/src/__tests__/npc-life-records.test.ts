@@ -62,7 +62,7 @@ it('pins the original bytes of all ten historical v12 checkpoints', () => {
 });
 
 it('matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically', () => {
-  const current = new URL('./fixtures/society-v16/', import.meta.url), historical = new URL('./fixtures/society-v15/', import.meta.url);
+  const current = new URL('./fixtures/society-v17/', import.meta.url), historical = new URL('./fixtures/society-v16/', import.meta.url);
   const files = readdirSync(current).sort(); expect(files).toEqual(readdirSync(historical).sort()); expect(files).toHaveLength(10);
   for (const file of files.filter(name => name.startsWith('life-'))) {
     const bytes = readFileSync(new URL(file, current), 'utf8'), decoded = deserializeCharacterLifeSave(bytes);

@@ -12,8 +12,9 @@ const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
 
 export function isNpcInteraction(raw: unknown): raw is NpcInteraction {
   try {
-    if (!hasWeeklyKeys(raw, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek']) ||
-        !count(raw.weeksNeglected) || !count(raw.forcedThisTerm) || typeof raw.consentLocked !== 'boolean' || typeof raw.orderedRest !== 'boolean') return false;
+    if (!hasWeeklyKeys(raw, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek', 'lastRefusedWeek']) ||
+        !count(raw.weeksNeglected) || !count(raw.forcedThisTerm) || typeof raw.consentLocked !== 'boolean' || typeof raw.orderedRest !== 'boolean' ||
+        !(raw.lastRefusedWeek === null || count(raw.lastRefusedWeek))) return false;
     const weeks = raw.lastActionWeek;
     return !!weeks && typeof weeks === 'object' && hasWeeklyKeys(weeks, Object.keys(weeks)) &&
       Object.entries(weeks).every(([key, value]) => action(key) && count(value));

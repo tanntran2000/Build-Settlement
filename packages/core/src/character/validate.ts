@@ -1,3 +1,4 @@
+import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
 import { PURSE_TRIAL } from './purse.js';
 import { validTrainingCount } from '../mansion/rules.js';
 import { isPlayerNeeds } from '../mansion/invariants.js';
@@ -90,8 +91,8 @@ export function isHistoricalPlayerCharacter(raw: unknown, withPurse = false): bo
 
 export function isPlayerCharacter(raw: unknown): raw is PlayerCharacter {
   try {
-    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions']) && hasPlayerIdentity(raw) &&
-      isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions);
+    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road']) && hasPlayerIdentity(raw) &&
+      isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions) && isLordRoad(raw.road);
   } catch { return false; }
 }
 
@@ -108,8 +109,8 @@ function hasValidPurse(purse: unknown): boolean {
 
 export function isCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
   try {
-    if (!keysOf(raw, ['city', 'outside', 'npcs', 'player', 'profiles']) ||
-        !isNpcWorldSessionState({ city: raw.city, outside: raw.outside, npcs: raw.npcs })) return false;
+    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) ||
+        !isNpcWorldSessionState({ city: raw.city, outside: raw.outside, npcs: raw.npcs, bonds: raw.bonds })) return false;
     const npcs = raw.npcs as WorldNpc[];
     if (!hasCharacterLifeProfiles(raw, npcs)) return false;
     const city = raw.city as CharacterLifeSessionState['city'];
@@ -121,12 +122,13 @@ export function isCharacterLifeSessionState(raw: unknown): raw is CharacterLifeS
 
 export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
   try {
-    if (!keysOf(raw, ['city', 'outside', 'npcs', 'player', 'profiles'])) return false;
+    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'])) return false;
     const city = raw.city;
     // Preflight descriptors before the legacy tile guard iterates potentially hostile indices.
     if (!keysOf(city, ['world', 'revision', 'phase', 'tiles', 'happiness'], ['goodsStock', 'society']) || readDenseArray(city.tiles) === null ||
         !isTileTrialState(city) || !isWorldSessionState({ city: createSocietyState(), outside: raw.outside }) ||
-        !isWorldNpcList(raw.npcs, city)) return false;
+        !isWorldNpcList(raw.npcs, city) || !isNpcBondList(raw.bonds, raw.npcs) ||
+        !raw.bonds.every(bond => bond.since <= city.world.week)) return false;
     return hasCharacterLifeProfiles(raw, raw.npcs);
   } catch { return false; }
 }

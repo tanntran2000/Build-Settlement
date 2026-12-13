@@ -305,7 +305,7 @@ it.each(['readable','still blocked'] as const)('fix2 F1: pending migration keeps
  d.legacy.getItem.mockImplementation(()=>{if(blocked)throw Error('temporarily blocked');return original();});
  expect(await readLocalCharacterLife(d)).toEqual({success:false,message:'Could not read browser storage. Your game was preserved. Use Import checkpoint instead.'});
  expect(await d.store.getSystem(MARKER)).toBeNull();expect(await saveLocalCharacterLife(b,d)).toEqual({success:true,replaced:false});
- const before=await d.store.read('main');expect(before).toHaveLength(7);const replace=vi.spyOn(d.store,'replaceSlot');
+ const before=await d.store.read('main');expect(before).toHaveLength(8);const replace=vi.spyOn(d.store,'replaceSlot');
  const migrate=vi.fn(d.store.migrateSlot?.bind(d.store));Object.assign(d.store,{migrateSlot:migrate});dataWrites.reset();
  blocked=availability==='still blocked';
  expect(await readLocalCharacterLife(d)).toEqual({success:true,state:b});

@@ -90,7 +90,7 @@ it.each(['missing', 'current'] as const)('does not mark a damaged nested v14 che
 });
 
 it('preserves an unreadable current slot without treating it as empty', async () => {
-  const text = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+  const text = readFileSync(new URL('society-v17/life-new-game.json', fixtures), 'utf8');
   const rows = persistence.sessionToRecords('main', JSON.parse(text).state).filter(row => row.table !== 'meta');
   const store = persistence.createMemoryGameStore();
   await store.replaceSlot('main', rows);
@@ -107,7 +107,7 @@ it('preserves an unreadable current slot without treating it as empty', async ()
 it('preserves a damaged v14 slot installed after the preliminary read', async () => {
   const store = persistence.createMemoryGameStore();
   const rows = persistence.sessionToRecords('main', parsed().state).filter(row => row.table !== 'meta');
-  const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+  const backup = readFileSync(new URL('society-v17/life-new-game.json', fixtures), 'utf8');
   const wrapped = { ...store, async read(slot: string) {
     const before = await store.read(slot);
     await store.replaceSlot(slot, rows);
@@ -124,7 +124,7 @@ it('preserves a damaged v14 slot installed after the preliminary read', async ()
 it.each(['intact v14', 'v14 missing city', 'v15 missing city', 'v16 missing city', 'v17 missing city'] as const)(
   'R3-01 preserves %s with metadata inserted after the preliminary read in memory',
   async incoming => {
-    const backup = readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8');
+    const backup = readFileSync(new URL('society-v17/life-new-game.json', fixtures), 'utf8');
     const state = incoming === 'v15 missing city'
       ? JSON.parse(readFileSync(new URL('society-v15/life-new-game.json', fixtures), 'utf8')).state
       : incoming === 'v16 missing city' ? JSON.parse(readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8')).state : incoming === 'v17 missing city' ? (() => { const current = JSON.parse(backup).state; current.city.society.rulesetId = 'tile-society-17'; current.bonds = []; current.player.road = { light: 0, dark: 0, trait: null }; return current; })() : parsed().state;

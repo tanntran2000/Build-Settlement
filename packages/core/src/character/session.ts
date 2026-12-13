@@ -122,7 +122,7 @@ export function createPlayerCharacter(draft: PlayerDraft, startWeek = 1): { succ
       ...(m && { measurements: { chestCm: Number(m.chestCm), waistCm: Number(m.waistCm), hipsCm: Number(m.hipsCm), disclosure: 'known' as const } }),
       outfit: a.outfit },
     ...(draft.intimateHistory && { private: { intimateHistory: { value: draft.intimateHistory, disclosure: 'known' as const } } }),
-  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek), actions: createPlayerActionLog(startWeek) };
+  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek), actions: createPlayerActionLog(startWeek), road: { light: 0, dark: 0, trait: null } };
   return isPlayerCharacter(value) ? { success: true, value } : invalid('The player character could not be created.');
 }
 

@@ -3,6 +3,7 @@ import { TILE_SAVE_MAX_BYTES } from './tile-trial-save.js';
 import { captureSaveData,type WorldSaveFailure } from './world-session-save.js';
 import { savedSessionWeek, upgradeV14Session, V14_RULESET } from './upgrade-v14.js';
 import { upgradeV15Session, V15_RULESET } from './upgrade-v15.js';
+import { upgradeV16Session, V16_RULESET } from './upgrade-v16.js';
 
 // A separate format: NPC-world files never gain a Player and life files never load as NPC-world.
 export const CHARACTER_LIFE_SAVE_FORMAT = 'haven.character-life-session.save';
@@ -35,11 +36,11 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
     const version = value.cityRulesetId;
     if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {
       return version === SOCIETY_RULESET ? fail('INVALID_SAVE_STATE', INVALID_STATE)
-        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET ? OLD : INCOMPATIBLE);
+        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET ? OLD : INCOMPATIBLE);
     }
     const state = value.state;
-    if (version === V14_RULESET || version === V15_RULESET) {
-      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : upgradeV15Session(state, savedSessionWeek(state));
+    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET) {
+      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : upgradeV16Session(state, savedSessionWeek(state));
       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', OLD);
     }
     if (value.cityRulesetId !== SOCIETY_RULESET) return fail('INCOMPATIBLE_SAVE', OLD);

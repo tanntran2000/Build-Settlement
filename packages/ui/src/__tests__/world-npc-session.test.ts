@@ -7,11 +7,11 @@ const WORLD_SESSION_CHECKPOINT_KEY = 'haven.world-session.checkpoint.v1';
 const session = (seed = 0) => {
   const made = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
   if (!made.success) throw Error(made.error.message);
-  const { city, outside, npcs } = withNpcs(made.value, [
+  const { city, outside, npcs, bonds } = withNpcs(made.value, [
     { week: 1, source: 'guild', slot: 0 }, { week: 1, source: 'guild', slot: 1 },
     { week: 1, source: 'guild', slot: 2 },
   ]);
-  return { city, outside, npcs };
+  return { city, outside, npcs, bonds };
 };
 const otherKeys = [WORLD_SESSION_CHECKPOINT_KEY, 'haven.tile-trial.checkpoint.v1', 'haven.tile-population.checkpoint.v1'];
 let values: Map<string, string>;

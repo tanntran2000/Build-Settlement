@@ -39,7 +39,7 @@ function expected(old: core.CharacterLifeSessionState, version: number) {
     for (const npc of next.npcs) npc.interaction = core.createNpcInteraction();
   }
   Reflect.set(next.city.society!, 'rulesetId', 'tile-society-17');
-  Reflect.set(next, 'bonds', []); Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
+  Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
   for (const npc of next.npcs) {
     const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret');
     const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null;
@@ -47,7 +47,7 @@ function expected(old: core.CharacterLifeSessionState, version: number) {
     Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null });
     Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null });
   }
-  return next;
+  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles };
 }
 const encode = (state: core.CharacterLifeSessionState, version: number) => JSON.stringify({
   format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: `tile-society-${version}`, state,
@@ -59,7 +59,8 @@ it('prepares occupied v14 v15 and v16 life loads at the saved week', () => { // 
     expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
     expect(result.next.city.society!.rulesetId).toBe('tile-society-17');
     const wanted = expected(old, version); wanted.city.revision = Math.max(current.city.revision, old.city.revision) + 1;
-    expect(result).toStrictEqual({ success: true, next: wanted });
+    expect(result).toEqual({ success: true, next: wanted });
+    expect(JSON.stringify(result)).toBe(JSON.stringify({ success: true, next: wanted }));
     expect(result.next.city.world.week).toBe(6);
     expect(JSON.stringify([current, old])).toBe(before);
   }
@@ -71,10 +72,12 @@ it('prepares occupied v16 NPC World and plain World with exact shapes', () => { 
   expect(npc.success).toBe(true); if (!npc.success) throw Error(npc.message);
   expect(npc.next.city.society!.rulesetId).toBe('tile-society-17');
   const wanted = expected(old, 16); wanted.city.revision = Math.max(current.city.revision, old.city.revision) + 1;
-  expect(npc).toStrictEqual({ success: true, next: { city: wanted.city, outside: wanted.outside, npcs: wanted.npcs, bonds: [] } });
+  expect(npc).toEqual({ success: true, next: { city: wanted.city, outside: wanted.outside, npcs: wanted.npcs, bonds: [] } });
+  expect(JSON.stringify(npc)).toBe(JSON.stringify({ success: true, next: { city: wanted.city, outside: wanted.outside, npcs: wanted.npcs, bonds: [] } }));
   expect(Object.keys(npc.next)).toStrictEqual(['city', 'outside', 'npcs', 'bonds']);
   const world = prepareWorldSessionLoad({ city: current.city, outside: current.outside }, { city: old.city, outside: old.outside }, current.city.revision);
-  expect(world).toStrictEqual({ success: true, next: { city: wanted.city, outside: wanted.outside } });
+  expect(world).toEqual({ success: true, next: { city: wanted.city, outside: wanted.outside } });
+  expect(JSON.stringify(world)).toBe(JSON.stringify({ success: true, next: { city: wanted.city, outside: wanted.outside } }));
   expect(JSON.stringify([current, old])).toBe(before);
 });
 it('reads supported historical local rows and backups without rewriting them', async () => { // L003
@@ -95,7 +98,8 @@ it('rejects damaged v17 loads and preserves the previous checkpoint', async () =
   const positive = prepareCharacterLifeLoad(current, loaded, current.city.revision);
   expect(positive.success, 'Valid v17 load prepares before negative mutations').toBe(true);
   const wanted = structuredClone(loaded); wanted.city.revision = Math.max(current.city.revision, loaded.city.revision) + 1;
-  expect(positive).toStrictEqual({ success: true, next: wanted });
+  expect(positive).toEqual({ success: true, next: wanted });
+  expect(JSON.stringify(positive)).toBe(JSON.stringify({ success: true, next: wanted }));
   const store = persistence.createMemoryGameStore(); await store.replaceSlot('main', persistence.sessionToRecords('main', current));
   const before = JSON.stringify([current, loaded]), stored = JSON.stringify(await store.read('main'));
   const mutations: ((s: core.CharacterLifeSessionState) => void)[] = [

@@ -105,7 +105,7 @@ it('keeps older and failed v14 files incompatible and categorizes damage in curr
     return result.success ? null : result.error.code;
   };
   for (const text of [v13, encode(badOld)]) expect(failureCode(text)).toBe('INCOMPATIBLE_SAVE');
-  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v16/life-new-game.json', import.meta.url), 'utf8'));
+  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v17/life-new-game.json', import.meta.url), 'utf8'));
   current.state.city.society.rulesetId = 'tile-society-14';
   expect(failureCode(JSON.stringify(current))).toBe('INVALID_SAVE_STATE');
   delete current.state;
