@@ -291,3 +291,7 @@ Correction 8 passed (mansion-rooms 16/16, the four edited e2e specs 51/51; the B
 
 1. `packages/ui/src/__tests__/world-npc-session.test.ts` joins the PR D1 allowlist; the helper destructures and returns `bonds` as well (two lines). No other change.
 2. The Builder then runs the whole unit suite once. Any other test file outside the allowlist that fails only by the Correction 5 or 7 class is collected, not fixed, and reported in one HOLD with every file:line and proposed edit, for one owner decision.
+
+### Correction 10 — D1 GREEN HOLD at the full unit run (2026-12-13)
+
+Correction 9 applied; typecheck 0 errors. `npm test`: 3,928 passed / 1 failed. The only failure, collected per Correction 9 item 2: `simulation/src/__tests__/npc-interaction-week.test.ts:83` (W015, "renewing a servant resets exactly the forced term counter") expects an interaction object without the D1 field `lastRefusedWeek: null`; the other five values match. The file is outside the allowlist. Owner (Tân), verbatim: "Thêm file, thêm trường (Recommended)". The fix: `packages/simulation/src/__tests__/npc-interaction-week.test.ts` joins the PR D1 allowlist; the expected object adds `lastRefusedWeek: null`; `toStrictEqual` and every other assertion stay.
