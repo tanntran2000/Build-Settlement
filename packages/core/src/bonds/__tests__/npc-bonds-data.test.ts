@@ -190,4 +190,3 @@ it('detects a changed bonds value and a wrong diagnostic path', () => { // D015
   expect(() => expect(numeric).toStrictEqual(EXPECTED)).toThrowError();
   expect(validate(EXPECTED)).toStrictEqual(EXPECTED);
 });
-
