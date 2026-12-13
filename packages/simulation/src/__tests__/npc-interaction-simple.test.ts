@@ -249,7 +249,7 @@ it('scales tenderness and proud with one final truncation', () => {
 });
 
 it('Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week', () => {
-  for (const [strength, stress] of [[0, 30], [50, 27], [100, 23]]) {
+  for (const [strength, stress] of [[0, 26], [50, 23], [100, 19]]) {
     let state = fixture(); const npcId = state.npcs[0].character.id;
     state.npcs[0].household.will.flaw = { id: 'lazy', strength };
     state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
@@ -265,7 +265,7 @@ it('Order rest suppresses post once and applies rest5 plus scaled extra15 at End
     expect(closed.next.player.actions).toStrictEqual({ week: state.city.world.week + 1, entries: [], pending: null });
     expect(points(closed.next)).toBe(5);
     expect(core.buildItemWeekContext(closed.next).postSkills['field-1']).toStrictEqual(closed.next.npcs[0].character.skills);
-    if (strength === 0) expect(end(ok(closed.next, 'NEXT_WEEK').next).next.npcs[0].life.stress).toBe(34);
+    if (strength === 0) expect(end(ok(closed.next, 'NEXT_WEEK').next).next.npcs[0].life.stress).toBe(26);
   }
   const unposted = fixture(); refuse(unposted, 'NPC_ACTION', { npcId: unposted.npcs[0].character.id, action: 'orderRest' }, 'NO_CITY_POST');
   const mansion = ok(unposted, 'MOVE_NPC_HOME', { npcId: unposted.npcs[0].character.id, homeTileId: 'estate-1', roomId: 'room-3' }).next;
@@ -441,6 +441,9 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
       state = act(state, 'orderRest', { npcId: posted });
       expect(points(state)).toBe(0);
       const closed = end(state); expect(closed.next.npcs).toHaveLength(100);
+      expect(core.isNpcBondList(closed.next.bonds, closed.next.npcs)).toBe(true);
+      expect(closed.next.bonds.length <= 250).toBe(true);
+      for (const npc of closed.next.npcs) expect(closed.next.bonds.filter(b => b.since === closed.next.city.world.week && (b.a === npc.character.id || b.b === npc.character.id)).length <= 1).toBe(true);
       expect(closed.next.player.actions).toStrictEqual({ week: state.city.world.week + 1, entries: [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }], pending: null });
       reports.push(closed.report!); state = ok(closed.next, 'NEXT_WEEK').next;
     }
@@ -469,6 +472,8 @@ it('ANSWER_NOTICE on an imported request follows C2 choice rules atomically', ()
     const declined = ok(state, 'ANSWER_NOTICE', { npcId, choice: 'decline' }).next;
     const expected = structuredClone(state);
     expected.npcs[0].character.relationshipToPlayer.affection = 47;
+    expected.npcs[0].interaction.lastRefusedWeek = state.city.world.week;
+    expected.npcs[0].character.emotions.sadness = 20;
     expected.npcs[0].household.notice = null;
     expected.city.revision += 1;
     expect(declined).toStrictEqual(expected);
@@ -478,7 +483,7 @@ it('ANSWER_NOTICE on an imported request follows C2 choice rules atomically', ()
 });
 
 it('AstraP1: Order rest recovers an exhausted posted NPC exactly once', () => {
-  for (const [stress, expectedStress] of [[100, 80], [85, 65]]) {
+  for (const [stress, expectedStress] of [[100, 72], [85, 57]]) {
     let state = fixture();
     const npcId = state.npcs[0].character.id;
     state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;

@@ -4,6 +4,7 @@ import { createCharacterLifeSession, createSocietyState, DEFAULT_PLAYER_DRAFT, G
 import { executeTileTrialCommand } from '../tile-trial.js';
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { observeCharacterLife } from '../character-life-observation.js';
+import { runInteractionWeek } from '../npc-interaction-week.js';
 import { resolveTrialImmigration, type ImmigrationFacts } from '../tile-trial-immigration.js';
 
 // Keep the original balance inputs for exact-budget stock arithmetic, Gold revenue floors, and the immigration liquidity branch.
@@ -131,12 +132,11 @@ describe('retained society Goods stock flow', () => {
     expect(observation.settlement.goodsStock).toEqual({ rulesetId: GOODS_STOCK_RULESET, amountMilli: 8550 });
     expect(observation.lastReport!.goodsStock).not.toBe(next.report!.goodsStock);
     expect(s.npcs.map(npc => npc.life.arousal)).toEqual([0, 0, 0]);
-    expect(next.next.npcs).toEqual(s.npcs.map(npc => ({
-      ...npc,
-      life: { ...npc.life, arousal: Math.floor(npc.life.lust / P7A_TRIAL.arousalDivisor) },
-      household: { ...npc.household, contract: { ...npc.household.contract!, weeksLeft: 19 } },
-      interaction: { ...npc.interaction, weeksNeglected: npc.interaction.weeksNeglected + 1 },
-    })));
+    const expected = structuredClone(s);
+    expected.city.world.week++; expected.city.phase = 'report';
+    for (const npc of expected.npcs) { npc.life.arousal = Math.floor(npc.life.lust / P7A_TRIAL.arousalDivisor); npc.household.contract!.weeksLeft = 19; }
+    runInteractionWeek(expected, { week: expected.city.world.week, seed: s.city.world.worldMetadata.worldSeed });
+    expect(next.next.npcs).toEqual(expected.npcs);
   });
 });
 

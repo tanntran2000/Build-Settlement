@@ -1312,7 +1312,7 @@ export function validateNpcInteraction(value: unknown): NpcInteractionCatalog {
             bands: { likely: n, uncertain: n }, acceptRefusalTrust: n },
         force: { base: n, clamp: interactionBounds(true), success: { fear: n, resentment: n, trust: loss, mind: n, servantAffection: loss },
             failure: { resentment: n, trust: loss, obedience: loss }, renewalRefusedAt: p },
-        requests: { arousalMin: n, affectionMin: n, perWeek: p, refuseAffection: loss, expireAffection: loss },
+        requests: { perWeek: p, refuseAffection: loss, expireAffection: loss },
         jealousy: { affectionMin: n, perAction: n, weeklyCap: n, decay: n },
         traits: {
             privacy: { mansionIntimacy: n, hallIntimacy: loss, tavernDate: loss }, tenderness: { kindMultiplier: m, resentmentMultiplier: m },

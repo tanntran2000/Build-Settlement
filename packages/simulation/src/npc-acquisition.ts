@@ -8,6 +8,7 @@ import {
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { auctionRound, closeAuctionLot } from './npc-auction.js';
 import { trialSafe } from './tile-trial-week.js';
+import { dropNpcBonds } from './npc-bonds-week.js';
 
 const fields = {
   BUY_NPC: ['source', 'slot', 'homeTileId'],
@@ -133,6 +134,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
       if (society.acquisition.week !== week) society.acquisition = { ...emptyAcquisition(), week };
       society.acquisition.departures.push({ kind: type === 'SELL_NPC' ? 'sold' : 'released', name: npc.character.name, id: npc.character.id });
       next.npcs.splice(index, 1);
+      dropNpcBonds(next, npc.character.id);
       next.profiles.splice(index, 1);
     } else {
       if (!isAcquisitionSource(raw.source)) return fail('INVALID_COMMAND', 'Unknown acquisition building.');

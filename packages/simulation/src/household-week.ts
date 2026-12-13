@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, interactionDelta, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+  actionPointsLeft, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -133,7 +133,9 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
   const notice = session.npcs[index].household.notice;
   if (notice === 'request') {
     try {
-      const next = structuredClone(session), npc = next.npcs[index];
+      const next = structuredClone(session);
+      next.npcs = next.npcs.map(npc => structuredClone(npc));
+      const npc = next.npcs[index];
       if (choice === 'accept') {
         const seq = next.player.actions.entries.length;
         completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq);
@@ -141,6 +143,8 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
       } else {
         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
         npc.character.relationshipToPlayer.affection = clampStat(Math.trunc(npc.character.relationshipToPlayer.affection + delta));
+        npc.interaction.lastRefusedWeek = next.city.world.week;
+        npc.character.emotions.sadness = clampStat(Math.trunc(npc.character.emotions.sadness + NPC_BONDS.drives.sadnessOnRefusal));
       }
       npc.household.notice = null;
       next.city.revision = trialSafe(next.city.revision + 1);
@@ -154,7 +158,9 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
   if (choice === 'release') return executeAcquisitionCommand(session, 'RELEASE_NPC',
     { type: 'RELEASE_NPC', npcId: npcId, expectedRevision: raw.expectedRevision });
   try {
-    const next = structuredClone(session), household = next.npcs[index].household;
+    const next = structuredClone(session);
+    next.npcs = next.npcs.map(npc => structuredClone(npc));
+    const household = next.npcs[index].household;
     household.role = mansionResidentRole(household);
     if (roleContractEnded(household)) household.training = null;
     household.notice = null;

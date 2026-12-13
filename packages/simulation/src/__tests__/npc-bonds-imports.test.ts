@@ -63,6 +63,7 @@ it('preserves bonds through existing city and NPC commands', () => { // I002
     ['NPC_ACTION', { npcId, action: 'talk' }], ['ASSIGN_NPC', { npcId, tileId: 'field-1' }], ['UNASSIGN_NPC', { npcId }],
     ['END_WEEK', { expectedWeek: state.city.world.week }], ['NEXT_WEEK', {}],
   ] as [string, Record<string, unknown>][]) {
+    if (type === 'END_WEEK') bonds = bonds.map((bond: Bond) => ({ ...bond, closeness: bond.closeness + 2 + Number(state.npcs[0].life.hobbies.some(h => state.npcs[1].life.hobbies.includes(h))) }));
     state = act(state, type, fields).next;
     expect(Reflect.get(state, 'bonds')).toStrictEqual(bonds);
     expect(Reflect.get(state.player, 'road')).toStrictEqual({ light: 0, dark: 0, trait: null });

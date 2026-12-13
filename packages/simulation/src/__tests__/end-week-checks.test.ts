@@ -106,7 +106,8 @@ it('End Week makes no extra copy', () => {
     cloneCount = clone.mock.calls.length;
   } finally { clone.mockRestore(); }
   expect(result.success).toBe(true);
-  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES);
+  // Correction 21 clones each NPC once.
+  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);
 });
 
 it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
@@ -155,7 +156,7 @@ it('two NPCs sharing one life record each get one weekly update', () => {
   state.npcs[1].life = state.npcs[0].life;
   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
   if (!result.success) throw Error(JSON.stringify(result.error));
-  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([45, 45]);
+  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([41, 41]);
   expect(state.npcs[0].life.stress).toBe(50);
 });
 

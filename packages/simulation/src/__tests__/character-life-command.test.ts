@@ -8,6 +8,7 @@ import { afterEach,describe,expect,it,vi } from 'vitest';
 import { executeCharacterLifeCommand,type CharacterLifeActionType,type CharacterLifeCommandResult } from '../character-life-command.js';
 import * as delegates from '../world-npc.js';
 import * as applies from '../world-npc-apply.js';
+import { runInteractionWeek } from '../npc-interaction-week.js';
 
 function life(seed = 0): CharacterLifeSessionState {
   const r = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
@@ -48,9 +49,9 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
       expect(npc.household.notice).toBeNull();
       expect(npc.household.contract!.weeksLeft).toBeGreaterThan(1);
       npc.household.contract!.weeksLeft--;
-      npc.interaction.weeksNeglected++;
     }
   }
+  const interactionReport = raw.type === 'END_WEEK' ? runInteractionWeek(next, { week: next.city.world.week, seed: next.city.world.worldMetadata.worldSeed }).report : undefined;
   if (r.report) {
     // These cases start with Guild recruits and no enabled market next week.
     const recruited = s.city.society!.acquisition.week === r.report.week;
@@ -58,7 +59,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
     const household = { ...emptyHouseholdReport(), bought: recruited ? s.npcs.map(npc => npc.character.name) : [], wagesPaidMilli };
     const stress = { before: s.player.character.emotions.stress, after: s.player.character.emotions.stress - 1 };
     next.player.character.emotions.stress = stress.after;
-    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 } } };
+    return { ...r, next, report: { ...r.report, before: { ...r.report.before, gold: beforeGold }, household, mansion: { comfortSupply: 0, comfortNeed: 0, upkeepMilli: 2000, upkeepPaid: true, authority: 0, stress: stress, arousal: { before: 0, after: 0 }, lust: 0, lustRequirement: 1, lustPoints: 0, graceActive: true, training: [] }, purse: { levyPercent: 0, levyDueMilli: 0, levyPaidMilli: 0, donationsMilli: 0, donationGoldMilli: 0, moneyAfterMilli: 0 }, ...(interactionReport ? { interactions: interactionReport } : {}) } };
   }
   return { ...r, next };
 }
