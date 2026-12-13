@@ -299,3 +299,7 @@ Correction 9 applied; typecheck 0 errors. `npm test`: 3,928 passed / 1 failed. T
 ### Correction 11 — D1 HOLD at gate 1 (2026-12-13)
 
 Correction 10 applied; `npm test` 3,929/3,929; commit `d1-2` = `f8fce3859e0a3ea9179dae688487bbb41463efca`. Gate 1 (`git diff --check origin/main...HEAD`) failed: `packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:193: new blank line at EOF` (from the RED file committed in D1.1). Owner (Tân), verbatim: "Xóa dòng trống, chạy lại (Recommended)". The fix: remove only that trailing blank line (one normal final newline stays), in a new commit; then quiet, gates 1–7, smoke and push from the new head.
+
+### Correction 12 — D1 HOLD at the full smoke (2026-12-13)
+
+Correction 11 committed (`6e1123bf199a6b7a56eff72d4c97569d09de17b5`); gates 1–7 pass; unit 3,929/3,929; architecture 154/154. Smoke: 505 passed / 1 failed. The only failure: `tests/e2e/storage.spec.ts:113` (`fix2 F1: recovered legacy A cannot replace B saved while migration was blocked`) expects 7 stored non-system records and receives 8; the eighth is the approved `world:bonds` row (the Correction 7 class). The file is outside the allowlist. Owner (Tân), verbatim: "Sửa 7→8, chạy lại (Recommended)". The fix: `tests/e2e/storage.spec.ts` joins the PR D1 allowlist; only `expect(before).toHaveLength(7)` becomes `toHaveLength(8)`; every other assertion stays. New commit, then quiet, gates 1–7, full smoke and push from the new head.
