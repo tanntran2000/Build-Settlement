@@ -94,7 +94,10 @@ it('reads supported historical local rows and backups without rewriting them', a
   }
 });
 it('rejects damaged v17 loads and preserves the previous checkpoint', async () => { // L004
-  const current = live(), loaded = expected(source(16), 16);
+  const current = live(), loaded: core.CharacterLifeSessionState = expected(source(16), 16);
+  const ids = loaded.npcs.map(npc => npc.character.id).sort();
+  loaded.bonds = [{ a: ids[0], b: ids[1], closeness: 37, rivalry: 12, lovers: false, since: 6 }];
+  loaded.player.road = { light: 1, dark: 0, trait: { road: 'light', tier: 1 } };
   const positive = prepareCharacterLifeLoad(current, loaded, current.city.revision);
   expect(positive.success, 'Valid v17 load prepares before negative mutations').toBe(true);
   const wanted = structuredClone(loaded); wanted.city.revision = Math.max(current.city.revision, loaded.city.revision) + 1;

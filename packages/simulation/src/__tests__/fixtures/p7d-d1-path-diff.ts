@@ -99,5 +99,6 @@ lines.push('Nine current life fixtures and three golden scenarios contain no NPC
 lines.push('Plain new-game fixture changes only the two ruleset ids. All summaries and every other session byte are unchanged.');
 const proof = lines.join('\n') + '\n';
 writeFileSync(proofPath, proof, 'utf8');
-writeFileSync('C:/Users/Admin/.t3/local-drafts/p7d-prD1/delivery/golden-path-diff.txt', proof, 'utf8');
+const destination = process.argv.find(argument => argument.startsWith('--destination='))?.slice('--destination='.length);
+if (destination) writeFileSync(destination, proof, 'utf8');
 process.stdout.write(proof);

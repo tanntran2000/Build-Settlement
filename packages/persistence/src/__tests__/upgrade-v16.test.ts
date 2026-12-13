@@ -149,11 +149,38 @@ it('round trips current bond records and preserves historical rows', async () =>
     expect((error as persistence.StoreRecordError).ref).toBe('world:bonds');
     expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
   }
+  const malformed = [
+    [() => undefined],
+    [Object.defineProperty({ ...bonds[0] }, 'extra', { value: 1 })],
+    [{ ...bonds[0], since: next.city.world.week + 1 }],
+  ];
+  for (const value of malformed) {
+    const bad = structuredClone(rows), index = bad.findIndex(row => row.table === 'world' && row.id === 'bonds');
+    bad[index].value = value;
+    const before = JSON.stringify(bad), descriptors = Object.getOwnPropertyDescriptors(value[0]); let error: unknown;
+    try { persistence.recordsToSession(bad); } catch (caught) { error = caught; }
+    expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    expect.soft((error as persistence.StoreRecordError | undefined)?.ref).toBe('world:bonds');
+    expect.soft((error as Error | undefined)?.message).toBe('Invalid store record: world:bonds');
+    expect(bad[index].value).toBe(value);
+    expect(Object.getOwnPropertyDescriptors(value[0])).toStrictEqual(descriptors);
+    expect(JSON.stringify(bad)).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
+  }
   for (const version of [14, 15, 16]) {
     const old = source(version), historical = persistence.sessionToRecords('old', old), before = JSON.stringify(historical);
     const decoded = persistence.deserializeCharacterLifeSave(envelope(old, version));
     expect(decoded.success).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
     expect(persistence.recordsToSession(historical)).toStrictEqual(decoded.state);
+    expect(JSON.stringify(historical)).toBe(before);
+    const mixed = [...historical, { slotId: 'old', id: 'bonds', table: 'world' as const, schemaVersion: 1 as const, value: structuredClone(bonds) }];
+    await store.replaceSlot('old', mixed);
+    const mixedBefore = JSON.stringify(mixed), mixedStored = JSON.stringify(await store.read('old')); let error: unknown;
+    try { persistence.recordsToSession(mixed); } catch (caught) { error = caught; }
+    expect.soft(error).toBeInstanceOf(persistence.StoreRecordError);
+    expect.soft((error as persistence.StoreRecordError | undefined)?.ref).toBe('world:bonds');
+    expect.soft((error as Error | undefined)?.message).toBe('Invalid store record: world:bonds');
+    expect(JSON.stringify(mixed)).toBe(mixedBefore);
+    expect(JSON.stringify(await store.read('old'))).toBe(mixedStored);
     expect(JSON.stringify(historical)).toBe(before);
   }
 });
