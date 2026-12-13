@@ -295,3 +295,7 @@ Correction 8 passed (mansion-rooms 16/16, the four edited e2e specs 51/51; the B
 ### Correction 10 — D1 GREEN HOLD at the full unit run (2026-12-13)
 
 Correction 9 applied; typecheck 0 errors. `npm test`: 3,928 passed / 1 failed. The only failure, collected per Correction 9 item 2: `simulation/src/__tests__/npc-interaction-week.test.ts:83` (W015, "renewing a servant resets exactly the forced term counter") expects an interaction object without the D1 field `lastRefusedWeek: null`; the other five values match. The file is outside the allowlist. Owner (Tân), verbatim: "Thêm file, thêm trường (Recommended)". The fix: `packages/simulation/src/__tests__/npc-interaction-week.test.ts` joins the PR D1 allowlist; the expected object adds `lastRefusedWeek: null`; `toStrictEqual` and every other assertion stay.
+
+### Correction 11 — D1 HOLD at gate 1 (2026-12-13)
+
+Correction 10 applied; `npm test` 3,929/3,929; commit `d1-2` = `f8fce3859e0a3ea9179dae688487bbb41463efca`. Gate 1 (`git diff --check origin/main...HEAD`) failed: `packages/core/src/bonds/__tests__/npc-bonds-data.test.ts:193: new blank line at EOF` (from the RED file committed in D1.1). Owner (Tân), verbatim: "Xóa dòng trống, chạy lại (Recommended)". The fix: remove only that trailing blank line (one normal final newline stays), in a new commit; then quiet, gates 1–7, smoke and push from the new head.
