@@ -1519,3 +1519,20 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/r037-test-waits-pr130/`](https://github.com/tanntran2000/Build-Settlement/tree/4e2f6883a4e657d4bbbc5025a2307b3dcc924cd6/docs/verification/r037-test-waits-pr130) on branch `docs/r037-test-waits`, at `4e2f688` (56 files, `SHA256SUMS.txt` covers all but itself; the 265 KB PR CI watch log is listed in `LOCAL-ONLY-ARTIFACTS.txt`).
 - **Owner instructions** (verbatim): "WP test nhỏ cho R-037"; "Duyệt WP R-037 (Recommended)"; "Sửa 133→135, làm tiếp (Recommended)"; "Gộp cả 2 vào Correction 1 (Recommended)".
 - **Disclosed.** Risk R-037 is closed. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## P7-D D1 (NPC bonds data, state, secrets and ruleset 17) — PR #131 G6 (2026-12-13 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `e74dc8f`. D1 adds the data and state layer for NPC bonds, with no new UI: the `npc-bonds.json` content file and its validator; the `bonds` world state with its invariants, saved as its own `world:bonds` record; ruleset 16 → 17 with the v16 upgrade chain (Player `road`, interaction `lastRefusedWeek`); and deterministic secret assignment for generated NPCs. `TileManagement.svelte` now carries `bonds` on every command, save, export and load. A historical v14–v16 slot that holds a stray `world:bonds` row is rejected without changing stored data. Unit tests rise to 3,929; smoke stays at 506. Next: P7-D D2.
+
+- **Merge.** PR #131 (`feat/p7d-d1-bonds-state`, six commits) was merged under G5 at 2026-12-13T07:14:48Z (GitHub account `tanntran2000`).
+  - Merge commit: `e74dc8f7f7536ffe18bacd183664d4e6b359028c` (parents `c0061fe`, `74dc666`).
+  - Accepted head: `74dc666888f7eb9bc3a11a1429eadef0ec72db9d`. Base: `c0061fe` (R-037 #130 merged).
+- **Trees.** The merge tree `eb22728923ca732157586b8293f89ea8c009100a` is identical to the accepted head tree `eb22728923ca732157586b8293f89ea8c009100a`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49080782637](https://github.com/tanntran2000/Build-Settlement/actions/runs/49080782637), job 150975098388 (push, at the merge SHA), SUCCESS at 2026-12-13T07:39:35Z: npm audit pass (attempt 1/3), 193/193 unit test files, 506/506 Chromium smoke (22.0 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): plan G1 `dab4006`; Step 0 HOLD → Correction 1; RED → Correction 2; 13 runner HOLDs and two Astra fix rounds → Corrections 3–16 (latest `88c88e1`); 97 files, +1,674/−228; gates 1–7 exit 0, smoke 506/506 at `74dc666`.
+  - Astra 6.2 high: round 1 FAIL at `92b91f9` (P1 stray bonds row lost in historical slots, P2 ×2, P3) → Corrections 14–15; round 2 FAIL at `41f8d75` (P2 ×2 in the `world:bonds` reader) → Correction 16; round 3 PASS at `74dc666` (thread `mcp:6d9e092f`): no open P1/P2.
+  - Claude Tester at `74dc666`: gates 1–7 exit 0 (154 architecture, 3,929 unit); `CI=1` smoke 506/506 (47.3 min), no re-run. PR CI quality-gate run 49074373519 success at the same head.
+- **Evidence.** [`docs/verification/p7d-d1-pr131/`](https://github.com/tanntran2000/Build-Settlement/tree/a7b60d879c32f768f502c5916dc32d191d4505f2/docs/verification/p7d-d1-pr131) on branch `docs/p7-npc-design`, at `a7b60d8` (416 files, `SHA256SUMS.txt` covers all but itself; one 200 KiB+ generator baseline listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim; full table of 22 in `owner-approval-record.md`): "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D"; "Duyệt plan, giao D1"; "Duyệt cả 5 theo A (Recommended)"; "Thêm file, mang bonds theo (Recommended)"; "Builder sửa P1 + 2 P2 + P3 (Recommended)"; "Sửa 2 P2 rồi review vòng 3 (Recommended)".
+- **Disclosed.** Step 0 missed several existing tests and one `.svelte` session holder that needed `bonds`; each was a HOLD to the owner (lesson carried to D2–D4 Step 0). Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
