@@ -54,5 +54,7 @@ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authorit
       recordNpcLifeEvent(life, input.week, 'birthday');
     }
   }
+  report.exhausted.sort();
+  report.recovered.sort();
   return { npcs: next, report };
 }

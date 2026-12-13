@@ -142,6 +142,8 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
         npc.character.relationshipToPlayer.affection = clampStat(Math.trunc(npc.character.relationshipToPlayer.affection + delta));
         npc.interaction.lastRefusedWeek = next.city.world.week;
+        npc.character.needs = { ...npc.character.needs };
+        npc.character.emotions = { ...npc.character.emotions };
         npc.character.emotions.sadness = clampStat(Math.trunc(npc.character.emotions.sadness + NPC_BONDS.drives.sadnessOnRefusal));
       }
       npc.household.notice = null;

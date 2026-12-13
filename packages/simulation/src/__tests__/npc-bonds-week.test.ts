@@ -153,3 +153,91 @@ it('repeats complete weekly intent and bond reports after codec reload and roste
 it('recovers once when later Mansion relief reaches the resume boundary',()=>{ // B034
   for(const [stress,want,working] of [[95,80,true],[96,81,false]] as const){let s=fixture(1);s=ok(s,'BUILD_ROOM',{typeId:'bedroom'}).next;const room=s.city.society!.mansion.rooms.at(-1)!;room.level=3;s=ok(s,'MOVE_NPC_HOME',{npcId:s.npcs[0].character.id,homeTileId:'estate-1',roomId:room.id}).next;Object.assign(s.npcs[0].life,{stress,working:false});const input=imported(s),before=bytes(input),r=end(input),n=r.next.npcs[0];expect(n.life.stress).toBe(want);expect(n.life.working).toBe(working);expect(r.report!.mansion!.upkeepPaid).toBe(true);expect(n.life.history).toStrictEqual(working?{counters:{recovered:1},recent:[{week:r.next.city.world.week,kind:'recovered'}]}:{counters:{},recent:[]});expect(r.report!.npcLife).toStrictEqual(working?{exhausted:[],recovered:[n.character.id],birthdays:[]}:undefined);if(working){expect(Object.isFrozen(r.report!.npcLife)).toBe(true);expect(Object.isFrozen(r.report!.npcLife!.recovered)).toBe(true);}expect(bytes(input)).toBe(before);}
 });
+
+it('AstraR1 shared needs keep End Week identical to the codec round trip', () => {
+  const input = fixture();
+  input.npcs[1].character.needs = input.npcs[0].character.needs;
+  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+  const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
+  expect(input.npcs[0].character.needs).toBe(input.npcs[1].character.needs);
+  expect(reloaded.npcs[0].character.needs).not.toBe(reloaded.npcs[1].character.needs);
+  const live = end(input), restored = end(reloaded);
+  expect(live.next.npcs.map(n => [n.character.needs.intimacy, n.character.needs.recognition]))
+    .toStrictEqual([[90, 90], [90, 90]]);
+  expect(live.next.npcs.map(n => n.intent!.id)).toStrictEqual(['hobby', 'hobby']);
+  expect(live).toStrictEqual(restored);
+  expect(live.next.npcs[0].character.needs).not.toBe(live.next.npcs[1].character.needs);
+  expect(input).toStrictEqual(snapshot);
+  expect(bytes(input)).toBe(before);
+});
+
+it('AstraR1 shared emotions keep End Week and expiry identical to the codec round trip', () => {
+  for (const expires of [false, true]) {
+    const input = fixture();
+    Object.assign(input.npcs[0].character.emotions, { joy: 20, sadness: 20 });
+    input.npcs[1].character.emotions = input.npcs[0].character.emotions;
+    if (expires) input.npcs[0].household.notice = 'request';
+    expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+    const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
+    expect(input.npcs[0].character.emotions).toBe(input.npcs[1].character.emotions);
+    expect(reloaded.npcs[0].character.emotions).not.toBe(reloaded.npcs[1].character.emotions);
+    const live = end(input), restored = end(reloaded);
+    expect(live.next.npcs.map(n => n.character.emotions.sadness)).toStrictEqual(expires ? [25, 15] : [15, 15]);
+    expect(live.next.npcs.map(n => n.character.emotions.joy)).toStrictEqual([20, 20]);
+    expect(live).toStrictEqual(restored);
+    expect(live.next.npcs[0].character.emotions).not.toBe(live.next.npcs[1].character.emotions);
+    expect(input).toStrictEqual(snapshot);
+    expect(bytes(input)).toBe(before);
+  }
+});
+
+it('AstraR1 declining a request owns only the answered NPC drive records', () => {
+  const input = fixture(), target = input.npcs[0];
+  target.household.notice = 'request';
+  target.character.relationshipToPlayer.affection = 50;
+  target.character.emotions.sadness = 20;
+  input.npcs[1].character.emotions = target.character.emotions;
+  input.npcs[1].character.needs = target.character.needs;
+  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+  const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
+  const live = ok(input, 'ANSWER_NOTICE', { npcId: target.character.id, choice: 'decline' });
+  const restored = ok(reloaded, 'ANSWER_NOTICE', { npcId: target.character.id, choice: 'decline' });
+  expect(live.next.npcs[1].character.emotions.sadness).toBe(20);
+  expect(live.next.npcs.map(n => n.character.emotions.sadness)).toStrictEqual([30, 20]);
+  expect(live).toStrictEqual(restored);
+  expect(live.next.npcs[0].character.emotions).not.toBe(live.next.npcs[1].character.emotions);
+  expect(live.next.npcs[0].character.needs).not.toBe(live.next.npcs[1].character.needs);
+  expect(input).toStrictEqual(snapshot);
+  expect(bytes(input)).toBe(before);
+});
+
+it('AstraR1 exhaustion and recovery ids are ordinal without reordering the roster', () => {
+  const input = fixture();
+  for (const [index, npc] of input.npcs.entries()) {
+    npc.postTileId = index === 0 ? 'field-1' : 'plain-1';
+    npc.life.stress = 95;
+  }
+  input.city.society!.order.authority = 0;
+  input.bonds = [pair(input, 0, 1, 10, 60)];
+  const ordered = imported(input), reversed = imported(input);
+  reversed.npcs.reverse(); reversed.profiles.reverse();
+  const ids = ordered.npcs.map(n => n.character.id).sort();
+  const a = end(ordered), b = end(reversed);
+  expect(a.report!.npcLife).toStrictEqual({ exhausted: ids, recovered: [], birthdays: [] });
+  expect(b.report!.npcLife!.exhausted).toStrictEqual(ids);
+  expect(b.report!.npcLife).toStrictEqual(a.report!.npcLife);
+  const perId = (s: S) => [...s.npcs].sort((x, y) => x.character.id < y.character.id ? -1 : x.character.id > y.character.id ? 1 : 0);
+  expect(perId(b.next)).toStrictEqual(perId(a.next));
+  expect(a.next.npcs.map(n => n.character.id)).toStrictEqual(ids);
+  expect(b.next.npcs.map(n => n.character.id)).toStrictEqual([...ids].reverse());
+  for (const state of [ordered, reversed]) for (const npc of state.npcs) {
+    npc.postTileId = null; npc.life.stress = 85; npc.life.working = false;
+  }
+  const recovered = end(ordered), recoveredReversed = end(reversed);
+  expect(recovered.report!.npcLife).toStrictEqual({ exhausted: [], recovered: ids, birthdays: [] });
+  expect(recoveredReversed.report!.npcLife).toStrictEqual(recovered.report!.npcLife);
+  expect(perId(recoveredReversed.next)).toStrictEqual(perId(recovered.next));
+  expect(recoveredReversed.next.npcs.map(n => n.character.id)).toStrictEqual([...ids].reverse());
+  expect([a.report!.npcLife, a.report!.npcLife!.exhausted, recoveredReversed.report!.npcLife!.recovered].map(Object.isFrozen))
+    .toStrictEqual([true, true, true]);
+});
