@@ -241,3 +241,77 @@ it('AstraR1 exhaustion and recovery ids are ordinal without reordering the roste
   expect([a.report!.npcLife, a.report!.npcLife!.exhausted, recoveredReversed.report!.npcLife!.recovered].map(Object.isFrozen))
     .toStrictEqual([true, true, true]);
 });
+
+it('AstraR2 declining a request owns the answered NPC interaction record', () => {
+  const input = fixture(), target = input.npcs[0];
+  target.household.notice = 'request';
+  input.npcs[1].interaction = target.interaction;
+  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+  const snapshot = structuredClone(input), before = bytes(input);
+  const reloaded = JSON.parse(JSON.stringify(input)) as S;
+  expect(imported(input)).toStrictEqual(reloaded);
+  expect(input.npcs[0].interaction).toBe(input.npcs[1].interaction);
+  const fields = { npcId: target.character.id, choice: 'decline' };
+  const live = ok(input, 'ANSWER_NOTICE', fields), restored = ok(reloaded, 'ANSWER_NOTICE', fields);
+  expect(live.next.npcs.map(n => n.interaction.lastRefusedWeek)).toStrictEqual([input.city.world.week, null]);
+  expect(live).toStrictEqual(restored);
+  expect(live.next.npcs[0].interaction).not.toBe(live.next.npcs[1].interaction);
+  expect(input).toStrictEqual(snapshot);
+  expect(bytes(input)).toBe(before);
+});
+
+it('AstraR2 declining a request owns the answered NPC relationship record', () => {
+  const input = fixture(), target = input.npcs[0];
+  target.household.notice = 'request';
+  target.character.relationshipToPlayer.affection = 50;
+  input.npcs[1].character.relationshipToPlayer = target.character.relationshipToPlayer;
+  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+  const snapshot = structuredClone(input), before = bytes(input);
+  const reloaded = JSON.parse(JSON.stringify(input)) as S;
+  expect(imported(input)).toStrictEqual(reloaded);
+  expect(input.npcs[0].character.relationshipToPlayer).toBe(input.npcs[1].character.relationshipToPlayer);
+  const fields = { npcId: target.character.id, choice: 'decline' };
+  const live = ok(input, 'ANSWER_NOTICE', fields), restored = ok(reloaded, 'ANSWER_NOTICE', fields);
+  expect(live.next.npcs.map(n => n.character.relationshipToPlayer.affection)).toStrictEqual([47, 50]);
+  expect(live).toStrictEqual(restored);
+  expect(live.next.npcs[0].character.relationshipToPlayer).not.toBe(live.next.npcs[1].character.relationshipToPlayer);
+  expect(input).toStrictEqual(snapshot);
+  expect(bytes(input)).toBe(before);
+});
+
+it('AstraR2 accepting a request owns the answered NPC needs record', () => {
+  const input = fixture(), target = input.npcs[0];
+  target.household.notice = 'request';
+  target.character.needs.intimacy = 40;
+  input.npcs[1].character.needs = target.character.needs;
+  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+  const snapshot = structuredClone(input), before = bytes(input);
+  const reloaded = JSON.parse(JSON.stringify(input)) as S;
+  expect(imported(input)).toStrictEqual(reloaded);
+  expect(input.npcs[0].character.needs).toBe(input.npcs[1].character.needs);
+  const fields = { npcId: target.character.id, choice: 'accept', part: 'hand' };
+  const live = ok(input, 'ANSWER_NOTICE', fields), restored = ok(reloaded, 'ANSWER_NOTICE', fields);
+  expect(live.next.npcs.map(n => n.character.needs.intimacy)).toStrictEqual([100, 40]);
+  expect(live).toStrictEqual(restored);
+  expect(live.next.npcs[0].character.needs).not.toBe(live.next.npcs[1].character.needs);
+  expect(input).toStrictEqual(snapshot);
+  expect(bytes(input)).toBe(before);
+});
+
+it('AstraR2 End Week owns each NPC interaction before neglect and intents', () => {
+  const input = fixture();
+  input.npcs[1].interaction = input.npcs[0].interaction;
+  expect(input.player.actions.entries).toStrictEqual([]);
+  expect(input.npcs.map(n => n.interaction.weeksNeglected)).toStrictEqual([0, 0]);
+  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+  const snapshot = structuredClone(input), before = bytes(input);
+  const reloaded = JSON.parse(JSON.stringify(input)) as S;
+  expect(imported(input)).toStrictEqual(reloaded);
+  expect(input.npcs[0].interaction).toBe(input.npcs[1].interaction);
+  const live = end(input), restored = end(reloaded);
+  expect(live.next.npcs.map(n => n.interaction.weeksNeglected)).toStrictEqual([1, 1]);
+  expect(live).toStrictEqual(restored);
+  expect(live.next.npcs[0].interaction).not.toBe(live.next.npcs[1].interaction);
+  expect(input).toStrictEqual(snapshot);
+  expect(bytes(input)).toBe(before);
+});

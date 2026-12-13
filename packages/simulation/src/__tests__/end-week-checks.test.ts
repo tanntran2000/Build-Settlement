@@ -106,7 +106,8 @@ it('End Week makes no extra copy', () => {
     cloneCount = clone.mock.calls.length;
   } finally { clone.mockRestore(); }
   expect(result.success).toBe(true);
-  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES);
+  // Correction 21 clones each NPC once.
+  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);
 });
 
 it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {

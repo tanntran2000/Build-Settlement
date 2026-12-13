@@ -94,10 +94,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
 
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
       player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
-    if (type === 'END_WEEK') for (const npc of next.npcs) {
-      npc.character.needs = { ...npc.character.needs };
-      npc.character.emotions = { ...npc.character.emotions };
-    }
+    if (type === 'END_WEEK') next.npcs = next.npcs.map(npc => structuredClone(npc));
     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
     for (const npc of next.npcs) {
       const previous = posts.get(npc.character.id);
