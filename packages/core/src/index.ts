@@ -62,3 +62,4 @@ export * from './bonds/catalog.js';
 export * from './bonds/invariants.js';
 export * from './bonds/secrets.js';
 export { validateNpcBonds } from './data/validate.js';
+export * from './bonds/rules.js';

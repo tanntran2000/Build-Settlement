@@ -39,7 +39,7 @@ export interface NpcInteractionCatalog {
     action: { date: number; intimacy: number }; bands: { likely: number; uncertain: number }; acceptRefusalTrust: number };
   force: { base: number; clamp: [number, number]; success: { fear: number; resentment: number; trust: number; mind: number; servantAffection: number };
     failure: { resentment: number; trust: number; obedience: number }; renewalRefusedAt: number };
-  requests: { arousalMin: number; affectionMin: number; perWeek: number; refuseAffection: number; expireAffection: number };
+  requests: { perWeek: number; refuseAffection: number; expireAffection: number };
   jealousy: { affectionMin: number; perAction: number; weeklyCap: number; decay: number };
   traits: {
     privacy: { mansionIntimacy: number; hallIntimacy: number; tavernDate: number };

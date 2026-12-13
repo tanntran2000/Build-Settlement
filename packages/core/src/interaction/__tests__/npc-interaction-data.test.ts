@@ -21,7 +21,7 @@ const EXPECTED = {
   },
   consent: { base: 0, clamp: [5, 95], status: { slave: 0, servant: 5, lifelong: 10 }, action: { date: 0, intimacy: -15 }, bands: { likely: 70, uncertain: 40 }, acceptRefusalTrust: 2 },
   force: { base: 10, clamp: [5, 90], success: { fear: 5, resentment: 8, trust: -5, mind: 5, servantAffection: -5 }, failure: { resentment: 12, trust: -8, obedience: -5 }, renewalRefusedAt: 2 },
-  requests: { arousalMin: 80, affectionMin: 40, perWeek: 3, refuseAffection: -3, expireAffection: -3 },
+  requests: { perWeek: 3, refuseAffection: -3, expireAffection: -3 },
   jealousy: { affectionMin: 60, perAction: 2, weeklyCap: 10, decay: 5 },
   traits: {
     privacy: { mansionIntimacy: 10, hallIntimacy: -10, tavernDate: -10 }, tenderness: { kindMultiplier: 1.5, resentmentMultiplier: 2 },
@@ -189,5 +189,24 @@ it('validates contiguous five-entry logs and matching pending refusal', () => {
   for (const action of ['talk', 'gift', 'date', 'intimacy', 'praise', 'discipline', 'orderRest']) {
     expect(interaction({ ...EMPTY_INTERACTION, lastActionWeek: { [action]: 0 } })).toBe(true);
     for (const value of [-1, 0.5, NaN]) expect(interaction({ ...EMPTY_INTERACTION, lastActionWeek: { [action]: value } })).toBe(false);
+  }
+});
+
+it('rejects removed request thresholds with exact diagnostic paths', () => { // D001
+  const validate = required<Validate>('validateNpcInteraction');
+  for (const [key, value] of [['arousalMin', 80], ['affectionMin', 40]] as const) {
+    const input = structuredClone(shipped());
+    Reflect.set(input.requests, key, value);
+    const message = `npc-interaction.json#requests: unexpected key ${key}`;
+    exactError(() => validate(input), message);
+    let caught: unknown;
+    try { validate(input); } catch (error) { caught = error; }
+    expect(caught).toBeInstanceOf(CatalogError);
+    const diagnostic = { name: (caught as Error).name, message: (caught as Error).message };
+    expect(diagnostic).toStrictEqual({ name: 'CatalogError', message });
+    expect(() => expect({ ...diagnostic, message: 'npc-interaction.json#actions: unexpected key ' + key })
+      .toStrictEqual({ name: 'CatalogError', message })).toThrowError();
+    const removedAccepted = { ...EXPECTED.requests, [key]: value };
+    expect(() => expect(removedAccepted).toStrictEqual(EXPECTED.requests)).toThrowError();
   }
 });

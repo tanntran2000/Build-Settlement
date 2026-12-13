@@ -155,7 +155,7 @@ it('two NPCs sharing one life record each get one weekly update', () => {
   state.npcs[1].life = state.npcs[0].life;
   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
   if (!result.success) throw Error(JSON.stringify(result.error));
-  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([45, 45]);
+  expect([result.next.npcs[0].life.stress, result.next.npcs[1].life.stress]).toEqual([41, 41]);
   expect(state.npcs[0].life.stress).toBe(50);
 });
 

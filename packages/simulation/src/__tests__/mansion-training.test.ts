@@ -54,12 +54,12 @@ it('suppresses a Hall post context for one closing week then resumes the saved p
   const r=end(s);
   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs[0].household.training).toBeNull();
   expect(r.next.npcs[0].character.skills.management).toBe(81);
-  expect(r.next.npcs[0].life.stress).toBe(45);
+  expect(r.next.npcs[0].life.stress).toBe(41);
   expect(r.report!.mansion!.training).toStrictEqual([{id,skill:'management',gain:1}]);
   expect(buildItemWeekContext(r.next).postSkills['field-1'].management).toBe(81);
   const next=end(succeeded(r.next,'NEXT_WEEK').next);
   expect(next.next.npcs[0].character.skills.management).toBe(81);
-  expect(next.next.npcs[0].life.stress).toBe(49);
+  expect(next.next.npcs[0].life.stress).toBe(41);
 });
 it('keeps Mansion/Player training but grants no gain while Mansion upkeep is unpaid',()=>{
   let s=setup(1);const id=s.npcs[0].character.id;

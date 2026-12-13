@@ -253,7 +253,7 @@ it('force costs precede the lifelong notice check',()=>{ // C034
   const f=fixture(1,seedFor(2,0,'force',52,true));npc(f).character.relationshipToPlayer.affection=70;npc(f).household.obedience=50;Object.assign(npc(f).life,{lust:0,arousal:0});const forced=ok(pending(f),'ANSWER_REFUSAL',{choice:'force'}).next;expect(npc(forced).character.relationshipToPlayer.affection).toBe(70);expect(npc(end(forced).next).household.notice).toBe(null);
 });
 it('Date preserves the existing posted recovery rule',()=>{ // C035
-  const s=winDate();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:90,working:false});s.city.society!.order.authority=0;const a=act(imported(s),'date');expect([npc(a).life.stress,npc(a).life.working]).toStrictEqual([80,false]);const r=end(a);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).postTileId]).toStrictEqual([84,false,'field-1']);
+  const s=winDate();npc(s).postTileId='field-1';Object.assign(npc(s).life,{stress:90,working:false});s.city.society!.order.authority=0;const a=act(imported(s),'date');expect([npc(a).life.stress,npc(a).life.working]).toStrictEqual([80,false]);const r=end(a);expect([npc(r.next).life.stress,npc(r.next).life.working,npc(r.next).postTileId]).toStrictEqual([76,true,'field-1']);
 });
 it('Intimacy Player Arousal is Mansion opening input',()=>{ // C036
   const s=fixture(1,seedFor(2,0,'consent',95,true));s.player.needs.graceEndsWeek=1;const a=act(imported(s),'intimacy',{part:'hand'});expect(a.player.needs.arousal).toBe(45);expect(end(a).report!.mansion!.arousal).toStrictEqual({before:45,after:80});

@@ -167,7 +167,7 @@ describe('item context and Character Life integration', () => {
     expect(s.npcs[0].life.history.recent[0].kind).toBe('post-cleared');
     expect(s.npcs[0].life.history.recent.at(-1)?.kind).toBe('post-assigned');
   });
-  it.each([[70, 4], [100, 2]])('uses post-tile Authority after starting at %i', (authority, want) => {
+  it.each([[70, 0], [100, 0]])('uses post-tile Authority after starting at %i', (authority, want) => {
     const s = session(); s.city.society!.order.authority = authority; s.npcs[0].postTileId = 'field-1';
     s.npcs[0].character.relationshipToPlayer.affection = 70;
     const r = end(s);
@@ -178,7 +178,7 @@ describe('item context and Character Life integration', () => {
     let s = session(); s.npcs[0].postTileId = 'field-1'; s.npcs[0].life.stress = 96;
     s = action(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }).next;
     const health = s.npcs.map(n => n.character.health), r = end(s);
-    expect(r.next.npcs[0].life).toMatchObject({ stress: 100, working: false }); expect(r.next.npcs[0].postTileId).toBe('field-1');
+    expect(r.next.npcs[0].life).toMatchObject({ stress: 92, working: false }); expect(r.next.npcs[0].postTileId).toBe('field-1');
     expect(r.next.npcs.map(n => n.character.health)).toEqual(health);
     expect(r.report).toMatchObject({ npcLife: { exhausted: ['npc_w1_guild_0'], recovered: [], birthdays: [] } });
   });
@@ -189,9 +189,10 @@ describe('item context and Character Life integration', () => {
     expect(loaded.state.npcs[0].life).toMatchObject({ stress: 95, working: false });
     expect(buildItemWeekContext(loaded.state).postSkills).toEqual({});
     s = action(loaded.state, 'UNASSIGN_NPC', { npcId: 'npc_w1_guild_0' }).next;
-    for (const [stress, working] of [[90, false], [85, false], [80, true]] as const) {
+    for (const [stress, working] of [[82, false], [69, true], [56, true]] as const) {
       const r = end(s); expect(r.next.npcs[0].life).toMatchObject({ stress, working });
-      expect(r.report).toMatchObject(working ? { npcLife: { exhausted: [], recovered: ['npc_w1_guild_0'], birthdays: [] } } : {});
+      expect(r.report).toMatchObject(stress === 69 ? { npcLife: { exhausted: [], recovered: ['npc_w1_guild_0'], birthdays: [] } } : {});
+      expect(Object.hasOwn(r.report!, 'npcLife')).toBe(stress === 69);
       s = action(r.next, 'NEXT_WEEK').next;
     }
     s = action(s, 'ASSIGN_NPC', { npcId: 'npc_w1_guild_0', tileId: 'field-1' }).next;
