@@ -307,3 +307,14 @@ Correction 11 committed (`6e1123bf199a6b7a56eff72d4c97569d09de17b5`); gates 1–
 ### Correction 13 — D1 HOLD during the full smoke (2026-12-13)
 
 Correction 12 committed (`92b91f9ed01d91c5f57fbc91aebcbb37259e459f`, tree `8511d496aac89d06a44725b546b3615f405635af`); `tests/e2e/storage.spec.ts` 24/24; gates 1–7 pass at that head (unit 3,929/3,929, architecture 154/154). While `smoke:d1-smoke-3` ran, the Builder's edit of the out-of-repo GREEN-REPORT.md failed its patch context check (no file changed); under the no-retry rule the Builder stopped the smoke and did not push. No product or test defect. Owner (Tân), verbatim: "Chạy lại smoke rồi push (Recommended)". The fix: no source change; at the same head run a new quiet phase and a new full smoke label; if the smoke passes, push using the gates already passed at that head (`gates:d1-gates-3`); the report is updated only after the smoke ends.
+
+### Correction 14 — D1 Astra round 1 fixes (2026-12-13)
+
+Astra round 1 at `92b91f9`: FAIL (thread mcp:0be76526-dfe2-4193-b227-a2601326b978; report `astra-review/astra-round1.md`). Scope, determinism, state, UI carry and test edits pass. Owner (Tân), verbatim: "Builder sửa P1 + 2 P2 + P3 (Recommended)". The fixes, all in files already on the D1 allowlist (no new path):
+
+1. **P1.** `persistence/src/session-records.ts`: when the stored slot is v14, v15 or v16, a `world:bonds` row is unexpected; reading rejects it with `StoreRecordError.ref === 'world:bonds'` before any default is added (the same rule `upgrade-v16.ts:62` applies to portable input). Test in `persistence/src/__tests__/upgrade-v16.test.ts` (U005): a historical v16 slot plus a nonempty `world:bonds` row is rejected with that ref, and the stored rows stay byte-identical.
+2. **P2 (validate before clone).** `session-records.ts`: validate the original `world:bonds` value and its week bound first, then detach the accepted value; a value that cannot be cloned or is malformed reports `StoreRecordError('world:bonds')`, never a native clone error. Test in U005.
+3. **P2 (portable tool).** `simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts`: no hard-coded private path; the delivery copy is written only when the caller supplies a destination (argument or environment variable); verification mode on a clean checkout needs no outside directory.
+4. **P3.** `ui/src/__tests__/v16-load.test.ts`: the current v17 load case uses a fixture with one valid bond and a nonzero valid road, keeping the full-result and JSON byte comparisons.
+
+New commit(s), then quiet, gates 1–7, full smoke and push; then Astra round 2.
