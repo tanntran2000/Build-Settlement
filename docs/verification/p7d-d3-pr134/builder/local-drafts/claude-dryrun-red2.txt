@@ -1,0 +1,578 @@
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts (32 tests | 30 failed) 515ms
+   × selects arc templates from current household status 11ms
+   × names all five stages and the two slave roads 1ms
+   × projects the exact next gate and elapsed weeks 1ms
+   × checks every arc threshold below and at its shipped edge 1ms
+   × waits the exact minimum weeks at every gate 1ms
+   × advances once stamps the week and never regresses 1ms
+   × chooses stage four roads at Mind40 and Mind60 only 1ms
+   × requires the stored road again before stage five 3ms
+   × keeps stage three when a servant becomes lifelong 1ms
+   × counts completions once replaces the trait and caps tier three 1ms
+   × orders simultaneous completions by id without sorting the roster 1ms
+   × does not recount an imported completed arc 0ms
+   × uses this weeks bond Mind pull before choosing a road 0ms
+   × checks arc gates before the closing Bedroom affection gain 1ms
+   × omits empty arc events and freezes populated report fields 0ms
+   × adds Dark slave consent inside the service status term 30ms
+   × scales every Gift rarity once with the Dark tier 24ms
+   × scales Praise Respect once with the Dark tier 15ms
+   × adds Light harsh resentment only to affectionate other NPCs 22ms
+   × adds Light harsh resentment after a successful force only 20ms
+   × adds Light acquisition bonuses at every admission source 34ms
+   × scales only positive jealousy gain with the Dark tier 16ms
+   × combines rival halving and jealous trait before one rounding 15ms
+   × slows Light tier three neglect on closing odd weeks only 108ms
+   × raises only Dark slaves obedience each week 14ms
+   × lets this weeks Dark obedience satisfy an arc gate 1ms
+   × does not apply a newly earned trait to earlier weekly hooks 1ms
+   × keeps new arc secret and harsh writes on owned NPC records 1ms
+   × rejects overflowing road completion atomically 0ms
+   × preserves deterministic full weeks with generated arcs and secrets 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > selects arc templates from current household status
+AssertionError: Missing core export arcTemplate: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:76:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > names all five stages and the two slave roads
+AssertionError: Missing core export arcStageName: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:80:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > projects the exact next gate and elapsed weeks
+AssertionError: Missing core export nextGate: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:89:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > checks every arc threshold below and at its shipped edge
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:99:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > waits the exact minimum weeks at every gate
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:109:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > advances once stamps the week and never regresses
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:119:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > chooses stage four roads at Mind40 and Mind60 only
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:127:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > requires the stored road again before stage five
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:134:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > keeps stage three when a servant becomes lifelong
+AssertionError: Missing core export arcTemplate: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:143:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > counts completions once replaces the trait and caps tier three
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:151:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > orders simultaneous completions by id without sorting the roster
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:162:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > does not recount an imported completed arc
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:171:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > uses this weeks bond Mind pull before choosing a road
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:175:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > checks arc gates before the closing Bedroom affection gain
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:183:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > omits empty arc events and freezes populated report fields
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:190:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > adds Dark slave consent inside the service status term
+AssertionError: expected 40 to be 45 // Object.is equality
+
+- Expected
++ Received
+
+- 45
++ 40
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:203:84
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > scales every Gift rarity once with the Dark tier
+AssertionError: expected 12 to be 11 // Object.is equality
+
+- Expected
++ Received
+
+- 11
++ 12
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:215:64
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > scales Praise Respect once with the Dark tier
+AssertionError: expected 13 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 13
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:226:103
+    224|   for (const tier of [1, 3] as const) {
+    225|     const s = trait(fixture(), 'dark', tier); n(s).character.relations…
+    226|     const next = acted(imported(s), 'praise'); expect(n(next).characte…
+       |                                                                                                       ^
+    227|     expect([n(next).character.relationshipToPlayer.affection, n(next).…
+    228|     const both = trait(fixture(), 'dark', tier); n(both).household.wil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > adds Light harsh resentment only to affectionate other NPCs
+AssertionError: expected [ 14, 10, 10 ] to strictly equal [ 14, 10, 12 ]
+
+- Expected
++ Received
+
+  [
+    14,
+    10,
+-   12,
++   10,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:240:81
+    238|     for (const npc of s.npcs) npc.character.relationshipToPlayer.resen…
+    239|     const saved = imported(s), before = bytes(saved), next = acted(sav…
+    240|     expect(next.npcs.map(npc => npc.character.relationshipToPlayer.res…
+       |                                                                                 ^
+    241|     expect([n(next).character.relationshipToPlayer.fear, n(next).house…
+    242|     expect(n(next, 1).character.relationshipToPlayer).not.toBe(n(next,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > adds Light harsh resentment after a successful force only
+AssertionError: expected 10 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 10
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:251:66
+    249|     const s = trait(fixture(2), 'light', tier); n(s, 1).character.rela…
+    250|     const saved = pending(s), before = bytes(saved), next = ok(saved, …
+    251|     expect(n(next, 1).character.relationshipToPlayer.resentment).toBe(…
+       |                                                                  ^
+    252|     const plain = structuredClone(saved); plain.player.road = { light:…
+    253|     expect(n(next)).toStrictEqual(n(control)); expect(next.player.acti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > adds Light acquisition bonuses at every admission source
+AssertionError: expected 30 to be 35 // Object.is equality
+
+- Expected
++ Received
+
+- 35
++ 30
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:272:58
+    270|     const generated = core.acquisitionNpc(s.outside.seed, s.city.world…
+    271|     const next = ok(imported(s), 'BUY_NPC', { source, slot: 0, homeTil…
+    272|     expect(n(next).character.relationshipToPlayer.trust).toBe(Math.min…
+       |                                                          ^
+    273|     Object.assign(generated.npc.household, { home: 'estate-1', room: '…
+    274|     generated.npc.character.relationshipToPlayer.trust = Math.min(100,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > scales only positive jealousy gain with the Dark tier
+AssertionError: expected 22 to be 23 // Object.is equality
+
+- Expected
++ Received
+
+- 23
++ 22
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:309:60
+    307|   for (const tier of [1, 3] as const) {
+    308|     const s = trait(fixture(2), 'dark', tier); n(s).character.relation…
+    309|     expect(n(step(s).session).character.emotions.jealousy).toBe(tier =…
+       |                                                            ^
+    310|     s.player.actions.entries = []; expect(n(step(s).session).character…
+    311|     entry(s, 1); n(s).character.emotions.jealousy = 99; expect(n(step(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > combines rival halving and jealous trait before one rounding
+AssertionError: expected 24 to be 26 // Object.is equality
+
+- Expected
++ Received
+
+- 26
++ 24
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:318:60
+    316|     const s = trait(fixture(2), 'dark', tier); n(s).character.relation…
+    317|     const [a, b] = s.npcs.map(npc => npc.character.id).sort(); s.bonds…
+    318|     expect(n(step(s).session).character.emotions.jealousy).toBe(tier =…
+       |                                                            ^
+    319|     s.bonds = []; entry(s, 0); n(s).household.will.flaw = { id: 'jealo…
+    320|     expect(n(step(s).session).character.emotions.jealousy).toBe(tier =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > slows Light tier three neglect on closing odd weeks only
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:328:65
+    326|   for (const tier of [1, 2, 3] as const) for (const week of [3, 4]) {
+    327|     const s = trait(fixture(), 'light', tier); s.city.world.week = wee…
+    328|     expect(n(step(s, week).session).interaction.weeksNeglected).toBe(t…
+       |                                                                 ^
+    329|     entry(s, 0); expect(n(step(s, week).session).interaction.weeksNegl…
+    330|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > raises only Dark slaves obedience each week
+AssertionError: expected 50 to be 51 // Object.is equality
+
+- Expected
++ Received
+
+- 51
++ 50
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:340:19
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > lets this weeks Dark obedience satisfy an arc gate
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:345:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > does not apply a newly earned trait to earlier weekly hooks
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:353:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > keeps new arc secret and harsh writes on owned NPC records
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:359:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > rejects overflowing road completion atomically
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:369:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/30]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > preserves deterministic full weeks with generated arcs and secrets
+AssertionError: Missing simulation export runArcStep: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/npc-arcs.test.ts:22:60
+     20| function api<T>(owner: object, name: string, source: string): T {
+     21|   const value: unknown = Reflect.get(owner, name);
+     22|   expect(typeof value, `Missing ${source} export ${name}`).toBe('funct…
+       |                                                            ^
+     23|   return value as T;
+     24| }
+ ❯ arcApi packages/simulation/src/__tests__/npc-arcs.test.ts:25:22
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:374:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/30]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  30 failed | 2 passed (32)
+   Start at  09:24:00
+   Duration  2.35s (transform 1.18s, setup 0ms, import 1.48s, tests 515ms, environment 0ms)
+

@@ -1,0 +1,114 @@
+HEAD: fa660caa5097cc018e34a2e1ddc6c5afe110ee6e
+Tree: d51284a7fe01c97a949799d55d6c3e8a181c4fc2
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: fix1-diff
+UTC start: 2026-12-14T04:17:17.880Z
+
+UTC start: 2026-12-14T04:17:17.882Z
+Command: git diff --unified=2 -- packages/simulation/src/npc-secret-command.ts packages/simulation/src/npc-interaction-command.ts packages/simulation/src/__tests__/npc-secrets.test.ts packages/simulation/src/__tests__/npc-arcs.test.ts
+STDOUT:
+diff --git a/packages/simulation/src/__tests__/npc-arcs.test.ts b/packages/simulation/src/__tests__/npc-arcs.test.ts
+index c1074472..578cf232 100644
+--- a/packages/simulation/src/__tests__/npc-arcs.test.ts
++++ b/packages/simulation/src/__tests__/npc-arcs.test.ts
+@@ -380,2 +380,24 @@ it('preserves deterministic full weeks with generated arcs and secrets', () => {
+   expect(report.arcs).toStrictEqual([row(saved, 5, 'light'), row(saved, 5, 'dark', 1)]); expect(report.secrets).toStrictEqual(saved.npcs.map(npc => npc.character.id)); expect(bytes(saved)).toBe(before);
+ });
++
++it('AstraC28: Light gates bystanders on opening affection before a forced Date', () => { // A033
++  vi.mocked(core.actionRoll).mockReturnValue(0);
++  const s = trait(fixture(2, 'slave'), 'light', 1);
++  n(s).character.relationshipToPlayer.affection = 59;
++  n(s, 1).character.relationshipToPlayer = n(s).character.relationshipToPlayer;
++  entry(s, 0, 'date', 'refused');
++  s.player.actions.pending = { seq: 0, npcId: n(s).character.id, action: 'date', part: null };
++  const increments: number[] = [];
++  for (const state of [s, imported(s)]) {
++    const before = structuredClone(state), text = bytes(state), plain = structuredClone(state);
++    plain.player.road = { light: 0, dark: 0, trait: null };
++    const light = ok(state, 'ANSWER_REFUSAL', { choice: 'force' }).next;
++    const control = ok(plain, 'ANSWER_REFUSAL', { choice: 'force' }).next;
++    expect(light.player.actions.entries).toStrictEqual([{ seq: 0, action: 'date', npcId: n(state).character.id, outcome: 'forced' }]);
++    expect(n(light).character.relationshipToPlayer.affection).toBe(64);
++    expect(n(light).character.relationshipToPlayer).toStrictEqual(n(control).character.relationshipToPlayer);
++    increments.push(n(light, 1).character.relationshipToPlayer.resentment - n(control, 1).character.relationshipToPlayer.resentment);
++    expect(state).toStrictEqual(before); expect(bytes(state)).toBe(text);
++  }
++  expect(increments).toStrictEqual([0, 0]);
++});
+diff --git a/packages/simulation/src/__tests__/npc-secrets.test.ts b/packages/simulation/src/__tests__/npc-secrets.test.ts
+index 0160d563..dfb696a4 100644
+--- a/packages/simulation/src/__tests__/npc-secrets.test.ts
++++ b/packages/simulation/src/__tests__/npc-secrets.test.ts
+@@ -255,2 +255,14 @@ it('keeps complete debtor diagnostics and original stored bytes', async () => {
+   expect(bytes(saved)).toBe(before); expect(JSON.stringify(sessionToRecords('main', saved))).toBe(rows); expect(JSON.stringify(await store.read('main'))).toBe(stored);
+ });
++
++it('AstraC28: secret effects preserve counters shared with the opening relationship', () => { // S026
++  const s = ready('spy');
++  n(s).life.history.counters = n(s).character.relationshipToPlayer as unknown as Record<string, number>;
++  const before = structuredClone(s), text = bytes(s), decoded = imported(s);
++  const live = ok(s, 'ANSWER_SECRET', fields(s)), reloaded = ok(decoded, 'ANSWER_SECRET', fields(decoded));
++  expect(s).toStrictEqual(before); expect(bytes(s)).toBe(text);
++  expect(n(live.next).life.history.counters.trust).toBe(50);
++  expect(n(live.next).life.history.counters).toStrictEqual({ ...before.npcs[0].life.history.counters, 'secret.accept': 1 });
++  expect(n(live.next).character.relationshipToPlayer.trust).toBe(60);
++  expect(live).toStrictEqual(reloaded); expect(bytes(live.next)).toBe(bytes(reloaded.next));
++});
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index d99ded0f..3ca4d2ba 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -12,10 +12,12 @@ const unavailable = (code: string, message: string): InteractionUnavailable => (
+ const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+ 
+-function harshResentment(session: CharacterLifeSessionState, targetId: string): void {
+-  const tier = lordTraitTier(session, 'light');
++function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
++  const tier = lordTraitTier(opening, 'light');
+   if (tier === 0) return;
+   const rules = NPC_BONDS.lordTraits.light;
++  const eligible = new Set(opening.npcs.filter(npc => npc.character.id !== targetId &&
++    npc.character.relationshipToPlayer.affection >= rules.harshAffectionMin).map(npc => npc.character.id));
+   for (const npc of session.npcs) {
+-    if (npc.character.id === targetId || npc.character.relationshipToPlayer.affection < rules.harshAffectionMin) continue;
++    if (!eligible.has(npc.character.id)) continue;
+     // The legacy session clone may retain aliases. Own each new recipient write.
+     npc.character = { ...npc.character, relationshipToPlayer: { ...npc.character.relationshipToPlayer } };
+@@ -144,5 +146,5 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
+           npc.interaction.forcedThisTerm = trialSafe(npc.interaction.forcedThisTerm + 1);
+         }
+-        harshResentment(next, npc.character.id);
++        harshResentment(next, state, npc.character.id);
+       } else {
+         relationship.resentment = clamp(relationship.resentment + interactionDelta(npc, force.failure.resentment, effects));
+@@ -210,5 +212,5 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+         npc.household.obedience = clamp(npc.household.obedience + rules.actions.discipline.obedience);
+         npc.life.mind = clamp(npc.life.mind + rules.actions.discipline.mind);
+-        harshResentment(next, npc.character.id);
++        harshResentment(next, state, npc.character.id);
+       } else npc.interaction.orderedRest = true;
+       const completed = action as InteractionAction;
+diff --git a/packages/simulation/src/npc-secret-command.ts b/packages/simulation/src/npc-secret-command.ts
+index bc689809..80104079 100644
+--- a/packages/simulation/src/npc-secret-command.ts
++++ b/packages/simulation/src/npc-secret-command.ts
+@@ -31,4 +31,5 @@ export function answerSecret(state: CharacterLifeSessionState, raw: unknown): Ch
+     next.npcs = next.npcs.map(npc => structuredClone(npc));
+     const npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
++    npc.life.history.counters = { ...npc.life.history.counters };
+     for (const [key, delta] of Object.entries(effects)) {
+       if (key === 'wages') next.player.purse.moneyMilli = trialSafe(next.player.purse.moneyMilli + money);
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-arcs.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-secrets.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-interaction-command.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-secret-command.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-14T04:17:17.948Z
+
+Phase completed: fix1-diff
+UTC end: 2026-12-14T04:17:17.949Z

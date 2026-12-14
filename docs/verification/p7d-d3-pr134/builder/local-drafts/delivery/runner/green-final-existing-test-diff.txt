@@ -1,0 +1,45 @@
+HEAD: fa660caa5097cc018e34a2e1ddc6c5afe110ee6e
+Tree: d51284a7fe01c97a949799d55d6c3e8a181c4fc2
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: green-final-existing-test-diff
+UTC start: 2026-12-14T03:56:27.227Z
+
+UTC start: 2026-12-14T03:56:27.230Z
+Command: git diff --unified=1 5e9c7760ddf411750584b7699532cba99f72f7ea..HEAD -- packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/simulation/src/__tests__/npc-interaction-simple.test.ts packages/simulation/src/__tests__/npc-interaction-week.test.ts
+STDOUT:
+diff --git a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+index d432f762..bfe24dbe 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+@@ -248,3 +248,3 @@ it('answering a paid Date does not recheck a changed Tavern',()=>{ // C032
+ it('Date affection feeds the next P7-A halving decision',()=>{ // C033
+-  const s=winDate();npc(s).character.relationshipToPlayer.affection=65;npc(s).postTileId='field-1';s.city.society!.order.authority=100;const a=act(imported(s),'date');expect([npc(a).character.relationshipToPlayer.affection,npc(a).life.stress]).toStrictEqual([70,40]);const r=end(a);expect(r.next.city.society!.order.authority>=70).toBe(true);expect([npc(r.next).life.stress,npc(r.next).life.working]).toStrictEqual([42,true]);expect(r.report!.interactions).toStrictEqual({actions:[{npcId:npc(s).character.id,action:'date',outcome:'done'}],requests:[npc(s).character.id],expired:[]});
++  const s=winDate();npc(s).character.relationshipToPlayer.affection=65;npc(s).postTileId='field-1';s.city.society!.order.authority=100;const a=act(imported(s),'date');expect([npc(a).character.relationshipToPlayer.affection,npc(a).life.stress]).toStrictEqual([70,40]);const r=end(a);expect(r.next.city.society!.order.authority>=70).toBe(true);expect([npc(r.next).life.stress,npc(r.next).life.working]).toStrictEqual([42,true]);expect(r.report!.interactions).toStrictEqual({actions:[{npcId:npc(s).character.id,action:'date',outcome:'done'}],requests:[npc(s).character.id],expired:[],arcs:[{npcId:npc(s).character.id,stage:1,road:null}]});
+ });
+diff --git a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+index 1545d931..f6b66773 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -42,2 +42,4 @@ function fixture(count = 1): Session {
+     npc.life.history.recent = [];
++    npc.arc = { stage: 0, stageWeek: state.city.world.week, road: null };
++    npc.secret = null;
+   }
+diff --git a/packages/simulation/src/__tests__/npc-interaction-week.test.ts b/packages/simulation/src/__tests__/npc-interaction-week.test.ts
+index f0dc1847..6153a0c6 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-week.test.ts
+@@ -16,3 +16,3 @@ function fixture(count=1,status:core.NpcStatus='servant'):S {
+   Object.assign(stock(s),{gold:1000000,food:1000000,wheat:1000000,wood:1000000,iron:1000000});s.city.society!.stocksMilli={stone:1000000,wool:1000000,cloth:1000000,herbs:1000000};s.player.actions={week:s.city.world.week,entries:[],pending:null};s.player.needs.arousal=0;
+-  for(const n of s.npcs){Object.assign(n.household,{home:'estate-2',room:null,role:null,training:null,obedience:50,notice:null});n.household.contract=n.household.status==='servant'?{weeksLeft:100,wageMilli:1000,unpaidWeeks:0,stressHits:0}:null;n.household.will={preference:{id:'privacy',strength:0},flaw:{id:'impatient',strength:0}};for(const key of core.REQUIRED_RELATIONSHIP)n.character.relationshipToPlayer[key]=50;Object.assign(n.character.relationshipToPlayer,{attraction:100,resentment:0});Object.assign(n.character.emotions,{shame:0,jealousy:0});Object.assign(n.life,{mind:50,stress:50,lust:0,arousal:0,working:true,hobbies:['reading','cooking']});n.character.needs.intimacy=40;for(const part of Object.keys(n.life.sexExp) as core.SexPart[])n.life.sexExp[part]={level:'novice',exp:0};n.life.history={counters:{},recent:[]};n.interaction=core.createNpcInteraction();}
++  for(const n of s.npcs){Object.assign(n.household,{home:'estate-2',room:null,role:null,training:null,obedience:50,notice:null});n.household.contract=n.household.status==='servant'?{weeksLeft:100,wageMilli:1000,unpaidWeeks:0,stressHits:0}:null;n.household.will={preference:{id:'privacy',strength:0},flaw:{id:'impatient',strength:0}};for(const key of core.REQUIRED_RELATIONSHIP)n.character.relationshipToPlayer[key]=50;Object.assign(n.character.relationshipToPlayer,{attraction:100,resentment:0});Object.assign(n.character.emotions,{shame:0,jealousy:0});Object.assign(n.life,{mind:50,stress:50,lust:0,arousal:0,working:true,hobbies:['reading','cooking']});n.character.needs.intimacy=40;for(const part of Object.keys(n.life.sexExp) as core.SexPart[])n.life.sexExp[part]={level:'novice',exp:0};n.life.history={counters:{},recent:[]};n.interaction=core.createNpcInteraction();n.arc={stage:0,stageWeek:s.city.world.week,road:null};n.secret=null;}
+   return s;
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T03:56:27.330Z
+
+Phase completed: green-final-existing-test-diff
+UTC end: 2026-12-14T03:56:27.331Z

@@ -1,0 +1,78 @@
+HEAD: 7a8ff3226772804aa609e97b89140d8046a35d8e
+Tree: e9214f110c021e4890d7ff66ec3e92fd7e90fb47
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: green-unit
+UTC start: 2026-12-14T02:48:21.626Z
+
+UTC start: 2026-12-14T02:48:21.628Z
+Command: npm test
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts (46 tests | 1 failed) 11100ms
+   × Date affection feeds the next P7-A halving decision 219ms
+
+ Test Files  1 failed | 196 passed (197)
+      Tests  1 failed | 4051 passed (4052)
+   Start at  09:48:22
+   Duration  115.25s (transform 17.49s, setup 0ms, import 127.25s, tests 420.86s, environment 100ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-consent.test.ts > Date affection feeds the next P7-A halving decision
+AssertionError: expected { actions: [ { …(3) } ], …(3) } to strictly equal { actions: [ { …(3) } ], …(2) }
+
+- Expected
++ Received
+
+@@ -4,10 +4,17 @@
+        "action": "date",
+        "npcId": "npc_w1_guild_0",
+        "outcome": "done",
+      },
+    ],
++   "arcs": [
++     {
++       "npcId": "npc_w1_guild_0",
++       "road": null,
++       "stage": 1,
++     },
++   ],
+    "expired": [],
+    "requests": [
+      "npc_w1_guild_0",
+    ],
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts:249:458
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-14T02:50:18.303Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm test
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-14T02:50:18.305Z

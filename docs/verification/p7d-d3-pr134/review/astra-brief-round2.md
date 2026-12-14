@@ -1,0 +1,13 @@
+P7-D PR D3 independent review, round 2 (Astra). You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR D3 (branch feat/p7d-d3-arcs-secrets; the PR may open while you review). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git grep / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Branch: feat/p7d-d3-arcs-secrets, head 79fca36ea2cfe7266427bc8f782d59cbc6be96c9 (tree 2bc2d4834c56fd369a5402456f89d902ffe454fd), base main 5e9c7760ddf411750584b7699532cba99f72f7ea. Run `git fetch origin` first. Round 1 reviewed fa660ca; the new commit 79fca36 (fix(simulation): D3 answer counter and Light gate read opening state) changes 4 files, +42/−5.
+Your round 1 report: C:/Users/Admin/.t3/local-drafts/p7d-prD3/astra-review/astra-round1.md (SHA-256 eeecf2f38b4e2cc3d5370a526455abe2eb6b2990ff14bf7e9c57240b3ed90c55). Binding plan: docs/superpowers/plans/2026-12-12-p7d-intents-bonds.md on branch docs/p7-npc-design at e0b4fcc (git show e0b4fcc:<path>); Correction 28 records your two P1s and the fix. Owner (Tân), verbatim: "Sửa cả 2 P1 (Recommended)" (C28). Builder fix report: C:/Users/Admin/.t3/local-drafts/p7d-prD3/delivery/ASTRA-FIX1-REPORT.md.
+
+Check and report:
+1. Both round 1 P1s are closed by `git diff fa660ca 79fca36`: the answer counter is copied before any effect write; the Light bystander set is chosen from the command's input state. The two new tests fail at fa660ca for the stated reason and are strong (whole-result compare with the JSON round trip; Light minus no-trait increment 0 live and after reload).
+2. Scope: the 4 changed paths are on the 15-path D3 allowlist; no assertion weakened; no BOM or line-ending change; the legacy R-038 target aliasing and the P3 notes are untouched (as C28 says).
+3. No new issue introduced by the fix (same LAW-03/04 lens as round 1). Re-check nothing else in the full diff `5e9c776..79fca36` regressed versus your round 1 acceptance table.
+
+Context (not for you to re-run): Builder at 79fca36: gates 1–7 exit 0 (unit 4,054/4,054, architecture 154/154), CI=1 smoke 506/506. Claude Tester re-run and tick measurement are in progress.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/p7d-prD3/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1 blocks merge / P2 should fix / P3 note) with file:line evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

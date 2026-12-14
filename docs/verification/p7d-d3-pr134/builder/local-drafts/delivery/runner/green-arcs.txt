@@ -1,0 +1,58 @@
+HEAD: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Tree: b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: green-arcs
+UTC start: 2026-12-14T02:35:16.261Z
+
+UTC start: 2026-12-14T02:35:16.264Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-arcs.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts (32 tests | 1 failed) 2178ms
+   × checks arc gates before the closing Bedroom affection gain 22ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+   Start at  09:35:19
+   Duration  3.94s (transform 1.18s, setup 0ms, import 1.48s, tests 2.18s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > checks arc gates before the closing Bedroom affection gain
+AssertionError: expected 49 to be 50 // Object.is equality
+
+- Expected
++ Received
+
+- 50
++ 49
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:185:98
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-14T02:35:23.367Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/simulation/src/__tests__/npc-arcs.test.ts
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-14T02:35:23.372Z

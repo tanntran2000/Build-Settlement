@@ -1,0 +1,10 @@
+Thread mcp:029f0317-7cff-45eb-82a1-a7f526175c40
+**VERDICT: FAIL** at `fa660caa5097cc018e34a2e1ddc6c5afe110ee6e`. Two P1 findings block merge. Both affect valid in-memory states where fields share a record, causing the same command to produce a different result after save/load.
+
+1. **Accepting a spy’s secret can change an unrelated history counter.** If the NPC’s relationship and history counters share a record, accepting raises both Trust and the existing `trust` counter from 50 to 60. After reload, the counter stays at 50. Only `secret.accept` should increment.
+2. **The Light trait can penalize a bystander below the 60-affection threshold.** On a successful forced Date, the target’s affection changes before the hook checks bystanders. If a bystander shares the target’s relationship record, the hook can read 64 instead of the opening 59 and add 2 resentment at tier 1. After reload, the bystander receives no trait penalty.
+
+The diff matched all 15 approved paths and the C25 commit split. Both findings come from source inspection. The Builder’s green gates and smoke results are recorded separately in the report.
+
+[Independent review with file and line evidence](C:/Users/Admin/.t3/local-drafts/p7d-prD3/astra-review/astra-round1.md)  
+**SHA-256** `eeecf2f38b4e2cc3d5370a526455abe2eb6b2990ff14bf7e9c57240b3ed90c55`

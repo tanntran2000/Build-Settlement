@@ -1,0 +1,19 @@
+feat(simulation): bond arcs and lord road trait
+
+Advance owned NPC arcs through the shipped gates and roads, award the latest
+completed lord trait, and apply its acquisition, consent and weekly hooks.
+Reveal secrets after arcs so the accepted mixed weekly replay is complete.
+Keep existing generation, saves, clone pins and no-trait action values.
+
+Owner decisions, verbatim:
+"Giao Step 0 D3 đi"
+"Duyệt cả 6 theo A (Recommended)"
+"Sửa 3 test, làm tiếp (Recommended)"
+"Đưa bước lộ bí mật vào D3.1 (Recommended)"
+"Sửa setup A014, làm tiếp (Recommended)"
+
+Validation: npc-arcs.test.ts 32/32 through run:green-arcs-2. A014 now uses
+a Bedroom in setup; its assertions are unchanged. E01/E02 only refresh the
+legacy fixtures' arc clocks and secrets, as approved in Correction 23.
+
+Co-authored-by: Codex <codex@openai.com>

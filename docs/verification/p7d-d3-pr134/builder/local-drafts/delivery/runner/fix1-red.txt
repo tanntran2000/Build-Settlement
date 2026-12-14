@@ -1,0 +1,76 @@
+HEAD: fa660caa5097cc018e34a2e1ddc6c5afe110ee6e
+Tree: d51284a7fe01c97a949799d55d6c3e8a181c4fc2
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: fix1-red
+UTC start: 2026-12-14T04:13:03.018Z
+
+UTC start: 2026-12-14T04:13:03.020Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-secrets.test.ts packages/simulation/src/__tests__/npc-arcs.test.ts -t AstraC28
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/npc-secrets.test.ts (26 tests | 1 failed | 25 skipped) 98ms
+   × AstraC28: secret effects preserve counters shared with the opening relationship 94ms
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts (33 tests | 1 failed | 32 skipped) 138ms
+   × AstraC28: Light gates bystanders on opening affection before a forced Date 135ms
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 57 skipped (59)
+   Start at  11:13:05
+   Duration  2.28s (transform 2.76s, setup 0ms, import 3.60s, tests 236ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-arcs.test.ts > AstraC28: Light gates bystanders on opening affection before a forced Date
+AssertionError: expected [ 2, +0 ] to strictly equal [ +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   2,
+    0,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-arcs.test.ts:402:22
+    400|     expect(state).toStrictEqual(before); expect(bytes(state)).toBe(tex…
+    401|   }
+    402|   expect(increments).toStrictEqual([0, 0]);
+       |                      ^
+    403| });
+    404|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-secrets.test.ts > AstraC28: secret effects preserve counters shared with the opening relationship
+AssertionError: expected 60 to be 50 // Object.is equality
+
+- Expected
++ Received
+
+- 50
++ 60
+
+ ❯ packages/simulation/src/__tests__/npc-secrets.test.ts:264:52
+    262|   const live = ok(s, 'ANSWER_SECRET', fields(s)), reloaded = ok(decode…
+    263|   expect(s).toStrictEqual(before); expect(bytes(s)).toBe(text);
+    264|   expect(n(live.next).life.history.counters.trust).toBe(50);
+       |                                                    ^
+    265|   expect(n(live.next).life.history.counters).toStrictEqual({ ...before…
+    266|   expect(n(live.next).character.relationshipToPlayer.trust).toBe(60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-14T04:13:07.792Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix1-red
+UTC end: 2026-12-14T04:13:07.798Z

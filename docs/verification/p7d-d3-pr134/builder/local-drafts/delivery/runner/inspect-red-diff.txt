@@ -1,0 +1,46 @@
+HEAD: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Tree: b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: inspect-red-diff
+UTC start: 2026-12-14T01:55:45.315Z
+
+UTC start: 2026-12-14T01:55:45.318Z
+Command: git diff -- packages/simulation/src/__tests__/npc-interaction-simple.test.ts packages/simulation/src/__tests__/npc-interaction-week.test.ts
+STDOUT:
+diff --git a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+index 1545d931..f6b66773 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -40,6 +40,8 @@ function fixture(count = 1): Session {
+     Object.assign(npc.character.relationshipToPlayer, { familiarity: 50, trust: 50, affection: 50, respect: 50, fear: 50, resentment: 50 });
+     npc.character.needs.recognition = 40;
+     npc.life.history.recent = [];
++    npc.arc = { stage: 0, stageWeek: state.city.world.week, road: null };
++    npc.secret = null;
+   }
+   const next = state as Session;
+   // populate deliberately changes the fixture clock. Do not add missing product state on base.
+diff --git a/packages/simulation/src/__tests__/npc-interaction-week.test.ts b/packages/simulation/src/__tests__/npc-interaction-week.test.ts
+index f0dc1847..6153a0c6 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-week.test.ts
+@@ -14,7 +14,7 @@ function fixture(count=1,status:core.NpcStatus='servant'):S {
+   const s=town(42);populate(s,Array<string>(count).fill('estate-2'));
+   if(status==='slave'){const g=core.generateNpc(42,1,'slave-market',0);s.npcs[0]=g.npc;s.profiles[0]=g.profile;}else if(status==='lifelong')npc(s).household.status='lifelong';
+   Object.assign(stock(s),{gold:1000000,food:1000000,wheat:1000000,wood:1000000,iron:1000000});s.city.society!.stocksMilli={stone:1000000,wool:1000000,cloth:1000000,herbs:1000000};s.player.actions={week:s.city.world.week,entries:[],pending:null};s.player.needs.arousal=0;
+-  for(const n of s.npcs){Object.assign(n.household,{home:'estate-2',room:null,role:null,training:null,obedience:50,notice:null});n.household.contract=n.household.status==='servant'?{weeksLeft:100,wageMilli:1000,unpaidWeeks:0,stressHits:0}:null;n.household.will={preference:{id:'privacy',strength:0},flaw:{id:'impatient',strength:0}};for(const key of core.REQUIRED_RELATIONSHIP)n.character.relationshipToPlayer[key]=50;Object.assign(n.character.relationshipToPlayer,{attraction:100,resentment:0});Object.assign(n.character.emotions,{shame:0,jealousy:0});Object.assign(n.life,{mind:50,stress:50,lust:0,arousal:0,working:true,hobbies:['reading','cooking']});n.character.needs.intimacy=40;for(const part of Object.keys(n.life.sexExp) as core.SexPart[])n.life.sexExp[part]={level:'novice',exp:0};n.life.history={counters:{},recent:[]};n.interaction=core.createNpcInteraction();}
++  for(const n of s.npcs){Object.assign(n.household,{home:'estate-2',room:null,role:null,training:null,obedience:50,notice:null});n.household.contract=n.household.status==='servant'?{weeksLeft:100,wageMilli:1000,unpaidWeeks:0,stressHits:0}:null;n.household.will={preference:{id:'privacy',strength:0},flaw:{id:'impatient',strength:0}};for(const key of core.REQUIRED_RELATIONSHIP)n.character.relationshipToPlayer[key]=50;Object.assign(n.character.relationshipToPlayer,{attraction:100,resentment:0});Object.assign(n.character.emotions,{shame:0,jealousy:0});Object.assign(n.life,{mind:50,stress:50,lust:0,arousal:0,working:true,hobbies:['reading','cooking']});n.character.needs.intimacy=40;for(const part of Object.keys(n.life.sexExp) as core.SexPart[])n.life.sexExp[part]={level:'novice',exp:0};n.life.history={counters:{},recent:[]};n.interaction=core.createNpcInteraction();n.arc={stage:0,stageWeek:s.city.world.week,road:null};n.secret=null;}
+   return s;
+ }
+ function bytes(s:S){const r=serializeCharacterLifeSave(s);expect(r.success,'Fixture exports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);return r.text;}
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-simple.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-interaction-week.test.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-14T01:55:45.417Z
+
+Phase completed: inspect-red-diff
+UTC end: 2026-12-14T01:55:45.418Z

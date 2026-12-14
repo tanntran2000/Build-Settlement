@@ -1,0 +1,46 @@
+HEAD: fa660caa5097cc018e34a2e1ddc6c5afe110ee6e
+Tree: d51284a7fe01c97a949799d55d6c3e8a181c4fc2
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: green-final-determinism-duration
+UTC start: 2026-12-14T04:00:12.539Z
+
+UTC start: 2026-12-14T04:00:12.541Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts --reporter=verbose
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Talk spends one point and changes exactly familiarity3 trust2 66ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Gift consumes exactly the selected single storage item at each shipped rarity 122ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Praise meets recognition and applies respect3 mind-2 15ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Discipline changes fear5 resentment4 obedience3 mind2 13ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > clamps every affected stat at both legal endpoints 143ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > scales greedy Talk and Gift at strength0 50 100 93ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > scales tenderness and proud with one final truncation 106ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week 148ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a sixth action fails without changing any serialized byte 31ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Player Training Yard join spends one point and leaving refunds none 93ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a valid imported full log cannot refill through clear rejoin or reload 48ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > reports exact NPC actions and omits interactions on an empty or training-only week 40ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > records one safe history increment and one recent line per completed action 52ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > refuses stale revision and invalid payload atomically 131ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > preserves deterministic complete End Week for 100 NPCs across60 weeks 35522ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request follows C2 choice rules atomically 132ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP1: Order rest recovers an exhausted posted NPC exactly once 46ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP2: Talk truncates imported fractional familiarity to an integer 19ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts > control: an empty week already omits the interactions property entirely 17ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  11:00:15
+   Duration  38.56s (transform 1.12s, setup 0ms, import 1.41s, tests 36.84s, environment 0ms)
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T04:00:53.981Z
+
+Phase completed: green-final-determinism-duration
+UTC end: 2026-12-14T04:00:53.982Z

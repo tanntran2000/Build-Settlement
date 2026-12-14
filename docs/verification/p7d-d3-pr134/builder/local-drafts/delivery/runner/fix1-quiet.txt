@@ -1,0 +1,22 @@
+HEAD: 79fca36ea2cfe7266427bc8f782d59cbc6be96c9
+Tree: 2bc2d4834c56fd369a5402456f89d902ffe454fd
+Base: 5e9c7760ddf411750584b7699532cba99f72f7ea
+Branch: feat/p7d-d3-arcs-secrets
+Phase: fix1-quiet
+UTC start: 2026-12-14T04:17:41.363Z
+
+UTC start: 2026-12-14T04:17:41.365Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[3,1,8,0,0],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T04:17:54.734Z
+PASS: Five valid CPU samples: 3, 1, 8, 0, 0
+Round 1/12: quiet=true; mean 2.4 % (<= 10), max 8 % (<= 15), ports 4173/4174 listeners 0
+PASS: Machine quiet within 12 round(s)
+
+Phase completed: fix1-quiet
+UTC end: 2026-12-14T04:17:54.736Z

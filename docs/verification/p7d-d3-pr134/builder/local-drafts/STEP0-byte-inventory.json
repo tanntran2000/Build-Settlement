@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "task": "P7-D D3.0 Step 0",
+  "status": "HOLD_FOR_OWNER_DECISIONS",
+  "date": "2026-12-14",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "worktree": "C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01",
+  "base": "5e9c7760ddf411750584b7699532cba99f72f7ea",
+  "tree": "b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f",
+  "rulesetBefore": "tile-society-17",
+  "rulesetAfter": "tile-society-17",
+  "sourceChangesMade": false,
+  "testsOrBuildsRun": false,
+  "proposedPathCount": 14,
+  "decisions": [
+    { "id": 1, "recommended": "A", "choice": "Dark scales existing Praise Respect and Gift affection; no new data field", "approved": false },
+    { "id": 2, "recommended": "A", "choice": "arcStageName stage zero is Not started", "approved": false },
+    { "id": 3, "recommended": "A", "choice": "opening trait; Dark obedience in early step; closing-week parity; no retroactive hook", "approved": false },
+    { "id": 4, "recommended": "A", "choice": "raw stored Player negotiation for secret reveal", "approved": false },
+    { "id": 5, "recommended": "A", "choice": "P09/P10 scope, conditional advertisement, target refusal guard, Money reserve and exact errors", "approved": false },
+    { "id": 6, "recommended": "A", "choice": "E01/E02 legacy fixture clocks and null secrets only", "approved": false }
+  ],
+  "production": [
+    {
+      "id": "P01", "path": "packages/core/src/bonds/rules.ts", "new": false, "outsideNamedAllowlist": false,
+      "line": 1, "current": "intentFactors, intentScores, bondBand; no arc helpers",
+      "after": "add arcTemplate, arcStageName, nextGate and pure road/gate helpers using existing NPC_BONDS data",
+      "workingSha256Before": "3a32470a0cf21f8b8e24b4ac00316cc66d601ba4c88eaf4f579a16f815a4f0d3", "crBefore": 0, "bomBefore": false, "lineEnding": "LF"
+    },
+    {
+      "id": "P02", "path": "packages/core/src/interaction/rules.ts", "new": false, "outsideNamedAllowlist": false,
+      "line": 62, "current": "['service status', rules.consent.status[npc.household.status]]",
+      "after": "include Dark slaveConsent times tier in existing service status term; compose optional Dark scaling before final write rounding",
+      "unchanged": "forceChance, canForce, actionRoll, default no-trait arithmetic",
+      "workingSha256Before": "9b14dab42b5bdf4b091e7d6dc514735051e7f39d8152abc592a592592f5c333d", "crBefore": 0, "bomBefore": false, "lineEnding": "LF"
+    },
+    {
+      "id": "P03", "path": "packages/simulation/src/npc-arcs-week.ts", "new": true, "outsideNamedAllowlist": false,
+      "before": null, "after": "runArcStep and runSecretStep; owned detached session; no extra clone or full validator", "lineEnding": "LF", "bomAfter": false
+    },
+    {
+      "id": "P04", "path": "packages/simulation/src/npc-secret-command.ts", "new": true, "outsideNamedAllowlist": false,
+      "before": null, "after": "atomic ANSWER_SECRET, exact diagnostics, independent NPC ownership, safe Money/counter/revision writes", "lineEnding": "LF", "bomAfter": false
+    },
+    {
+      "id": "P05", "path": "packages/simulation/src/npc-interaction-week.ts", "new": false, "outsideNamedAllowlist": false,
+      "line": 67, "current": "const bonds = runBondStep(session, input); then lock clearing and log reset",
+      "after": "Dark early obedience, positive jealousy scale, Light neglect parity; arcs then reveals after bonds, then existing lock/log reset; omit and freeze optional report fields",
+      "workingSha256Before": "f0b2487bf5342f96d862139e01f814c8941915d90d0944b8ebac44ba5dfa0f35", "crBefore": 0, "bomBefore": false, "lineEnding": "LF"
+    },
+    {
+      "id": "P06", "path": "packages/simulation/src/npc-interaction-command.ts", "new": false, "outsideNamedAllowlist": false,
+      "line": 178, "current": "Gift/Praise/Discipline and force success have no lord trait effects",
+      "after": "Light resentment on other owned affectionate NPCs after Discipline/force success; Dark kind-action scaling; new recipient writes copy on write",
+      "unchanged": "R-038 whole-session clone sites at 116 and 163; old errors and no-trait results",
+      "workingSha256Before": "4a87d07dd426728ca89b79f27c3b09a2a1e6b7d61fbc3ec588936cab0c82e867", "crBefore": 0, "bomBefore": false, "lineEnding": "LF"
+    },
+    {
+      "id": "P07", "path": "packages/simulation/src/npc-acquisition.ts", "new": false, "outsideNamedAllowlist": false,
+      "line": 105, "current": "common admit sets home/room then pushes NPC/profile",
+      "after": "Light newNpcTrust/newNpcAffection times tier before admission, clamp/truncation; generation/pricing unchanged",
+      "workingSha256Before": "156d91047ccd6477e2f790a5b6db785c4dd899b24d0bfc72cbbebca54b1a74d8", "crBefore": 185, "bomBefore": false, "lineEnding": "CRLF"
+    },
+    {
+      "id": "P08", "path": "packages/simulation/src/character-life-command.ts", "new": false, "outsideNamedAllowlist": false,
+      "line": 17, "current": "action union and early routes omit ANSWER_SECRET",
+      "after": "add ANSWER_SECRET union/route with existing live guard; retain End Week per-NPC clone and order",
+      "workingSha256Before": "54a581898bffa72a039a785aa7bb7670fb4ba2cca9fa43192d28d74a5de025ec", "crBefore": 197, "bomBefore": false, "lineEnding": "CRLF"
+    },
+    {
+      "id": "P09", "path": "packages/simulation/src/index.ts", "new": false, "outsideNamedAllowlist": true,
+      "line": 11, "current": "export { runIntentStep, runBondStep, dropNpcBonds } from \"./npc-bonds-week.js\";",
+      "appendExact": "export { runArcStep, runSecretStep } from \"./npc-arcs-week.js\";\r\n",
+      "reason": "public helper exports used by new tests and callers",
+      "workingSha256Before": "49963a98b60a1422d6f481f9555c6898e78ffd6cdea6c19d373fc439505f0292", "crBefore": 11, "bomBefore": false, "lineEnding": "CRLF"
+    },
+    {
+      "id": "P10", "path": "packages/simulation/src/character-life-observation.ts", "new": false, "outsideNamedAllowlist": true,
+      "line": 125, "current": "Planning actionTypes end with conditional ANSWER_NOTICE",
+      "after": "append conditional ANSWER_SECRET for any owned revealed unanswered secret; report list unchanged",
+      "reason": "command availability is exposed through observation",
+      "workingSha256Before": "f8fb0864220f83e220300eb956c1da8ea20cea67911843cdfca828cc501f2bff", "crBefore": 149, "bomBefore": false, "lineEnding": "CRLF"
+    }
+  ],
+  "existingTestEdits": [
+    {
+      "id": "E01", "path": "packages/simulation/src/__tests__/npc-interaction-simple.test.ts", "line": 41,
+      "beforeExact": "    npc.life.history.recent = [];\n",
+      "afterExact": "    npc.life.history.recent = [];\n    npc.arc = { stage: 0, stageWeek: state.city.world.week, road: null };\n    npc.secret = null;\n",
+      "reason": "fresh legacy fixture avoids incidental D3 events in exact empty/training-only report assertions; 100-NPC replay does not use this helper",
+      "assertionsAndNamesAfter": "byte-identical", "expectedBase": "full file passes; use run mode",
+      "workingSha256Before": "c76d78d86a4752406a8827fcade472dcc9d70c6ee23353e643331b6e529bd7af", "crBefore": 0, "bomBefore": false, "lineEnding": "LF", "requiresOwnerDecision": 6
+    },
+    {
+      "id": "E02", "path": "packages/simulation/src/__tests__/npc-interaction-week.test.ts", "line": 17,
+      "beforeExact": "n.interaction=core.createNpcInteraction();}",
+      "afterExact": "n.interaction=core.createNpcInteraction();n.arc={stage:0,stageWeek:s.city.world.week,road:null};n.secret=null;}",
+      "reason": "fresh legacy fixture preserves W010/W012/W032 report contracts without changing any assertion",
+      "assertionsAndNamesAfter": "byte-identical", "expectedBase": "full file passes; use run mode",
+      "workingSha256Before": "a3e23e53ca5a5ec76433ff52ddfc280933925e54d52643bb5d7a2297d5a6025d", "crBefore": 0, "bomBefore": false, "lineEnding": "LF", "requiresOwnerDecision": 6
+    }
+  ],
+  "newTests": [
+    { "path": "packages/simulation/src/__tests__/npc-arcs.test.ts", "ids": "A001-A032", "blocks": 32, "predictedBaseControls": ["A021", "A023"], "predictedBaseRed": 30, "contract": "STEP0-HOLD.md section 15.1", "lineEnding": "LF", "bom": false },
+    { "path": "packages/simulation/src/__tests__/npc-secrets.test.ts", "ids": "S001-S025", "blocks": 25, "predictedBaseControls": ["S018", "S020"], "predictedBaseRed": 23, "contract": "STEP0-HOLD.md section 15.2", "lineEnding": "LF", "bom": false }
+  ],
+  "preservedPins": [
+    {
+      "id": "C01", "paths": ["packages/core/src/data/npc-bonds.json", "packages/core/src/data/npc-interaction.json", "packages/core/src/data/npc-generator.json", "packages/core/src/data/tuning.json", "packages/core/src/data/validate.ts"],
+      "before": "existing v17 data and validators", "after": "byte-identical", "reason": "D3 reads shipped arcs, lordTraits and secrets; no data/schema change"
+    },
+    {
+      "id": "C02", "path": "packages/core/src/interaction/types.ts", "line": 23,
+      "before": "arcs?, trait?, secrets? already present", "after": "byte-identical",
+      "related": ["packages/core/src/trial/types.ts:61", "packages/core/src/bonds/types.ts", "packages/core/src/bonds/invariants.ts", "packages/core/src/index.ts:65"]
+    },
+    {
+      "id": "C03", "paths": ["packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:51", "packages/persistence/src/__tests__/upgrade-v16.test.ts:79"],
+      "before": ["city", "outside", "npcs", "bonds", "player", "profiles"], "after": "byte-identical"
+    },
+    {
+      "id": "C04", "paths": ["packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:52", "packages/persistence/src/__tests__/upgrade-v16.test.ts:80"],
+      "before": ["character", "profile", "purse", "needs", "actions", "road"], "after": "byte-identical"
+    },
+    {
+      "id": "C05", "path": "packages/simulation/src/__tests__/end-week-checks.test.ts", "line": 110,
+      "beforeExact": "expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);", "after": "byte-identical", "constant": 15,
+      "alsoPreserved": "full validator counts and shared-life [41,41] at line158"
+    },
+    {
+      "id": "C06", "paths": ["packages/ui/src/__tests__/character-life-session.test.ts:308", "tests/e2e/storage.spec.ts:113"],
+      "before": "toHaveLength(8)", "after": "byte-identical", "reason": "no new stored record"
+    },
+    {
+      "id": "C07", "path": "packages/simulation/src/__tests__/npc-interaction-consent.test.ts", "lines": "65-286",
+      "before": "C001-C043 and later acquisition/checked-fields regression blocks", "after": "byte-identical",
+      "reason": "existing lord trait is null; old consent, force, Date/Intimacy and routing values retained"
+    },
+    {
+      "id": "C08", "paths": ["packages/simulation/src/__tests__/character-life-command.test.ts", "packages/simulation/src/__tests__/society-stock-integrity.test.ts", "packages/simulation/src/__tests__/npc-bonds-imports.test.ts"],
+      "before": "full legacy/report equality and hand-built state projections", "after": "byte-identical",
+      "reason": "legacy oracles already call interaction layer; imports helper already stamps fresh arc/secret clocks"
+    },
+    {
+      "id": "C09", "paths": ["packages/simulation/src/__tests__/npc-intents.test.ts", "packages/simulation/src/__tests__/npc-bonds-week.test.ts", "packages/simulation/src/__tests__/npc-life-week.test.ts", "packages/simulation/src/__tests__/mansion-week.test.ts", "packages/simulation/src/__tests__/household-week.test.ts", "packages/simulation/src/__tests__/npc-acquisition.test.ts"],
+      "before": "D2 exact values, Stress20 fixture, ownership/Authority/order/removal and admission oracles", "after": "byte-identical"
+    },
+    {
+      "id": "C10", "path": "packages/simulation/src/__tests__/character-life-observation.test.ts", "line": 114,
+      "before": "planningActions with conditional notice/refusal variants", "after": "byte-identical",
+      "newAvailabilityTestsIn": "packages/simulation/src/__tests__/npc-secrets.test.ts:S017",
+      "crBefore": 397, "bomBefore": false
+    },
+    {
+      "id": "C11", "path": "packages/simulation/src/__tests__/npc-interaction-simple.test.ts", "line": 387,
+      "before": "100 NPCs, 60 weeks, two replays, 600000 timeout", "after": "byte-identical", "reason": "real generated D3 data participates; no new timeout or timing assertion"
+    },
+    {
+      "id": "C12", "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+      "sha256Before": "b05f9c46dbd2882e84e828a9f4cf6d94e4c36485f9042139c3218bd2909daafd", "after": "byte-identical",
+      "reason": "golden recipe is NPC-free", "relatedUnchanged": ["packages/simulation/src/__tests__/catalog-golden.test.ts", "packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts", "packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts", "historical golden proof files"]
+    },
+    {
+      "id": "C13", "path": "packages/core/src/bonds/__tests__/fixtures/generator-v16.json",
+      "sha256Before": "259bacf455ae0ea82bff710f40edcf9381826d380e59c7680e78e84e60672ebe", "after": "byte-identical", "reason": "no generator/default/draw change"
+    },
+    {
+      "id": "C14", "path": "packages/core/src/world/__tests__/npc-generator.test.ts", "line": 23,
+      "before": ["62ef6ef9bdffe9bb28e7b6b3b127837eac0fb1e1e641f9451f72e5749592bd19", "7def8e1daa7a494016aefaa7ebbda1a8678407290b68cde3de727ae61c306bd9", "4a2b44b7d0f7030ff41789452254b09afe7ee618d493c0ec62130f6eb2b4f5bf", "636e1d72e36626fe8052f33f45ff3e99209c4640431b4dd69b1f0c94852f1184"],
+      "after": "byte-identical"
+    },
+    {
+      "id": "C15", "paths": ["packages/core/src/world/__tests__/npc-generator.test.ts:213", "packages/core/src/__tests__/catalog-data.test.ts:142"],
+      "before": { "NPC_GENERATOR_CATALOG": "ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14", "SOCIETY_TRIAL": "5969a25d359236baf5da3429dbca49c5ca478976b5c8dd3872c8df614e366291" }, "after": "byte-identical"
+    },
+    {
+      "id": "C16", "paths": ["packages/persistence/src/__tests__/fixtures/society-v1/ through society-v17/", "packages/persistence/src/upgrade-v14.ts", "packages/persistence/src/upgrade-v15.ts", "packages/persistence/src/upgrade-v16.ts", "packages/persistence/src/session-records.ts", "packages/persistence/src/character-life-save.ts"],
+      "before": "existing historical/current save bytes and key orders", "after": "byte-identical", "reason": "D3 changes behaviour, no saved field/ruleset"
+    },
+    {
+      "id": "C17", "paths": ["packages/ui/src/report-letters.ts:277", "packages/ui/src/SoloWeekReport.svelte:158", "packages/ui/src/TileManagement.svelte:109", "packages/ui/src/__tests__/npc-actions-view.test.ts", "tests/e2e/npc-actions.spec.ts", "tests/e2e/ledger.spec.ts", "tests/e2e/household.spec.ts", "tests/e2e/first-download.spec.ts"],
+      "before": "existing content/order, command forwarding, report storage and budgets", "after": "byte-identical", "reason": "D4 renders D3 fields; no UI state shape change"
+    }
+  ],
+  "newReportOrder": ["actions", "requests", "expired", "unasked?", "bonds?", "arcs?", "trait?", "secrets?"],
+  "newSalt": "secret-reveal:<week>:<npcId>",
+  "errorContract": {
+    "INVALID_COMMAND": "Choose Accept, Punish or Use for a revealed secret.",
+    "STALE_COMMAND": "The plan changed. Refresh the action before retrying.",
+    "FORBIDDEN": "Read the report, then choose Plan next week.",
+    "UNKNOWN_NPC": "Select a known NPC.",
+    "REFUSAL_OPEN": "Answer the pending refusal first.",
+    "NO_SECRET": "This NPC has no revealed secret.",
+    "ALREADY_ANSWERED": "This secret has already been answered.",
+    "NO_MONEY": "Not enough Money.",
+    "EXECUTION_ERROR": "The action failed validation; the original session was preserved."
+  },
+  "metadataRetry": {
+    "first": "ReadAllBytes(...).Where({param($octet) $octet -eq 13}).Count",
+    "defect": "PowerShell Where uses $_, not a bound param; counts were discarded",
+    "changedAnyFile": false,
+    "retry": "ReadAllBytes(...).Where({$_ -eq 13}).Count",
+    "result": "agrees with git ls-files --eol; no second failure"
+  }
+}
