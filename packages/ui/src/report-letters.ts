@@ -1,4 +1,4 @@
-import { applyDifficulty, difficultyProfile, type DifficultyId, type PurseWeekReport } from '@haven/core';
+import { applyDifficulty, difficultyProfile, NPC_BONDS, NPC_HOBBIES, type DifficultyId, type PurseWeekReport, type NpcIntent, type NpcSecret, type NpcStatus } from '@haven/core';
 import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
 import { formatFulfillment, formatMilli } from './milli-format.js';
 import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
@@ -274,8 +274,16 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
   ];
 }
 
-export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
+interface InteractionNpcContext {
+  character: { id: string; name: string };
+  household?: { status: NpcStatus };
+  secret?: NpcSecret | null;
+  intent?: NpcIntent | null;
+}
+
+export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly InteractionNpcContext[]) {
   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
+  const contexts = new Map(npcs.map(npc => [npc.character.id, npc]));
   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();
   const add = (npcId: string, line: string) => {
     let group = groups.get(npcId);
@@ -285,5 +293,34 @@ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, '
   for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
   for (const id of report.interactions?.requests ?? []) add(id, 'Request made');
   for (const id of report.interactions?.expired ?? []) add(id, 'Request expired');
+  for (const id of report.interactions?.unasked ?? []) add(id, 'Wanted you; did not ask.');
+  const bondLines = { friend: 'now Friend.', closeFriend: 'now Close friend.', rival: 'now Rival.', lovers: 'now Lover.', loversEnded: 'no longer Lover.' };
+  for (const row of report.interactions?.bonds ?? []) {
+    add(row.a, (names.get(row.b) ?? 'Unknown NPC') + ' — ' + bondLines[row.kind]);
+    add(row.b, (names.get(row.a) ?? 'Unknown NPC') + ' — ' + bondLines[row.kind]);
+  }
+  for (const row of report.interactions?.arcs ?? []) {
+    const status = contexts.get(row.npcId)?.household?.status;
+    if (!status) { add(row.npcId, 'Bond arc — now stage ' + row.stage + '.'); continue; }
+    const template = NPC_BONDS.arcs.templates[status];
+    const stage = row.stage === 0 ? 'Not started' : template.stages[row.stage - 1];
+    add(row.npcId, template.name + ' — now ' + (stage.includes('|') ? stage.split('|')[row.road === 'dark' ? 1 : 0] : stage) + '.');
+  }
+  for (const id of report.interactions?.secrets ?? []) {
+    const secret = contexts.get(id)?.secret;
+    add(id, secret ? NPC_BONDS.secrets.reveal[secret.id] : 'Secret revealed.');
+  }
+  const intentLines = { rest: 'Rested', hobby: 'Pursued a hobby', seekPlayer: 'Wanted you', socialise: 'Socialised', seekNpcPartner: 'Sought her NPC partner', seekMan: 'Sought a man in the city' };
+  for (const npc of npcs) {
+    const intent = npc.intent;
+    if (!intent || report.week === undefined || intent.week !== report.week + 1) continue;
+    const hobby = intent.id === 'hobby' && intent.hobby ? ' — ' + NPC_HOBBIES[intent.hobby].name : '';
+    add(npc.character.id, intentLines[intent.id] + hobby + ': ' + intent.factors.join(', ') + '.');
+  }
   return [...groups.keys()].sort().map(id => groups.get(id)!);
+}
+
+export function interactionTraitLine(report: Readonly<Pick<TileTrialReport, 'interactions'>>): string | null {
+  const trait = report.interactions?.trait;
+  return trait ? 'Lord trait: ' + NPC_BONDS.lordTraits[trait.road].name + ' — Tier ' + trait.tier + '.' : null;
 }

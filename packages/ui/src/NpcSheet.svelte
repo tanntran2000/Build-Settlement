@@ -5,6 +5,7 @@
   import { formatLifeWeek } from './life-calendar.js';
   import { buildNpcSheetView } from './npc-sheet-view.js';
   import NpcActionsPanel from './NpcActionsPanel.svelte';
+  import NpcBondsPanel from './NpcBondsPanel.svelte';
 
   interface Props {
     npc: WorldNpc;
@@ -82,6 +83,7 @@
             <div><dt>Flaw</dt><dd>{sheet.household.flaw.label} · {sheet.household.flaw.strength}</dd></div>
           </dl>
           <p>Weeks without your attention: {sheet.weeksNeglected}</p>
+          {#if session}<NpcBondsPanel {session} npcId={npc.character.id} {oncommand} />{/if}
           {@render description()}
         {:else if name === 'Skills'}
           <dl class="rows">

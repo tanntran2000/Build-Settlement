@@ -3,7 +3,7 @@
   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
   import ReportLetter from './ReportLetter.svelte';
-  import { interactionReportGroups, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
+  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
   import SocietyReport from './SocietyReport.svelte';
   import { formatFulfillment, formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
@@ -155,12 +155,12 @@
         </ul>
       </section>
     {/if}
-    {#if report.interactions}
-      {@const interactions = interactionReportGroups(report, npcs)}
-      {#if interactions.length}<section aria-label="With your household"><h3>With your household</h3>
+    {@const interactions = interactionReportGroups(report, npcs)}
+    {@const traitLine = interactionTraitLine(report)}
+      {#if interactions.length || traitLine}<section aria-label="With your household"><h3>With your household</h3>
         {#each interactions as group}<div data-npc-id={group.npcId}><h4>{group.name}</h4><ul>{#each group.lines as line}<li>{line}</li>{/each}</ul></div>{/each}
+        {#if traitLine}<p>{traitLine}</p>{/if}
       </section>{/if}
-    {/if}
     <p aria-hidden="true" class="signature">Your steward</p>
   {:else}
     <p>No resolved week yet</p>

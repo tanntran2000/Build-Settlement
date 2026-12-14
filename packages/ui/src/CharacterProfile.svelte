@@ -1,6 +1,7 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
   import { NpcSheet } from './lazy-panel.js';
+  import { lordTraitView } from './lord-trait-view.js';
   import type { Snippet } from 'svelte';
   import type { CharacterArea } from './character-life-navigation.js';
   import {
@@ -29,6 +30,7 @@
   $: id = `profile-${c.id}`;
   $: history = view.profile.private?.intimateHistory;
   $: traits = traitIds.map(id => WORLD_TRAITS.find(trait => trait.id === id));
+  $: lord = session && view.role === 'player' ? lordTraitView(session.player.road) : null;
 
   function selectArea(next: CharacterArea) { area = next; onarea(next); }
 
@@ -64,6 +66,13 @@
           {#each profileRows(view) as row}<div><dt>{row.label}</dt><dd>{row.value}</dd></div>{/each}
           {#each traits as trait, i}<div><dt>{trait?.name ?? traitIds[i]}</dt><dd>{trait?.summary ?? ''}</dd></div>{/each}
         </dl>
+        {#if lord}<section aria-label="Lord road">
+          <p>Lord trait: {lord.name}</p>
+          {#if lord.tier !== null}<p>Tier {lord.tier}</p>{/if}
+          {#if lord.benefit}<p>{lord.benefit}</p>{/if}
+          {#if lord.downside}<p>{lord.downside}</p>{/if}
+          <p>{lord.counts}</p>
+        </section>{/if}
         <details><summary>Attributes</summary>
           {#if !npc}<p>Health {c.health}</p>{/if}
           <p>Needs: {REQUIRED_NEEDS.map(k => `${title(k)} ${c.needs[k]}`).join(' · ')}</p>
