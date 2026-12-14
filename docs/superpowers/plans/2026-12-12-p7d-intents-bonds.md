@@ -445,3 +445,9 @@ RED report `p7d-prD4/delivery/RED-REPORT.md` (SHA-256 `d0825b4fe4e6d2fe8f54fd60c
 
 1. **V007 (and every other slave fixture in the file).** Turning an NPC into a slave also sets `character.legalStatus = 'enslaved'` (world invariant: slave ⇔ `enslaved`).
 2. **V016, V035.** The `npcLifeRandom` mock calls the real function during setup (real `END_WEEK`) and throws "A view must not draw random numbers." only while a view or report helper under test runs. The no-draw check stays exact.
+
+### Correction 31 — D4 RED V007 slave fixtures (2026-12-14)
+
+RED round 2 (`p7d-prD4/delivery/RED-REPORT.md`, SHA-256 `e3a6d7d2a480b051ee5decfcce524ce723048dd33e1e7b960f5828efe9e70442`): 34 failed / 2 passed; V035 passes as a control and V016 reaches the missing-export assertion. V007 still fails fixture validation: `populate` gives `guild` NPCs, and a `guild` NPC may only be a servant or lifelong; a slave comes from `slave-market` or `auction-house`, and the NPC id must agree with its source. Second failure on the same fixture, so it went to the owner. Owner (Tân), verbatim, 2026-12-14: "Nô lệ mua thật từ Chợ nô lệ (Recommended)".
+
+Every slave fixture in `packages/ui/src/__tests__/npc-bonds-view.test.ts` uses an NPC bought through the real `slave-market` acquisition command (id, source, status and `legalStatus` as the game sets them) and passes the real codec. Test file only; no assertion loosened or removed; no product code. A further failure on this fixture is a HOLD to the owner.
