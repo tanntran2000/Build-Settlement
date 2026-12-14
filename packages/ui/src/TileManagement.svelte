@@ -108,7 +108,7 @@
     }
     if (result.report) {
       report = result.report;
-      reportNpcs = report.npcLife || report.interactions ? npcs ?? [] : [];
+      reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
     }
     if (result.robberyResolution) {
       const { week, ...robbery } = result.robberyResolution;
