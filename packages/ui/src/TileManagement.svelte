@@ -45,7 +45,7 @@
   let importRead = 0;
   let checkpointAction = 0;
   let report: Readonly<TileTrialReport> | null = null;
-  let reportNpcs: WorldNpc[] = [];
+  let reportNpcs: (WorldNpc | { character: { id: string; name: string } })[] = [];
   let reportOpened = false;
   let reportLoad: ReturnType<typeof SoloWeekReport.load> | undefined;
   const reportPanel: PanelLoader = {
@@ -109,6 +109,10 @@
     if (result.report) {
       report = result.report;
       reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
+      const acquisition = state.society?.acquisition;
+      if (acquisition?.week === state.world.week) {
+        for (const { id, name } of acquisition.departures) if (!reportNpcs.some(npc => npc.character.id === id)) reportNpcs.push({ character: { id, name } });
+      }
     }
     if (result.robberyResolution) {
       const { week, ...robbery } = result.robberyResolution;

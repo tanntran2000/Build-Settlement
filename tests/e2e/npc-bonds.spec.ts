@@ -197,6 +197,33 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px', 
     for (let i = 0; i < 4; i++) await expect(rows.nth(i).getByRole('listitem')).toHaveText([i < 3 ? 'Request made' : 'Wanted you; did not ask.', 'Wanted you: high Arousal, fond of you, longs for closeness.']);
     const planned = act(ended.next, 'NEXT_WEEK').next; await keyActivate(page, page.getByRole('button', { name: 'Plan next week', exact: true })); expect(await exportLife(page)).toStrictEqual(planned);
   });
+  test('keeps departed NPC names and action order after Release and Sell at ' + width + 'px', async ({ page }) => { // E08c
+    let input = act(fixture(), 'BUILD', { tileId: 'slum-1', typeId: 'slave-market' }).next;
+    const fixtureId = npc(input).character.id;
+    input = act(input, 'BUY_NPC', { source: 'slave-market', slot: 0, homeTileId: 'estate-1' }).next;
+    const firstBuy = input.npcs[input.npcs.length - 1];
+    const released = { id: firstBuy.character.id, name: firstBuy.character.name };
+    input = act(input, 'BUY_NPC', { source: 'slave-market', slot: 1, homeTileId: 'estate-1' }).next;
+    const bought = input.npcs[input.npcs.length - 1];
+    const sold = { id: bought.character.id, name: bought.character.name };
+    input = act(input, 'NPC_ACTION', { npcId: released.id, action: 'talk' }).next;
+    input = act(input, 'RELEASE_NPC', { npcId: released.id }).next;
+    input = act(input, 'NPC_ACTION', { npcId: sold.id, action: 'talk' }).next;
+    input = act(input, 'SELL_NPC', { npcId: sold.id }).next;
+    const s = await boot(page, imported(input)), ended = act(s, 'END_WEEK', { expectedWeek: s.city.world.week });
+    expect(ended.report!.interactions!.actions).toStrictEqual([{ npcId: released.id, action: 'talk', outcome: 'done' }, { npcId: sold.id, action: 'talk', outcome: 'done' }]);
+    expect(ended.next.npcs.map(n => n.character.id)).toStrictEqual([fixtureId]);
+    await keyActivate(page, page.getByTestId('life-end-week')); const region = page.getByRole('region', { name: 'Weekly city report', exact: true }); await expect(region.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+    const section = region.getByRole('region', { name: 'With your household', exact: true }), rows = section.locator('[data-npc-id]');
+    const departed = [released, sold].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    const closing = ended.next.npcs.filter(n => n.intent?.week === ended.report!.week + 1);
+    const expectedRows = [...departed, ...closing.map(n => ({ id: n.character.id, name: n.character.name }))].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
+    await expect(section.getByRole('heading', { level: 4 })).toHaveText(expectedRows.map(n => n.name));
+    expect(await rows.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-npc-id')))).toStrictEqual(expectedRows.map(n => n.id));
+    for (const n of departed) await expect(section.locator('[data-npc-id="' + n.id + '"]').getByRole('listitem')).toHaveText(['Talk · Done']);
+    for (const n of closing) await expect(section.locator('[data-npc-id="' + n.character.id + '"]').getByRole('listitem')).toHaveText([intentLine(n)]);
+    const planned = act(ended.next, 'NEXT_WEEK').next; await keyActivate(page, page.getByRole('button', { name: 'Plan next week', exact: true })); expect(await exportLife(page)).toStrictEqual(planned);
+  });
   test('keeps every secret choice visible with measured keyboard contrast at ' + width + 'px', async ({ page }, info) => { // E09
     const input = sheetFixture(); npc(input).secret = { id: 'spy', sinceWeek: 1, revealed: true, answer: null }; const s = await open(page, imported(input)), card = secretCard(page); expect(await card.count()).toBe(1);
     await expect(card.getByRole('button')).toHaveText(['Accept', 'Punish', 'Use']); for (const effect of effects.spy) await expect(card.getByText(effect, { exact: true })).toBeVisible();
