@@ -1,7 +1,7 @@
 import {
   ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
   emptyHouseholdReport, generateNpc, hasWeeklyKeys, homeBeds, homeResidents, mansionRecruitment, MANSION_TILE_ID, isAcquisitionSource, isAuctionSource,
-  isLiveCharacterLifeSessionState, marketNpcName, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
+  isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
   type AcquisitionSource, type AcquisitionState, type AuctionLot, type CharacterLifeSessionState, type HouseholdReport,
   type TileTrialState, type WorldNpc,
 } from '@haven/core';
@@ -103,6 +103,11 @@ function recruitCheck(session: CharacterLifeSessionState, home: string, price: n
   return { roomId: space.roomId };
 }
 function admit(next: CharacterLifeSessionState, generated: ReturnType<typeof acquisitionNpc>, home: string, roomId: string | null): void {
+  const tier = lordTraitTier(next, 'light'), relationship = generated.npc.character.relationshipToPlayer, rules = NPC_BONDS.lordTraits.light;
+  if (tier > 0) {
+    relationship.trust = Math.min(100, Math.max(0, Math.trunc(relationship.trust + rules.newNpcTrust * tier)));
+    relationship.affection = Math.min(100, Math.max(0, Math.trunc(relationship.affection + rules.newNpcAffection * tier)));
+  }
   generated.npc.household.home = home;
   generated.npc.household.room = roomId;
   next.npcs.push(generated.npc);

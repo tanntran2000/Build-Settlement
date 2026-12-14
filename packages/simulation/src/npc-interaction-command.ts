@@ -1,6 +1,6 @@
 import {
   actionPointsLeft, actionRoll, buildingWorkerCap, canForce, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, NPC_INTERACTION, npcLifeRandom, P7A_TRIAL,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, npcLifeRandom, P7A_TRIAL,
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -10,6 +10,21 @@ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ s
 export type InteractionUnavailable = { code: string; message: string };
 const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+
+function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
+  const tier = lordTraitTier(opening, 'light');
+  if (tier === 0) return;
+  const rules = NPC_BONDS.lordTraits.light;
+  const eligible = new Set(opening.npcs.filter(npc => npc.character.id !== targetId &&
+    npc.character.relationshipToPlayer.affection >= rules.harshAffectionMin).map(npc => npc.character.id));
+  for (const npc of session.npcs) {
+    if (!eligible.has(npc.character.id)) continue;
+    // The legacy session clone may retain aliases. Own each new recipient write.
+    npc.character = { ...npc.character, relationshipToPlayer: { ...npc.character.relationshipToPlayer } };
+    const relationship = npc.character.relationshipToPlayer;
+    relationship.resentment = clamp(relationship.resentment + rules.harshResentment * tier);
+  }
+}
 
 export function isInteractionPart(part: unknown): part is SexPart {
   return typeof part === 'string' && Object.hasOwn(NPC_INTERACTION.actions.intimacy.mindByPart, part);
@@ -130,6 +145,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
           relationship.affection = clamp(relationship.affection + force.success.servantAffection);
           npc.interaction.forcedThisTerm = trialSafe(npc.interaction.forcedThisTerm + 1);
         }
+        harshResentment(next, state, npc.character.id);
       } else {
         relationship.resentment = clamp(relationship.resentment + interactionDelta(npc, force.failure.resentment, effects));
         relationship.trust = clamp(relationship.trust + force.failure.trust);
@@ -162,6 +178,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
   try {
     const next = structuredClone(state), npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
     const rules = NPC_INTERACTION, kind = rules.traits.tenderness.kindMultiplier;
+    const darkTier = lordTraitTier(next, 'dark'), kindPercent = 100 + NPC_BONDS.lordTraits.dark.kindPerTierPercent * darkTier;
     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
     const seq = next.player.actions.entries.length, week = next.player.actions.week;
     if (action === 'date' || action === 'intimacy') {
@@ -178,11 +195,14 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
       } else if (action === 'gift') {
         const items = next.city.society!.items, rarity = ITEM_CATALOG[items.storage[storageIndex].item.defId].rarity;
         const affection = rules.actions.gift.affectionByRarity[rarity];
-        relationship.affection = clamp(relationship.affection + scale(affection, [['greedy', rules.traits.greedy.giftMultiplier]]));
+        const effects = [['greedy', rules.traits.greedy.giftMultiplier]] as const;
+        relationship.affection = darkTier > 0 ? interactionStat(npc, relationship.affection, affection, effects, kindPercent)
+          : clamp(relationship.affection + scale(affection, effects));
         items.storage.splice(storageIndex, 1);
       } else if (action === 'praise') {
         const effects = [['tenderness', kind], ['proud', rules.traits.proud.praiseMultiplier]] as const;
-        relationship.respect = clamp(relationship.respect + scale(rules.actions.praise.respect, effects));
+        relationship.respect = darkTier > 0 ? interactionStat(npc, relationship.respect, rules.actions.praise.respect, effects, kindPercent)
+          : clamp(relationship.respect + scale(rules.actions.praise.respect, effects));
         npc.life.mind = clamp(npc.life.mind + scale(rules.actions.praise.mind, effects));
         npc.character.needs.recognition = 100;
       } else if (action === 'discipline') {
@@ -191,6 +211,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
         relationship.resentment = clamp(relationship.resentment + scale(rules.actions.discipline.resentment, effects));
         npc.household.obedience = clamp(npc.household.obedience + rules.actions.discipline.obedience);
         npc.life.mind = clamp(npc.life.mind + rules.actions.discipline.mind);
+        harshResentment(next, state, npc.character.id);
       } else npc.interaction.orderedRest = true;
       const completed = action as InteractionAction;
       npc.interaction.lastActionWeek[completed] = week;

@@ -40,6 +40,8 @@ function fixture(count = 1): Session {
     Object.assign(npc.character.relationshipToPlayer, { familiarity: 50, trust: 50, affection: 50, respect: 50, fear: 50, resentment: 50 });
     npc.character.needs.recognition = 40;
     npc.life.history.recent = [];
+    npc.arc = { stage: 0, stageWeek: state.city.world.week, road: null };
+    npc.secret = null;
   }
   const next = state as Session;
   // populate deliberately changes the fixture clock. Do not add missing product state on base.

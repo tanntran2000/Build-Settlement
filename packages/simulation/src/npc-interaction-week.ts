@@ -1,14 +1,16 @@
-import { createPlayerActionLog, interactionDelta, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
+import { createPlayerActionLog, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
 import { recordNpcLifeEvent } from './npc-life-week.js';
 import { acceptPendingRefusal } from './npc-interaction-command.js';
 import { trialSafe } from './tile-trial-week.js';
 import { runBondStep, runIntentStep, runNpcDrives } from './npc-bonds-week.js';
+import { runArcStep, runSecretStep } from './npc-arcs-week.js';
 
 // The dispatcher owns this detached closing session, just as runMansionWeek
 // owns its Player/NPC inputs. No extra full-session clone is needed here.
 export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number }): {
   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
 } {
+  const darkTier = lordTraitTier(session, 'dark'), lightTier = lordTraitTier(session, 'light');
   acceptPendingRefusal(session);
   const actions: InteractionReport['actions'] = [];
   const recovered: string[] = [], expired: string[] = [];
@@ -20,6 +22,10 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   }
   for (const { npcId, action, outcome } of session.player.actions.entries) {
     if (npcId !== null && action !== 'training') actions.push({ npcId, action, outcome });
+  }
+  if (darkTier > 0) for (const npc of ordered) {
+    if (npc.household.status === 'slave') npc.household.obedience = Math.min(100, Math.max(0,
+      Math.trunc(npc.household.obedience + NPC_BONDS.lordTraits.dark.slaveObedience * darkTier)));
   }
   for (const npc of ordered) {
     if (!npc.interaction.orderedRest) continue;
@@ -42,10 +48,13 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       (rivalAttention ? NPC_BONDS.bonds.jealousyRival.add : 0));
     const delta = others > 0 ? interactionDelta(npc, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]])
       : -NPC_INTERACTION.jealousy.decay;
-    npc.character.emotions.jealousy = Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
+    npc.character.emotions.jealousy = others > 0 && darkTier > 0
+      ? interactionStat(npc, npc.character.emotions.jealousy, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]], 100 + NPC_BONDS.lordTraits.dark.jealousyPerTierPercent * darkTier)
+      : Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
   }
   for (const npc of ordered) {
-    npc.interaction.weeksNeglected = attention.has(npc.character.id) ? 0 : trialSafe(npc.interaction.weeksNeglected + 1);
+    npc.interaction.weeksNeglected = attention.has(npc.character.id) ? 0
+      : lightTier >= NPC_BONDS.lordTraits.light.slowNeglectAtTier && input.week % 2 !== 0 ? npc.interaction.weeksNeglected : trialSafe(npc.interaction.weeksNeglected + 1);
   }
   for (const npc of ordered) {
     if (npc.household.notice !== 'request') continue;
@@ -65,14 +74,20 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
     }
   }
   const bonds = runBondStep(session, input);
+  const { arcs, trait } = runArcStep(session, input);
+  const secrets = runSecretStep(session, input);
   for (const npc of ordered) npc.interaction.consentLocked = false;
   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
-  if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length) return { session, report: undefined, recovered };
-  const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}) };
+  if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length) return { session, report: undefined, recovered };
+  const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}),
+    ...(arcs.length ? { arcs } : {}), ...(trait ? { trait } : {}), ...(secrets.length ? { secrets } : {}) };
   for (const row of actions) Object.freeze(row);
   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired);
   if (report.unasked) Object.freeze(report.unasked);
   if (report.bonds) { for (const row of report.bonds) Object.freeze(row); Object.freeze(report.bonds); }
+  if (report.arcs) { for (const row of report.arcs) Object.freeze(row); Object.freeze(report.arcs); }
+  if (report.trait) Object.freeze(report.trait);
+  if (report.secrets) Object.freeze(report.secrets);
   Object.freeze(report);
   return { session, report, recovered };
 }

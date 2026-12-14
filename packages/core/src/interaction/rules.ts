@@ -2,6 +2,8 @@ import type { CharacterLifeSessionState } from '../character/types.js';
 import type { WorldNpc } from '../world/npc.js';
 import { npcLifeRandom } from '../world/npc-life.js';
 import { MANSION_TILE_ID } from '../mansion/rules.js';
+import { NPC_BONDS } from '../bonds/catalog.js';
+import { lordTraitTier } from '../bonds/rules.js';
 import { NPC_INTERACTION } from './catalog.js';
 import type { NpcInteraction, PlayerActionLog } from './types.js';
 
@@ -20,6 +22,10 @@ export function actionPointsLeft(session: CharacterLifeSessionState): number {
 // Shipped multipliers have exact integer percentages. Keep their strength
 // factors in basis points and truncate only the final combined delta.
 export function interactionDelta(npc: WorldNpc, delta: number, effects: readonly (readonly [string, number])[]): number {
+  return Math.trunc(scaledDelta(npc, delta, effects, 100));
+}
+
+function scaledDelta(npc: WorldNpc, delta: number, effects: readonly (readonly [string, number])[], percent: number): number {
   let numerator = delta, denominator = 1;
   for (const [id, multiplier] of effects) {
     for (const trait of [npc.household.will.preference, npc.household.will.flaw]) {
@@ -28,7 +34,13 @@ export function interactionDelta(npc: WorldNpc, delta: number, effects: readonly
       denominator *= 10000;
     }
   }
-  return Math.trunc(numerator / denominator);
+  return numerator * percent / (denominator * 100);
+}
+
+// Include the old value before rounding a lord-scaled write, including imports
+// whose saved stat is fractional. Existing unscaled delta callers keep theirs.
+export function interactionStat(npc: WorldNpc, old: number, delta: number, effects: readonly (readonly [string, number])[], percent: number): number {
+  return Math.min(100, Math.max(0, Math.trunc(old + scaledDelta(npc, delta, effects, percent))));
 }
 
 export interface InteractionChance {
@@ -59,7 +71,7 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
     ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
     ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
-    ['service status', rules.consent.status[npc.household.status]], ['Intimacy', rules.consent.action[action]],
+    ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
     ['privacy', privacy], ['repeat action', novelty],
   ], rules.consent.clamp);
 }

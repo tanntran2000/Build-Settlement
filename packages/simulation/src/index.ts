@@ -9,3 +9,4 @@ export * from "./society-week.js";
 export * from "./order-week.js";
 export { resolveWorkshopOperation, type WorkshopTileOperation } from "./workshop-operation.js";
 export { runIntentStep, runBondStep, dropNpcBonds } from "./npc-bonds-week.js";
+export { runArcStep, runSecretStep } from "./npc-arcs-week.js";
