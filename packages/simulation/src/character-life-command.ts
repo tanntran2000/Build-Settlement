@@ -11,10 +11,11 @@ import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
 import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
 import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
 import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+import { answerSecret } from './npc-secret-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 
-export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL'
+export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET'
   | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
@@ -35,6 +36,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
   } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (type === 'ANSWER_SECRET') {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return answerSecret(session, raw);
+  }
   if (type === 'NPC_ACTION' || type === 'ANSWER_REFUSAL') {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return type === 'ANSWER_REFUSAL' ? answerRefusal(session, raw as Record<string, unknown>)
