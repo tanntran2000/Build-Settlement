@@ -1,0 +1,31 @@
+HEAD: b992e1b3630fe3a45c537469210d536daa4740cc
+Tree: bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: f2-final-diff
+UTC start: 2026-12-14T19:04:13.523Z
+
+UTC start: 2026-12-14T19:04:13.525Z
+Command: git diff 85b049f55c3cc68173d146cf51a5facdcacf317d..HEAD
+STDOUT:
+diff --git a/packages/ui/src/__tests__/npc-bonds-view.test.ts b/packages/ui/src/__tests__/npc-bonds-view.test.ts
+index dd1adb04..c0d9da74 100644
+--- a/packages/ui/src/__tests__/npc-bonds-view.test.ts
++++ b/packages/ui/src/__tests__/npc-bonds-view.test.ts
+@@ -304,7 +304,7 @@ it('round trips every proposed imported fixture before rendering', () => { // V0
+   const late = fixture(); npc(late).arc = { stage: 5, stageWeek: 1, road: 'light' }; imported(late);
+   const lifelong = fixture(6); npc(lifelong).household.status = 'lifelong'; npc(lifelong).household.contract = null; npc(lifelong).arc = { stage: 3, stageWeek: 5, road: null }; imported(lifelong);
+   expect(core.isLiveCharacterLifeSessionState(closed(fixture()).next)).toBe(true);
+-});
++}, 20_000);
+ it('proves the exact debtor oracle catches an enabled-choice mutation', () => { // V036
+   const s = revealed(fixture(), 'debtor'); s.player.purse.moneyMilli = 5999; const state = imported(s), before = bytes(state);
+   const expected = { ...base(), secret: secret('debtor') }; expected.secret.choices[0] = { ...expected.secret.choices[0], enabled: false, reason: 'Not enough Money' };
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T19:04:13.593Z
+
+Phase completed: f2-final-diff
+UTC end: 2026-12-14T19:04:13.593Z

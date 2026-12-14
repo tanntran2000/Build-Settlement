@@ -1,0 +1,52 @@
+{
+  "wp": "P7-D-D4",
+  "step": "D4.0",
+  "status": "HOLD_1_PARTIAL",
+  "complete": false,
+  "redContractApproved": false,
+  "builder": { "model": "gpt-6.1-sol", "effort": "xhigh" },
+  "base": "f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c",
+  "tree": "2bc2d4834c56fd369a5402456f89d902ffe454fd",
+  "worktree": "C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01",
+  "detached": true,
+  "repositoryClean": true,
+  "productOrTestWrites": [],
+  "proposedExistingExpectationChanges": [],
+  "finalAllowlist": null,
+  "redTests": [],
+  "binding": {
+    "plan": { "file": "binding-plan-e0b4fcc.md", "sha256": "b46ce4da689f1c1ea5762e44b38c62800184ad8c03827e34cf142f133b0502e4" },
+    "spec": { "file": "binding-spec-4881a19.md", "sha256": "93b6d4264f8ea4e98588826926e2f0a47d0a6db7eb99f36327448f53a065ecdf" }
+  },
+  "hold": {
+    "id": 1,
+    "reason": "Two pin-read commands failed with the same missing-sed error; AGENTS.md section 4 requires HOLD.",
+    "earlierReadIssue": "PowerShell native Git-to-sed pipe replaced U+00B7 with U+003F in displayed output; literal UTF-8 reads confirmed source intact.",
+    "failedMethod": "exec_command shell override to C:/Program Files/Git/bin/bash.exe, login=false",
+    "failures": [
+      { "file": "packages/ui/src/NpcSheet.svelte", "exit": 255, "error": "'sed' is not recognized as an internal or external command, operable program or batch file." },
+      { "file": "packages/ui/src/npc-sheet-view.ts", "exit": 255, "error": "'sed' is not recognized as an internal or external command, operable program or batch file." }
+    ],
+    "ownerDecision": {
+      "recommended": "A",
+      "A": "Release HOLD and allow direct git show plus git grep -n pins, with literal UTF-8 Get-Content cross-checks; no native pipe or shell override.",
+      "B": "Keep exact sed pipeline; Orchestrator supplies a known-working UTF-8-preserving invocation before release."
+    }
+  },
+  "inspection": [
+    { "item": 1, "status": "partial", "observed": ["core/src/bonds/types.ts:1-39"], "remaining": "WorldNpc/session/Player/report wiring, shipped labels/data and view signature compatibility" },
+    { "item": 2, "status": "partial", "observed": ["ui/src/NpcSheet.svelte:1-192", "ui/src/npc-sheet-view.ts:1-97"], "remaining": "UTF-8 origin pins, lazy graph, insertion points, every test and oracle" },
+    { "item": 3, "status": "not_inspected", "remaining": "Secret dispatch, Money/disabled reasons, answered state, atomic refusal" },
+    { "item": 4, "status": "not_inspected", "remaining": "Homes component/view and tests" },
+    { "item": 5, "status": "not_inspected", "remaining": "Profile and tests" },
+    { "item": 6, "status": "not_inspected", "remaining": "Report lines/grouping/order and every exact oracle" },
+    { "item": 7, "status": "not_inspected", "remaining": "Current size evidence, size pins and chunk import graph" },
+    { "item": 8, "status": "not_inspected", "remaining": "Whole UI session/command/report state holder and refresh audit" },
+    { "item": 9, "status": "not_inspected", "remaining": "e2e fixtures/helpers, records, room types and viewports" },
+    { "item": 10, "status": "not_produced", "remaining": "Complete byte inventory and exact proposed expectation changes" },
+    { "item": 11, "status": "not_produced", "remaining": "Final allowlist and necessary additional paths" },
+    { "item": 12, "status": "not_produced", "remaining": "Exact copy, keyboard, disabled reasons, contrast and overflow contract" },
+    { "item": 13, "status": "not_produced", "remaining": "Exact RED test blocks, predictions and two 1280 screenshots" }
+  ],
+  "coverageClaim": "Partial source evidence only; no exhaustive inventory, graph coverage, test PASS, size measurement or implementation claim."
+}

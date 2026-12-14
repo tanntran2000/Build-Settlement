@@ -1,0 +1,82 @@
+HEAD: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Tree: 2bc2d4834c56fd369a5402456f89d902ffe454fd
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: red-typecheck
+UTC start: 2026-12-14T12:15:05.405Z
+
+UTC start: 2026-12-14T12:15:05.407Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+Getting Svelte diagnostics...
+
+c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui\src\__tests__\npc-bonds-view.test.ts:252:143
+Error: Type 'null' is not assignable to type 'string'. 
+it('appends new report rows without disturbing old categories', () => { // V030
+  const r = report({ actions: [{ npcId: 'b', action: 'talk', outcome: 'done' }, { npcId: 'a', action: 'date', outcome: 'refusalAccepted' }, { npcId: null, action: 'training', outcome: 'done' }], requests: ['c', 'b'], expired: ['a'], unasked: ['c'], bonds: [{ a: 'a', b: 'b', kind: 'friend' }], arcs: [{ npcId: 'a', stage: 3, road: null }], secrets: ['b'], trait: { road: 'light', tier: 1 } });
+  const names = frozen([context('c', 'Tamar'), { ...context('b', 'Sela'), secret: { id: 'spy' as const, sinceWeek: 1, revealed: true, answer: null } }, context('a', 'Rhea')]); frozen(r);
+
+c:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui\src\__tests__\npc-bonds-view.test.ts:292:143
+Error: Type 'null' is not assignable to type 'string'. 
+it('preserves all existing action request and expiry report rows', () => { // V034 control
+  const r = report({ actions: [{ npcId: 'b', action: 'talk', outcome: 'done' }, { npcId: 'a', action: 'date', outcome: 'refusalAccepted' }, { npcId: null, action: 'training', outcome: 'done' }], requests: ['c', 'b'], expired: ['a'] });
+  expect(groups(frozen(r), frozen([{ character: { id: 'c', name: 'Tamar' } }, { character: { id: 'b', name: 'Sela' } }, { character: { id: 'a', name: 'Rhea' } }]))).toStrictEqual([{ npcId: 'a', name: 'Rhea', lines: ['Date · Refusal accepted', 'Request expired'] }, { npcId: 'b', name: 'Sela', lines: ['Talk · Done', 'Request made'] }, { npcId: 'c', name: 'Tamar', lines: ['Request made'] }]);
+
+====================================
+svelte-check found 2 errors and 0 warnings in 1 file
+
+STDERR:
+npm error Lifecycle script `check` failed with error:
+npm error code 1
+npm error path C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+npm error workspace @haven/ui@0.1.0
+npm error location C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\packages\ui
+npm error command failed
+npm error command C:\Windows\system32\cmd.exe /d /s /c svelte-check --tsconfig ./tsconfig.json
+
+Exit code: 1
+UTC end: 2026-12-14T12:15:44.098Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-14T12:15:44.106Z

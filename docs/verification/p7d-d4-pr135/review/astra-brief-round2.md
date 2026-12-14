@@ -1,0 +1,13 @@
+P7-D PR D4 independent review, round 2 (Astra). Same role and read-only rules as round 1 (your report C:/Users/Admin/.t3/local-drafts/p7d-prD4/astra-review/astra-round1.md, SHA-256 079a9f5a65cc3ef692973f7924d2a5d3d9d62335b17d0becc019a6042f2d281d): git object commands and file reads only; read-only `gh` GETs allowed; no edits, builds, tests, PR comments, settings, WMI/process queries or skills. Run `git fetch origin` first.
+
+Branch feat/p7d-d4-ui, new head 85b049f55c3cc68173d146cf51a5facdcacf317d (tree 26c89e150ab580dc79afe5e712d36bd4bf0d2559), parent d54da92 (round 1), base main f38a75e. The fix commit changes 2 files: TileManagement.svelte (+5/−1) and tests/e2e/npc-bonds.spec.ts (+27, new test E08c).
+Binding: plan on docs/p7-npc-design at 4ff1996 — read Correction 33 (`git show 4ff1996:docs/superpowers/plans/2026-12-12-p7d-intents-bonds.md`). Owner (Tân), verbatim: "Fix it + add 1 test, C33 (Recommended)" (C33); "Buy 2 at Slave Market (Recommended)" (fix-1 HOLD: E08c first released a fixture-made NPC, which hasAcquisitionRosterProof at core/trial/acquisition-replay.ts:128–142 rejects; it now buys slots 0 and 1 at the Slave Market, releases one and sells the other, each after a Talk). Builder evidence: C:/Users/Admin/.t3/local-drafts/p7d-prD4/delivery/FIX1-REPORT.md (RED at d54da92 failed on headings "Unknown NPC"; GREEN gates 1–7 exit 0, unit 4,090, smoke 554/554, first download 198,816 B).
+
+Check and report:
+1. Your P1 is closed: an NPC sold or released during Planning keeps her name and action line; the capture reads the opening city's acquisition departures only for the opening week, adds name-only entries only for ids not already present, keeps "Unknown NPC" for unresolved ids; `state` is the opening city at that point (not yet replaced by result.next). Check any other departure path (household leave, Wife death 'died', departures during End Week) still renders correctly and nothing duplicates a row.
+2. E08c meets C33.2 and the owner's HOLD decision; no other line of the RED-accepted test files changed (diff d54da92..85b049f); assertions are not weakened.
+3. Your P2 is closed: FIX1-REPORT's byte inventory is computed from committed blobs and matches `git cat-file` sizes/SHA-256 for all 13 changed paths at 85b049f.
+4. Scope still inside C29's 14 paths; nothing in core/simulation/persistence/data/CI/deps; no BOM/CR change.
+5. Anything new the fix introduced (types, eager-bundle growth of +105 B, reactivity).
+
+Write C:/Users/Admin/.t3/local-drafts/p7d-prD4/astra-review/astra-round2.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1/P2/P3) with file:line evidence and commands. Reply with the verdict and the file's SHA-256.

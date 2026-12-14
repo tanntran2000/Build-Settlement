@@ -1,0 +1,79 @@
+HEAD: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Tree: 2bc2d4834c56fd369a5402456f89d902ffe454fd
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: red4-final-ports
+UTC start: 2026-12-14T12:31:10.962Z
+
+UTC start: 2026-12-14T12:31:10.964Z
+Command: netstat -ano -p tcp
+STDOUT:
+
+Active Connections
+
+  Proto  Local Address          Foreign Address        State           PID
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1096
+  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+  TCP    0.0.0.0:1234           0.0.0.0:0              LISTENING       4548
+  TCP    0.0.0.0:3773           0.0.0.0:0              LISTENING       4316
+  TCP    0.0.0.0:5040           0.0.0.0:0              LISTENING       8588
+  TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       548
+  TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       948
+  TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       1748
+  TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       2024
+  TCP    0.0.0.0:49668          0.0.0.0:0              LISTENING       3964
+  TCP    0.0.0.0:49674          0.0.0.0:0              LISTENING       1008
+  TCP    127.0.0.1:3773         127.0.0.1:55205        ESTABLISHED     4316
+  TCP    127.0.0.1:3773         127.0.0.1:64947        ESTABLISHED     4316
+  TCP    127.0.0.1:3773         127.0.0.1:64960        ESTABLISHED     4316
+  TCP    127.0.0.1:9749         0.0.0.0:0              LISTENING       10420
+  TCP    127.0.0.1:51674        0.0.0.0:0              LISTENING       1932
+  TCP    127.0.0.1:53100        0.0.0.0:0              LISTENING       4744
+  TCP    127.0.0.1:53723        127.0.0.1:53724        ESTABLISHED     21008
+  TCP    127.0.0.1:53724        127.0.0.1:53723        ESTABLISHED     21008
+  TCP    127.0.0.1:55153        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55157        127.0.0.1:3773         TIME_WAIT       0
+  TCP    127.0.0.1:55160        127.0.0.1:3773         TIME_WAIT       0
+  TCP    127.0.0.1:55161        127.0.0.1:3773         TIME_WAIT       0
+  TCP    127.0.0.1:55181        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55182        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55202        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55203        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55205        127.0.0.1:3773         ESTABLISHED     1932
+  TCP    127.0.0.1:55240        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55246        127.0.0.1:3773         TIME_WAIT       0
+  TCP    127.0.0.1:55249        127.0.0.1:3773         TIME_WAIT       0
+  TCP    127.0.0.1:55250        127.0.0.1:3773         TIME_WAIT       0
+  TCP    127.0.0.1:55261        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:55262        127.0.0.1:51674        TIME_WAIT       0
+  TCP    127.0.0.1:58838        0.0.0.0:0              LISTENING       16260
+  TCP    127.0.0.1:64947        127.0.0.1:3773         ESTABLISHED     18104
+  TCP    127.0.0.1:64960        127.0.0.1:3773         ESTABLISHED     18104
+  TCP    172.17.48.1:139        0.0.0.0:0              LISTENING       4
+  TCP    192.168.1.77:139       0.0.0.0:0              LISTENING       4
+  TCP    192.168.1.77:50114     104.18.32.47:443       ESTABLISHED     7680
+  TCP    192.168.1.77:52031     54.85.45.135:443       ESTABLISHED     18104
+  TCP    192.168.1.77:54129     172.64.155.209:443     ESTABLISHED     14880
+  TCP    192.168.1.77:55035     103.186.153.10:443     ESTABLISHED     4548
+  TCP    192.168.1.77:55183     104.46.162.231:443     ESTABLISHED     12832
+  TCP    192.168.1.77:55194     172.64.155.209:443     TIME_WAIT       0
+  TCP    192.168.1.77:55195     172.64.155.209:443     TIME_WAIT       0
+  TCP    192.168.1.77:55199     172.64.155.209:443     TIME_WAIT       0
+  TCP    192.168.1.77:55216     51.11.192.52:443       ESTABLISHED     6804
+  TCP    192.168.1.77:55218     104.46.162.230:443     ESTABLISHED     6752
+  TCP    192.168.1.77:55237     172.64.155.209:443     TIME_WAIT       0
+  TCP    192.168.1.77:55241     74.144.159.193:443     ESTABLISHED     12764
+  TCP    192.168.1.77:55254     172.64.155.209:443     TIME_WAIT       0
+  TCP    192.168.1.77:55258     20.205.243.168:443     ESTABLISHED     18148
+  TCP    192.168.1.77:55259     160.22.74.161:37       SYN_SENT        4744
+  TCP    192.168.1.77:55266     20.6.7.17:443          ESTABLISHED     19324
+  TCP    192.168.1.77:64880     104.18.32.47:443       ESTABLISHED     17148
+  TCP    192.168.1.77:64908     49.213.95.38:443       ESTABLISHED     556
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T12:31:11.019Z
+
+Phase completed: red4-final-ports
+UTC end: 2026-12-14T12:31:11.020Z

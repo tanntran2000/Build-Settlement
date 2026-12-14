@@ -1,0 +1,91 @@
+HEAD: d54da92a8365956b3d503bea112a2023dca45bef
+Tree: 62e9f0bf1e5bbb2257b69e176879898f64d4ab09
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: f1-red
+UTC start: 2026-12-14T14:46:00.325Z
+
+UTC start: 2026-12-14T14:46:00.327Z
+Command: npx playwright test tests/e2e/npc-bonds.spec.ts -g departed --reporter=list
+STDOUT:
+
+Running 2 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1280px › keeps departed NPC names and action order after Release and Sell at 1280px (621ms)
+  x  2 [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1600px › keeps departed NPC names and action order after Release and Sell at 1600px (398ms)
+
+
+  1) [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1280px › keeps departed NPC names and action order after Release and Sell at 1280px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      25 | };
+      26 | function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+    > 27 | function imported(s: S) { expect(core.isCharacterLifeSessionState(s)).toBe(true); const encoded = bytes(s), r = deserializeCharacterLifeSave(encoded); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); expect(bytes(r.state)).toBe(encoded); return r.state; }
+         |                                                                       ^
+      28 | function act(s: S, type: string, fields: Record<string, unknown> = {}) { const before = JSON.stringify(s), r = executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields }); expect(JSON.stringify(s)).toBe(before); expect(r.success, type + ' setup succeeds').toBe(true); if (!r.success) throw Error(r.error.message); return r; }
+      29 | function fixture(count = 1): S {
+      30 |   const s = town(42); populate(s, Array<string>(count).fill('estate-2'));
+        at imported (C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-bonds.spec.ts:27:71)
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-bonds.spec.ts:210:32
+
+    Error Context: test-results\npc-bonds-NPC-bonds-at-128-f9132--Release-and-Sell-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-128-f9132--Release-and-Sell-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-bonds-NPC-bonds-at-128-f9132--Release-and-Sell-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1600px › keeps departed NPC names and action order after Release and Sell at 1600px 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      25 | };
+      26 | function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+    > 27 | function imported(s: S) { expect(core.isCharacterLifeSessionState(s)).toBe(true); const encoded = bytes(s), r = deserializeCharacterLifeSave(encoded); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); expect(bytes(r.state)).toBe(encoded); return r.state; }
+         |                                                                       ^
+      28 | function act(s: S, type: string, fields: Record<string, unknown> = {}) { const before = JSON.stringify(s), r = executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields }); expect(JSON.stringify(s)).toBe(before); expect(r.success, type + ' setup succeeds').toBe(true); if (!r.success) throw Error(r.error.message); return r; }
+      29 | function fixture(count = 1): S {
+      30 |   const s = town(42); populate(s, Array<string>(count).fill('estate-2'));
+        at imported (C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-bonds.spec.ts:27:71)
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-bonds.spec.ts:210:32
+
+    Error Context: test-results\npc-bonds-NPC-bonds-at-160-fee1a--Release-and-Sell-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-160-fee1a--Release-and-Sell-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-bonds-NPC-bonds-at-160-fee1a--Release-and-Sell-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1280px › keeps departed NPC names and action order after Release and Sell at 1280px 
+    [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1600px › keeps departed NPC names and action order after Release and Sell at 1600px 
+
+STDERR:
+[WebServer] (node:17840) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:19480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:14240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-14T14:46:15.607Z
+PASS: RED: command exits non-zero
+
+Phase completed: f1-red
+UTC end: 2026-12-14T14:46:15.613Z

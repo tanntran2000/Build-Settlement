@@ -1,0 +1,22 @@
+HEAD: b992e1b3630fe3a45c537469210d536daa4740cc
+Tree: bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: d4-f2-quiet
+UTC start: 2026-12-14T18:08:25.658Z
+
+UTC start: 2026-12-14T18:08:25.660Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[2,4,1,0,1],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T18:08:38.956Z
+PASS: Five valid CPU samples: 2, 4, 1, 0, 1
+Round 1/12: quiet=true; mean 1.6 % (<= 10), max 4 % (<= 15), ports 4173/4174 listeners 0
+PASS: Machine quiet within 12 round(s)
+
+Phase completed: d4-f2-quiet
+UTC end: 2026-12-14T18:08:38.958Z

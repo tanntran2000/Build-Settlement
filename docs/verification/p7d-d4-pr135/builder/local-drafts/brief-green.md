@@ -1,0 +1,23 @@
+P7-D D4 Builder: release of the RED HOLD, then GREEN (Task D4.1, Steps 3–4) and D4.2 gates, smoke and push.
+
+Claude's dry-run at base f38a75e (your RED files in place, product unchanged; logs C:/Users/Admin/.t3/local-drafts/p7d-prD4/claude-tester/claude-dryrun-red-unit.txt, SHA-256 0d20a40240ed6f0242da5cc3938eae2992b5b2860fe975957fb4456f4576d11e, and claude-dryrun-red-e2e.txt, b99119afd642038b5304555b9be42e6a54efd2ad0d6a3a31aaacc1a4771c2012): npc-bonds-view.test.ts 34 failed / 2 passed; npc-bonds.spec.ts + npc-actions.spec.ts 44 failed / 26 passed, and in npc-actions only E11 (1280, 1600) fails, at :133. Same as your round 4. The route spy `**/assets/NpcSheet-*.js` matches the lazy NpcSheet chunk (lazy-panel.ts:36). RED is accepted.
+
+Binding plan (read Corrections 29–32 fully): C:/Users/Admin/.t3/local-drafts/p7d-prD4/binding-plan-d271bde.md (SHA-256 3ba6b34caf36ba2fa9d6de99b8f7e8d700903351c3e9d5ab763a6e59e15cf0c9). Owner quotes so far for D4: "Giao Step 0 D4 đi"; "Dùng git show + git grep, làm tiếp (Recommended)" (HOLD 1); "Duyệt cả 5 theo A (Recommended)" (Correction 29); "Sửa setup 3 test, làm tiếp (Recommended)" (Correction 30); "Nô lệ mua thật từ Chợ nô lệ (Recommended)" (Correction 31); "Đổi npcId null → 'a', làm tiếp (Recommended)" (Correction 32).
+
+Same runner and config (runner SHA-256 e6bbf3954d698480fd44ca10549f310d6f2f1ef71ccafd539f7176792b5df4f9, config c60a995d894e411f8049bda14d9b9608c3e7c985fde67e852799bf3ab74de3dd, 14 paths). Labels never reused. Write evidence in parts, each command under about 8 KB. No sed or native text pipes. PowerShell: never assign to automatic variables ($error, $input, $args, $_, $host, $matches). Never edit any file while the smoke runs (the report included: write it after the smoke ends).
+
+1. GREEN D4.1 per Step 0 §§1–13, the byte inventory and Corrections 29–32, inside the 14 paths only (npc-sheet-view.ts stays byte-identical): npc-bonds-view.ts, NpcBondsPanel.svelte, NpcSecretCard.svelte, NpcSheet.svelte, the Homes marker in CharacterLifeCity.svelte, lord-trait-view.ts and CharacterProfile.svelte, report-letters.ts and SoloWeekReport.svelte, and the one-line closing/departed capture in TileManagement.svelte (packet §11). The UI reads state and dispatches ANSWER_SECRET only through the existing command path (LAW-02). English UI text only, exactly as §§1, 5, 6, 12. Cards, detailed bonds and report formatting stay in the lazy NpcSheet and SoloWeekReport chunks; only the small Homes, profile and report-context code may be eager.
+2. Run, one label each:
+   RUN run:green-view -- npx vitest run packages/ui/src/__tests__/npc-bonds-view.test.ts   (36 pass)
+   RUN run:green-typecheck -- npm run typecheck
+   RUN run:green-unit -- npm test
+   RUN run:green-build -- npm run build
+   RUN run:green-size -- npx playwright test tests/e2e/first-download.spec.ts --reporter=list,json   (JSON as for base-size; record the annotation bytes against base 197,880 B. 200,000 B or more is a HOLD with the bytes and the largest eager growth; never change the test or the cap)
+   RUN run:green-e2e -- npx playwright test tests/e2e/npc-bonds.spec.ts tests/e2e/npc-actions.spec.ts --reporter=list   (46 + 24 pass)
+   RUN run:green-related -- npx playwright test <the existing related specs §13.5 names: npc-sheet, npc-homes, household, ledger, four-width navigation accessibility, Character Life boundary/navigation> --reporter=list
+   All must pass. A test that still fails after 2 attempts is a HOLD; never change an assertion, value, threshold or timeout to make it pass (an expectation you believe is wrong is a HOLD with the evidence).
+3. `commit:d4-1` with message `feat(ui): npc intents, bonds, arc and secret on the sheet`, body with every owner quote above. Runner writes tested-head.json.
+4. RUN quiet:d4 ; RUN gates:d4 ; RUN smoke:d4 ; RUN push:d4 d4 d4 — at that head. Any failing phase is a HOLD; no retry, no `git stash`, never weaken or skip a test.
+5. After the smoke, GREEN-REPORT.md in delivery/: diff stat per file; the E01 diff (the only existing-test change); first-download bytes base → head with both annotations and which chunk each new module landed in; the two 1280 screenshots (sheet, secret card) and the raw contrast/reflow JSON with their paths and SHA-256; the V036 detached-output mutation proof (§13.5); byte checks (CR/BOM per touched file, no EOF blank line); phases with exits; unit, architecture and smoke totals; pushed remote head and tree.
+
+Do not open the PR; Claude tests first. Make sure no preview server you started is left running. Reply with the model and effort used, the phase table, first-download bytes, unit and smoke totals and the pushed remote head (or the HOLD).

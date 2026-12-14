@@ -1,0 +1,9 @@
+Thread mcp:22613556-e12e-41b7-9584-51da05812291
+**VERDICT: FAIL** at `d54da92a8365956b3d503bea112a2023dca45bef`.
+
+**P1 blocks merge.** If the player talks to an NPC, then sells or releases her before End Week, the weekly report renders **Talk · Done** under **Unknown NPC**. The departure record still contains her ID and name, but the report looks only at the rosters immediately before and after End Week. This violates Correction 29.3. The separate **Sold**, **Released**, and **Left** rows retain their names.
+
+The review also found a P2 discrepancy in five file hashes in the Builder’s byte-evidence table and a P3 gap in the focus-ring clipping check. All three accepted RED test hashes match the committed blobs. The first download measured **198,711 B gzip**, within the **200,000 B** cap. I traced the defect from the pinned Git objects and did not rerun tests under the read-only brief.
+
+[Independent review report](C:/Users/Admin/.t3/local-drafts/p7d-prD4/astra-review/astra-round1.md)  
+**SHA-256** `079a9f5a65cc3ef692973f7924d2a5d3d9d62335b17d0becc019a6042f2d281d`

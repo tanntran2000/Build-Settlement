@@ -1,0 +1,142 @@
+HEAD: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Tree: 2bc2d4834c56fd369a5402456f89d902ffe454fd
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: red-e11
+UTC start: 2026-12-14T12:27:36.383Z
+
+UTC start: 2026-12-14T12:27:36.385Z
+Command: npx playwright test tests/e2e/npc-actions.spec.ts --reporter=list
+STDOUT:
+
+Running 24 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px (3.4s)
+  ok  2 [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px (24.9s)
+  ok  3 [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px (4.2s)
+  ok  4 [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px (2.9s)
+  ok  5 [chromium] › tests\e2e\npc-actions.spec.ts:82:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px (1.9s)
+  ok  6 [chromium] › tests\e2e\npc-actions.spec.ts:87:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px (5.1s)
+  ok  7 [chromium] › tests\e2e\npc-actions.spec.ts:98:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px (5.9s)
+  ok  8 [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px (12.5s)
+  ok  9 [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px (2.0s)
+  ok 10 [chromium] › tests\e2e\npc-actions.spec.ts:121:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px (1.8s)
+  x  11 [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px (6.9s)
+  ok 12 [chromium] › tests\e2e\npc-actions.spec.ts:136:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px (15.6s)
+  ok 13 [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px (4.1s)
+  ok 14 [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px (24.6s)
+  ok 15 [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px (3.6s)
+  ok 16 [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px (2.2s)
+  ok 17 [chromium] › tests\e2e\npc-actions.spec.ts:82:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px (2.1s)
+  ok 18 [chromium] › tests\e2e\npc-actions.spec.ts:87:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px (5.9s)
+  ok 19 [chromium] › tests\e2e\npc-actions.spec.ts:98:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px (7.2s)
+  ok 20 [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px (16.9s)
+  ok 21 [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px (3.1s)
+  ok 22 [chromium] › tests\e2e\npc-actions.spec.ts:121:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px (1.9s)
+  x  23 [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px (7.1s)
+  ok 24 [chromium] › tests\e2e\npc-actions.spec.ts:136:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px (16.4s)
+
+
+  1) [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('region', { name: 'With your household', exact: true }).locator('[data-npc-id]').first().getByRole('listitem')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Talk · Done",
+        "Request made",
+    -   "Wanted you: high Arousal, longs for closeness, fond of you.",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByRole('region', { name: 'With your household', exact: true }).locator('[data-npc-id]').first().getByRole('listitem') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'With your household', exact: true }).locator('[data-npc-id]').first().getByRole('listitem')
+        14 × locator resolved to 2 elements
+
+
+      131 |       const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+      132 |       expect(await section.locator('[data-npc-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-npc-id')))).toStrictEqual([npc(s).character.id, npc(s, 1).character.id].sort());
+    > 133 |       await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made', 'Wanted you: ' + r.next.npcs[0].intent!.factors.join(', ') + '.']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted', 'Pursued a hobby — ' + core.NPC_HOBBIES[r.next.npcs[1].intent!.hobby!].name + ': ' + r.next.npcs[1].intent!.factors.join(', ') + '.']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
+          |                                                                                   ^
+      134 |       const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done', 'Pursued a hobby — ' + core.NPC_HOBBIES[only.next.npcs[0].intent!.hobby!].name + ': ' + only.next.npcs[0].intent!.factors.join(', ') + '.']);
+      135 |     });
+      136 |     test('keeps keyboard focus visible and captures the three action surfaces at ' + width + 'px', async ({ page }, info) => { // E12
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:133:83
+
+    Error Context: test-results\npc-actions-NPC-actions-at-784f8-opening-NPC-names-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-784f8-opening-NPC-names-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-784f8-opening-NPC-names-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('region', { name: 'With your household', exact: true }).locator('[data-npc-id]').first().getByRole('listitem')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Talk · Done",
+        "Request made",
+    -   "Wanted you: high Arousal, longs for closeness, fond of you.",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByRole('region', { name: 'With your household', exact: true }).locator('[data-npc-id]').first().getByRole('listitem') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'With your household', exact: true }).locator('[data-npc-id]').first().getByRole('listitem')
+        14 × locator resolved to 2 elements
+
+
+      131 |       const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+      132 |       expect(await section.locator('[data-npc-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-npc-id')))).toStrictEqual([npc(s).character.id, npc(s, 1).character.id].sort());
+    > 133 |       await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made', 'Wanted you: ' + r.next.npcs[0].intent!.factors.join(', ') + '.']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted', 'Pursued a hobby — ' + core.NPC_HOBBIES[r.next.npcs[1].intent!.hobby!].name + ': ' + r.next.npcs[1].intent!.factors.join(', ') + '.']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
+          |                                                                                   ^
+      134 |       const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done', 'Pursued a hobby — ' + core.NPC_HOBBIES[only.next.npcs[0].intent!.hobby!].name + ': ' + only.next.npcs[0].intent!.factors.join(', ') + '.']);
+      135 |     });
+      136 |     test('keeps keyboard focus visible and captures the three action surfaces at ' + width + 'px', async ({ page }, info) => { // E12
+        at C:\Users\Admin\.t3\worktrees\Build-Settlement\qa-g6-closeout-01\tests\e2e\npc-actions.spec.ts:133:83
+
+    Error Context: test-results\npc-actions-NPC-actions-at-89aeb-opening-NPC-names-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-89aeb-opening-NPC-names-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-89aeb-opening-NPC-names-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2 failed
+    [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px 
+  22 passed (3.3m)
+
+STDERR:
+[WebServer] (node:2052) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:17172) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16968) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-14T12:30:57.104Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-e11
+UTC end: 2026-12-14T12:30:57.111Z

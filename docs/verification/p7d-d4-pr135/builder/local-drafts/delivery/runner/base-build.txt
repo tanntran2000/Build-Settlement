@@ -1,0 +1,67 @@
+HEAD: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Tree: 2bc2d4834c56fd369a5402456f89d902ffe454fd
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: base-build
+UTC start: 2026-12-14T11:12:32.161Z
+
+UTC start: 2026-12-14T11:12:32.163Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 333 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/NpcSheet-jClO8eGk.css                 2.34 kB │ gzip:   0.84 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-B94g7s5B.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-C3EUM5_1.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-BGFEeYM4.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-unclyr9a.js             8.01 kB │ gzip:   3.28 kB
+dist/assets/AcquisitionPanel-mHYp4yDC.js          9.33 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-CSOw8-eY.js            10.36 kB │ gzip:   4.53 kB
+dist/assets/MansionPanel-CAQllT5q.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/NpcSheet-C9_Noqtw.js                 17.72 kB │ gzip:   6.19 kB
+dist/assets/SoloWeekReport-DmpDDNzR.js           38.19 kB │ gzip:  11.56 kB
+dist/assets/index--tESHmqj.js                   594.81 kB │ gzip: 192.02 kB
+✓ built in 7.69s
+
+STDERR:
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit code: 0
+UTC end: 2026-12-14T11:13:06.875Z
+
+Phase completed: base-build
+UTC end: 2026-12-14T11:13:06.877Z

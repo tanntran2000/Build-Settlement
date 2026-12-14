@@ -1,0 +1,207 @@
+HEAD: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Tree: 2bc2d4834c56fd369a5402456f89d902ffe454fd
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: green-diff
+UTC start: 2026-12-14T13:21:21.360Z
+
+UTC start: 2026-12-14T13:21:21.361Z
+Command: git diff -- packages/ui/src/NpcSheet.svelte packages/ui/src/CharacterProfile.svelte packages/ui/src/CharacterLifeCity.svelte packages/ui/src/report-letters.ts packages/ui/src/SoloWeekReport.svelte packages/ui/src/TileManagement.svelte tests/e2e/npc-actions.spec.ts
+STDOUT:
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 97a3b306..626e26a2 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -133,6 +133,7 @@
+                     : ''}
+                   <li>
+                     <strong>{resident.character.name}</strong>
++                    {#if resident.secret?.revealed && resident.secret.answer === null}<span><span aria-hidden="true">◆</span> <span>Secret unanswered</span></span>{/if}
+                     {#if resident.household.notice}
+                       <HouseholdNotice {session} city={state} npc={resident} {locked}
+                         onanswer={(choice, part) => oncommand('ANSWER_NOTICE', { npcId: id, choice, ...(part === undefined ? {} : { part }) })}
+diff --git a/packages/ui/src/CharacterProfile.svelte b/packages/ui/src/CharacterProfile.svelte
+index b11c357a..54a162b7 100644
+--- a/packages/ui/src/CharacterProfile.svelte
++++ b/packages/ui/src/CharacterProfile.svelte
+@@ -1,6 +1,7 @@
+ <script lang="ts">
+   import LazyPanel from './LazyPanel.svelte';
+   import { NpcSheet } from './lazy-panel.js';
++  import { lordTraitView } from './lord-trait-view.js';
+   import type { Snippet } from 'svelte';
+   import type { CharacterArea } from './character-life-navigation.js';
+   import {
+@@ -29,6 +30,7 @@
+   $: id = `profile-${c.id}`;
+   $: history = view.profile.private?.intimateHistory;
+   $: traits = traitIds.map(id => WORLD_TRAITS.find(trait => trait.id === id));
++  $: lord = session && view.role === 'player' ? lordTraitView(session.player.road) : null;
+ 
+   function selectArea(next: CharacterArea) { area = next; onarea(next); }
+ 
+@@ -64,6 +66,13 @@
+           {#each profileRows(view) as row}<div><dt>{row.label}</dt><dd>{row.value}</dd></div>{/each}
+           {#each traits as trait, i}<div><dt>{trait?.name ?? traitIds[i]}</dt><dd>{trait?.summary ?? ''}</dd></div>{/each}
+         </dl>
++        {#if lord}<section aria-label="Lord road">
++          <p>Lord trait: {lord.name}</p>
++          {#if lord.tier !== null}<p>Tier {lord.tier}</p>{/if}
++          {#if lord.benefit}<p>{lord.benefit}</p>{/if}
++          {#if lord.downside}<p>{lord.downside}</p>{/if}
++          <p>{lord.counts}</p>
++        </section>{/if}
+         <details><summary>Attributes</summary>
+           {#if !npc}<p>Health {c.health}</p>{/if}
+           <p>Needs: {REQUIRED_NEEDS.map(k => `${title(k)} ${c.needs[k]}`).join(' · ')}</p>
+diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
+index 5644d7aa..1defeb83 100644
+--- a/packages/ui/src/NpcSheet.svelte
++++ b/packages/ui/src/NpcSheet.svelte
+@@ -5,6 +5,7 @@
+   import { formatLifeWeek } from './life-calendar.js';
+   import { buildNpcSheetView } from './npc-sheet-view.js';
+   import NpcActionsPanel from './NpcActionsPanel.svelte';
++  import NpcBondsPanel from './NpcBondsPanel.svelte';
+ 
+   interface Props {
+     npc: WorldNpc;
+@@ -82,6 +83,7 @@
+             <div><dt>Flaw</dt><dd>{sheet.household.flaw.label} · {sheet.household.flaw.strength}</dd></div>
+           </dl>
+           <p>Weeks without your attention: {sheet.weeksNeglected}</p>
++          {#if session}<NpcBondsPanel {session} npcId={npc.character.id} {oncommand} />{/if}
+           {@render description()}
+         {:else if name === 'Skills'}
+           <dl class="rows">
+diff --git a/packages/ui/src/SoloWeekReport.svelte b/packages/ui/src/SoloWeekReport.svelte
+index ad789f61..14e6f60c 100644
+--- a/packages/ui/src/SoloWeekReport.svelte
++++ b/packages/ui/src/SoloWeekReport.svelte
+@@ -3,7 +3,7 @@
+   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
+   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
+   import ReportLetter from './ReportLetter.svelte';
+-  import { interactionReportGroups, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
++  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
+   import SocietyReport from './SocietyReport.svelte';
+   import { formatFulfillment, formatMilli } from './milli-format.js';
+   import { formatLifeWeek } from './life-calendar.js';
+@@ -155,12 +155,12 @@
+         </ul>
+       </section>
+     {/if}
+-    {#if report.interactions}
+-      {@const interactions = interactionReportGroups(report, npcs)}
+-      {#if interactions.length}<section aria-label="With your household"><h3>With your household</h3>
++    {@const interactions = interactionReportGroups(report, npcs)}
++    {@const traitLine = interactionTraitLine(report)}
++      {#if interactions.length || traitLine}<section aria-label="With your household"><h3>With your household</h3>
+         {#each interactions as group}<div data-npc-id={group.npcId}><h4>{group.name}</h4><ul>{#each group.lines as line}<li>{line}</li>{/each}</ul></div>{/each}
++        {#if traitLine}<p>{traitLine}</p>{/if}
+       </section>{/if}
+-    {/if}
+     <p aria-hidden="true" class="signature">Your steward</p>
+   {:else}
+     <p>No resolved week yet</p>
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 1dbed5d1..5cb7b6b1 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -108,7 +108,7 @@
+     }
+     if (result.report) {
+       report = result.report;
+-      reportNpcs = report.npcLife || report.interactions ? npcs ?? [] : [];
++      reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
+     }
+     if (result.robberyResolution) {
+       const { week, ...robbery } = result.robberyResolution;
+diff --git a/packages/ui/src/report-letters.ts b/packages/ui/src/report-letters.ts
+index f2150883..eb6ca956 100644
+--- a/packages/ui/src/report-letters.ts
++++ b/packages/ui/src/report-letters.ts
+@@ -1,4 +1,4 @@
+-import { applyDifficulty, difficultyProfile, type DifficultyId, type PurseWeekReport } from '@haven/core';
++import { applyDifficulty, difficultyProfile, NPC_BONDS, NPC_HOBBIES, type DifficultyId, type PurseWeekReport, type NpcIntent, type NpcSecret, type NpcStatus } from '@haven/core';
+ import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
+ import { formatFulfillment, formatMilli } from './milli-format.js';
+ import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
+@@ -274,8 +274,16 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
+   ];
+ }
+ 
+-export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'>>, npcs: readonly { character: { id: string; name: string } }[]) {
++interface InteractionNpcContext {
++  character: { id: string; name: string };
++  household?: { status: NpcStatus };
++  secret?: NpcSecret | null;
++  intent?: NpcIntent | null;
++}
++
++export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly InteractionNpcContext[]) {
+   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
++  const contexts = new Map(npcs.map(npc => [npc.character.id, npc]));
+   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();
+   const add = (npcId: string, line: string) => {
+     let group = groups.get(npcId);
+@@ -285,5 +293,34 @@ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, '
+   for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
+   for (const id of report.interactions?.requests ?? []) add(id, 'Request made');
+   for (const id of report.interactions?.expired ?? []) add(id, 'Request expired');
++  for (const id of report.interactions?.unasked ?? []) add(id, 'Wanted you; did not ask.');
++  const bondLines = { friend: 'now Friend.', closeFriend: 'now Close friend.', rival: 'now Rival.', lovers: 'now Lover.', loversEnded: 'no longer Lover.' };
++  for (const row of report.interactions?.bonds ?? []) {
++    add(row.a, (names.get(row.b) ?? 'Unknown NPC') + ' — ' + bondLines[row.kind]);
++    add(row.b, (names.get(row.a) ?? 'Unknown NPC') + ' — ' + bondLines[row.kind]);
++  }
++  for (const row of report.interactions?.arcs ?? []) {
++    const status = contexts.get(row.npcId)?.household?.status;
++    if (!status) { add(row.npcId, 'Bond arc — now stage ' + row.stage + '.'); continue; }
++    const template = NPC_BONDS.arcs.templates[status];
++    const stage = row.stage === 0 ? 'Not started' : template.stages[row.stage - 1];
++    add(row.npcId, template.name + ' — now ' + (stage.includes('|') ? stage.split('|')[row.road === 'dark' ? 1 : 0] : stage) + '.');
++  }
++  for (const id of report.interactions?.secrets ?? []) {
++    const secret = contexts.get(id)?.secret;
++    add(id, secret ? NPC_BONDS.secrets.reveal[secret.id] : 'Secret revealed.');
++  }
++  const intentLines = { rest: 'Rested', hobby: 'Pursued a hobby', seekPlayer: 'Wanted you', socialise: 'Socialised', seekNpcPartner: 'Sought her NPC partner', seekMan: 'Sought a man in the city' };
++  for (const npc of npcs) {
++    const intent = npc.intent;
++    if (!intent || report.week === undefined || intent.week !== report.week + 1) continue;
++    const hobby = intent.id === 'hobby' && intent.hobby ? ' — ' + NPC_HOBBIES[intent.hobby].name : '';
++    add(npc.character.id, intentLines[intent.id] + hobby + ': ' + intent.factors.join(', ') + '.');
++  }
+   return [...groups.keys()].sort().map(id => groups.get(id)!);
+ }
++
++export function interactionTraitLine(report: Readonly<Pick<TileTrialReport, 'interactions'>>): string | null {
++  const trait = report.interactions?.trait;
++  return trait ? 'Lord trait: ' + NPC_BONDS.lordTraits[trait.road].name + ' — Tier ' + trait.tier + '.' : null;
++}
+diff --git a/tests/e2e/npc-actions.spec.ts b/tests/e2e/npc-actions.spec.ts
+index b66f5ff2..08a04dd0 100644
+--- a/tests/e2e/npc-actions.spec.ts
++++ b/tests/e2e/npc-actions.spec.ts
+@@ -130,8 +130,8 @@ for (const width of [1280, 1600]) {
+       const state = imported(s), r = act(state, 'END_WEEK', { expectedWeek: state.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, state); await keyActivate(page, page.getByTestId('life-end-week'));
+       const section = page.getByRole('region', { name: 'With your household', exact: true }); await expect(section.getByRole('heading', { name: 'With your household', exact: true })).toBeVisible(); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea', 'Sela']);
+       expect(await section.locator('[data-npc-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-npc-id')))).toStrictEqual([npc(s).character.id, npc(s, 1).character.id].sort());
+-      await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
+-      const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done']);
++      await expect(section.locator('[data-npc-id]').nth(0).getByRole('listitem')).toHaveText(['Talk · Done', 'Request made', 'Wanted you: ' + r.next.npcs[0].intent!.factors.join(', ') + '.']); await expect(section.locator('[data-npc-id]').nth(1).getByRole('listitem')).toHaveText(['Date · Refusal accepted', 'Pursued a hobby — ' + core.NPC_HOBBIES[r.next.npcs[1].intent!.hobby!].name + ': ' + r.next.npcs[1].intent!.factors.join(', ') + '.']); await expect(section.getByText('Training · Done', { exact: true })).toHaveCount(0);
++      const solo = fixture(); solo.player.actions.entries = [{ seq: 0, action: 'talk', npcId: npc(solo).character.id, outcome: 'done' }]; const only = act(imported(solo), 'END_WEEK', { expectedWeek: solo.city.world.week }); expect(only.report!.npcLife).toBe(undefined); await open(page, solo); await keyActivate(page, page.getByTestId('life-end-week')); await expect(section.getByRole('heading', { level: 4 })).toHaveText(['Rhea']); await expect(section.getByRole('listitem')).toHaveText(['Talk · Done', 'Pursued a hobby — ' + core.NPC_HOBBIES[only.next.npcs[0].intent!.hobby!].name + ': ' + only.next.npcs[0].intent!.factors.join(', ') + '.']);
+     });
+     test('keeps keyboard focus visible and captures the three action surfaces at ' + width + 'px', async ({ page }, info) => { // E12
+       const s = fixture(), metrics = []; await open(page, s); await expect(actions(page)).toBeVisible();
+
+STDERR:
+warning: in the working copy of 'packages/ui/src/NpcSheet.svelte', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tests/e2e/npc-actions.spec.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-14T13:21:21.433Z
+
+Phase completed: green-diff
+UTC end: 2026-12-14T13:21:21.439Z

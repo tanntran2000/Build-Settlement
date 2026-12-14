@@ -1,0 +1,32 @@
+HEAD: 85b049f55c3cc68173d146cf51a5facdcacf317d
+Tree: 26c89e150ab580dc79afe5e712d36bd4bf0d2559
+Base: f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c
+Branch: feat/p7d-d4-ui
+Phase: f1-final-stat
+UTC start: 2026-12-14T16:06:22.980Z
+
+UTC start: 2026-12-14T16:06:22.982Z
+Command: git diff --stat f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c..HEAD
+STDOUT:
+ packages/ui/src/CharacterLifeCity.svelte         |   1 +
+ packages/ui/src/CharacterProfile.svelte          |   9 +
+ packages/ui/src/NpcBondsPanel.svelte             |  32 +++
+ packages/ui/src/NpcSecretCard.svelte             |  44 ++++
+ packages/ui/src/NpcSheet.svelte                  |   2 +
+ packages/ui/src/SoloWeekReport.svelte            |  10 +-
+ packages/ui/src/TileManagement.svelte            |   8 +-
+ packages/ui/src/__tests__/npc-bonds-view.test.ts | 316 +++++++++++++++++++++++
+ packages/ui/src/lord-trait-view.ts               |  21 ++
+ packages/ui/src/npc-bonds-view.ts                |  70 +++++
+ packages/ui/src/report-letters.ts                |  41 ++-
+ tests/e2e/npc-actions.spec.ts                    |   4 +-
+ tests/e2e/npc-bonds.spec.ts                      | 253 ++++++++++++++++++
+ 13 files changed, 800 insertions(+), 11 deletions(-)
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-14T16:06:23.062Z
+
+Phase completed: f1-final-stat
+UTC end: 2026-12-14T16:06:23.063Z

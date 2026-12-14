@@ -1,0 +1,39 @@
+P7-D D4 Builder: Task D4.0 Step 0 preflight only (UI: NPC sheet intent, arc, bonds and secret card; Homes panel marker; profile trait; report lines). No product or test edit, no commit, push, PR or merge in this turn.
+
+Context: you are the P7-D Builder (Sol 6.1 xhigh, fast). Claude is Orchestrator and Tester; Astra 6.2 reviews; only dot or the owner merges. D3 is merged: PR #134, main = f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c (tree 2bc2d4834c56fd369a5402456f89d902ffe454fd), main CI run 49248974453 green (197 unit files, 4,054 tests, smoke 506). Ruleset is tile-society-17; D4 does not change core, simulation, persistence or data.
+
+Owner (Tân), verbatim: spec G1 "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D"; plan approval "Duyệt plan, giao D1"; D4 Step 0 "Giao Step 0 D4 đi" (2026-12-14).
+
+Worktree: C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01, detached at f38a75e (clean). Read only for Step 0: do not switch or create branches or worktrees, install, build, run tests or start servers. `git fetch origin` is fine. Inspect with plain file reads and `git` only; do not write scripts or keep REPL state. Write Step 0 output only to C:/Users/Admin/.t3/local-drafts/p7d-prD4/ (new folder for D4; p7d-prD1, p7d-prD2 and p7d-prD3 are closed evidence, do not change them).
+
+Binding documents (read fully):
+- Plan: C:/Users/Admin/.t3/local-drafts/p7d-prD4/binding-plan-e0b4fcc.md (SHA-256 b46ce4da689f1c1ea5762e44b38c62800184ad8c03827e34cf142f133b0502e4) = docs/superpowers/plans/2026-12-12-p7d-intents-bonds.md at e0b4fcc on docs/p7-npc-design (unchanged at 6beebb9). D4 = Tasks D4.0–D4.2, the `npcBondsView` signature in D4.1, allowlist "PR D4", Global Constraints (UI line: PC first, e2e at 1280 and 1600, 320/375 tests keep passing, keyboard path and disabled reason for every new control, first download under 200,000 B gzip with new UI in the lazy NPC sheet and report chunks), Decision 9 (report `arcs`, `trait`, `secrets`), Decision 10 (ANSWER_SECRET codes). Corrections 1–28 are D1–D3 history; read them for the patterns that went wrong, above all 19–22 and 25–28.
+- Spec: C:/Users/Admin/.t3/local-drafts/p7d-prD4/binding-spec-4881a19.md (SHA-256 93b6d4264f8ea4e98588826926e2f0a47d0a6db7eb99f36327448f53a065ecdf), above all the UI and report sections.
+- AGENTS.md (Hard Laws, §2 quality guidelines, §4 anti-loop, §6 evidence).
+
+Task D4.0: list, each with file:line and current text (pin each with `git show origin/main:<file> | sed -n`):
+1. Shipped shapes D4 reads: the exact D1–D3 types on main for NPC `intent`, `arc`, `secret`, `bonds`, Player `road`/`trait`, and `InteractionReport` `arcs`, `trait`, `secrets`, `unasked`; the data names/labels each view line needs (intent labels and reasons, arc template and stage names incl. "Devoted|Broken" and Beloved, band names, secret text and answer effects, trait names/benefit/downside per tier). Where the plan's `npcBondsView` signature differs from what main can supply, say so with the fix.
+2. NPC sheet: NpcSheet.svelte and npc-sheet-view.ts as shipped; how the sheet is lazy-loaded (R-033 chunk); every unit and e2e test on the sheet, its rows, its order, its exact text or row count; where the intent row, arc row, up to 5 bond rows and the secret card go.
+3. Secret card and ANSWER_SECRET dispatch: how the UI dispatches other NPC commands today (expectedRevision, error display, disabled reasons); the debtor Accept disabled reason "Not enough Money" from `moneyMilli` and `wageMilli[0]`; the answered one-line state; the all-or-nothing rule on a refused command.
+4. Homes panel: the component and view that list NPCs per home; every test on its rows, icons, text or counts; where the unanswered-secret marker (icon and text) goes.
+5. Profile: CharacterProfile.svelte and its view; every test; where trait, tier, benefit, downside and road counts go.
+6. Report: report-letters.ts and SoloWeekReport.svelte; the "With your household" section today; every test, snapshot, whole-report `toStrictEqual`, line-order or line-count oracle on letters (unit and e2e); where stage ups, new bands, reveals and "Wanted you; did not ask." lines go, grouped by NPC.
+7. First download: tests/e2e/first-download.spec.ts and every other size pin; current bytes on main (R-033 measured 189,321 B); which chunk each new module lands in and why the first download does not grow.
+8. Session state in the UI: every .svelte file or UI module that holds or rebuilds session, command or report state in separate variables, and every place that must refresh after ANSWER_SECRET.
+9. e2e: helpers that build NPC towns (tests/e2e helpers, room typeIds: `room-3` is Maids' Quarters, see Correction 26), stored-record counts, viewport tests at 320/375/1280/1600 that touch the sheet, Homes, profile or report; how tests/e2e/npc-bonds.spec.ts reaches a revealed secret and a debtor without Money in normal play or through the real import codec.
+10. Every existing test, fixture, pin, snapshot, golden, literal, row count, key-order oracle or e2e expectation D4 changes, with before → after (exact after-bytes, or "byte-identical").
+11. Files outside the "PR D4" allowlist that D4 must touch, each with its reason (the allowlist names "Homes panel marker" without a file: name it).
+12. UI text: English only, short, no wall of text; every new control's keyboard path and disabled reason; contrast and overflow at 1280 and 1600 (and no break at 320/375).
+13. The RED tests you will write first for D4.1: file, test name, assertions with exact strings and values (each sheet row, bond band text, card buttons and effects, the disabled reason, answered line, Homes marker, profile trait lines, report lines and grouping, keyboard path, viewport checks, first-download bytes, the two 1280 screenshots), and the failure you expect for each on f38a75e. Claude dry-runs these before you start RED, so be exact.
+
+Lessons from D1–D3 (each cost a HOLD or an Astra round; Step 0 must find these up front):
+- D3 missed a room fixture (`room-3` is Maids' Quarters), a whole-report `toStrictEqual` oracle on `report.interactions`, and a consent test outside the allowlist. Grep every whole-report or whole-view exact oracle the new fields reach, and every helper fixture D4 tests rely on.
+- D2 missed a clone-count pin; D1 missed several tests and one `.svelte` session holder. Inventory hand-built state projections in tests, exact key-order oracles, stored-record counts (unit and e2e), and UI .svelte files that hold session state in separate variables.
+- Search the whole repo (all packages and tests/e2e), not only the allowlist, for every literal, key, text and count you change.
+- Exact assertions only: no string-argument `toThrow`, `stringContaining`, `toMatch` on messages, or partial `toMatchObject` where the full value is known. Prove a diagnostic test with a mutation probe.
+- The view is pure (LAW-02): it reads state and data only; the UI changes state only through the command dispatcher.
+- A saved state that normal play cannot produce must still render correctly when imported through the real codec.
+- No EOF blank line; keep each file's BOM and line-ending state.
+- Gates later run at the exact head on a quiet machine through C:/Users/Admin/.t3/local-drafts/_shared/haven-run.cjs only; never write a new wrapper or runner; never edit any file while the smoke runs.
+
+Then HOLD once with C:/Users/Admin/.t3/local-drafts/p7d-prD4/STEP0-HOLD.md (UTF-8, no `?` in place of non-ASCII characters) plus STEP0-byte-inventory.json, README.md and SHA256SUMS.txt (LF, every file in the folder except itself) in the same folder. Put any owner decision in one numbered section at the top with options and your recommendation. Reply with the model and effort used, a short summary and the path. Anti-loop: anything still failing after 2 attempts is a HOLD; a queued message never overrides a HOLD.

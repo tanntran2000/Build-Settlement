@@ -1,0 +1,9 @@
+test(ui): give the npc bonds import round trip a 20 s limit
+
+Correction 34: give only V035 (round trips every proposed imported fixture
+before rendering) an explicit 20_000 ms timeout. Claude Tester observed
+5,372 ms under full-suite load against the default 5,000 ms; the test passed
+alone and the full unit rerun passed. Keep every assertion and fixture.
+
+Owner (Tân), verbatim:
+"Give V035 a 20 s limit, C34 (Recommended)"

@@ -1,0 +1,110 @@
+{
+  "wp": "P7-D-D4",
+  "step": "D4.0",
+  "status": "COMPLETE_PREFLIGHT_HOLD_FOR_OWNER",
+  "complete": true,
+  "redContractApproved": false,
+  "builder": { "model": "gpt-6.1-sol", "effort": "xhigh" },
+  "base": "f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c",
+  "tree": "2bc2d4834c56fd369a5402456f89d902ffe454fd",
+  "worktree": "C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01",
+  "repositoryClean": true,
+  "detached": true,
+  "productOrTestWrites": [],
+  "binding": {
+    "plan": { "file": "binding-plan-e0b4fcc.md", "sha256": "b46ce4da689f1c1ea5762e44b38c62800184ad8c03827e34cf142f133b0502e4" },
+    "spec": { "file": "binding-spec-4881a19.md", "sha256": "93b6d4264f8ea4e98588826926e2f0a47d0a6db7eb99f36327448f53a065ecdf" }
+  },
+  "hold1History": {
+    "packet": "STEP0-HOLD-1-released.md",
+    "packetSha256": "4f47dd4f662fe6fbd917ece9ce5fb17d08149479242b4fb060d9eef4ba939263",
+    "inventory": "STEP0-byte-inventory-HOLD1.json",
+    "inventorySha256": "a52e5dadacc91a945c33445c9f3055b7de5b89d0961b05a7b53d9b50de9ad70f",
+    "releaseQuote": "Dùng git show + git grep, làm tiếp (Recommended)",
+    "newErrorRetries": [
+      { "command": "git rev-parse HEAD origin/main HEAD^{tree}", "exit": 1, "error": "fatal: ambiguous argument 'dAByAGUAZQA='", "filesChanged": false, "differentMethod": "git log -1 --format=%T HEAD", "retryExit": 0, "result": "2bc2d4834c56fd369a5402456f89d902ffe454fd", "statusExit": 0, "statusOutput": "" }
+    ]
+  },
+  "ownerDecisions": [
+    { "id": 1, "recommended": "A", "topic": "Approve 14-path scope including concrete Homes file, lord-trait-view, report context and E11 edit" },
+    { "id": 2, "recommended": "A", "topic": "Nullable unknown NPC, separate Player view and compatible optional report metadata" },
+    { "id": 3, "recommended": "A", "topic": "Closing report intents plus departed names; no fabricated historical venue" },
+    { "id": 4, "recommended": "A", "topic": "Exact English labels, effects and fallbacks in packet" },
+    { "id": 5, "recommended": "A", "topic": "Fresh base measurement before RED; strict 200000-byte cap unchanged" }
+  ],
+  "firstDownload": {
+    "source": "tests/e2e/first-download.spec.ts:8,16-27,51,59",
+    "comparison": "gzip < 200000",
+    "suppliedHistoricalBytes": 189321,
+    "freshBaseBytes": null,
+    "measuredDuringStep0": false,
+    "requiredBeforeRedWrites": true,
+    "existingTestBytes": "byte-identical",
+    "newEagerCostEstimateBytesGzip": [550, 1550],
+    "estimateIsMeasurement": false
+  },
+  "paths": [
+    { "id": "P01", "path": "packages/ui/src/npc-bonds-view.ts", "before": "absent", "after": "new pure projection per packet sections 1,3,12,13", "chunk": "NpcSheet lazy", "new": true },
+    { "id": "P02", "path": "packages/ui/src/NpcBondsPanel.svelte", "before": "absent", "after": "new intent/arc/bond section", "chunk": "NpcSheet lazy", "new": true },
+    { "id": "P03", "path": "packages/ui/src/NpcSecretCard.svelte", "before": "absent", "after": "new command-only secret card and persistent answered status", "chunk": "NpcSheet lazy", "new": true },
+    { "id": "P04", "path": "packages/ui/src/NpcSheet.svelte", "line": 68, "blob": "5644d7aa12bb5a60daf3ac69fe908d3718d6c93c", "sha256Before": "c62129e604d916cb93d08b051c34134b85670c7186f6e6b39159ad9692152985", "crBefore": 0, "bomBefore": false, "before": "old Profile rows, attention and description; no D4 section", "after": "same old rows plus separate NpcBondsPanel", "chunk": "NpcSheet lazy" },
+    { "id": "P05", "path": "packages/ui/src/npc-sheet-view.ts", "line": 57, "blob": "6bad25c184696b8abe219f6b281920d019c34d65", "before": "buildNpcSheetView({ character, life, household, interaction }: WorldNpc)", "after": "byte-identical", "write": false },
+    { "id": "P06", "path": "packages/ui/src/CharacterLifeCity.svelte", "line": 135, "blob": "97a3b306f5dbdcb9dae19d91b6040de0c720dbd8", "sha256Before": "0e44412374365849fcd181c902e8c07ac0063edf434cc29607898cd379c94439", "crBefore": 0, "bomBefore": false, "before": "name followed by notice/move controls", "after": "name plus aria-hidden icon and Secret unanswered only if revealed and unanswered; old controls unchanged", "chunk": "eager", "scopeReason": "concrete file for unnamed Homes marker" },
+    { "id": "P07", "path": "packages/ui/src/CharacterProfile.svelte", "line": 65, "blob": "b11c357a233327e9ee68cea5882081b6fe0164dd", "sha256Before": "4f809f6e523db87b7b82bba94d24883fd5672e3f8639ffb87b4d850dd93340ec", "crBefore": 0, "bomBefore": false, "before": "Identity dl then Attributes; no lord road", "after": "separate Player-only Lord road region outside existing Identity dl", "chunk": "eager" },
+    { "id": "P08", "path": "packages/ui/src/report-letters.ts", "line": 277, "blob": "f2150883a687f7cd8ab17ae075c9e9ad3a1e601e", "sha256Before": "4270bbe28bc3e81a317dedb72e3fbf78e74feec6bd97ea8bf3a30c90757fcc46", "crBefore": 0, "bomBefore": false, "before": "actions, requests, expired groups only", "after": "preserve old categories then unasked,bonds,arcs,secrets,matching closing intent; optional metadata; global trait helper", "chunk": "SoloWeekReport lazy" },
+    { "id": "P09", "path": "packages/ui/src/SoloWeekReport.svelte", "line": 158, "blob": "ad789f6172e5a290414d151abef28f26db9e67fa", "sha256Before": "f67d544f07cb6b2b587b4531f1ba3e1bf4fe8a7e58c857266909e9e792000130", "crBefore": 0, "bomBefore": false, "before": "With your household only if interactions and nonempty groups", "after": "also matching intent-only and global-trait-only content; sealed letters unchanged", "chunk": "SoloWeekReport lazy" },
+    { "id": "P10", "path": "packages/ui/src/lord-trait-view.ts", "before": "absent", "after": "new small pure Player road formatter, exact section 5 projection", "chunk": "eager", "new": true, "additionalScope": true },
+    { "id": "P11", "path": "packages/ui/src/TileManagement.svelte", "line": 111, "blob": "1dbed5d1c13bb8e19fe61711cdf7af4aae811b81", "sha256Before": "3dda8c7798aa74639b88764e7cb72249d859ac1b243adf2ec96cecda07cc8272", "crBefore": 0, "bomBefore": false, "before": "reportNpcs = report.npcLife || report.interactions ? npcs ?? [] : [];", "after": "reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];", "chunk": "eager", "additionalScope": true },
+    { "id": "T01", "path": "packages/ui/src/__tests__/npc-bonds-view.test.ts", "before": "absent", "after": "V001-V036 as section 13.2", "new": true, "chunk": "test only" },
+    { "id": "T02", "path": "tests/e2e/npc-bonds.spec.ts", "before": "absent", "after": "46 browser cases as section 13.4", "new": true, "chunk": "test only" },
+    { "id": "E01", "path": "tests/e2e/npc-actions.spec.ts", "line": 133, "blob": "b66f5ff2d8d4df8db1826cab5cebe798ccc10c6a", "sha256Before": "559c8b58c0ff14443d709b962bb934c4a5414d30a29824361c5b825e7f0c0f9d", "crBefore": 0, "bomBefore": false, "before": "three E11 listitem arrays omit closing intent lines", "after": "three exact replacements in existingExpectationChanges; every other test byte identical", "chunk": "test only", "additionalScope": true }
+  ],
+  "existingExpectationChanges": [
+    { "id": "E01a", "file": "tests/e2e/npc-actions.spec.ts", "line": 133, "block": "E11", "before": "['Talk · Done', 'Request made']", "after": "['Talk · Done', 'Request made', 'Wanted you: ' + r.next.npcs[0].intent!.factors.join(', ') + '.']", "expectedBase": "exact array comparison fails: base has two rows" },
+    { "id": "E01b", "file": "tests/e2e/npc-actions.spec.ts", "line": 133, "block": "E11", "before": "['Date · Refusal accepted']", "after": "['Date · Refusal accepted', 'Pursued a hobby — ' + core.NPC_HOBBIES[r.next.npcs[1].intent!.hobby!].name + ': ' + r.next.npcs[1].intent!.factors.join(', ') + '.']", "expectedBase": "exact array comparison fails: base has one row" },
+    { "id": "E01c", "file": "tests/e2e/npc-actions.spec.ts", "line": 134, "block": "E11", "before": "['Talk · Done']", "after": "['Talk · Done', 'Pursued a hobby — ' + core.NPC_HOBBIES[only.next.npcs[0].intent!.hobby!].name + ': ' + only.next.npcs[0].intent!.factors.join(', ') + '.']", "expectedBase": "exact array comparison fails: base has one row" }
+  ],
+  "protectedControls": [
+    { "file": "packages/ui/src/__tests__/npc-sheet-view.test.ts", "pins": "old profile/household/skills/stress/mind/experience/history whole projections", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/npc-actions-view.test.ts", "lines": "183-225", "pins": "A024-A029 old sheet and interaction groups including name-only context", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/report-letters.test.ts", "pins": "six letters, senders/order, four rows, stamps, NPC life and household upkeep", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/r032-report-order-forecast.test.ts", "pins": "Curfew report targets and Planning forecast", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/acquisition-view.test.ts", "pins": "householdReportRows", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/mansion-view.test.ts", "pins": "room tuples and resident counts", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/mansion-roles-view.test.ts", "pins": "role report rows", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/mansion-needs-view.test.ts", "pins": "Needs report lines", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/items-view.test.ts", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/crafting-view.test.ts", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/home-robbery-view.test.ts", "pins": "reserve and purse report", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/purse-view.test.ts", "after": "byte-identical" },
+    { "file": "tests/e2e/npc-sheet.spec.ts", "lines": "85-418", "pins": "four tabs, old rows, keyboard, NPC life parity, four viewports", "after": "byte-identical" },
+    { "file": "tests/e2e/npc-homes.spec.ts", "lines": "6-57", "pins": "beds, li counts, Move command", "after": "byte-identical" },
+    { "file": "tests/e2e/character-life-boundary.spec.ts", "lines": "59-65,247,282", "pins": "Identity arrays, roster and full projection", "after": "byte-identical" },
+    { "file": "tests/e2e/character-life-navigation.spec.ts", "lines": "1323-1324", "pins": "Identity arrays", "after": "byte-identical" },
+    { "file": "tests/e2e/character-life-navigation-accessibility.spec.ts", "lines": "210-398", "pins": "four viewports and thresholds", "after": "byte-identical" },
+    { "file": "tests/e2e/ledger.spec.ts", "lines": "78-122", "pins": "letter order/Details/full report parity", "after": "byte-identical" },
+    { "file": "tests/e2e/household.spec.ts", "lines": "23-61", "pins": "renewal roster/sheet/Homes/ledger", "after": "byte-identical" },
+    { "file": "tests/e2e/character-life-navigation.helpers.ts", "pins": "real codec imports and complete report reconstruction", "after": "byte-identical" },
+    { "file": "tests/e2e/first-download.spec.ts", "lines": "8,11,13,16-27,51,59", "pins": "BUDGET 200000, title, PANELS8, EAGER2, gzip method", "blob": "205c77dbc93b2677a892ad7723e66034e3ccd81a", "after": "byte-identical" },
+    { "file": "packages/simulation/src/__tests__/end-week-checks.test.ts", "lines": "96,110", "before": "POST_TASK1_END_WEEK_CLONES = 15; expected 15 + state.npcs.length", "after": "byte-identical" },
+    { "file": "packages/ui/src/__tests__/character-life-session.test.ts", "line": 308, "before": "toHaveLength(8)", "after": "byte-identical" },
+    { "file": "tests/e2e/storage.spec.ts", "line": 113, "before": "toHaveLength(8)", "after": "byte-identical" },
+    { "scope": "all core/simulation/persistence tests, exact reports, fixtures/golden, hashes, key-order/projection oracles and ruleset17", "after": "byte-identical" }
+  ],
+  "redContract": {
+    "source": "STEP0-HOLD.md section 13",
+    "unitFile": "packages/ui/src/__tests__/npc-bonds-view.test.ts",
+    "unitIds": "V001-V036",
+    "predictedUnit": { "fail": 34, "pass": 2, "controls": ["V034", "V035"] },
+    "e2eFile": "tests/e2e/npc-bonds.spec.ts",
+    "e2eIds": ["E01", "E02", "E03", "E04 secret/answer x12", "E05", "E06", "E07", "E08a", "E08b", "E09", "E10", "E11"],
+    "desktopViewports": [[1280,900], [1600,1000]],
+    "narrowViewports": [[320,812], [375,812]],
+    "predictedE2e": { "fail": 42, "pass": 4, "total": 46, "controls": ["E03 x2", "E11 x2"] },
+    "screenshots1280": ["npc-bonds-sheet-1280.png", "npc-bonds-secret-1280.png"],
+    "typecheck": "expected pass; run mode",
+    "actualRuns": []
+  },
+  "bytePolicy": "Existing proposed edits have CR=0 and no BOM. Preserve LF/no BOM/one final newline/no blank EOF line. No product after-hash is claimed before implementation.",
+  "coverage": "Whole-repo Git searches and source reads; no graph coverage or executed test/size result claimed."
+}
