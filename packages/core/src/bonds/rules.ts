@@ -51,3 +51,29 @@ export function bondBand(bond: NpcBond): 'lovers' | 'friendRival' | 'rival' | 'c
   if (bond.closeness >= bands.closeFriend) return 'closeFriend';
   return bond.closeness >= bands.friend ? 'friend' : null;
 }
+
+export function arcTemplate(npc: WorldNpc): 'slave' | 'servant' | 'lifelong' {
+  return npc.household.status;
+}
+
+export function arcStageName(npc: WorldNpc): string {
+  if (npc.arc.stage === 0) return 'Not started';
+  const name = NPC_BONDS.arcs.templates[arcTemplate(npc)].stages[npc.arc.stage - 1];
+  return name.includes('|') ? name.split('|')[npc.arc.road === 'dark' ? 1 : 0] : name;
+}
+
+export function nextGate(npc: WorldNpc, week: number): { any: [string, number][]; weeksLeft: number; road: boolean } | null {
+  const gate = NPC_BONDS.arcs.gates[npc.arc.stage];
+  if (!gate) return null;
+  return { any: gate.any.map(([key, value]) => [key, value]), weeksLeft: Math.max(0, gate.weeks - (week - npc.arc.stageWeek)), road: gate.road };
+}
+
+export function arcRoad(npc: WorldNpc): 'light' | 'dark' | null {
+  const { lightMax, darkMin } = NPC_BONDS.arcs.road;
+  return npc.life.mind <= lightMax ? 'light' : npc.life.mind >= darkMin ? 'dark' : null;
+}
+
+export function lordTraitTier(session: CharacterLifeSessionState, road: 'light' | 'dark'): number {
+  const trait = session.player.road.trait;
+  return trait?.road === road ? trait.tier : 0;
+}
