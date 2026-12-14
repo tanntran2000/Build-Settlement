@@ -396,3 +396,11 @@ Base `main` `5e9c776` (D2 #132 merged). Step 0 packet: `p7d-prD3/STEP0-HOLD.md` 
 6. **Legacy fixtures.** Only E01/E02 in packet §13: the two P7-C fixture helpers get a fresh stage-zero arc clock and no secret; every existing assertion stays byte-identical. The 100 NPC × 60 week test keeps real generated arcs and secrets.
 
 The PR D3 allowlist is the 14 paths in packet §14 (P01–P10, T01–T02, E01–E02). No persistence, data, trial type, UI, e2e or ruleset change. Clone and stored-record pins stay as listed in packet §10.
+
+### Correction 24 — D3 RED jealousy oracles (2026-12-14)
+
+RED report: `p7d-prD3/delivery/RED-REPORT.md` (SHA-256 `e21153d8d06eb42a99f52c07b412ba863fa68d71de7bbe40a17e99bc098ae323`). Claude re-ran the four RED files at `5e9c776`: 53 failed, 56 passed, typecheck clean, matching the Builder. Three jealousy oracles in `npc-arcs.test.ts` were 5 too low: the contract assumed the weekly drive step eases Jealousy by `emotionEase` 5, but `runNpcDrives` eases Joy and Sadness only. Owner (Tân), verbatim, 2026-12-14: "Sửa 3 test, làm tiếp (Recommended)". Expected values only; no rule, data or plan value changes:
+
+- **A024** (start 20, one other NPC's attention, Dark): tier 1 → 23, tier 3 → 25; no attention → 15; start 99 → 100.
+- **A025**: rival add → tier 1 26, tier 3 30; own attention + `jealous` flaw strength 50 → 22 / 23; five other entries (cap 10) → 35 / 45.
+- **A029**: first week with no trait on entry → 22.
