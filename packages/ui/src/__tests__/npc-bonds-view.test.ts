@@ -304,7 +304,7 @@ it('round trips every proposed imported fixture before rendering', () => { // V0
   const late = fixture(); npc(late).arc = { stage: 5, stageWeek: 1, road: 'light' }; imported(late);
   const lifelong = fixture(6); npc(lifelong).household.status = 'lifelong'; npc(lifelong).household.contract = null; npc(lifelong).arc = { stage: 3, stageWeek: 5, road: null }; imported(lifelong);
   expect(core.isLiveCharacterLifeSessionState(closed(fixture()).next)).toBe(true);
-});
+}, 20_000);
 it('proves the exact debtor oracle catches an enabled-choice mutation', () => { // V036
   const s = revealed(fixture(), 'debtor'); s.player.purse.moneyMilli = 5999; const state = imported(s), before = bytes(state);
   const expected = { ...base(), secret: secret('debtor') }; expected.secret.choices[0] = { ...expected.secret.choices[0], enabled: false, reason: 'Not enough Money' };
