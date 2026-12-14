@@ -404,3 +404,10 @@ RED report: `p7d-prD3/delivery/RED-REPORT.md` (SHA-256 `e21153d8d06eb42a99f52c07
 - **A024** (start 20, one other NPC's attention, Dark): tier 1 → 23, tier 3 → 25; no attention → 15; start 99 → 100.
 - **A025**: rival add → tier 1 26, tier 3 30; own attention + `jealous` flaw strength 50 → 22 / 23; five other entries (cap 10) → 35 / 45.
 - **A029**: first week with no trait on entry → 22.
+
+### Correction 25 — D3 GREEN HOLD 1: secret reveal moves into D3.1 (2026-12-14)
+
+GREEN report: `p7d-prD3/delivery/GREEN-REPORT.md` (SHA-256 `5804ca6ee67bdf8f8a63799cfaa482a599d782919b61fa161f192c3f0d422f32`). A032 in `npc-arcs.test.ts` asserts `report.secrets` after automatic reveals, so D3.1 alone could not pass its own file. Owner (Tân), verbatim, 2026-12-14: "Đưa bước lộ bí mật vào D3.1 (Recommended)". No test changes; still two commits:
+
+- **D3.1** (`feat(simulation): bond arcs and lord road trait`): arcs, lord road and trait hooks, plus `runSecretStep` (End Week step (f)) and the report `secrets` field. `npc-arcs.test.ts` passes 32/32.
+- **D3.2** (`feat(simulation): hidden truths reveal and answer`): `ANSWER_SECRET` in `npc-secret-command.ts`, routing in `character-life-command.ts`, advertising in `character-life-observation.ts`. `npc-secrets.test.ts` passes.
