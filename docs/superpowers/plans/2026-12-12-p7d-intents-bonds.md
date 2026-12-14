@@ -468,3 +468,9 @@ Astra round 1 at `d54da92` (`p7d-prD4/astra-review/astra-round1.md`, SHA-256 `07
 4. **P3 (note only).** The focus-ring clipping coverage gap at `npc-bonds.spec.ts:90` is recorded, not fixed in D4.
 
 Then gates 1–7, CI=1 full smoke and the first-download size at the new head, as in D4.2; the size stays under 200,000 B or it is a HOLD.
+
+### Correction 34 — D4 Tester gate 6: V035 time limit (2026-12-14)
+
+Astra round 2 at `85b049f` (`p7d-prD4/astra-review/astra-round2.md`, SHA-256 `00dec66db660ec982ec649b85c349d246c2f67af92b6d1d5a53113d45808ce57`, T3 thread `mcp:c715835e-77dd-4d14-88b3-58d9019dc957`): VERDICT PASS. Claude Tester gates at `85b049f` (`p7d-prD4/claude-tester/claude-gates-85b049f.txt`, SHA-256 `5fd09dbc582d9c8ee21a65e8d530544f9cba015d65cf5878e9b11d5254ab8855`): gates 1–5 and 7 exit 0, smoke 554/554, gate 6 exit 1 — 4,089/4,090: V035 (`npc-bonds-view.test.ts:295`, "round trips every proposed imported fixture before rendering") timed out at 5,372 ms against vitest's default 5,000 ms under full-suite load; it takes 1,003 ms alone, and a gate 6 re-run passed 4,090/4,090. Owner (Tân), verbatim, 2026-12-14: "Give V035 a 20 s limit, C34 (Recommended)".
+
+Test file only: V035's `it(...)` gets an explicit `20_000` ms timeout as its last argument, as the repo's other heavy tests do (for example `catalog-golden.test.ts:13`). No assertion, fixture or other test changes; no product code. Then gates 1–7, CI=1 full smoke and first-download size at the new head, as in D4.2.
