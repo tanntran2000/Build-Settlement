@@ -411,3 +411,7 @@ GREEN report: `p7d-prD3/delivery/GREEN-REPORT.md` (SHA-256 `5804ca6ee67bdf8f8a63
 
 - **D3.1** (`feat(simulation): bond arcs and lord road trait`): arcs, lord road and trait hooks, plus `runSecretStep` (End Week step (f)) and the report `secrets` field. `npc-arcs.test.ts` passes 32/32.
 - **D3.2** (`feat(simulation): hidden truths reveal and answer`): `ANSWER_SECRET` in `npc-secret-command.ts`, routing in `character-life-command.ts`, advertising in `character-life-observation.ts`. `npc-secrets.test.ts` passes.
+
+### Correction 26 — D3 GREEN HOLD 2: A014 Bedroom setup (2026-12-14)
+
+GREEN report: `p7d-prD3/delivery/GREEN-REPORT.md` (SHA-256 `eb4d6c6ee5c6cd30ec35c1a2e1582df0a9ff95e8592cfcc066cb29d98f8a7c32`). `run:green-arcs` gave 31 passed / 1 failed: A014 `expected 49 to be 50`. The test places the NPC in `room-3`, which the shared helper (`core/src/__tests__/helpers/npcs.ts`, first `append('maids-quarters', 10)`) makes Maids' Quarters, so the Bedroom affection gain never applies. Owner (Tân), verbatim, 2026-12-14: "Sửa setup A014, làm tiếp (Recommended)". In A014's setup only, `room-3`'s `typeId` becomes `bedroom` before its existing level 3 assignment; no assertion, value, name or timeout changes. If A014 still fails, HOLD.
