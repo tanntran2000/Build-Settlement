@@ -30,6 +30,7 @@ export function answerSecret(state: CharacterLifeSessionState, raw: unknown): Ch
     const next = structuredClone(state);
     next.npcs = next.npcs.map(npc => structuredClone(npc));
     const npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
+    npc.life.history.counters = { ...npc.life.history.counters };
     for (const [key, delta] of Object.entries(effects)) {
       if (key === 'wages') next.player.purse.moneyMilli = trialSafe(next.player.purse.moneyMilli + money);
       else if (key === 'mind') npc.life.mind = clamp(npc.life.mind + delta);

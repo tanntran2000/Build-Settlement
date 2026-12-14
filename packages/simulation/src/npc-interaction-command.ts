@@ -11,12 +11,14 @@ export type InteractionUnavailable = { code: string; message: string };
 const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
 
-function harshResentment(session: CharacterLifeSessionState, targetId: string): void {
-  const tier = lordTraitTier(session, 'light');
+function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
+  const tier = lordTraitTier(opening, 'light');
   if (tier === 0) return;
   const rules = NPC_BONDS.lordTraits.light;
+  const eligible = new Set(opening.npcs.filter(npc => npc.character.id !== targetId &&
+    npc.character.relationshipToPlayer.affection >= rules.harshAffectionMin).map(npc => npc.character.id));
   for (const npc of session.npcs) {
-    if (npc.character.id === targetId || npc.character.relationshipToPlayer.affection < rules.harshAffectionMin) continue;
+    if (!eligible.has(npc.character.id)) continue;
     // The legacy session clone may retain aliases. Own each new recipient write.
     npc.character = { ...npc.character, relationshipToPlayer: { ...npc.character.relationshipToPlayer } };
     const relationship = npc.character.relationshipToPlayer;
@@ -143,7 +145,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
           relationship.affection = clamp(relationship.affection + force.success.servantAffection);
           npc.interaction.forcedThisTerm = trialSafe(npc.interaction.forcedThisTerm + 1);
         }
-        harshResentment(next, npc.character.id);
+        harshResentment(next, state, npc.character.id);
       } else {
         relationship.resentment = clamp(relationship.resentment + interactionDelta(npc, force.failure.resentment, effects));
         relationship.trust = clamp(relationship.trust + force.failure.trust);
@@ -209,7 +211,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
         relationship.resentment = clamp(relationship.resentment + scale(rules.actions.discipline.resentment, effects));
         npc.household.obedience = clamp(npc.household.obedience + rules.actions.discipline.obedience);
         npc.life.mind = clamp(npc.life.mind + rules.actions.discipline.mind);
-        harshResentment(next, npc.character.id);
+        harshResentment(next, state, npc.character.id);
       } else npc.interaction.orderedRest = true;
       const completed = action as InteractionAction;
       npc.interaction.lastActionWeek[completed] = week;

@@ -379,3 +379,25 @@ it('preserves deterministic full weeks with generated arcs and secrets', () => {
   const first = replay(); expect(replay()).toStrictEqual(first); const report = (first.reports[0] as core.TileTrialReport).interactions!;
   expect(report.arcs).toStrictEqual([row(saved, 5, 'light'), row(saved, 5, 'dark', 1)]); expect(report.secrets).toStrictEqual(saved.npcs.map(npc => npc.character.id)); expect(bytes(saved)).toBe(before);
 });
+
+it('AstraC28: Light gates bystanders on opening affection before a forced Date', () => { // A033
+  vi.mocked(core.actionRoll).mockReturnValue(0);
+  const s = trait(fixture(2, 'slave'), 'light', 1);
+  n(s).character.relationshipToPlayer.affection = 59;
+  n(s, 1).character.relationshipToPlayer = n(s).character.relationshipToPlayer;
+  entry(s, 0, 'date', 'refused');
+  s.player.actions.pending = { seq: 0, npcId: n(s).character.id, action: 'date', part: null };
+  const increments: number[] = [];
+  for (const state of [s, imported(s)]) {
+    const before = structuredClone(state), text = bytes(state), plain = structuredClone(state);
+    plain.player.road = { light: 0, dark: 0, trait: null };
+    const light = ok(state, 'ANSWER_REFUSAL', { choice: 'force' }).next;
+    const control = ok(plain, 'ANSWER_REFUSAL', { choice: 'force' }).next;
+    expect(light.player.actions.entries).toStrictEqual([{ seq: 0, action: 'date', npcId: n(state).character.id, outcome: 'forced' }]);
+    expect(n(light).character.relationshipToPlayer.affection).toBe(64);
+    expect(n(light).character.relationshipToPlayer).toStrictEqual(n(control).character.relationshipToPlayer);
+    increments.push(n(light, 1).character.relationshipToPlayer.resentment - n(control, 1).character.relationshipToPlayer.resentment);
+    expect(state).toStrictEqual(before); expect(bytes(state)).toBe(text);
+  }
+  expect(increments).toStrictEqual([0, 0]);
+});

@@ -254,3 +254,15 @@ it('keeps complete debtor diagnostics and original stored bytes', async () => { 
   expect(call(saved, 'ANSWER_SECRET', fields(saved))).toStrictEqual({ success: false, error: { code: 'NO_MONEY', message: 'Not enough Money.' } });
   expect(bytes(saved)).toBe(before); expect(JSON.stringify(sessionToRecords('main', saved))).toBe(rows); expect(JSON.stringify(await store.read('main'))).toBe(stored);
 });
+
+it('AstraC28: secret effects preserve counters shared with the opening relationship', () => { // S026
+  const s = ready('spy');
+  n(s).life.history.counters = n(s).character.relationshipToPlayer as unknown as Record<string, number>;
+  const before = structuredClone(s), text = bytes(s), decoded = imported(s);
+  const live = ok(s, 'ANSWER_SECRET', fields(s)), reloaded = ok(decoded, 'ANSWER_SECRET', fields(decoded));
+  expect(s).toStrictEqual(before); expect(bytes(s)).toBe(text);
+  expect(n(live.next).life.history.counters.trust).toBe(50);
+  expect(n(live.next).life.history.counters).toStrictEqual({ ...before.npcs[0].life.history.counters, 'secret.accept': 1 });
+  expect(n(live.next).character.relationshipToPlayer.trust).toBe(60);
+  expect(live).toStrictEqual(reloaded); expect(bytes(live.next)).toBe(bytes(reloaded.next));
+});
