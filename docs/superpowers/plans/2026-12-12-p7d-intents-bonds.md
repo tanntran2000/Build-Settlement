@@ -438,3 +438,10 @@ Base `main` `f38a75e` (D3 #134 merged). Step 0 packet: `p7d-prD4/STEP0-HOLD.md` 
 3. **Report intents (spec §4.4).** The report shows an NPC's intent only when `intent.week === report.week + 1`; Hobby shows its stored hobby name; departed NPCs keep their names.
 4. **Copy.** The exact English maps and fallbacks in packet §§1, 5, 6 and 12, including `Acquaintance`, `Friend and rival`, `Not started` and `Secret unanswered`. No gameplay number or effect changes.
 5. **First download.** The `< 200,000 B` test stays unchanged. Measure a fresh base build through the shared runner before RED writes and again at GREEN; small eager Homes, profile and report-context code is allowed, cards, detailed bonds and report formatting stay lazy. Over budget is a HOLD with measured bytes; no threshold change and no unrelated performance work.
+
+### Correction 30 — D4 RED setup fixes (2026-12-14)
+
+RED report `p7d-prD4/delivery/RED-REPORT.md` (SHA-256 `d0825b4fe4e6d2fe8f54fd60cfc26b3d12ce53a29a37901af2c82773061a52ce`): 35 of 36 blocks in `npc-bonds-view.test.ts` failed; 32 at the predicted missing-export assertion, three in setup. Base first download measured at `f38a75e`: 197,880 B gzip (cap 200,000 B unchanged). Owner (Tân), verbatim, 2026-12-14: "Sửa setup 3 test, làm tiếp (Recommended)". Test-file-only fixes in `packages/ui/src/__tests__/npc-bonds-view.test.ts`; no product code, no assertion weakened:
+
+1. **V007 (and every other slave fixture in the file).** Turning an NPC into a slave also sets `character.legalStatus = 'enslaved'` (world invariant: slave ⇔ `enslaved`).
+2. **V016, V035.** The `npcLifeRandom` mock calls the real function during setup (real `END_WEEK`) and throws "A view must not draw random numbers." only while a view or report helper under test runs. The no-draw check stays exact.
