@@ -383,3 +383,16 @@ RED first: tests 3(a)–(d) fail at `e3766f9` for the stated reason (record each
 
 1. In `end-week-checks.test.ts` change only the assertion at `:109` to `expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);` with a one-line comment that Correction 21 clones each NPC once. `POST_TASK1_END_WEEK_CLONES` stays 15; the test stays exact, so any further copy still fails. This file is on the 25-path allowlist.
 2. Then continue the fix 2 brief from GREEN: the five targeted files, typecheck, full unit run, one commit, quiet, gates 1–7, full smoke, push. Claude re-measures the 100-NPC End Week tick at the new head; a median at or above 50 ms is a HOLD to the owner.
+
+### Correction 23 — D3 Step 0 decisions (2026-12-14)
+
+Base `main` `5e9c776` (D2 #132 merged). Step 0 packet: `p7d-prD3/STEP0-HOLD.md` (SHA-256 `3b612c27ad9894c4498fe6d9d50b11266cfb5ad21d88f684fc0bd54dbac78849`) and `STEP0-byte-inventory.json` (`1b4c3472767c4f0893847e5e151c3aac7f3af8ec534a739b0f1f5820c0438e61`). Owner (Tân), verbatim, 2026-12-14: "Duyệt cả 6 theo A (Recommended)". The six decisions, all option A as written in §0 of the packet:
+
+1. **Dark kind-action scale.** Praise has no affection effect (`npc-interaction.json`: `{ respect: 3, mind: -2 }`), so the Dark multiplier applies to Praise's Respect gain and Gift's affection gain; no new data or stat. Decision 11's "Praise and Gift affection" reads this way.
+2. **Stage-zero name.** `arcStageName` returns `Not started` at stage 0; slave stage 4 is `Devoted` (Light) or `Broken` (Dark); all other names come from data.
+3. **Hook timing.** `runInteractionWeek` uses the trait held on entry for its early hooks; Dark slave obedience runs in step (a); Light even-week neglect uses `input.week`. A trait awarded in step (e) applies from later commands and weeks, never retroactively in the same week.
+4. **Reveal skill.** The skill reveal reads stored `player.character.skills.negotiation`; equipment does not change the chance (pinned in RED with a gear contrast).
+5. **ANSWER_SECRET integration.** Scope adds `simulation/src/index.ts` (exports) and `simulation/src/character-life-observation.ts` (advertise `ANSWER_SECRET` in Planning only for an owned revealed, unanswered secret). The command costs no action point; an open refusal blocks it only when it would change that refusal's target; debtor payment respects `canSpendMoney`'s robbery reserve; messages and precedence as in packet §8.
+6. **Legacy fixtures.** Only E01/E02 in packet §13: the two P7-C fixture helpers get a fresh stage-zero arc clock and no secret; every existing assertion stays byte-identical. The 100 NPC × 60 week test keeps real generated arcs and secrets.
+
+The PR D3 allowlist is the 14 paths in packet §14 (P01–P10, T01–T02, E01–E02). No persistence, data, trial type, UI, e2e or ruleset change. Clone and stored-record pins stay as listed in packet §10.
