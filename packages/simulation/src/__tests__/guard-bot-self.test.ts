@@ -1,0 +1,511 @@
+/// <reference types="vite/client" />
+import { createHash } from 'node:crypto';
+import { afterEach, expect, it, vi } from 'vitest';
+import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState,
+  type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
+import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+import * as core from '@haven/core';
+import * as execution from '../character-life-command.js';
+import type { CharacterLifeCommandResult } from '../character-life-command.js';
+import * as observation from '../character-life-observation.js';
+import { crisisFixture, fixtureStep } from './crisis-fixture-helper.js';
+
+type S = CharacterLifeSessionState;
+type PropertyId = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
+interface GuardRun { seed: number; difficulty: DifficultyId; weeks: number }
+interface GuardFailure { property: PropertyId; step: number; message: string }
+interface GuardResult {
+  commands: unknown[]; hashes: string[];
+  coverage: Record<string, { tried: number; accepted: number }>;
+  weeksPlayed: number; fallen: boolean; failure: GuardFailure | null;
+}
+interface ReplayFile extends GuardRun {
+  version: 1; commands: unknown[]; failingStep: number; property: PropertyId;
+  message: string; saveHashBefore: string;
+}
+type Execute = (session: unknown, raw: unknown) => CharacterLifeCommandResult;
+interface RunModule {
+  startSession(run: GuardRun): S;
+  runGuard(run: GuardRun, opts?: { execute?: Execute; commands?: unknown[]; reloadAt?: number }): GuardResult;
+  compareRuns(a: GuardResult, b: GuardResult): GuardFailure | null;
+  compareReload(a: GuardResult, b: GuardResult): GuardFailure | null;
+  toReplay(run: GuardRun, result: GuardResult): ReplayFile;
+  runReplay(file: ReplayFile): GuardResult;
+}
+interface PropertiesModule {
+  saveText(session: S): string;
+  saveHash(session: S): string;
+  checkStep(before: S, beforeText: string, result: CharacterLifeCommandResult | { thrown: unknown }, observe: boolean): GuardFailure | null;
+}
+interface CommandsModule {
+  ALL_COMMAND_TYPES: readonly string[];
+  drawCommand(session: S, random: () => number): unknown;
+}
+const runModules = import.meta.glob<RunModule>('./guard-bot/run.ts', { eager: true });
+const propertyModules = import.meta.glob<PropertiesModule>('./guard-bot/properties.ts', { eager: true });
+const commandModules = import.meta.glob<CommandsModule>('./guard-bot/commands.ts', { eager: true });
+
+function deepFreeze<T>(value: T): T {
+  const freeze = Reflect.get(core, 'deepFreeze') as (<U>(input: U) => U) | undefined;
+  expect(typeof freeze, 'deepFreeze export is required').toBe('function');
+  return freeze!(value);
+}
+function createSeededRandom(seed: number): () => number {
+  const create = Reflect.get(core, 'createSeededRandom') as ((input: number) => () => number) | undefined;
+  expect(typeof create, 'createSeededRandom export is required').toBe('function');
+  return create!(seed);
+}
+
+// Every RED body reaches this explicit assertion before touching absent exports.
+function bot() {
+  const run = runModules['./guard-bot/run.ts'];
+  expect(typeof run?.runGuard, 'runGuard export is required').toBe('function');
+  expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+  for (const key of ['startSession', 'compareRuns', 'compareReload', 'toReplay', 'runReplay'] as const)
+    expect(typeof run[key], key + ' export is required').toBe('function');
+  const properties = propertyModules['./guard-bot/properties.ts'];
+  expect(properties, 'guard-bot/properties.ts module is required').toBeDefined();
+  for (const key of ['saveText', 'saveHash', 'checkStep'] as const)
+    expect(typeof properties?.[key], key + ' export is required').toBe('function');
+  const commands = commandModules['./guard-bot/commands.ts'];
+  expect(commands, 'guard-bot/commands.ts module is required').toBeDefined();
+  expect(typeof commands?.drawCommand, 'drawCommand export is required').toBe('function');
+  expect(Array.isArray(commands?.ALL_COMMAND_TYPES)).toBe(true);
+  return { run, properties, commands };
+}
+
+const RUN: GuardRun = { seed: 1, difficulty: 'normal', weeks: 4 };
+const TIMEOUT = 10_000;
+const Q3 = [
+  { type: 'SET_LEVY', expectedRevision: 0, percent: 0 },
+  { type: 'SET_LEVY', expectedRevision: 1, percent: 0 },
+  { type: 'SET_LEVY', expectedRevision: 2, percent: 0 },
+];
+const realExecute = execution.executeCharacterLifeCommand;
+const p1: GuardFailure = { property: 'P1', step: 1, message: 'Successful command returned an invalid live session.' };
+const fallenRefusal = { success: false, error: { code: 'CITY_FALLEN', message: 'The city has fallen. Start a New Game.' } };
+
+function fresh(seed = 1, difficulty: DifficultyId = 'normal'): S {
+  const result = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Guard Keeper' }, difficulty);
+  expect(result.success).toBe(true);
+  if (!result.success) throw Error(result.error.message);
+  return result.value;
+}
+function session(value: unknown): S {
+  expect(isLiveCharacterLifeSessionState(value)).toBe(true);
+  return value as S;
+}
+function success(result: CharacterLifeCommandResult) {
+  expect(result.success).toBe(true);
+  if (!result.success) throw Error(result.error.message);
+  return result;
+}
+function snapshot(value: unknown): string {
+  const text = JSON.stringify(value);
+  if (text === undefined) throw Error('A session snapshot must be JSON.');
+  return text;
+}
+function hash(value: unknown): string { return createHash('sha256').update(snapshot(value), 'utf8').digest('hex'); }
+function crisis(name: 'life-demand-card' | 'life-rebellion-last-week') {
+  const value = crisisFixture(name);
+  // Retain the existing crisis setup, with the approved named player draft.
+  value.player = fresh(20261028).player;
+  return value;
+}
+function invalidNext(input: unknown, raw: unknown): CharacterLifeCommandResult {
+  const result = success(realExecute(input, raw));
+  return { ...result, next: { ...result.next, npcs: 'x' } as unknown as S };
+}
+afterEach(() => vi.restoreAllMocks());
+
+it('S01 detects an invalid successful next session as P1 at step 1', () => {
+  const { run } = bot(), observe = vi.spyOn(observation, 'observeCharacterLife');
+  let calls = 0, input: S | undefined, before = '';
+  const execute: Execute = (value, raw) => {
+    calls++; input = session(value); before = snapshot(input);
+    expect(Object.isFrozen(input.city)).toBe(true);
+    return invalidNext(input, raw);
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toEqual(p1);
+  expect(out.commands).toEqual([Q3[0]]);
+  expect(out.fallen).toBe(false);
+  expect(calls).toBe(1);
+  expect(snapshot(input)).toBe(before);
+  expect(observe).toHaveBeenCalledTimes(0);
+}, TIMEOUT);
+
+it('S02 reports an escaping frozen-input write as P2 at step 1', () => {
+  const { run } = bot();
+  let input: S | undefined, before = '', delegated = 0;
+  const execute: Execute = (value, raw) => {
+    input = session(value); before = snapshot(input);
+    expect(Object.isFrozen(input.city)).toBe(true);
+    input.city.revision = 0;
+    delegated++;
+    return realExecute(input, raw);
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toEqual({ property: 'P2', step: 1, message: 'Command attempted to write frozen input.' });
+  expect(out.commands).toEqual([Q3[0]]);
+  expect(out.fallen).toBe(false);
+  expect(delegated).toBe(0);
+  expect(snapshot(input)).toBe(before);
+}, TIMEOUT);
+
+it.each([
+  ['code', { code: '', message: 'x' }],
+  ['message', { code: 'X', message: '' }],
+] as const)('S03 detects an empty refusal %s as P3 at step 1', (_field, error) => {
+  const { run } = bot(), observe = vi.spyOn(observation, 'observeCharacterLife');
+  const inputs: { value: S; before: string }[] = [];
+  const execute: Execute = (value, raw) => {
+    const state = session(value);
+    inputs.push({ value: state, before: snapshot(state) });
+    success(realExecute(state, raw));
+    return { success: false, error: { ...error } };
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toEqual({ property: 'P3', step: 1, message: 'Refusal must contain a non-empty code and message.' });
+  expect(out.commands).toEqual([Q3[0]]);
+  expect(out.fallen).toBe(false);
+  for (const input of inputs) expect(snapshot(input.value)).toBe(input.before);
+  expect(observe).toHaveBeenCalledTimes(0);
+}, TIMEOUT);
+
+it('S04 reports an executor Error as P6 at step 1', () => {
+  const { run } = bot(), observe = vi.spyOn(observation, 'observeCharacterLife');
+  let input: S | undefined, before = '';
+  const execute: Execute = (value, raw) => {
+    input = session(value); before = snapshot(input);
+    success(realExecute(input, raw));
+    throw Error('boom');
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toEqual({ property: 'P6', step: 1, message: 'Command threw: Error: boom' });
+  expect(out.commands).toEqual([Q3[0]]);
+  expect(out.fallen).toBe(false);
+  expect(snapshot(input)).toBe(before);
+  expect(observe).toHaveBeenCalledTimes(0);
+}, TIMEOUT);
+
+it('S04 reports an observation Error as P6 at step 1', () => {
+  const { run } = bot();
+  let next: S | undefined, input: S | undefined, before = '';
+  const observe = vi.spyOn(observation, 'observeCharacterLife').mockImplementation(() => { throw Error('observe boom'); });
+  const execute: Execute = (value, raw) => {
+    input = session(value); before = snapshot(input);
+    const result = success(realExecute(input, raw));
+    next = result.next;
+    return result;
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toEqual({ property: 'P6', step: 1, message: 'Observation threw: Error: observe boom' });
+  expect(out.commands).toEqual([Q3[0]]);
+  expect(out.fallen).toBe(false);
+  expect(snapshot(input)).toBe(before);
+  expect(observe).toHaveBeenCalledExactlyOnceWith(next, null);
+}, TIMEOUT);
+
+it('S05 catches a process-local counter changing step 3 as P4', () => {
+  const { run } = bot();
+  let calls = 0;
+  const execute: Execute = (value, raw) => {
+    const result = success(realExecute(value, raw));
+    calls++;
+    if (calls === 6) result.next.player.purse.moneyMilli += 1;
+    return result;
+  };
+  const a = run.runGuard(RUN, { commands: Q3, execute });
+  const b = run.runGuard(RUN, { commands: Q3, execute });
+  expect(a.failure).toBeNull(); expect(b.failure).toBeNull();
+  expect(a.commands).toEqual(Q3); expect(b.commands).toEqual(Q3);
+  expect(a.hashes).toHaveLength(3); expect(b.hashes).toHaveLength(3);
+  expect(a.hashes.slice(0, 2)).toEqual(b.hashes.slice(0, 2));
+  expect(a.hashes[2]).not.toBe(b.hashes[2]);
+  expect(run.compareRuns(a, b)).toEqual({ property: 'P4', step: 3, message: 'Runs differ at step 3.' });
+  expect(run.compareRuns(a, a)).toBeNull();
+  expect(calls).toBe(6);
+}, TIMEOUT);
+
+it('S06 catches alias-dependent continuation after reload at step 2 as P5', () => {
+  const { run } = bot();
+  function mutant() {
+    const seen: S[] = [];
+    const execute: Execute = (value, raw) => {
+      const input = session(value), result = success(realExecute(input, raw));
+      seen.push(structuredClone(input));
+      if (seen.length === 1) {
+        expect(result.next.outside.tiles[10].knownBy).toEqual([]);
+        expect(result.next.outside.tiles[11].knownBy).toEqual([]);
+        result.next.outside.tiles[11].knownBy = result.next.outside.tiles[10].knownBy;
+        expect(result.next.outside.tiles[11].knownBy).toBe(result.next.outside.tiles[10].knownBy);
+      }
+      if (seen.length === 3 && input.outside.tiles[10].knownBy !== input.outside.tiles[11].knownBy)
+        result.next.player.purse.moneyMilli += 1;
+      return result;
+    };
+    return { execute, seen };
+  }
+  const plain = mutant(), loaded = mutant();
+  const a = run.runGuard(RUN, { commands: Q3, execute: plain.execute });
+  const b = run.runGuard(RUN, { commands: Q3, execute: loaded.execute, reloadAt: 2 });
+  expect(a.failure).toBeNull(); expect(b.failure).toBeNull();
+  expect(a.commands).toEqual(Q3); expect(b.commands).toEqual(Q3);
+  expect(a.hashes).toHaveLength(3); expect(b.hashes).toHaveLength(3);
+  expect(a.hashes.slice(0, 2)).toEqual(b.hashes.slice(0, 2));
+  expect(a.hashes[2]).not.toBe(b.hashes[2]);
+  expect(snapshot(plain.seen[2])).toBe(snapshot(loaded.seen[2]));
+  expect(plain.seen).toHaveLength(3); expect(loaded.seen).toHaveLength(3);
+  expect(plain.seen[2].outside.tiles[10].knownBy).toBe(plain.seen[2].outside.tiles[11].knownBy);
+  expect(loaded.seen[2].outside.tiles[10].knownBy).not.toBe(loaded.seen[2].outside.tiles[11].knownBy);
+  expect(run.compareReload(a, b)).toEqual({ property: 'P5', step: 3, message: 'Reload changed continuation at step 3.' });
+  expect(run.compareReload(a, a)).toBeNull();
+}, TIMEOUT);
+
+it('S07 draws at least one non-NEXT_WEEK command in 256 Report draws', () => {
+  const { properties, commands } = bot(), initial = fresh();
+  const report = deepFreeze(success(realExecute(initial, { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 })).next);
+  expect(report.city.phase).toBe('report');
+  const before = snapshot(report), random = createSeededRandom(1);
+  const draws = Array.from({ length: 256 }, () => commands.drawCommand(report, random));
+  expect(draws).toHaveLength(256);
+  const other = draws.filter(value => value !== null && typeof value === 'object' && !Array.isArray(value) &&
+    Object.hasOwn(value, 'type') && (value as { type: unknown }).type !== 'NEXT_WEEK');
+  expect(other.length).toBeGreaterThan(0);
+  for (const value of draws) expect(value).toEqual(JSON.parse(snapshot(value)));
+  expect(snapshot(report)).toBe(before);
+  expect(properties.saveHash(report)).toBe(hash(report));
+}, TIMEOUT);
+
+it('S07 checks each executed step through four weeks including Report refusals', () => {
+  const { run, properties } = bot();
+  const tape = [
+    { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 },
+    { type: 'SET_LEVY', expectedRevision: 1, percent: 0 },
+    { type: 'NEXT_WEEK', expectedRevision: 1 },
+    { type: 'END_WEEK', expectedRevision: 2, expectedWeek: 2 },
+    { type: 'SET_LEVY', expectedRevision: 3, percent: 0 },
+    { type: 'NEXT_WEEK', expectedRevision: 3 },
+    { type: 'END_WEEK', expectedRevision: 4, expectedWeek: 3 },
+    { type: 'SET_LEVY', expectedRevision: 5, percent: 0 },
+    { type: 'NEXT_WEEK', expectedRevision: 5 },
+    { type: 'END_WEEK', expectedRevision: 6, expectedWeek: 4 },
+  ];
+  const checks = vi.spyOn(properties, 'checkStep'), observe = vi.spyOn(observation, 'observeCharacterLife');
+  const refusals: CharacterLifeCommandResult[] = [];
+  const execute: Execute = (value, raw) => {
+    const result = realExecute(value, raw);
+    if (Object.isFrozen(value) && !result.success) refusals.push(result);
+    return result;
+  };
+  const out = run.runGuard(RUN, { commands: tape, execute });
+  expect(out.failure).toBeNull(); expect(out.fallen).toBe(false);
+  expect(out.commands).toEqual(tape); expect(out.weeksPlayed).toBe(4);
+  expect(out.hashes).toHaveLength(10);
+  expect(checks).toHaveBeenCalledTimes(10);
+  expect(checks.mock.results.map(result => result.type)).toEqual(Array<string>(10).fill('return'));
+  expect(checks.mock.results.map(result => result.value)).toEqual(Array<null>(10).fill(null));
+  const refusal = { success: false, error: { code: 'FORBIDDEN', message: 'Plan next week before changing the purse.' } };
+  expect(refusals).toEqual([refusal, refusal, refusal]);
+  expect(out.hashes[1]).toBe(out.hashes[0]);
+  expect(out.hashes[4]).toBe(out.hashes[3]);
+  expect(out.hashes[7]).toBe(out.hashes[6]);
+  expect(observe).toHaveBeenCalledTimes(7);
+}, TIMEOUT);
+
+it('S08 probes CITY_FALLEN once and stops without changing the fallen state', () => {
+  const { run, properties } = bot();
+  const fallen = deepFreeze(fixtureStep(crisis('life-rebellion-last-week'), 'END_WEEK'));
+  expect(fallen.city.society!.crisis.stage).toBe('fallen');
+  expect(fallen.city.society!.crisis.fallCause).toBe('rebellion');
+  expect(fallen.city.society!.pendingCard).toBeNull();
+  expect(fallen.city.phase).toBe('report');
+  expect(isLiveCharacterLifeSessionState(fallen)).toBe(true);
+  const before = snapshot(fallen), beforeHash = hash(fallen);
+  expect(realExecute(fallen, { type: 'NEXT_WEEK', expectedRevision: fallen.city.revision })).toEqual(fallenRefusal);
+  expect(snapshot(fallen)).toBe(before);
+  expect(properties.saveHash(fallen)).toBe(beforeHash);
+  const checks = vi.spyOn(properties, 'checkStep');
+  const played: { raw: unknown; result: CharacterLifeCommandResult }[] = [];
+  const execute: Execute = (value, raw) => {
+    const input = session(value);
+    // Unfrozen refusal probes are diagnostics, not additional played commands.
+    if (!Object.isFrozen(input)) return realExecute(input, raw);
+    const result = played.length === 0 ? { ...success(realExecute(input, raw)), next: fallen } : realExecute(input, raw);
+    played.push({ raw: structuredClone(raw), result });
+    return result;
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toBeNull(); expect(out.fallen).toBe(true);
+  expect(out.commands).toEqual(Q3.slice(0, 2));
+  expect(played).toHaveLength(2);
+  expect(played.map(step => step.raw)).toEqual(out.commands);
+  expect(played[1].result).toEqual(fallenRefusal);
+  expect(checks).toHaveBeenCalledTimes(2);
+  expect(checks.mock.results.map(result => result.value)).toEqual([null, null]);
+  expect(out.hashes).toEqual([beforeHash, beforeHash]);
+  expect(snapshot(fallen)).toBe(before);
+}, TIMEOUT);
+
+it('S09 preserves an open crisis card across a real Planning reload', () => {
+  const { run, properties } = bot();
+  const info: GuardRun = { seed: 20261028, difficulty: 'normal', weeks: 1 };
+  const tape = [
+    { type: 'SET_LEVY', expectedRevision: 0, percent: 0 },
+    { type: 'CHOOSE_CARD_OPTION', expectedRevision: 0, cardId: 'crisis-demand-w1', option: 'refuse' },
+    { type: 'END_WEEK', expectedRevision: 1, expectedWeek: 1 },
+  ];
+  function executor() {
+    const inputs: S[] = [];
+    const execute: Execute = (value, raw) => {
+      const input = session(value), result = success(realExecute(input, raw));
+      inputs.push(structuredClone(input));
+      return inputs.length === 1 ? { ...result, next: crisis('life-demand-card') } : result;
+    };
+    return { inputs, execute };
+  }
+  const plain = executor(), loaded = executor();
+  const a = run.runGuard(info, { commands: tape, execute: plain.execute });
+  const b = run.runGuard(info, { commands: tape, execute: loaded.execute, reloadAt: 1 });
+  const card = { id: 'crisis-demand-w1', source: 'crisis', kind: 'demand', week: 1 };
+  expect(plain.inputs[1].city.society!.pendingCard).toEqual(card);
+  expect(loaded.inputs[1].city.society!.pendingCard).toEqual(card);
+  expect(loaded.inputs[1].city.phase).toBe('planning');
+  expect(snapshot(plain.inputs[1])).toBe(snapshot(loaded.inputs[1]));
+  const text = properties.saveText(loaded.inputs[1]);
+  expect(serializeCharacterLifeSave(loaded.inputs[1])).toEqual({ success: true, text });
+  expect(deserializeCharacterLifeSave(text)).toEqual({ success: true, state: loaded.inputs[1] });
+  expect(a.failure).toBeNull(); expect(b.failure).toBeNull();
+  expect(a.commands).toEqual(tape); expect(b.commands).toEqual(tape);
+  expect(a.weeksPlayed).toBe(1); expect(b.weeksPlayed).toBe(1);
+  expect(a.hashes[a.hashes.length - 1]).toBe(b.hashes[b.hashes.length - 1]);
+  expect(run.compareReload(a, b)).toBeNull();
+}, TIMEOUT);
+
+it('S10 replays recorded commands without consulting the current generator', () => {
+  const { run, commands } = bot();
+  const baseline = run.runGuard(RUN, { commands: Q3 });
+  expect(baseline.failure).toBeNull();
+  expect(() => run.toReplay(RUN, baseline)).toThrow(Error);
+  const draw = vi.spyOn(commands, 'drawCommand').mockImplementation(() => { throw Error('Generator must not be used by replay'); });
+  const tape = structuredClone(baseline.commands), beforeTape = snapshot(tape);
+  const repeated = run.runGuard(RUN, { commands: tape });
+  expect(repeated.failure).toBeNull();
+  expect(repeated.commands).toEqual(Q3);
+  expect(repeated.hashes).toEqual(baseline.hashes);
+  expect(snapshot(tape)).toBe(beforeTape);
+  const failed = run.runGuard(RUN, { commands: Q3, execute: invalidNext });
+  expect(failed.failure).toEqual(p1);
+  const file = run.toReplay(RUN, failed), beforeFile = snapshot(file);
+  expect(file).toEqual({ version: 1, seed: 1, difficulty: 'normal', weeks: 4,
+    commands: [Q3[0]], failingStep: 1, property: 'P1', message: p1.message, saveHashBefore: hash(fresh()) });
+  // Reintroduce the S01 fault at the real entry; a replay stores commands, not an executor.
+  vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementation(invalidNext);
+  const replayed = run.runReplay(file);
+  expect(replayed.failure).toEqual(p1);
+  expect(replayed.commands).toEqual(file.commands);
+  expect(replayed.hashes).toEqual(failed.hashes);
+  expect(snapshot(file)).toBe(beforeFile);
+  expect(draw).toHaveBeenCalledTimes(0);
+}, TIMEOUT);
+
+it('S11 refuses odd JSON commands without throwing or changing state', () => {
+  const { run, properties } = bot();
+  const polluted = JSON.parse('{"type":"SET_LEVY","expectedRevision":0,"percent":0,"__proto__":{"polluted":true}}') as object;
+  const tape: unknown[] = [polluted, [], null, { type: 'SET_LEVY', expectedRevision: 0, percent: '0' }];
+  expect(Object.getPrototypeOf(polluted)).toBe(Object.prototype);
+  expect(Object.hasOwn(polluted, '__proto__')).toBe(true);
+  expect(Object.getOwnPropertyDescriptor(Object.prototype, 'polluted')).toBeUndefined();
+  const invalid = { success: false, error: { code: 'INVALID_COMMAND', message: 'Command must contain plain data fields.' } };
+  const amount = { success: false, error: { code: 'INVALID_AMOUNT', message: 'Enter a whole levy percent from 0 to 20.' } };
+  const expected = [invalid, invalid, invalid, amount];
+  for (const [index, raw] of tape.entries()) {
+    const state = deepFreeze(fresh()), before = snapshot(state);
+    const result = realExecute(state, raw);
+    expect(result).toEqual(expected[index]);
+    expect(snapshot(state)).toBe(before);
+    expect(properties.checkStep(state, before, result, true)).toBeNull();
+  }
+  const out = run.runGuard(RUN, { commands: tape });
+  expect(out.failure).toBeNull(); expect(out.fallen).toBe(false);
+  expect(out.commands).toEqual(tape);
+  expect(out.hashes).toEqual(Array<string>(4).fill(hash(fresh())));
+  expect(out.coverage.SET_LEVY).toEqual({ tried: 2, accepted: 0 });
+  expect(out.coverage.MALFORMED).toEqual({ tried: 2, accepted: 0 });
+  expect(out.weeksPlayed).toBe(0);
+  expect(Object.getOwnPropertyDescriptor(Object.prototype, 'polluted')).toBeUndefined();
+}, TIMEOUT);
+
+it('S12 reports a refusal that changed its unfrozen input as P2', () => {
+  const { run } = bot(), inputs: S[] = [];
+  const execute: Execute = (value, raw) => {
+    const input = session(value);
+    expect(raw).toEqual(Q3[0]);
+    inputs.push(input);
+    // The same attempted write must recur when this refusal is probed on a new unfrozen copy.
+    try { input.player.purse.moneyMilli += 1; } catch { /* model a product handler swallowing a frozen write */ }
+    return { success: false, error: { code: 'EXECUTION_ERROR', message: 'x' } };
+  };
+  const out = run.runGuard(RUN, { commands: Q3, execute });
+  expect(out.failure).toEqual({ property: 'P2', step: 1, message: 'refusal changed its unfrozen input' });
+  expect(out.commands).toEqual([Q3[0]]);
+  expect(out.fallen).toBe(false);
+  expect(inputs).toHaveLength(2);
+  expect(inputs.map(input => Object.isFrozen(input))).toEqual([true, false]);
+  expect(inputs.map(input => input.player.purse.moneyMilli)).toEqual([0, 1]);
+  expect(snapshot(inputs[0])).toBe(snapshot(fresh()));
+}, TIMEOUT);
+
+it('S12 control treats the real executor stale-revision refusal as an ordinary refusal', () => {
+  const { run } = bot(), state = deepFreeze(fresh()), before = snapshot(state);
+  const stale = { type: 'SET_LEVY', expectedRevision: -1, percent: 0 };
+  expect(realExecute(state, stale)).toEqual({ success: false, error: { code: 'STALE_COMMAND', message: 'The purse changed. Try again.' } });
+  expect(snapshot(state)).toBe(before);
+  const out = run.runGuard(RUN, { commands: [stale] });
+  expect(out.failure).toBeNull(); expect(out.fallen).toBe(false);
+  expect(out.commands).toEqual([stale]);
+  expect(out.hashes).toEqual([hash(state)]);
+  expect(out.coverage.SET_LEVY).toEqual({ tried: 1, accepted: 0 });
+  expect(out.weeksPlayed).toBe(0);
+}, TIMEOUT);
+
+it('real executor seed 1 normal survives four weeks and replays exactly', () => {
+  const { run, properties, commands } = bot(), initial = fresh();
+  expect(run.startSession(RUN)).toEqual(initial);
+  expect(initial.player.character.name).toBe('Guard Keeper');
+  expect(properties.saveHash(initial)).toBe(hash(initial));
+  const text = properties.saveText(initial);
+  expect(serializeCharacterLifeSave(initial)).toEqual({ success: true, text });
+  expect(deserializeCharacterLifeSave(text)).toEqual({ success: true, state: initial });
+  const out = run.runGuard(RUN);
+  expect(out.failure).toBeNull(); expect(out.fallen).toBe(false);
+  expect(out.weeksPlayed).toBe(4);
+  expect(out.commands.length).toBeGreaterThan(0);
+  for (const command of out.commands) expect(command).toEqual(JSON.parse(snapshot(command)));
+  expect(out.hashes).toHaveLength(out.commands.length);
+  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET',
+    'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
+    'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+    'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
+    'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
+    'USE_CONSUMABLE', 'BUY_POTION', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+    'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC',
+    'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
+    'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
+  expect(commands.ALL_COMMAND_TYPES).toEqual(all);
+  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(48);
+  expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
+  for (const count of Object.values(out.coverage)) {
+    expect(Number.isSafeInteger(count.tried)).toBe(true);
+    expect(Number.isSafeInteger(count.accepted)).toBe(true);
+    expect(count.tried).toBeGreaterThanOrEqual(0);
+    expect(count.accepted).toBeGreaterThanOrEqual(0);
+    expect(count.accepted).toBeLessThanOrEqual(count.tried);
+  }
+  const replayed = run.runGuard(RUN, { commands: out.commands });
+  expect(replayed.failure).toBeNull();
+  expect(replayed.commands).toEqual(out.commands);
+  expect(replayed.hashes).toEqual(out.hashes);
+  expect(replayed.weeksPlayed).toBe(4);
+}, TIMEOUT);
