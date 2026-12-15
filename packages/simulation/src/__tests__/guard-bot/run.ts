@@ -110,6 +110,7 @@ export function runGuard(run: GuardRun,
     result.commands.push(structuredClone(raw));
     const step = result.commands.length, type = typeOf(raw);
     result.coverage[type].tried++;
+    const forcedAttempt = matchesForced(result.commands[step - 1], forced);
     let outcome: game.CharacterLifeCommandResult | { thrown: unknown };
     try { outcome = execute(before, raw); } catch (error) { outcome = { thrown: error }; }
     let failure = properties.checkStep(before, beforeText, outcome, true);
@@ -133,7 +134,7 @@ export function runGuard(run: GuardRun,
     const progressed = !failure && !('thrown' in outcome) && outcome.success && advanced(before, outcome.next, type);
     // A phase change without a week change must not erase a stalled END_WEEK.
     if (progressed) stalledAttempts.delete(type);
-    else if (matchesForced(raw, forced)) {
+    else if (forcedAttempt) {
       const attempts = (stalledAttempts.get(type) ?? 0) + 1;
       stalledAttempts.set(type, attempts);
       if (!failure && attempts >= 3) failure = { property: 'P6', step,

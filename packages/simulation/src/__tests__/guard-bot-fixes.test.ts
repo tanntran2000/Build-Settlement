@@ -353,3 +353,35 @@ it('R1 a generated P4 fixture retains both traces and rechecks a draw-only diver
   expect(runReplay(file).failure).toBeNull();
   expect(JSON.stringify(file)).toBe(before);
 }, TIMEOUT);
+
+it('R2b a dispatcher command mutation cannot erase a genuinely forced attempt', () => {
+  const planning = Array.from({ length: 12 }, (_, expectedRevision) => ({ type: 'SET_LEVY', expectedRevision, percent: 0 }));
+  const end = { type: 'END_WEEK', expectedRevision: 12, expectedWeek: 1 };
+  const tape = [...planning, ...Array.from({ length: 3 }, () => ({ ...end }))];
+  const beforeTape = JSON.stringify(tape);
+  const execute: Execute = (input, raw) => {
+    const command = raw as { type: string; expectedRevision: number };
+    if (command.type === 'END_WEEK') command.expectedRevision -= 1;
+    return realExecute(input, raw);
+  };
+  const out = returned(() => runGuard(RUN, { commands: tape, execute }));
+  const failure = { property: 'P6', step: 15,
+    message: 'Forced END_WEEK did not advance after 3 attempts.' } as const;
+  // RED: matching the mutated revision 11 excludes all three correct-at-entry attempts.
+  expect(out.failure).toEqual(failure);
+  expect(out.weeksPlayed).toBe(0);
+  expect(out.coverage.END_WEEK).toEqual({ tried: 3, accepted: 0 });
+  expect(out.commands).toEqual(tape);
+  expect(JSON.stringify(tape)).toBe(beforeTape);
+  const file = portable(toReplay(RUN, out)), beforeFile = JSON.stringify(file);
+  vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementation(execute);
+  const replayed = returned(() => runReplay(file));
+  expect(replayed.failure).toEqual(failure);
+  expect(replayed.commands).toEqual(tape);
+  expect(JSON.stringify(file)).toBe(beforeFile);
+  vi.restoreAllMocks();
+  const control = runReplay(file);
+  expect(control.failure).toBeNull();
+  expect(control.weeksPlayed).toBe(1);
+  expect(JSON.stringify(file)).toBe(beforeFile);
+}, TIMEOUT);
