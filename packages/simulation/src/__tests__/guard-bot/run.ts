@@ -1,5 +1,5 @@
 import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, createSeededRandom, deepFreeze,
-  crisisOptions, societyPopulation, type CharacterLifeSessionState } from '@haven/core';
+  crisisOptions, societyPopulation, RECIPES, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave } from '@haven/persistence';
 import * as game from '../../character-life-command.js';
 import * as commands from './commands.js';
@@ -45,9 +45,24 @@ function refusalProbe(before: CharacterLifeSessionState, raw: unknown, execute: 
   return thrown ? { property: 'P6', step: 0, message: 'Command threw: ' + String(thrown.value) } : null;
 }
 
+function workshopReason(state: CharacterLifeSessionState, raw: unknown): string {
+  if (raw === null || typeof raw !== 'object') return 'invalid-command';
+  const id: unknown = Object.getOwnPropertyDescriptor(raw, 'tileId')?.value;
+  const recipeId: unknown = Object.getOwnPropertyDescriptor(raw, 'recipeId')?.value;
+  if (typeof id !== 'string') return 'invalid-tile-id';
+  const tile = state.city.tiles.find(row => row.id === id);
+  if (!tile) return 'unknown-tile';
+  const b = tile.building;
+  if (!b) return 'no-building';
+  if (!b.enabled) return 'disabled:' + b.typeId;
+  const recipe = typeof recipeId === 'string' && Object.hasOwn(RECIPES, recipeId) ? RECIPES[recipeId] : undefined;
+  if (!recipe) return 'unknown-recipe';
+  return (recipe.workshops as readonly string[]).includes(b.typeId) ? 'enabled-compatible' : 'wrong-kind:' + b.typeId;
+}
+
 export function runGuard(run: GuardRun,
   opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number;
-    onRefusal?: (type: string, code: string, message: string, step: number) => void } = {}): GuardResult {
+    onRefusal?: (type: string, code: string, message: string, step: number, detail?: string) => void } = {}): GuardResult {
   let state = startSession(run), actions = 0, reportDrawn = false, mustProbeFall = false;
   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
@@ -76,7 +91,9 @@ export function runGuard(run: GuardRun,
     let failure = properties.checkStep(before, beforeText, outcome, true);
     if (!('thrown' in outcome) && !outcome.success) {
       // Diagnostics count the played command once, never its unfrozen mutation probe.
-      opts.onRefusal?.(type, outcome.error.code, outcome.error.message, step);
+      const detail = opts.onRefusal && type === 'PLACE_CRAFT_ORDER' && outcome.error.code === 'NO_WORKSHOP'
+        ? workshopReason(before, raw) : undefined;
+      opts.onRefusal?.(type, outcome.error.code, outcome.error.message, step, detail);
       const probe = refusalProbe(before, raw, execute);
       if (probe && (probe.property === 'P2' || !failure)) failure = probe;
     }

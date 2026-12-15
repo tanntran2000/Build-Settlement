@@ -22,7 +22,8 @@ const testTimes: { name: string; milliseconds: number }[] = [];
 const coverage: Coverage = Object.fromEntries([...ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }]));
 const reachTypes = ['ENACT_LAW', 'REPEAL_LAW', 'EXTEND_WALL', 'CLEAR', 'BUILD_DEEP_SHAFT',
   'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER', 'MOVE_TO_ROOM', 'SET_ROLE'];
-const refusals: Record<string, Record<string, { count: number; first: GuardRun & { step: number; message: string } }>> =
+type RefusalCount = { count: number; first: GuardRun & { step: number; message: string }; details?: Record<string, number> };
+const refusals: Record<string, Record<string, RefusalCount>> =
   Object.fromEntries(reachTypes.map(type => [type, {}]));
 const committed = import.meta.glob<ReplayFile>('./fixtures/guard-bot/*.json', { eager: true, import: 'default' });
 // Four times each test's maximum in fixed-8/9/10, rounded up to ten seconds.
@@ -60,12 +61,16 @@ function record(run: GuardRun, result: GuardResult, role: string, milliseconds: 
 }
 function measuredRun(run: GuardRun, role: string, options: Parameters<typeof runGuard>[1] = {}) {
   const start = performance.now();
-  const result = runGuard(run, { ...options, onRefusal(type, code, message, step) {
+  const result = runGuard(run, { ...options, onRefusal(type, code, message, step, detail) {
     if (Object.hasOwn(refusals, type)) {
-      const row = refusals[type][code] ??= { count: 0, first: { ...run, step, message } };
+      const row: RefusalCount = refusals[type][code] ??= { count: 0, first: { ...run, step, message } };
       row.count++;
+      if (detail) {
+        const details = row.details ??= {};
+        details[detail] = (details[detail] ?? 0) + 1;
+      }
     }
-    options?.onRefusal?.(type, code, message, step);
+    options?.onRefusal?.(type, code, message, step, detail);
   } });
   const row = record(run, result, role, performance.now() - start, options.reloadAt);
   return { result, row };

@@ -80,6 +80,7 @@ function wallPlan(c: Context) {
 function goals(c: Context): string[] {
   const wall = wallPlan(c);
   return [...new Set([
+    ...workshopFocus(c),
     ...(c.society.wallRing < 4 ? [wall.prerequisite] : []),
     ...(c.stock.wood < wall.cost.wood + OUTSIDE_TRIAL.deepShaft.woodMilli ? ['logging'] : []),
     ...(c.stock.iron < wall.cost.iron ? ['mine'] : []),
@@ -131,11 +132,13 @@ function preferredWorkers(c: Context) {
   }
   return null;
 }
-function shaftChoices(c: Context) {
-  if (!c.society.research.completed.includes('deep-mining')) return [];
+function canPayShaft(c: Context): boolean {
   const cost = OUTSIDE_TRIAL.deepShaft, percent = discount(c);
-  if (c.stock.gold < discounted(cost.goldMilli, percent) || c.stock.wood < discounted(cost.woodMilli, percent) ||
-      c.society.stocksMilli.stone < discounted(cost.stoneMilli, percent)) return [];
+  return c.stock.gold >= discounted(cost.goldMilli, percent) && c.stock.wood >= discounted(cost.woodMilli, percent) &&
+    c.society.stocksMilli.stone >= discounted(cost.stoneMilli, percent);
+}
+function shaftChoices(c: Context) {
+  if (!c.society.research.completed.includes('deep-mining') || !canPayShaft(c)) return [];
   return c.buildings.filter(tile => {
     const plot = outsidePlot(tile.id), land = c.society.outside[tile.id];
     return plot && ['ore', 'rock'].includes(plot.terrain) && ['mine', 'quarry'].includes(tile.building!.typeId) &&
@@ -159,22 +162,40 @@ function lawChoices(c: Context) {
   return choices;
 }
 
+function heldRecipeChoices(c: Context) {
+  const held = [...c.items.inventory, ...c.items.consumables];
+  return Object.entries(RECIPES).flatMap(([recipeId, recipe]) => {
+    if (!recipe.inputs.every(input => ITEM_CATALOG[input.defId].category === 'material'
+      ? (c.items.materials[input.defId] ?? 0) >= input.count
+      : input.count === 1 && held.some(item => item.defId === input.defId))) return [];
+    const input = recipe.inputs.find(row => ITEM_CATALOG[row.defId].category !== 'material');
+    const item = input && held.find(row => row.defId === input.defId);
+    return [{ recipeId, ...(item ? { itemId: item.id } : {}) }];
+  });
+}
+function workshopFocus(c: Context): string[] {
+  const held = heldRecipeChoices(c);
+  const types = [...new Set(held.length ? held.flatMap(row => RECIPES[row.recipeId].workshops)
+    : ['smithy', 'drug-store', 'hospital'])];
+  const enabled = c.buildings.filter(tile => tile.building!.enabled && types.includes(tile.building!.typeId));
+  if (enabled.length) {
+    if (enabled.some(tile => tile.building!.workers === buildingWorkerCap(tile.building!.typeId, tile.building!.level))) return [];
+    return [enabled[0].building!.typeId];
+  }
+  const disabled = c.buildings.find(tile => types.includes(tile.building!.typeId));
+  return disabled ? [disabled.building!.typeId] : types;
+}
 function craftChoices(s: S, c: Context) {
   const choices: { tileId: string; recipeId: string; itemId?: number }[] = [];
+  const held = heldRecipeChoices(c);
   for (const tile of c.buildings) {
     const b = tile.building!;
     if (!b.enabled || !['smithy', 'hospital', 'drug-store'].includes(b.typeId) ||
         (c.items.workshops?.[tile.id]?.orders.length ?? 0) >= CRAFT_TRIAL.queueCap) continue;
-    for (const [recipeId, recipe] of Object.entries(RECIPES)) {
+    for (const candidate of held) {
+      const { recipeId } = candidate, recipe = RECIPES[recipeId];
       if (!recipe.workshops.includes(b.typeId as 'smithy' | 'hospital' | 'drug-store') || !canSpendMoney(s.player.purse, recipe.feeMilli)) continue;
-      const held = [...c.items.inventory, ...c.items.consumables];
-      const available = recipe.inputs.every(input => ITEM_CATALOG[input.defId].category === 'material'
-        ? (c.items.materials[input.defId] ?? 0) >= input.count
-        : input.count === 1 && held.some(item => item.defId === input.defId));
-      if (!available) continue;
-      const input = recipe.inputs.find(row => ITEM_CATALOG[row.defId].category !== 'material');
-      const item = input && held.find(row => row.defId === input.defId);
-      choices.push({ tileId: tile.id, recipeId, ...(item ? { itemId: item.id } : {}) });
+      choices.push({ tileId: tile.id, ...candidate });
     }
   }
   return choices;
@@ -197,13 +218,13 @@ function remainingFields(s: S, c: Context, type: CommandType, random: Random, np
     case 'PLACE_CRAFT_ORDER': {
       const legal = craftChoices(s, c);
       if (legal.length) return pick(legal, random, legal[0]);
-      const recipes = Object.keys(RECIPES).filter(id => c.buildings.some(t =>
-        RECIPES[id].workshops.includes(t.building!.typeId as 'smithy' | 'hospital' | 'drug-store')));
-      const recipeId = pick(recipes, random, Object.keys(RECIPES)[0]);
-      const recipe = RECIPES[recipeId];
-      const tile = pick(c.buildings.filter(t => recipe.workshops.includes(t.building!.typeId as 'smithy' | 'hospital' | 'drug-store')), random, c.city.tiles[0]);
-      const input = recipe.inputs.find(row => ITEM_CATALOG[row.defId].category !== 'material');
-      return { tileId: tile.id, recipeId, ...(input ? { itemId: c.items.inventory.find(item => item.defId === input.defId)?.id ?? 0 } : {}) };
+      const held = heldRecipeChoices(c), candidate = pick(held, random, held[0]);
+      if (!candidate) return { tileId: 'missing-workshop', recipeId: 'missing-recipe' };
+      const recipe = RECIPES[candidate.recipeId];
+      const compatible = c.buildings.filter(tile => recipe.workshops.includes(tile.building!.typeId as 'smithy' | 'hospital' | 'drug-store'));
+      const enabled = compatible.filter(tile => tile.building!.enabled);
+      const tile = pick(enabled.length ? enabled : compatible, random, compatible[0]);
+      return { tileId: tile?.id ?? 'missing-workshop', ...candidate };
     }
     case 'CANCEL_CRAFT_ORDER': {
       const entry = pick(c.workshops, random, c.workshops[0]);
@@ -353,7 +374,7 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
     }
     case 'SET_RESEARCH': {
       const topic = 'deep-mining';
-      if (!c.society.research.completed.includes(topic) && (c.society.research.paid.includes(topic) || c.stock.gold >= OUTSIDE_TRIAL.research[topic].goldMilli)) return { topic };
+      if (!c.society.research.completed.includes(topic)) return { topic };
       return { topic: random() < 0.25 ? null : pick(RESEARCH_TOPICS.filter(id => !c.society.research.completed.includes(id)), random, RESEARCH_TOPICS[0]) };
     }
     case 'BUILD_DEEP_SHAFT': {
