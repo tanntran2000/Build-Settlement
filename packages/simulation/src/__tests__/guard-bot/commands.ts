@@ -1,7 +1,9 @@
 import {
   TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
-  crisisOptions, societyPopulation, type CharacterLifeSessionState,
+  crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
+  previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL,
+  type CharacterLifeSessionState, type MansionRole,
 } from '@haven/core';
 import type { CharacterLifeActionType } from '../../character-life-command.js';
 
@@ -42,10 +44,159 @@ function context(s: S) {
   return { city, society, items, stock, available, buildings, homes, rooms, slots, worn, workshops };
 }
 type Context = ReturnType<typeof context>;
+type Tile = S['city']['tiles'][number];
+
+// Match tile-trial-apply's read-only cost and class-workforce checks; never simulate a state.
+function discount(c: Context): number {
+  return c.buildings.reduce((best, tile) => {
+    const b = tile.building!;
+    return b.typeId === 'builders-yard' && b.enabled && b.workers === buildingWorkerCap(b.typeId, b.level)
+      ? Math.max(best, b.level * 10) : best;
+  }, 0);
+}
+const discounted = (cost: number, percent: number) => Number(BigInt(cost) * BigInt(100 - percent) / 100n);
+function workerRoom(c: Context, tile?: Tile): number {
+  const group = tile?.building ? societyStaff(tile.building.typeId) : 'basic';
+  if (!group) return 0;
+  const classes = c.society.classes;
+  const limit = group === 'basic' ? Math.floor(classes.free / 10) + Math.floor(Object.values(classes.bound).reduce((a, b) => a + b, 0) / 10)
+    : Math.floor(classes[group].common / 10);
+  const used = c.city.tiles.reduce((sum, row) => sum + (row.building && societyStaff(row.building.typeId) === group ? row.building.workers : 0), 0)
+    + (group === 'basic' ? Object.values(c.society.outside).reduce((sum, row) => sum + row.clearWorkers, 0) : 0);
+  return Math.max(0, limit - used + (tile?.building?.workers ?? 0));
+}
+function wallPlan(c: Context) {
+  const ring = c.society.wallRing;
+  const prerequisite = ring === 1 ? 'builders-yard' : ring === 2 ? 'town-hall' : 'counting-house';
+  const cost = ring === 1 ? { gold: 30000, wood: 20000, iron: 10000 }
+    : ring === 2 ? { gold: 60000, wood: 40000, iron: 20000 }
+      : { gold: RING4_TRIAL.goldMilli, wood: RING4_TRIAL.woodMilli, iron: RING4_TRIAL.ironMilli };
+  const stone = ring === 1 ? 0 : OUTSIDE_TRIAL.wallRing3StoneMilli * (ring === 3 ? RING4_TRIAL.stoneFactor : 1);
+  const operating = c.buildings.some(({ building: b }) => b!.typeId === prerequisite && b!.enabled &&
+    b!.workers === buildingWorkerCap(b!.typeId, b!.level));
+  return { prerequisite, cost, ready: ring < 4 && operating && c.society.stocksMilli.stone >= stone &&
+    (['gold', 'wood', 'iron'] as const).every(key => c.stock[key] >= cost[key]) };
+}
+function goals(c: Context): string[] {
+  const wall = wallPlan(c);
+  return [...new Set([
+    ...(c.society.wallRing < 4 ? [wall.prerequisite] : []),
+    ...(c.stock.wood < wall.cost.wood + OUTSIDE_TRIAL.deepShaft.woodMilli ? ['logging'] : []),
+    ...(c.stock.iron < wall.cost.iron ? ['mine'] : []),
+    'town-hall', 'guild',
+    ...(!c.society.research.completed.includes('deep-mining') ? ['library'] : []),
+    ...(c.society.stocksMilli.stone < OUTSIDE_TRIAL.deepShaft.stoneMilli ? ['quarry'] : []),
+    'smithy', 'drug-store',
+  ])];
+}
+function buildChoices(s: S, c: Context, replace: boolean) {
+  return c.available.flatMap(tile => {
+    if (replace ? !tile.building || s.npcs.some(n => n.household.home === tile.id) || c.items.workshops?.[tile.id] : tile.building !== null) return [];
+    const plot = societyPlot(tile.id);
+    return Object.keys(TRIAL_BUILDINGS).filter(typeId => {
+      const definition = TRIAL_BUILDINGS[typeId], info = SOCIETY_BUILDINGS[typeId];
+      if (typeId === 'market' || !definition.terrain.includes(tile.terrain) || info?.reserved ||
+          (plot ? !info || (info.tier !== plot.tier && info.alsoTier !== plot.tier) : !!info)) return false;
+      if (['guild', 'auction-house', 'slave-market'].includes(typeId) && c.city.tiles.some(t => t.id !== tile.id && t.building?.typeId === typeId)) return false;
+      if (typeId === 'retainers-hall' && tile.building?.typeId !== typeId && c.homes.filter(t => t.building?.typeId === typeId).length >= RETAINERS_HALL_TRIAL.maxPerCity) return false;
+      const percent = npcBeds(typeId, 1) ? 0 : discount(c);
+      return (['gold', 'wood', 'iron'] as const).every(key => c.stock[key] >= discounted(definition.cost[key], percent));
+    }).map(typeId => ({ tileId: tile.id, typeId }));
+  });
+}
+function preferredBuild(s: S, c: Context, replace: boolean, random: Random) {
+  const choices = buildChoices(s, c, replace), priorities = goals(c);
+  for (const typeId of priorities) {
+    if (c.buildings.some(tile => tile.building!.typeId === typeId)) continue;
+    const matches = choices.filter(row => row.typeId === typeId && (!replace ||
+      !['farm', 'processor', ...priorities].includes(c.city.tiles.find(tile => tile.id === row.tileId)!.building!.typeId)));
+    if (matches.length) return pick(matches, random, matches[0]);
+  }
+  return choices.length ? pick(choices, random, choices[0]) : null;
+}
+function preferredWorkers(c: Context) {
+  const priorities = goals(c);
+  for (const typeId of priorities) for (const tile of c.buildings) {
+    const b = tile.building!;
+    if (b.typeId !== typeId || !b.enabled) continue;
+    const cap = buildingWorkerCap(typeId, b.level), room = workerRoom(c, tile);
+    if (b.workers >= cap) continue;
+    if (room >= cap) return { tileId: tile.id, workers: cap };
+    const keep = (other: Tile) => ['farm', 'processor'].includes(other.building!.typeId) ? 1 : 0;
+    const donor = c.buildings.find(other => other.id !== tile.id && other.building!.workers > keep(other) &&
+      societyStaff(other.building!.typeId) === societyStaff(typeId) &&
+      (priorities.indexOf(other.building!.typeId) < 0 || priorities.indexOf(other.building!.typeId) > priorities.indexOf(typeId)));
+    if (donor) return { tileId: donor.id, workers: Math.max(keep(donor), donor.building!.workers - (cap - room)) };
+    if (room > b.workers) return { tileId: tile.id, workers: Math.min(cap, room) };
+  }
+  return null;
+}
+function shaftChoices(c: Context) {
+  if (!c.society.research.completed.includes('deep-mining')) return [];
+  const cost = OUTSIDE_TRIAL.deepShaft, percent = discount(c);
+  if (c.stock.gold < discounted(cost.goldMilli, percent) || c.stock.wood < discounted(cost.woodMilli, percent) ||
+      c.society.stocksMilli.stone < discounted(cost.stoneMilli, percent)) return [];
+  return c.buildings.filter(tile => {
+    const plot = outsidePlot(tile.id), land = c.society.outside[tile.id];
+    return plot && ['ore', 'rock'].includes(plot.terrain) && ['mine', 'quarry'].includes(tile.building!.typeId) &&
+      !land.wild && land.depositMilli !== null && land.depositMilli > 0 && !land.deepShaft;
+  });
+}
+
+function lawChoices(c: Context) {
+  const choices: { lawId: typeof LAW_IDS[number]; lobby: Record<string, string> }[] = [];
+  for (const lawId of LAW_IDS) {
+    const natural = previewLawVote(c.city, lawId, {});
+    if (!natural.refusal) { choices.push({ lawId, lobby: {} }); continue; }
+    if (natural.refusal.code !== 'VOTE_SHORT') continue;
+    const groups = natural.groups.filter(group => group.weight > 0 && group.stance !== 'for').map(group => group.group);
+    const candidates: Record<string, string>[] = groups.flatMap(group =>
+      ['pay', 'promise', 'force'].map(option => ({ [group]: option })));
+    for (const option of ['pay', 'force']) candidates.push(Object.fromEntries(groups.map(group => [group, option])));
+    for (const promised of groups) candidates.push(Object.fromEntries(groups.map(group => [group, group === promised ? 'promise' : 'pay'])));
+    for (const lobby of candidates) if (!previewLawVote(c.city, lawId, lobby).refusal) choices.push({ lawId, lobby });
+  }
+  return choices;
+}
+
+function craftChoices(s: S, c: Context) {
+  const choices: { tileId: string; recipeId: string; itemId?: number }[] = [];
+  for (const tile of c.buildings) {
+    const b = tile.building!;
+    if (!b.enabled || !['smithy', 'hospital', 'drug-store'].includes(b.typeId) ||
+        (c.items.workshops?.[tile.id]?.orders.length ?? 0) >= CRAFT_TRIAL.queueCap) continue;
+    for (const [recipeId, recipe] of Object.entries(RECIPES)) {
+      if (!recipe.workshops.includes(b.typeId as 'smithy' | 'hospital' | 'drug-store') || !canSpendMoney(s.player.purse, recipe.feeMilli)) continue;
+      const held = [...c.items.inventory, ...c.items.consumables];
+      const available = recipe.inputs.every(input => ITEM_CATALOG[input.defId].category === 'material'
+        ? (c.items.materials[input.defId] ?? 0) >= input.count
+        : input.count === 1 && held.some(item => item.defId === input.defId));
+      if (!available) continue;
+      const input = recipe.inputs.find(row => ITEM_CATALOG[row.defId].category !== 'material');
+      const item = input && held.find(row => row.defId === input.defId);
+      choices.push({ tileId: tile.id, recipeId, ...(item ? { itemId: item.id } : {}) });
+    }
+  }
+  return choices;
+}
+
+function mansionMoves(s: S, c: Context, resident: boolean) {
+  return s.npcs.filter(npc => (npc.household.home === 'estate-1') === resident && s.player.actions.pending?.npcId !== npc.character.id)
+    .flatMap(npc => c.rooms.filter(room => !canMoveToMansionRoom(c.city, s.npcs, npc, room))
+      .map(room => ({ npcId: npc.character.id, homeTileId: 'estate-1', roomId: room.id })));
+}
+function roleChoices(s: S, c: Context) {
+  const roles: (MansionRole | null)[] = [...MANSION_ROLES, null];
+  return s.npcs.filter(npc => npc.household.home === 'estate-1' && s.player.actions.pending?.npcId !== npc.character.id)
+    .flatMap(npc => roles.filter(role => !mansionRoleRefusal(c.city, s.npcs, npc, role))
+      .map(role => ({ npcId: npc.character.id, role })));
+}
 
 function remainingFields(s: S, c: Context, type: CommandType, random: Random, npcId: string, roomId: string): Record<string, unknown> {
   switch (type) {
     case 'PLACE_CRAFT_ORDER': {
+      const legal = craftChoices(s, c);
+      if (legal.length) return pick(legal, random, legal[0]);
       const recipes = Object.keys(RECIPES).filter(id => c.buildings.some(t =>
         RECIPES[id].workshops.includes(t.building!.typeId as 'smithy' | 'hospital' | 'drug-store')));
       const recipeId = pick(recipes, random, Object.keys(RECIPES)[0]);
@@ -87,9 +238,14 @@ function remainingFields(s: S, c: Context, type: CommandType, random: Random, np
       return { typeId: pick(types, random, 'bedroom') };
     }
     case 'UPGRADE_ROOM': return { roomId: pick(c.rooms.filter(room => room.level < 3), random, c.rooms[0])?.id ?? roomId };
-    case 'MOVE_TO_ROOM': return { npcId: pick(s.npcs.filter(n => n.household.home === 'estate-1'), random, s.npcs[0])?.character.id ?? npcId, roomId };
-    case 'SET_ROLE': return { npcId: pick(s.npcs.filter(n => n.household.home === 'estate-1'), random, s.npcs[0])?.character.id ?? npcId,
-      role: random() < 0.2 ? null : pick(MANSION_ROLES, random, 'maid') };
+    case 'MOVE_TO_ROOM': {
+      const legal = mansionMoves(s, c, true), move = pick(legal, random, legal[0]);
+      return { npcId: move?.npcId ?? npcId, roomId: move?.roomId ?? roomId };
+    }
+    case 'SET_ROLE': {
+      const legal = roleChoices(s, c);
+      return legal.length ? pick(legal, random, legal[0]) : { npcId, role: null };
+    }
     case 'BUY_FURNITURE': return { roomId, furnitureId: pick(Object.keys(MANSION_CATALOG.furniture), random, 'missing-furniture') };
     case 'MOVE_FURNITURE': case 'SELL_FURNITURE': {
       const room = pick(c.rooms.filter(row => row.furniture.length > 0), random, c.rooms[0]);
@@ -113,6 +269,8 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
   const home = pick(c.homes.filter(t => t.id !== 'estate-1'), random, c.homes[0]);
   switch (type) {
     case 'BUILD': case 'REPLACE': {
+      const preferred = preferredBuild(s, c, type === 'REPLACE', random);
+      if (preferred) return preferred;
       const options = c.available.filter(tile => type === 'BUILD' ? !tile.building : tile.building &&
         !s.npcs.some(n => n.household.home === tile.id) && !c.items.workshops?.[tile.id]);
       const tile = pick(options, random, c.available[0] ?? c.city.tiles[0]);
@@ -130,11 +288,17 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       return { tileId: pick(options, random, c.buildings[0] ?? c.city.tiles[0]).id };
     }
     case 'SET_WORKERS': {
+      const preferred = preferredWorkers(c);
+      if (preferred) return preferred;
       const tile = pick(c.buildings.filter(t => t.building!.enabled), random, c.buildings[0] ?? c.city.tiles[0]);
-      const cap = tile.building ? buildingWorkerCap(tile.building.typeId, tile.building.level) : 0;
+      const cap = tile.building ? Math.min(buildingWorkerCap(tile.building.typeId, tile.building.level), workerRoom(c, tile)) : 0;
       return { tileId: tile.id, workers: Math.floor(random() * (cap + 1)) };
     }
-    case 'SET_ENABLED': return { tileId: pick(c.buildings, random, c.city.tiles[0]).id, enabled: random() < 0.75 };
+    case 'SET_ENABLED': {
+      const disabled = c.buildings.filter(tile => !tile.building!.enabled && goals(c).includes(tile.building!.typeId));
+      if (disabled.length) return { tileId: pick(disabled, random, disabled[0]).id, enabled: true };
+      return { tileId: pick(c.buildings, random, c.city.tiles[0]).id, enabled: random() < 0.75 };
+    }
     case 'END_WEEK': return { expectedWeek: c.city.world.week };
     case 'NEXT_WEEK': case 'EXTEND_WALL': return {};
     case 'CHOOSE_CARD_OPTION': {
@@ -143,11 +307,17 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
         security: c.society.order.security, promisePending: c.society.crisis.promise !== null }).filter(option => option.available) : [];
       return { cardId: card?.id ?? 'missing-card', option: pick(options.map(row => row.option), random, 'refuse') };
     }
-    case 'ENACT_LAW': return { lawId: pick(LAW_IDS.filter(id => !c.society.laws.active.includes(id)), random, LAW_IDS[0]), lobby: {} };
+    case 'ENACT_LAW': {
+      const legal = lawChoices(c);
+      return legal.length ? pick(legal, random, legal[0])
+        : { lawId: pick(LAW_IDS.filter(id => !c.society.laws.active.includes(id)), random, LAW_IDS[0]), lobby: {} };
+    }
     case 'REPEAL_LAW': return { lawId: pick(c.society.laws.active, random, LAW_IDS[0]) };
     case 'ASSIGN_NPC': return { npcId: posted?.character.id ?? npcId, tileId: pick(c.slots, random, 'field-1') };
     case 'UNASSIGN_NPC': return { npcId };
     case 'MOVE_NPC_HOME': {
+      const legal = mansionMoves(s, c, false);
+      if (legal.length) return pick(legal, random, legal[0]);
       const target = home?.id ?? 'estate-2';
       return { npcId, homeTileId: target, ...(target === 'estate-1' ? { roomId } : {}) };
     }
@@ -177,10 +347,19 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       : { npcId: random() < 0.5 ? 'player' : npcId, skill: random() < 0.5 ? null : pick(skills, random, 'management') };
     case 'CLEAR': {
       const plots = Object.entries(c.society.outside).filter(([id, row]) => row.wild && outsidePlot(id)!.ring <= c.society.wallRing);
-      return { tileId: pick(plots.map(([id]) => id), random, 'field-3'), workers: Math.floor(random() * 3) };
+      const stone = plots.filter(([id]) => outsidePlot(id)!.terrain === 'rock');
+      const preferred = c.society.stocksMilli.stone < OUTSIDE_TRIAL.deepShaft.stoneMilli && stone.length ? stone : plots;
+      return { tileId: pick(preferred.map(([id]) => id), random, 'field-3'), workers: Math.min(2, workerRoom(c)) };
     }
-    case 'SET_RESEARCH': return { topic: random() < 0.25 ? null : pick(RESEARCH_TOPICS.filter(id => !c.society.research.completed.includes(id)), random, RESEARCH_TOPICS[0]) };
-    case 'BUILD_DEEP_SHAFT': return { tileId: pick(c.buildings.filter(t => ['mine', 'quarry'].includes(t.building!.typeId)), random, c.city.tiles[0]).id };
+    case 'SET_RESEARCH': {
+      const topic = 'deep-mining';
+      if (!c.society.research.completed.includes(topic) && (c.society.research.paid.includes(topic) || c.stock.gold >= OUTSIDE_TRIAL.research[topic].goldMilli)) return { topic };
+      return { topic: random() < 0.25 ? null : pick(RESEARCH_TOPICS.filter(id => !c.society.research.completed.includes(id)), random, RESEARCH_TOPICS[0]) };
+    }
+    case 'BUILD_DEEP_SHAFT': {
+      const legal = shaftChoices(c);
+      return { tileId: pick(legal.length ? legal : c.buildings.filter(t => ['mine', 'quarry'].includes(t.building!.typeId)), random, c.city.tiles[0]).id };
+    }
     case 'BUY_ITEM': return { offerIndex: c.items.market.length ? Math.floor(random() * c.items.market.length) : 0 };
     case 'SELL_ITEM': case 'DESTROY_ITEM': return { itemId };
     case 'SELL_MATERIAL': {
@@ -213,7 +392,8 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'ANSWER_SECRET': return s.npcs.some(n => n.secret?.revealed && n.secret.answer === null);
     case 'ANSWER_NOTICE': return s.npcs.some(n => n.household.notice !== null);
     case 'ASSIGN_NPC': return c.slots.length > 0 && s.npcs.some(n => n.household.home !== 'estate-1' && n.postTileId === null);
-    case 'NPC_ACTION': case 'UNASSIGN_NPC': case 'MOVE_NPC_HOME': case 'RELEASE_NPC': return npc;
+    case 'NPC_ACTION': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;
+    case 'MOVE_NPC_HOME': return mansionMoves(s, c, false).length > 0;
     case 'SELL_NPC': return s.npcs.some(n => n.household.status === 'slave') && c.buildings.some(t => t.building?.typeId === 'slave-market' && t.building.enabled);
     case 'BUY_NPC': return c.society.acquisition.stock.some(row => row.status === 'open') && c.homes.length > 0 && c.stock.gold > 0;
     case 'BID_NPC': case 'WITHDRAW_BID': return c.society.acquisition.lots.some(row => row.status === 'open' && row.leader !== 'player');
@@ -225,17 +405,18 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'CLAIM_STORED_ITEM': return c.items.storage.length > 0;
     case 'CANCEL_CRAFT_ORDER': return c.workshops.length > 0;
     case 'BUY_POTION': return money >= 3000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
-    case 'PLACE_CRAFT_ORDER': return c.buildings.some(t => ['smithy', 'hospital', 'drug-store'].includes(t.building!.typeId));
+    case 'PLACE_CRAFT_ORDER': return craftChoices(s, c).length > 0;
     case 'DONATE_MONEY': return money - (s.player.purse.robbery?.excessMilli ?? 0) >= 1000;
-    case 'MOVE_TO_ROOM': case 'SET_ROLE': return s.npcs.some(n => n.household.home === 'estate-1');
+    case 'MOVE_TO_ROOM': return mansionMoves(s, c, true).length > 0;
+    case 'SET_ROLE': return roleChoices(s, c).length > 0;
     case 'UPGRADE_ROOM': return c.rooms.some(room => room.level < 3);
     case 'BUY_FURNITURE': return money > 0 && c.rooms.length > 0;
     case 'MOVE_FURNITURE': case 'SELL_FURNITURE': return c.rooms.some(room => room.furniture.length > 0);
     case 'CLEAR': return Object.entries(c.society.outside).some(([id, row]) => row.wild && outsidePlot(id)!.ring <= c.society.wallRing);
-    case 'BUILD_DEEP_SHAFT': return c.society.research.completed.includes('deep-mining');
-    case 'ENACT_LAW': return c.buildings.some(t => t.building?.typeId === 'town-hall' && t.building.enabled && t.building.workers > 0);
+    case 'BUILD_DEEP_SHAFT': return shaftChoices(c).length > 0;
+    case 'ENACT_LAW': return lawChoices(c).length > 0;
     case 'REPEAL_LAW': return c.society.laws.active.length > 0;
-    case 'EXTEND_WALL': return c.society.wallRing < 4 && c.buildings.some(t => t.building?.typeId === 'builders-yard');
+    case 'EXTEND_WALL': return wallPlan(c).ready;
     default: return true;
   }
 }

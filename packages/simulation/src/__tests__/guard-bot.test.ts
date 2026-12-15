@@ -20,11 +20,15 @@ interface RunRecord {
 const records: RunRecord[] = [];
 const testTimes: { name: string; milliseconds: number }[] = [];
 const coverage: Coverage = Object.fromEntries([...ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }]));
+const reachTypes = ['ENACT_LAW', 'REPEAL_LAW', 'EXTEND_WALL', 'CLEAR', 'BUILD_DEEP_SHAFT',
+  'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER', 'MOVE_TO_ROOM', 'SET_ROLE'];
+const refusals: Record<string, Record<string, { count: number; first: GuardRun & { step: number; message: string } }>> =
+  Object.fromEntries(reachTypes.map(type => [type, {}]));
 const committed = import.meta.glob<ReplayFile>('./fixtures/guard-bot/*.json', { eager: true, import: 'default' });
-// Four times each test's maximum in fixed-4/5/6, rounded up to ten seconds.
+// Four times each test's maximum in fixed-8/9/10, rounded up to ten seconds.
 const FIXED_TIMEOUTS: Record<string, number> = {
   'fixed-1-normal': 20_000, 'fixed-1-easy': 20_000,
-  'fixed-2-normal': 20_000, 'fixed-2-easy': 30_000,
+  'fixed-2-normal': 20_000, 'fixed-2-easy': 20_000,
   'determinism-1': 10_000,
   coverage: 10_000, 'committed-replays': 10_000,
 };
@@ -56,7 +60,13 @@ function record(run: GuardRun, result: GuardResult, role: string, milliseconds: 
 }
 function measuredRun(run: GuardRun, role: string, options: Parameters<typeof runGuard>[1] = {}) {
   const start = performance.now();
-  const result = runGuard(run, options);
+  const result = runGuard(run, { ...options, onRefusal(type, code, message, step) {
+    if (Object.hasOwn(refusals, type)) {
+      const row = refusals[type][code] ??= { count: 0, first: { ...run, step, message } };
+      row.count++;
+    }
+    options?.onRefusal?.(type, code, message, step);
+  } });
   const row = record(run, result, role, performance.now() - start, options.reloadAt);
   return { result, row };
 }
@@ -127,7 +137,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         [property, failures.filter(row => row.failure!.property === property).length]));
       const summary = { mode: 'deep', firstSeed: first, seedCount: count, weeks, runs: records.length,
         steps: records.reduce((sum, row) => sum + row.steps, 0), failuresByProperty, coverage, milliseconds,
-        testTimes, replayFiles, records };
+        testTimes, replayFiles, records, refusals };
       if (output) writeFileSync(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
       emit('GUARD_DEEP_SUMMARY', summary);
       printCoverage();
@@ -145,7 +155,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
   describe('guard bot fixed set', () => {
     afterAll(() => {
       const summary = { mode: 'fixed', milliseconds: performance.now() - start,
-        baselineRuns: runs.length, testTimes, coverage, records };
+        baselineRuns: runs.length, testTimes, coverage, records, refusals };
       if (output) {
         mkdirSync(output, { recursive: true });
         writeFileSync(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');

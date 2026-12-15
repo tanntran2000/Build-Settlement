@@ -46,7 +46,8 @@ function refusalProbe(before: CharacterLifeSessionState, raw: unknown, execute: 
 }
 
 export function runGuard(run: GuardRun,
-  opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number } = {}): GuardResult {
+  opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number;
+    onRefusal?: (type: string, code: string, message: string, step: number) => void } = {}): GuardResult {
   let state = startSession(run), actions = 0, reportDrawn = false, mustProbeFall = false;
   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
@@ -74,6 +75,8 @@ export function runGuard(run: GuardRun,
     try { outcome = execute(before, raw); } catch (error) { outcome = { thrown: error }; }
     let failure = properties.checkStep(before, beforeText, outcome, true);
     if (!('thrown' in outcome) && !outcome.success) {
+      // Diagnostics count the played command once, never its unfrozen mutation probe.
+      opts.onRefusal?.(type, outcome.error.code, outcome.error.message, step);
       const probe = refusalProbe(before, raw, execute);
       if (probe && (probe.property === 'P2' || !failure)) failure = probe;
     }
