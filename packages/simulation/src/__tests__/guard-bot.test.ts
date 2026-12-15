@@ -50,9 +50,9 @@ function measure(name: string, work: () => void) {
   const start = performance.now();
   try { work(); } finally { testTimes.push({ name, milliseconds: performance.now() - start }); }
 }
-function record(run: GuardRun, result: GuardResult, role: string, milliseconds: number, reloadAt?: number) {
-  const replay = result.failure ? toReplay(run, { ...result,
-    ...(reloadAt === undefined ? {} : { reloadAt }) }) : null;
+function record(run: GuardRun, result: GuardResult, role: string, milliseconds: number,
+  reloadAt?: number, reference?: GuardResult) {
+  const replay = result.failure ? toReplay(run, result, reference) : null;
   const row: RunRecord = { run, role, milliseconds, steps: result.commands.length,
     weeksPlayed: result.weeksPlayed, fallen: result.fallen, ...(reloadAt === undefined ? {} : { reloadAt }),
     failure: result.failure, replay };
@@ -198,7 +198,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         const checks: { failure: GuardResult['failure']; difference: ReturnType<typeof compareReload> }[] = [];
         for (const [step, roles] of targets) {
           const { result } = measuredRun(run, 'reload-' + roles.join('+'), { commands: plain.result.commands, reloadAt: step });
-          const difference = compareReload(plain.result, result);
+          const difference = plain.result.failure || result.failure ? null : compareReload(plain.result, result);
           if (difference) record(run, { ...result, failure: difference }, 'reload-comparison', 0, step);
           checks.push({ failure: result.failure, difference });
         }
@@ -218,8 +218,8 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         expect(plain, 'The baseline must run before the determinism check.').toBeDefined();
         if (!plain) throw Error('Missing fixed baseline.');
         const { result, row } = measuredRun({ seed, difficulty: 'normal', weeks: 12 }, 'determinism');
-        const difference = compareRuns(plain.result, result);
-        if (difference) record(row.run, { ...result, failure: difference }, 'determinism-comparison', 0);
+        const difference = plain.result.failure || result.failure ? null : compareRuns(plain.result, result);
+        if (difference) record(row.run, { ...result, failure: difference }, 'determinism-comparison', 0, undefined, plain.result);
         expect(plain.result.failure, JSON.stringify(plain.row.replay)).toBeNull();
         expect(result.failure, JSON.stringify(row.replay)).toBeNull();
         expect(difference).toBeNull();
@@ -235,7 +235,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
     it('replays every committed regression and accepts an empty replay folder', () => {
       measure('committed-replays', () => {
         for (const [name, file] of Object.entries(committed)) {
-          expect(file.version, name).toBe(1);
+          expect([1, 2].includes(file.version), name).toBe(true);
           expect(Array.isArray(file.commands), name).toBe(true);
           const result = runReplay(file);
           expect(result.failure, name + ': ' + JSON.stringify(file)).toBeNull();

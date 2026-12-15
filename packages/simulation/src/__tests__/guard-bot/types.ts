@@ -14,12 +14,14 @@ export interface GuardResult {
   reloadAt?: number;
 }
 export interface ReplayFile extends GuardRun {
-  version: 1;
+  version: 1 | 2;
   commands: unknown[];
   failingStep: number;
   property: PropertyId;
   message: string;
   saveHashBefore: string;
   reloadAt?: number;
+  hashes?: string[];
+  reference?: { commands: unknown[]; hashes: string[]; reloadAt?: number };
 }
 export type Execute = (session: unknown, raw: unknown) => CharacterLifeCommandResult;

@@ -21,7 +21,7 @@ function typeOf(raw: unknown): string {
   return typeof type === 'string' && (commands.ALL_COMMAND_TYPES as readonly string[]).includes(type) ? type : 'MALFORMED';
 }
 
-function finishWeek(state: CharacterLifeSessionState): unknown {
+function finishWeek(state: CharacterLifeSessionState): Record<string, unknown> {
   const society = state.city.society!, card = society.pendingCard;
   const base = { expectedRevision: state.city.revision };
   if (card) {
@@ -36,13 +36,16 @@ function finishWeek(state: CharacterLifeSessionState): unknown {
   return { type: 'END_WEEK', ...base, expectedWeek: state.city.world.week };
 }
 
-function forcedType(state: CharacterLifeSessionState, actions: number): string | null {
-  if (state.city.phase === 'report') return 'NEXT_WEEK';
-  if (actions < 12) return null;
-  if (state.city.society!.pendingCard) return 'CHOOSE_CARD_OPTION';
-  if (state.player.purse.robbery) return 'ANSWER_ROBBERY';
-  if (state.player.actions.pending) return 'ANSWER_REFUSAL';
-  return 'END_WEEK';
+function forcedCommand(state: CharacterLifeSessionState, actions: number): Record<string, unknown> | null {
+  if (state.city.phase === 'report') return { type: 'NEXT_WEEK', expectedRevision: state.city.revision };
+  return actions >= 12 ? finishWeek(state) : null;
+}
+
+function matchesForced(raw: unknown, expected: Record<string, unknown> | null): boolean {
+  if (!expected || raw === null || typeof raw !== 'object' || Array.isArray(raw)) return false;
+  const keys = Object.keys(expected);
+  return Object.keys(raw).length === keys.length && keys.every(key =>
+    Object.hasOwn(raw, key) && Object.getOwnPropertyDescriptor(raw, key)?.value === expected[key]);
 }
 
 function advanced(before: CharacterLifeSessionState, next: CharacterLifeSessionState, type: string): boolean {
@@ -86,8 +89,7 @@ export function runGuard(run: GuardRun,
   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
     [...commands.ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }])),
-  weeksPlayed: 0, fallen: false, failure: null,
-  ...(opts.reloadAt === undefined ? {} : { reloadAt: opts.reloadAt }) };
+  weeksPlayed: 0, fallen: false, failure: null };
   if (opts.reloadAt !== undefined && (!Number.isSafeInteger(opts.reloadAt) || opts.reloadAt < 1))
     throw Error('reloadAt must be a positive step.');
   while (mustProbeFall || result.weeksPlayed < run.weeks) {
@@ -104,7 +106,7 @@ export function runGuard(run: GuardRun,
 
     const before = deepFreeze(structuredClone(state)), beforeText = JSON.stringify(before);
     const wasFallen = before.city.society!.crisis.stage === 'fallen';
-    const forced = wasFallen ? null : forcedType(before, actions);
+    const forced = wasFallen ? null : forcedCommand(before, actions);
     result.commands.push(structuredClone(raw));
     const step = result.commands.length, type = typeOf(raw);
     result.coverage[type].tried++;
@@ -131,7 +133,7 @@ export function runGuard(run: GuardRun,
     const progressed = !failure && !('thrown' in outcome) && outcome.success && advanced(before, outcome.next, type);
     // A phase change without a week change must not erase a stalled END_WEEK.
     if (progressed) stalledAttempts.delete(type);
-    else if (forced === type) {
+    else if (matchesForced(raw, forced)) {
       const attempts = (stalledAttempts.get(type) ?? 0) + 1;
       stalledAttempts.set(type, attempts);
       if (!failure && attempts >= 3) failure = { property: 'P6', step,
@@ -158,6 +160,7 @@ export function runGuard(run: GuardRun,
       const decoded = deserializeCharacterLifeSave(properties.saveText(state));
       if (!decoded.success) throw Error('Guard reload failed: ' + decoded.error.code);
       state = decoded.state;
+      result.reloadAt = step;
     }
   }
   if (result.failure && !opts.commands && !opts.execute)
@@ -184,24 +187,53 @@ export function compareReload(a: GuardResult, b: GuardResult): GuardFailure | nu
   return step ? { property: 'P5', step, message: `Reload changed continuation at step ${step}.` } : null;
 }
 
-export function toReplay(run: GuardRun, result: GuardResult): ReplayFile {
+export function toReplay(run: GuardRun, result: GuardResult, reference?: GuardResult): ReplayFile {
   if (!result.failure) throw Error('Only a failed result can become a failure replay.');
   const { step, property, message } = result.failure;
   if (property === 'P5' && result.reloadAt === undefined) throw Error('P5 replay requires a Planning reload step.');
-  return { version: 1, ...run, commands: structuredClone(result.commands), failingStep: step, property, message,
+  const paired = property === 'P4' && reference !== undefined;
+  return { version: paired ? 2 : 1, ...run, commands: structuredClone(result.commands), failingStep: step, property, message,
     saveHashBefore: step === 1 ? properties.saveHash(startSession(run)) : result.hashes[step - 2],
-    ...(property === 'P5' ? { reloadAt: result.reloadAt } : {}) };
+    ...(result.reloadAt === undefined ? {} : { reloadAt: result.reloadAt }),
+    ...(paired ? { hashes: structuredClone(result.hashes), reference: {
+      commands: structuredClone(reference.commands), hashes: structuredClone(reference.hashes),
+      ...(reference.reloadAt === undefined ? {} : { reloadAt: reference.reloadAt }) } } : {}) };
 }
 
 export function runReplay(file: ReplayFile): GuardResult {
-  if (file.version !== 1) throw Error('Unsupported guard replay version.');
+  if (file.version !== 1 && file.version !== 2) throw Error('Unsupported guard replay version.');
   const run: GuardRun = { seed: file.seed, difficulty: file.difficulty, weeks: file.weeks };
-  const plain = runGuard(run, { commands: file.commands });
-  if (plain.failure || (file.property !== 'P4' && file.property !== 'P5')) return plain;
-  if (file.property === 'P5' && file.reloadAt === undefined) throw Error('P5 replay requires a Planning reload step.');
-  const repeated = runGuard(run, { commands: file.commands,
-    ...(file.property === 'P5' ? { reloadAt: file.reloadAt } : {}) });
-  if (!repeated.failure) repeated.failure = file.property === 'P4'
-    ? compareRuns(plain, repeated) : compareReload(plain, repeated);
+  const play = (tape: unknown[] | undefined, reloadAt?: number): GuardResult => {
+    if (tape !== undefined && reloadAt !== undefined && reloadAt > tape.length)
+      throw Error('Replay checkpoint was not reached.');
+    const played = runGuard(run, { ...(tape === undefined ? {} : { commands: tape }),
+      ...(reloadAt === undefined ? {} : { reloadAt }) });
+    if (reloadAt !== undefined && played.reloadAt !== reloadAt) throw Error('Replay checkpoint was not reached.');
+    return played;
+  };
+  if (file.version === 2) {
+    const reference = file.reference;
+    if (file.property !== 'P4' || !Array.isArray(file.commands) || !Array.isArray(file.hashes) ||
+        file.hashes.length !== file.commands.length || !file.hashes.every(hash => typeof hash === 'string') ||
+        !reference || !Array.isArray(reference.commands) || !Array.isArray(reference.hashes) ||
+        reference.hashes.length !== reference.commands.length || !reference.hashes.every(hash => typeof hash === 'string'))
+      throw Error('Invalid generated P4 replay.');
+    // Saved traces are historical evidence; the current generator decides whether P4 persists.
+    const plain = play(undefined, reference.reloadAt), repeated = play(undefined, file.reloadAt);
+    if (plain.failure) return plain;
+    if (!repeated.failure) repeated.failure = compareRuns(plain, repeated);
+    return repeated;
+  }
+  if (file.property === 'P5') {
+    if (file.reloadAt === undefined) throw Error('P5 replay requires a Planning reload step.');
+    const plain = play(file.commands), reloaded = play(file.commands, file.reloadAt);
+    if (plain.failure) return plain;
+    if (!reloaded.failure) reloaded.failure = compareReload(plain, reloaded);
+    return reloaded;
+  }
+  const plain = play(file.commands, file.reloadAt);
+  if (plain.failure || file.property !== 'P4') return plain;
+  const repeated = play(file.commands, file.reloadAt);
+  if (!repeated.failure) repeated.failure = compareRuns(plain, repeated);
   return repeated;
 }

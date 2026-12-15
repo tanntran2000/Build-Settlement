@@ -76,6 +76,60 @@ it('F1 a portable P4 replay still detects the process-local executor fault', () 
   expect(runReplay(file).failure).toBeNull();
 }, TIMEOUT);
 
+it('R2 stale END_WEEK tape commands are ordinary refusals before the valid forced action', () => {
+  const planning = Array.from({ length: 12 }, (_, expectedRevision) => ({ type: 'SET_LEVY', expectedRevision, percent: 0 }));
+  const stale = { type: 'END_WEEK', expectedRevision: 11, expectedWeek: 1 };
+  const end = { type: 'END_WEEK', expectedRevision: 12, expectedWeek: 1 };
+  const tape = [...planning, stale, stale, stale, end];
+  const refusals: unknown[][] = [];
+  const out = returned(() => runGuard(RUN, { commands: tape,
+    onRefusal: (...args) => { refusals.push(args); } }));
+  // RED: the type-only forced check reports P6 at step 15.
+  expect(out.failure).toBeNull();
+  expect(out.weeksPlayed).toBe(1);
+  expect(out.commands).toEqual(tape);
+  expect(out.coverage.END_WEEK).toEqual({ tried: 4, accepted: 1 });
+  expect(refusals).toEqual([13, 14, 15].map(step => ['END_WEEK', 'STALE_COMMAND',
+    'The plan changed. Refresh the action before retrying.', step, undefined]));
+}, TIMEOUT);
+
+it('R3 an END_WEEK cohort credit cannot offset a removed named resident', () => {
+  const run = { ...RUN, seed: 42 };
+  const tape = [
+    { type: 'BUILD', expectedRevision: 0, tileId: 'service-1', typeId: 'guild' },
+    { type: 'BUY_NPC', expectedRevision: 1, source: 'guild', slot: 0, homeTileId: 'estate-2' },
+    { type: 'END_WEEK', expectedRevision: 2, expectedWeek: 1 },
+  ];
+  const control = returned(() => runGuard(run, { commands: tape }));
+  expect(control.failure).toBeNull();
+  expect(control.weeksPlayed).toBe(1);
+  const execute: Execute = (input, raw) => {
+    const result = realExecute(input, raw);
+    if ((raw as { type: string }).type === 'END_WEEK') {
+      const next = succeeded(result).next, original = headcount(next);
+      expect(original.npcs).toBe(1);
+      expect(next.bonds).toEqual([]);
+      const settlement = next.city.world.settlements[next.city.world.activeSettlementId!];
+      settlement.cohorts.find(row => row.id === 'weekly_middle')!.count += 1;
+      next.city.society!.classes.free += 1;
+      next.npcs.pop(); next.profiles.pop();
+      expect(headcount(next)).toEqual({ cohorts: original.cohorts + 1, npcs: 0 });
+      expect(isLiveCharacterLifeSessionState(next)).toBe(true);
+    }
+    return result;
+  };
+  const out = returned(() => runGuard(run, { commands: tape, execute }));
+  const failure = { property: 'P1', step: 3,
+    message: 'Headcount components disagree with END_WEEK budget.' } as const;
+  // RED: the net total is unchanged, hiding the +1 cohort / -1 roster error.
+  expect(out.failure).toEqual(failure);
+  vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementation(execute);
+  const file = portable(toReplay(run, out));
+  expect(returned(() => runReplay(file)).failure).toEqual(failure);
+  vi.restoreAllMocks();
+  expect(runReplay(file).failure).toBeNull();
+}, TIMEOUT);
+
 it('F1 a portable P5 replay retains the checkpoint and reproduces the reload-only fault', () => {
   const a = runGuard(RUN, { commands: LEVIES, execute: aliasFault() });
   const b = runGuard(RUN, { commands: LEVIES, execute: aliasFault(), reloadAt: 2 });
@@ -222,4 +276,80 @@ it('F6 a normal market purchase passes and a person credited to both cohorts and
   expect(returned(() => runReplay(file)).failure).toEqual(failure);
   vi.restoreAllMocks();
   expect(runReplay(file).failure).toBeNull();
+}, TIMEOUT);
+
+it('R4 a reload-only P1 record retains and replays its Planning checkpoint', () => {
+  const fault = (): Execute => {
+    let calls = 0;
+    return (value, raw) => {
+      const input = value as S, result = succeeded(realExecute(input, raw));
+      const step = ++calls;
+      if (step === 1) result.next.outside.tiles[11].knownBy = result.next.outside.tiles[10].knownBy;
+      if (step === 3 && input.outside.tiles[10].knownBy !== input.outside.tiles[11].knownBy)
+        result.next.player.character.health = NaN;
+      return result;
+    };
+  };
+  expect(runGuard(RUN, { commands: LEVIES, execute: fault() }).failure).toBeNull();
+  const out = returned(() => runGuard(RUN, { commands: LEVIES, execute: fault(), reloadAt: 2 }));
+  const failure = { property: 'P1', step: 3,
+    message: 'Successful command returned an invalid live session.' } as const;
+  expect(out.failure).toEqual(failure);
+  const file = portable(toReplay(RUN, out)), before = JSON.stringify(file);
+  vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementation(fault());
+  // RED: non-P5 recording drops the reload and playback returns failure: null.
+  expect(returned(() => runReplay(file)).failure).toEqual(failure);
+  expect(file.reloadAt).toBe(2);
+  expect(JSON.stringify(file)).toBe(before);
+  vi.restoreAllMocks();
+  expect(runReplay(file).failure).toBeNull();
+}, TIMEOUT);
+
+it('R5 a P5 fixture rejects a checkpoint beyond its command tape', () => {
+  const a = runGuard(RUN, { commands: LEVIES, execute: aliasFault() });
+  const b = runGuard(RUN, { commands: LEVIES, execute: aliasFault(), reloadAt: 2 });
+  const failure = { property: 'P5', step: 3, message: 'Reload changed continuation at step 3.' } as const;
+  expect(compareReload(a, b)).toEqual(failure);
+  const file = portable({ ...toReplay(RUN, { ...b, failure }), reloadAt: 4 });
+  const before = JSON.stringify(file);
+  let thrown: unknown;
+  try { runReplay(file); } catch (error) { thrown = error; }
+  // RED: the guard exhausts all three commands without reloading and accepts the fixture.
+  expect(thrown).toEqual(Error('Replay checkpoint was not reached.'));
+  expect(JSON.stringify(file)).toBe(before);
+}, TIMEOUT);
+
+it('R1 a generated P4 fixture retains both traces and rechecks a draw-only divergence', async () => {
+  const draws = await import('./guard-bot/commands.js');
+  const run = { ...RUN, weeks: 1 };
+  const refusal = { success: false, error: { code: 'INVALID_COMMAND', message: 'Command must contain plain data fields.' } };
+  expect(realExecute(startSession(run), null)).toEqual(refusal);
+  expect(realExecute(startSession(run), [])).toEqual(refusal);
+  const identities = new WeakMap<() => number, null | unknown[]>();
+  let runs = 0;
+  vi.spyOn(draws, 'drawCommand').mockImplementation((_state, random) => {
+    if (!identities.has(random)) identities.set(random, runs++ % 2 === 0 ? null : []);
+    return identities.get(random);
+  });
+  const a = runGuard(run), b = runGuard(run);
+  expect(a.failure).toBeNull(); expect(b.failure).toBeNull();
+  expect(a.hashes).toEqual(b.hashes);
+  expect(a.commands).toEqual([...Array.from({ length: 12 }, () => null),
+    { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 }]);
+  expect(b.commands).toEqual([...Array.from({ length: 12 }, () => []),
+    { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 }]);
+  const failure = { property: 'P4', step: 1, message: 'Runs differ at step 1.' } as const;
+  expect(compareRuns(a, b)).toEqual(failure);
+  const recordPair = toReplay as (info: GuardRun, result: GuardResult, reference: GuardResult) => ReplayFile;
+  const file = portable(recordPair(run, { ...b, failure }, a)), before = JSON.stringify(file);
+  // RED: the old recorder drops the first trace, then plays the second tape twice.
+  expect(returned(() => runReplay(file)).failure).toEqual(failure);
+  expect(file.version).toBe(2);
+  expect(file.commands).toEqual(b.commands);
+  expect(Reflect.get(file, 'hashes')).toEqual(b.hashes);
+  expect(Reflect.get(file, 'reference')).toEqual({ commands: a.commands, hashes: a.hashes });
+  expect(JSON.stringify(file)).toBe(before);
+  vi.restoreAllMocks();
+  expect(runReplay(file).failure).toBeNull();
+  expect(JSON.stringify(file)).toBe(before);
 }, TIMEOUT);

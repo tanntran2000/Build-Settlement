@@ -19,10 +19,10 @@ function failure(property: GuardFailure['property'], message: string): GuardFail
   return { property, step: 0, message };
 }
 
-function headcount(state: CharacterLifeSessionState): number {
+function headcount(state: CharacterLifeSessionState): { cohorts: number; npcs: number } {
   const settlement = state.city.world.settlements[state.city.world.activeSettlementId!];
-  return settlement.cohorts.reduce((sum, cohort) => sum + cohort.count, 0) +
-    new Set(state.npcs.map(npc => npc.character.id)).size;
+  return { cohorts: settlement.cohorts.reduce((sum, cohort) => sum + cohort.count, 0),
+    npcs: new Set(state.npcs.map(npc => npc.character.id)).size };
 }
 
 // This oracle reads transaction/report evidence, never the observed headcount delta.
@@ -30,22 +30,26 @@ export function checkHeadcount(before: CharacterLifeSessionState, raw: unknown,
   result: Extract<CharacterLifeCommandResult, { success: true }>): GuardFailure | null {
   const command = raw !== null && typeof raw === 'object' ? raw as Record<string, unknown> : {};
   const type = typeof command.type === 'string' ? command.type : 'MALFORMED';
-  let allowed = 0;
-  if (type === 'BUY_NPC') allowed = 1;
+  let allowedCohorts = 0, allowedNpcs = 0;
+  if (type === 'BUY_NPC') allowedNpcs = 1;
   else if (type === 'SELL_NPC' || type === 'RELEASE_NPC' ||
-    (type === 'ANSWER_NOTICE' && command.choice === 'release')) allowed = -1;
+    (type === 'ANSWER_NOTICE' && command.choice === 'release')) allowedNpcs = -1;
   else if (type === 'BID_NPC') {
     const opening = before.city.society!.acquisition.lots.find(lot => lot.source === command.source);
     const closing = result.next.city.society!.acquisition.lots.find(lot => lot.source === command.source);
-    if (opening?.status === 'open' && closing?.status === 'won') allowed = 1;
+    if (opening?.status === 'open' && closing?.status === 'won') allowedNpcs = 1;
   } else if (type === 'END_WEEK') {
     const report = result.report;
     // Bought/sold/released are summaries of commands already counted earlier this week.
-    allowed = (report?.immigration?.arrivals ?? 0) - (report?.crimeEvent?.event?.soldiersKilled ?? 0) -
-      (report?.household?.left.length ?? 0) - (report?.crimeEvent?.wifeSaved ? 1 : 0);
+    allowedCohorts = (report?.immigration?.arrivals ?? 0) - (report?.crimeEvent?.event?.soldiersKilled ?? 0);
+    allowedNpcs = -(report?.household?.left.length ?? 0) - (report?.crimeEvent?.wifeSaved ? 1 : 0);
   }
-  const actual = headcount(result.next) - headcount(before);
-  return actual === allowed ? null : failure('P1', `Headcount changed by ${actual}; ${type} allows ${allowed}.`);
+  const opening = headcount(before), closing = headcount(result.next);
+  const cohorts = closing.cohorts - opening.cohorts, npcs = closing.npcs - opening.npcs;
+  const actual = cohorts + npcs, allowed = allowedCohorts + allowedNpcs;
+  if (actual !== allowed) return failure('P1', `Headcount changed by ${actual}; ${type} allows ${allowed}.`);
+  return cohorts === allowedCohorts && npcs === allowedNpcs ? null
+    : failure('P1', `Headcount components disagree with ${type} budget.`);
 }
 
 // This checker has no run position; the loop attaches its one-based step.
