@@ -51,7 +51,8 @@ function measure(name: string, work: () => void) {
   try { work(); } finally { testTimes.push({ name, milliseconds: performance.now() - start }); }
 }
 function record(run: GuardRun, result: GuardResult, role: string, milliseconds: number, reloadAt?: number) {
-  const replay = result.failure ? toReplay(run, result) : null;
+  const replay = result.failure ? toReplay(run, { ...result,
+    ...(reloadAt === undefined ? {} : { reloadAt }) }) : null;
   const row: RunRecord = { run, role, milliseconds, steps: result.commands.length,
     weeksPlayed: result.weeksPlayed, fallen: result.fallen, ...(reloadAt === undefined ? {} : { reloadAt }),
     failure: result.failure, replay };

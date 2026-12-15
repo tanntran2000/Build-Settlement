@@ -11,6 +11,7 @@ export interface GuardResult {
   weeksPlayed: number;
   fallen: boolean;
   failure: GuardFailure | null;
+  reloadAt?: number;
 }
 export interface ReplayFile extends GuardRun {
   version: 1;
@@ -19,5 +20,6 @@ export interface ReplayFile extends GuardRun {
   property: PropertyId;
   message: string;
   saveHashBefore: string;
+  reloadAt?: number;
 }
 export type Execute = (session: unknown, raw: unknown) => CharacterLifeCommandResult;

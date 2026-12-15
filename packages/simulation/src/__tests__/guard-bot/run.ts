@@ -36,6 +36,24 @@ function finishWeek(state: CharacterLifeSessionState): unknown {
   return { type: 'END_WEEK', ...base, expectedWeek: state.city.world.week };
 }
 
+function forcedType(state: CharacterLifeSessionState, actions: number): string | null {
+  if (state.city.phase === 'report') return 'NEXT_WEEK';
+  if (actions < 12) return null;
+  if (state.city.society!.pendingCard) return 'CHOOSE_CARD_OPTION';
+  if (state.player.purse.robbery) return 'ANSWER_ROBBERY';
+  if (state.player.actions.pending) return 'ANSWER_REFUSAL';
+  return 'END_WEEK';
+}
+
+function advanced(before: CharacterLifeSessionState, next: CharacterLifeSessionState, type: string): boolean {
+  if (type === 'END_WEEK') return next.city.phase === 'report' && next.city.world.week === before.city.world.week + 1;
+  if (type === 'NEXT_WEEK') return next.city.phase === 'planning' && next.city.world.week === before.city.world.week;
+  if (type === 'CHOOSE_CARD_OPTION') return next.city.society!.pendingCard === null;
+  if (type === 'ANSWER_ROBBERY') return next.player.purse.robbery === null;
+  if (type === 'ANSWER_REFUSAL') return next.player.actions.pending === null;
+  return false;
+}
+
 function refusalProbe(before: CharacterLifeSessionState, raw: unknown, execute: Execute): GuardFailure | null {
   const probe = structuredClone(before), hash = properties.saveHash(probe);
   let thrown: { value: unknown } | undefined;
@@ -64,10 +82,12 @@ export function runGuard(run: GuardRun,
   opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number;
     onRefusal?: (type: string, code: string, message: string, step: number, detail?: string) => void } = {}): GuardResult {
   let state = startSession(run), actions = 0, reportDrawn = false, mustProbeFall = false;
+  const stalledAttempts = new Map<string, number>();
   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
     [...commands.ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }])),
-  weeksPlayed: 0, fallen: false, failure: null };
+  weeksPlayed: 0, fallen: false, failure: null,
+  ...(opts.reloadAt === undefined ? {} : { reloadAt: opts.reloadAt }) };
   if (opts.reloadAt !== undefined && (!Number.isSafeInteger(opts.reloadAt) || opts.reloadAt < 1))
     throw Error('reloadAt must be a positive step.');
   while (mustProbeFall || result.weeksPlayed < run.weeks) {
@@ -83,6 +103,8 @@ export function runGuard(run: GuardRun,
     } else raw = actions >= 12 ? finishWeek(state) : commands.drawCommand(state, random);
 
     const before = deepFreeze(structuredClone(state)), beforeText = JSON.stringify(before);
+    const wasFallen = before.city.society!.crisis.stage === 'fallen';
+    const forced = wasFallen ? null : forcedType(before, actions);
     result.commands.push(structuredClone(raw));
     const step = result.commands.length, type = typeOf(raw);
     result.coverage[type].tried++;
@@ -91,27 +113,44 @@ export function runGuard(run: GuardRun,
     let failure = properties.checkStep(before, beforeText, outcome, true);
     if (!('thrown' in outcome) && !outcome.success) {
       // Diagnostics count the played command once, never its unfrozen mutation probe.
-      const detail = opts.onRefusal && type === 'PLACE_CRAFT_ORDER' && outcome.error.code === 'NO_WORKSHOP'
-        ? workshopReason(before, raw) : undefined;
-      opts.onRefusal?.(type, outcome.error.code, outcome.error.message, step, detail);
+      const error = outcome.error;
+      if (typeof error?.code === 'string' && error.code.trim() &&
+          typeof error?.message === 'string' && error.message.trim()) {
+        const detail = opts.onRefusal && type === 'PLACE_CRAFT_ORDER' && error.code === 'NO_WORKSHOP'
+          ? workshopReason(before, raw) : undefined;
+        opts.onRefusal?.(type, error.code, error.message, step, detail);
+      }
       const probe = refusalProbe(before, raw, execute);
       if (probe && (probe.property === 'P2' || !failure)) failure = probe;
+    }
+    const fallenRefusal = !('thrown' in outcome) && !outcome.success && outcome.error?.code === 'CITY_FALLEN';
+    if (!failure && wasFallen !== fallenRefusal) failure = { property: 'P6', step,
+      message: wasFallen ? 'Fallen input must refuse with CITY_FALLEN.' : 'CITY_FALLEN refusal from a live city.' };
+    if (!failure && !('thrown' in outcome) && outcome.success)
+      failure = properties.checkHeadcount(before, raw, outcome);
+    const progressed = !failure && !('thrown' in outcome) && outcome.success && advanced(before, outcome.next, type);
+    // A phase change without a week change must not erase a stalled END_WEEK.
+    if (progressed) stalledAttempts.delete(type);
+    else if (forced === type) {
+      const attempts = (stalledAttempts.get(type) ?? 0) + 1;
+      stalledAttempts.set(type, attempts);
+      if (!failure && attempts >= 3) failure = { property: 'P6', step,
+        message: `Forced ${type} did not advance after 3 attempts.` };
     }
     if (!('thrown' in outcome) && outcome.success) result.coverage[type].accepted++;
     if (!failure && !('thrown' in outcome) && outcome.success) state = outcome.next;
     result.hashes.push(properties.saveHash(state));
     if (failure) { result.failure = { ...failure, step }; break; }
-    if (!('thrown' in outcome) && !outcome.success && outcome.error.code === 'CITY_FALLEN') {
+    if (wasFallen && fallenRefusal) {
       result.fallen = true;
       break;
     }
-    if (mustProbeFall) throw Error('A fallen city did not refuse its probe.');
-    if (!('thrown' in outcome) && outcome.success && type === 'END_WEEK') {
+    if (type === 'END_WEEK' && progressed) {
       result.weeksPlayed++;
       actions = 0;
       reportDrawn = false;
     } else if (before.city.phase === 'planning') actions++;
-    if (!('thrown' in outcome) && outcome.success && type === 'NEXT_WEEK') reportDrawn = false;
+    if (type === 'NEXT_WEEK' && progressed) reportDrawn = false;
     mustProbeFall = state.city.society!.crisis.stage === 'fallen';
     if (mustProbeFall) result.fallen = true;
     if (step === opts.reloadAt) {
@@ -148,11 +187,21 @@ export function compareReload(a: GuardResult, b: GuardResult): GuardFailure | nu
 export function toReplay(run: GuardRun, result: GuardResult): ReplayFile {
   if (!result.failure) throw Error('Only a failed result can become a failure replay.');
   const { step, property, message } = result.failure;
+  if (property === 'P5' && result.reloadAt === undefined) throw Error('P5 replay requires a Planning reload step.');
   return { version: 1, ...run, commands: structuredClone(result.commands), failingStep: step, property, message,
-    saveHashBefore: step === 1 ? properties.saveHash(startSession(run)) : result.hashes[step - 2] };
+    saveHashBefore: step === 1 ? properties.saveHash(startSession(run)) : result.hashes[step - 2],
+    ...(property === 'P5' ? { reloadAt: result.reloadAt } : {}) };
 }
 
 export function runReplay(file: ReplayFile): GuardResult {
   if (file.version !== 1) throw Error('Unsupported guard replay version.');
-  return runGuard({ seed: file.seed, difficulty: file.difficulty, weeks: file.weeks }, { commands: file.commands });
+  const run: GuardRun = { seed: file.seed, difficulty: file.difficulty, weeks: file.weeks };
+  const plain = runGuard(run, { commands: file.commands });
+  if (plain.failure || (file.property !== 'P4' && file.property !== 'P5')) return plain;
+  if (file.property === 'P5' && file.reloadAt === undefined) throw Error('P5 replay requires a Planning reload step.');
+  const repeated = runGuard(run, { commands: file.commands,
+    ...(file.property === 'P5' ? { reloadAt: file.reloadAt } : {}) });
+  if (!repeated.failure) repeated.failure = file.property === 'P4'
+    ? compareRuns(plain, repeated) : compareReload(plain, repeated);
+  return repeated;
 }
