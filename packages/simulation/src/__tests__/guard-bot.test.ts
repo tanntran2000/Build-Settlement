@@ -1,0 +1,230 @@
+/// <reference types="vite/client" />
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { isAbsolute, relative, resolve, sep, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { performance } from 'node:perf_hooks';
+import { afterAll, describe, expect, it } from 'vitest';
+import { createSeededRandom, type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
+import { executeCharacterLifeCommand } from '../character-life-command.js';
+import { ALL_COMMAND_TYPES } from './guard-bot/commands.js';
+import { runGuard, compareRuns, compareReload, runReplay, toReplay } from './guard-bot/run.js';
+import type { GuardRun, GuardResult, ReplayFile } from './guard-bot/types.js';
+
+type Coverage = GuardResult['coverage'];
+type OpenKind = 'card' | 'robbery' | 'refusal' | 'notice';
+interface Trace { planning: number[]; open: Record<OpenKind, number[]> }
+interface RunRecord {
+  run: GuardRun; role: string; milliseconds: number; steps: number; weeksPlayed: number; fallen: boolean;
+  reloadAt?: number; failure: GuardResult['failure']; replay: ReplayFile | null;
+}
+const records: RunRecord[] = [];
+const testTimes: { name: string; milliseconds: number }[] = [];
+const coverage: Coverage = Object.fromEntries([...ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }]));
+const committed = import.meta.glob<ReplayFile>('./fixtures/guard-bot/*.json', { eager: true, import: 'default' });
+// Four times each test's maximum in fixed-4/5/6, rounded up to ten seconds.
+const FIXED_TIMEOUTS: Record<string, number> = {
+  'fixed-1-normal': 20_000, 'fixed-1-easy': 20_000,
+  'fixed-2-normal': 20_000, 'fixed-2-easy': 30_000,
+  'determinism-1': 10_000,
+  coverage: 10_000, 'committed-replays': 10_000,
+};
+const DEEP_TIMEOUT = 3_600_000; // Provisional until this task's first deep measurement.
+
+function emit(label: string, value: unknown) { process.stdout.write(label + ' ' + JSON.stringify(value) + '\n'); }
+function printCoverage() {
+  process.stdout.write('COMMAND\tTRIED\tACCEPTED\n' + Object.entries(coverage)
+    .map(([type, count]) => `${type}\t${count.tried}\t${count.accepted}`).join('\n') + '\n');
+}
+function addCoverage(result: GuardResult) {
+  for (const type of Object.keys(coverage)) {
+    coverage[type].tried += result.coverage[type].tried;
+    coverage[type].accepted += result.coverage[type].accepted;
+  }
+}
+function measure(name: string, work: () => void) {
+  const start = performance.now();
+  try { work(); } finally { testTimes.push({ name, milliseconds: performance.now() - start }); }
+}
+function record(run: GuardRun, result: GuardResult, role: string, milliseconds: number, reloadAt?: number) {
+  const replay = result.failure ? toReplay(run, result) : null;
+  const row: RunRecord = { run, role, milliseconds, steps: result.commands.length,
+    weeksPlayed: result.weeksPlayed, fallen: result.fallen, ...(reloadAt === undefined ? {} : { reloadAt }),
+    failure: result.failure, replay };
+  records.push(row);
+  if (replay) emit('GUARD_BOT_FAILURE', row);
+  return row;
+}
+function measuredRun(run: GuardRun, role: string, options: Parameters<typeof runGuard>[1] = {}) {
+  const start = performance.now();
+  const result = runGuard(run, options);
+  const row = record(run, result, role, performance.now() - start, options.reloadAt);
+  return { result, row };
+}
+function baseline(run: GuardRun) {
+  const trace: Trace = { planning: [], open: { card: [], robbery: [], refusal: [], notice: [] } };
+  let step = 0;
+  const execute = (value: unknown, raw: unknown) => {
+    const input = value as CharacterLifeSessionState;
+    const result = executeCharacterLifeCommand(input, raw);
+    if (Object.isFrozen(input)) {
+      step++;
+      const state = result.success ? result.next : input;
+      if (state.city.phase === 'planning') {
+        trace.planning.push(step);
+        if (state.city.society!.pendingCard) trace.open.card.push(step);
+        if (state.player.purse.robbery) trace.open.robbery.push(step);
+        if (state.player.actions.pending) trace.open.refusal.push(step);
+        if (Array.isArray(state.npcs) && state.npcs.some(npc => npc.household.notice !== null)) trace.open.notice.push(step);
+      }
+    }
+    return result;
+  };
+  const measured = measuredRun(run, 'fixed-baseline', { execute });
+  addCoverage(measured.result);
+  return { ...measured, trace };
+}
+function positive(name: string, fallback?: number): number {
+  const text = process.env[name];
+  const value = text === undefined ? fallback : /^\d+$/.test(text) ? Number(text) : NaN;
+  if (!Number.isSafeInteger(value) || value === undefined || value < 1) throw Error(name + ' must be a positive integer.');
+  return value;
+}
+function outputFolder(): string | undefined {
+  const output = process.env.GUARD_BOT_OUT;
+  if (output === undefined) return undefined;
+  const root = fileURLToPath(new URL('../../../../', import.meta.url));
+  const destination = resolve(output), path = relative(root, destination);
+  if (!isAbsolute(output) || path === '' || (path !== '..' && !path.startsWith('..' + sep) && !isAbsolute(path)))
+    throw Error('GUARD_BOT_OUT must be an absolute folder outside the repository.');
+  return destination;
+}
+
+if (process.env.GUARD_BOT_SEEDS !== undefined) {
+  const count = positive('GUARD_BOT_SEEDS'), weeks = positive('GUARD_BOT_WEEKS', 104);
+  const firstText = process.env.GUARD_BOT_FIRST_SEED ?? '1000';
+  const first = /^\d+$/.test(firstText) ? Number(firstText) : NaN;
+  if (!Number.isSafeInteger(first) || first < 0 || first + count - 1 > 0xffffffff)
+    throw Error('Deep seed range must fit uint32.');
+  const output = outputFolder();
+  describe('guard bot deep mode', () => {
+    it('plays both difficulties for every requested seed and reports every failure', () => {
+      const start = performance.now(), replayFiles: string[] = [];
+      if (output) mkdirSync(output, { recursive: true });
+      for (let seed = first; seed < first + count; seed++) for (const difficulty of ['normal', 'easy'] as const) {
+        const run: GuardRun = { seed, difficulty, weeks };
+        const { result, row } = measuredRun(run, 'deep', { execute: executeCharacterLifeCommand });
+        addCoverage(result);
+        if (output && row.replay) {
+          const path = join(output, `${row.replay.property}-seed-${seed}-${difficulty}-step-${row.replay.failingStep}.json`);
+          writeFileSync(path, JSON.stringify(row.replay, null, 2) + '\n', 'utf8');
+          replayFiles.push(path);
+        }
+      }
+      const milliseconds = performance.now() - start;
+      testTimes.push({ name: 'deep', milliseconds });
+      const failures = records.filter(row => row.failure !== null);
+      const failuresByProperty = Object.fromEntries(['P1', 'P2', 'P3', 'P4', 'P5', 'P6'].map(property =>
+        [property, failures.filter(row => row.failure!.property === property).length]));
+      const summary = { mode: 'deep', firstSeed: first, seedCount: count, weeks, runs: records.length,
+        steps: records.reduce((sum, row) => sum + row.steps, 0), failuresByProperty, coverage, milliseconds,
+        testTimes, replayFiles, records };
+      if (output) writeFileSync(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+      emit('GUARD_DEEP_SUMMARY', summary);
+      printCoverage();
+      expect(records).toHaveLength(count * 2);
+      expect(failures, 'See the complete GUARD_DEEP_SUMMARY above.').toEqual([]);
+    }, DEEP_TIMEOUT);
+  });
+} else {
+  const start = performance.now();
+  const output = outputFolder();
+  const runs: GuardRun[] = [1, 2].flatMap(seed => (['normal', 'easy'] as DifficultyId[])
+    .map(difficulty => ({ seed, difficulty, weeks: 12 })));
+  const cache = new Map<string, ReturnType<typeof baseline>>();
+  let extraReloadChosen = false;
+  describe('guard bot fixed set', () => {
+    afterAll(() => {
+      const summary = { mode: 'fixed', milliseconds: performance.now() - start,
+        baselineRuns: runs.length, testTimes, coverage, records };
+      if (output) {
+        mkdirSync(output, { recursive: true });
+        writeFileSync(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+      }
+      emit('GUARD_FIXED_SUMMARY', summary);
+      printCoverage();
+    });
+    for (const run of runs) it(`seed ${run.seed} ${run.difficulty} completes without a guard failure and reloads in Planning`, () => {
+      measure(`fixed-${run.seed}-${run.difficulty}`, () => {
+        const plain = baseline(run);
+        cache.set(run.seed + '-' + run.difficulty, plain);
+        const last = plain.result.failure?.step ?? Infinity;
+        const eligible = plain.trace.planning.filter(step => step < last);
+        const random = createSeededRandom((run.seed ^ 0x5a5a5a5a) >>> 0);
+        const targets = new Map<number, string[]>();
+        const choose = (steps: number[], role: string) => {
+          const choices = steps.filter(step => step < last);
+          if (!choices.length) return;
+          const step = choices[Math.floor(random() * choices.length)];
+          targets.set(step, [...(targets.get(step) ?? []), role]);
+        };
+        choose(eligible, 'seeded');
+        if (!extraReloadChosen) {
+          let firstOpen: { step: number; kind: OpenKind } | undefined;
+          for (const kind of ['card', 'robbery', 'refusal'] as const) {
+            const step = plain.trace.open[kind].find(value => value < last);
+            if (step !== undefined && (!firstOpen || step < firstOpen.step)) firstOpen = { step, kind };
+          }
+          if (firstOpen) {
+            targets.set(firstOpen.step, [...(targets.get(firstOpen.step) ?? []), 'open-' + firstOpen.kind]);
+            extraReloadChosen = true;
+          }
+        }
+        const checks: { failure: GuardResult['failure']; difference: ReturnType<typeof compareReload> }[] = [];
+        for (const [step, roles] of targets) {
+          const { result } = measuredRun(run, 'reload-' + roles.join('+'), { commands: plain.result.commands, reloadAt: step });
+          const difference = compareReload(plain.result, result);
+          if (difference) record(run, { ...result, failure: difference }, 'reload-comparison', 0, step);
+          checks.push({ failure: result.failure, difference });
+        }
+        expect(plain.result.failure, JSON.stringify(plain.row.replay)).toBeNull();
+        expect(eligible.length, 'A nonfallen fixed run must offer a Planning checkpoint.').toBeGreaterThan(0);
+        expect(checks.length).toBe(targets.size);
+        for (const check of checks) {
+          expect(check.failure).toBeNull();
+          expect(check.difference).toBeNull();
+        }
+        expect(plain.result.fallen || plain.result.weeksPlayed === 12).toBe(true);
+      });
+    }, FIXED_TIMEOUTS[`fixed-${run.seed}-${run.difficulty}`]);
+    for (const seed of [1]) it(`seed ${seed} normal has the same commands and step hashes in a second generated run`, () => {
+      measure('determinism-' + seed, () => {
+        const plain = cache.get(seed + '-normal');
+        expect(plain, 'The baseline must run before the determinism check.').toBeDefined();
+        if (!plain) throw Error('Missing fixed baseline.');
+        const { result, row } = measuredRun({ seed, difficulty: 'normal', weeks: 12 }, 'determinism');
+        const difference = compareRuns(plain.result, result);
+        if (difference) record(row.run, { ...result, failure: difference }, 'determinism-comparison', 0);
+        expect(plain.result.failure, JSON.stringify(plain.row.replay)).toBeNull();
+        expect(result.failure, JSON.stringify(row.replay)).toBeNull();
+        expect(difference).toBeNull();
+      });
+    }, FIXED_TIMEOUTS[`determinism-${seed}`]);
+    it('tries all 48 command types across the four fixed baselines', () => {
+      measure('coverage', () => {
+        expect(cache.size).toBe(4);
+        expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
+        for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);
+      });
+    }, FIXED_TIMEOUTS.coverage);
+    it('replays every committed regression and accepts an empty replay folder', () => {
+      measure('committed-replays', () => {
+        for (const [name, file] of Object.entries(committed)) {
+          expect(file.version, name).toBe(1);
+          expect(Array.isArray(file.commands), name).toBe(true);
+          const result = runReplay(file);
+          expect(result.failure, name + ': ' + JSON.stringify(file)).toBeNull();
+        }
+      });
+    }, FIXED_TIMEOUTS['committed-replays']);
+  });
+}
