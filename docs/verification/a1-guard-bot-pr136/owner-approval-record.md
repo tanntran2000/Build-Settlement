@@ -21,6 +21,11 @@ Owner: Tân. Every quote below is verbatim and listed in order. Each was given i
 | 15 | "Sửa nhỏ R2, Astra xem lại riêng R2 (Recommended)" | Astra round 3 FAIL (one P2 on R2): R2b only; Astra round 4 on R2 only | Correction 8 `b4e3542` |
 | 16 | "Chạy riêng test 5 lần, rồi chạy lại smoke 1 lần (Recommended)" | Smoke 553/1 at `d642dda` (`outside.spec.ts` Start-screen timeout): a targeted ×5 repeat, then one full rerun | `brief-fix3-rerun.md` |
 | 17 | "Mở DEPS-04 nhỏ: chỉ nâng semver lên 7.8.6 trong lockfile (Recommended)" | Required CI audit fails on GHSA-rfgr-cjwv-66j6, published after the last green run. Fix it in a separate lockfile-only WP, not in this PR | DEPS-04 WP `9a3c00d` on `docs/deps-04` |
+| 18 | "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)" | After DEPS-04 PR #137 merges, merge `main` into this branch. Run fresh CI and a full re-test, because re-running the old CI would reuse the old checkout | `brief-merge-main.md`; merge `32472f7` |
+| 19 | "Chạy lại smoke 1 lần, giữ máy thức (Recommended)" | The Builder smoke at `32472f7` was 552/2: both failures hit at the moments the laptop woke from sleep. One full rerun, with a keep-awake hold | `brief-merge-smoke-rerun.md`; `MERGE-REPORT.md` |
+| 20 | "Chạy lại smoke 1 lần, anh giữ máy mở nắp (Recommended)" | The Tester smoke at `32472f7` was 553/1 (`ERR_NETWORK_IO_SUSPENDED` during a laptop sleep). One Tester smoke rerun, with the lid kept open | `claude-tester/smoke-rerun-32472f7.txt` |
+
+Two messages from the owner, verbatim, about merge state: "136 đã merg và xanh" and "136 đã xanh và merg". When Claude checked, PR #136 was still open. The first message matched DEPS-04 PR #137, which was merged with main CI green. The second matched PR #136's fresh CI, which was green at `32472f7`. Neither was treated as a G5 decision. The owner also relayed: "Dot báo 136 chưa đủ điều kiện merf".
 
 Earlier standing rules also applied:
 

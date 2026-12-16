@@ -9,8 +9,10 @@
   - `f9f086a` test(simulation): guard bot replays P4/P5, bounds forced steps, checks headcount
   - `bcf31a7` test(simulation): guard bot keeps both P4 tapes, separate headcounts, reload checkpoints
   - `d642dda` test(simulation): guard bot matches forced actions before dispatch
-- **Head:** `d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25`, tree `6b302e07ddbec7b6f7bdb445ee3b2643b2d7858c`
-- **Base:** `main` `2878e4d486afef1f4e3367dc7b40839ae58ce6e6` (tree `bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b`)
+  - `32472f7` Merge main (DEPS-04 semver update) into feat/a1-guard-bot, with parents `d642dda` and `0669f74`. The merge brings in only `package-lock.json` (+4/−4) from DEPS-04 PR #137. The owner chose this, verbatim: "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)".
+- **Head (final, for G5):** `32472f79965eb969d0637e22821e7e745ca4879c`, tree `de93e430de37eef9e2bc276fcbd0b057e087cf0d`.
+- **Last code head** (reviewed in Astra rounds 1–4): `d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25`, tree `6b302e07ddbec7b6f7bdb445ee3b2643b2d7858c`.
+- **Base:** `main` `0669f7447851b7bc4cee6ba4d5601c0effdf42a9`, tree `016613f2af868eab3a50bf03121bdfb9fac943e1`, which is DEPS-04 merged. The branch is up to date. The original base was `2878e4d`.
 - **Diff:** 8 files, +1,981/−0, all inside the 8-path allowlist:
   - `packages/core/src/index.ts`: only the two Correction 2 re-exports, +2;
   - `packages/simulation/src/__tests__/guard-bot/{types,commands,properties,run}.ts`;
@@ -22,7 +24,45 @@
 - **Plan:** `docs/superpowers/plans/2026-12-15-a1-guard-bot.md` on `docs/a1-guard-bot`: G1 `2e56275`, Corrections 1–8, latest `b4e3542`.
 - **Tester:** Claude (Orchestrator/Tester). **Date:** 2026-12-16 (UTC).
 
-## Result at the exact head (Claude, Tester)
+## Result at the final head `32472f7` (Claude, Tester)
+
+- **Gates log:** `claude-tester/gates-and-smoke-32472f7.txt`, UTC 2026-12-16T08:14:49Z–10:32:45Z. Status was clean at the start.
+- **Smoke rerun:** `claude-tester/smoke-rerun-32472f7.txt`, UTC 2026-12-16T11:07:30Z–11:55:46Z.
+
+| Gate | Exit | Seconds | Result |
+|---|---:|---:|---|
+| `git diff --check origin/main...HEAD` | 0 | 1 | PASS |
+| `npm run lint` | 0 | 72 | PASS |
+| `npm run typecheck` | 0 | 130 | PASS |
+| `npm run check:architecture` | 0 | 14 | PASS |
+| `npm run test:architecture` | 0 | 72 | 154/154 |
+| `npm test` | 0 | 187 | 4,131/4,131 (201 files) |
+| `npm run build` | 0 | 70 | PASS |
+| `CI=1 npm run test:smoke` (first) | 1 | 7,729 | 553/1, laptop sleep (below) |
+| `CI=1 npm run test:smoke` (owner-approved rerun) | 0 | 2,896 | **554/554 (48.0 min)** |
+
+**First smoke failure.** `npc-actions.spec.ts:108` at 1600 px failed. Its `page.goto` returned `net::ERR_NETWORK_IO_SUSPENDED`.
+
+- The Windows System log shows the laptop entering sleep at 09:15:24Z and resuming at 09:15:26Z (Kernel-Power 42/107). This happened despite a session keep-awake hold, which only blocks idle sleep.
+- Claude copied the failure folder before the rerun: `claude-tester/merge-smoke-failure-copy/`, error context only. The 587 KB trace is listed in `LOCAL-ONLY-ARTIFACTS.txt`.
+- Owner, verbatim: "Chạy lại smoke 1 lần, anh giữ máy mở nắp (Recommended)". The single rerun passed, and the log shows no sleep event during it.
+
+**Builder at `32472f7`** (`builder/local-drafts/delivery/MERGE-REPORT.md`, runner logs in `builder/local-drafts/delivery/runner-merge/`):
+
+- The merge staged only `package-lock.json`. The new commit has two parents, `d642dda` and `0669f74`.
+- `npm ci` passed. `npm audit` found 0 vulnerabilities.
+- Gates 1–7 exited 0: 154 architecture, 4,131 unit.
+- The first smoke was 552/2. Both failures came at laptop wake-ups at 06:38Z and 06:47Z.
+  - Owner, verbatim: "Chạy lại smoke 1 lần, giữ máy thức (Recommended)".
+  - The rerun passed 554/554 and was pushed.
+
+**Required CI at `32472f7`:**
+
+- `quality-gate` run [49750536572](https://github.com/tanntran2000/Build-Settlement/actions/runs/49750536572) passed, including npm audit and smoke.
+- Claude Code Review run 49750536533 passed.
+- The repo is private on the free plan, so branch protection is not enforced. The merger checks by hand.
+
+## Result at the last code head `d642dda` (Claude, Tester)
 
 - **Log:** `claude-tester/gates-and-smoke-d642dda.txt`, from the runner `claude-tester/run-gates-ci-utc.sh` (it exports `CI=1` before the smoke).
 - **Time:** UTC 2026-12-16T01:59:17Z–03:09:21Z. Status was clean at the start.
@@ -119,6 +159,7 @@ Timeouts were never loosened.
 | 2 | Astra, thread `mcp:c4ace1a8-afb7-47ba-ad7c-216e4e1150bd` | `f9f086a` | FAIL: 1 P1, 3 P2, 2 P3 |
 | 3 | Astra, thread `mcp:fa9013b2-ecd6-4f28-99c1-98a35e4f82dc` | `bcf31a7` | FAIL: 1 P2 (R2) |
 | 4 | Astra, thread `mcp:5a00b254-455f-4860-b9f7-a74dedad10b8`, R2b only | `d642dda` | **PASS**, no findings |
+| 5 | Astra, thread `mcp:2adeeada-291b-4abf-8af4-225a17c504e0`, merge commit only | `32472f7` | **PASS**, no P1/P2/P3; the tree is the clean union of its parents |
 
 Reports are in `review/astra-review/`. SHA-256 of each:
 
@@ -126,6 +167,7 @@ Reports are in `review/astra-review/`. SHA-256 of each:
 - r2 `787add7e…`
 - r3 `3cac2a5c…`
 - r4 `b178f3d6…`
+- r5 `912308b9…`
 
 Briefs are in `review/`. The P3 notes on the PR body wording and the docs closeout were Claude's to do; this commit and the refreshed PR body close them.
 

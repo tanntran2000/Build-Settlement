@@ -1,0 +1,11 @@
+A1 guard bot PR #136 independent review, round 5 (Astra) — MERGE COMMIT ONLY. You are the independent Reviewer for Haven (tanntran2000/Build-Settlement), PR #136 (branch feat/a1-guard-bot). Follow AGENTS.md. Read-only: do not edit, commit, push, install, build or run tests or scripts. Use git object commands only (git fetch, git show / git diff / git cat-file on commits) plus file reads; the working tree is in use by the Tester. Read-only `gh` GETs on this repository are allowed. Do not comment on any PR, change any setting, run WMI/process queries or read skills.
+
+Head 32472f79965eb969d0637e22821e7e745ca4879c (tree de93e430de37eef9e2bc276fcbd0b057e087cf0d), a merge commit with parents d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25 (the A1 head you passed in round 4, mcp:5a00b254) and 0669f7447851b7bc4cee6ba4d5601c0effdf42a9 (main after DEPS-04 PR #137, which you passed in mcp:f821e8bb). Run `git fetch origin` first.
+Why: required CI quality-gate at d642dda failed only at npm audit (GHSA-rfgr-cjwv-66j6, semver 7.8.5); a re-run reuses the old checkout, so main was merged in. Owner Tân, verbatim, 2026-12-16: "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)". Builder report: C:/Users/Admin/.t3/local-drafts/a1-guard-bot/delivery/MERGE-REPORT.md (first smoke 552/2 during two laptop sleeps; owner: "Chạy lại smoke 1 lần, giữ máy thức (Recommended)"; rerun 554/554).
+
+Check and report:
+1. The merge is clean and adds nothing else: `git diff d642dda 32472f7` is package-lock.json only (4+/4−), blob e53161b3b1e70cf31df8f8c830331140468b9f5c, identical to main's; `git diff 0669f74 32472f7` is exactly the 8 A1 paths (+1,981/−0) with the same blobs as at d642dda; the tree equals what a clean merge of the two parents gives (no conflict resolution, no evil-merge content).
+2. guard-bot-self.test.ts still SHA-256 dbd0c6aa615f0eac8ca8a1082348d0a2fbad374461bca4cc27fe34067ca42468; no other change to anything you reviewed in rounds 1–4.
+3. Any new risk from the merge. Do not reopen items from earlier rounds.
+
+Write the verdict to C:/Users/Admin/.t3/local-drafts/a1-guard-bot/astra-review/astra-round5.md: first line `VERDICT: PASS` or `VERDICT: FAIL`, then findings by severity (P1/P2/P3) with evidence and the commands you ran. Reply with the verdict and the file's SHA-256.

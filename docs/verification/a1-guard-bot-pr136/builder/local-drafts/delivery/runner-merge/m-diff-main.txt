@@ -1,0 +1,27 @@
+HEAD: 32472f79965eb969d0637e22821e7e745ca4879c
+Tree: de93e430de37eef9e2bc276fcbd0b057e087cf0d
+Base: 0669f7447851b7bc4cee6ba4d5601c0effdf42a9
+Branch: feat/a1-guard-bot
+Phase: m-diff-main
+UTC start: 2026-12-16T05:30:30.727Z
+
+UTC start: 2026-12-16T05:30:30.732Z
+Command: git diff --stat origin/main HEAD
+STDOUT:
+ packages/core/src/index.ts                         |   2 +
+ .../src/__tests__/guard-bot-fixes.test.ts          | 387 ++++++++++++++++
+ .../src/__tests__/guard-bot-self.test.ts           | 511 +++++++++++++++++++++
+ .../simulation/src/__tests__/guard-bot.test.ts     | 246 ++++++++++
+ .../simulation/src/__tests__/guard-bot/commands.ts | 482 +++++++++++++++++++
+ .../src/__tests__/guard-bot/properties.ts          |  86 ++++
+ packages/simulation/src/__tests__/guard-bot/run.ts | 240 ++++++++++
+ .../simulation/src/__tests__/guard-bot/types.ts    |  27 ++
+ 8 files changed, 1981 insertions(+)
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-16T05:30:30.838Z
+
+Phase completed: m-diff-main
+UTC end: 2026-12-16T05:30:30.844Z
