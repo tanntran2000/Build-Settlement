@@ -1667,7 +1667,7 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - "Chạy lại smoke 1 lần, anh giữ máy mở nắp (Recommended)".
   - Merge confirmed by the owner: "136 đã merg và xanh".
 - **Disclosed.**
-  - Four smoke failures across A1 heads, none in a test A1 touches:
+  - Four smoke runs failed across A1 heads, with five failed test cases in total, none in a test A1 touches:
     - two Start-screen `Import checkpoint` timeouts under load (R-040);
     - three failures caused by laptop sleep (Windows Kernel-Power 42/107; `ERR_NETWORK_IO_SUSPENDED`).
     - Each was cleared by a single owner-approved rerun.
