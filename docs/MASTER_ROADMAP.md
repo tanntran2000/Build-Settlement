@@ -27,7 +27,7 @@ Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên 
 | 13 | ROADMAP-01, ROADMAP-02 | This roadmap, direction A with target dates, and the tracker brought up to date on `main` | #124, #128 | 2026-12-11 |
 | 14 | P7-C | NPC ↔ Player: five action points a week, seven actions, consent, refusal and force, NPC requests, jealousy and neglect; Actions panel, refusal and request cards, household report | #125–#127 | 2026-12-11 |
 | 15 | HEADROOM-01, R-037 | Week report loads on first open (first-download headroom); tests wait for the lazy week report | #129, #130 | 2026-12-12 |
-| 16 | P7-D | NPC weekly intents, NPC ↔ NPC bonds, bond arcs with the lord road trait, hidden truths (secrets); all shown on the NPC sheet | #131, #132, #134, #135 | 2026-12-14 |
+| 16 | P7-D | NPC weekly intents, NPC ↔ NPC bonds, bond arcs with the lord road trait, hidden truths (secrets); intents, bonds, arc and secret on the NPC sheet, the lord road trait on the Player profile | #131, #132, #134, #135 | 2026-12-14 |
 | 17 | A1 guard bot, DEPS-04 | Test-only seeded bot that plays through the real command dispatcher and checks invariants every step (500 seeds × 104 weeks, no game failure); semver security update | #136, #137 | 2026-12-16 |
 
 ### Next, in the approved order
