@@ -1587,3 +1587,28 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/p7d-d4-pr135/`](https://github.com/tanntran2000/Build-Settlement/tree/db9e776c08c2c661a20a668a9f4bf4b7d0c4c551/docs/verification/p7d-d4-pr135) on branch `docs/p7-npc-design`, at `db9e776` (169 files, `SHA256SUMS.txt`; one stopped 322 KB Tester log at `d54da92` kept local, hash listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
 - **Owner instructions** (verbatim; full table of 11 in `owner-approval-record.md`): "Giao Step 0 D4 đi"; "Dùng git show + git grep, làm tiếp (Recommended)"; "Duyệt cả 5 theo A (Recommended)"; "Sửa setup 3 test, làm tiếp (Recommended)"; "Nô lệ mua thật từ Chợ nô lệ (Recommended)"; "Đổi npcId null → 'a', làm tiếp (Recommended)"; "Fix it + add 1 test, C33 (Recommended)"; "Buy 2 at Slave Market (Recommended)"; "Give V035 a 20 s limit, C34 (Recommended)"; merge confirmed by the owner: "đã merg và xanh".
 - **Disclosed.** Claude Tester's first gate 6 at `85b049f` failed once: V035 timed out at 5,372 ms against vitest's 5,000 ms default under full-suite load (1,003 ms alone); it went to the owner (Correction 34), and V035 now has an explicit 20 s limit. Astra P3 left open for a later cleanup: `SoloWeekReport.svelte` types its prop as full NPC records while it can now receive name-only departed entries (safe today); the focus test does not measure the outer focus outline. First-download headroom is 1,183 B. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## DEPS-04 (semver 7.8.6, lockfile only) — PR #137 G6 (2026-12-16 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `0669f74`.
+
+- **Why.** Advisory GHSA-rfgr-cjwv-66j6 (moderate ReDoS in `semver` `>=7.0.0 <7.8.6`) was published 2026-12-15T21:16:58Z. After that, `quality-gate` failed at npm audit for every PR, starting with A1 PR #136 run 49696842718. `semver` is a dev-only lint dependency.
+- **What changed.** `package-lock.json` only, +4/−4: `semver` 7.8.5 → 7.8.6, plus the lockfile's copy of the `packages/ui` vite range, which now matches its `package.json`. The game bundle is byte-identical.
+- **Merge.** PR #137 (`chore/deps-04-semver`, one commit) was merged under G5 at 2026-12-16T05:26:15Z (GitHub account `tanntran2000`).
+  - Merge commit: `0669f7447851b7bc4cee6ba4d5601c0effdf42a9`, parents `2878e4d` and `004cd4a`.
+  - Accepted head: `004cd4a6bc83751d5c6fc198a4a495e35390f0af`.
+- **Trees.** The merge tree `016613f2af868eab3a50bf03121bdfb9fac943e1` is identical to the accepted head tree `016613f2af868eab3a50bf03121bdfb9fac943e1`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49726433109](https://github.com/tanntran2000/Build-Settlement/actions/runs/49726433109), job 153181955922, triggered by the push at the merge SHA. Result: SUCCESS at 2026-12-16T05:58:24Z.
+  - npm audit: pass.
+  - Unit tests: 198/198 test files.
+  - Chromium smoke: 554/554 (28.2 min).
+- **Pre-merge checks:**
+  - **Builder** (Codex gpt-6.1-sol xhigh, thread `mcp:6d266f63`): two HOLDs, both caused by errors in Claude's brief and corrected by Claude (the `gh` null check and the CRLF working-file check). At `004cd4a`: npm audit found 0 vulnerabilities, gates 1–7 exited 0, smoke 554/554.
+  - **Astra round 1** (thread `mcp:f821e8bb`): PASS, three P3 notes.
+  - **Claude Tester** at `004cd4a`: gates 1–7 exited 0 (154 architecture, 4,090 unit); `CI=1` smoke 554/554; `dist` byte-identical (22 files) between main's lockfile and this one. PR CI run 49716616826 succeeded.
+- **Evidence.** [`docs/verification/deps-04-pr137/`](https://github.com/tanntran2000/Build-Settlement/tree/8eac83fdfae05d49dcf70a567f9bd0daee01d04a/docs/verification/deps-04-pr137) on branch `docs/deps-04`, at `8eac83f`. The WP is `9a3c00d`.
+- **Owner instructions** (verbatim):
+  - "Mở DEPS-04 nhỏ: chỉ nâng semver lên 7.8.6 trong lockfile (Recommended)".
+  - "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)".
+  - Merge confirmed by the owner as "136 đã merg và xanh". On 2026-12-16 the merged PR was #137; #136 was still open.
+- **Next.** A1 PR #136 merges `main` into its branch and gets fresh CI and a full re-test before its own G5.
