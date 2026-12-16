@@ -1612,3 +1612,65 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)".
   - Merge confirmed by the owner as "136 đã merg và xanh". On 2026-12-16 the merged PR was #137; #136 was still open.
 - **Next.** A1 PR #136 merges `main` into its branch and gets fresh CI and a full re-test before its own G5.
+
+## A1 guard bot (test-only invariant bot) — PR #136 G6 (2026-12-16 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `d154400`.
+
+- **What the bot is.** A1 adds a seeded, test-only guard bot. It plays Haven only through the real command dispatcher and checks invariants after every step:
+  - determinism (P1);
+  - no negative stocks or partial writes (P2);
+  - refusals well-formed (P3);
+  - replay equality (P4);
+  - save/load round trip (P5);
+  - forced progress (P6);
+  - population headcount.
+  Any failure becomes a replay file.
+- **Where it runs.**
+  - A small fixed set runs in `npm test` (median about 20.6 s).
+  - A deep mode is run by hand.
+- **Deep run result.** 500 seeds × both difficulties × 104 weeks: 1,000 runs, 1,103,092 commands, **no game failure**. 47/48 command types accepted. BUILD_DEEP_SHAFT has 0 accepted in 10,253 attempts and is logged as playtest risk R-039.
+- **Scope.** No product behaviour changes, apart from two core re-exports. Unit tests rise to 4,131 (201 files). Next: P7-E per the roadmap, after the queued items.
+- **Merge.** PR #136 (`feat/a1-guard-bot`) was merged under G5 at 2026-12-16T12:06:20Z (GitHub account `tanntran2000`).
+  - The branch has seven A1 commits plus the merge of `main` (`32472f7`).
+  - Merge commit: `d1544004f3c0fdeececcd13d30cfdfde11100f9d`, with parents `0669f74` and `32472f7`.
+  - Accepted head: `32472f79965eb969d0637e22821e7e745ca4879c`. Last code head: `d642dda`.
+  - Diff against main: 8 files, +1,981/−0.
+- **Trees.** The merge tree `de93e430de37eef9e2bc276fcbd0b057e087cf0d` is identical to the accepted head tree `de93e430de37eef9e2bc276fcbd0b057e087cf0d`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49792627288](https://github.com/tanntran2000/Build-Settlement/actions/runs/49792627288), job 153403835186 (triggered by the push, at the merge SHA). SUCCESS at 2026-12-16T12:41:40Z:
+  - npm audit: pass;
+  - unit test files: 201/201;
+  - Chromium smoke: 554/554 (30.8 min).
+- **Pre-merge:**
+  - **Builder** (Codex gpt-6.1-sol xhigh, thread `mcp:7a9c9925`):
+    - Corrections 1–8 (latest `b4e3542`).
+    - At `d642dda`: gates exit 0. Smoke was 553/1 (Start-screen import timeout); after a ×5 targeted repeat it passed 554/554 on rerun.
+    - At `32472f7`: npm audit 0. Gates exit 0. Smoke was 552/2 at two laptop wake-ups; it passed 554/554 on rerun.
+  - **Astra 6.2 high:**
+    - FAIL r1 at `9482eab` (`mcp:784bb18a`) → C6.
+    - FAIL r2 at `f9f086a` (`mcp:c4ace1a8`) → C7.
+    - FAIL r3 at `bcf31a7` (`mcp:fa9013b2`; one P2, the second R2 failure) → C8.
+    - PASS r4 at `d642dda` (`mcp:5a00b254`).
+    - PASS r5 at `32472f7`, merge only (`mcp:2adeeada`).
+    - No open P1, P2 or P3.
+  - **Claude Tester:**
+    - At `d642dda`: gates 1–7 exit 0, smoke 554/554.
+    - At `32472f7`: gates 1–7 exit 0 (154 architecture, 4,131 unit). Smoke was 553/1 during a laptop sleep; it passed 554/554 on rerun.
+    - PR CI run 49750536572 succeeded at the same head.
+- **Evidence.** [`docs/verification/a1-guard-bot-pr136/`](https://github.com/tanntran2000/Build-Settlement/tree/25431d909942a2d9c02aca9961933a159fffb209/docs/verification/a1-guard-bot-pr136) on branch `docs/a1-guard-bot`, at `25431d9`. It has `SHA256SUMS.txt`; large traces stay local, with their hashes listed in `LOCAL-ONLY-ARTIFACTS.txt`. Playtest risks R-039 (Deep Shaft never built, craft orders rare) and R-040 (Start-screen import timeout, seen twice) are on `docs/playtest-risk-register` (`6435b5d`).
+- **Owner instructions.** The full table of 20 verbatim quotes is in `owner-approval-record.md`. Latest:
+  - "Sửa nhỏ R2, Astra xem lại riêng R2 (Recommended)";
+  - "Chạy riêng test 5 lần, rồi chạy lại smoke 1 lần (Recommended)";
+  - "Mở DEPS-04 nhỏ: chỉ nâng semver lên 7.8.6 trong lockfile (Recommended)";
+  - "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)";
+  - "Chạy lại smoke 1 lần, giữ máy thức (Recommended)";
+  - "Chạy lại smoke 1 lần, anh giữ máy mở nắp (Recommended)".
+  - Merge confirmed by the owner: "136 đã merg và xanh".
+- **Disclosed.**
+  - Four smoke failures across A1 heads, none in a test A1 touches:
+    - two Start-screen `Import checkpoint` timeouts under load (R-040);
+    - three failures caused by laptop sleep (Windows Kernel-Power 42/107; `ERR_NETWORK_IO_SUSPENDED`).
+    - Each was cleared by a single owner-approved rerun.
+  - Claude's first targeted rerun at `9482eab` deleted the original trace. That trace cannot be recovered; the lesson is applied (copy first, or use `--output`).
+  - Three of Claude's brief errors were corrected by Claude and recorded: the C7 R1 wording, the DEPS-04 `gh` null check, and the DEPS-04 CRLF check.
+  - Repo is private on the free plan, so branch protection is not enforced. CI and up-to-date status were checked by hand.
