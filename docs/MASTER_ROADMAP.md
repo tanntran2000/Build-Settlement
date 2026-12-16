@@ -2,7 +2,7 @@
 
 ## Current roadmap (2026-12-07)
 
-Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên theo dõi") and updated on 2026-12-11 (see *Direction and target dates*). This section is the plan to follow; every section below it is historical.
+Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên theo dõi"), updated on 2026-12-11 (see *Direction and target dates*) and on 2026-12-16 (order after A1, see *Next*). This section is the plan to follow; every section below it is historical.
 
 **Status:** in development, not yet playable. The first playable build needs finished art and a finished UI/UX.
 
@@ -24,15 +24,20 @@ Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên 
 | 10 | Money M1–M3, IMPORT-ALERT-01 | Difficulty, Player purse, levy, robbery card, import alert | #106–#109 | 2026-11-28 |
 | 11 | Mansion R1–R4 | Rooms, staff roles, Player needs, Concubine and Wife, furniture, Training Yard | #110–#113 | 2026-12-02 |
 | 12 | Maintenance | Security updates (DEPS-01/02/02B/03, Dependabot #121 and #122), End Week speed (R-026), first-download size (R-033), report order (R-032) | #114–#123 | 2026-12-07 |
-| 13 | ROADMAP-01 | This roadmap and the tracker brought up to date on `main` | #124 | 2026-12-07 |
+| 13 | ROADMAP-01, ROADMAP-02 | This roadmap, direction A with target dates, and the tracker brought up to date on `main` | #124, #128 | 2026-12-11 |
 | 14 | P7-C | NPC ↔ Player: five action points a week, seven actions, consent, refusal and force, NPC requests, jealousy and neglect; Actions panel, refusal and request cards, household report | #125–#127 | 2026-12-11 |
+| 15 | HEADROOM-01, R-037 | Week report loads on first open (first-download headroom); tests wait for the lazy week report | #129, #130 | 2026-12-12 |
+| 16 | P7-D | NPC weekly intents, NPC ↔ NPC bonds, bond arcs with the lord road trait, hidden truths (secrets); intents, bonds, arc and secret on the NPC sheet, the lord road trait on the Player profile | #131, #132, #134, #135 | 2026-12-14 |
+| 17 | A1 guard bot, DEPS-04 | Test-only seeded bot that plays through the real command dispatcher and checks invariants every step (500 seeds × 104 weeks, no game failure); semver security update | #136, #137 | 2026-12-16 |
 
 ### Next, in the approved order
 
+The owner set this order on 2026-12-16, after A1 (verbatim: "road-map -> gói dọn -> P7-E còn voice từ từ tính").
+
 | Order | Item | Source of the order |
 |---|---|---|
-| 1 | **First-download headroom** WP: make room under the 200,250 B cap before more UI lands (risk R-036) | owner, 2026-12-10: "Giữ C3, xử lý trước P7-D (Recommended)" |
-| 2 | **P7-D** NPC intent engine and NPC ↔ NPC bonds | P7 split v0.2, approved 2026-11-17 |
+| 1 | **ROADMAP-03**: this update, and the tracker G6 entries #128–#137 on `main` | owner, 2026-12-16 |
+| 2 | **MAINT-01** small cleanup: R-038 (whole-session copies keep a record shared between two NPCs shared) and the open P3 notes from P7-D D4 | owner, 2026-12-16 |
 | 3 | **P7-E** NPC ↔ city residents (NTR route) | P7 split v0.2 |
 | 4 | **P7-DESC** NPC descriptions, outfits, body condition | owner, 2026-12-07: "Sau P7-E (Recommended)" |
 | 5 | **P7-H** wandering women and netori: city outings, wandering married NPCs, persuading one to serve | owner, 2026-12-07: "Ngay sau P7-DESC (Recommended)" |
@@ -41,30 +46,34 @@ Owner-approved on 2026-12-07 ("duyệt Roadmap trên để tiện cho các bên 
 | 8 | **P6-C** adult items (need P7 stats) | owner, 2026-11-13: P6-C after P7 |
 | 9 | **ART** pass and **UI/UX** finish: with them the build becomes the first playable build | owner, 2026-12-11: "tôi chọn A" |
 
-### Direction and target dates (2026-12-11)
+### Direction and target dates (2026-12-11, dates revised 2026-12-16)
 
 The owner chose order A: finish P7 and P6-C, then ART and UI/UX (verbatim: "tôi chọn A"). The owner wants an official playtest build in March 2027 that runs well as HTML or EXE. Asked whether to draw art in parallel now or to leave P7-G and P6-C out of the playtest, the owner kept the order as is and asked for care over speed (verbatim: "Cứ làm theo hướng cũ miễn thật kỹ và chắc").
 
-Target dates below are Claude's estimates, not commitments. They assume about two weeks per phase (spec, plan, about three PRs), from the P7-C pace: three PRs in five days. A HOLD or a failed review round moves them. If a phase slips more than three days, Claude tells the owner at once.
+Target dates below are Claude's estimates, not commitments. They assume about two weeks per phase (spec, plan, about three PRs). P7-D finished on 2026-12-14, ahead of its ~2026-12-29 target, and A1 (not in the 2026-12-11 table) took two more days, so the dates are moved earlier from MAINT-01 on. A HOLD or a failed review round moves them. If a phase slips more than three days, Claude tells the owner at once.
 
 | Phase | Target finish |
 |---|---|
-| First-download headroom | ~2026-12-15 |
-| P7-D | ~2026-12-29 |
-| P7-E | ~2027-01-12 |
-| P7-DESC | ~2027-01-22 |
-| P7-H | ~2027-02-05 |
-| P7-F | ~2027-02-19 |
-| P7-G | ~2027-03-05 |
-| P6-C | ~2027-03-19 |
+| ~~First-download headroom~~ | done 2026-12-12 |
+| ~~P7-D~~ | done 2026-12-14 |
+| ~~A1 guard bot~~ | done 2026-12-16 |
+| ROADMAP-03 and MAINT-01 | ~2026-12-21 |
+| P7-E | ~2027-01-04 |
+| P7-DESC | ~2027-01-14 |
+| P7-H | ~2027-01-28 |
+| P7-F | ~2027-02-11 |
+| P7-G | ~2027-02-25 |
+| P6-C | ~2027-03-11 |
 | ART + UI/UX | not estimated; starts after P6-C |
 
-On these estimates the code phases end around mid-March, so a March playtest build with finished art is not confirmed. Open for the owner: HTML or EXE for the playtest (EXE packaging is not planned yet), and where Expedition goes, since P7-G needs it.
+On these estimates the code phases end around early March, so a March playtest build with finished art is still not confirmed. Open for the owner: HTML or EXE for the playtest (EXE packaging is not planned yet), and where Expedition goes, since P7-G needs it.
 
 ### Queued — the owner has not set the order
 
-- **P1** AI playtesting that exercises content, not only End Week. The owner called it the most important problem.
+- **NPC-VOICE** voice lines and talk topics, with the report-letter text moved to data and sender voices (B1, B2, B4 of the bots-and-writing proposal). It was placed right after P7-D on 2026-12-12; on 2026-12-16 the owner moved it back to be decided later (verbatim: "còn voice từ từ tính").
+- **P1** AI playtesting that exercises content, not only End Week. The owner called it the most important problem. A1 (guard bot) is done; A2 strategy bots (report only) and A3 reading log are still queued.
 - **Expedition** on the outside map: soldiers find items and unlock land; it needs P6 items. P7-G needs it, so the owner sets its place before P7-G.
+- **Performance pass**: one pass over the gathered performance findings (owner, 2026-12-08: fix them once, later).
 - **P4** map: how outside-tile resources are allocated.
 - **Handoff** (old R4): appoint a Governor, the old city becomes a Legacy city, start a new settlement.
 - **New Game+** (left over from old R3).
@@ -79,7 +88,7 @@ On these estimates the code phases end around mid-March, so a March playtest bui
 | R0 CI | Done |
 | R1 execution core | Done |
 | Foundation I POP, II RES | Replaced by the P2/P3 society and Goods work |
-| R3 persistence | Done through DATA-01 and save v15; New Game+ still open |
+| R3 persistence | Done through DATA-01 and later save versions; New Game+ still open |
 | R4 Handoff | Open (queued above) |
 | R5 events | Partly done: P8-B crisis cards and per-game seed |
 

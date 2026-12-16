@@ -2,6 +2,211 @@
 
 **Current plan:** see [MASTER_ROADMAP.md → Current roadmap (2026-12-07)](MASTER_ROADMAP.md#current-roadmap-2026-12-07). G6 entries below run newest first; older historical sections follow them.
 
+## A1 guard bot (test-only invariant bot) — PR #136 G6 (2026-12-16 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `d154400`.
+
+- **What the bot is.** A1 adds a seeded, test-only guard bot. It plays Haven only through the real command dispatcher and checks invariants after every step:
+  - determinism (P1);
+  - no negative stocks or partial writes (P2);
+  - refusals well-formed (P3);
+  - replay equality (P4);
+  - save/load round trip (P5);
+  - forced progress (P6);
+  - population headcount.
+  Any failure becomes a replay file.
+- **Where it runs.**
+  - A small fixed set runs in `npm test` (median about 20.6 s).
+  - A deep mode is run by hand.
+- **Deep run result.** 500 seeds × both difficulties × 104 weeks: 1,000 runs, 1,103,092 commands, **no game failure**. 47/48 command types accepted. BUILD_DEEP_SHAFT has 0 accepted in 10,253 attempts and is logged as playtest risk R-039.
+- **Scope.** No product behaviour changes, apart from two core re-exports. Unit tests rise to 4,131 (201 files). Next: P7-E per the roadmap, after the queued items.
+- **Merge.** PR #136 (`feat/a1-guard-bot`) was merged under G5 at 2026-12-16T12:06:20Z (GitHub account `tanntran2000`).
+  - The branch has seven A1 commits plus the merge of `main` (`32472f7`).
+  - Merge commit: `d1544004f3c0fdeececcd13d30cfdfde11100f9d`, with parents `0669f74` and `32472f7`.
+  - Accepted head: `32472f79965eb969d0637e22821e7e745ca4879c`. Last code head: `d642dda`.
+  - Diff against main: 8 files, +1,981/−0.
+- **Trees.** The merge tree `de93e430de37eef9e2bc276fcbd0b057e087cf0d` is identical to the accepted head tree `de93e430de37eef9e2bc276fcbd0b057e087cf0d`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49792627288](https://github.com/tanntran2000/Build-Settlement/actions/runs/49792627288), job 153403835186 (triggered by the push, at the merge SHA). SUCCESS at 2026-12-16T12:41:40Z:
+  - npm audit: pass;
+  - unit test files: 201/201;
+  - Chromium smoke: 554/554 (30.8 min).
+- **Pre-merge:**
+  - **Builder** (Codex gpt-6.1-sol xhigh, thread `mcp:7a9c9925`):
+    - Corrections 1–8 (latest `b4e3542`).
+    - At `d642dda`: gates exit 0. Smoke was 553/1 (Start-screen import timeout); after a ×5 targeted repeat it passed 554/554 on rerun.
+    - At `32472f7`: npm audit 0. Gates exit 0. Smoke was 552/2 at two laptop wake-ups; it passed 554/554 on rerun.
+  - **Astra 6.2 high:**
+    - FAIL r1 at `9482eab` (`mcp:784bb18a`) → C6.
+    - FAIL r2 at `f9f086a` (`mcp:c4ace1a8`) → C7.
+    - FAIL r3 at `bcf31a7` (`mcp:fa9013b2`; one P2, the second R2 failure) → C8.
+    - PASS r4 at `d642dda` (`mcp:5a00b254`).
+    - PASS r5 at `32472f7`, merge only (`mcp:2adeeada`).
+    - No open P1, P2 or P3.
+  - **Claude Tester:**
+    - At `d642dda`: gates 1–7 exit 0, smoke 554/554.
+    - At `32472f7`: gates 1–7 exit 0 (154 architecture, 4,131 unit). Smoke was 553/1 during a laptop sleep; it passed 554/554 on rerun.
+    - PR CI run 49750536572 succeeded at the same head.
+- **Evidence.** [`docs/verification/a1-guard-bot-pr136/`](https://github.com/tanntran2000/Build-Settlement/tree/25431d909942a2d9c02aca9961933a159fffb209/docs/verification/a1-guard-bot-pr136) on branch `docs/a1-guard-bot`, at `25431d9`. It has `SHA256SUMS.txt`; large traces stay local, with their hashes listed in `LOCAL-ONLY-ARTIFACTS.txt`. Playtest risks R-039 (Deep Shaft never built, craft orders rare) and R-040 (Start-screen import timeout, seen twice) are on `docs/playtest-risk-register` (`6435b5d`).
+- **Owner instructions.** The full table of 20 verbatim quotes is in `owner-approval-record.md`. Latest:
+  - "Sửa nhỏ R2, Astra xem lại riêng R2 (Recommended)";
+  - "Chạy riêng test 5 lần, rồi chạy lại smoke 1 lần (Recommended)";
+  - "Mở DEPS-04 nhỏ: chỉ nâng semver lên 7.8.6 trong lockfile (Recommended)";
+  - "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)";
+  - "Chạy lại smoke 1 lần, giữ máy thức (Recommended)";
+  - "Chạy lại smoke 1 lần, anh giữ máy mở nắp (Recommended)".
+  - Merge confirmed by the owner: "136 đã merg và xanh".
+- **Disclosed.**
+  - Four smoke runs failed across A1 heads, with five failed test cases in total, none in a test A1 touches:
+    - two Start-screen `Import checkpoint` timeouts under load (R-040);
+    - three failures caused by laptop sleep (Windows Kernel-Power 42/107; `ERR_NETWORK_IO_SUSPENDED`).
+    - Each was cleared by a single owner-approved rerun.
+  - Claude's first targeted rerun at `9482eab` deleted the original trace. That trace cannot be recovered; the lesson is applied (copy first, or use `--output`).
+  - Three of Claude's brief errors were corrected by Claude and recorded: the C7 R1 wording, the DEPS-04 `gh` null check, and the DEPS-04 CRLF check.
+  - Repo is private on the free plan, so branch protection is not enforced. CI and up-to-date status were checked by hand.
+
+## DEPS-04 (semver 7.8.6, lockfile only) — PR #137 G6 (2026-12-16 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `0669f74`.
+
+- **Why.** Advisory GHSA-rfgr-cjwv-66j6 (moderate ReDoS in `semver` `>=7.0.0 <7.8.6`) was published 2026-12-15T21:16:58Z. After that, `quality-gate` failed at npm audit for every PR, starting with A1 PR #136 run 49696842718. `semver` is a dev-only lint dependency.
+- **What changed.** `package-lock.json` only, +4/−4: `semver` 7.8.5 → 7.8.6, plus the lockfile's copy of the `packages/ui` vite range, which now matches its `package.json`. The game bundle is byte-identical.
+- **Merge.** PR #137 (`chore/deps-04-semver`, one commit) was merged under G5 at 2026-12-16T05:26:15Z (GitHub account `tanntran2000`).
+  - Merge commit: `0669f7447851b7bc4cee6ba4d5601c0effdf42a9`, parents `2878e4d` and `004cd4a`.
+  - Accepted head: `004cd4a6bc83751d5c6fc198a4a495e35390f0af`.
+- **Trees.** The merge tree `016613f2af868eab3a50bf03121bdfb9fac943e1` is identical to the accepted head tree `016613f2af868eab3a50bf03121bdfb9fac943e1`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49726433109](https://github.com/tanntran2000/Build-Settlement/actions/runs/49726433109), job 153181955922, triggered by the push at the merge SHA. Result: SUCCESS at 2026-12-16T05:58:24Z.
+  - npm audit: pass.
+  - Unit tests: 198/198 test files.
+  - Chromium smoke: 554/554 (28.2 min).
+- **Pre-merge checks:**
+  - **Builder** (Codex gpt-6.1-sol xhigh, thread `mcp:6d266f63`): two HOLDs, both caused by errors in Claude's brief and corrected by Claude (the `gh` null check and the CRLF working-file check). At `004cd4a`: npm audit found 0 vulnerabilities, gates 1–7 exited 0, smoke 554/554.
+  - **Astra round 1** (thread `mcp:f821e8bb`): PASS, three P3 notes.
+  - **Claude Tester** at `004cd4a`: gates 1–7 exited 0 (154 architecture, 4,090 unit); `CI=1` smoke 554/554; `dist` byte-identical (22 files) between main's lockfile and this one. PR CI run 49716616826 succeeded.
+- **Evidence.** [`docs/verification/deps-04-pr137/`](https://github.com/tanntran2000/Build-Settlement/tree/8eac83fdfae05d49dcf70a567f9bd0daee01d04a/docs/verification/deps-04-pr137) on branch `docs/deps-04`, at `8eac83f`. The WP is `9a3c00d`.
+- **Owner instructions** (verbatim):
+  - "Mở DEPS-04 nhỏ: chỉ nâng semver lên 7.8.6 trong lockfile (Recommended)".
+  - "Merge main vào nhánh A1, chạy lại kiểm tra (Recommended)".
+  - Merge confirmed by the owner as "136 đã merg và xanh". On 2026-12-16 the merged PR was #137; #136 was still open.
+- **Next.** A1 PR #136 merges `main` into its branch and gets fresh CI and a full re-test before its own G5.
+
+## P7-D D4 (NPC intents, bonds, arc and secret in the UI) — PR #135 G6 (2026-12-14 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `2878e4d`. D4 shows what D1–D3 store: the NPC sheet gains weekly intent reasons, bonds, arc stage and gates, and a secret card whose answer goes through the existing command dispatcher; Homes gains a secret marker; the Player profile gains the lord-road line; household report letters keep the names of departed NPCs, including those sold or released during Planning. UI only: no rule, data or save change. Unit tests rise to 4,090; smoke rises to 554. First download 198,817 B gzip (cap 200,000 B unchanged). **P7-D (D1–D4) is complete.** Next: guard-bot spec (A1), then P7-E.
+
+- **Merge.** PR #135 (`feat/p7d-d4-ui`, three commits) was merged under G5 at 2026-12-14T22:11:57Z (GitHub account `tanntran2000`).
+  - Merge commit: `2878e4d486afef1f4e3367dc7b40839ae58ce6e6` (parents `f38a75e`, `b992e1b`).
+  - Accepted head: `b992e1b3630fe3a45c537469210d536daa4740cc`. Base: `f38a75e` (D3 #134 merged). 13 files, +800/−11.
+- **Trees.** The merge tree `bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b` is identical to the accepted head tree `bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49405792632](https://github.com/tanntran2000/Build-Settlement/actions/runs/49405792632), job 152067509109 (push, at the merge SHA), SUCCESS at 2026-12-14T22:48:38Z: 198/198 unit test files, 554/554 Chromium smoke (28.1 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): Step 0 HOLDs → Correction 29; RED HOLDs → Corrections 30–32; Astra fix → Correction 33 (fix-1 HOLD: E08c buys its two NPCs at the Slave Market); Tester timeout → Correction 34 (`e81c259`); gates 1–7 exit 0, smoke 554/554 at `b992e1b`.
+  - Astra 6.2 high: round 1 FAIL at `d54da92` (P1: departed NPC names in the report; thread `mcp:22613556`) → Correction 33; round 2 PASS at `85b049f` (thread `mcp:c715835e`); round 3 PASS at `b992e1b` (thread `mcp:1bf73852`): no open P1/P2.
+  - Claude Tester at `b992e1b`: gates 1–7 exit 0 (154 architecture, 4,090 unit); `CI=1` smoke 554/554 (49.7 min), no re-run. PR CI quality-gate run 49380769214 success at the same head.
+- **Evidence.** [`docs/verification/p7d-d4-pr135/`](https://github.com/tanntran2000/Build-Settlement/tree/db9e776c08c2c661a20a668a9f4bf4b7d0c4c551/docs/verification/p7d-d4-pr135) on branch `docs/p7-npc-design`, at `db9e776` (169 files, `SHA256SUMS.txt`; one stopped 322 KB Tester log at `d54da92` kept local, hash listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim; full table of 11 in `owner-approval-record.md`): "Giao Step 0 D4 đi"; "Dùng git show + git grep, làm tiếp (Recommended)"; "Duyệt cả 5 theo A (Recommended)"; "Sửa setup 3 test, làm tiếp (Recommended)"; "Nô lệ mua thật từ Chợ nô lệ (Recommended)"; "Đổi npcId null → 'a', làm tiếp (Recommended)"; "Fix it + add 1 test, C33 (Recommended)"; "Buy 2 at Slave Market (Recommended)"; "Give V035 a 20 s limit, C34 (Recommended)"; merge confirmed by the owner: "đã merg và xanh".
+- **Disclosed.** Claude Tester's first gate 6 at `85b049f` failed once: V035 timed out at 5,372 ms against vitest's 5,000 ms default under full-suite load (1,003 ms alone); it went to the owner (Correction 34), and V035 now has an explicit 20 s limit. Astra P3 left open for a later cleanup: `SoloWeekReport.svelte` types its prop as full NPC records while it can now receive name-only departed entries (safe today); the focus test does not measure the outer focus outline. First-download headroom is 1,183 B. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## P7-D D3 (NPC bond arcs, lord road trait, hidden truths) — PR #134 G6 (2026-12-14 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `f38a75e`. D3 adds weekly bond arcs, the lord road trait, and hidden truths that can be revealed and answered; the answer counter and the Light bystander gate now read their own copies, so no answer can write into a shared record. Unit tests rise to 4,054; smoke stays at 506. End Week with 100 NPCs on a quiet machine: median 45.04 / 47.39 ms (budget 50 ms). Next: P7-D D4 (UI) Step 0.
+
+- **Merge.** PR #134 (`feat/p7d-d3-arcs-secrets`, three commits) was merged under G5 at 2026-12-14T08:56:14Z (GitHub account `tanntran2000`).
+  - Merge commit: `f38a75ec7919ad41f7e4a8f1ee72dfe904dc123c` (parents `5e9c776`, `79fca36`).
+  - Accepted head: `79fca36ea2cfe7266427bc8f782d59cbc6be96c9`. Base: `5e9c776` (D2 #132 merged). 15 files, +875/−15.
+- **Trees.** The merge tree `2bc2d4834c56fd369a5402456f89d902ffe454fd` is identical to the accepted head tree `2bc2d4834c56fd369a5402456f89d902ffe454fd`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49248974453](https://github.com/tanntran2000/Build-Settlement/actions/runs/49248974453), job 151513931118 (push, at the merge SHA), SUCCESS at 2026-12-14T09:28:40Z: 197/197 unit test files (4,054 tests), 506/506 Chromium smoke (28.1 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): Step 0 HOLD → Correction 23; RED HOLD → Correction 24; GREEN HOLDs 1–3 → Corrections 25–27; Astra fix → Correction 28 (`e0b4fcc`); gates 1–7 exit 0, smoke 506/506 at `79fca36`.
+  - Astra 6.2 high: round 1 FAIL at `fa660ca` (P1 ×2: within-NPC shared records; thread `mcp:029f0317`) → Correction 28; round 2 PASS at `79fca36` (thread `mcp:eb7a5f99`): no open P1/P2.
+  - Claude Tester at `79fca36`: gates 1–7 exit 0 (154 architecture, 4,054 unit); `CI=1` smoke 506/506 (49.8 min), no re-run. PR CI quality-gate run 49226731365 success at the same head.
+- **Evidence.** [`docs/verification/p7d-d3-pr134/`](https://github.com/tanntran2000/Build-Settlement/tree/6beebb925f3d65e15d9f64bacd0665dfdecfda5f/docs/verification/p7d-d3-pr134) on branch `docs/p7-npc-design`, at `6beebb9` (128 files, `SHA256SUMS.txt`; one stopped 301 KB Tester log at `fa660ca` kept local, hash listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim; full table of 9 in `owner-approval-record.md`): "Giao Step 0 D3 đi"; "Duyệt cả 6 theo A (Recommended)"; "Sửa 3 test, làm tiếp (Recommended)"; "Đưa bước lộ bí mật vào D3.1 (Recommended)"; "Sửa setup A014, làm tiếp (Recommended)"; "Thêm file, sửa C033 (Recommended)"; "Sửa cả 2 P1 (Recommended)".
+- **Disclosed.** Step 0 missed the A014 room fixture, the C033 whole-report oracle and the consent test; each became a HOLD to the owner (Corrections 26–27). Two tick runs on a loaded machine (another desktop app, the Astra thread) gave 59–63 ms and are kept as context; the quiet run met the budget, but headroom is about 3 ms. Astra P3 (two extra roster sorts in `npc-arcs-week.ts`) and the R-038 legacy clone sites are left for the later performance pass, per the owner's standing rule. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## P7-D D2 (NPC weekly intents and bonds) — PR #132 G6 (2026-12-14 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `5e9c776`. D2 makes NPC bonds move each week: End Week resolves NPC weekly intents and bond changes from the `npc-bonds.json` rules, and each NPC record is now cloned on its own at End Week and in both notice answers, so a week can no longer write into a shared record. Unit tests rise to 3,995; smoke stays at 506. End Week with 100 NPCs: median 41.82 / 43.59 ms (budget 50 ms). Next: P7-D D3 Step 0.
+
+- **Merge.** PR #132 (`feat/p7d-d2-intents-bonds`, four commits) was merged under G5 at 2026-12-13T22:41:34Z (GitHub account `tanntran2000`).
+  - Merge commit: `5e9c7760ddf411750584b7699532cba99f72f7ea` (parents `e74dc8f`, `1b89374`).
+  - Accepted head: `1b8937452382ab28d7166ec3144a0761be33b111`. Base: `e74dc8f` (D1 #131 merged). 25 files, +808/−58.
+- **Trees.** The merge tree `b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f` is identical to the accepted head tree `b7ae273b11eb712e7f8d77ce9c0eb75276fdf00f`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49174016235](https://github.com/tanntran2000/Build-Settlement/actions/runs/49174016235), job 151271205153 (push, at the merge SHA), SUCCESS at 2026-12-13T23:15:49Z: 195/195 unit test files (3,995 tests), 506/506 Chromium smoke (30.1 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): Step 0 HOLD → Correction 17; RED HOLD → Correction 18; GREEN HOLD → Correction 19; Astra fix rounds → Corrections 20–22 (latest `e8cb3f1`); gates 1–7 exit 0, smoke 506/506 at `1b89374`.
+  - Astra 6.2 high: round 1 FAIL (P1, P2 ×3, P3) → Correction 20; round 2 FAIL at `e3766f9` (second shared-record path, thread `mcp:b98d66ad`) → Corrections 21–22; round 3 PASS at `1b89374` (thread `mcp:af3c8abf`): no open P1/P2.
+  - Claude Tester at `1b89374`: gates 1–7 exit 0 (154 architecture, 3,995 unit); `CI=1` smoke 506/506 (46.5 min), no re-run. PR CI quality-gate run 49126730730 success at the same head.
+- **Evidence.** [`docs/verification/p7d-d2-pr132/`](https://github.com/tanntran2000/Build-Settlement/tree/503ec2a666a9bd0d7f03bdab8e0920e9549bc376/docs/verification/p7d-d2-pr132) on branch `docs/p7-npc-design`, at `503ec2a` (183 files, `SHA256SUMS.txt`; one stopped 303 KB Tester log at `e3766f9` kept local, hash listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim; full table of 9 in `owner-approval-record.md`): "Giao Step 0 D2 đi"; "Duyệt cả 9 theo A (Recommended)"; "Sửa dòng mock, chạy lại B (Recommended)"; "Thêm file, Stress 10→20 (Recommended)"; "Sửa P1 + P2 (1)(3) (Recommended)"; "Sửa tận gốc (Recommended)"; "Đổi ghim thành 15 + số NPC (Recommended)".
+- **Disclosed.** Step 0 missed the End Week clone-count pin; it became a HOLD to the owner (Correction 22). Five older clone sites with the same shared-record pattern are logged as risk R-038 (`88b1473` on `docs/playtest-risk-register`) for a later WP. Astra P2 (2) (meeting pairs) and P3 were not fixed, per the owner's decision. The per-NPC clone cuts End Week headroom to about 6 ms; no perf work mid-WP, per the owner's standing rule. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## P7-D D1 (NPC bonds data, state, secrets and ruleset 17) — PR #131 G6 (2026-12-13 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `e74dc8f`. D1 adds the data and state layer for NPC bonds, with no new UI: the `npc-bonds.json` content file and its validator; the `bonds` world state with its invariants, saved as its own `world:bonds` record; ruleset 16 → 17 with the v16 upgrade chain (Player `road`, interaction `lastRefusedWeek`); and deterministic secret assignment for generated NPCs. `TileManagement.svelte` now carries `bonds` on every command, save, export and load. A historical v14–v16 slot that holds a stray `world:bonds` row is rejected without changing stored data. Unit tests rise to 3,929; smoke stays at 506. Next: P7-D D2.
+
+- **Merge.** PR #131 (`feat/p7d-d1-bonds-state`, six commits) was merged under G5 at 2026-12-13T07:14:48Z (GitHub account `tanntran2000`).
+  - Merge commit: `e74dc8f7f7536ffe18bacd183664d4e6b359028c` (parents `c0061fe`, `74dc666`).
+  - Accepted head: `74dc666888f7eb9bc3a11a1429eadef0ec72db9d`. Base: `c0061fe` (R-037 #130 merged).
+- **Trees.** The merge tree `eb22728923ca732157586b8293f89ea8c009100a` is identical to the accepted head tree `eb22728923ca732157586b8293f89ea8c009100a`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49080782637](https://github.com/tanntran2000/Build-Settlement/actions/runs/49080782637), job 150975098388 (push, at the merge SHA), SUCCESS at 2026-12-13T07:39:35Z: npm audit pass (attempt 1/3), 193/193 unit test files, 506/506 Chromium smoke (22.0 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): plan G1 `dab4006`; Step 0 HOLD → Correction 1; RED → Correction 2; 13 runner HOLDs and two Astra fix rounds → Corrections 3–16 (latest `88c88e1`); 97 files, +1,674/−228; gates 1–7 exit 0, smoke 506/506 at `74dc666`.
+  - Astra 6.2 high: round 1 FAIL at `92b91f9` (P1 stray bonds row lost in historical slots, P2 ×2, P3) → Corrections 14–15; round 2 FAIL at `41f8d75` (P2 ×2 in the `world:bonds` reader) → Correction 16; round 3 PASS at `74dc666` (thread `mcp:6d9e092f`): no open P1/P2.
+  - Claude Tester at `74dc666`: gates 1–7 exit 0 (154 architecture, 3,929 unit); `CI=1` smoke 506/506 (47.3 min), no re-run. PR CI quality-gate run 49074373519 success at the same head.
+- **Evidence.** [`docs/verification/p7d-d1-pr131/`](https://github.com/tanntran2000/Build-Settlement/tree/a7b60d879c32f768f502c5916dc32d191d4505f2/docs/verification/p7d-d1-pr131) on branch `docs/p7-npc-design`, at `a7b60d8` (416 files, `SHA256SUMS.txt` covers all but itself; one 200 KiB+ generator baseline listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim; full table of 22 in `owner-approval-record.md`): "Duyệt P7-D, NPC-VOICE làm ngay sau P7-D"; "Duyệt plan, giao D1"; "Duyệt cả 5 theo A (Recommended)"; "Thêm file, mang bonds theo (Recommended)"; "Builder sửa P1 + 2 P2 + P3 (Recommended)"; "Sửa 2 P2 rồi review vòng 3 (Recommended)".
+- **Disclosed.** Step 0 missed several existing tests and one `.svelte` session holder that needed `bonds`; each was a HOLD to the owner (lesson carried to D2–D4 Step 0). Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## R-037 (tests wait for the lazy week report) — PR #130 G6 (2026-12-12 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c0061fe`. Two accessibility audits and the urgent-letter ledger check now wait for the mounted week report before they read or measure it. Two new 1280 px cases hold the report load: opening Information keeps focus in the dialog, and End Week still resolves to the expected revision with the report heading focused; each sees exactly one report request. Test files only: no product, simulation, core, persistence or content change; no new dependency. Smoke rises from 504 to 506. Next: P7-D.
+
+- **Merge.** PR #130 (`test/r037-lazy-report-waits`, one commit) was merged under G5 at 2026-12-12T09:30:09Z (GitHub account `tanntran2000`).
+  - Merge commit: `c0061fe55cccb49171a696103fa358d15d30fe69` (parents `3de5dac`, `bc6d1e3`).
+  - Accepted head: `bc6d1e324bdc537e65184795d948f2b841503972`. Base: `3de5dac` (HEADROOM-01 #129 merged).
+- **Trees.** The merge tree `5eff3390c73319153171d5cdcb286860e9c56944` is identical to the accepted head tree `5eff3390c73319153171d5cdcb286860e9c56944`. Claude checked this locally.
+- **Main CI.** Quality Gate run [48958005698](https://github.com/tanntran2000/Build-Settlement/actions/runs/48958005698), job 150580436299 (push, at the merge SHA), SUCCESS at 2026-12-12T10:02:31Z: npm audit pass (attempt 1/3), 188/188 unit test files, 506/506 Chromium smoke (28.7 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): WP draft `2a09af7`, G1 `cd558f6`; Step 0 HOLD (ledger line pin 133 was 135) → Correction 1 `ec32626` (also first-download loop end 256 → 257); commit `bc6d1e3`; gates 1–7 exit 0, smoke 506/506.
+  - Astra 6.2 high round 1 PASS at `bc6d1e3` (thread `mcp:418a2052`): no P1/P2; one P3 (C.2 checks focus only after the load is released; within the WP).
+  - Claude Tester at `bc6d1e3`: gates 1–7 exit 0 (154 architecture, 3,876 unit); `CI=1` smoke 506/506 (43.1 min), no re-run. PR CI quality-gate run 48952407510 success at the same head (smoke 506).
+- **Evidence.** [`docs/verification/r037-test-waits-pr130/`](https://github.com/tanntran2000/Build-Settlement/tree/4e2f6883a4e657d4bbbc5025a2307b3dcc924cd6/docs/verification/r037-test-waits-pr130) on branch `docs/r037-test-waits`, at `4e2f688` (56 files, `SHA256SUMS.txt` covers all but itself; the 265 KB PR CI watch log is listed in `LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim): "WP test nhỏ cho R-037"; "Duyệt WP R-037 (Recommended)"; "Sửa 133→135, làm tiếp (Recommended)"; "Gộp cả 2 vào Correction 1 (Recommended)".
+- **Disclosed.** Risk R-037 is closed. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## HEADROOM-01 (week report loads on first open) — PR #129 G6 (2026-12-12 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `3de5dac`. The week report body (`SoloWeekReport`) is now a lazy panel: it loads the first time the player opens the Report destination and then stays mounted. "Plan next week" stays in the eager shell with the same label, enabled rule, double-click guard and focus target, so End Week, Plan next week and saving keep working if the report file fails to load. The first download falls from 200,126 B to 189,023 B gzip, and the cap returns to 200,000 B. No simulation, core, persistence or content change; no new dependency. Next: P7-D.
+
+- **Merge.** PR #129 (`feat/headroom-01-report-on-demand`, three commits) was merged under G5 at 2026-12-12T05:54:42Z (GitHub account `tanntran2000`).
+  - Merge commit: `3de5dac125679599514bb741231efd5e9a8f2763` (parents `ca6afd9`, `83b409a`).
+  - Accepted head: `83b409a0aec21b1e4501a2ff71b5e33678da5e3a`. Base: `ca6afd9` (ROADMAP-02 #128 merged).
+- **Trees.** The merge tree `fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69` is identical to the accepted head tree `fc7fa60deca3c1dcf247f3d8cda1bbb4e4319a69`. Claude checked this locally.
+- **Main CI.** Quality Gate run [48938726686](https://github.com/tanntran2000/Build-Settlement/actions/runs/48938726686), job 150518254600 (push, at the merge SHA), SUCCESS at 2026-12-12T06:18:50Z: npm audit pass (attempt 1/3), 188/188 unit test files, 504/504 Chromium smoke (21.2 min).
+- **Pre-merge:**
+  - Builder (Codex gpt-6.1-sol xhigh, thread `mcp:98133222`): WP G1 `b45a9ff`; Step 0 → Correction 1 `88d19e9`; RED contract → Corrections 2 `15b2e33` and 3 `a17d396`; RED dry-run by Claude at `ca6afd9` (7 failed / 2 passed, as predicted); GREEN HOLDs 3–5 (H005 counted modulepreload plus import; home-robbery focus; Open Report from the hidden City destination lost focus) → Corrections 4 `c6435e6`, 5 `17e0fcb`, 6 `b7e9701`; commits `380834d`, `637e91d`.
+  - Astra 6.2 high round 1 PASS at `637e91d` (thread `mcp:76f82b4a`).
+  - Required PR CI run 48919582911 at `637e91d` FAILED: smoke 502/504, `household.spec.ts:23` read the report before the lazy chunk mounted → Correction 7 `4a40db9` (12th path, tests wait for the report) → `83b409a` (three waits, no assertion changed).
+  - Astra round 2 PASS at `83b409a` (thread `mcp:04ebfd41`).
+  - Claude Tester at `83b409a`: gates 1–7 exit 0 (154 architecture, 3,876 unit); `CI=1` smoke 504/504 (46.0 min), no re-run. PR CI quality-gate run 48930873517 success at the same head.
+- **Evidence.** [`docs/verification/headroom-01-pr129/`](https://github.com/tanntran2000/Build-Settlement/tree/037ea4792e55cb32ee8a9ff9f8958150311e2d29/docs/verification/headroom-01-pr129) on branch `docs/headroom-01`, at `037ea47` (348 files, `SHA256SUMS.txt` covers all but itself; files over 200 KiB, source maps and one runner log holding a git author email listed in `builder/LOCAL-ONLY-ARTIFACTS.txt`).
+- **Owner instructions** (verbatim; full table of 20 in `owner-approval-record.md`): "Tải sau màn báo cáo (Recommended)"; "Trả về 200.000 B (Recommended)"; "Tải sau + giữ nút ở ngoài (Recommended)"; "Ok duyệt"; "A2: focusLifeReport về đúng code cũ (Recommended)"; "Thêm file 12, chờ báo cáo hiện (Recommended)"; "Giờ tôi đi ngủ hãy cứ làm đi".
+- **Disclosed.** Risk R-036 (first-download headroom) is closed: 10,977 B under the 200,000 B cap. Astra notes left open as a test follow-up outside the 12 approved paths (risk R-037): two accessibility audits and one ledger layout check can sample before the lazy report mounts; no test opens a modal or advances a week while the report load is held. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date were checked by hand.
+
+## ROADMAP-02 (direction A, target dates, P7-C done; tracker G6 entries on main) — PR #128 G6 (2026-12-11 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `ca6afd9`. `docs/MASTER_ROADMAP.md` on `main` now records the owner's order A (P7 and P6-C, then ART and UI/UX), the headroom WP first, P7-DESC and P7-H in place, and Claude's estimated finish date per phase (estimates, not commitments; a March playtest with finished art is not confirmed). The tracker on `main` now carries the G6 entries for #121 and #124–#127.
+
+- **Merge.** PR #128 (`docs/roadmap-02`, one commit, docs only) was merged under G5 at 2026-12-11T08:31:12Z (GitHub account `tanntran2000`).
+  - Merge commit: `ca6afd9410df451b68a6904d62a14ff9e5c6b85d` (parents `70f7fa9`, `4b7d1fd`).
+  - Accepted head: `4b7d1fd77f89f210e48f4f61e2526bff77bebbc0`. Base: `70f7fa9` (P7-C C3 #127 merged).
+- **Trees.** The merge tree `5ee600386e3f92b593e396980b17987d97cb63dc` is identical to the accepted head tree `5ee600386e3f92b593e396980b17987d97cb63dc`. Claude checked this locally.
+- **Main CI.** Quality Gate run [48745562670](https://github.com/tanntran2000/Build-Settlement/actions/runs/48745562670), job 149848174022 (push, at the merge SHA), SUCCESS at 2026-12-11T09:04:10Z: npm audit pass (attempt 1/3), 188/188 unit test files, 499/499 Chromium smoke (29.1 min).
+- **Pre-merge:** Claude wrote the change. Claude Tester at `4b7d1fd`: gates 1–7 exit 0 (154 architecture, 3,876 unit); `CI=1` smoke 499/499 (42.6 min), run although the PR is docs only. PR CI quality-gate run 48737836035 success. Astra 6.2 high round 1 PASS (thread `mcp:8a5c48f6`), one P3: the old-plan row "R3 persistence … save v15" predates the PR (save is v16 since C1); left for the next roadmap update.
+- **Evidence.** [`docs/verification/roadmap-02-pr128/`](https://github.com/tanntran2000/Build-Settlement/tree/2c455863cb6c22608f49451120b02d5c946dba28/docs/verification/roadmap-02-pr128) on branch `docs/roadmap-02-evidence`, at `2c45586` (8 files, `SHA256SUMS.txt` covers all but itself).
+- **Owner instructions** (verbatim): "tôi chọn A"; "Cứ làm theo hướng cũ miễn thật kỹ và chắc"; "Ok"; "Sau P7-E (Recommended)"; "Ngay sau P7-DESC (Recommended)"; "Giữ C3, xử lý trước P7-D (Recommended)".
+- **Disclosed.** Open for the owner: HTML or EXE for the playtest, and where Expedition goes before P7-G. This #128 entry lives on `docs/codex-orchestrator-handoff` until the next roadmap docs PR brings it to `main`.
+
 ## P7-C C3 (NPC actions panel, refusal and request cards, household report) — PR #127 G6 (2026-12-11 UTC)
 
 **G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `70f7fa9`. C3 of P7-C is on `main`: an Actions section in the NPC sheet (seven actions, Gift by stored item, Intimacy by part), refusal and request cards in the roster, the sheet and Homes, an "Actions n/5" counter, jealousy bands and weeks without attention in the profile, and a "With your household" section in the week report. The UI dispatches commands only; availability comes from read-only guards the dispatchers share. P7-C (C1–C3) is complete. Next: the first-download headroom WP, then P7-D.
