@@ -1,0 +1,20 @@
+HEAD: d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25
+Tree: 6b302e07ddbec7b6f7bdb445ee3b2643b2d7858c
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: chore/deps-04-semver
+Phase: d4-preflight-smoke-2
+UTC start: 2026-12-16T03:14:17.090Z
+
+UTC start: 2026-12-16T03:14:17.092Z
+Command: powershell.exe -NoProfile -Command $listeners = @([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners() | Where-Object { $_.Port -eq 4173 -or $_.Port -eq 4174 }); if ($listeners.Count -ne 0) { $listeners; exit 1 }; Write-Output 'Ports 4173 and 4174: free'; $smoke = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notmatch 'haven-run[.]cjs' -and $_.CommandLine -match 'playwright.*test|npm-cli[.]js.*test:smoke|vite.*417[34]' }); if ($smoke.Count -ne 0) { $smoke | Select-Object ProcessId, Name; exit 1 }; Write-Output 'Active smoke processes: 0'
+STDOUT:
+Ports 4173 and 4174: free
+Active smoke processes: 0
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-16T03:14:17.655Z
+
+Phase completed: d4-preflight-smoke-2
+UTC end: 2026-12-16T03:14:17.655Z

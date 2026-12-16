@@ -1,0 +1,21 @@
+HEAD: 004cd4a6bc83751d5c6fc198a4a495e35390f0af
+Tree: 016613f2af868eab3a50bf03121bdfb9fac943e1
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: chore/deps-04-semver
+Phase: d4-committed-bytes
+UTC start: 2026-12-16T03:19:22.070Z
+
+UTC start: 2026-12-16T03:19:22.071Z
+Command: node -e const cp=require('node:child_process'),crypto=require('node:crypto'),assert=require('node:assert/strict');const b=cp.execFileSync('git',['cat-file','-p','HEAD:package-lock.json']);const cr=b.reduce((n,x)=>n+(x===13),0);const sha=crypto.createHash('sha256').update(b).digest('hex');console.log('Source: git cat-file -p HEAD:package-lock.json');console.log('Committed CR bytes: '+cr);console.log('Committed SHA-256: '+sha);assert.equal(cr,0);assert.equal(sha,'42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5');
+STDOUT:
+Source: git cat-file -p HEAD:package-lock.json
+Committed CR bytes: 0
+Committed SHA-256: 42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-16T03:19:22.200Z
+
+Phase completed: d4-committed-bytes
+UTC end: 2026-12-16T03:19:22.201Z

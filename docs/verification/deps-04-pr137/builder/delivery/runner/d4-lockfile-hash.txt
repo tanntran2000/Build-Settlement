@@ -1,0 +1,60 @@
+HEAD: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Tree: bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: chore/deps-04-semver
+Phase: d4-lockfile-hash
+UTC start: 2026-12-16T03:14:53.205Z
+
+UTC start: 2026-12-16T03:14:53.208Z
+Command: node -e const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');const b=fs.readFileSync('package-lock.json');const sha=crypto.createHash('sha256').update(b).digest('hex');const cr=b.reduce((n,x)=>n+(x===13),0);console.log('SHA-256: '+sha);console.log('CR bytes: '+cr);assert.equal(sha,'42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5');assert.equal(cr,0);
+STDOUT:
+SHA-256: ab9403e419e3aa5193e7ed720e02d5499212ed270fba92a5b09aa3d412972046
+CR bytes: 3447
+
+STDERR:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 'ab9403e419e3aa5193e7ed720e02d5499212ed270fba92a5b09aa3d412972046'
+- '42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5'
+
+    at [eval]:1:318
+    at [eval]:1:418
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'ab9403e419e3aa5193e7ed720e02d5499212ed270fba92a5b09aa3d412972046',
+  expected: '42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.19.0
+
+Exit code: 1
+UTC end: 2026-12-16T03:14:53.392Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node -e const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');const b=fs.readFileSync('package-lock.json');const sha=crypto.createHash('sha256').update(b).digest('hex');const cr=b.reduce((n,x)=>n+(x===13),0);console.log('SHA-256: '+sha);console.log('CR bytes: '+cr);assert.equal(sha,'42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5');assert.equal(cr,0);
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-16T03:14:53.396Z

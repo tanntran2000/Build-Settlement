@@ -1,0 +1,53 @@
+HEAD: 004cd4a6bc83751d5c6fc198a4a495e35390f0af
+Tree: 016613f2af868eab3a50bf03121bdfb9fac943e1
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: chore/deps-04-semver
+Phase: d4-smoke-progress-2
+UTC start: 2026-12-16T03:52:12.723Z
+
+UTC start: 2026-12-16T03:52:12.726Z
+Command: powershell.exe -NoProfile -Command $p = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notmatch 'haven-run[.]cjs' -and $_.CommandLine -match 'playwright|npm-cli[.]js.*test:smoke|vite' } | Select-Object ProcessId, ParentProcessId, CreationDate); $a = @(); if (Test-Path -LiteralPath 'test-results') { $a = @(Get-ChildItem -LiteralPath 'test-results' -Force) }; $latest = $a | Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1 Name, LastWriteTimeUtc; [pscustomobject]@{utc=[DateTime]::UtcNow.ToString('o');smokeRelatedProcesses=$p;artifactEntries=$a.Count;latestArtifact=$latest} | ConvertTo-Json -Depth 4
+STDOUT:
+{
+    "utc":  "2026-12-16T03:52:13.6567752Z",
+    "smokeRelatedProcesses":  [
+                                  {
+                                      "ProcessId":  19960,
+                                      "ParentProcessId":  5012,
+                                      "CreationDate":  "\/Date(1797391446899)\/"
+                                  },
+                                  {
+                                      "ProcessId":  13848,
+                                      "ParentProcessId":  27880,
+                                      "CreationDate":  "\/Date(1797391454580)\/"
+                                  },
+                                  {
+                                      "ProcessId":  11008,
+                                      "ParentProcessId":  10288,
+                                      "CreationDate":  "\/Date(1797391456184)\/"
+                                  },
+                                  {
+                                      "ProcessId":  15624,
+                                      "ParentProcessId":  13984,
+                                      "CreationDate":  "\/Date(1797391460033)\/"
+                                  },
+                                  {
+                                      "ProcessId":  5588,
+                                      "ParentProcessId":  13848,
+                                      "CreationDate":  "\/Date(1797391464137)\/"
+                                  }
+                              ],
+    "artifactEntries":  21,
+    "latestArtifact":  {
+                           "Name":  ".playwright-artifacts-0",
+                           "LastWriteTimeUtc":  "\/Date(1797393098870)\/"
+                       }
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-16T03:52:13.801Z
+
+Phase completed: d4-smoke-progress-2
+UTC end: 2026-12-16T03:52:13.802Z

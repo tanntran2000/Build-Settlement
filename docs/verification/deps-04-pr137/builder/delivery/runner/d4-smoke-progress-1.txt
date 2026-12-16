@@ -1,0 +1,118 @@
+HEAD: 004cd4a6bc83751d5c6fc198a4a495e35390f0af
+Tree: 016613f2af868eab3a50bf03121bdfb9fac943e1
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: chore/deps-04-semver
+Phase: d4-smoke-progress-1
+UTC start: 2026-12-16T03:41:10.574Z
+
+UTC start: 2026-12-16T03:41:10.580Z
+Command: powershell.exe -NoProfile -Command $p = @(Get-CimInstance Win32_Process | Where-Object { $_.Name -eq 'node.exe' -and $_.CommandLine -notmatch 'haven-run[.]cjs' -and $_.CommandLine -match 'playwright|npm-cli[.]js.*test:smoke|vite' } | Select-Object ProcessId, ParentProcessId, CreationDate); $a = @(); if (Test-Path -LiteralPath 'test-results') { $a = @(Get-ChildItem -LiteralPath 'test-results' -Force | Select-Object Name, LastWriteTimeUtc) }; [pscustomobject]@{utc=[DateTime]::UtcNow.ToString('o');smokeRelatedProcesses=$p;testResultsTopLevel=$a} | ConvertTo-Json -Depth 4
+STDOUT:
+{
+    "utc":  "2026-12-16T03:41:15.0891479Z",
+    "smokeRelatedProcesses":  [
+                                  {
+                                      "ProcessId":  19960,
+                                      "ParentProcessId":  5012,
+                                      "CreationDate":  "\/Date(1797391446899)\/"
+                                  },
+                                  {
+                                      "ProcessId":  13848,
+                                      "ParentProcessId":  27880,
+                                      "CreationDate":  "\/Date(1797391454580)\/"
+                                  },
+                                  {
+                                      "ProcessId":  11008,
+                                      "ParentProcessId":  10288,
+                                      "CreationDate":  "\/Date(1797391456184)\/"
+                                  },
+                                  {
+                                      "ProcessId":  15624,
+                                      "ParentProcessId":  13984,
+                                      "CreationDate":  "\/Date(1797391460033)\/"
+                                  },
+                                  {
+                                      "ProcessId":  5588,
+                                      "ParentProcessId":  13848,
+                                      "CreationDate":  "\/Date(1797391464137)\/"
+                                  }
+                              ],
+    "testResultsTopLevel":  [
+                                {
+                                    "Name":  ".playwright-artifacts-0",
+                                    "LastWriteTimeUtc":  "\/Date(1797392472933)\/"
+                                },
+                                {
+                                    "Name":  "acquisition-acquisition-pa-25f7c--real-report-rows-at-1280px-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391479673)\/"
+                                },
+                                {
+                                    "Name":  "acquisition-round-trips-th-06ffa--through-IndexedDB-and-JSON-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391509096)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--0585a-hell-accessibility-baseline-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797392277135)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--6dbc9-ctive-and-inactive-contrast-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391681856)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--7657e-tock-accessibility-at-375px-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391655420)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--77412--and-report-content-reflows-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797392288568)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--7a157-ctive-and-inactive-contrast-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391988396)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--89cf1--and-report-content-reflows-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797392138558)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--9fc2b-ctive-and-inactive-contrast-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797392142126)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--afde0-ock-accessibility-at-1280px-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391679793)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--c0613-hell-accessibility-baseline-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797392125732)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--ca2f8--and-report-content-reflows-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391986360)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--d9965--and-report-content-reflows-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391826055)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--dd3e5-ctive-and-inactive-contrast-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391828092)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--e57a3-hell-accessibility-baseline-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391974736)\/"
+                                },
+                                {
+                                    "Name":  "character-life-navigation--f621c-hell-accessibility-baseline-chromium",
+                                    "LastWriteTimeUtc":  "\/Date(1797391814317)\/"
+                                }
+                            ]
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-16T03:41:15.565Z
+
+Phase completed: d4-smoke-progress-1
+UTC end: 2026-12-16T03:41:15.566Z

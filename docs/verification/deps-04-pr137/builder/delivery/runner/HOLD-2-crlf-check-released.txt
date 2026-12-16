@@ -1,0 +1,16 @@
+Phase: d4-lockfile-hash
+UTC: 2026-12-16T03:14:53.397Z
+AssertionError [ERR_ASSERTION]: Command failed: node -e const fs=require('node:fs'),crypto=require('node:crypto'),assert=require('node:assert/strict');const b=fs.readFileSync('package-lock.json');const sha=crypto.createHash('sha256').update(b).digest('hex');const cr=b.reduce((n,x)=>n+(x===13),0);console.log('SHA-256: '+sha);console.log('CR bytes: '+cr);assert.equal(sha,'42a2d1327620f023af706a5aff3c507a573fc91833318991ae5d6ea0dc0397e5');assert.equal(cr,0);
+
+1 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+No further attempt.
