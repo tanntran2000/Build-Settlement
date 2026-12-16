@@ -1,0 +1,25 @@
+A1 Builder: GREEN for Task A1.1, then Task A1.2 up to its bug-list HOLD. No product edit except the Correction 2 exports; no push, PR or merge in this turn.
+
+Claude's RED check at base 2878e4d (done, same worktree): guard-bot-self.test.ts SHA-256 dbd0c6aa615f0eac8ca8a1082348d0a2fbad374461bca4cc27fe34067ca42468, 17 failed / 0 passed, every failure at `runGuard export is required`; no weak assertions found. RED accepted. That file is now frozen: do not change one byte of it from here on. If GREEN cannot pass it as written, HOLD.
+
+Binding plan unchanged: binding-plan-c19cc9e.md (SHA-256 7524d65917d5589698e32c09bd1cc740938fb94da8f68f12720923f0a7fac332), Decisions 1–10 with Corrections 1–2. Runner config unchanged (SHA-256 bd83e723eea85b43cfe9e37a11ed7bac66707ec29a0b050ea03815acb887a32e, 7 paths). RUN = `node C:/Users/Admin/.t3/local-drafts/_shared/haven-run.cjs C:/Users/Admin/.t3/local-drafts/a1-guard-bot/delivery/runner/a1-run.json`. The runner passes its own environment to each command, so for the deep run set the GUARD_BOT_* variables in the shell that starts the runner, for that one call only.
+
+Part 1 — GREEN (Task A1.1 Steps 3–4):
+1. Append exactly the two Correction 2 export lines to packages/core/src/index.ts (keep its BOM and line endings; no other change).
+2. Write packages/simulation/src/__tests__/guard-bot/{types,commands,properties,run}.ts per Decisions 2–6 and 9 as amended by Correction 1 (D01 draft 'Guard Keeper'; D02 JSON hash, codec only in Planning, reloadAt only at Planning steps; D04 unfrozen re-run of every refusal; D05 forced End Week clears card, robbery, refusal; D06 toReplay failure-only). Bot code imports deepFreeze and createSeededRandom from '@haven/core'. No game RNG call, no Math.random, no time.
+3. RUN run:green-self -- npx vitest run packages/simulation/src/__tests__/guard-bot-self.test.ts   (must be 17/17)
+   RUN run:green-typecheck -- npm run typecheck
+   RUN run:green-lint -- npm run lint
+4. Commit with the runner: message `test(simulation): guard bot and its self-tests` and body naming Corrections 1–2 and the owner quotes "Duyệt cả 6 theo đề xuất (Recommended)" and "Mở 2 hàm ra, làm tiếp (Recommended)". Label commit:a1-1.
+
+If step 3 fails only in the real-executor test ("real executor seed 1 normal survives four weeks...") because the bot found a real game bug (not a bot bug), do not change the test and do not fix the game: write its ReplayFile and HOLD with it as bug-list entry 1. Any other failure: HOLD with the cause.
+
+Part 2 — Task A1.2 (after commit a1-1):
+5. Write packages/simulation/src/__tests__/guard-bot.test.ts per Decision 7 as amended (8 runs = seeds 1–4 × normal/easy, 26 weeks; P4 on seeds 1 and 2 normal; P5 on every run at a Planning step drawn from createSeededRandom(seed ^ 0x5a5a5a5a); reloads with an open card, robbery, refusal or notice in Planning where a run has one; no Report reload), coverage (all 48 types tried ≥ 1 across the fixed set; the accepted table printed), committed replays (none yet; the loader must accept an empty folder), and the Decision 8 deep block (skipped unless GUARD_BOT_SEEDS is set; use the opt-in pattern your Step 0 §7 recommended). Set each test's timeout to 4× its measured time rounded up to 10 s, after measuring.
+6. RUN run:fixed-1 / run:fixed-2 / run:fixed-3 -- npx vitest run packages/simulation/src/__tests__/guard-bot.test.ts   (three timings; a failure here is expected if the bot finds bugs: in that case use red: labels instead, red:fixed-1 etc., and keep going — these failures are the bug list, not a HOLD)
+7. Deep run: GUARD_BOT_SEEDS=50 GUARD_BOT_WEEKS=104 GUARD_BOT_OUT=C:/Users/Admin/.t3/local-drafts/a1-guard-bot/delivery/deep-50 (absolute, outside the repo), label run:deep-50 (or red:deep-50 if failures are expected). Record its wall time and extrapolate to 500 seeds.
+8. Do not commit guard-bot.test.ts yet if any run failed; commit it (label commit:a1-2, message `test(simulation): guard bot fixed set and deep mode`) only if every run passed.
+
+Then HOLD — bug list (Task A1.2 Step 4, Decision 10). Write C:/Users/Admin/.t3/local-drafts/a1-guard-bot/delivery/BUG-LIST.md (UTF-8, in parts): one entry per distinct root cause (property, failing step, seed/difficulty, the replay file path, cause with file:line at 2878e4d, proposed smallest root fix and its files, whether the fix changes any rule, value or save format — if yes say so plainly); how many seeds each cause hit; the three fixed-set timings (median vs the 30 s budget); the deep-run wall time and 500-seed extrapolation; the coverage table (types never accepted, with the reason). Also GREEN-REPORT.md with runner phases and exits, file hashes from bytes (LF, no BOM, final newline, no EOF blank line). If there are no failures at all, say so plainly.
+
+Shared runner only; labels never reused; a runner failure on a run: label = stop and HOLD (no further attempt); anti-loop 2 attempts; no sed or native text pipes; never edit a file while a run is going. Reply with model and effort, runner phases with exits, counts and the report paths.

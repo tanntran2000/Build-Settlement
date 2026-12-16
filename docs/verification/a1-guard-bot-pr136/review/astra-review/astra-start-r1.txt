@@ -1,0 +1,10 @@
+Thread mcp:784bb18a-e318-4218-a8ef-a568ff2508ea
+**VERDICT: FAIL** for [PR #136](https://github.com/tanntran2000/Build-Settlement/pull/136) at `9482eab2ef11143f7b21b4cc06a7dc10af5fe341`. Two findings block merge.
+
+1. **P4 and P5 failures can pass during replay while the fault is still present.** The replay runs one command tape once. It omits the second run needed to detect nondeterminism and the reload checkpoint needed to reproduce a save/load divergence.
+2. **A refused forced command can hang the suite.** If `END_WEEK`, `NEXT_WEEK`, or a forced answer repeatedly receives an ordinary refusal, the synchronous loop can retry indefinitely without producing a failure record.
+
+The seven changed paths match the allowlist, and the frozen self-test matches its RED SHA-256. All ten raw summaries support **47/48 command types accepted** and **0/10,253 successful `BUILD_DEEP_SHAFT` attempts**. The PR’s explanation needs correction. Seed 1003/easy reached the shaft’s resource check at step 459, which proves Deep Mining had completed by then.
+
+[Read the full review and command record](C:/Users/Admin/.t3/local-drafts/a1-guard-bot/astra-review/astra-round1.md)  
+**Report SHA-256** `e699e77f261868a9fa634e4b8816aebe413e5346bc2005b01cd7c51a1d4f9763`

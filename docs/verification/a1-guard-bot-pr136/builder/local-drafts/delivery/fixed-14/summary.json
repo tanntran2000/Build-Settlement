@@ -1,0 +1,515 @@
+{
+  "mode": "fixed",
+  "milliseconds": 13358.895400000001,
+  "baselineRuns": 4,
+  "testTimes": [
+    {
+      "name": "fixed-1-normal",
+      "milliseconds": 3275.6668
+    },
+    {
+      "name": "fixed-1-easy",
+      "milliseconds": 3073.1439
+    },
+    {
+      "name": "fixed-2-normal",
+      "milliseconds": 2716.4681
+    },
+    {
+      "name": "fixed-2-easy",
+      "milliseconds": 2723.6249000000007
+    },
+    {
+      "name": "determinism-1",
+      "milliseconds": 1558.4863999999998
+    },
+    {
+      "name": "coverage",
+      "milliseconds": 1.6480000000010477
+    },
+    {
+      "name": "committed-replays",
+      "milliseconds": 0.05620000000089931
+    }
+  ],
+  "coverage": {
+    "BUILD": {
+      "tried": 37,
+      "accepted": 19
+    },
+    "REPLACE": {
+      "tried": 30,
+      "accepted": 21
+    },
+    "UPGRADE": {
+      "tried": 16,
+      "accepted": 6
+    },
+    "NPC_ACTION": {
+      "tried": 7,
+      "accepted": 2
+    },
+    "ANSWER_REFUSAL": {
+      "tried": 7,
+      "accepted": 0
+    },
+    "ANSWER_SECRET": {
+      "tried": 10,
+      "accepted": 0
+    },
+    "SET_WORKERS": {
+      "tried": 18,
+      "accepted": 14
+    },
+    "SET_ENABLED": {
+      "tried": 17,
+      "accepted": 14
+    },
+    "END_WEEK": {
+      "tried": 53,
+      "accepted": 48
+    },
+    "NEXT_WEEK": {
+      "tried": 49,
+      "accepted": 44
+    },
+    "ENACT_LAW": {
+      "tried": 4,
+      "accepted": 0
+    },
+    "REPEAL_LAW": {
+      "tried": 5,
+      "accepted": 0
+    },
+    "CHOOSE_CARD_OPTION": {
+      "tried": 4,
+      "accepted": 0
+    },
+    "ASSIGN_NPC": {
+      "tried": 14,
+      "accepted": 6
+    },
+    "UNASSIGN_NPC": {
+      "tried": 4,
+      "accepted": 3
+    },
+    "MOVE_NPC_HOME": {
+      "tried": 10,
+      "accepted": 3
+    },
+    "ANSWER_NOTICE": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "EXTEND_WALL": {
+      "tried": 7,
+      "accepted": 0
+    },
+    "SET_TRAINING": {
+      "tried": 17,
+      "accepted": 10
+    },
+    "CLEAR": {
+      "tried": 5,
+      "accepted": 0
+    },
+    "SET_RESEARCH": {
+      "tried": 14,
+      "accepted": 12
+    },
+    "BUILD_DEEP_SHAFT": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "BUY_ITEM": {
+      "tried": 14,
+      "accepted": 2
+    },
+    "SELL_ITEM": {
+      "tried": 13,
+      "accepted": 7
+    },
+    "SELL_MATERIAL": {
+      "tried": 1,
+      "accepted": 0
+    },
+    "DESTROY_ITEM": {
+      "tried": 11,
+      "accepted": 9
+    },
+    "EQUIP_ITEM": {
+      "tried": 12,
+      "accepted": 6
+    },
+    "UNEQUIP_ITEM": {
+      "tried": 12,
+      "accepted": 6
+    },
+    "USE_CONSUMABLE": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "BUY_POTION": {
+      "tried": 4,
+      "accepted": 0
+    },
+    "CLAIM_STORED_ITEM": {
+      "tried": 4,
+      "accepted": 0
+    },
+    "PLACE_CRAFT_ORDER": {
+      "tried": 1,
+      "accepted": 0
+    },
+    "CANCEL_CRAFT_ORDER": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "BUY_NPC": {
+      "tried": 13,
+      "accepted": 9
+    },
+    "BID_NPC": {
+      "tried": 8,
+      "accepted": 2
+    },
+    "WITHDRAW_BID": {
+      "tried": 10,
+      "accepted": 5
+    },
+    "SELL_NPC": {
+      "tried": 13,
+      "accepted": 4
+    },
+    "RELEASE_NPC": {
+      "tried": 6,
+      "accepted": 4
+    },
+    "SET_LEVY": {
+      "tried": 16,
+      "accepted": 15
+    },
+    "DONATE_MONEY": {
+      "tried": 11,
+      "accepted": 11
+    },
+    "ANSWER_ROBBERY": {
+      "tried": 4,
+      "accepted": 0
+    },
+    "BUILD_ROOM": {
+      "tried": 15,
+      "accepted": 11
+    },
+    "UPGRADE_ROOM": {
+      "tried": 21,
+      "accepted": 8
+    },
+    "MOVE_TO_ROOM": {
+      "tried": 5,
+      "accepted": 1
+    },
+    "SET_ROLE": {
+      "tried": 2,
+      "accepted": 0
+    },
+    "BUY_FURNITURE": {
+      "tried": 9,
+      "accepted": 7
+    },
+    "MOVE_FURNITURE": {
+      "tried": 9,
+      "accepted": 6
+    },
+    "SELL_FURNITURE": {
+      "tried": 2,
+      "accepted": 2
+    },
+    "MALFORMED": {
+      "tried": 19,
+      "accepted": 0
+    }
+  },
+  "records": [
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1714.5083,
+      "steps": 155,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1558.8898000000004,
+      "steps": 155,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 86,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1552.5879000000004,
+      "steps": 154,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1520.0072999999993,
+      "steps": 154,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 86,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1361.1211000000012,
+      "steps": 133,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1354.9503999999997,
+      "steps": 133,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 22,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1366.2273000000005,
+      "steps": 145,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1356.9320000000007,
+      "steps": 145,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 24,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "determinism",
+      "milliseconds": 1557.8351000000002,
+      "steps": 155,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    }
+  ],
+  "refusals": {
+    "ENACT_LAW": {
+      "TOWN_HALL_CLOSED": {
+        "count": 8,
+        "first": {
+          "seed": 2,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 1,
+          "message": "Staff the Town Hall to call a vote."
+        }
+      }
+    },
+    "REPEAL_LAW": {
+      "LAW_INACTIVE": {
+        "count": 10,
+        "first": {
+          "seed": 1,
+          "difficulty": "easy",
+          "weeks": 12,
+          "step": 106,
+          "message": "This law is not in force."
+        }
+      }
+    },
+    "EXTEND_WALL": {
+      "PREREQUISITE_MISSING": {
+        "count": 14,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 59,
+          "message": "An operating prerequisite building is required."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 2,
+        "first": {
+          "seed": 2,
+          "difficulty": "easy",
+          "weeks": 12,
+          "step": 82,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      }
+    },
+    "CLEAR": {
+      "LOCKED_PLOT": {
+        "count": 11,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 118,
+          "message": "Extend the wall first."
+        }
+      }
+    },
+    "BUILD_DEEP_SHAFT": {
+      "RESEARCH_REQUIRED": {
+        "count": 12,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 67,
+          "message": "Complete Deep Mining first."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 2,
+        "first": {
+          "seed": 2,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 110,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      }
+    },
+    "PLACE_CRAFT_ORDER": {
+      "RECIPE_UNKNOWN": {
+        "count": 3,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 105,
+          "message": "RECIPE_UNKNOWN"
+        }
+      }
+    },
+    "CANCEL_CRAFT_ORDER": {
+      "ORDER_UNKNOWN": {
+        "count": 13,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 42,
+          "message": "ORDER_UNKNOWN"
+        }
+      }
+    },
+    "MOVE_TO_ROOM": {
+      "STALE_COMMAND": {
+        "count": 5,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 141,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "UNKNOWN_NPC": {
+        "count": 4,
+        "first": {
+          "seed": 1,
+          "difficulty": "easy",
+          "weeks": 12,
+          "step": 149,
+          "message": "Select a known NPC."
+        }
+      }
+    },
+    "SET_ROLE": {
+      "INVALID_COMMAND": {
+        "count": 3,
+        "first": {
+          "seed": 1,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 114,
+          "message": "Unknown Mansion command fields."
+        }
+      },
+      "UNKNOWN_NPC": {
+        "count": 2,
+        "first": {
+          "seed": 2,
+          "difficulty": "normal",
+          "weeks": 12,
+          "step": 41,
+          "message": "Select a known NPC."
+        }
+      }
+    }
+  }
+}

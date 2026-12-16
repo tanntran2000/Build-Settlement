@@ -1,0 +1,10 @@
+A1 Builder: Astra round 3 on PR #136 at bcf31a7 is FAIL with no P1 (C:/Users/Admin/.t3/local-drafts/a1-guard-bot/astra-review/astra-round3.md, SHA-256 3cac2a5c…). R1, R3, R4 and R5 met; one P2 on R2. Owner (Tân), verbatim, 2026-12-16: "Sửa nhỏ R2, Astra xem lại riêng R2 (Recommended)". Binding: plan Correction 8 on docs/a1-guard-bot at b4e3542 (local copy plan8.md, SHA-256 25d46047ecc1f85f6c46c112127c2acf6c853045c164c3d0b7d839c6d3618f93). Read Astra round 3's P2 section first. Runner config unchanged (39c8782e…). Claude's Tester run at bcf31a7 has finished (gates 7/7, smoke 554/554); nothing of mine is running.
+
+Fix R2b only: the forced-action match uses the pre-dispatch copy of the command, never the object after the executor ran. Bot code only, same paths. Frozen self-test unchanged, 17/17; the 16 existing tests in guard-bot-fixes.test.ts unchanged; add one new test there.
+
+1. Add the test: 12 valid SET_LEVY, then three correct week-1 revision-12 END_WEEK, with an executor that decrements the command's revision in place and then calls the real dispatcher. Expect P6 at step 15 on run and on replay. RUN red:fix3-red: the new test fails for the predicted reason, the 16 old ones pass.
+2. Fix. RUN run:fix3-new, run:fix3-self (17/17), run:fix3-typecheck, run:fix3-lint, run:fix3-fixed-1 / -2 / -3 (median ≤ 30 s). No deep run (C8 item 3).
+3. If all passed: commit:a1-7, message `test(simulation): guard bot matches forced actions before dispatch`, body citing Correction 8. Then quiet:fix3-quiet, gates:fix3-gates, smoke:fix3-smoke, push:fix3-push fix3-gates fix3-smoke, and read back the remote head and tree. Smoke failure: copy test-results into delivery/ first, then HOLD with no rerun.
+4. HOLD with delivery/FIX3-REPORT.md (test, RED reason, fix, timings, exits, head/tree, SHA-256).
+
+Shared runner only; labels never reused; runner failure = stop and HOLD; no sed or native text pipes; never edit while a run is going. Reply with model and effort, phases with exits, timings and the report path.

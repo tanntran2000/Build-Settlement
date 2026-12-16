@@ -1,0 +1,150 @@
+HEAD: f9f086a1258b6ecbb603c648df1a1d92b86e4449
+Tree: 524ac42167223ba8461924ee34c4995bf2ef9062
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: fix2-red
+UTC start: 2026-12-15T14:59:26.950Z
+
+UTC start: 2026-12-15T14:59:26.953Z
+Command: npx vitest run packages/simulation/src/__tests__/guard-bot-fixes.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts (16 tests | 5 failed) 2797ms
+   × R2 stale END_WEEK tape commands are ordinary refusals before the valid forced action 174ms
+   × R3 an END_WEEK cohort credit cannot offset a removed named resident 97ms
+   × R4 a reload-only P1 record retains and replays its Planning checkpoint 106ms
+   × R5 a P5 fixture rejects a checkpoint beyond its command tape 154ms
+   × R1 a generated P4 fixture retains both traces and rechecks a draw-only divergence 271ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 11 passed (16)
+   Start at  21:59:29
+   Duration  4.43s (transform 1.04s, setup 0ms, import 1.34s, tests 2.80s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > R2 stale END_WEEK tape commands are ordinary refusals before the valid forced action
+AssertionError: expected { property: 'P6', step: 15, …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "message": "Forced END_WEEK did not advance after 3 attempts.",
+  "property": "P6",
+  "step": 15,
+}
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:88:23
+     86|     onRefusal: (...args) => { refusals.push(args); } }));
+     87|   // RED: the type-only forced check reports P6 at step 15.
+     88|   expect(out.failure).toBeNull();
+       |                       ^
+     89|   expect(out.weeksPlayed).toBe(1);
+     90|   expect(out.commands).toEqual(tape);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > R3 an END_WEEK cohort credit cannot offset a removed named resident
+AssertionError: expected null to deeply equal { property: 'P1', step: 3, …(1) }
+
+- Expected:
+{
+  "message": "Headcount components disagree with END_WEEK budget.",
+  "property": "P1",
+  "step": 3,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:125:23
+    123|     message: 'Headcount components disagree with END_WEEK budget.' } a…
+    124|   // RED: the net total is unchanged, hiding the +1 cohort / -1 roster…
+    125|   expect(out.failure).toEqual(failure);
+       |                       ^
+    126|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+    127|   const file = portable(toReplay(run, out));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > R4 a reload-only P1 record retains and replays its Planning checkpoint
+AssertionError: expected null to deeply equal { property: 'P1', step: 3, …(1) }
+
+- Expected:
+{
+  "message": "Successful command returned an invalid live session.",
+  "property": "P1",
+  "step": 3,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:301:51
+    299|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+    300|   // RED: non-P5 recording drops the reload and playback returns failu…
+    301|   expect(returned(() => runReplay(file)).failure).toEqual(failure);
+       |                                                   ^
+    302|   expect(file.reloadAt).toBe(2);
+    303|   expect(JSON.stringify(file)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > R5 a P5 fixture rejects a checkpoint beyond its command tape
+AssertionError: expected undefined to deeply equal Error: Replay checkpoint was not reached.
+
+- Expected:
+Error {
+  "message": "Replay checkpoint was not reached.",
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:318:18
+    316|   try { runReplay(file); } catch (error) { thrown = error; }
+    317|   // RED: the guard exhausts all three commands without reloading and …
+    318|   expect(thrown).toEqual(Error('Replay checkpoint was not reached.'));
+       |                  ^
+    319|   expect(JSON.stringify(file)).toBe(before);
+    320| }, TIMEOUT);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > R1 a generated P4 fixture retains both traces and rechecks a draw-only divergence
+AssertionError: expected null to deeply equal { property: 'P4', step: 1, …(1) }
+
+- Expected:
+{
+  "message": "Runs differ at step 1.",
+  "property": "P4",
+  "step": 1,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:346:51
+    344|   const file = portable(recordPair(run, { ...b, failure }, a)), before…
+    345|   // RED: the old recorder drops the first trace, then plays the secon…
+    346|   expect(returned(() => runReplay(file)).failure).toEqual(failure);
+       |                                                   ^
+    347|   expect(file.version).toBe(2);
+    348|   expect(file.commands).toEqual(b.commands);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-15T14:59:33.716Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix2-red
+UTC end: 2026-12-15T14:59:33.718Z

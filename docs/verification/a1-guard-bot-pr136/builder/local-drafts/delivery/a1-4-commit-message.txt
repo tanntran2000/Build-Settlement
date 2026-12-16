@@ -1,0 +1,20 @@
+test(simulation): guard bot reaches deep shafts and craft orders
+
+Apply G03b/G04b under plan Correction 4 item 3, attempt 2. Prefer
+Deep Mining research, retain the exact pure shaft affordability gate,
+and prefer real construction, enabling and staffing of compatible
+workshops. Select real recipes only when their inputs are held. Record
+NO_WORKSHOP detail for the played refusal without probing game RNG.
+
+Self-tests pass 17/17; typecheck and lint pass. Fixed-12/13/14 pass 7/7
+each, median 13.10 seconds. Deep-50c passes 100 runs and 111,308 commands
+with zero guard failures or failure ReplayFiles. All 48 types were tried.
+
+The reach target is still unmet: BUILD_DEEP_SHAFT 0/1,081 accepted,
+PLACE_CRAFT_ORDER 0/1,056, CANCEL_CRAFT_ORDER 0/1,035. This records the
+passing-checks attempt, not reach completion. All three go to the owner
+after the second failed reach attempt; no third attempt or game fix.
+The frozen self-test and all product bytes are unchanged this attempt.
+
+Standing Correction 4 owner decision, Tan, 2026-12-15, verbatim:
+"Dạy bot 5 cách, chạy lại (Recommended)"

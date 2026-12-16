@@ -1,0 +1,29 @@
+HEAD: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Tree: bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: ci
+UTC start: 2026-12-15T01:18:06.664Z
+
+UTC start: 2026-12-15T01:18:06.667Z
+Command: npm ci
+STDOUT:
+
+added 181 packages, and audited 187 packages in 18s
+
+49 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+STDERR:
+npm warn allow-scripts 1 package has install scripts not yet covered by allowScripts:
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
+
+Exit code: 0
+UTC end: 2026-12-15T01:18:26.138Z
+
+Phase completed: ci
+UTC end: 2026-12-15T01:18:26.144Z

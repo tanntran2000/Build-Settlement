@@ -1,0 +1,9 @@
+Thread mcp:5a00b254-455f-4860-b9f7-a74dedad10b8
+**VERDICT: PASS** for R2b at `d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25`. The round-3 P2 is closed. No new findings arose from the two-file delta.
+
+The runner now matches the recorded command before dispatch. The regression failed on `bcf31a7` at the predicted assertion: the third genuinely forced refusal returned `null`. With the fix, both the run and its replay report P6 at step 15. The stale-at-entry control still reaches its valid fourth attempt and advances one week.
+
+All 16 earlier fix tests remain byte-for-byte intact. I verified the frozen self-test hash, unchanged timeouts, and UTF-8/LF formatting without BOM. Test outcomes came from the Builder’s recorded logs.
+
+[Round-4 review report](C:/Users/Admin/.t3/local-drafts/a1-guard-bot/astra-review/astra-round4.md)  
+**SHA-256** `b178f3d6c6120b2ff8707a038d08f70fad82ea3290959473ef1ec2f6de6eb9fd`

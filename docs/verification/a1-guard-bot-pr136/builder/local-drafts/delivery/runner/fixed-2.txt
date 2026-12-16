@@ -1,0 +1,78 @@
+HEAD: d1068e418fa9718883eba9bf99c16e29a634b0f6
+Tree: 87c9283bc91aa10320c8ed8d5134ab89f2d1aaf3
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: fixed-2
+UTC start: 2026-12-15T02:01:57.093Z
+
+UTC start: 2026-12-15T02:01:57.095Z
+Command: npx vitest run packages/simulation/src/__tests__/guard-bot.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":119870.27040000001,"baselineRuns":8,"testTimes":[{"name":"fixed-1-normal","milliseconds":27147.785000000003},{"name":"fixed-1-easy","milliseconds":12408.162800000006},{"name":"fixed-2-normal","milliseconds":9832.584300000002},{"name":"fixed-2-easy","milliseconds":18682.177100000008},{"name":"fixed-3-normal","milliseconds":9482.629499999995},{"name":"fixed-3-easy","milliseconds":17312.63010000001},{"name":"fixed-4-normal","milliseconds":8515.748300000007},{"name":"fixed-4-easy","milliseconds":9299.489199999996},{"name":"determinism-1","milliseconds":4385.911200000002},{"name":"determinism-2","milliseconds":2765.224000000002},{"name":"coverage","milliseconds":1.8573000000033062},{"name":"committed-replays","milliseconds":0.06090000001131557}],"coverage":{"BUILD":{"tried":152,"accepted":21},"REPLACE":{"tried":95,"accepted":17},"UPGRADE":{"tried":88,"accepted":24},"NPC_ACTION":{"tried":43,"accepted":13},"ANSWER_REFUSAL":{"tried":35,"accepted":2},"ANSWER_SECRET":{"tried":27,"accepted":0},"SET_WORKERS":{"tried":73,"accepted":55},"SET_ENABLED":{"tried":64,"accepted":52},"END_WEEK":{"tried":217,"accepted":208},"NEXT_WEEK":{"tried":217,"accepted":200},"ENACT_LAW":{"tried":24,"accepted":0},"REPEAL_LAW":{"tried":21,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":22,"accepted":3},"ASSIGN_NPC":{"tried":24,"accepted":6},"UNASSIGN_NPC":{"tried":41,"accepted":11},"MOVE_NPC_HOME":{"tried":34,"accepted":11},"ANSWER_NOTICE":{"tried":29,"accepted":0},"EXTEND_WALL":{"tried":14,"accepted":0},"SET_TRAINING":{"tried":69,"accepted":40},"CLEAR":{"tried":29,"accepted":0},"SET_RESEARCH":{"tried":64,"accepted":60},"BUILD_DEEP_SHAFT":{"tried":25,"accepted":0},"BUY_ITEM":{"tried":40,"accepted":11},"SELL_ITEM":{"tried":47,"accepted":34},"SELL_MATERIAL":{"tried":31,"accepted":3},"DESTROY_ITEM":{"tried":43,"accepted":31},"EQUIP_ITEM":{"tried":40,"accepted":14},"UNEQUIP_ITEM":{"tried":24,"accepted":9},"USE_CONSUMABLE":{"tried":29,"accepted":0},"BUY_POTION":{"tried":27,"accepted":0},"CLAIM_STORED_ITEM":{"tried":36,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":35,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":36,"accepted":0},"BUY_NPC":{"tried":39,"accepted":17},"BID_NPC":{"tried":37,"accepted":16},"WITHDRAW_BID":{"tried":40,"accepted":19},"SELL_NPC":{"tried":24,"accepted":5},"RELEASE_NPC":{"tried":30,"accepted":13},"SET_LEVY":{"tried":74,"accepted":62},"DONATE_MONEY":{"tried":65,"accepted":55},"ANSWER_ROBBERY":{"tried":26,"accepted":6},"BUILD_ROOM":{"tried":60,"accepted":24},"UPGRADE_ROOM":{"tried":58,"accepted":15},"MOVE_TO_ROOM":{"tried":33,"accepted":0},"SET_ROLE":{"tried":27,"accepted":0},"BUY_FURNITURE":{"tried":53,"accepted":37},"MOVE_FURNITURE":{"tried":43,"accepted":26},"SELL_FURNITURE":{"tried":37,"accepted":28},"MALFORMED":{"tried":98,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":26},"role":"fixed-baseline","milliseconds":15835.169699999999,"steps":343,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":26},"role":"reload-seeded","milliseconds":6336.715899999999,"steps":343,"weeksPlayed":26,"fallen":false,"reloadAt":192,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":26},"role":"reload-open-card","milliseconds":4970.986799999995,"steps":343,"weeksPlayed":26,"fallen":false,"reloadAt":330,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":26},"role":"fixed-baseline","milliseconds":5609.140699999996,"steps":328,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":26},"role":"reload-seeded","milliseconds":3332.8435000000027,"steps":328,"weeksPlayed":26,"fallen":false,"reloadAt":185,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":26},"role":"reload-open-card","milliseconds":3464.8709000000017,"steps":328,"weeksPlayed":26,"fallen":false,"reloadAt":315,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":26},"role":"fixed-baseline","milliseconds":3008.4204000000027,"steps":307,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":26},"role":"reload-seeded","milliseconds":2787.605800000005,"steps":307,"weeksPlayed":26,"fallen":false,"reloadAt":53,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":26},"role":"reload-open-card","milliseconds":4035.2374999999956,"steps":307,"weeksPlayed":26,"fallen":false,"reloadAt":180,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":26},"role":"fixed-baseline","milliseconds":7016.3937000000005,"steps":322,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":26},"role":"reload-seeded","milliseconds":4034.7252000000008,"steps":322,"weeksPlayed":26,"fallen":false,"reloadAt":56,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":26},"role":"reload-open-robbery","milliseconds":3855.738799999992,"steps":322,"weeksPlayed":26,"fallen":false,"reloadAt":115,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":26},"role":"reload-open-refusal","milliseconds":3773.760599999994,"steps":322,"weeksPlayed":26,"fallen":false,"reloadAt":320,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":26},"role":"fixed-baseline","milliseconds":4195.121299999999,"steps":324,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":26},"role":"reload-seeded","milliseconds":5286.775099999999,"steps":324,"weeksPlayed":26,"fallen":false,"reloadAt":157,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":26},"role":"fixed-baseline","milliseconds":4496.065699999992,"steps":313,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":26},"role":"reload-seeded","milliseconds":3477.8392999999924,"steps":313,"weeksPlayed":26,"fallen":false,"reloadAt":153,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":26},"role":"reload-open-robbery","milliseconds":4322.7704000000085,"steps":313,"weeksPlayed":26,"fallen":false,"reloadAt":238,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":26},"role":"reload-open-refusal","milliseconds":5014.71149999999,"steps":313,"weeksPlayed":26,"fallen":false,"reloadAt":304,"failure":null,"replay":null},{"run":{"seed":4,"difficulty":"normal","weeks":26},"role":"fixed-baseline","milliseconds":3098.097299999994,"steps":301,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":4,"difficulty":"normal","weeks":26},"role":"reload-seeded","milliseconds":2724.9065999999875,"steps":301,"weeksPlayed":26,"fallen":false,"reloadAt":257,"failure":null,"replay":null},{"run":{"seed":4,"difficulty":"normal","weeks":26},"role":"reload-open-robbery","milliseconds":2691.6656999999977,"steps":301,"weeksPlayed":26,"fallen":false,"reloadAt":235,"failure":null,"replay":null},{"run":{"seed":4,"difficulty":"easy","weeks":26},"role":"fixed-baseline","milliseconds":2783.5114999999932,"steps":301,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":4,"difficulty":"easy","weeks":26},"role":"reload-seeded","milliseconds":2858.732400000008,"steps":301,"weeksPlayed":26,"fallen":false,"reloadAt":257,"failure":null,"replay":null},{"run":{"seed":4,"difficulty":"easy","weeks":26},"role":"reload-open-robbery","milliseconds":3656.2676999999967,"steps":301,"weeksPlayed":26,"fallen":false,"reloadAt":235,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":26},"role":"determinism","milliseconds":4385.020799999998,"steps":343,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":26},"role":"determinism","milliseconds":2764.7119999999995,"steps":307,"weeksPlayed":26,"fallen":false,"failure":null,"replay":null}]}
+COMMAND	TRIED	ACCEPTED
+BUILD	152	21
+REPLACE	95	17
+UPGRADE	88	24
+NPC_ACTION	43	13
+ANSWER_REFUSAL	35	2
+ANSWER_SECRET	27	0
+SET_WORKERS	73	55
+SET_ENABLED	64	52
+END_WEEK	217	208
+NEXT_WEEK	217	200
+ENACT_LAW	24	0
+REPEAL_LAW	21	0
+CHOOSE_CARD_OPTION	22	3
+ASSIGN_NPC	24	6
+UNASSIGN_NPC	41	11
+MOVE_NPC_HOME	34	11
+ANSWER_NOTICE	29	0
+EXTEND_WALL	14	0
+SET_TRAINING	69	40
+CLEAR	29	0
+SET_RESEARCH	64	60
+BUILD_DEEP_SHAFT	25	0
+BUY_ITEM	40	11
+SELL_ITEM	47	34
+SELL_MATERIAL	31	3
+DESTROY_ITEM	43	31
+EQUIP_ITEM	40	14
+UNEQUIP_ITEM	24	9
+USE_CONSUMABLE	29	0
+BUY_POTION	27	0
+CLAIM_STORED_ITEM	36	0
+PLACE_CRAFT_ORDER	35	0
+CANCEL_CRAFT_ORDER	36	0
+BUY_NPC	39	17
+BID_NPC	37	16
+WITHDRAW_BID	40	19
+SELL_NPC	24	5
+RELEASE_NPC	30	13
+SET_LEVY	74	62
+DONATE_MONEY	65	55
+ANSWER_ROBBERY	26	6
+BUILD_ROOM	60	24
+UPGRADE_ROOM	58	15
+MOVE_TO_ROOM	33	0
+SET_ROLE	27	0
+BUY_FURNITURE	53	37
+MOVE_FURNITURE	43	26
+SELL_FURNITURE	37	28
+MALFORMED	98	0
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  09:02:00
+   Duration  127.43s (transform 5.60s, setup 0ms, import 6.36s, tests 119.85s, environment 0ms)
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-15T02:04:08.286Z
+
+Phase completed: fixed-2
+UTC end: 2026-12-15T02:04:08.287Z

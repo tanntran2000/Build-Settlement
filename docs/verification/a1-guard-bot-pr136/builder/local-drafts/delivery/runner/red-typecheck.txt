@@ -1,0 +1,492 @@
+HEAD: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Tree: bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: red-typecheck
+UTC start: 2026-12-15T01:26:29.174Z
+
+UTC start: 2026-12-15T01:26:29.177Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+packages/core/src/bonds/invariants.ts(3,29): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-life.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts'
+    Imported via '../world/npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/types.ts'
+    Imported via './npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../world/npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/secrets.ts'
+    Imported via '../world/npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via './npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../world/npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via '../world/npc-life.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/furniture.ts'
+    Imported via "./world/npc-life.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/bonds/invariants.ts(5,27): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/catalog.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/secrets.ts'
+    Imported via '../bonds/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/rules.ts'
+    Imported via './bonds/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/data/validate.ts(1,38): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via '../bonds/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts'
+    Imported via '../bonds/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/types.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/secrets.ts'
+    Imported via '../bonds/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/types.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/rules.ts'
+    Imported via './bonds/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/data/validate.ts(4,42): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society-map.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../trial/society-map.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './society-map.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via './society-map.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/catalog.ts'
+    Imported via './trial/society-map.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/domain/character.ts(1,59): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/relationship.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./relationship.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/character.ts'
+    Imported via "./domain/relationship.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/domain/character.ts(2,24): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/memory.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./memory.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/character.ts'
+    Imported via "./domain/memory.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/index.ts(1,15): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/character.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./domain/character.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via "./character.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/population.ts'
+    Imported via "../domain/character.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/types.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/types.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/catalog.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/describe.ts'
+    Imported via '../domain/character.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+packages/core/src/index.ts(2,15): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/population.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./domain/population.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via "./domain/population.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/weekly.ts'
+    Imported via "../domain/population.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/calculator.ts'
+    Imported via "../domain/population.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/types.ts'
+    Imported via "../domain/population.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/workforce.ts'
+    Imported via "./population.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/canonical-state.ts'
+packages/core/src/index.ts(5,15): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/gamestate.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./domain/gamestate.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via "./gamestate.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/canonical-state.ts'
+    Imported via '../domain/gamestate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/catalog.ts'
+    Imported via '../domain/gamestate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/types.ts'
+    Imported via '../domain/gamestate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../domain/gamestate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+packages/core/src/index.ts(7,15): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/domain/canonical-state.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./domain/canonical-state.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crisis.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/event-card.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/outside.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/order.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/law.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-life.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/catalog.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via "../domain/canonical-state.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/generate.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via "../domain/canonical-state.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via '../domain/canonical-state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+packages/core/src/index.ts(9,15): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/catalog.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./trial/catalog.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../trial/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../trial/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via '../trial/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/rules.ts'
+    Imported via '../trial/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via "./catalog.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via "./catalog.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../trial/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via '../trial/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/describe.ts'
+packages/core/src/interaction/invariants.ts(3,33): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/catalog.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/invariants.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via './interaction/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/interaction/invariants.ts(4,80): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/invariants.ts'
+    Imported via '../interaction/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../interaction/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/types.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via '../interaction/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via '../interaction/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './interaction/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/interaction/rules.ts(1,48): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../character/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via '../character/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/rules.ts'
+    Imported via '../character/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../character/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via '../character/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via "./character/types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/purse.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/describe.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+    Imported via '../../character/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/interaction/rules.ts(6,31): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/rules.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via './bonds/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/mansion/catalog.ts(6,129): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/catalog.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via '../mansion/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via '../mansion/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/types.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/rules.ts'
+    Imported via '../mansion/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/needs.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/furniture.ts'
+    Imported via './mansion/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/mansion/effects.ts(9,41): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/needs.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './needs.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via './mansion/needs.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/mansion/effects.ts(10,108): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/furniture.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './furniture.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via './mansion/furniture.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/mansion/invariants.ts(5,97): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/catalog.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via '../mansion/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/rules.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/needs.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/furniture.ts'
+    Imported via './mansion/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/mansion/rules.ts(2,31): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/rules.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via './npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-content.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/types.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/rules.ts'
+    Imported via './npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via './npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via './npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-price.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition-replay.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/furniture.ts'
+    Imported via "./world/npc.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via '../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+    Imported via '../../world/npc.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/social/calculator.ts(7,8): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/calculator.ts'
+    Imported via "./types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/profile.ts'
+    Imported via "./types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/workforce.ts'
+packages/core/src/social/calculator.ts(8,39): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/profile.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./profile.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/social/calculator.ts'
+    Imported via "./social/profile.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/weekly.ts'
+    Imported via "./social/profile.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../social/profile.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../social/profile.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-price.ts'
+    Imported via '../social/profile.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+packages/core/src/trial/acquisition-replay.ts(4,8): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './acquisition.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition-replay.ts'
+    Imported via './acquisition.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './trial/acquisition.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../../trial/acquisition.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/trial/acquisition.ts(7,31): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-price.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/npc-price.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via '../world/npc-price.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition-replay.ts'
+    Imported via "./world/npc-price.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/catalog.ts(3,63): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/catalog.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society-map.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crisis.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/outside.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/order.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crime.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/law.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/goods-stock.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-life.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/catalog.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/catalog.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/catalog.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/difficulty.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/recipes.ts'
+    Imported via "./data/validate.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/purse.ts'
+    Imported via '../data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+    Imported via './data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via './data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../../../core/src/data/validate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/guard-bot-self.test.ts'
+packages/core/src/trial/crime.ts(4,36): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/random.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/random.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crime.ts'
+    Imported via './random.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-life.ts'
+    Imported via './random.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/generate.ts'
+    Imported via '../world/random.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via '../world/random.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/purse.ts'
+    Imported via '../../../core/src/world/random.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src/__tests__/guard-bot-self.test.ts'
+packages/core/src/trial/crisis.ts(4,62): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/event-card.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './event-card.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crisis.ts'
+    Imported via './event-card.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './trial/event-card.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/items.ts(1,35): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/rules.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../mansion/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via './rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via '../mansion/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts'
+    Imported via '../mansion/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via './rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/furniture.ts'
+    Imported via '../mansion/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via '../mansion/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+    Imported via './mansion/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/items.ts(9,38): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/recipes.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './recipes.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via '../trial/recipes.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './trial/recipes.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/law.ts(4,32): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/arrays.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/law.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts'
+    Imported via './arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-life.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/invariants.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/catalog.ts'
+    Imported via './arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via './arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via './arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/generate.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via '../world/arrays.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+packages/core/src/trial/order.ts(4,39): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crime.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './crime.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/order.ts'
+    Imported via './crime.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts'
+    Imported via '../trial/crime.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/purse.ts'
+    Imported via './trial/crime.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/society-map.ts(4,38): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society-map.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/order.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crime.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/law.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../trial/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/rules.ts'
+    Imported via '../trial/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts'
+    Imported via '../trial/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../trial/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via "./types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition-replay.ts'
+    Imported via '../trial/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/types.ts'
+    Imported via '../trial/types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via "./trial/types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/society.ts(3,45): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/law.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './law.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './law.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via '../trial/law.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './trial/law.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/society.ts(10,55): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/goods-stock.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './goods-stock.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './goods-stock.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via './goods-stock.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via './trial/goods-stock.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/society.ts(12,65): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/items.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './items.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../trial/items.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via './items.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/recipes.ts'
+    Imported via './items.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via '../trial/items.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './trial/items.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/state.ts(10,37): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition-replay.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './acquisition-replay.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../trial/acquisition-replay.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './trial/acquisition-replay.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(1,63): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/crisis.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './crisis.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via './crisis.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/event-card.ts'
+    Imported via './crisis.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './trial/crisis.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(2,36): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/outside.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './outside.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via './outside.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './outside.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../trial/outside.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via './trial/outside.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(3,33): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/order.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './order.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via './order.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via './trial/order.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(4,35): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via './society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/law.ts'
+    Imported via '../trial/society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via './society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../trial/society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/generate.ts'
+    Imported via '../trial/society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/scenario.ts'
+    Imported via './society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via '../trial/society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './trial/society.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(10,40): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../mansion/effects.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/types.ts'
+    Imported via '../mansion/effects.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/purse.ts'
+    Imported via './mansion/effects.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/generate.ts(5,67): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/types.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/generate.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via './types.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via "./world/types.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc-generator.ts(1,27): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/secrets.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/secrets.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via './bonds/secrets.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc-generator.ts(5,38): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/rules.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../interaction/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../interaction/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+    Imported via './interaction/rules.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc-household.ts(6,74): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './npc-generator.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts'
+    Imported via './npc-generator.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../world/npc-generator.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition.ts'
+    Imported via './npc-generator.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-price.ts'
+    Imported via '../world/npc-generator.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/acquisition-replay.ts'
+    Imported via "./world/npc-generator.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../../world/npc-generator.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/world/npc.ts(2,67): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/bonds/invariants.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../bonds/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './bonds/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(4,34): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/interaction/invariants.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../interaction/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../interaction/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './interaction/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(6,32): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/invariants.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../mansion/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../mansion/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts'
+    Imported via '../mansion/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../mansion/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './mansion/invariants.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(11,57): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-content.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './npc-content.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via './npc-content.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../world/npc-content.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via "./world/npc-content.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(13,87): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-household.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './npc-household.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via './npc-household.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc-generator.ts'
+    Imported via '../world/npc-household.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/rules.ts'
+    Imported via "./world/npc-household.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(15,34): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/catalog.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../character/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via '../character/catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/data/validate.ts'
+    Imported via "./character/catalog.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/describe.ts'
+    Imported via './catalog.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+packages/core/src/world/npc.ts(16,56): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './session.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via "./world/session.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../world/session.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+packages/core/src/world/session.ts(5,42): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/state.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../trial/state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via "./trial/state.js" from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+    Imported via '../trial/state.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/validate.ts'
+packages/core/src/world/session.ts(7,36): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/generate.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './generate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via './generate.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/scenario.ts'
+packages/core/src/world/session.ts(8,82): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/scenario.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/world/session.ts(11,35): error TS6059: File 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/difficulty.ts' is not under 'rootDir' 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/simulation/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../trial/difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/session.ts'
+    Imported via '../trial/difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/world/npc.ts'
+    Imported via './difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/trial/society.ts'
+    Imported via '../trial/difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/mansion/effects.ts'
+    Imported via '../trial/difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/purse.ts'
+    Imported via '../trial/difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/character/session.ts'
+    Imported via './trial/difficulty.js' from file 'C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01/packages/core/src/index.ts'
+
+STDERR:
+
+Exit code: 2
+UTC end: 2026-12-15T01:26:53.914Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck
+
+2 !== 0
+
+    at run (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\Admin\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1872:14)
+    at Object..js (node:internal/modules/cjs/loader:2003:10)
+    at Module.load (node:internal/modules/cjs/loader:1594:32)
+    at Module._load (node:internal/modules/cjs/loader:1396:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-15T01:26:53.926Z

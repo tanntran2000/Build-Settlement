@@ -1,0 +1,715 @@
+A1.0 broad tracked-source scan; static evidence only; no game execution.
+BASE 2878e4d486afef1f4e3367dc7b40839ae58ce6e6 TREE bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+
+UTC 2026-12-15T01:09:24.5557410Z
+COMMAND git grep -n -E guard-bot|GUARD_BOT|GENERATE_CRIME_FIXTURES|describe\.runIf|testTimeout origin/main -- packages tests/e2e tools vitest.config.ts package.json
+origin/main:packages/simulation/src/__tests__/crime-fixtures.test.ts:13: if(process.env.GENERATE_CRIME_FIXTURES!=='1')throw Error('Set GENERATE_CRIME_FIXTURES=1 to search seeds.');
+origin/main:packages/simulation/src/__tests__/crime-fixtures.test.ts:25: if(process.env.GENERATE_CRIME_FIXTURES==='1'){
+EXIT 0
+
+UTC 2026-12-15T01:09:25.4188141Z
+COMMAND git grep -n -E structuredClone[ ]*=|function structuredClone|defineProperty.*structuredClone|globalThis.*structuredClone|hasAcquisitionRosterProof origin/main -- packages tests/e2e tools vitest.config.ts package.json
+origin/main:packages/core/src/character/validate.ts:11:import { hasAcquisitionRosterProof } from '../trial/acquisition-replay.js';
+origin/main:packages/core/src/character/validate.ts:117:    if (city.society && !hasAcquisitionRosterProof(city, npcs)) return false;
+origin/main:packages/core/src/index.ts:46:export { hasAcquisitionRosterProof, isAcquisitionReplay } from './trial/acquisition-replay.js';
+origin/main:packages/core/src/trial/acquisition-replay.ts:91:export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly WorldNpc[]): boolean {
+origin/main:packages/persistence/src/session-records.ts:8:import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
+origin/main:packages/persistence/src/session-records.ts:207:    if (!isAcquisitionReplay(city) || !hasAcquisitionRosterProof(city, npcs.map(entry => entry.npc))) {
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:366:    vi.spyOn(globalThis, 'structuredClone').mockImplementation(value => {
+origin/main:packages/simulation/src/__tests__/end-week-checks.test.ts:101:  const clone = vi.spyOn(globalThis, 'structuredClone');
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:3:import { acquisitionNpc, hasAcquisitionRosterProof, mansionResidentRole, mansionTerms, MANSION_CATALOG, type CharacterLifeSessionState, type MansionRole } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:240:  expect(hasAcquisitionRosterProof(planning.city, planning.npcs)).toBe(true);
+origin/main:packages/simulation/src/character-life-command.ts:1:import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+origin/main:packages/simulation/src/character-life-command.ts:194:      if (wifeSaved && !hasAcquisitionRosterProof(next.city, next.npcs)) throw Error('The Wife departure could not be recorded.');
+EXIT 0
+
+UTC 2026-12-15T01:09:25.7047913Z
+COMMAND git grep -n -E live Report never becomes a save|isLiveCharacterLifeSessionState|serializeCharacterLifeSave origin/main -- packages tests/e2e tools vitest.config.ts package.json
+origin/main:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:165:  expect(core.isLiveCharacterLifeSessionState(good)).toBe(true);
+origin/main:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:166:  expect(core.isLiveCharacterLifeSessionState({ ...good, city: { ...good.city, phase: 'report' } })).toBe(true);
+origin/main:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:172:    expect(core.isLiveCharacterLifeSessionState(bad)).toBe(false);
+origin/main:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:173:    expect(core.isLiveCharacterLifeSessionState({ ...bad, city: { ...bad.city, phase: 'report' } })).toBe(false);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:8:import { isCharacterLifeSessionState, isCharacterProfile, isLiveCharacterLifeSessionState, isPlayerCharacter } from '../validate.js';
+origin/main:packages/core/src/character/__tests__/validate.test.ts:178:    expect(isLiveCharacterLifeSessionState(planning)).toBe(true);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:179:    expect(isLiveCharacterLifeSessionState(report)).toBe(true);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:211:      expect(isLiveCharacterLifeSessionState(s)).toBe(false);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:227:      expect(isLiveCharacterLifeSessionState(s)).toBe(false);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:244:        expect(isLiveCharacterLifeSessionState(s), shape).toBe(false);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:253:      expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:267:      expect(isLiveCharacterLifeSessionState(s)).toBe(false);
+origin/main:packages/core/src/character/__tests__/validate.test.ts:279:      expect(isLiveCharacterLifeSessionState(s)).toBe(change !== 'terrain');
+origin/main:packages/core/src/character/validate.ts:123:export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
+origin/main:packages/core/src/mansion/__tests__/catalog.test.ts:84:    const { deserializeCharacterLifeSave, serializeCharacterLifeSave } = await import('@haven/persistence');
+origin/main:packages/core/src/mansion/__tests__/catalog.test.ts:93:    const save = serializeCharacterLifeSave(state);
+origin/main:packages/core/src/mansion/__tests__/catalog.test.ts:95:    expect(deserializeCharacterLifeSave(save.text).success).toBe(true);
+origin/main:packages/core/src/mansion/__tests__/catalog.test.ts:102:    const mismatch = deserializeCharacterLifeSave(JSON.stringify({ ...JSON.parse(save.text), state }));
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:42:  const save = serializeCharacterLifeSave(state);
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:44:  const load = deserializeCharacterLifeSave(save.text);
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:46:  expect(serializeCharacterLifeSave(load.state)).toEqual(save);
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:91:  const save = serializeCharacterLifeSave(newGame());
+origin/main:packages/core/src/mansion/__tests__/shape.test.ts:95:  const load = deserializeCharacterLifeSave(JSON.stringify(envelope));
+origin/main:packages/core/src/trial/__tests__/society-p7b.test.ts:7:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/core/src/trial/__tests__/society-p7b.test.ts:89:  const encoded = serializeCharacterLifeSave(fresh.value);
+origin/main:packages/core/src/trial/__tests__/society-p7b.test.ts:94:  expect(deserializeCharacterLifeSave(source)).toStrictEqual({
+origin/main:packages/core/src/trial/__tests__/society-p7b.test.ts:99:  expect(serializeCharacterLifeSave(fresh.value)).toStrictEqual(encoded);
+origin/main:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:5:  isCharacterLifeSessionState, isLiveCharacterLifeSessionState, isTileTrialPlanningState,
+origin/main:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:60:  expect(isLiveCharacterLifeSessionState(second)).toBe(true);
+origin/main:packages/core/src/trial/__tests__/society.test.ts:2:import { createCharacterLifeSession,createWorldSession,DEFAULT_PLAYER_DRAFT,isLiveCharacterLifeSessionState,isTileTrialPlanningState,isTileTrialState } from '../../index.js';
+origin/main:packages/core/src/trial/__tests__/society.test.ts:105:  expect(isLiveCharacterLifeSessionState(result.value)).toBe(true);
+origin/main:packages/core/src/trial/__tests__/society.test.ts:108:  expect(isLiveCharacterLifeSessionState(malformed)).toBe(false);
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:4:import { CHARACTER_LIFE_SAVE_FORMAT,deserializeCharacterLifeSave,serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:9:const encode = (s: unknown = session()) => { const r = serializeCharacterLifeSave(s); if (!r.success) throw Error(r.error.message); return r.text; };
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:11:const code = (r: ReturnType<typeof deserializeCharacterLifeSave>) => r.success ? 'SUCCESS' : r.error.code;
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:22:  const loaded = deserializeCharacterLifeSave(text);
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:31:    expect(deserializeCharacterLifeSave(r.text)).toEqual({ success: false, error: { code: 'INCOMPATIBLE_SAVE', message: INCOMPATIBLE } });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:36:  expect(serializeCharacterLifeSave(npc.value)).toEqual({ success: false, error: { code: 'INVALID_SAVE_STATE', message: INVALID_STATE } });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:50:  const e = envelope(); mutate(e); expect(code(deserializeCharacterLifeSave(JSON.stringify(e)))).toBe(expected);
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:56:  expect(deserializeCharacterLifeSave(text)).toEqual({ success: false, error: { code: 'INVALID_SAVE_STATE', message: INVALID_STATE } });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:60:  expect(serializeCharacterLifeSave(s)).toEqual({ success: false, error: { code: 'INVALID_SAVE_STATE', message: INVALID_STATE } });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:63:  expect(code(deserializeCharacterLifeSave(null))).toBe('INVALID_SAVE');
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:64:  expect(code(deserializeCharacterLifeSave('{'))).toBe('INVALID_SAVE');
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:65:  expect(code(deserializeCharacterLifeSave(' '.repeat(TILE_SAVE_MAX_BYTES + 1)))).toBe('SAVE_TOO_LARGE');
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:67:  expect(serializeCharacterLifeSave(s)).toMatchObject({ success: false, error: { code: 'SAVE_TOO_LARGE' } });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:76:  expect(serializeCharacterLifeSave(s)).toEqual({ success: false, error: { code: 'INVALID_SAVE_STATE', message: INVALID_STATE } });
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:82:  const result = serializeCharacterLifeSave(s);
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:84:  expect(deserializeCharacterLifeSave(result.text)).toEqual({ success: true, state: before }); expect(reads).toBe(0);
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:89:  expect(deserializeCharacterLifeSave(text)).toEqual(deserializeCharacterLifeSave(text));
+origin/main:packages/persistence/src/__tests__/character-life-save.test.ts:95: expect(deserializeCharacterLifeSave(JSON.stringify(value))).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:INCOMPATIBLE}});
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:5:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:36:  const s=heldAndReady(),before=serializeCharacterLifeSave(s),rows=sessionToRecords('main',s),snapshot=structuredClone(rows);
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:38:  expect(rebuilt).toEqual(s);expect(serializeCharacterLifeSave(rebuilt)).toEqual(before);expect(rows.reverse()).toEqual(snapshot);
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:44:  const saved=serializeCharacterLifeSave(recordsToSession(sessionToRecords('main',s)));expect(saved.success).toBe(true);if(!saved.success)throw Error();
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:45:  const loaded=deserializeCharacterLifeSave(saved.text);expect(loaded.success).toBe(true);if(!loaded.success)throw Error();
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:50:  expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main',s)))).toEqual(serializeCharacterLifeSave(s));
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:71:  const rebuilt=recordsToSession(sessionToRecords('main',s));expect(serializeCharacterLifeSave(rebuilt)).toEqual(serializeCharacterLifeSave(s));
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:3:import {serializeCharacterLifeSave,deserializeCharacterLifeSave} from '../index.js';
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:9: const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:10: expect(deserializeCharacterLifeSave(encoded.text)).toEqual({success:true,state:s});
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:14: const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:23: expect(()=>deserializeCharacterLifeSave(bytes)).not.toThrow();
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:24: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:25: expect(serializeCharacterLifeSave(envelope.state)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
+origin/main:packages/persistence/src/__tests__/crisis-save.test.ts:26: expect(envelope).toEqual(before);expect(deserializeCharacterLifeSave(encoded.text).success).toBe(true);
+origin/main:packages/persistence/src/__tests__/item-owner-import.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/item-owner-import.test.ts:25:  expect(deserializeCharacterLifeSave(text)).toEqual({ success: false, error: {
+origin/main:packages/persistence/src/__tests__/item-owner-import.test.ts:33:  const loaded = deserializeCharacterLifeSave(text);
+origin/main:packages/persistence/src/__tests__/item-owner-import.test.ts:36:  expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', loaded.state)))).toEqual({ success: true, text });
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:5:import { serializeCharacterLifeSave, deserializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:11: const s=stocked(),before=serializeCharacterLifeSave(s),rows=sessionToRecords('main',s);
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:20: expect(before.success).toBe(true);expect(serializeCharacterLifeSave(decoded)).toEqual(before);expect(decoded).toEqual(s);expect(rows).toEqual(rowsBefore);
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:30: expect(deserializeCharacterLifeSave(bytes)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.'}});
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:36: for(const file of files){const bytes=readFileSync(new URL(file,root),'utf8'),loaded=deserializeCharacterLifeSave(bytes);expect(loaded.success).toBe(true);if(!loaded.success)throw Error(loaded.error.message);expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main',loaded.state)))).toEqual({success:true,text:bytes});}
+origin/main:packages/persistence/src/__tests__/item-records.test.ts:49: expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main',s)))).toEqual(serializeCharacterLifeSave(s));
+origin/main:packages/persistence/src/__tests__/items-canonical.test.ts:5:import { serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/items-canonical.test.ts:23:  const session = stocked(), before = serializeCharacterLifeSave(session);
+origin/main:packages/persistence/src/__tests__/items-canonical.test.ts:27:  expect(serializeCharacterLifeSave(decoded)).toEqual(before);
+origin/main:packages/persistence/src/__tests__/items-canonical.test.ts:45:    expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', session)))).toEqual(serializeCharacterLifeSave(session));
+origin/main:packages/persistence/src/__tests__/items-rebuild-order.test.ts:5:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/items-rebuild-order.test.ts:27:  const before = serializeCharacterLifeSave(s);
+origin/main:packages/persistence/src/__tests__/items-rebuild-order.test.ts:31:  const after = serializeCharacterLifeSave(rebuilt);
+origin/main:packages/persistence/src/__tests__/items-rebuild-order.test.ts:54:  const exported = serializeCharacterLifeSave(s);
+origin/main:packages/persistence/src/__tests__/items-rebuild-order.test.ts:60:  expect(deserializeCharacterLifeSave(checkpoint)).toMatchObject({ success: false, error: { code: 'INVALID_SAVE_STATE' } });
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:14:  const before=structuredClone(s),encoded=serializeCharacterLifeSave(s);
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:16:  const decoded=deserializeCharacterLifeSave(encoded.text);
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:19:  expect(serializeCharacterLifeSave(decoded.state)).toEqual(encoded);
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:33:  const good=serializeCharacterLifeSave(session());if (!good.success) throw Error(good.error.message);
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:37:  expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:38:  expect(serializeCharacterLifeSave(envelope.state)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
+origin/main:packages/persistence/src/__tests__/law-save.test.ts:40:  expect(deserializeCharacterLifeSave(good.text).success).toBe(true);
+origin/main:packages/persistence/src/__tests__/money-save.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/money-save.test.ts:15:  const saved = serializeCharacterLifeSave(state);
+origin/main:packages/persistence/src/__tests__/money-save.test.ts:17:  const decoded = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/persistence/src/__tests__/money-save.test.ts:21:  expect(serializeCharacterLifeSave(recordsToSession(rows))).toStrictEqual(saved);
+origin/main:packages/persistence/src/__tests__/money-save.test.ts:42:  expect(deserializeCharacterLifeSave(bytes)).toStrictEqual(refusal);
+origin/main:packages/persistence/src/__tests__/money-save.test.ts:45:  expect(serializeCharacterLifeSave(decoded)).toStrictEqual(refusal);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:8:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:25:  const encoded = serializeCharacterLifeSave(state); expect(encoded.success).toBe(true);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:38:  expect(serializeCharacterLifeSave(recordsToSession((await store.read('main'))!))).toEqual(encoded);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:41:  expect(deserializeCharacterLifeSave(envelope)).toMatchObject({ success: false, error: { code: 'INVALID_SAVE_STATE' } });
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:68:    const bytes = readFileSync(new URL(file, current), 'utf8'), decoded = deserializeCharacterLifeSave(bytes);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:74:    expect(serializeCharacterLifeSave(recordsToSession(rows))).toEqual({ success: true, text: bytes });
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:85:  const before = serializeCharacterLifeSave(state); expect(before.success).toBe(true);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:87:  const decoded = deserializeCharacterLifeSave(before.text); expect(decoded.success).toBe(true);
+origin/main:packages/persistence/src/__tests__/npc-life-records.test.ts:93:  expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', decoded.state)))).toEqual(before);
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:5:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:12:      const before = serializeCharacterLifeSave(s);
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:14:      const after = serializeCharacterLifeSave(decoded);
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:16:        const upgraded = deserializeCharacterLifeSave(readFileSync(new URL(version + '/' + file, root), 'utf8'));
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:21:        expect(after).toEqual(serializeCharacterLifeSave(upgraded.state));
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:22:        expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', decoded)))).toEqual(after);
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:57:  expect(serializeCharacterLifeSave(decoded)).toStrictEqual({
+origin/main:packages/persistence/src/__tests__/session-records.test.ts:87:  expect(serializeCharacterLifeSave(decoded)).toStrictEqual({
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:22: const encoded = serializeCharacterLifeSave(created.value);
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:32: const decoded=deserializeCharacterLifeSave(bytes);expect(decoded.success).toBe(true);
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:34: expect(serializeCharacterLifeSave(decoded.state)).toEqual({success:true,text:bytes});
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:48: expect(() => deserializeCharacterLifeSave(edited)).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:49: expect(deserializeCharacterLifeSave(edited)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
+origin/main:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51: expect(deserializeCharacterLifeSave(bytes).success).toBe(true);
+origin/main:packages/persistence/src/__tests__/society-only-save.test.ts:2:import { deserializeCharacterLifeSave, deserializeWorldSessionSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-only-save.test.ts:3735: const decode = kind === 'life' ? deserializeCharacterLifeSave : deserializeWorldSessionSave;
+origin/main:packages/persistence/src/__tests__/society-save.test.ts:3:import { deserializeCharacterLifeSave,deserializeWorldSessionSave,serializeCharacterLifeSave,serializeWorldSessionSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-save.test.ts:9:  { name: 'life', create: () => unwrap(createCharacterLifeSession(20261028, draft)), encode: serializeCharacterLifeSave, decode: deserializeCharacterLifeSave },
+origin/main:packages/persistence/src/__tests__/society-v1-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v1-fixture.test.ts:8: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v1-fixture.test.ts:9: expect(()=>{result=deserializeCharacterLifeSave(bytes);}).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v1-fixture.test.ts:21: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v2-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v2-fixture.test.ts:10: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v2-fixture.test.ts:11: expect(() => { result = deserializeCharacterLifeSave(bytes); }).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v2-fixture.test.ts:23: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v3-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v3-fixture.test.ts:10: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v3-fixture.test.ts:11: expect(() => { result = deserializeCharacterLifeSave(bytes); }).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v3-fixture.test.ts:23: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v4-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v4-fixture.test.ts:10: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v4-fixture.test.ts:11: expect(() => { result = deserializeCharacterLifeSave(bytes); }).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v4-fixture.test.ts:23: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v5-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v5-fixture.test.ts:10: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v5-fixture.test.ts:11: expect(() => { result = deserializeCharacterLifeSave(bytes); }).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v5-fixture.test.ts:23: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v6-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v6-fixture.test.ts:10: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v6-fixture.test.ts:11: expect(() => { result = deserializeCharacterLifeSave(bytes); }).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v6-fixture.test.ts:23: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v6-fixture.test.ts:31: expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:older}});
+origin/main:packages/persistence/src/__tests__/society-v7-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v7-fixture.test.ts:10: let result: ReturnType<typeof deserializeCharacterLifeSave> | undefined;
+origin/main:packages/persistence/src/__tests__/society-v7-fixture.test.ts:11: expect(() => { result = deserializeCharacterLifeSave(bytes); }).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v7-fixture.test.ts:23: expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v7-fixture.test.ts:31: expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:older}});
+origin/main:packages/persistence/src/__tests__/society-v8-fixture.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v8-fixture.test.ts:13:  expect(()=>deserializeCharacterLifeSave(bytes)).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v8-fixture.test.ts:14:  expect(deserializeCharacterLifeSave(bytes)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:older}});
+origin/main:packages/persistence/src/__tests__/society-v8-fixture.test.ts:17:  expect(serializeCharacterLifeSave(rebuilt)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:older}});
+origin/main:packages/persistence/src/__tests__/society-v8-fixture.test.ts:25:  expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/society-v9-fixture.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../index.js';
+origin/main:packages/persistence/src/__tests__/society-v9-fixture.test.ts:15:  expect(()=>deserializeCharacterLifeSave(bytes)).not.toThrow();
+origin/main:packages/persistence/src/__tests__/society-v9-fixture.test.ts:16:  expect(deserializeCharacterLifeSave(bytes)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:older}});
+origin/main:packages/persistence/src/__tests__/society-v9-fixture.test.ts:19:  expect(serializeCharacterLifeSave(rebuilt)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:older}});
+origin/main:packages/persistence/src/__tests__/society-v9-fixture.test.ts:27:  expect(deserializeCharacterLifeSave(bytes)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:15:  const loaded = persistence.deserializeCharacterLifeSave(text);
+origin/main:packages/persistence/src/__tests__/upgrade-v14.test.ts:104:    const result = persistence.deserializeCharacterLifeSave(text);
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:45:  const encoded = persistence.serializeCharacterLifeSave(state);
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:55:    const decoded = persistence.deserializeCharacterLifeSave(bytes);
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:92:  const decoded = persistence.deserializeCharacterLifeSave(envelope(old, 15));
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:98:  expect(persistence.deserializeCharacterLifeSave(before).success).toBe(true);
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:104:  expect(persistence.deserializeCharacterLifeSave(before)).toStrictEqual(OLD);
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:73:  const encoded = persistence.serializeCharacterLifeSave(state); expect(encoded.success).toBe(true);
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:116:  const old = source(), before = envelope(old, 16), decoded = persistence.deserializeCharacterLifeSave(before);
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:128:  expect(persistence.deserializeCharacterLifeSave(v13)).toStrictEqual(OLD);
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:138:  expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual({ success: true, state: next });
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:197:    const decoded = persistence.deserializeCharacterLifeSave(envelope(old, version));
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:225:    expect(persistence.deserializeCharacterLifeSave(envelope(raw, 16))).toStrictEqual(OLD);
+origin/main:packages/persistence/src/character-life-save.ts:16:export function serializeCharacterLifeSave(session: unknown): { success: true; text: string } | WorldSaveFailure {
+origin/main:packages/persistence/src/character-life-save.ts:28:export function deserializeCharacterLifeSave(text: unknown): { success: true; state: CharacterLifeSessionState } | WorldSaveFailure {
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:4:isLiveCharacterLifeSessionState,P7A_TRIAL,type CharacterLifeSessionState
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:6:import { deserializeCharacterLifeSave,serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:89:  expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:376:it('live Report never becomes a save', () => {
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:379:  const s = freeze(created.value), before = structuredClone(s), planningSave = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:383:  expect(isLiveCharacterLifeSessionState(r.next)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:386:  expect(serializeCharacterLifeSave(r.next)).toEqual(saveFailure);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:390:  expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toEqual(saveFailure);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:395:  const saved = serializeCharacterLifeSave(next);
+origin/main:packages/simulation/src/__tests__/character-life-command.test.ts:398:  expect(deserializeCharacterLifeSave(saved.text)).toEqual({ success: true, state: next });
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:4:isLiveCharacterLifeSessionState,managerSlotTileIds,profileRows,summarizeOutside,
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:21:  expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:29:  expect(isLiveCharacterLifeSessionState(r.next)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:126:    expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:152:    expect(isLiveCharacterLifeSessionState(changed)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:164:    expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:174:    expect(isLiveCharacterLifeSessionState(unknown)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:189:    expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:199:    expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:209:    expect(isLiveCharacterLifeSessionState(changed)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:222:    expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:283:    expect(isLiveCharacterLifeSessionState(none)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:311:  expect(isLiveCharacterLifeSessionState(none)).toBe(true);
+origin/main:packages/simulation/src/__tests__/character-life-observation.test.ts:315:  expect(isLiveCharacterLifeSessionState(one)).toBe(true);
+origin/main:packages/simulation/src/__tests__/craft-command.test.ts:5:  isItemsState, isLiveCharacterLifeSessionState, type CharacterLifeSessionState, type CraftOrder,
+origin/main:packages/simulation/src/__tests__/craft-command.test.ts:58:    expect(isLiveCharacterLifeSessionState(next)).toBe(true);
+origin/main:packages/simulation/src/__tests__/craft-command.test.ts:152:    expect(isItemsState(items(s),['player'])).toBe(true);expect(isLiveCharacterLifeSessionState(s)).toBe(true);
+origin/main:packages/simulation/src/__tests__/crime-fixtures.test.ts:4:import { serializeCharacterLifeSave, deserializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/crime-fixtures.test.ts:26:  const s=findCrimeFixture(name),r=serializeCharacterLifeSave(s);if(!r.success)throw Error(r.error.message);writeFileSync(url(name),r.text,'utf8');console.log(name,s.city.world.worldMetadata.worldSeed);
+origin/main:packages/simulation/src/__tests__/crime-fixtures.test.ts:28: const r=deserializeCharacterLifeSave(readFileSync(url(name),'utf8'));if(!r.success)throw Error(r.error.message);
+origin/main:packages/simulation/src/__tests__/crime-fixtures.test.ts:33:function load(name:Name){const r=deserializeCharacterLifeSave(readFileSync(url(name),'utf8'));if(!r.success)throw Error(r.error.message);return r.state;}
+origin/main:packages/simulation/src/__tests__/crisis-fixture-helper.ts:2:import { serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/crisis-fixture-helper.ts:40: const r=serializeCharacterLifeSave(crisisFixture(name));if(!r.success)throw Error(r.error.message);return r.text;
+origin/main:packages/simulation/src/__tests__/crisis-fixtures.test.ts:4:import { deserializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/crisis-fixtures.test.ts:11: expect(deserializeCharacterLifeSave(bytes)).toEqual({success:true,state:crisisFixture(name)});
+origin/main:packages/simulation/src/__tests__/end-week-checks.test.ts:3:  createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState,
+origin/main:packages/simulation/src/__tests__/end-week-checks.test.ts:15:    isLiveCharacterLifeSessionState: vi.fn(core.isLiveCharacterLifeSessionState),
+origin/main:packages/simulation/src/__tests__/end-week-checks.test.ts:33:const counts = () => [isLiveCharacterLifeSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState]
+origin/main:packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts:4:import { serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts:54:  const encoded = serializeCharacterLifeSave(session);
+origin/main:packages/simulation/src/__tests__/home-robbery.test.ts:6:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/home-robbery.test.ts:35:  const saved = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/home-robbery.test.ts:37:  const decoded = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/simulation/src/__tests__/home-robbery.test.ts:40:  expect(serializeCharacterLifeSave(decoded.state)).toStrictEqual(saved);
+origin/main:packages/simulation/src/__tests__/household-week.test.ts:5:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/household-week.test.ts:28:  const encoded = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/household-week.test.ts:30:  expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ success: true, state: s });
+origin/main:packages/simulation/src/__tests__/law-fixture.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/law-fixture.test.ts:32: const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);
+origin/main:packages/simulation/src/__tests__/law-fixture.test.ts:35: expect(deserializeCharacterLifeSave(bytes)).toEqual({success:true,state:s});
+origin/main:packages/simulation/src/__tests__/law-fixture.test.ts:40: const decoded=deserializeCharacterLifeSave(readFileSync(url,'utf8'));if(!decoded.success)throw Error(decoded.error.message);
+origin/main:packages/simulation/src/__tests__/law-week.test.ts:3:import { deserializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/law-week.test.ts:89: const decoded=deserializeCharacterLifeSave(bytes);if(!decoded.success)throw Error(decoded.error.message);
+origin/main:packages/simulation/src/__tests__/legendary-pending.test.ts:3:import { recordsToSession, sessionToRecords, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/legendary-pending.test.ts:100:  const before = serializeCharacterLifeSave(s); expect(before.success).toBe(true);
+origin/main:packages/simulation/src/__tests__/legendary-pending.test.ts:103:  expect(serializeCharacterLifeSave(rebuilt)).toEqual(before);
+origin/main:packages/simulation/src/__tests__/lord-health.test.ts:4:import { deserializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/lord-health.test.ts:32:  const r = deserializeCharacterLifeSave(readFileSync(new URL('../../../persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json',import.meta.url),'utf8'));
+origin/main:packages/simulation/src/__tests__/mansion-command.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-command.test.ts:144:  const saved = serializeCharacterLifeSave(placed);
+origin/main:packages/simulation/src/__tests__/mansion-command.test.ts:146:  const result = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/simulation/src/__tests__/mansion-furniture.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-furniture.test.ts:93:  const { s, room } = setup(), saved = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-furniture.test.ts:97:  expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toStrictEqual({ success: false, error: {
+origin/main:packages/simulation/src/__tests__/mansion-furniture.test.ts:163:  const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);
+origin/main:packages/simulation/src/__tests__/mansion-furniture.test.ts:164:  const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:16:  const saved = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:18:  const loaded = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:20:  expect(serializeCharacterLifeSave(loaded.state)).toStrictEqual(saved);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:202:  const decoded = deserializeCharacterLifeSave(serialized);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:274:  const before = serializeCharacterLifeSave(offer);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:276:  expect(serializeCharacterLifeSave(offer)).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:298:  const portable = serializeCharacterLifeSave(savedWife);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:300:  const single = deserializeCharacterLifeSave(portable.text);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:308:  expect(deserializeCharacterLifeSave(JSON.stringify(invalid))).toStrictEqual(expected);
+origin/main:packages/simulation/src/__tests__/mansion-intimate-roles.test.ts:309:  expect(serializeCharacterLifeSave(invalid.state)).toStrictEqual(expected);
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:32:  const upgraded = deserializeCharacterLifeSave(v14);
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:35:  const v15 = serializeCharacterLifeSave(upgraded.state);
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:37:  const reloaded = deserializeCharacterLifeSave(v15.text);
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:178:  const encoded = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-needs-week.test.ts:180:  const loaded = deserializeCharacterLifeSave(encoded.text);
+origin/main:packages/simulation/src/__tests__/mansion-review-r1.test.ts:3:import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-review-r1.test.ts:8:function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
+origin/main:packages/simulation/src/__tests__/mansion-review-r2.test.ts:3:import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-review-r2.test.ts:7:function portable(s:ReturnType<typeof town>){const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);const decoded=deserializeCharacterLifeSave(encoded.text);if(!decoded.success)throw Error(decoded.error.message);return decoded.state;}
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:122:  const save = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:124:  const loaded = deserializeCharacterLifeSave(save.text);
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:163:  const save = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:166:  const decoded = deserializeCharacterLifeSave(save.text);
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:186:  const saved = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:207:  const saved = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-roles.test.ts:209:  const read = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:19:  const save=serializeCharacterLifeSave(s);if(!save.success)throw Error(save.error.message);
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:20:  const result=deserializeCharacterLifeSave(save.text);if(!result.success)throw Error(result.error.message);
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:89:  const s=setup(3),save=serializeCharacterLifeSave(s);if(!save.success)throw Error(save.error.message);
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:93:  expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toStrictEqual(failed('INVALID_SAVE_STATE','Checkpoint must contain a valid complete Character Life session in Planning.'));
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:97:  const s=town(),save=serializeCharacterLifeSave(s);if(!save.success)throw Error(save.error.message);
+origin/main:packages/simulation/src/__tests__/mansion-training.test.ts:99:  expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toStrictEqual(failed('INVALID_SAVE_STATE','Checkpoint must contain a valid complete Character Life session in Planning.'));
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:239:  const save = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:241:  const decoded = deserializeCharacterLifeSave(save.text);
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:4:import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:127:    const encoded = serializeCharacterLifeSave(next);
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:130:    const decoded = deserializeCharacterLifeSave(encoded.text);
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:133:    expect(serializeCharacterLifeSave(decoded.state)).toStrictEqual(encoded);
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:139:      expect(deserializeCharacterLifeSave(control)).toStrictEqual({
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:156:    const encoded = serializeCharacterLifeSave(s);
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:160:    const refused = deserializeCharacterLifeSave(JSON.stringify(bad));
+origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts:168:    expect(serializeCharacterLifeSave(s)).toStrictEqual(encoded);
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:48:function bytes(s: S): string { const out = serializeCharacterLifeSave(s); expect(out.success, 'Fixture exports through real codec').toBe(true); if (!out.success) throw Error(out.error.message); return out.text; }
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:49:function imported(s: S): S { const out = deserializeCharacterLifeSave(bytes(s)); expect(out.success, 'Fixture imports through real codec').toBe(true); if (!out.success) throw Error(out.error.message); expect(out.state).toStrictEqual(s); return out.state; }
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:3:import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:64:  const text = serializeCharacterLifeSave(before);
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:66:  const loaded = deserializeCharacterLifeSave(text.text);
+origin/main:packages/simulation/src/__tests__/npc-bonds-imports.test.ts:26:  const decoded = persistence.deserializeCharacterLifeSave(envelope(state));
+origin/main:packages/simulation/src/__tests__/npc-bonds-imports.test.ts:31:  const encoded = persistence.serializeCharacterLifeSave(state); expect(encoded.success).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-imports.test.ts:40:  expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual({ success: true, state });
+origin/main:packages/simulation/src/__tests__/npc-bonds-imports.test.ts:54:    expect(persistence.deserializeCharacterLifeSave(envelope(candidate))).toStrictEqual(INVALID);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:4:import { createMemoryGameStore, deserializeCharacterLifeSave, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:21:function bytes(s:S){const r=serializeCharacterLifeSave(s);expect(r.success,'Fixture exports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);return r.text;}
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:22:function imported(s:S):S{const r=deserializeCharacterLifeSave(bytes(s));expect(r.success,'Fixture imports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);expect(r.state).toStrictEqual(s);return r.state;}
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:126:  const read=deserializeCharacterLifeSave(readFileSync(new URL('../../../persistence/src/__tests__/fixtures/society-v15/life-crime-death.json',import.meta.url),'utf8'));expect(read.success,'Existing fatal Wife fixture imports').toBe(true);if(!read.success)throw Error(read.error.message);const s=read.state;stock(s).gold=1000000;const names=new Set(s.npcs.map(n=>n.character.name));
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:146:  for(const kind of ['orphan','sixth','duplicate']){const bad=JSON.parse(save) as {state:S};bad.state.bonds=kind==='sixth'?bad.state.npcs.slice(1).map((_,i)=>pair(bad.state,0,i+1)):kind==='duplicate'?[pair(bad.state),pair(bad.state)]:[{...pair(bad.state),b:'sold-npc'}];const before=JSON.stringify(bad);expect(deserializeCharacterLifeSave(before)).toStrictEqual(invalid);expect(JSON.stringify(bad)).toBe(before);expect(bytes(good)).toBe(save);expect(JSON.stringify(await store.read('valid'))).toBe(rows);}
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:160:  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:180:    expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:201:  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:249:  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:268:  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:287:  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:306:  expect(core.isLiveCharacterLifeSessionState(input)).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:5:  homeBeds, homeResidents, isCharacterLifeSessionState, isLiveCharacterLifeSessionState,
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:9:import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:94:  const saved = serializeCharacterLifeSave(session);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:97:  const loaded = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:101:  expect(serializeCharacterLifeSave(loaded.state)).toStrictEqual(saved);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:136:    expect([isCharacterLifeSessionState(valid), isLiveCharacterLifeSessionState(valid)]).toStrictEqual([true, true]);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:139:      expect([isCharacterLifeSessionState(invalid), isLiveCharacterLifeSessionState(invalid)]).toStrictEqual([false, false]);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:156:      expect([isCharacterLifeSessionState(session), isLiveCharacterLifeSessionState(session)]).toStrictEqual([false, false]);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:164:    expect(deserializeCharacterLifeSave(JSON.stringify(checkpoint))).toStrictEqual({
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:168:    expect([isCharacterLifeSessionState(checkpoint.state), isLiveCharacterLifeSessionState(checkpoint.state)]).toStrictEqual([false, false]);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:213:    expect(deserializeCharacterLifeSave(bytes.toString('utf-8'))).toStrictEqual(incompatible);
+origin/main:packages/simulation/src/__tests__/npc-homes.test.ts:216:    expect(deserializeCharacterLifeSave('{')).toStrictEqual({
+origin/main:packages/simulation/src/__tests__/npc-intents.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-intents.test.ts:37:function bytes(s:S):string {const r=serializeCharacterLifeSave(s);expect(r.success,'Fixture exports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);return r.text;}
+origin/main:packages/simulation/src/__tests__/npc-intents.test.ts:38:function imported(s:S):S {const r=deserializeCharacterLifeSave(bytes(s));expect(r.success,'Fixture imports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);expect(r.state).toStrictEqual(s);return r.state;}
+origin/main:packages/simulation/src/__tests__/npc-intents.test.ts:91:  expect(flags).toStrictEqual([100,100,0]);expect(values).toStrictEqual([-70,-70,-20]);const bad=JSON.parse(bytes(s));bad.state.npcs[0].interaction.lastRefusedWeek=w+1;const before=bytes(s);expect(deserializeCharacterLifeSave(JSON.stringify(bad))).toStrictEqual(invalid);expect(bytes(s)).toBe(before);
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:47:function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:48:function imported(s: S): S { const r = deserializeCharacterLifeSave(bytes(s)); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); return r.state; }
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:51:function deny(s: S, type: string, fields: Record<string, unknown>, code: string, message = MESSAGE[code]) { const before = serializeCharacterLifeSave(s), raw = JSON.stringify(s); if (s.city.phase === 'planning') expect(before.success).toBe(true); expect(command(s, type, fields)).toStrictEqual({ success: false, error: { code, message } }); expect(serializeCharacterLifeSave(s)).toStrictEqual(before); expect(JSON.stringify(s)).toBe(raw); }
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:6:import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords, StoreRecordError } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:47:  const encoded = persistence.serializeCharacterLifeSave(state);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:71:  const result = serializeCharacterLifeSave(state);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:90:      const decoded = deserializeCharacterLifeSave(JSON.stringify(envelope));
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:112:  expect(deserializeCharacterLifeSave(JSON.stringify(envelope))).toStrictEqual(INVALID_SAVE);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:118:    const decoded = persistence.deserializeCharacterLifeSave(bytes);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:147:  expect(persistence.deserializeCharacterLifeSave(envelope(broken, 14))).toStrictEqual(OLD);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:161:    expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual(INVALID);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:179:    expect(persistence.deserializeCharacterLifeSave(envelope(old, 15))).toStrictEqual(OLD);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:183:  const text = exportText(current), decoded = persistence.deserializeCharacterLifeSave(text);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:222:    const decoded = persistence.deserializeCharacterLifeSave(text);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:3:import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:67:  const encoded = serializeCharacterLifeSave(state);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:74:  const decoded = deserializeCharacterLifeSave(text);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:88:  const before = serializeCharacterLifeSave(state), raw = JSON.stringify(state);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:92:  expect(serializeCharacterLifeSave(state)).toStrictEqual(before); expect(JSON.stringify(state)).toBe(raw);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:323:  expect(deserializeCharacterLifeSave(before)).toStrictEqual({ success: true, state });
+origin/main:packages/simulation/src/__tests__/npc-interaction-week.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-interaction-week.test.ts:20:function bytes(s:S){const r=serializeCharacterLifeSave(s);expect(r.success,'Fixture exports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);return r.text;}
+origin/main:packages/simulation/src/__tests__/npc-interaction-week.test.ts:21:function imported(s:S){const r=deserializeCharacterLifeSave(bytes(s));expect(r.success,'Fixture imports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);expect(r.state).toStrictEqual(s);return r.state;}
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:7:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:202:    const encoded = serializeCharacterLifeSave(s); if (!encoded.success) throw Error(encoded.error.message);
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:203:    const loaded = deserializeCharacterLifeSave(encoded.text); if (!loaded.success) throw Error(loaded.error.message);
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:225:    const planning = action(r.next, 'NEXT_WEEK').next, saved = serializeCharacterLifeSave(planning);
+origin/main:packages/simulation/src/__tests__/npc-life-week.test.ts:227:    const loaded = deserializeCharacterLifeSave(saved.text); if (!loaded.success) throw Error(loaded.error.message);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:4:import { createMemoryGameStore, deserializeCharacterLifeSave, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:37:function bytes(s: S): string { const result = serializeCharacterLifeSave(s); expect(result.success, 'Fixture exports through real codec').toBe(true); if (!result.success) throw Error(result.error.message); return result.text; }
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:38:function imported(s: S): S { const result = deserializeCharacterLifeSave(bytes(s)); expect(result.success, 'Fixture imports through real codec').toBe(true); if (!result.success) throw Error(result.error.message); expect(result.state).toStrictEqual(s); return result.state; }
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:50:  const before = serializeCharacterLifeSave(s), raw = JSON.stringify(s);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:52:  expect(serializeCharacterLifeSave(s)).toStrictEqual(before); expect(JSON.stringify(s)).toBe(raw);
+origin/main:packages/simulation/src/__tests__/outside-session.test.ts:1:import {createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,isLiveCharacterLifeSessionState} from '@haven/core';
+origin/main:packages/simulation/src/__tests__/outside-session.test.ts:13: expect(isLiveCharacterLifeSessionState(s)).toBe(true);const before=structuredClone(s);
+origin/main:packages/simulation/src/__tests__/purse-command.test.ts:6:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/purse-command.test.ts:176:    const saved = serializeCharacterLifeSave(first);
+origin/main:packages/simulation/src/__tests__/purse-command.test.ts:178:    const loaded = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:4:import { deserializeCharacterLifeSave, deserializeWorldSessionSave, recordsToSession, serializeCharacterLifeSave, serializeWorldSessionSave,
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:43:  const source = serializeCharacterLifeSave(session);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:49:  const decoded = deserializeCharacterLifeSave(forged);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:62:  expect(serializeCharacterLifeSave(session)).toStrictEqual(source);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:103:  const encoded = serializeCharacterLifeSave(session);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:105:  const result = deserializeCharacterLifeSave(encoded.text);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:108:  expect(serializeCharacterLifeSave(result.state)).toStrictEqual(encoded);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:134:  const encoded = serializeCharacterLifeSave(paused);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:136:  expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ success: true, state: paused });
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:180:  const lost = serializeCharacterLifeSave(withdrawn);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:182:  expect(deserializeCharacterLifeSave(lost.text)).toStrictEqual({ success: true, state: withdrawn });
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:193:  const won = serializeCharacterLifeSave(state);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:195:  expect(deserializeCharacterLifeSave(won.text)).toStrictEqual({ success: true, state });
+origin/main:packages/simulation/src/__tests__/society-run-fixture.test.ts:4:import { deserializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/simulation/src/__tests__/society-run-fixture.test.ts:14: expect(deserializeCharacterLifeSave(oldBytes)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.'}});
+origin/main:packages/simulation/src/__tests__/society-run-fixture.test.ts:17: expect(()=>deserializeCharacterLifeSave(bytes)).not.toThrow();
+origin/main:packages/simulation/src/__tests__/society-run-fixture.test.ts:18: expect(deserializeCharacterLifeSave(bytes)).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.'}});
+origin/main:packages/simulation/src/character-life-command.ts:1:import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+origin/main:packages/simulation/src/character-life-command.ts:28:  const live = isLiveCharacterLifeSessionState(session);
+origin/main:packages/simulation/src/character-life-command.ts:199:    if (isLiveCharacterLifeSessionState(next)) return { ...result, next, ...(report ? { report } : {}) };
+origin/main:packages/simulation/src/household-week.ts:2:  actionPointsLeft, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+origin/main:packages/simulation/src/household-week.ts:151:      if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+origin/main:packages/simulation/src/household-week.ts:179:    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+origin/main:packages/simulation/src/item-command.ts:2:  canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isItemsState, isOpenItemSlot, isWearable,
+origin/main:packages/simulation/src/item-command.ts:17:  if(!isLiveCharacterLifeSessionState(session)||!session.city.society)return fail('FORBIDDEN');
+origin/main:packages/simulation/src/item-command.ts:135:  if(!isItemsState(s,characterIds)||!isLiveCharacterLifeSessionState(next))return fail('FORBIDDEN');
+origin/main:packages/simulation/src/npc-acquisition.ts:4:  isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
+origin/main:packages/simulation/src/npc-acquisition.ts:187:    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+origin/main:packages/simulation/src/npc-interaction-command.ts:3:  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, npcLifeRandom, P7A_TRIAL,
+origin/main:packages/simulation/src/npc-interaction-command.ts:159:    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+origin/main:packages/simulation/src/npc-interaction-command.ts:222:    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+origin/main:packages/simulation/src/npc-secret-command.ts:2:  canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_BONDS, P7B_TRIAL,
+origin/main:packages/simulation/src/npc-secret-command.ts:47:    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+origin/main:packages/simulation/src/purse-command.ts:3:  isLiveCharacterLifeSessionState, mansionPlanningEffects, PURSE_TRIAL, type CharacterLifeSessionState, type HomeRobberyResolution,
+origin/main:packages/simulation/src/purse-command.ts:71:  if (!isLiveCharacterLifeSessionState(next))
+origin/main:packages/ui/src/CharacterLifeApp.svelte:4:  import { deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
+origin/main:packages/ui/src/CharacterLifeApp.svelte:56:      const result = deserializeCharacterLifeSave(text);
+origin/main:packages/ui/src/TileManagement.svelte:17:  import { serializeCharacterLifeSave, deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
+origin/main:packages/ui/src/TileManagement.svelte:201:    const result = serializeCharacterLifeSave({ city: state, outside, npcs, bonds, player, profiles });
+origin/main:packages/ui/src/TileManagement.svelte:244:      const result = deserializeCharacterLifeSave(text);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:2:import { createMemoryGameStore,recordsToSession,sessionToRecords,GAME_DB,type GameStore,type StoredRecord,deserializeCharacterLifeSave,serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:14:  const decoded=deserializeCharacterLifeSave(readFileSync('packages/persistence/src/__tests__/fixtures/society-v15/life-new-game.json','utf8'));
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:54:  const encoded = serializeCharacterLifeSave(s); if (!encoded.success) throw Error();
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:56:  expect(serializeCharacterLifeSave(recordsToSession((await store.read('main'))!))).toEqual(encoded);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:130: const s=session();const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error();values.set(CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY,encoded.text);await store.replaceSlot('main',sessionToRecords('main',s));vi.mocked(store.replaceSlot).mockClear();let calls=0;
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:132: expect((await saveLocalCharacterLife(proxy,checkpointDeps))).toEqual({success:true,replaced:true});expect(calls).toBe(0);expect(values.get(CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY)).toBe(encoded.text);expect(store.replaceSlot).toHaveBeenCalledOnce();expect(serializeCharacterLifeSave(recordsToSession((await store.read('main'))!))).toEqual(encoded);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:135: const s=session(),encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error();values.set(CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY,encoded.text);const before=new Map(values);let calls=0;
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:155: const s=session(),encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error();const data=JSON.parse(encoded.text);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:183:const a2Text = () => { const r = serializeCharacterLifeSave(a2Session()); if (!r.success) throw Error(r.error.message); return r.text; };
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:302: const a=populated(11),b=populated(22),encoded=serializeCharacterLifeSave(a);if(!encoded.success)throw Error(encoded.error.message);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:335: const a=session(11),b=session(22),c=session(33),encoded=serializeCharacterLifeSave(a);if(!encoded.success)throw Error(encoded.error.message);
+origin/main:packages/ui/src/__tests__/mansion-order-forecast.test.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/mansion-order-forecast.test.ts:52:  const saved = serializeCharacterLifeSave(enacted);
+origin/main:packages/ui/src/__tests__/mansion-order-forecast.test.ts:54:  const imported = deserializeCharacterLifeSave(saved.text);
+origin/main:packages/ui/src/__tests__/mansion-order-forecast.test.ts:61:  expect(serializeCharacterLifeSave(session)).toStrictEqual(saved);
+origin/main:packages/ui/src/__tests__/mansion-review-r1.test.ts:3:import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/mansion-review-r1.test.ts:7:function portable(s:ReturnType<typeof town>){const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);const loaded=deserializeCharacterLifeSave(saved.text);if(!loaded.success)throw Error(loaded.error.message);return loaded.state;}
+origin/main:packages/ui/src/__tests__/mansion-review-r2.test.ts:3:import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/mansion-review-r2.test.ts:7:function portable(s:ReturnType<typeof town>){const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);const decoded=deserializeCharacterLifeSave(encoded.text);if(!decoded.success)throw Error(decoded.error.message);return decoded.state;}
+origin/main:packages/ui/src/__tests__/mansion-review-r3.test.ts:8:import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/mansion-review-r3.test.ts:36:  const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw Error(encoded.error.message);
+origin/main:packages/ui/src/__tests__/mansion-review-r3.test.ts:37:  const decoded=deserializeCharacterLifeSave(encoded.text);if(!decoded.success)throw Error(decoded.error.message);
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:21:function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:22:function imported(s: S): S { const r = deserializeCharacterLifeSave(bytes(s)); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); return r.state; }
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:78:  const s = ok(fixture(), 'END_WEEK', { expectedWeek: 2 }).next; expect(core.isLiveCharacterLifeSessionState(s)).toBe(true); const before = JSON.stringify(s);
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:169:  expect(core.isLiveCharacterLifeSessionState(state)).toBe(true); expect(npc(state).household.notice).toBe('request'); const before = JSON.stringify(r);
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:7:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:36:function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:37:function imported(s: S) { expect(core.isCharacterLifeSessionState(s)).toBe(true); const text = bytes(s), r = deserializeCharacterLifeSave(text); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); expect(bytes(r.state)).toBe(text); return r.state; }
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:69:function closed(s: S) { const r = executeCharacterLifeCommand(s, { type: 'END_WEEK', expectedRevision: s.city.revision, expectedWeek: s.city.world.week }); expect(r.success, 'END_WEEK setup succeeds').toBe(true); if (!r.success) throw Error(r.error.message); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); return r; }
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:306:  expect(core.isLiveCharacterLifeSessionState(closed(fixture()).next)).toBe(true);
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:50:  const encoded = serializeCharacterLifeSave(state);
+origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:58:  const decoded = deserializeCharacterLifeSave(text);
+origin/main:packages/ui/src/character-life-session.ts:2:import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, V14_RULESET, V15_RULESET, V16_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
+origin/main:packages/ui/src/character-life-session.ts:59:  const result = serializeCharacterLifeSave(session);
+origin/main:packages/ui/src/character-life-session.ts:107:          const loaded = deserializeCharacterLifeSave(text);
+origin/main:tests/e2e/acquisition.spec.ts:5:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/acquisition.spec.ts:219:  const encoded = serializeCharacterLifeSave(state);
+origin/main:tests/e2e/acquisition.spec.ts:223:  expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ success: true, state });
+origin/main:tests/e2e/autosave.spec.ts:3:import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/autosave.spec.ts:9:  const encoded = serializeCharacterLifeSave(state);
+origin/main:tests/e2e/character-life-boundary.spec.ts:10:import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/character-life-boundary.spec.ts:284:  const initial = fixture(), saved = serializeCharacterLifeSave(initial);
+origin/main:tests/e2e/character-life-navigation.helpers.ts:5:import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/character-life-navigation.helpers.ts:147:  const encoded = serializeCharacterLifeSave(session);
+origin/main:tests/e2e/character-life-navigation.spec.ts:3:import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/character-life-navigation.spec.ts:743:  const encoded = serializeCharacterLifeSave(session);
+origin/main:tests/e2e/crime.spec.ts:4:import {deserializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/crime.spec.ts:9:async function fixture(name:string){const r=deserializeCharacterLifeSave(await readFile(new URL(`../../packages/persistence/src/__tests__/fixtures/society-v15/life-${name}.json`,import.meta.url),'utf8'));if(!r.success)throw Error(r.error.message);return r.state;}
+origin/main:tests/e2e/crisis.spec.ts:4:import {deserializeCharacterLifeSave,serializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/crisis.spec.ts:9:async function fixture(name:string){const r=deserializeCharacterLifeSave(await readFile(new URL(`../../packages/persistence/src/__tests__/fixtures/society-v15/${name}.json`,import.meta.url),'utf8'));if(!r.success)throw Error(r.error.message);return r.state;}
+origin/main:tests/e2e/crisis.spec.ts:15: await card.locator('[data-card-option="pay"]').click();await expect(card).toHaveCount(0);await button(page,'Close').click();expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(result.next));
+origin/main:tests/e2e/crisis.spec.ts:19: for(const option of ['promise','force','refuse'] as CardOption[]){const s=await fixture('life-demand-card');s.city.society!.order.security=40;await page.goto('/?mode=world-life');await importLife(page,s);await page.locator('#life-nav-information').click();const result=executeCharacterLifeCommand(s,{type:'CHOOSE_CARD_OPTION',expectedRevision:s.city.revision,cardId:s.city.society!.pendingCard!.id,option});if(!result.success)throw Error(result.error.message);await page.locator(`[data-card-option="${option}"]`).click();await button(page,'Close').click();expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(result.next));}
+origin/main:tests/e2e/crisis.spec.ts:59: expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(result.next));
+origin/main:tests/e2e/garrison.spec.ts:3:import {deserializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/garrison.spec.ts:22: const loaded=deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json',import.meta.url),'utf8'));if(!loaded.success)throw Error(loaded.error.message);const s=loaded.state;
+origin/main:tests/e2e/home-robbery.spec.ts:3:import { serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:tests/e2e/home-robbery.spec.ts:144:  const saved = serializeCharacterLifeSave(before);
+origin/main:tests/e2e/items.spec.ts:4:import { deserializeCharacterLifeSave } from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/items.spec.ts:134:  const decoded=deserializeCharacterLifeSave(await readFile('packages/persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json','utf8'));if(!decoded.success)throw Error('wound fixture');decoded.state.player.character.health=20;
+origin/main:tests/e2e/laws.spec.ts:3:import {deserializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/laws.spec.ts:24: const decoded=deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json',import.meta.url),'utf8'));if(!decoded.success)throw Error(decoded.error.message);let state=decoded.state;
+origin/main:tests/e2e/ledger.spec.ts:4:import { deserializeCharacterLifeSave } from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/ledger.spec.ts:11:  const result = deserializeCharacterLifeSave(await readFile(new URL(`../../packages/persistence/src/__tests__/fixtures/society-v15/${name}.json`, import.meta.url), 'utf8'));
+origin/main:tests/e2e/npc-actions.spec.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:tests/e2e/npc-actions.spec.ts:14:function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+origin/main:tests/e2e/npc-actions.spec.ts:15:function imported(s: S): S { const r = deserializeCharacterLifeSave(bytes(s)); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); return r.state; }
+origin/main:tests/e2e/npc-actions.spec.ts:115:      const opening = fixture(); npc(opening).household.notice = 'request'; npc(opening).life.arousal = 90; const r = act(imported(opening), 'END_WEEK', { expectedWeek: opening.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, opening); await keyActivate(page, page.getByTestId('life-end-week')); await selectPerson(page, npc(opening).character.id); await selectArea(page, 'Description'); for (const name of ['Accept (1 action)', 'Refuse']) { const b = notice(page, opening).getByRole('button', { name, exact: true }); await expect(b).toHaveAttribute('aria-disabled', 'true'); await expect(b).toHaveAccessibleDescription('Plan next week to answer notices.'); }
+origin/main:tests/e2e/npc-actions.spec.ts:130:      const state = imported(s), r = act(state, 'END_WEEK', { expectedWeek: state.city.world.week }); expect(core.isLiveCharacterLifeSessionState(r.next)).toBe(true); await open(page, state); await keyActivate(page, page.getByTestId('life-end-week'));
+origin/main:tests/e2e/npc-bonds.spec.ts:4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+origin/main:tests/e2e/npc-bonds.spec.ts:26:function bytes(s: S) { const r = serializeCharacterLifeSave(s); expect(r.success, 'Fixture exports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); return r.text; }
+origin/main:tests/e2e/npc-bonds.spec.ts:27:function imported(s: S) { expect(core.isCharacterLifeSessionState(s)).toBe(true); const encoded = bytes(s), r = deserializeCharacterLifeSave(encoded); expect(r.success, 'Fixture imports through real codec').toBe(true); if (!r.success) throw Error(r.error.message); expect(r.state).toStrictEqual(s); expect(bytes(r.state)).toBe(encoded); return r.state; }
+origin/main:tests/e2e/npc-bonds.spec.ts:178:    const s = await boot(page, reportFixture()), ended = act(s, 'END_WEEK', { expectedWeek: s.city.world.week }); expect(core.isLiveCharacterLifeSessionState(ended.next)).toBe(true);
+origin/main:tests/e2e/order.spec.ts:3:import {serializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/order.spec.ts:22: await start(page);await page.getByTestId('trial-tile-service-1').click();await page.locator('#trial-type').selectOption('military-barracks');await button(page,'Build').click();const before=serializeCharacterLifeSave(await exportLife(page));await go(page,'city');
+origin/main:tests/e2e/order.spec.ts:24: for(const raw of ['','9007199254740992']){await input.fill(raw);await button(page,'Assign workers').click();await expect(page.getByRole('alert')).toHaveText('Use whole nonnegative workers.');expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(before);await go(page,'city');}
+origin/main:tests/e2e/outside.spec.ts:4:import {serializeCharacterLifeSave} from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/outside.spec.ts:20:await page.reload();await button(page,'Continue').click();expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(before));await importLife(page,before);const imported=await exportLife(page),expected=structuredClone(before);expected.city.revision=before.city.revision+1;expect(serializeCharacterLifeSave(imported)).toEqual(serializeCharacterLifeSave(expected));});
+origin/main:tests/e2e/outside.spec.ts:21:test('navigation without End Week keeps export byte identical',async({page})=>{await start(page);const before=serializeCharacterLifeSave(await exportLife(page));for(const destination of ['city','characters','help','session'] as const)await go(page,destination);expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(before);});
+origin/main:tests/e2e/outside.spec.ts:24: const s=seed();s.city.society!.wallRing=2;await start(page,s);const before=serializeCharacterLifeSave(await exportLife(page));await go(page,'city');
+origin/main:tests/e2e/outside.spec.ts:26: await expect(plot.getByRole('alert')).toHaveText('Use whole nonnegative workers.');expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(before);
+origin/main:tests/e2e/outside.spec.ts:31: await expect(page.getByRole('region',{name:'Outside tiles',exact:true}).getByRole('alert')).toHaveText(result.error.message);expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(before));
+origin/main:tests/e2e/outside.spec.ts:41: expect(serializeCharacterLifeSave(after)).toEqual(serializeCharacterLifeSave(expected));expect(after.city.society!.outside['pasture-1'].clearWorkers).toBe(draft==='zero'?0:2);
+origin/main:tests/e2e/outside.spec.ts:53: for(const raw of ['','9007199254740992']){await input.fill(raw);await apply.click();await expect(host.getByRole('alert')).toHaveText('Use whole nonnegative workers.');expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(before));await go(page,'city');}
+origin/main:tests/e2e/outside.spec.ts:55: expect(serializeCharacterLifeSave(await exportLife(page))).toEqual(serializeCharacterLifeSave(expected));
+origin/main:tests/e2e/society-command.helpers.ts:4:import {serializeCharacterLifeSave} from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/society-command.helpers.ts:8:export async function encoded(page:Page){const s=await exportLife(page);const r=serializeCharacterLifeSave(s);if(!r.success)throw Error(r.error.message);await go(page,'city');return r.text;}
+origin/main:tests/e2e/storage.helpers.ts:2:import { GAME_DB, recordsToSession, sessionToRecords, serializeCharacterLifeSave, type StoredRecord, type TableName } from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/storage.helpers.ts:19:  const result=serializeCharacterLifeSave(recordsToSession(rows));
+origin/main:tests/e2e/storage.spec.ts:3:import { deserializeCharacterLifeSave,serializeCharacterLifeSave,GAME_DB } from '../../packages/persistence/src/index.ts';
+origin/main:tests/e2e/storage.spec.ts:11:function bytes(session=makeLife()){const r=serializeCharacterLifeSave(session);if(!r.success)throw Error(r.error.message);return r.text;}
+origin/main:tests/e2e/storage.spec.ts:14:async function fallenFixture(){const r=deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-rebellion-last-week.json',import.meta.url),'utf8'));if(!r.success)throw Error(r.error.message);return r.state;}
+origin/main:tests/e2e/title.spec.ts:103:import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/title.spec.ts:106:function bytes(state = makeLife()) { const result = serializeCharacterLifeSave(state); if (!result.success) throw Error(result.error.message); return result.text; }
+origin/main:tests/e2e/title.spec.ts:147:import { deserializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
+origin/main:tests/e2e/title.spec.ts:149:  const parsed = deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json', import.meta.url), 'utf8'));
+origin/main:tests/e2e/title.spec.ts:185:  const parsed = deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-rebellion-last-week.json', import.meta.url), 'utf8'));
+EXIT 0
+
+UTC 2026-12-15T01:09:26.1152355Z
+COMMAND git grep -n -E createSeededRandom|npcLifeRandom|itemRandom|crimeRandom|homeRobberyRoll|actionRoll|auctionRivals origin/main -- packages tests/e2e tools vitest.config.ts package.json
+origin/main:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:91:    const random = core.npcLifeRandom(2026, id + ':secret');
+origin/main:packages/core/src/bonds/secrets.ts:1:import { npcLifeRandom } from '../world/npc-life.js';
+origin/main:packages/core/src/bonds/secrets.ts:7:    const random = npcLifeRandom(seed, npcId + ':secret'), rules = NPC_BONDS.secrets;
+origin/main:packages/core/src/character/purse.ts:6:import { createSeededRandom } from '../world/random.js';
+origin/main:packages/core/src/character/purse.ts:34:export function homeRobberyRoll(seed: number, week: number, stream: keyof typeof homeRobberySalts): number {
+origin/main:packages/core/src/character/purse.ts:35:  return createSeededRandom(mixSeed(mixSeed(seed, week), homeRobberySalts[stream]))() * 10000;
+origin/main:packages/core/src/index.ts:26:  homeRobberyRoll, homeRobberyChaseChanceBps, homeRobberyLossMilli, canSpendMoney, type HomeRobberyOption,
+origin/main:packages/core/src/interaction/rules.ts:3:import { npcLifeRandom } from '../world/npc-life.js';
+origin/main:packages/core/src/interaction/rules.ts:92:export function actionRoll(seed: number, week: number, seq: number, kind: 'consent' | 'force'): number {
+origin/main:packages/core/src/interaction/rules.ts:93:  return Math.floor(npcLifeRandom(seed, `act:${week}:${seq}:${kind}`)() * 100);
+origin/main:packages/core/src/trial/__tests__/crime.test.ts:2:import { crimeChancePercent, crimeSeverity, crimeRandom, standingAuthorityTerm, createSocietyState, createWorldSession, isSocietyState } from '../../index.js';
+origin/main:packages/core/src/trial/__tests__/crime.test.ts:6:it('replays seeded streams',()=>{const draws=(seed:number)=>{const r=crimeRandom(seed,1);return Array.from({length:20},()=>r());};expect(draws(1)).toEqual(draws(1));expect(draws(1)).not.toEqual(draws(2));});
+origin/main:packages/core/src/trial/__tests__/items.test.ts:6:import { crimeRandom } from '../crime.js';
+origin/main:packages/core/src/trial/__tests__/items.test.ts:36: const crime=crimeRandom(42,1),expected=crimeRandom(42,1);expect(crime()).toBe(expected());
+origin/main:packages/core/src/trial/__tests__/items.test.ts:37: const draws=(stream:'market'|'find'|'material'|'legendary')=>{const r=api.itemRandom(42,1,stream);return Array.from({length:10},r);};
+origin/main:packages/core/src/trial/acquisition-replay.ts:2:  ACQUISITION_NAME_SALT_MAX, auctionOpeningMilli, auctionRivals, auctionRound, bestRival, isAcquisitionSource, isAuctionSource, playerRaise,
+origin/main:packages/core/src/trial/acquisition-replay.ts:13:  const rivals = auctionRivals(seed, week, source, value);
+origin/main:packages/core/src/trial/acquisition.ts:6:import { npcLifeRandom } from '../world/npc-life.js';
+origin/main:packages/core/src/trial/acquisition.ts:66:export function auctionRivals(seed: number, week: number, source: AuctionSource, value = npcValueMilli(generateNpc(seed, week, source, 'lot').npc, source, true)): AuctionRival[] {
+origin/main:packages/core/src/trial/acquisition.ts:67:  const random = npcLifeRandom(seed, `npc_w${week}_${source}_lot:rivals`);
+origin/main:packages/core/src/trial/crime.ts:4:import { createSeededRandom } from '../world/random.js';
+origin/main:packages/core/src/trial/crime.ts:14:export function crimeRandom(seed: number, week: number): () => number { return createSeededRandom(mixSeed(seed, week)); }
+origin/main:packages/core/src/trial/items.ts:6:import { createSeededRandom } from '../world/random.js';
+origin/main:packages/core/src/trial/items.ts:50:export function itemRandom(seed:number,week:number,stream:keyof typeof ITEM_STREAM_SALT):()=>number {
+origin/main:packages/core/src/trial/items.ts:51:  return createSeededRandom(mixSeed(mixSeed(seed,week),ITEM_STREAM_SALT[stream]));
+origin/main:packages/core/src/trial/items.ts:54:  const rng=itemRandom(seed,week,'market');
+origin/main:packages/core/src/world/__tests__/npc-life.test.ts:57:      const a = api.npcLifeRandom(42, 'one'), b = api.npcLifeRandom(42, 'one');
+origin/main:packages/core/src/world/__tests__/random.test.ts:2:import { createSeededRandom } from '../random.js';
+origin/main:packages/core/src/world/__tests__/random.test.ts:12:  const random = createSeededRandom(seed);
+origin/main:packages/core/src/world/generate.ts:4:import { createSeededRandom } from './random.js';
+origin/main:packages/core/src/world/generate.ts:64:    const c = checked.value, random = createSeededRandom(seed as number);
+origin/main:packages/core/src/world/npc-generator.ts:9:import { createNpcLifeFromDraws, NPC_HOBBIES, NPC_ORIGINS, npcLifeRandom, P7A_TRIAL, type SexPart } from './npc-life.js';
+origin/main:packages/core/src/world/npc-generator.ts:26:    const index = Math.floor(npcLifeRandom(seed, id + ':name:' + attempt)() * unused.length);
+origin/main:packages/core/src/world/npc-generator.ts:36:  const random = npcLifeRandom(seed, id);
+origin/main:packages/core/src/world/npc-generator.ts:92:  const random = npcLifeRandom(seed, id);
+origin/main:packages/core/src/world/npc-life.ts:5:import { createSeededRandom } from './random.js';
+origin/main:packages/core/src/world/npc-life.ts:28:export function npcLifeRandom(seed: number, salt: string): () => number {
+origin/main:packages/core/src/world/npc-life.ts:31:  return createSeededRandom((seed ^ hash ^ 0x4e504c31) >>> 0);
+origin/main:packages/core/src/world/npc-life.ts:35:  const random = npcLifeRandom(seed, npcId);
+origin/main:packages/core/src/world/random.ts:2:export function createSeededRandom(seed: number): () => number {
+origin/main:packages/persistence/src/__tests__/upgrade-v15.test.ts:38:  for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:17:  const random = core.npcLifeRandom(seed, id + ':secret');
+origin/main:packages/simulation/src/__tests__/craft-week.test.ts:161:    const rng=vi.spyOn(core,'itemRandom');const random=vi.spyOn(Math,'random');
+origin/main:packages/simulation/src/__tests__/crime-week.test.ts:3:import { createSocietyState, crimeRandom } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/crime-week.test.ts:16: const spy=vi.spyOn(core,'crimeRandom');
+origin/main:packages/simulation/src/__tests__/crime-week.test.ts:21: expect(resolveCrimeWeek(copy,new Set(),crimeRandom(s.world.worldMetadata.worldSeed,7))).toEqual(r.crimeEvent);
+origin/main:packages/simulation/src/__tests__/crime-week.test.ts:61: const sequence=(seed:number)=>Array.from({length:20},(_,week)=>{const s=createSocietyState();s.society!.order.crime=80;return resolveCrimeWeek(s,new Set(),crimeRandom(seed,week));});
+origin/main:packages/simulation/src/__tests__/exhausted-materials.test.ts:3:import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, ITEM_CATALOG, ITEM_TRIAL, itemRandom, type CharacterLifeSessionState } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/exhausted-materials.test.ts:8:    const rng = itemRandom(n,1,'material'), first = Math.floor(rng()*10_000), second = Math.floor(rng()*10_000);
+origin/main:packages/simulation/src/__tests__/items-week.test.ts:3:import { createSocietyState, ITEM_CATALOG, ITEM_TRIAL, itemRandom, isItemsState, RESEARCH_TOPICS, type ItemWeekContext, type TileTrialState } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/items-week.test.ts:30:    const roll = Math.floor(itemRandom(seed, 1, stream)() * 10_000);
+origin/main:packages/simulation/src/__tests__/legendary-pending.test.ts:2:import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, ITEM_CATALOG, ITEM_TRIAL, isItemsState, itemRandom, type CharacterLifeSessionState } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/legendary-pending.test.ts:7:  for (let n = 0; n < 100_000; n++) if ([1,2,3].every(week => itemRandom(n,week,'find')()*10_000 >= 4100)) return n;
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:3:import { buildItemWeekContext, crimeRandom, homeRobberyRoll, mansionTerms, safeAmountMilli, type CharacterLifeSessionState, type MansionRole } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:184:  const r = crimeRandom(seed, 1);
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:189:    const rng = crimeRandom(seed, 1), seen: number[] = [];
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:205:  expect(homeRobberyRoll(2, 1, 'home-robbery')).toBe(1024.8347069136798);
+origin/main:packages/simulation/src/__tests__/mansion-week.test.ts:224:  expect(homeRobberyRoll(2, 1, 'home-robbery-chase')).toBe(6439.902621787041);
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:11:  return { ...actual, actionRoll: vi.fn(actual.actionRoll),
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:14:afterEach(() => { vi.mocked(core.actionRoll).mockReset(); vi.mocked(core.actionRoll).mockImplementation((seed, week, seq, kind) => Math.floor(core.npcLifeRandom(seed, `act:${week}:${seq}:${kind}`)() * 100)); });
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:248:  vi.mocked(core.actionRoll).mockReturnValue(0);
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:259:  vi.mocked(core.actionRoll).mockReturnValue(99);
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:290:  const preview = () => ({ generated: core.generateNpc(42, 1, 'guild', 0), rivals: core.auctionRivals(42, 1, 'auction-house'), price: core.npcValueMilli(core.generateNpc(42, 1, 'guild', 0).npc, 'guild', false) });
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:302:  const s = trait(market(), 'light', 3), beforeRoster = structuredClone(s.npcs), lot = s.city.society!.acquisition.lots[0], rivals = core.auctionRivals(42, 1, lot.source);
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:303:  expect(s.npcs).toStrictEqual(beforeRoster); expect(core.auctionRivals(42, 1, lot.source)).toStrictEqual(rivals); expect(preview()).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:384:  vi.mocked(core.actionRoll).mockReturnValue(0);
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:2:import { auctionOpeningMilli, auctionRivals, generateNpc, npcValueMilli, type AuctionRival } from '@haven/core';
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:33:    const value = npcValueMilli(npc, market, true), rivals = auctionRivals(seed, 1, market);
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:34:    expect(auctionRivals(seed, 1, market)).toStrictEqual(rivals);
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:55:    const rivals = auctionRivals(candidate, 1, source);
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:71:  const rivals = auctionRivals(seed, 1, source);
+origin/main:packages/simulation/src/__tests__/npc-auction.test.ts:80:  const s = setup(42), lot = lotOf(s), rivals = auctionRivals(42, 1, source);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:10:vi.mock('@haven/core',async load=>{const actual=await load<typeof import('@haven/core')>();return {...actual,bondBand:Reflect.get(actual,'bondBand'),npcLifeRandom:vi.fn(actual.npcLifeRandom)};});
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:33:function seedFor(s:S,success:boolean){const [a,b]=[s.npcs[0].character.id,s.npcs[1].character.id].sort(),week=s.city.world.week+1;for(let seed=0;seed<65536;seed++)if((core.npcLifeRandom(seed,`lovers:${week}:${a}:${b}`)()<0.1)===success)return seed;throw Error('No deterministic lovers seed');}
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:34:function shuffleExpected(s:S){const ids=s.npcs.map(n=>n.character.id).sort(),pairs:[string,string][]=[];for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)if(!s.bonds.some(b=>b.a===ids[i]&&b.b===ids[j]))pairs.push([ids[i],ids[j]]);const random=core.npcLifeRandom(s.city.world.worldMetadata.worldSeed,`bond-meet:${s.city.world.week+1}`);for(let i=pairs.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[pairs[i],pairs[j]]=[pairs[j],pairs[i]];}const degree=new Map(ids.map(id=>[id,s.bonds.filter(b=>b.a===id||b.b===id).length])),used=new Set<string>(),rows:core.NpcBond[]=[];for(const [a,b] of pairs)if(!used.has(a)&&!used.has(b)&&degree.get(a)!<5&&degree.get(b)!<5){rows.push({a,b,closeness:10,rivalry:0,lovers:false,since:s.city.world.week+1});used.add(a);used.add(b);degree.set(a,degree.get(a)!+1);degree.set(b,degree.get(b)!+1);}return rows;}
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:76:  const fn=api<BondStep>(simulation,'runBondStep','simulation');for(const success of [false,true]){const seed=seedFor(fixture(),success),s=fixture(2,seed);disjoint(s);s.bonds=[pair(s,0,1,78)];s.npcs.forEach(n=>{n.interaction.weeksNeglected=3;});const next=stage(s),random=vi.spyOn(Math,'random');vi.mocked(core.npcLifeRandom).mockClear();try{const events=fn(next,{week:next.city.world.week,seed});expect(next.bonds).toStrictEqual([{...s.bonds[0],closeness:80,lovers:success}]);expect(events).toStrictEqual(success?[{a:s.bonds[0].a,b:s.bonds[0].b,kind:'lovers'}]:[]);expect(vi.mocked(core.npcLifeRandom).mock.calls.filter(([,salt])=>salt.startsWith('lovers:'))).toStrictEqual([[seed,`lovers:${next.city.world.week}:${s.bonds[0].a}:${s.bonds[0].b}`]]);expect(random).not.toHaveBeenCalled();}finally{random.mockRestore();}expect(JSON.stringify(run(imported(s)).next.bonds)).toBe(JSON.stringify(next.bonds));const ineligible=structuredClone(s);ineligible.npcs[0].interaction.weeksNeglected=2;vi.mocked(core.npcLifeRandom).mockClear();expect(run(ineligible).next.bonds[0].lovers).toBe(false);expect(vi.mocked(core.npcLifeRandom).mock.calls.filter(([,salt])=>salt.startsWith('lovers:'))).toStrictEqual([]);}
+origin/main:packages/simulation/src/__tests__/npc-intents.test.ts:139:    const stream=()=>['consent','force','sexExp'].map(kind=>core.npcLifeRandom(seed,`act:${s.city.world.week}:0:${kind}`)());const draws=stream(),generated=JSON.stringify(core.generateNpc(seed,7,'guild',0)),secret=core.secretFor(seed,id);const r=run(s),again=run(imported(s));const choice=(['rest','hobby'] as const)[Math.floor(core.npcLifeRandom(seed,`intent:${w}:${id}`)()*2)];
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:56:function seedFor(week: number, seq: number, kind: 'consent' | 'force', percent: number, success: boolean) { for (let seed = 0; seed < 65536; seed++) if ((Math.floor(core.npcLifeRandom(seed, `act:${week}:${seq}:${kind}`)() * 100) < percent) === success) return seed; throw Error('No deterministic seed'); }
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:85:  const roll=api<(seed:number,week:number,seq:number,kind:'consent'|'force')=>number>('actionRoll');
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:86:  const snapshot=()=>({npc:core.generateNpc(42,1,'guild',0),rivals:core.auctionRivals(42,1,'auction-house'),item:core.itemRandom(42,2,'find')(),crime:core.crimeRandom(42,2)(),home:core.homeRobberyRoll(42,2,'home-robbery')});
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:88:  for(const seed of [0,42,2026]) for(const week of [1,2]) for(const seq of [0,1]) for(const kind of ['consent','force'] as const){const want=Math.floor(core.npcLifeRandom(seed,`act:${week}:${seq}:${kind}`)()*100);expect(roll(seed,week,seq,kind)).toBe(want);expect(roll(seed,week,seq,kind)).toBe(want);}
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:89:  for(const seed of [0,42,2026]) core.npcLifeRandom(seed,'act:2:0:sexExp')(); expect(snapshot()).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:127:const xp=(s:S,seq=0)=>5+Math.floor(core.npcLifeRandom(s.city.world.worldMetadata.worldSeed,`act:${s.city.world.week}:${seq}:sexExp`)()*6);
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:189:  const seed=Array.from({length:256},(_,value)=>value).find(value=>{const rivals=core.auctionRivals(value,2,'auction-house'),price=core.auctionOpeningMilli(core.npcValueMilli(core.generateNpc(value,2,'auction-house','lot').npc,'auction-house',true));return core.auctionRound(price,5000,rivals.map(()=>false),rivals).leader!=='player';});
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:195:  const fields={source:'auction-house',raise:5000,homeTileId:'estate-2'},rivals=core.auctionRivals(p.city.world.worldMetadata.worldSeed,p.city.world.week,'auction-house');let nonWinning=0;
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:218:  for(const action of ['date','intimacy'] as const)for(const success of [false,true]){let seed=0;while(seed<65536){const refuse=Math.floor(core.npcLifeRandom(seed,'act:2:0:consent')()*100)>=95;const win=Math.floor(core.npcLifeRandom(seed,'act:2:0:force')()*100)<72;if(refuse&&win===success)break;seed++;}expect(seed<65536).toBe(true);let s=fixture(1,seed);if(action==='date')s=tavern(s);const fields=action==='intimacy'?{part:'ass'}:{};const p=act(s,action,fields);expect(p.player.actions.pending).toStrictEqual({seq:0,npcId:npc(s).character.id,action,part:action==='date'?null:'ass'});const a=ok(p,'ANSWER_REFUSAL',{choice:'force'}),b=ok(imported(p),'ANSWER_REFUSAL',{choice:'force'});expect(b).toStrictEqual(a);expect(bytes(b.next)).toBe(bytes(a.next));expect(command(s,'NPC_ACTION',{npcId:npc(s).character.id,action,...fields})).toStrictEqual({success:true,next:p});expect(core.actionPointsLeft(a.next)).toBe(4);}
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:43:  for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
+origin/main:packages/simulation/src/__tests__/npc-interaction-week.test.ts:9:vi.mock('@haven/core', async original => { const real = await original<typeof import('@haven/core')>(); return { ...real, actionRoll: vi.fn(Reflect.get(real, 'actionRoll')) }; });
+origin/main:packages/simulation/src/__tests__/npc-interaction-week.test.ts:44:  for(const status of ['servant','slave','lifelong'] as const){const s=fixture(1,status);npc(s).household.notice='request';Object.assign(npc(s).life,{arousal:90,lust:40});s.player.needs.arousal=70;const input=imported(s),before=bytes(input);vi.mocked(Reflect.get(core,'actionRoll')).mockClear();const a=ok(input,'ANSWER_NOTICE',{npcId:npc(s).character.id,choice:'accept',part:'ass'}).next;const g=5+Math.floor(core.npcLifeRandom(42,`act:${s.city.world.week}:0:sexExp`)()*6);const e=structuredClone(s);e.city.revision++;npc(e).household.notice=null;Object.assign(npc(e).life,{arousal:0,lust:42,mind:52});npc(e).life.sexExp.ass={level:'novice',exp:g};npc(e).character.needs.intimacy=100;e.player.needs.arousal=45;npc(e).interaction.lastActionWeek.intimacy=s.city.world.week;npc(e).life.history={counters:{'player.intimacy':1,'withPlayer.ass':1},recent:[{week:s.city.world.week,kind:'You shared a private moment.'}]};entry(e,0,'request');expect(a).toStrictEqual(e);expect(core.actionPointsLeft(a)).toBe(4);expect(Reflect.get(core,'actionRoll')).not.toHaveBeenCalled();expect(bytes(input)).toBe(before);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:9:vi.mock('@haven/core', async original => { const actual = await original<typeof import('@haven/core')>(); random.original = actual.npcLifeRandom; return { ...actual, npcLifeRandom: vi.fn(actual.npcLifeRandom) }; });
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:10:afterEach(() => { vi.mocked(core.npcLifeRandom).mockReset(); vi.mocked(core.npcLifeRandom).mockImplementation(random.original!); });
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:54:function roll(value: number) { vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => salt.startsWith('secret-reveal:') ? () => value : random.original!(seed, salt)); }
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:62:    const next = imported(s); vi.mocked(core.npcLifeRandom).mockClear(); expect(fn(next, input(next))).toStrictEqual(week === 12 ? [n(next).character.id] : []);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:63:    expect(n(next).secret).toStrictEqual({ id, sinceWeek: 4, revealed: week === 12, answer: null }); expect(vi.mocked(core.npcLifeRandom).mock.calls).toStrictEqual([]);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:70:    const next = imported(s), passes = age === 3 && trust === 40; vi.mocked(core.npcLifeRandom).mockClear();
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:72:    expect(vi.mocked(core.npcLifeRandom).mock.calls).toStrictEqual(passes ? [[42, `secret-reveal:12:${n(s).character.id}`]] : []);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:95:  roll(0); vi.mocked(core.npcLifeRandom).mockClear(); expect(fn(s, input(s))).toStrictEqual(ids);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:96:  expect(vi.mocked(core.npcLifeRandom).mock.calls).toStrictEqual(ids.map(id => [42, `secret-reveal:12:${id}`])); expect(s.npcs.map(npc => npc.character.id)).toStrictEqual(order);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:100:  const next = imported(s); vi.mocked(core.npcLifeRandom).mockClear(); expect(fn(next, input(next))).toStrictEqual([n(s, 3).character.id]); expect(vi.mocked(core.npcLifeRandom).mock.calls).toStrictEqual([]); expect(n(next, 2).secret).toStrictEqual(n(s, 2).secret);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:106:  vi.mocked(core.npcLifeRandom).mockImplementation(random.original!); const a = structuredClone(s), b = imported(s), passes = random.original!(42, `secret-reveal:12:${n(s).character.id}`)() < 0.25;
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:111:  const snapshot = () => ({ generated: [0, 42, 2026].map(seed => core.generateNpc(seed, 7, 'guild', 0)), rivals: core.auctionRivals(42, 12, 'auction-house'), item: core.itemRandom(42, 12, 'find')(), crime: core.crimeRandom(42, 12)(), robbery: core.homeRobberyRoll(42, 12, 'home-robbery'), consent: core.actionRoll(42, 12, 0, 'consent'), force: core.actionRoll(42, 12, 0, 'force'), experience: random.original!(42, 'act:12:0:sexExp')() });
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:112:  const before = snapshot(), s = eligible(2); vi.mocked(core.npcLifeRandom).mockClear(); fn(s, input(s)); expect(vi.mocked(core.npcLifeRandom).mock.calls).toStrictEqual(s.npcs.map(npc => [42, `secret-reveal:12:${npc.character.id}`])); expect(snapshot()).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:2:import { acquisitionNpc, auctionOpeningMilli, auctionRivals, createWorldSession, emptyAcquisition, marketNpcName, generateNpc, npcValueMilli,
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:24:    const rivals = auctionRivals(seed, 1, source);
+origin/main:packages/simulation/src/crime-week.ts:1:import { societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+origin/main:packages/simulation/src/crime-week.ts:51: const plan=prepared??prepareCrimeWeek(s,fundedTileIds,rng??crimeRandom(s.world.worldMetadata.worldSeed,s.world.week-1));
+origin/main:packages/simulation/src/npc-acquisition.ts:2:  ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
+origin/main:packages/simulation/src/npc-acquisition.ts:63:    const out = auctionRivals(seed, week, source, value).map(() => false);
+origin/main:packages/simulation/src/npc-acquisition.ts:80:      if (closed.status === 'open') closeAuctionLot(closed, auctionRivals(seed, week, source), 'sold');
+origin/main:packages/simulation/src/npc-acquisition.ts:165:        const rivals = auctionRivals(seed, week, source);
+origin/main:packages/simulation/src/npc-arcs-week.ts:2:  arcRoad, nextGate, NPC_BONDS, npcLifeRandom,
+origin/main:packages/simulation/src/npc-arcs-week.ts:45:      if (chance <= 0 || npcLifeRandom(input.seed, `secret-reveal:${input.week}:${npc.character.id}`)() * 100 >= chance) continue;
+origin/main:packages/simulation/src/npc-bonds-week.ts:2:  buildingWorkerCap, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
+origin/main:packages/simulation/src/npc-bonds-week.ts:26:      : tied[Math.floor(npcLifeRandom(input.seed, `intent:${input.week}:${npc.character.id}`)() * tied.length)];
+origin/main:packages/simulation/src/npc-bonds-week.ts:83:  const random = npcLifeRandom(input.seed, `bond-meet:${input.week}`);
+origin/main:packages/simulation/src/npc-bonds-week.ts:113:    if (npcLifeRandom(input.seed, `lovers:${input.week}:${bond.a}:${bond.b}`)() < rules.lovers.chancePercent / 100) {
+origin/main:packages/simulation/src/npc-interaction-command.ts:2:  actionPointsLeft, actionRoll, buildingWorkerCap, canForce, consentChance, forceChance, hasWeeklyKeys,
+origin/main:packages/simulation/src/npc-interaction-command.ts:3:  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, npcLifeRandom, P7A_TRIAL,
+origin/main:packages/simulation/src/npc-interaction-command.ts:57:    const gain = min + Math.floor(npcLifeRandom(session.city.world.worldMetadata.worldSeed, `act:${week}:${seq}:sexExp`)() * (max - min + 1));
+origin/main:packages/simulation/src/npc-interaction-command.ts:135:      const success = actionRoll(next.city.world.worldMetadata.worldSeed, next.player.actions.week, pending.seq, 'force') < forceChance(npc).percent;
+origin/main:packages/simulation/src/npc-interaction-command.ts:186:      const success = actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
+origin/main:packages/simulation/src/purse-command.ts:2:  canSpendMoney, donationGoldMilli, hasWeeklyKeys, homeRobberyChaseChanceBps, homeRobberyLossMilli, homeRobberyRoll,
+origin/main:packages/simulation/src/purse-command.ts:42:      homeRobberyRoll(world.worldMetadata.worldSeed, card.week, 'home-robbery-chase') < homeRobberyChaseChanceBps(security, mansion);
+origin/main:packages/simulation/src/purse-week.ts:2:  applyDifficulty, difficultyProfile, donationGoldMilli, levyDueMilli, homeRobberyChanceBps, homeRobberyRoll, safeAmountMilli,
+origin/main:packages/simulation/src/purse-week.ts:31:  if (chanceBps === 0 || homeRobberyRoll(world.worldMetadata.worldSeed, week, 'home-robbery') >= chanceBps) return;
+origin/main:packages/simulation/src/tile-trial-week.ts:3:import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawItemMarket, drawItemRarity, isWearable, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
+origin/main:packages/simulation/src/tile-trial-week.ts:9:import { applyDifficulty,difficultyProfile,crimeRandom,GOODS_STOCK_TRIAL as G,OUTSIDE_TRIAL as O,societyPopulation,buildingWorkerCap,npcBeds,trialBuilding,type TileTrialReport,type TileTrialState,type WeeklyResource } from '@haven/core';
+origin/main:packages/simulation/src/tile-trial-week.ts:126:    preparedCrime = prepareCrimeWeek(s, operatingIds, crimeRandom(s.world.worldMetadata.worldSeed, s.world.week - 1));
+origin/main:packages/simulation/src/tile-trial-week.ts:177:  const materialRng=itemRandom(seed,week,'material');
+origin/main:packages/simulation/src/tile-trial-week.ts:193:  const findRng=itemRandom(seed,week,'find'),rarity=drawItemRarity(ITEM_TRIAL.findOddsBps,findRng);
+origin/main:packages/simulation/src/tile-trial-week.ts:207:  const legendaryRng=itemRandom(seed,week,'legendary');let delivered=0;
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:147:  const snapshot = () => ({ npc: core.generateNpc(42, 1, 'guild', 0), roll: core.actionRoll(42, state.player.actions.week, 0, 'consent') }); const random = snapshot();
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:219:    const r = ok(s, 'NPC_ACTION', fields), outcome = action === 'date' || action === 'intimacy' ? core.actionRoll(42, s.player.actions.week, 0, 'consent') < core.consentChance(s, npc(s), action).percent ? 'done' : 'refused' : 'done';
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:15:  return { ...actual, npcLifeRandom: vi.fn((seed: number, salt: string) => { if (readGuard.active) throw Error('A view must not draw random numbers.'); return actual.npcLifeRandom(seed, salt); }) };
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:194:  const s = frozen(fixture(6)), before = JSON.stringify(s); const draw = vi.mocked(core.npcLifeRandom); draw.mockClear();
+origin/main:packages/ui/src/__tests__/v16-load.test.ts:44:    const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret');
+origin/main:packages/ui/src/acquisition-view.ts:2:  acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, ITEM_TRIAL, mansionRecruitment, MANSION_TILE_ID,
+origin/main:packages/ui/src/acquisition-view.ts:48:  const rivals = auctionRivals(seed, week, source, value);
+origin/main:tests/e2e/items.spec.ts:2:import { ITEM_CATALOG, ITEM_TRIAL, buildItemWeekContext, itemRandom, drawItemRarity, type CharacterLifeSessionState } from '../../packages/core/src/index.ts';
+origin/main:tests/e2e/items.spec.ts:121:  let seed=1;while(seed<200&&(!drawItemRarity(ITEM_TRIAL.materialOddsBps,itemRandom(seed,1,'material'))||!drawItemRarity(ITEM_TRIAL.findOddsBps,itemRandom(seed,1,'find'))))seed++;
+EXIT 0
+
+UTC 2026-12-15T01:09:26.3825318Z
+COMMAND git grep -n -E \}, ?(20_000|60_000|60000)\);|test\.setTimeout origin/main -- packages tests/e2e tools vitest.config.ts package.json
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:13:}, 20_000);
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:31:}, 20_000);
+origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:227:}, 60000);
+origin/main:packages/ui/src/__tests__/inspector-build.test.ts:21:afterAll(async () => { await buildFinished; }, 60_000);
+origin/main:packages/ui/src/__tests__/inspector-build.test.ts:44:}, 60_000);
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:307:}, 20_000);
+origin/main:tests/e2e/character-life-boundary.spec.ts:283:  test.setTimeout(240_000);
+origin/main:tests/e2e/character-life-navigation-accessibility.spec.ts:9:    test.setTimeout(120000);
+origin/main:tests/e2e/character-life-navigation-accessibility.spec.ts:254:      test.setTimeout(300000);
+origin/main:tests/e2e/character-life-navigation-accessibility.spec.ts:335:      test.setTimeout(180000);
+origin/main:tests/e2e/character-life-navigation.spec.ts:226:  test.setTimeout(180000);
+origin/main:tests/e2e/character-life-navigation.spec.ts:1162:      test.setTimeout(120000);
+origin/main:tests/e2e/character-life-navigation.spec.ts:1264:      test.setTimeout(120000);
+origin/main:tests/e2e/character-life-navigation.spec.ts:1372:      test.setTimeout(120000);
+EXIT 0
+
+COMMAND git ls-tree -r --name-only origin/main -- packages tests/e2e tools (count and new module presence)
+TRACKED_PATHS 639
+GUARD_BOT_PATHS 0
+EXIT 0
+COMMAND git status --porcelain=v1
+
+EXIT 0
+COMMAND git rev-parse HEAD HEAD^{tree} origin/main origin/main^{tree} (arguments quoted in PowerShell)
+b992e1b3630fe3a45c537469210d536daa4740cc
+bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+EXIT 0

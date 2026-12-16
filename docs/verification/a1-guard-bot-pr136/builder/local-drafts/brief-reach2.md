@@ -1,0 +1,10 @@
+A1 Builder: your reach HOLD is released by Claude under the approved plan. Correction 4 item 3 sends a type to the owner only after a SECOND failed attempt; G03/G04 have had one. This is attempt 2 for BUILD_DEEP_SHAFT, PLACE_CRAFT_ORDER and CANCEL_CRAFT_ORDER, and the last: if any is still at zero afterwards, HOLD for the owner, no third try. Commit a1-3 (77b51d9) stands. Plan, config and frozen self-test unchanged (binding-plan-962b323.md 49ca1aa1…, config bd83e723…, self-test dbd0c6aa…).
+
+Use your refusal evidence:
+- Shaft: 700 RESEARCH_REQUIRED, 72 INSUFFICIENT_RESOURCES. G03b: when Deep Mining is not complete, SET_RESEARCH prefers it (real command); offer BUILD_DEEP_SHAFT as a valid candidate only when the pure cost check says the city can pay Gold/Wood/Stone at that moment (keep the invalid share as is).
+- Craft: 775 NO_WORKSHOP, 131 MISSING_INPUT. First find from the code why the chosen workshop is refused (wrong id, not enabled, not staffed, or none built) and say it in the report. G04b: when no enabled compatible workshop exists, BUILD / SET_ENABLED / SET_WORKERS prefer one (real commands); choose recipes only whose inputs are held. CANCEL follows from a placed order.
+Same limits: bot code only, pure reads + real commands, no product edit, no state writes, no game RNG.
+
+RUN run:reach2-self (17/17), run:reach2-typecheck, run:reach2-lint, run:fixed-12 / fixed-13 / fixed-14 (median ≤ 30 s; fixed-15 only if timeouts change), then run:deep-50c with GUARD_BOT_SEEDS=50 GUARD_BOT_WEEKS=104 GUARD_BOT_OUT=C:/Users/Admin/.t3/local-drafts/a1-guard-bot/delivery/deep-50c. If all passed: commit:a1-4, message `test(simulation): guard bot reaches deep shafts and craft orders`, body citing Correction 4 item 3 (attempt 2). Then HOLD with BUG-LIST.md updated (new top section: before/after for the three types, refusal codes, any game failure with replay) and GREEN-REPORT.md.
+
+Shared runner only; labels never reused; runner failure on a run: label = stop and HOLD; no sed or native text pipes; never edit while a run is going. Reply with model and effort, phases with exits, counts, timings and report paths.

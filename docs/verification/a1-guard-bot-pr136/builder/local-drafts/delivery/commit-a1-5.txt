@@ -1,0 +1,9 @@
+test(simulation): guard bot replays P4/P5, bounds forced steps, checks headcount
+
+Implement Correction 6, docs/a1-guard-bot at 7ec80fa.
+Owner Tân, 2026-12-15, verbatim: "Sửa cả 6".
+
+Preserve P4/P5 replay semantics, bound forced transitions, validate fallen
+refusals, retain malformed-refusal P3 records and check population changes.
+Add fault-injection checks while retaining the frozen 17-test contract.
+F3 PR wording and evidence remain with Claude.

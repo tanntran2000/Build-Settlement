@@ -1,0 +1,37 @@
+HEAD: d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25
+Tree: 6b302e07ddbec7b6f7bdb445ee3b2643b2d7858c
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: fix3-push
+UTC start: 2026-12-16T01:54:29.004Z
+PASS: At tested HEAD d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25
+PASS: Worktree clean
+PASS: fix3-gates.txt: gates 1–7 all exit 0 at tested HEAD
+PASS: fix3-smoke-r2.txt: full smoke exit 0 at tested HEAD
+PASS: On branch feat/a1-guard-bot
+
+UTC start: 2026-12-16T01:54:29.698Z
+Command: git push -u origin feat/a1-guard-bot
+STDOUT:
+branch 'feat/a1-guard-bot' set up to track 'origin/feat/a1-guard-bot'.
+
+STDERR:
+To https://github.com/tanntran2000/Build-Settlement.git
+   bcf31a76..d642dda2  feat/a1-guard-bot -> feat/a1-guard-bot
+
+Exit code: 0
+UTC end: 2026-12-16T01:54:33.727Z
+
+UTC start: 2026-12-16T01:54:33.729Z
+Command: git ls-remote --heads origin feat/a1-guard-bot
+STDOUT:
+d642dda2e649e425a6e1a3ebd7b6cd3952ea0b25	refs/heads/feat/a1-guard-bot
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-16T01:54:36.666Z
+PASS: Remote branch equals tested HEAD
+
+Phase completed: fix3-push
+UTC end: 2026-12-16T01:54:36.669Z

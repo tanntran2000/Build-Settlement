@@ -1,0 +1,380 @@
+{
+  "mode": "fixed",
+  "milliseconds": 17009.2235,
+  "baselineRuns": 4,
+  "testTimes": [
+    {
+      "name": "fixed-1-normal",
+      "milliseconds": 3523.2759
+    },
+    {
+      "name": "fixed-1-easy",
+      "milliseconds": 3399.441600000001
+    },
+    {
+      "name": "fixed-2-normal",
+      "milliseconds": 3154.9377000000004
+    },
+    {
+      "name": "fixed-2-easy",
+      "milliseconds": 5286.796900000001
+    },
+    {
+      "name": "determinism-1",
+      "milliseconds": 1629.5342000000019
+    },
+    {
+      "name": "coverage",
+      "milliseconds": 2.7573000000011234
+    },
+    {
+      "name": "committed-replays",
+      "milliseconds": 0.07669999999779975
+    }
+  ],
+  "coverage": {
+    "BUILD": {
+      "tried": 29,
+      "accepted": 4
+    },
+    "REPLACE": {
+      "tried": 41,
+      "accepted": 8
+    },
+    "UPGRADE": {
+      "tried": 24,
+      "accepted": 6
+    },
+    "NPC_ACTION": {
+      "tried": 11,
+      "accepted": 4
+    },
+    "ANSWER_REFUSAL": {
+      "tried": 8,
+      "accepted": 1
+    },
+    "ANSWER_SECRET": {
+      "tried": 7,
+      "accepted": 0
+    },
+    "SET_WORKERS": {
+      "tried": 17,
+      "accepted": 12
+    },
+    "SET_ENABLED": {
+      "tried": 20,
+      "accepted": 14
+    },
+    "END_WEEK": {
+      "tried": 48,
+      "accepted": 48
+    },
+    "NEXT_WEEK": {
+      "tried": 48,
+      "accepted": 44
+    },
+    "ENACT_LAW": {
+      "tried": 10,
+      "accepted": 0
+    },
+    "REPEAL_LAW": {
+      "tried": 2,
+      "accepted": 0
+    },
+    "CHOOSE_CARD_OPTION": {
+      "tried": 4,
+      "accepted": 0
+    },
+    "ASSIGN_NPC": {
+      "tried": 9,
+      "accepted": 1
+    },
+    "UNASSIGN_NPC": {
+      "tried": 8,
+      "accepted": 1
+    },
+    "MOVE_NPC_HOME": {
+      "tried": 8,
+      "accepted": 0
+    },
+    "ANSWER_NOTICE": {
+      "tried": 10,
+      "accepted": 0
+    },
+    "EXTEND_WALL": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "SET_TRAINING": {
+      "tried": 15,
+      "accepted": 6
+    },
+    "CLEAR": {
+      "tried": 5,
+      "accepted": 0
+    },
+    "SET_RESEARCH": {
+      "tried": 13,
+      "accepted": 11
+    },
+    "BUILD_DEEP_SHAFT": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "BUY_ITEM": {
+      "tried": 7,
+      "accepted": 3
+    },
+    "SELL_ITEM": {
+      "tried": 9,
+      "accepted": 9
+    },
+    "SELL_MATERIAL": {
+      "tried": 7,
+      "accepted": 1
+    },
+    "DESTROY_ITEM": {
+      "tried": 8,
+      "accepted": 6
+    },
+    "EQUIP_ITEM": {
+      "tried": 5,
+      "accepted": 1
+    },
+    "UNEQUIP_ITEM": {
+      "tried": 5,
+      "accepted": 1
+    },
+    "USE_CONSUMABLE": {
+      "tried": 9,
+      "accepted": 0
+    },
+    "BUY_POTION": {
+      "tried": 6,
+      "accepted": 0
+    },
+    "CLAIM_STORED_ITEM": {
+      "tried": 9,
+      "accepted": 0
+    },
+    "PLACE_CRAFT_ORDER": {
+      "tried": 9,
+      "accepted": 0
+    },
+    "CANCEL_CRAFT_ORDER": {
+      "tried": 10,
+      "accepted": 0
+    },
+    "BUY_NPC": {
+      "tried": 13,
+      "accepted": 5
+    },
+    "BID_NPC": {
+      "tried": 16,
+      "accepted": 5
+    },
+    "WITHDRAW_BID": {
+      "tried": 9,
+      "accepted": 4
+    },
+    "SELL_NPC": {
+      "tried": 7,
+      "accepted": 1
+    },
+    "RELEASE_NPC": {
+      "tried": 4,
+      "accepted": 1
+    },
+    "SET_LEVY": {
+      "tried": 21,
+      "accepted": 17
+    },
+    "DONATE_MONEY": {
+      "tried": 13,
+      "accepted": 11
+    },
+    "ANSWER_ROBBERY": {
+      "tried": 9,
+      "accepted": 1
+    },
+    "BUILD_ROOM": {
+      "tried": 18,
+      "accepted": 9
+    },
+    "UPGRADE_ROOM": {
+      "tried": 10,
+      "accepted": 3
+    },
+    "MOVE_TO_ROOM": {
+      "tried": 7,
+      "accepted": 0
+    },
+    "SET_ROLE": {
+      "tried": 8,
+      "accepted": 0
+    },
+    "BUY_FURNITURE": {
+      "tried": 11,
+      "accepted": 5
+    },
+    "MOVE_FURNITURE": {
+      "tried": 8,
+      "accepted": 4
+    },
+    "SELL_FURNITURE": {
+      "tried": 5,
+      "accepted": 3
+    },
+    "MALFORMED": {
+      "tried": 32,
+      "accepted": 0
+    }
+  },
+  "records": [
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1862.5274,
+      "steps": 169,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1658.7070000000003,
+      "steps": 169,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 95,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1644.0688,
+      "steps": 150,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1754.6759000000002,
+      "steps": 150,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 84,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1577.4449000000004,
+      "steps": 156,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1576.947400000001,
+      "steps": 156,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 26,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "fixed-baseline",
+      "milliseconds": 1783.7249999999985,
+      "steps": 149,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "reload-seeded",
+      "milliseconds": 1751.826799999999,
+      "steps": 149,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 26,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 2,
+        "difficulty": "easy",
+        "weeks": 12
+      },
+      "role": "reload-open-robbery",
+      "milliseconds": 1750.3680999999979,
+      "steps": 149,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "reloadAt": 106,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1,
+        "difficulty": "normal",
+        "weeks": 12
+      },
+      "role": "determinism",
+      "milliseconds": 1628.7368999999999,
+      "steps": 169,
+      "weeksPlayed": 12,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    }
+  ]
+}

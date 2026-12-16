@@ -1,0 +1,10 @@
+test(simulation): guard bot matches forced actions before dispatch
+
+Implement Correction 8 at b4e3542, R2b only.
+Owner Tân, 2026-12-16, verbatim:
+"Sửa nhỏ R2, Astra xem lại riêng R2 (Recommended)".
+
+Capture the forced-action match from the recorded command copy before
+dispatch, so executor command mutation cannot erase retry provenance.
+Add the finite step-15 regression on run and replay while preserving the
+existing sixteen fixes tests and byte-frozen self-test.

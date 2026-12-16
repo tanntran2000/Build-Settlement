@@ -1,0 +1,11 @@
+Thread mcp:fa9013b2-ecd6-4f28-99c1-98a35e4f82dc
+**VERDICT: FAIL** — R2 has one P2 finding at `bcf31a7`. R1, R3, R4 and R5 meet Correction 7. No P1 remains.
+
+The watchdog checks whether a command was forced **after** the executor returns. If the executor changes a valid `END_WEEK` command’s revision in place and then refuses it, the watchdog sees a stale command and skips the retry count. Three genuine refusals can therefore exhaust a tape with `failure: null`, or leave a generated run retrying indefinitely. The narrow fix is to capture the full-field match before dispatch. [Reviewed source, lines 107–140](https://github.com/tanntran2000/Build-Settlement/blob/bcf31a761389676cb7a190518e4db710a7f6ab91/packages/simulation/src/__tests__/guard-bot/run.ts#L107-L140)
+
+I verified that the 11 earlier tests are unchanged and that the Builder’s RED log records all five new tests failing at their predicted assertions on `f9f086a`. The R2 finding comes from independent source inspection. I did not rerun tests.
+
+[Round 3 review report](C:/Users/Admin/.t3/local-drafts/a1-guard-bot/astra-review/astra-round3.md)  
+**SHA-256** `3cac2a5c94eef7b79e46593b076fc815b1bed531ba5ad784d633c6c66206ae7c`
+
+PR https://github.com/tanntran2000/Build-Settlement/pull/136, head `bcf31a761389676cb7a190518e4db710a7f6ab91`, checks and reviews: Builder gates 1–7 exited 0, smoke 554/554 passed, Astra round 3 **FAIL**.

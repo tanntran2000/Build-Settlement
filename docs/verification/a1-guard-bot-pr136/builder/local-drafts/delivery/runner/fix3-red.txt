@@ -1,0 +1,56 @@
+HEAD: bcf31a761389676cb7a190518e4db710a7f6ab91
+Tree: ddef20d025d1200c2a787c1a771bd6eaaf91cb28
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: fix3-red
+UTC start: 2026-12-15T22:03:01.504Z
+
+UTC start: 2026-12-15T22:03:01.508Z
+Command: npx vitest run packages/simulation/src/__tests__/guard-bot-fixes.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts (17 tests | 1 failed) 4701ms
+   × R2b a dispatcher command mutation cannot erase a genuinely forced attempt 270ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  05:03:05
+   Duration  6.97s (transform 1.41s, setup 0ms, import 1.82s, tests 4.70s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > R2b a dispatcher command mutation cannot erase a genuinely forced attempt
+AssertionError: expected null to deeply equal { property: 'P6', step: 15, …(1) }
+
+- Expected:
+{
+  "message": "Forced END_WEEK did not advance after 3 attempts.",
+  "property": "P6",
+  "step": 15,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:371:23
+    369|     message: 'Forced END_WEEK did not advance after 3 attempts.' } as …
+    370|   // RED: matching the mutated revision 11 excludes all three correct-…
+    371|   expect(out.failure).toEqual(failure);
+       |                       ^
+    372|   expect(out.weeksPlayed).toBe(0);
+    373|   expect(out.coverage.END_WEEK).toEqual({ tried: 3, accepted: 0 });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-15T22:03:12.478Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix3-red
+UTC end: 2026-12-15T22:03:12.485Z

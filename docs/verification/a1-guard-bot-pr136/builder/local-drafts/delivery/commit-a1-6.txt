@@ -1,0 +1,11 @@
+test(simulation): guard bot keeps both P4 tapes, separate headcounts, reload checkpoints
+
+Implement Correction 7, docs/a1-guard-bot at b78caaf.
+Owner Tân, 2026-12-15, verbatim:
+"Sửa cả 4, Astra lần 3 (Recommended)".
+
+Apply Claude's clarified P4-only regeneration rule while retaining both
+historical traces and preserving exact version-1 command playback.
+Match genuine forced actions, check cohort and roster budgets separately,
+retain every used reload checkpoint and reject unreached checkpoints.
+Keep the frozen self-test and all eleven prior fixes tests unchanged.

@@ -1,0 +1,322 @@
+HEAD: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Tree: bf8c0b47798228eb9ed49ed9ca0f6a7acf77ac8b
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: red-self
+UTC start: 2026-12-15T01:26:16.299Z
+
+UTC start: 2026-12-15T01:26:16.302Z
+Command: npx vitest run packages/simulation/src/__tests__/guard-bot-self.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts (17 tests | 17 failed) 38ms
+   × S01 detects an invalid successful next session as P1 at step 1 16ms
+   × S02 reports an escaping frozen-input write as P2 at step 1 2ms
+   × S03 detects an empty refusal code as P3 at step 1 2ms
+   × S03 detects an empty refusal message as P3 at step 1 1ms
+   × S04 reports an executor Error as P6 at step 1 1ms
+   × S04 reports an observation Error as P6 at step 1 1ms
+   × S05 catches a process-local counter changing step 3 as P4 1ms
+   × S06 catches alias-dependent continuation after reload at step 2 as P5 1ms
+   × S07 draws at least one non-NEXT_WEEK command in 256 Report draws 1ms
+   × S07 checks each executed step through four weeks including Report refusals 2ms
+   × S08 probes CITY_FALLEN once and stops without changing the fallen state 1ms
+   × S09 preserves an open crisis card across a real Planning reload 1ms
+   × S10 replays recorded commands without consulting the current generator 1ms
+   × S11 refuses odd JSON commands without throwing or changing state 1ms
+   × S12 reports a refusal that changed its unfrozen input as P2 1ms
+   × S12 control treats the real executor stale-revision refusal as an ordinary refusal 1ms
+   × real executor seed 1 normal survives four weeks and replays exactly 1ms
+
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Start at  08:26:19
+   Duration  3.15s (transform 1.91s, setup 0ms, import 2.38s, tests 38ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S01 detects an invalid successful next session as P1 at step 1
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:112:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S02 reports an escaping frozen-input write as P2 at step 1
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:129:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S03 detects an empty refusal code as P3 at step 1
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S03 detects an empty refusal message as P3 at step 1
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:150:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S04 reports an executor Error as P6 at step 1
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:167:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S04 reports an observation Error as P6 at step 1
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:183:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S05 catches a process-local counter changing step 3 as P4
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:201:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S06 catches alias-dependent continuation after reload at step 2 as P5
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:222:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S07 draws at least one non-NEXT_WEEK command in 256 Report draws
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:257:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S07 checks each executed step through four weeks including Report refusals
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:272:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S08 probes CITY_FALLEN once and stops without changing the fallen state
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:308:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S09 preserves an open crisis card across a real Planning reload
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:342:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S10 replays recorded commands without consulting the current generator
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:377:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S11 refuses odd JSON commands without throwing or changing state
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:404:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S12 reports a refusal that changed its unfrozen input as P2
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:431:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > S12 control treats the real executor stale-revision refusal as an ordinary refusal
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:451:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > real executor seed 1 normal survives four weeks and replays exactly
+AssertionError: runGuard export is required: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bot packages/simulation/src/__tests__/guard-bot-self.test.ts:52:63
+     50| function bot() {
+     51|   const run = runModules['./guard-bot/run.ts'];
+     52|   expect(typeof run?.runGuard, 'runGuard export is required').toBe('fu…
+       |                                                               ^
+     53|   expect(run, 'guard-bot/run.ts module is required').toBeDefined();
+     54|   for (const key of ['startSession', 'compareRuns', 'compareReload', '…
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:464:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-15T01:26:22.917Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-self
+UTC end: 2026-12-15T01:26:22.919Z

@@ -1,0 +1,11 @@
+Thread mcp:c4ace1a8-afb7-47ba-ad7c-216e4e1150bd
+VERDICT: FAIL
+
+At head `f9f086a`, **F1 still blocks merge**. The fixed suite can detect a P4 failure when two same-seed runs generate different commands. The recorder saves only the second command sequence. Playback executes that sequence twice, so the replay can pass while the generator fault persists.
+
+Three P2 findings also remain. Playback can mistake three correctly refused stale commands for a forced-progress failure. The headcount check can miss a cohort double count offset by a roster loss. A failure that occurs only after reload can lose its checkpoint when recorded under a property other than P5.
+
+I verified the corrected Deep Shaft figures and C5 quote, the fall and malformed-refusal fixes, the eight-path scope, and the frozen self-test hash. All 11 new tests target genuine round-1 failures. I reviewed the Builder’s execution logs without rerunning tests or builds.
+
+[Independent round-2 review](C:/Users/Admin/.t3/local-drafts/a1-guard-bot/astra-review/astra-round2.md)  
+**SHA-256** `787add7e2891f97af5f1ee4d1cb5f9bb80ccbd4cf6c2e3e67721df2028709a70`

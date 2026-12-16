@@ -1,0 +1,280 @@
+HEAD: 9482eab2ef11143f7b21b4cc06a7dc10af5fe341
+Tree: d3ce0b9060eb71b48f13cbdc30edbd4c1607436b
+Base: 2878e4d486afef1f4e3367dc7b40839ae58ce6e6
+Branch: feat/a1-guard-bot
+Phase: fix1-red
+UTC start: 2026-12-15T12:36:56.052Z
+
+UTC start: 2026-12-15T12:36:56.054Z
+Command: npx vitest run packages/simulation/src/__tests__/guard-bot-fixes.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts (11 tests | 11 failed) 1173ms
+   × F1 a portable P4 replay still detects the process-local executor fault 221ms
+   × F1 a portable P5 replay retains the checkpoint and reproduces the reload-only fault 160ms
+   × F2 an always-refused END_WEEK is bounded on run and playback 218ms
+   × F2 an always-refused NEXT_WEEK is bounded on run and playback 244ms
+   × F4 CITY_FALLEN in a live city is a recorded failure and cannot silently end the run 8ms
+   × F4 a fallen-city success is recorded instead of thrown 115ms
+   × F4 a fallen-city wrong refusal is recorded instead of thrown 103ms
+   × F5 a refusal with missing error retains P3 without emitting malformed diagnostics 5ms
+   × F5 a refusal with missing code retains P3 without emitting malformed diagnostics 9ms
+   × F5 a refusal with missing message retains P3 without emitting malformed diagnostics 5ms
+   × F6 a normal market purchase passes and a person credited to both cohorts and NPCs fails 82ms
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  19:36:58
+   Duration  3.39s (transform 1.39s, setup 0ms, import 1.78s, tests 1.17s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F1 a portable P4 replay still detects the process-local executor fault
+AssertionError: expected null to deeply equal { property: 'P4', step: 3, …(1) }
+
+- Expected:
+{
+  "message": "Runs differ at step 3.",
+  "property": "P4",
+  "step": 3,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:72:51
+     70|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+     71|   // RED: old runReplay executes only once and returns failure: null.
+     72|   expect(returned(() => runReplay(file)).failure).toEqual(failure);
+       |                                                   ^
+     73|   expect(file.commands).toEqual(LEVIES);
+     74|   expect(JSON.stringify(file)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F1 a portable P5 replay retains the checkpoint and reproduces the reload-only fault
+AssertionError: expected null to deeply equal { property: 'P5', step: 3, …(1) }
+
+- Expected:
+{
+  "message": "Reload changed continuation at step 3.",
+  "property": "P5",
+  "step": 3,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:89:51
+     87|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+     88|   // RED: old portable files lose reloadAt and playback never compares…
+     89|   expect(returned(() => runReplay(file)).failure).toEqual(failure);
+       |                                                   ^
+     90|   expect(file.reloadAt).toBe(2);
+     91|   expect(JSON.stringify(file)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F2 an always-refused END_WEEK is bounded on run and playback
+AssertionError: expected null to deeply equal { property: 'P6', step: 15, …(1) }
+
+- Expected:
+{
+  "message": "Forced END_WEEK did not advance after 3 attempts.",
+  "property": "P6",
+  "step": 15,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:109:23
+    107|   const out = returned(() => runGuard(RUN, { commands: tape, execute }…
+    108|   // RED: the old finite-tape run returns failure: null after all four…
+    109|   expect(out.failure).toEqual(failure);
+       |                       ^
+    110|   expect(out.commands).toEqual(tape.slice(0, failure.step));
+    111|   expect(out.coverage[type].accepted).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F2 an always-refused NEXT_WEEK is bounded on run and playback
+AssertionError: expected null to deeply equal { property: 'P6', step: 16, …(1) }
+
+- Expected:
+{
+  "message": "Forced NEXT_WEEK did not advance after 3 attempts.",
+  "property": "P6",
+  "step": 16,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:109:23
+    107|   const out = returned(() => runGuard(RUN, { commands: tape, execute }…
+    108|   // RED: the old finite-tape run returns failure: null after all four…
+    109|   expect(out.failure).toEqual(failure);
+       |                       ^
+    110|   expect(out.commands).toEqual(tape.slice(0, failure.step));
+    111|   expect(out.coverage[type].accepted).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F4 CITY_FALLEN in a live city is a recorded failure and cannot silently end the run
+AssertionError: expected null to deeply equal { property: 'P6', step: 1, …(1) }
+
+- Expected:
+{
+  "message": "CITY_FALLEN refusal from a live city.",
+  "property": "P6",
+  "step": 1,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:137:23
+    135|   const failure = { property: 'P6', step: 1, message: 'CITY_FALLEN ref…
+    136|   // RED: old runGuard accepts the false fall as normal termination.
+    137|   expect(out.failure).toEqual(failure);
+       |                       ^
+    138|   expect(out.fallen).toBe(false);
+    139|   expect(out.commands).toEqual([LEVIES[0]]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F4 a fallen-city success is recorded instead of thrown
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F4 a fallen-city wrong refusal is recorded instead of thrown
+AssertionError: The guard must return a failure record instead of throwing.: expected Error: A fallen city did not refuse its p… to be undefined
+
+- Expected:
+undefined
+
++ Received:
+Error {
+  "message": "A fallen city did not refuse its probe.",
+}
+
+ ❯ returned packages/simulation/src/__tests__/guard-bot-fixes.test.ts:24:81
+     22|   let result: GuardResult | undefined, thrown: unknown;
+     23|   try { result = work(); } catch (error) { thrown = error; }
+     24|   expect(thrown, 'The guard must return a failure record instead of th…
+       |                                                                                 ^
+     25|   expect(result, 'The guard must return its recorded command tape.').t…
+     26|   return result!;
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:157:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F5 a refusal with missing error retains P3 without emitting malformed diagnostics
+AssertionError: The guard must return a failure record instead of throwing.: expected TypeError: Cannot read properties of unde… to be undefined
+
+- Expected:
+undefined
+
++ Received:
+TypeError {
+  "message": "Cannot read properties of undefined (reading 'code')",
+}
+
+ ❯ returned packages/simulation/src/__tests__/guard-bot-fixes.test.ts:24:81
+     22|   let result: GuardResult | undefined, thrown: unknown;
+     23|   try { result = work(); } catch (error) { thrown = error; }
+     24|   expect(thrown, 'The guard must return a failure record instead of th…
+       |                                                                                 ^
+     25|   expect(result, 'The guard must return its recorded command tape.').t…
+     26|   return result!;
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:174:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F5 a refusal with missing code retains P3 without emitting malformed diagnostics
+AssertionError: expected [ [ 'SET_LEVY', undefined, …(3) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "SET_LEVY",
++     undefined,
++     "Missing code.",
++     1,
++     undefined,
++   ],
++ ]
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:179:19
+    177|     message: 'Refusal must contain a non-empty code and message.' } as…
+    178|   expect(out.failure).toEqual(failure);
+    179|   expect(notices).toEqual([]);
+       |                   ^
+    180|   expect(out.commands).toEqual([LEVIES[0]]);
+    181|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F5 a refusal with missing message retains P3 without emitting malformed diagnostics
+AssertionError: expected [ [ 'SET_LEVY', 'MALFORMED', …(3) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "SET_LEVY",
++     "MALFORMED",
++     undefined,
++     1,
++     undefined,
++   ],
++ ]
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:179:19
+    177|     message: 'Refusal must contain a non-empty code and message.' } as…
+    178|   expect(out.failure).toEqual(failure);
+    179|   expect(notices).toEqual([]);
+       |                   ^
+    180|   expect(out.commands).toEqual([LEVIES[0]]);
+    181|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-fixes.test.ts > F6 a normal market purchase passes and a person credited to both cohorts and NPCs fails
+AssertionError: expected null to deeply equal { property: 'P1', step: 2, …(1) }
+
+- Expected:
+{
+  "message": "Headcount changed by 2; BUY_NPC allows 1.",
+  "property": "P1",
+  "step": 2,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/guard-bot-fixes.test.ts:218:23
+    216|     message: 'Headcount changed by 2; BUY_NPC allows 1.' } as const;
+    217|   // RED: live-session validation alone accepts the duplicated person.
+    218|   expect(out.failure).toEqual(failure);
+       |                       ^
+    219|   expect(out.commands).toEqual(tape);
+    220|   vi.spyOn(execution, 'executeCharacterLifeCommand').mockImplementatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-15T12:37:02.462Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix1-red
+UTC end: 2026-12-15T12:37:02.463Z
