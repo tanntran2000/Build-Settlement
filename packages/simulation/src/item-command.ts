@@ -29,6 +29,7 @@ export function executeItemCommand(session:CharacterLifeSessionState,raw:unknown
   if((type==='EQUIP_ITEM'||type==='UNEQUIP_ITEM')&&session.player.actions.pending&&session.player.actions.pending.npcId===raw.characterId&&session.npcs.some(npc=>npc.character.id===raw.characterId))
     return fail('REFUSAL_OPEN','Answer the pending refusal first.');
   const next=structuredClone(session),s=next.city.society!.items;
+  next.npcs = next.npcs.map(npc => structuredClone(npc));
   const purse=next.player.purse;
   const stock=next.city.world.settlements[next.city.world.activeSettlementId!].inventory;
   const locate=(id:unknown)=>[s.inventory,s.consumables].map(list=>({list,index:list.findIndex(i=>i.id===id)})).find(p=>p.index>=0);

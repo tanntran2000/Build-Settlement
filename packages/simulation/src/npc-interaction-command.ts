@@ -129,6 +129,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
   const pending = state.player.actions.pending!;
   try {
     const next = structuredClone(state);
+    next.npcs = next.npcs.map(npc => structuredClone(npc));
     if (raw.choice === 'accept') acceptPendingRefusal(next);
     else {
       const npc = next.npcs.find(row => row.character.id === pending.npcId)!, relationship = npc.character.relationshipToPlayer;
@@ -176,7 +177,9 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
   const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
   try {
-    const next = structuredClone(state), npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
+    const next = structuredClone(state);
+    next.npcs = next.npcs.map(npc => structuredClone(npc));
+    const npc = next.npcs[index], relationship = npc.character.relationshipToPlayer;
     const rules = NPC_INTERACTION, kind = rules.traits.tenderness.kindMultiplier;
     const darkTier = lordTraitTier(next, 'dark'), kindPercent = 100 + NPC_BONDS.lordTraits.dark.kindPerTierPercent * darkTier;
     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);

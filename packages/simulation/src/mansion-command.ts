@@ -38,6 +38,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
   if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
   try {
     const next = structuredClone(state);
+    next.npcs = next.npcs.map(npc => structuredClone(npc));
     const { city } = next, mansion = city.society!.mansion;
     if (type === 'SET_TRAINING') {
       const { npcId, skill } = raw;

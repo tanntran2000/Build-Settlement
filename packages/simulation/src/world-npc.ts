@@ -29,6 +29,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
     if (session.city.phase === "report") return fail("FORBIDDEN", "Read the report, then choose Plan next week.");
     if (!isNpcWorldSessionState(session)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
     const next = structuredClone(session) as NpcWorldSessionState;
+    next.npcs = next.npcs.map(npc => structuredClone(npc));
     const npc = next.npcs.find(n => n.character.id === c.npcId);
     if (!npc) return fail("UNKNOWN_NPC", "Select a known NPC.");
     if (npc.character.id === pendingNpcId) return fail("REFUSAL_OPEN", "Answer the pending refusal first.");

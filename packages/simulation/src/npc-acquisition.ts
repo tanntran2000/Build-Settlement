@@ -120,6 +120,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
   if (session.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
   try {
     const next = structuredClone(session), { city } = next, society = city.society!;
+    next.npcs = next.npcs.map(npc => structuredClone(npc));
     const { week, worldMetadata: { worldSeed: seed } } = city.world;
     const gold = city.world.settlements[city.world.activeSettlementId!].inventory;
     if (type === 'SELL_NPC' || type === 'RELEASE_NPC') {

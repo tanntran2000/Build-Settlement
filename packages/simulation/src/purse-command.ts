@@ -24,6 +24,7 @@ export function executePurseCommand(
     return fail('STALE_COMMAND', 'The purse changed. Try again.');
 
   const next = structuredClone(session);
+  next.npcs = next.npcs.map(npc => structuredClone(npc));
   const purse = next.player.purse;
   let robberyResolution: Readonly<HomeRobberyResolution> | undefined;
   if (type === 'ANSWER_ROBBERY') {

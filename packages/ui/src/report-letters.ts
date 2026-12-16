@@ -241,7 +241,7 @@ export function householdReportRows(report: Readonly<Pick<TileTrialReport, 'hous
 
 export function npcLifeReportRows(
   report: Readonly<TileTrialReport>,
-  npcs: readonly { character: { id: string; name: string } }[],
+  npcs: readonly WeekReportNpcContext[],
 ) {
   const life = report.npcLife;
   if (!life) return [];
@@ -274,14 +274,14 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
   ];
 }
 
-interface InteractionNpcContext {
+export interface WeekReportNpcContext {
   character: { id: string; name: string };
   household?: { status: NpcStatus };
-  secret?: NpcSecret | null;
-  intent?: NpcIntent | null;
+  secret?: Pick<NpcSecret, 'id'> | null;
+  intent?: Pick<NpcIntent, 'id' | 'week' | 'hobby' | 'factors'> | null;
 }
 
-export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly InteractionNpcContext[]) {
+export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly WeekReportNpcContext[]) {
   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
   const contexts = new Map(npcs.map(npc => [npc.character.id, npc]));
   const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();

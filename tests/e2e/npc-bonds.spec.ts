@@ -87,12 +87,34 @@ async function measure(root: Locator) {
     }
     const controls = [...element.querySelectorAll('button')].filter(n => n.getClientRects().length > 0).map(n => { const rect = n.getBoundingClientRect(), css = getComputedStyle(n); return { label: n.textContent, width: rect.width, height: rect.height, borderWidth: parseFloat(css.borderTopWidth), boundary: contrast(css.borderTopColor, bg(n.parentElement)) }; });
     const focused = document.activeElement!, css = getComputedStyle(focused), rect = focused.getBoundingClientRect();
-    return { texts, controls, overflow: document.documentElement.scrollWidth > innerWidth, focus: { hidden: !!focused.closest('[hidden],[aria-hidden="true"]'), outline: parseFloat(css.outlineWidth), contrast: contrast(css.outlineColor, bg(focused.parentElement)), insideViewport: rect.left >= 0 && rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight }, width: element.clientWidth, scroll: element.scrollWidth };
+    const outlineWidth = parseFloat(css.outlineWidth), outlineOffset = parseFloat(css.outlineOffset), grow = outlineWidth + outlineOffset;
+    const button = { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
+    const grown = { left: rect.left - grow, right: rect.right + grow, top: rect.top - grow, bottom: rect.bottom + grow };
+    const viewport = { left: 0, right: innerWidth, top: 0, bottom: innerHeight };
+    const ancestors = [];
+    for (let ancestor = focused.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      const style = getComputedStyle(ancestor), overflowX = style.overflowX, overflowY = style.overflowY;
+      const clipsX = /^(auto|scroll|overlay|hidden|clip)$/.test(overflowX), clipsY = /^(auto|scroll|overlay|hidden|clip)$/.test(overflowY);
+      if (!clipsX && !clipsY) continue;
+      const bounds = ancestor.getBoundingClientRect(), left = bounds.left + ancestor.clientLeft, top = bounds.top + ancestor.clientTop;
+      const client = { left, right: left + ancestor.clientWidth, top, bottom: top + ancestor.clientHeight };
+      ancestors.push({ tag: ancestor.tagName, id: ancestor.id, role: ancestor.getAttribute('role'), overflowX, overflowY,
+        scrolling: /^(auto|scroll|overlay)$/.test(overflowX) || /^(auto|scroll|overlay)$/.test(overflowY), clipsX, clipsY,
+        client, clientLeft: ancestor.clientLeft, clientTop: ancestor.clientTop, clientWidth: ancestor.clientWidth, clientHeight: ancestor.clientHeight,
+        scrollWidth: ancestor.scrollWidth, scrollHeight: ancestor.scrollHeight, scrollLeft: ancestor.scrollLeft, scrollTop: ancestor.scrollTop,
+        insideX: !clipsX || (grown.left >= client.left && grown.right <= client.right), insideY: !clipsY || (grown.top >= client.top && grown.bottom <= client.bottom) });
+    }
+    return { texts, controls, overflow: document.documentElement.scrollWidth > innerWidth,
+      focus: { label: focused.textContent, hidden: !!focused.closest('[hidden],[aria-hidden="true"]'), outline: outlineWidth, outlineOffset, grow, button, grown, viewport, ancestors,
+        contrast: contrast(css.outlineColor, bg(focused.parentElement)), insideViewport: grown.left >= viewport.left && grown.right <= viewport.right && grown.top >= viewport.top && grown.bottom <= viewport.bottom,
+        insideAncestors: ancestors.every(ancestor => ancestor.insideX && ancestor.insideY) }, width: element.clientWidth, scroll: element.scrollWidth };
   });
 }
-async function audit(page: Page, root: Locator) {
-  const m = await measure(root); expect(m.overflow).toBe(false); expect(m.scroll).toBeLessThanOrEqual(m.width);
+async function audit(page: Page, root: Locator, recorded?: Awaited<ReturnType<typeof measure>>[]) {
+  const m = await measure(root); recorded?.push(m); expect(m.overflow).toBe(false); expect(m.scroll).toBeLessThanOrEqual(m.width);
   expect(m.focus.hidden).toBe(false); expect(m.focus.insideViewport).toBe(true); expect(m.focus.outline).toBeGreaterThanOrEqual(3); expect(m.focus.contrast).toBeGreaterThanOrEqual(3);
+  expect(Number.isFinite(m.focus.outline)).toBe(true); expect(Number.isFinite(m.focus.outlineOffset)).toBe(true); expect(m.focus.insideAncestors).toBe(true);
+  for (const ancestor of m.focus.ancestors) { expect(ancestor.insideX, ancestor.tag + '#' + ancestor.id + ' x').toBe(true); expect(ancestor.insideY, ancestor.tag + '#' + ancestor.id + ' y').toBe(true); }
   for (const t of m.texts) expect(t.ratio, t.label).toBeGreaterThanOrEqual(4.5);
   for (const c of m.controls) { expect(c.width, c.label ?? '').toBeGreaterThanOrEqual(44); expect(c.height, c.label ?? '').toBeGreaterThanOrEqual(44); expect(c.borderWidth).toBeGreaterThan(0); expect(c.boundary).toBeGreaterThanOrEqual(3); } return m;
 }
@@ -225,13 +247,19 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px', 
     const planned = act(ended.next, 'NEXT_WEEK').next; await keyActivate(page, page.getByRole('button', { name: 'Plan next week', exact: true })); expect(await exportLife(page)).toStrictEqual(planned);
   });
   test('keeps every secret choice visible with measured keyboard contrast at ' + width + 'px', async ({ page }, info) => { // E09
+    const timingStart = performance.now();
     const input = sheetFixture(); npc(input).secret = { id: 'spy', sinceWeek: 1, revealed: true, answer: null }; const s = await open(page, imported(input)), card = secretCard(page); expect(await card.count()).toBe(1);
     await expect(card.getByRole('button')).toHaveText(['Accept', 'Punish', 'Use']); for (const effect of effects.spy) await expect(card.getByText(effect, { exact: true })).toBeVisible();
-    const metrics = []; for (const name of ['Accept', 'Punish', 'Use']) { await tabTo(page, card.getByRole('button', { name, exact: true })); metrics.push(await audit(page, sheet(page))); }
-    const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });
+    const metrics: Awaited<ReturnType<typeof measure>>[] = [];
+    try {
+      for (const name of ['Accept', 'Punish', 'Use']) { await tabTo(page, card.getByRole('button', { name, exact: true })); await audit(page, sheet(page), metrics); }
+    } finally {
+      const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });
+    }
     if (width === 1280) { for (const [name, target] of [['sheet', sheet(page)], ['secret', card]] as const) { const path = info.outputPath('npc-bonds-' + name + '-1280.png'); await target.screenshot({ path, animations: 'disabled' }); await info.attach(name, { path, contentType: 'image/png' }); } }
     expect(await exportLife(page)).toStrictEqual(s);
-  });
+    await writeFile(info.outputPath('npc-bonds-e09-timing-' + width + '.json'), JSON.stringify({ width, milliseconds: performance.now() - timingStart, timeout: info.timeout }, null, 2) + '\n');
+  }, 30_000);
   test('keeps focus where the player moved it while the NPC sheet loads at ' + width + 'px', async ({ page }) => { // E11 control
     const s = await boot(page, fixture()); let release!: () => void, requested!: () => void; const held = new Promise<void>(resolve => { release = resolve; }), request = new Promise<void>(resolve => { requested = resolve; });
     await page.route('**/assets/NpcSheet-*.js', async route => { requested(); await held; await route.continue(); });

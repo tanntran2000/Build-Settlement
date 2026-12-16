@@ -11,6 +11,7 @@
   import LazyPanel from './LazyPanel.svelte';
   import { SoloWeekReport, type PanelLoader } from './lazy-panel.js';
   import { homeRobberyReportText } from './report-labels.js';
+  import type { WeekReportNpcContext } from './report-letters.js';
   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
@@ -45,7 +46,7 @@
   let importRead = 0;
   let checkpointAction = 0;
   let report: Readonly<TileTrialReport> | null = null;
-  let reportNpcs: (WorldNpc | { character: { id: string; name: string } })[] = [];
+  let reportNpcs: WeekReportNpcContext[] = [];
   let reportOpened = false;
   let reportLoad: ReturnType<typeof SoloWeekReport.load> | undefined;
   const reportPanel: PanelLoader = {
