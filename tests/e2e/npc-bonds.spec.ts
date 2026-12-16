@@ -259,7 +259,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px', 
     if (width === 1280) { for (const [name, target] of [['sheet', sheet(page)], ['secret', card]] as const) { const path = info.outputPath('npc-bonds-' + name + '-1280.png'); await target.screenshot({ path, animations: 'disabled' }); await info.attach(name, { path, contentType: 'image/png' }); } }
     expect(await exportLife(page)).toStrictEqual(s);
     await writeFile(info.outputPath('npc-bonds-e09-timing-' + width + '.json'), JSON.stringify({ width, milliseconds: performance.now() - timingStart, timeout: info.timeout }, null, 2) + '\n');
-  }, 30_000);
+  });
   test('keeps focus where the player moved it while the NPC sheet loads at ' + width + 'px', async ({ page }) => { // E11 control
     const s = await boot(page, fixture()); let release!: () => void, requested!: () => void; const held = new Promise<void>(resolve => { release = resolve; }), request = new Promise<void>(resolve => { requested = resolve; });
     await page.route('**/assets/NpcSheet-*.js', async route => { requested(); await held; await route.continue(); });
