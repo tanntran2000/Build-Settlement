@@ -71,6 +71,10 @@ function pending(choice: 'accept' | 'force'): Fixture {
   session = accepted(session, 'NPC_ACTION', { npcId: npc.character.id, action: 'intimacy', part: 'hand' }).next;
   expect(session.player.actions.entries).toStrictEqual([{ seq: 0, action: 'intimacy', npcId: npc.character.id, outcome: 'refused' }]);
   expect(session.player.actions.pending).toStrictEqual({ seq: 0, npcId: npc.character.id, action: 'intimacy', part: 'hand' });
+  if (choice === 'accept') {
+    session.npcs[0].character.relationshipToPlayer.trust = 40;
+    session.npcs[1].character.relationshipToPlayer = session.npcs[0].character.relationshipToPlayer;
+  }
   return fixture(session, 'ANSWER_REFUSAL', { choice });
 }
 
@@ -123,6 +127,7 @@ const protectedFamilies: Family[] = [
 // All setup/acceptance/input assertions precede the deliberately RED isolation assertions.
 function runFrozen(prepared: Fixture, sharedLife = false) {
   const session = prepared.session;
+  const acceptsRefusal = prepared.type === 'ANSWER_REFUSAL' && prepared.fields.choice === 'accept';
   if (sharedLife) session.npcs[1].life = session.npcs[0].life;
   else session.npcs[1].life.hobbies = session.npcs[0].life.hobbies;
   valid(session);
@@ -131,6 +136,11 @@ function runFrozen(prepared: Fixture, sharedLife = false) {
   expect(input.npcs[1].life.hobbies).toBe(original);
   expect(Object.isFrozen(input)).toBe(true);
   expect(Object.isFrozen(original)).toBe(true);
+  if (acceptsRefusal) {
+    expect(input.npcs[1].character.relationshipToPlayer, 'SETUP: shared refusal relationship').toBe(input.npcs[0].character.relationshipToPlayer);
+    expect(input.npcs.map(n => n.character.relationshipToPlayer.trust), 'SETUP: trust below cap').toStrictEqual([40, 40]);
+    expect(Object.isFrozen(input.npcs[0].character.relationshipToPlayer)).toBe(true);
+  }
   const ids = input.npcs.slice(0, 2).map(n => n.character.id);
   const raw = { type: prepared.type, expectedRevision: input.city.revision, ...prepared.fields };
   const result = prepared.direct === 'city' ? executeWorldNpcCityCommand(deepFreeze(world(input)), raw)
@@ -145,6 +155,7 @@ function runFrozen(prepared: Fixture, sharedLife = false) {
   expect(hasAcquisitionRosterProof(result.next.city, result.next.npcs), 'SETUP: result roster proof').toBe(true);
   const [first, second] = ids.map(id => result.next.npcs.find(n => n.character.id === id)!);
   expect(first !== undefined && second !== undefined, 'SETUP: both alias subjects survive').toBe(true);
+  if (acceptsRefusal) expect([first.character.relationshipToPlayer.trust, second.character.relationshipToPlayer.trust], 'only refusal target gains trust').toStrictEqual([42, 40]);
   return { first, second, input, before, original };
 }
 
