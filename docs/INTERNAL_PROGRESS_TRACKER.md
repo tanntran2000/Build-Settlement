@@ -1674,3 +1674,31 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - Claude's first targeted rerun at `9482eab` deleted the original trace. That trace cannot be recovered; the lesson is applied (copy first, or use `--output`).
   - Three of Claude's brief errors were corrected by Claude and recorded: the C7 R1 wording, the DEPS-04 `gh` null check, and the DEPS-04 CRLF check.
   - Repo is private on the free plan, so branch protection is not enforced. CI and up-to-date status were checked by hand.
+
+## ROADMAP-03 (order after A1, revised dates; tracker G6 #128–#137 on main) — PR #139 G6 (2026-12-16 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `1cdf323`.
+
+- **What changed.** `docs/MASTER_ROADMAP.md` on `main` now records:
+  - the owner's order after A1: ROADMAP-03, then MAINT-01, then P7-E, with NPC-VOICE back in the unordered queue;
+  - Done rows 15–17;
+  - revised target dates (estimates).
+
+  The tracker on `main` now holds the nine G6 entries #128–#137.
+- **Merge.** PR #139 (`docs/roadmap-03`, two commits, docs only) was merged under G5 at 2026-12-16T13:38:45Z (GitHub account `tanntran2000`).
+  - Merge commit: `1cdf323b44b96e466fe0a67c073a6b791a46f0b1`, with parents `d154400` and `049f96e`.
+  - Accepted head: `049f96e55c7ebd44022f12bbc84a897c5e97255a`. Base: `d154400` (A1 #136 merged).
+- **Trees.** The merge tree `04e68e3ad1d91b64b61806fbf0f93da8b506e590` is identical to the accepted head tree `04e68e3ad1d91b64b61806fbf0f93da8b506e590`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49809890000](https://github.com/tanntran2000/Build-Settlement/actions/runs/49809890000), job 153463835844 (push, at the merge SHA). SUCCESS at 2026-12-16T14:19:18Z:
+  - npm audit: pass;
+  - unit test files: 201/201;
+  - smoke: 554/554 (35.8 min).
+- **Pre-merge.** Claude wrote the change.
+  - **Astra 6.2 high** (thread `mcp:b4110573`):
+    - round 1 at `a597dbb`: FAIL, with one P2 (row 16 put the lord road trait on the wrong screen) and one P3 (the A1 entry mixed failed runs with failed test cases);
+    - both fixed in `049f96e`; the handoff source was fixed first, at `3d0005a`;
+    - round 2: PASS.
+  - **Claude Tester at `049f96e`:** gates 1–7 exit 0 (4,131 unit). The local smoke is N/A under §6, because the PR is docs only. PR CI run 49801535884 succeeded at the same head, with smoke 554/554.
+- **Evidence.** [`docs/verification/roadmap-03-pr139/`](https://github.com/tanntran2000/Build-Settlement/tree/42e8bfc41ea0457dca7ce9c26508ecd0a468e8b6/docs/verification/roadmap-03-pr139) on `docs/roadmap-03-evidence` (`42e8bfc`).
+- **Owner instructions** (verbatim): "road-map -> gói dọn -> P7-E còn voice từ từ tính".
+- **Disclosed.** The #139 entry itself lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand.
