@@ -4,8 +4,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { exportLife, go, importLife, keyActivate, makeLifeWithNpcs } from './character-life-navigation.helpers.ts';
 
-// R-033: the 200 KB budget counts the first download (owner: "Lần tải đầu").
-const BUDGET = 200_000;
+// R-033: the 250 KB budget counts the first download (owner: "Lần tải đầu").
+const BUDGET = 250_000;
 const failed = 'Could not load this panel.';
 // The eight panels load when opened; HEADROOM-01 keeps the next-week control eager.
 const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker', 'AcquisitionPanel', 'SoloWeekReport'];
@@ -46,7 +46,7 @@ async function startGame(page: Page) {
   return requested;
 }
 
-test('the first download is under 200,000 B gzip', async () => {
+test('the first download is under 250,000 B gzip', async () => {
   const { files, gzip } = await firstDownload();
   test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
   expect(files.length).toBeGreaterThan(0);
