@@ -261,3 +261,9 @@ Owner (Tân), 2026-12-17: decision 21 (spec §2, verbatim there) and "Duyệt v0
 - **Decision 5:** `emptyNtr()` and the v17 upgrade set `lastView: null`.
 - **E2.2 tests:** clear 50 % at the draw edge; public always clear; spot cover picks Shadow or Blur; clear view equal thirds; Arousal per view; identify rules; the confrontation text "a man" for unidentified views.
 - **E4:** the scene shows the view line and an empty image frame for venue × view; `npcNtrView.peek` becomes `{ spot: string; view: string; line: string } | null`.
+
+### Correction 3 (2026-12-17): E1 Step 0 release
+
+Owner (Tân), 2026-12-17, verbatim: "Dùng withPlayer (Recommended)" and "Duyệt 86 file, sang RED (Recommended)".
+- **Decision 5 body mapping:** the Player's earlier counts come from the existing key `withPlayer.<part>` (written at `simulation/src/npc-interaction-command.ts:69`); `sex.<part>.player` is read only when `withPlayer.<part>` is absent; the two are never summed; a present `withPlayer.<part>` wins even at zero; zero entries are omitted; the original counters stay. Exact tests cover the precedence.
+- **E1 allowlist:** the 86 paths in the Builder's Step 0 `allowlist.json` (22 plan product paths, 45 existing tests, 6 new tests and baselines, 10 v18 fixtures, 3 golden and proof paths) and the before → after rows in its `BEFORE-AFTER.md`, with Corrections 1 and 2 folded into the new files. No new per-test timeout.
