@@ -300,3 +300,13 @@ Owner (Tân), 2026-12-17, verbatim: "Cho sửa, thêm vào E1 (Recommended)".
 Owner (Tân), 2026-12-17, verbatim: "Cho sửa, chạy tiếp (Recommended)".
 - The E1 allowlist gains `packages/simulation/src/__tests__/character-life-observation.test.ts`, making 88 paths. Only one change is allowed: append `'brothel'` to the exact building-id array at line 227. Step 0 missed this pin.
 - If the rerun finds any further missed pin, the Builder collects all of them, with file:line, before → after and the reason for each, into one HOLD. It does not stop once per pin.
+
+### Correction 9 (2026-12-17): Astra round 1 fixes in E1
+
+Astra round 1 on PR #141 at `3ef56c3` (T3 mcp:b47e9e2c-a51e-411f-9a88-7bb386eb2e16): FAIL, four P2 and one P3. Owner (Tân), 2026-12-17, verbatim: "Sửa cả 5, Astra lần 2 (Recommended)".
+- **F1 (P2), `packages/persistence/src/upgrade-v17.ts`:** reject a v17 (or v14–v16 chained) city that already holds a v18-only building (`brothel`) on the detached historical snapshot, before its ruleset changes. Regression: the migration refuses that checkpoint and the source bytes stay unchanged.
+- **F2 (P2), `packages/core/src/ntr/body.ts` `addBody`:** build the new partner map, acts map and `how` record as fresh objects, then assign the finished part to `body[part]` once. Regressions: two acts that share one partner map only change the act that was written, and the sum invariant still holds; a failure in the final write leaves the body unchanged.
+- **F3 (P2), `packages/core/src/ntr/invariants.ts` `isNpcNtr`:** when `letGo` is true, `choice` must be `null` and the confrontation list must be empty; `planned` stays independently valid. Regressions: both invalid combinations are rejected through the save validator.
+- **F4 (P2), `packages/core/src/data/validate.ts` spotCover check:** a reference must be an own key of `peek.views` with `clear === false`. Regression: `"toString"` gives the error at `npc-ntr.json#peek.spotCover.<spot>`.
+- **F5 (P3), `packages/core/src/ntr/__tests__/npc-ntr-state.test.ts` S002:** compare against the committed `generator-v17.json`: strip only `ntr` and `body` from each generated NPC and compare the rest directly for all 150 rows, without calling production `secretFor`.
+- **Scope:** each fix and its regression stay inside the 88 approved paths. A fix that needs any other path, or changes a fixture, golden or value pin, is a HOLD with file:line and the reason. Tests are written first and fail at `3ef56c3` before the fix. No timeout changes. Then gates 1–7, full `CI=1` smoke and the size check run again at the new head, followed by the Tester run and Astra round 2.
