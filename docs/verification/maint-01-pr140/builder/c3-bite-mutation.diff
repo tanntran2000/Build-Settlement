@@ -1,0 +1,20 @@
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index 56f4168d..78235200 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -129,7 +129,6 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
+   const pending = state.player.actions.pending!;
+   try {
+     const next = structuredClone(state);
+-    next.npcs = next.npcs.map(npc => structuredClone(npc));
+     if (raw.choice === 'accept') acceptPendingRefusal(next);
+     else {
+       const npc = next.npcs.find(row => row.character.id === pending.npcId)!, relationship = npc.character.relationshipToPlayer;
+@@ -156,6 +155,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
+       next.player.actions.entries[pending.seq].outcome = success ? 'forced' : 'forceFailed';
+       next.player.actions.pending = null;
+     }
++    next.npcs = next.npcs.map(npc => structuredClone(npc));
+     next.city.revision = trialSafe(next.city.revision + 1);
+     if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+   } catch { /* validation or overflow preserves the original session */ }

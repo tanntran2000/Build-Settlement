@@ -1,0 +1,62 @@
+{
+  "head": "ae7576a783e3ffd71c91983acf4a1b8d163d6e6e",
+  "tree": "32cb9b5330c434df29af9e98528f11f306daaa7e",
+  "gates": [
+    {
+      "gate": 1,
+      "command": "git diff --check origin/main...HEAD",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:18:13.291Z",
+      "utcEnd": "2026-12-16T22:18:13.373Z",
+      "seconds": 0.082
+    },
+    {
+      "gate": 2,
+      "command": "npm run lint",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:18:13.374Z",
+      "utcEnd": "2026-12-16T22:18:29.366Z",
+      "seconds": 15.992
+    },
+    {
+      "gate": 3,
+      "command": "npm run typecheck",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:18:29.372Z",
+      "utcEnd": "2026-12-16T22:19:15.497Z",
+      "seconds": 46.125
+    },
+    {
+      "gate": 4,
+      "command": "npm run check:architecture",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:19:15.498Z",
+      "utcEnd": "2026-12-16T22:19:25.307Z",
+      "seconds": 9.809
+    },
+    {
+      "gate": 5,
+      "command": "npm run test:architecture",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:19:25.307Z",
+      "utcEnd": "2026-12-16T22:20:07.359Z",
+      "seconds": 42.052
+    },
+    {
+      "gate": 6,
+      "command": "npm test",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:20:07.360Z",
+      "utcEnd": "2026-12-16T22:22:31.447Z",
+      "seconds": 144.087
+    },
+    {
+      "gate": 7,
+      "command": "npm run build",
+      "exitCode": 0,
+      "utcStart": "2026-12-16T22:22:31.448Z",
+      "utcEnd": "2026-12-16T22:23:02.687Z",
+      "seconds": 31.239
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+HEAD: 876495768b89f027b01c5574c5a6541f1f28cdeb
+Tree: c741d00cfb3926807fa77bf7d9a65edda2208c93
+Base: 1cdf323b44b96e466fe0a67c073a6b791a46f0b1
+Branch: feat/maint-01
+Phase: c3-bite-01
+UTC start: 2026-12-16T22:16:40.219Z
+
+UTC start: 2026-12-16T22:16:40.222Z
+Command: npm test -- packages/simulation/src/__tests__/npc-record-isolation.test.ts --reporter=default --reporter=json --outputFile=C:/Users/Admin/.t3/local-drafts/maint-01/delivery/c3-bite-01.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/npc-record-isolation.test.ts --reporter=default --reporter=json --outputFile=C:/Users/Admin/.t3/local-drafts/maint-01/delivery/c3-bite-01.json
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+MAINT01_TIMINGS [{"name":"site 1 ANSWER_REFUSAL accept > owns distinct nested objects","milliseconds":103.50739999999996},{"name":"site 1 ANSWER_REFUSAL accept > isolates a write and preserves the frozen input","milliseconds":59.055900000000065},{"name":"site 1 ANSWER_REFUSAL force > owns distinct nested objects","milliseconds":52.88670000000002},{"name":"site 1 ANSWER_REFUSAL force > isolates a write and preserves the frozen input","milliseconds":54.561699999999746},{"name":"site 2 NPC_ACTION talk > owns distinct nested objects","milliseconds":58.427900000000136},{"name":"site 2 NPC_ACTION talk > isolates a write and preserves the frozen input","milliseconds":50.7174},{"name":"site 3 direct ASSIGN_NPC > owns distinct nested objects","milliseconds":44.8107},{"name":"site 3 direct ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":45.897500000000036},{"name":"site 3 UNASSIGN_NPC > owns distinct nested objects","milliseconds":58.14980000000014},{"name":"site 3 UNASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":61.11790000000019},{"name":"site 3 MOVE_NPC_HOME room > owns distinct nested objects","milliseconds":47.73570000000018},{"name":"site 3 MOVE_NPC_HOME room > isolates a write and preserves the frozen input","milliseconds":46.91289999999981},{"name":"site 4 UPGRADE_ROOM > owns distinct nested objects","milliseconds":41.304499999999734},{"name":"site 4 UPGRADE_ROOM > isolates a write and preserves the frozen input","milliseconds":41.27399999999989},{"name":"site 4 SET_TRAINING > owns distinct nested objects","milliseconds":43.553300000000036},{"name":"site 4 SET_TRAINING > isolates a write and preserves the frozen input","milliseconds":43.680599999999686},{"name":"site 5 BUY_NPC > owns distinct nested objects","milliseconds":43.31489999999985},{"name":"site 5 BUY_NPC > isolates a write and preserves the frozen input","milliseconds":42.619500000000244},{"name":"site 5 SELL_NPC > owns distinct nested objects","milliseconds":47.92340000000013},{"name":"site 5 SELL_NPC > isolates a write and preserves the frozen input","milliseconds":48.554499999999734},{"name":"site 5 RELEASE_NPC > owns distinct nested objects","milliseconds":46.816299999999956},{"name":"site 5 RELEASE_NPC > isolates a write and preserves the frozen input","milliseconds":51.30780000000004},{"name":"site 6 DESTROY_ITEM > owns distinct nested objects","milliseconds":49.53800000000001},{"name":"site 6 DESTROY_ITEM > isolates a write and preserves the frozen input","milliseconds":44.358200000000124},{"name":"site 6 EQUIP_ITEM > owns distinct nested objects","milliseconds":46.57490000000007},{"name":"site 6 EQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":42.731700000000274},{"name":"site 6 UNEQUIP_ITEM > owns distinct nested objects","milliseconds":58.80849999999964},{"name":"site 6 UNEQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":58.533500000000004},{"name":"site 7 SET_LEVY > owns distinct nested objects","milliseconds":41.159000000000106},{"name":"site 7 SET_LEVY > isolates a write and preserves the frozen input","milliseconds":41.35199999999986},{"name":"site 8 direct world-city SET_ENABLED > owns distinct nested objects","milliseconds":40.31919999999991},{"name":"site 8 direct world-city SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":42.76080000000002},{"name":"site 9 Character Life SET_ENABLED > owns distinct nested objects","milliseconds":43.754399999999805},{"name":"site 9 Character Life SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":48.42329999999993},{"name":"site 9 Character Life ASSIGN_NPC > owns distinct nested objects","milliseconds":43.23739999999998},{"name":"site 9 Character Life ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":42.24400000000014},{"name":"site 9 Character Life NEXT_WEEK > owns distinct nested objects","milliseconds":62.441100000000006},{"name":"site 9 Character Life NEXT_WEEK > isolates a write and preserves the frozen input","milliseconds":48.539400000000114},{"name":"protected END_WEEK > owns distinct nested objects","milliseconds":42.11429999999973},{"name":"protected END_WEEK > isolates a write and preserves the frozen input","milliseconds":44.17689999999993},{"name":"protected ANSWER_NOTICE request accept > owns distinct nested objects","milliseconds":39.92540000000008},{"name":"protected ANSWER_NOTICE request accept > isolates a write and preserves the frozen input","milliseconds":41.85729999999967},{"name":"protected ANSWER_NOTICE request decline > owns distinct nested objects","milliseconds":37.822099999999864},{"name":"protected ANSWER_NOTICE request decline > isolates a write and preserves the frozen input","milliseconds":39.764900000000125},{"name":"protected ANSWER_NOTICE renewal > owns distinct nested objects","milliseconds":38.600500000000466},{"name":"protected ANSWER_NOTICE renewal > isolates a write and preserves the frozen input","milliseconds":43.745200000000295},{"name":"protected ANSWER_SECRET > owns distinct nested objects","milliseconds":39.35499999999956},{"name":"protected ANSWER_SECRET > isolates a write and preserves the frozen input","milliseconds":40.270400000000336},{"name":"option A Praise changes only the target Mind with a shared life","milliseconds":40.3125},{"name":"option A post assignment records history only for the target with a shared life","milliseconds":42.35730000000058},{"name":"refused SET_LEVY leaves the entire frozen input and its original alias untouched","milliseconds":41.538399999999456}]
+ ❯ packages/simulation/src/__tests__/npc-record-isolation.test.ts (51 tests | 2 failed) 2433ms
+     × owns distinct nested objects 105ms
+     × isolates a write and preserves the frozen input 59ms
+     ✓ owns distinct nested objects 53ms
+     ✓ isolates a write and preserves the frozen input 55ms
+     ✓ owns distinct nested objects 59ms
+     ✓ isolates a write and preserves the frozen input 51ms
+     ✓ owns distinct nested objects 45ms
+     ✓ isolates a write and preserves the frozen input 46ms
+     ✓ owns distinct nested objects 58ms
+     ✓ isolates a write and preserves the frozen input 61ms
+     ✓ owns distinct nested objects 48ms
+     ✓ isolates a write and preserves the frozen input 47ms
+     ✓ owns distinct nested objects 41ms
+     ✓ isolates a write and preserves the frozen input 41ms
+     ✓ owns distinct nested objects 44ms
+     ✓ isolates a write and preserves the frozen input 44ms
+     ✓ owns distinct nested objects 43ms
+     ✓ isolates a write and preserves the frozen input 43ms
+     ✓ owns distinct nested objects 48ms
+     ✓ isolates a write and preserves the frozen input 49ms
+     ✓ owns distinct nested objects 47ms
+     ✓ isolates a write and preserves the frozen input 51ms
+     ✓ owns distinct nested objects 50ms
+     ✓ isolates a write and preserves the frozen input 44ms
+     ✓ owns distinct nested objects 47ms
+     ✓ isolates a write and preserves the frozen input 43ms
+     ✓ owns distinct nested objects 59ms
+     ✓ isolates a write and preserves the frozen input 59ms
+     ✓ owns distinct nested objects 41ms
+     ✓ isolates a write and preserves the frozen input 41ms
+     ✓ owns distinct nested objects 40ms
+     ✓ isolates a write and preserves the frozen input 43ms
+     ✓ owns distinct nested objects 44ms
+     ✓ isolates a write and preserves the frozen input 49ms
+     ✓ owns distinct nested objects 43ms
+     ✓ isolates a write and preserves the frozen input 42ms
+     ✓ owns distinct nested objects 63ms
+     ✓ isolates a write and preserves the frozen input 49ms
+     ✓ owns distinct nested objects 42ms
+     ✓ isolates a write and preserves the frozen input 44ms
+     ✓ owns distinct nested objects 40ms
+     ✓ isolates a write and preserves the frozen input 42ms
+     ✓ owns distinct nested objects 38ms
+     ✓ isolates a write and preserves the frozen input 40ms
+     ✓ owns distinct nested objects 39ms
+     ✓ isolates a write and preserves the frozen input 44ms
+     ✓ owns distinct nested objects 39ms
+     ✓ isolates a write and preserves the frozen input 40ms
+   ✓ option A Praise changes only the target Mind with a shared life 40ms
+   ✓ option A post assignment records history only for the target with a shared life 42ms
+   ✓ refused SET_LEVY leaves the entire frozen input and its original alias untouched 42ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 49 passed (51)
+   Start at  05:16:41
+   Duration  4.40s (transform 1.26s, setup 0ms, import 1.60s, tests 2.43s, environment 0ms)
+
+JSON report written to C:/Users/Admin/.t3/local-drafts/maint-01/delivery/c3-bite-01.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-record-isolation.test.ts > site 1 ANSWER_REFUSAL accept > owns distinct nested objects
+AssertionError: only refusal target gains trust: expected [ 42, 42 ] to strictly equal [ 42, 40 ]
+
+- Expected
++ Received
+
+  [
+    42,
+-   40,
++   42,
+  ]
+
+ ❯ runFrozen packages/simulation/src/__tests__/npc-record-isolation.test.ts:158:156
+    156|   const [first, second] = ids.map(id => result.next.npcs.find(n => n.c…
+    157|   expect(first !== undefined && second !== undefined, 'SETUP: both ali…
+    158|   if (acceptsRefusal) expect([first.character.relationshipToPlayer.tru…
+       |                                                                                                                                                            ^
+    159|   return { first, second, input, before, original };
+    160| }
+ ❯ packages/simulation/src/__tests__/npc-record-isolation.test.ts:164:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-record-isolation.test.ts > site 1 ANSWER_REFUSAL accept > isolates a write and preserves the frozen input
+AssertionError: only refusal target gains trust: expected [ 42, 42 ] to strictly equal [ 42, 40 ]
+
+- Expected
++ Received
+
+  [
+    42,
+-   40,
++   42,
+  ]
+
+ ❯ runFrozen packages/simulation/src/__tests__/npc-record-isolation.test.ts:158:156
+    156|   const [first, second] = ids.map(id => result.next.npcs.find(n => n.c…
+    157|   expect(first !== undefined && second !== undefined, 'SETUP: both ali…
+    158|   if (acceptsRefusal) expect([first.character.relationshipToPlayer.tru…
+       |                                                                                                                                                            ^
+    159|   return { first, second, input, before, original };
+    160| }
+ ❯ packages/simulation/src/__tests__/npc-record-isolation.test.ts:169:56
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-16T22:16:46.400Z
+PASS: RED: command exits non-zero
+
+Phase completed: c3-bite-01
+UTC end: 2026-12-16T22:16:46.402Z
