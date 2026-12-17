@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.2 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
+**Status:** v0.3 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -41,6 +41,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 12. The men: "Vài gã quen mặt có tên (Recommended)".
 13. Player answers: "nên có 2 cách là ngăn chặn và chấp thuận".
 14. From the reference study: "Live/Core (Recommended)", "Thanh riêng cho từng gã (Recommended)", "Báo trước + 3 lựa chọn (Recommended)", "Bảng ranh giới".
+15. Letting her go: "Khi NPC trở nên quá sâu thì Player có thể buông và cho NPC hoạt động như bình thường nhưng tỉ lệ lơ đãng và trốn việc để gặp tình nhân vẫn cao khiến hiệu suất công việc giảm" (§9.3).
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -123,6 +124,7 @@ An event the Boundaries grid allows (§10) still shows its warning, but Interven
 | Curious | consent −5 for date and intimacy; affection −1 per week | Encounters cost her post that week |
 | Willing | consent −10; affection −1 per week; jealousy toward his other close NPCs halved | as Curious, encounters more often (§6) |
 | Corrupted | consent −20, and a 25 % chance to refuse intimacy outright (refusal uses the P7-C refusal flow); affection −2 per week; respect −1 per week (contempt) | an extra 25 % weekly chance to skip work even with no event |
+| Corrupted, let go (§9.3) | none | skips work 35 % of weeks; post bonus −30 % in weeks she works |
 
 All values TRIAL. The weekly affection loss stops at her bond gate (40): the route never removes itself by pushing her below the gate.
 
@@ -138,8 +140,15 @@ Each NPC has a **style score** = her Mind (0 Light … 100 Dark) + trait modifie
 - Each discovered unapproved event creates one **Confrontation** card on her sheet, answered with no action point:
   - **Plead:** that lane Live −10, then −7, −5, −3… for each later plea on the same NPC (TRIAL); never below Core.
   - **Allow from now:** adds that man (or Strangers) and that event kind to her Boundaries grid (§10).
-  - **Release her:** ends her bond: affection and attraction drop below the gate, she leaves the route; nothing else changes.
+
 - Undiscovered events never create cards. Approved events never create cards.
+
+### 9.3 Let her go (owner decision 15)
+When her level is **Corrupted**, the sheet offers **Let her go** (no action point, confirmed by a dialog).
+- She lives normally with the Player again: the Corrupted rows of §8 toward the Player (consent penalty, refusal chance, affection and respect loss) stop; her open Confrontation cards are cleared and no new ones are made.
+- Her lovers stay: events still happen with no warning choice, as open report lines; her lanes keep their values and still grow.
+- **Work suffers:** she skips work 35 % of weeks (TRIAL); in weeks she works, her post bonus is cut by 30 % (TRIAL, "distracted").
+- Let her go is lasting in P7-E: it cannot be undone. P7-G may read it (a let-go NPC is more likely to turn on a kidnap).
 
 ## 10. Boundaries grid (approve)
 
@@ -170,17 +179,17 @@ All rolls use new seeded streams of their own.
 
 ## 13. UI (PC first)
 
-- **NPC sheet, Profile tab:** an "Outside" block: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Watch buttons; Confrontation cards; a Boundaries button opening the grid.
+- **NPC sheet, Profile tab:** an "Outside" block: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Watch buttons; Confrontation cards; a Boundaries button opening the grid; at Corrupted, a Let her go button with a confirm dialog, and a "let go" label afterwards.
 - **Week report:** warnings, excuses, discovered events and tier-up lines grouped under the NPC, P7-D letter style. A tier-up line is written in her voice, short and non-graphic (TRIAL text in data).
 - **Build menu:** the Brothel. **Date:** the Brothel as a venue.
 - The E09 focus-ring audit covers the new buttons at 1280 and 1600 px.
 
 ## 14. Data, save and checks
 
-- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'watch' | null, confrontations: [{ id, laneId, kind, week }], boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
-- One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed.
+- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'watch' | null, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
+- One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed, `letGo` false.
 - **Data file** `npc-ntr.json` with validator (DATA-01 pattern): every TRIAL value above, venue and class weights, regular names, warning, excuse and tier-up texts.
-- **Invariants:** Live ≥ Core; all values in [0, 100]; at most 3 regulars and 4 lanes; a planned event only for a gated NPC; a Mansion NPC has no planned event and no new Live gain; confrontations only for unapproved discovered events.
+- **Invariants:** Live ≥ Core; all values in [0, 100]; at most 3 regulars and 4 lanes; a planned event only for a gated NPC; a Mansion NPC has no planned event and no new Live gain; confrontations only for unapproved discovered events and never while `letGo`; `letGo` only at Corrupted or above Core 75 at the time it was set.
 - **A1 guard bot:** gains the new commands and invariants; the 500-seed run reports, per seed, how many NPCs reach each tier by week 40 (report only).
 
 ## 15. Delivery (4 PRs, the P7-D pattern)
@@ -189,7 +198,7 @@ All rolls use new seeded streams of their own.
 |---|---|
 | **E1** | state, save bump and migration, data file and validator, invariants, `bold`/`shy` traits; no behaviour change |
 | **E2** | End Week: gate, lanes, Live/Core, regulars, event planning and warnings, outcomes, tier behaviour, style, gossip |
-| **E3** | Player commands: Intervene, Watch, Confrontation answers, Boundaries grid, Sharing; the Brothel unlock and ruleset bump |
+| **E3** | Player commands: Intervene, Watch, Confrontation answers, Let her go, Boundaries grid, Sharing; the Brothel unlock and ruleset bump |
 | **E4** | UI: sheet block and buttons, grid, report lines, build menu, date venue |
 
 ## 16. Risks
@@ -207,7 +216,7 @@ All rolls use new seeded streams of their own.
 4. Intervene success uses her tier and her trust, because the Player has no skills yet.
 5. Venues for "DJ bar": the Tavern at night; no new building.
 6. Two new traits `bold` and `shy` to feed the style score.
-7. Confrontation answers are Plead / Allow from now / Release her; "Release" ends the bond but does not remove her from the household (selling stays the existing Slave Market flow).
+7. Confrontation answers are Plead / Allow from now. The earlier "Release her" answer is replaced by Let her go (§9.3), offered only at Corrupted and lasting.
 8. Sharing has no gameplay effect in P7-E beyond the report.
 9. Corrupted's weekly affection and respect losses stop at the bond gate, so the final level lasts (decision 11).
 10. Confrontation cards capped at 5 per NPC.
