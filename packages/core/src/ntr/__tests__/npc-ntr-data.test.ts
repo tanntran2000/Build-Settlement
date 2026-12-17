@@ -420,3 +420,9 @@ it.each(['shadow', 'blur', 'both', 'him', 'her'])('D009 validates the complete %
   put(raw, 'peek.views.' + view + '.playerArousal', -1);
   exactError(() => validate(raw), 'npc-ntr.json#peek.views.' + view + '.playerArousal: expected integer in [0, 100]');
 });
+
+it.each(['post', 'tavern', 'brothel', 'slum'])('C9F4 rejects inherited toString as the %s Peek cover with the exact error', spot => {
+  const validate = validator(), raw = structuredClone(EXPECTED);
+  put(raw, 'peek.spotCover.' + spot, 'toString');
+  exactError(() => validate(raw), 'npc-ntr.json#peek.spotCover.' + spot + ': expected an obscured view');
+});

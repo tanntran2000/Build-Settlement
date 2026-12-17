@@ -1547,8 +1547,9 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
         for (const [part, [act]] of Object.entries(data.body.extras))
             if (!data.body.parts[part].includes(act)) fail(ref, 'body.extras.' + part, 'expected an act of ' + part);
         for (const spot of spots) {
-            const view = data.peek.views[data.peek.spotCover[spot as keyof typeof data.peek.spotCover]];
-            if (!view || view.clear) fail(ref, 'peek.spotCover.' + spot, 'expected an obscured view');
+            const viewId = data.peek.spotCover[spot as keyof typeof data.peek.spotCover];
+            if (!Object.hasOwn(data.peek.views, viewId) || data.peek.views[viewId].clear !== false)
+                fail(ref, 'peek.spotCover.' + spot, 'expected an obscured view');
         }
         for (const [id, view] of Object.entries(data.peek.views))
             template(...(view.clear ? view.identifies ? ['{name}', '{man}'] : ['{name}'] : ['{spot}']))(data.text.view[id], ref, 'text.view.' + id);

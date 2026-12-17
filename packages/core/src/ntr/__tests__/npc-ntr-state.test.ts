@@ -52,7 +52,7 @@ it('S001 allocates the exact v18 default with caught then lastView', () => {
 });
 it('S002 preserves all main generator fields for fifty seeds and three sources', () => {
   type Row = { seed: number; week: number; source: core.AcquisitionSource; slot: number; nameSalt: number; result: ReturnType<typeof core.generateNpc> };
-  const rows = JSON.parse(readFileSync(new URL('../../bonds/__tests__/fixtures/generator-v16.json', import.meta.url), 'utf8')) as Row[];
+  const rows = JSON.parse(readFileSync(new URL('./fixtures/generator-v17.json', import.meta.url), 'utf8')) as Row[];
   expect(rows.length).toBe(150);
   for (const row of rows) {
     const made = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt);
@@ -67,11 +67,7 @@ it('S002 preserves all main generator fields for fifty seeds and three sources',
     expect(augmented.body).toStrictEqual(expectedBody);
     const { ntr, body, ...oldNpc } = augmented;
     expect([ntr, body]).toStrictEqual([ZERO, expectedBody]);
-    const id = core.secretFor(row.seed, oldNpc.character.id);
-    const expected = { npc: { ...row.result.npc, interaction: { ...row.result.npc.interaction, lastRefusedWeek: null },
-      intent: null, arc: { stage: 0, stageWeek: row.week, road: null },
-      secret: id === null ? null : { id, sinceWeek: row.week, revealed: false, answer: null } }, profile: row.result.profile };
-    expect(JSON.stringify({ npc: oldNpc, profile: made.profile })).toBe(JSON.stringify(expected));
+    expect(JSON.stringify({ npc: oldNpc, profile: made.profile })).toBe(JSON.stringify(row.result));
     const again = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt).npc as typeof augmented;
     augmented.ntr.lanes[0].live = 1;
     expect(again.ntr).toStrictEqual(ZERO);
@@ -268,4 +264,39 @@ it.each([
   expect(core.isCharacterLifeSessionState(state)).toBe(true);
   Reflect.set(state.npcs[0], 'body', body);
   expect(core.isCharacterLifeSessionState(state)).toBe(false);
+});
+
+it('C9F2 detaches an updated act from a shared partner map and keeps the exact sum', () => {
+  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody');
+  const valid = required<(raw: unknown) => boolean>('isNpcBody');
+  const partners = { player: 1 }, acts = { kissing: partners, oral: partners };
+  const how = { together: 2, cheating: 0, shared: 0 }, previous = { acts, how };
+  const body: Body = { mouth: previous };
+  expect(valid(body)).toBe(true);
+  add(body, 'mouth', 'oral', 'player', 'together');
+  expect(body).toStrictEqual({ mouth: {
+    acts: { kissing: { player: 1 }, oral: { player: 2 } }, how: { together: 3, cheating: 0, shared: 0 },
+  } });
+  expect(valid(body)).toBe(true);
+  expect(partners).toStrictEqual({ player: 1 });
+  expect(previous).toStrictEqual({ acts: { kissing: { player: 1 }, oral: { player: 1 } }, how: { together: 2, cheating: 0, shared: 0 } });
+  expect(body.mouth).not.toBe(previous);
+  expect(body.mouth.acts).not.toBe(acts);
+  expect(body.mouth.acts.oral).not.toBe(partners);
+  expect(body.mouth.how).not.toBe(how);
+});
+it('C9F2 leaves the complete body unchanged when the final part assignment fails', () => {
+  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody');
+  const valid = required<(raw: unknown) => boolean>('isNpcBody');
+  const target: Body = { mouth: { acts: { oral: { player: 1 } }, how: { together: 1, cheating: 0, shared: 0 } } };
+  const before = structuredClone(target), failure = new Error('Final body part write refused.');
+  let writes = 0;
+  const body = new Proxy(target, { set() { writes++; throw failure; } });
+  expect(valid(body)).toBe(true);
+  let error: unknown;
+  try { add(body, 'mouth', 'oral', 'player', 'together'); } catch (caught) { error = caught; }
+  expect(error).toBe(failure);
+  expect(writes).toBe(1);
+  expect(target).toStrictEqual(before);
+  expect(valid(target)).toBe(true);
 });

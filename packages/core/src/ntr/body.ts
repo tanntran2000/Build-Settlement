@@ -23,7 +23,7 @@ export function bodyFromCounters(counters: Record<string, number>): NpcBody {
   return body;
 }
 
-// Callers own the NPC record. Check both increments before the first write.
+// Callers own the NPC record. Build fresh maps before committing the finished part once.
 export function addBody(body: NpcBody, part: SexPart, act: string, partner: string, how: BodyHow): void {
   if (!Object.hasOwn(NPC_NTR.body.parts, part) || ![...NPC_NTR.body.parts[part], 'earlier'].includes(act) ||
       !['player', 'strangers', 'r1', 'r2', 'r3'].includes(partner) || !['together', 'cheating', 'shared'].includes(how))
@@ -31,7 +31,8 @@ export function addBody(body: NpcBody, part: SexPart, act: string, partner: stri
   const current = body[part], count = (current?.acts[act]?.[partner] ?? 0) + 1;
   const bucket = (current?.how[how] ?? 0) + 1;
   if (!Number.isSafeInteger(count) || !Number.isSafeInteger(bucket)) throw new RangeError('Body history count exceeds safe integer.');
-  const record: NonNullable<NpcBody[string]> = current ?? { acts: {}, how: { together: 0, cheating: 0, shared: 0 } };
-  const partners = record.acts[act] ?? {};
-  partners[partner] = count; record.acts[act] = partners; record.how[how] = bucket; body[part] = record;
+  const partners = { ...(current?.acts[act] ?? {}), [partner]: count };
+  const acts = { ...(current?.acts ?? {}), [act]: partners };
+  const nextHow = { ...(current?.how ?? { together: 0, cheating: 0, shared: 0 }), [how]: bucket };
+  body[part] = { acts, how: nextHow };
 }

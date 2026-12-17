@@ -11,6 +11,7 @@ const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' &
 
 function cityToV18(raw: unknown): raw is TileTrialState {
   if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V17_RULESET) return false;
+  if (!Array.isArray(raw.tiles) || raw.tiles.some(tile => record(tile) && record(tile.building) && tile.building.typeId === 'brothel')) return false;
   raw.society.rulesetId = SOCIETY_RULESET;
   return isTileTrialState(raw);
 }

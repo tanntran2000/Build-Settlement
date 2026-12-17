@@ -238,3 +238,43 @@ it('U011 round trips 100 full NPC records within the unchanged 1 MiB cap', () =>
   const loaded = persistence.deserializeCharacterLifeSave(encoded.text); expect(loaded).toStrictEqual({ success: true, state: next });
   expect(persistence.serializeCharacterLifeSave(persistence.recordsToSession(persistence.sessionToRecords('full', next)))).toStrictEqual(encoded);
 });
+
+it.each([14, 15, 16, 17])('C9F1 rejects a v%s checkpoint containing a v18-only Brothel without changing its source', version => {
+  const old = source(), upgrade = required<Upgrade>('upgradeV' + version + 'Session');
+  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-' + version);
+  if (version < 17) {
+    Reflect.deleteProperty(old, 'bonds'); Reflect.deleteProperty(old.player, 'road');
+    for (const npc of old.npcs) {
+      for (const key of ['intent', 'arc', 'secret']) Reflect.deleteProperty(npc, key);
+      Reflect.deleteProperty(npc.interaction, 'lastRefusedWeek');
+      if (version < 16) Reflect.deleteProperty(npc, 'interaction');
+      if (version === 14) for (const key of ['room', 'role', 'training']) Reflect.deleteProperty(npc.household, key);
+    }
+    if (version < 16) Reflect.deleteProperty(old.player, 'actions');
+    if (version === 14) { Reflect.deleteProperty(old.player, 'needs'); Reflect.deleteProperty(old.city.society!, 'mansion'); }
+  }
+  expect(upgrade(old, old.city.world.week) === null).toBe(false);
+  const slum = old.city.tiles.find(tile => tile.id === 'slum-1');
+  if (!slum) throw Error('The historical fixture must contain slum-1.');
+  slum.building = { typeId: 'brothel', level: 1, workers: 0, enabled: true };
+  const before = JSON.stringify(old), bytes = encode(old, version);
+  const migrated = upgrade(old, old.city.world.week);
+  expect(JSON.stringify(old)).toBe(before);
+  expect(encode(old, version)).toBe(bytes);
+  expect(migrated).toBeNull();
+});
+it.each(['choice', 'confrontation'] as const)('C9F3 rejects letGo with a pending %s through the save validator', kind => {
+  const state = get(required<Upgrade>('upgradeV17Session'), source());
+  const npc = state.npcs[0], ntr = npc.ntr, week = state.city.world.week;
+  Object.assign(npc.character.relationshipToPlayer, { affection: 100, attraction: 100 });
+  ntr.letGo = true;
+  ntr.planned = { week, kind: 'encounter', laneId: 'strangers', venue: 'slum', part: 'mouth', absent: false };
+  const control = encode(state, 18);
+  expect(persistence.deserializeCharacterLifeSave(control)).toStrictEqual({ success: true, state });
+  if (kind === 'choice') ntr.choice = 'peek';
+  else ntr.confrontations.push({ id: 'c9-card', laneId: 'strangers', kind: 'encounter', week });
+  const invalid = encode(state, 18);
+  const loaded = persistence.deserializeCharacterLifeSave(invalid);
+  expect(encode(state, 18)).toBe(invalid);
+  expect(loaded).toStrictEqual(INVALID);
+});
