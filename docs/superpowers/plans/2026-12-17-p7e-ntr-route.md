@@ -294,3 +294,9 @@ E1 GREEN measured 203,425 B gzip against 198,881 B at base, which is over the 20
 
 Owner (Tân), 2026-12-17, verbatim: "Cho sửa, thêm vào E1 (Recommended)".
 - The E1 allowlist gains `tests/e2e/first-download.spec.ts` (87 paths). Only lines 7, 8 and 49 change: 200 KB → 250 KB, `BUDGET = 200_000` → `250_000`, and "under 200,000 B gzip" → "under 250,000 B gzip". No other assertion changes.
+
+### Correction 8 (2026-12-17): building-id pin in the observation test
+
+Owner (Tân), 2026-12-17, verbatim: "Cho sửa, chạy tiếp (Recommended)".
+- The E1 allowlist gains `packages/simulation/src/__tests__/character-life-observation.test.ts`, making 88 paths. Only one change is allowed: append `'brothel'` to the exact building-id array at line 227. Step 0 missed this pin.
+- If the rerun finds any further missed pin, the Builder collects all of them, with file:line, before → after and the reason for each, into one HOLD. It does not stop once per pin.
