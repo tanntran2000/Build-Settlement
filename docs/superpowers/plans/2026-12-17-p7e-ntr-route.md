@@ -14,7 +14,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-17-p7e-ntr-route-design.md` v0.5 on `docs/p7-npc-design` at `a005eb2`, G1 approved by Tân, 2026-12-17, verbatim: "Duyệt P7-E". Direction: `2026-11-17-p7-npc-direction.md` v0.5.
 
-**Plan approval:** pending the owner (G1 for this plan).
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-17, verbatim: "Duyệt plan, giao E1 (Recommended)". This includes the plan's own calls (Decisions 1–13, including 12 style from existing preference/flaw and 13 Brothel in E1, the one ruleset bump 17 → 18 in E1, the per-PR allowlist and Review Focus 1–5).
 
 **Base:** `main` `d363679` (MAINT-01 #140).
 
