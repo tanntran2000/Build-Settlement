@@ -65,3 +65,8 @@ export { validateNpcBonds } from './data/validate.js';
 export * from './bonds/rules.js';
 export { deepFreeze } from './data/validate.js';
 export { createSeededRandom } from './world/random.js';
+export * from './ntr/catalog.js';
+export { validateNpcNtr, CatalogError } from './data/validate.js';
+export * from './ntr/types.js';
+export * from './ntr/invariants.js';
+export * from './ntr/body.js';

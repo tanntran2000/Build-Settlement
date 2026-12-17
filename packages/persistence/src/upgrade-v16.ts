@@ -1,9 +1,9 @@
 import {
-  hasWeeklyKeys, isCharacterLifeSessionState, isNpcInteraction, isNpcWorldSessionState,
-  isPlayerCharacter, isTileTrialState, isWorldSessionState, secretFor, SOCIETY_RULESET,
+  hasWeeklyKeys, isNpcInteraction, isPlayerCharacter, secretFor,
   type CharacterLifeSessionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
+import { V17_RULESET, upgradeV17City, upgradeV17WorldSession, upgradeV17NpcWorldSession, upgradeV17Session } from './upgrade-v17.js';
 
 export const V16_RULESET = 'tile-society-16';
 type Data = Record<string, unknown>;
@@ -16,8 +16,8 @@ export function isV16PlayerCharacter(raw: unknown): boolean {
 }
 function cityToV17(raw: unknown): raw is TileTrialState {
   if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V16_RULESET) return false;
-  raw.society.rulesetId = SOCIETY_RULESET;
-  return isTileTrialState(raw);
+  raw.society.rulesetId = V17_RULESET;
+  return upgradeV17City(raw) !== null;
 }
 function npcsToV17(raw: unknown, city: TileTrialState): boolean {
   if (!Array.isArray(raw)) return false;
@@ -34,26 +34,25 @@ function npcsToV17(raw: unknown, city: TileTrialState): boolean {
   }
   return true;
 }
-function convert<T>(raw: unknown, change: (snapshot: Data) => unknown, valid: (value: unknown) => value is T): T | null {
+function convert<T>(raw: unknown, change: (snapshot: Data) => unknown, finish: (value: unknown) => T | null): T | null {
   try {
     const snapshot: unknown = structuredClone(captureSaveData(raw));
     if (!record(snapshot)) return null;
-    const next = change(snapshot);
-    return valid(next) ? next : null;
+    return finish(change(snapshot));
   } catch { return null; }
 }
 
 export function upgradeV16City(raw: unknown): TileTrialState | null {
-  return convert(raw, snapshot => cityToV17(snapshot) ? snapshot : null, isTileTrialState);
+  return convert(raw, snapshot => cityToV17(snapshot) ? snapshot : null, upgradeV17City);
 }
 export function upgradeV16WorldSession(raw: unknown): WorldSessionState | null {
-  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, isWorldSessionState);
+  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, upgradeV17WorldSession);
 }
 export function upgradeV16NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
   return convert(raw, snapshot => {
     if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs']) || !cityToV17(snapshot.city) || !npcsToV17(snapshot.npcs, snapshot.city)) return null;
     return { city: snapshot.city, outside: snapshot.outside, npcs: snapshot.npcs, bonds: [] };
-  }, isNpcWorldSessionState);
+  }, upgradeV17NpcWorldSession);
 }
 export function upgradeV16Session(raw: unknown, week: number): CharacterLifeSessionState | null {
   if (!Number.isSafeInteger(week) || week < 1) return null;
@@ -63,5 +62,5 @@ export function upgradeV16Session(raw: unknown, week: number): CharacterLifeSess
         !npcsToV17(snapshot.npcs, snapshot.city)) return null;
     return { city: snapshot.city, outside: snapshot.outside, npcs: snapshot.npcs, bonds: [],
       player: { ...snapshot.player, road: { light: 0, dark: 0, trait: null } }, profiles: snapshot.profiles };
-  }, isCharacterLifeSessionState);
+  }, next => upgradeV17Session(next, week));
 }

@@ -128,8 +128,8 @@ it('preserves the original vote message literal type', () => {
 // SHA-256 of JSON.stringify for each approved catalog value.
 // Unchanged catalog entries keep their hashes from 5cc2522f27e01b49baaa6e44bba01904edcea5c0.
 const pinnedCatalogs = [
-  { name: 'TRIAL_BUILDINGS', value: TRIAL_BUILDINGS, hash: 'a67949260849653f415b003dc8077d4275c11ee65438c1d15f1b79ea5311d607' },
-  { name: 'SOCIETY_BUILDINGS', value: SOCIETY_BUILDINGS, hash: 'ff8b32c50fbe6112bb65f87c1fcc2b80ad402b131b965faec0188b9b79764565' },
+  { name: 'TRIAL_BUILDINGS', value: TRIAL_BUILDINGS, hash: 'd6daa77836beda8aedafe54d96ae50d4f9be54964fcd73cb728b6d34814f79f6' },
+  { name: 'SOCIETY_BUILDINGS', value: SOCIETY_BUILDINGS, hash: 'f1860d9ab2015a56c48053abef2b97ddc12f452bed7d1e1f0b0bdf183471dc43' },
   { name: 'LAW_CATALOG', value: LAW_CATALOG, hash: '349c5a8109867abfd74ca3a7f2eddfedfe1ea3383744609a30e7d81b98a42783' },
   { name: 'LAW_TRIAL', value: LAW_TRIAL, hash: 'eb531c3aa1fad89b2d4c918b13a040f4c6940f48295bccda8feb01b5b76ad5d9' },
   { name: 'LAW_MESSAGES', value: LAW_MESSAGES, hash: 'b1604af8f5ef88797692d5889c97e05683d90c5e40ae73be5194fe2d4359d35d' },
@@ -139,7 +139,7 @@ const pinnedCatalogs = [
   { name: 'GARRISON_TRIAL', value: GARRISON_TRIAL, hash: '4143c1462f581114f45b89afa976c6917d984ea1550601205c4eb7655602c5ef' },
   { name: 'CRIME_TRIAL', value: CRIME_TRIAL, hash: 'f0870b86f87072a009bef7a53511704f6b0ddb5b2e5d9c1de6a7b6dbb44ce1d1' },
   { name: 'CRISIS_TRIAL', value: CRISIS_TRIAL, hash: 'e84e3064f8941cfbf4187fb6708577d62ada085696047d19dc52d62e16e528d6' },
-  { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: '5969a25d359236baf5da3429dbca49c5ca478976b5c8dd3872c8df614e366291' },
+  { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: 'ffb8fb8c36a4de3ec4f4102bc400a38f1e1be9bf46dd37f3c9f6b70339f522be' },
   { name: 'GOODS_STOCK_TRIAL', value: GOODS_STOCK_TRIAL, hash: '778e8fc5f1ae28e6235478a5102a71f1b082172b19a4c0d9ea4052a8979f7609' },
   { name: 'TILE_TRIAL_BALANCE', value: TILE_TRIAL_BALANCE, hash: 'fc58f55091b8c4f436192371dd8af078b95ecfbdd11ef59343267075ed5ecca0' },
   { name: 'IMMIGRATION_TRIAL_DEFAULTS', value: IMMIGRATION_TRIAL_DEFAULTS, hash: '9a3a102558fc1ac452d330d72d162a21793b674002acf3026b9f2b5a6e9bdcef' },

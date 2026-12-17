@@ -1,0 +1,323 @@
+{
+  "marker": "TRIAL",
+  "gate": {
+    "bondMin": 40
+  },
+  "tiers": {
+    "curious": 25,
+    "willing": 50,
+    "corrupted": 75
+  },
+  "coreSharePercent": 25,
+  "settlePerWeek": 2,
+  "neglectThresholds": {
+    "veryClose": [
+      80,
+      4
+    ],
+    "close": [
+      60,
+      6
+    ],
+    "warm": [
+      40,
+      10
+    ]
+  },
+  "plan": {
+    "tierPercent": {
+      "pure": 10,
+      "curious": 20,
+      "willing": 30,
+      "corrupted": 45
+    },
+    "perNeglectWeekPercent": 3,
+    "corruptionDivisor": 10,
+    "arousalDivisor": 20,
+    "capPercent": 70,
+    "encounterPercent": {
+      "pure": 0,
+      "curious": 50,
+      "willing": 70,
+      "corrupted": 85
+    },
+    "laneWeightBonus": 10
+  },
+  "regulars": {
+    "max": 3,
+    "familiarFacePercent": 30,
+    "classWeights": {
+      "tavern": {
+        "merchants": 3,
+        "luminaries": 3,
+        "free": 1,
+        "makers": 1,
+        "bound": 1
+      },
+      "brothel": {
+        "makers": 3,
+        "bound": 3,
+        "free": 1,
+        "merchants": 1,
+        "luminaries": 1
+      },
+      "slum": {
+        "makers": 3,
+        "bound": 3,
+        "free": 1,
+        "merchants": 1,
+        "luminaries": 1
+      }
+    },
+    "names": [
+      "Aldric",
+      "Bram",
+      "Corwin",
+      "Dagny",
+      "Edric",
+      "Fenn",
+      "Garrett",
+      "Halvard",
+      "Ivo",
+      "Jory",
+      "Kester",
+      "Lorne",
+      "Merrick",
+      "Niall",
+      "Osric",
+      "Pell",
+      "Quill",
+      "Roald",
+      "Sten",
+      "Tobin"
+    ]
+  },
+  "intervene": {
+    "basePercent": 70,
+    "perTierPercent": 15,
+    "trustDivisor": 5,
+    "clamp": [
+      10,
+      90
+    ],
+    "successLive": -5
+  },
+  "outcomes": {
+    "harassment": {
+      "live": 4,
+      "neglectLive": 2,
+      "pureStress": 3,
+      "arousal": 10
+    },
+    "encounter": {
+      "live": 6,
+      "sexExp": [
+        5,
+        10
+      ],
+      "lightShame": 5,
+      "darkCorruption": 1,
+      "cityCorruptionCapPerWeek": 3
+    }
+  },
+  "tierBehaviour": {
+    "curious": {
+      "consent": -5,
+      "affectionPerWeek": -1,
+      "respectPerWeek": 0
+    },
+    "willing": {
+      "consent": -10,
+      "affectionPerWeek": -1,
+      "respectPerWeek": 0,
+      "jealousyPercent": 50
+    },
+    "corrupted": {
+      "consent": -20,
+      "refusePercent": 25,
+      "affectionPerWeek": -2,
+      "respectPerWeek": -1,
+      "skipPercent": 25
+    }
+  },
+  "letGo": {
+    "skipPercent": 35,
+    "distractedBonusPercent": 70
+  },
+  "style": {
+    "publicMin": 50,
+    "preference": {
+      "novelty": 15,
+      "roleplay": 10,
+      "privacy": -20,
+      "tenderness": -10
+    },
+    "flaw": {
+      "proud": -10,
+      "impatient": 5,
+      "greedy": 5,
+      "jealous": 0,
+      "lazy": 0
+    },
+    "coverPercent": 20,
+    "showOff": {
+      "joy": 10,
+      "stress": -10
+    }
+  },
+  "gossip": {
+    "closenessMin": 60,
+    "percent": 25
+  },
+  "pleas": [
+    10,
+    7,
+    5,
+    3
+  ],
+  "confrontationsMax": 5,
+  "venues": [
+    "tavern",
+    "brothel",
+    "slum"
+  ],
+  "body": {
+    "parts": {
+      "hand": [
+        "handjob"
+      ],
+      "mouth": [
+        "kissing",
+        "oral",
+        "swallow"
+      ],
+      "breast": [
+        "groped",
+        "breastPlay"
+      ],
+      "vagina": [
+        "groped",
+        "fingering",
+        "sex",
+        "creampie"
+      ],
+      "ass": [
+        "groped",
+        "anal"
+      ]
+    },
+    "intimacyAct": {
+      "hand": "handjob",
+      "mouth": "oral",
+      "breast": "breastPlay",
+      "vagina": "sex",
+      "ass": "anal"
+    },
+    "harassmentParts": {
+      "mouth": "kissing",
+      "breast": "groped",
+      "vagina": "groped",
+      "ass": "groped"
+    },
+    "extras": {
+      "mouth": [
+        "swallow",
+        30
+      ],
+      "vagina": [
+        "creampie",
+        30
+      ]
+    },
+    "labels": {
+      "handjob": "Handjob",
+      "kissing": "Kissing",
+      "oral": "Oral",
+      "swallow": "Swallow",
+      "groped": "Groped",
+      "breastPlay": "Breast play",
+      "fingering": "Fingering",
+      "sex": "Sex",
+      "creampie": "Creampie",
+      "anal": "Anal",
+      "earlier": "Earlier"
+    }
+  },
+  "text": {
+    "warning": {
+      "harassment": "Someone keeps lingering near {name} at the {venue}.",
+      "encounter": "{name} seems restless about the {venue}."
+    },
+    "excuse": [
+      "{name} said she was helping at the {venue} late.",
+      "{name} said she lost track of time.",
+      "{name} said a friend needed her."
+    ],
+    "event": {
+      "harassment": "A man bothered {name} at the {venue}.",
+      "encounter": "{name} spent the night with {man} at the {venue}."
+    },
+    "tierUp": {
+      "curious": "{name}: \"Some of the men here look at me differently now.\"",
+      "willing": "{name}: \"I don't need you to wait up for me.\"",
+      "corrupted": "{name}: \"You were never there. They were.\""
+    },
+    "stranger": "a stranger",
+    "letGo": "{name} is no longer yours to keep. She goes where she likes.",
+    "peeked": "You watched through {spot}.",
+    "caught": "{name} saw you watching.",
+    "view": {
+      "shadow": "Only shadows moved behind {spot}.",
+      "blur": "Two shapes, blurred through {spot}.",
+      "both": "You saw {name} and {man} clearly.",
+      "him": "You saw {man} clearly, and part of {name}.",
+      "her": "You saw {name} clearly; the man stayed half hidden."
+    }
+  },
+  "peek": {
+    "caughtPercent": 15,
+    "caughtMax": 3,
+    "coverPerCatchPercent": 10,
+    "stylePerCatch": 10,
+    "spots": {
+      "post": "a gap in the storeroom door",
+      "tavern": "the back room",
+      "brothel": "the wagon behind the Brothel",
+      "slum": "a boarded window in the alley"
+    },
+    "clearPercent": 50,
+    "views": {
+      "shadow": {
+        "clear": false,
+        "identifies": false,
+        "playerArousal": 5
+      },
+      "blur": {
+        "clear": false,
+        "identifies": false,
+        "playerArousal": 10
+      },
+      "both": {
+        "clear": true,
+        "identifies": true,
+        "playerArousal": 15
+      },
+      "him": {
+        "clear": true,
+        "identifies": true,
+        "playerArousal": 10
+      },
+      "her": {
+        "clear": true,
+        "identifies": false,
+        "playerArousal": 15
+      }
+    },
+    "spotCover": {
+      "post": "shadow",
+      "tavern": "blur",
+      "brothel": "blur",
+      "slum": "shadow"
+    }
+  }
+}

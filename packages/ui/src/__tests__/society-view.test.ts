@@ -43,7 +43,7 @@ it('describes the next wall and completed wall',()=>{
 it('uses exact effect, note and colour copy',()=>{
  expect(effectLine('makers-rowhouses',2)).toBe('Houses 25 Makers');
  expect(effectLine('trading-post',2)).toBe('Imports 4 Luxury per week for 6 Gold');
- expect(effectLine('brothel',1)).toBe('Not available yet');
+ expect(effectLine('brothel',1)).toBe('');
  expect(noteSentence('makers','housing-full',0)).toBe("No Makers arrived: Makers' housing is full.");
  expect(noteSentence('bound','food-short',0)).toBe('The Bound went short of Food.');
  expect(noteSentence('free','debt-enslavement',2)).toBe('2 Free residents fell into debt slavery.');
@@ -53,6 +53,17 @@ it('uses exact effect, note and colour copy',()=>{
  expect(effectLine('retainers-hall',2)).toBe('50 NPC beds');
 });
 import {orderRows,orderReportLines,RESEARCH_LABELS} from '../society-view.js';
+it('offers the complete E1 Slum list with Brothel active and the other reserved entries disabled', () => {
+  expect(buildOptions(createSocietyState(), 'slum-1')).toStrictEqual([
+    { typeId: 'slave-quarters', label: 'Slave Quarters', available: true },
+    { typeId: 'watch-house', label: 'Watch House · +5 Security in the Slum', available: true },
+    { typeId: 'brothel', label: 'Brothel', available: true },
+    { typeId: 'drug-store', label: 'Drug Store', available: true },
+    { typeId: 'slave-market', label: 'Slave Market', available: true },
+    { typeId: 'black-market', label: 'Black Market — Not available yet', available: false },
+    { typeId: 'arena', label: 'Arena — Not available yet', available: false },
+  ]);
+});
 it('offers Slum Watch House and previews new city order',()=>{
  const city=createSocietyState();
  expect(buildOptions(city,'slum-1')).toContainEqual({typeId:'watch-house',label:'Watch House · +5 Security in the Slum',available:true});

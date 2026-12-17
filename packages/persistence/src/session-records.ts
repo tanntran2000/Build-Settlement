@@ -5,6 +5,7 @@ import type { StoredRecord, TableName } from './game-store.js';
 import { upgradeV14Session, V14_RULESET } from './upgrade-v14.js';
 import { isV15PlayerCharacter, upgradeV15City, upgradeV15NpcWorldSession, upgradeV15Session, V15_RULESET } from './upgrade-v15.js';
 import { isV16PlayerCharacter, upgradeV16City, upgradeV16NpcWorldSession, upgradeV16Session, V16_RULESET } from './upgrade-v16.js';
+import { upgradeV17City, upgradeV17NpcWorldSession, upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
 import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
 import { ITEM_CATALOG, RECIPES, isItemsState, isOpenItemSlot, isWearable, type ItemsState, type ItemInstance } from '@haven/core';
 export class StoreRecordError extends Error {
@@ -24,6 +25,7 @@ function isStoredCity(raw: unknown): raw is CharacterLifeSessionState['city'] {
     if (ruleset === SOCIETY_RULESET) return isTileTrialState(raw);
     if (ruleset === V15_RULESET) return upgradeV15City(raw) !== null;
     if (ruleset === V16_RULESET) return upgradeV16City(raw) !== null;
+    if (ruleset === V17_RULESET) return upgradeV17City(raw) !== null;
     const version = typeof ruleset === 'string' ? historicalSocietyRuleset.exec(ruleset) : null;
     if (!version || !isCanonicalGameState(raw.world) || !raw.world.activeSettlementId || !count(raw.revision) ||
         !['planning','report'].includes(raw.phase as string) || typeof raw.happiness !== 'number' ||
@@ -72,7 +74,7 @@ function isStoredCity(raw: unknown): raw is CharacterLifeSessionState['city'] {
     return true;
   } catch { return false; }
 }
-const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET;
+const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET;
 
 export function sessionToRecords(slotId: string, session: CharacterLifeSessionState): StoredRecord[] {
   const record = (table: TableName, id: string, value: unknown): StoredRecord => ({ slotId,id,table,schemaVersion: 1,value });
@@ -97,7 +99,7 @@ export function sessionToRecords(slotId: string, session: CharacterLifeSessionSt
   return structuredClone([
     record('meta','session',{ saveFormat: CHARACTER_LIFE_SAVE_FORMAT, rulesetId: session.city.society?.rulesetId, revision: session.city.revision, phase: session.city.phase }),
     record('city','city',city),record('world','outside',session.outside),
-    ...(session.city.society?.rulesetId === SOCIETY_RULESET ? [record('world','bonds',session.bonds)] : []),
+    ...(session.city.society?.rulesetId === SOCIETY_RULESET || session.city.society?.rulesetId === V17_RULESET ? [record('world','bonds',session.bonds)] : []),
     record('characters',session.player.character.id,{ kind: 'player', player: session.player, profile: session.player.profile }),
     ...session.npcs.map((npc,order) => record('characters',npc.character.id,{ kind: 'npc',npc,order,...profile(npc.character.id) })),
     ...itemRecords,
@@ -177,13 +179,14 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
   const v14 = meta.rulesetId === V14_RULESET;
   const v15 = meta.rulesetId === V15_RULESET;
   const v16 = meta.rulesetId === V16_RULESET;
+  const v17 = meta.rulesetId === V17_RULESET;
   if (!isStoredCity(city)) throw new StoreRecordError('city:city');
   if (meta.rulesetId !== city.society?.rulesetId || meta.revision !== city.revision || meta.phase !== city.phase) throw new StoreRecordError('meta:session');
   const outside = get('world','outside');
   if (!isWorldSessionState({ city: createSocietyState(), outside })) throw new StoreRecordError('world:outside');
   let player: PlayerCharacter | undefined;
   const npcs: { npc: WorldNpc; order: number }[] = [], profiles: { profile: CharacterProfile; order: number }[] = [];
-  const validPlayer = current ? isPlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
+  const validPlayer = current || v17 ? isPlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
   for (const r of records.filter(r => r.table === 'characters')) {
     const v = r.value as { kind: string; player: PlayerCharacter; npc: WorldNpc; order: number; profile: CharacterProfile; profileOrder: number };
     if (!v || !v.profile || v.profile.id !== r.id) bad(r);
@@ -191,6 +194,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     else if (v.kind === 'npc') {
       const candidate = [...npcs.map(n => n.npc), v.npc];
       const validNpcList = current ? isWorldNpcList(candidate, city)
+        : v17 ? upgradeV17NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
         : v16 ? upgradeV16NpcWorldSession({ city, outside, npcs: candidate }) !== null
         : v15 ? upgradeV15NpcWorldSession({ city, outside, npcs: candidate }) !== null
         : historicalHouseholdRuleset.test(meta.rulesetId) ? isHistoricalHouseholdNpcList(candidate, city)
@@ -220,9 +224,9 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     } catch { throw new StoreRecordError('world:bonds'); }
   };
   const state = { city,outside,npcs: roster,
-    ...(current ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
-  if (v14 || v15 || v16) {
-    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : upgradeV16Session(state, city.world.week);
+    ...(current || v17 ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+  if (v14 || v15 || v16 || v17) {
+    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : v16 ? upgradeV16Session(state, city.world.week) : upgradeV17Session(state, city.world.week);
     if (!upgraded) throw new StoreRecordError('city:city');
     return upgraded;
   }

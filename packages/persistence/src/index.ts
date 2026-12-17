@@ -9,3 +9,4 @@ export * from './memory-store.js';
 export * from './upgrade-v14.js';
 export * from './upgrade-v15.js';
 export * from './upgrade-v16.js';
+export { V17_RULESET, upgradeV17City, upgradeV17WorldSession, upgradeV17NpcWorldSession, upgradeV17Session } from './upgrade-v17.js';

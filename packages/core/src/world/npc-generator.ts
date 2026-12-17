@@ -1,4 +1,5 @@
 import { secretFor } from '../bonds/secrets.js';
+import { emptyNtr, bodyFromCounters } from '../ntr/body.js';
 import generatorJson from '../data/npc-generator.json' with { type: 'json' };
 import { deepFreeze, validateNpcGenerator } from '../data/validate.js';
 import { createNamedCharacter } from '../domain/character.js';
@@ -142,5 +143,6 @@ export function generateNpc(seed: number, week: number, source: AcquisitionSourc
   const secretId = secretFor(seed, id);
   return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction(),
     intent: null, arc: { stage: 0, stageWeek: week, road: null },
-    secret: secretId === null ? null : { id: secretId, sinceWeek: week, revealed: false, answer: null } }, profile };
+    secret: secretId === null ? null : { id: secretId, sinceWeek: week, revealed: false, answer: null },
+    ntr: emptyNtr(), body: bodyFromCounters(life.history.counters) }, profile };
 }

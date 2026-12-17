@@ -1,4 +1,5 @@
 import type { NpcBondsCatalog } from '../bonds/types.js';
+import type { NpcNtrCatalog } from '../ntr/catalog.js';
 import buildingJson from './buildings.json' with { type: 'json' };
 import type { ImmigrationTrialConfig, TrialBuildingDefinition } from '../trial/catalog.js';
 import type { SocietyBuildingInfo } from '../trial/society-map.js';
@@ -320,7 +321,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-17";
+    readonly rulesetId: "tile-society-18";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -571,7 +572,7 @@ const lawSchema = object({
     }),
 });
 const BUILDING_IDS = [
-    "sheep-pasture", "herb-garden", "quarry", "weaver", "watch-house", "military-barracks", "library", "warehouse", "farm", "processor", "logging", "mine", "workshop", "common-housing", "makers-rowhouses", "scholars-quarters", "merchant-townhouses", "elite-manor", "tavern", "hospital", "town-hall", "builders-yard", "academy", "town-market", "trading-post", "counting-house", "slave-quarters", "drug-store", "smithy", "mansion", "retainers-hall", "guild", "auction-house", "slave-market"
+    "sheep-pasture", "herb-garden", "quarry", "weaver", "watch-house", "military-barracks", "library", "warehouse", "farm", "processor", "logging", "mine", "workshop", "common-housing", "makers-rowhouses", "scholars-quarters", "merchant-townhouses", "elite-manor", "tavern", "hospital", "town-hall", "builders-yard", "academy", "town-market", "trading-post", "counting-house", "slave-quarters", "drug-store", "smithy", "mansion", "retainers-hall", "guild", "auction-house", "slave-market", "brothel"
 ];
 const SOCIETY_IDS = [
     "common-housing", "makers-rowhouses", "scholars-quarters", "merchant-townhouses", "elite-manor", "tavern", "hospital", "town-hall", "builders-yard", "academy", "town-market", "trading-post", "counting-house", "slave-quarters", "military-barracks", "watch-house", "warehouse", "smithy", "library", "brothel", "black-market", "arena", "drug-store", "mansion", "retainers-hall", "guild", "auction-house", "slave-market"
@@ -695,7 +696,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-17"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-18"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -1455,4 +1456,106 @@ export function validateNpcBonds(value: unknown): NpcBondsCatalog {
     const data = value as NpcBondsCatalog;
     if (data.arcs.road.lightMax >= data.arcs.road.darkMin) bondsBad('arcs.road', 'expected lightMax < darkMin');
     return data;
+}
+
+// NTR uses the shared closed-schema rules and its own catalog error reference.
+const ntrObject = (shape: Record<string, Rule>): Rule => (value, ref, field) => {
+    const data = record(value, ref, field);
+    if (!hasWeeklyKeys(data, Object.keys(data))) fail(ref, field, 'expected plain data fields');
+    object(shape)(data, ref, field);
+};
+const ntrMap = (rule: Rule): Rule => (value, ref, field) => {
+    const data = record(value, ref, field);
+    if (!hasWeeklyKeys(data, Object.keys(data))) fail(ref, field, 'expected plain data fields');
+    for (const [key, entry] of Object.entries(data)) rule(entry, ref, child(field, key));
+};
+const ntrNames: Rule = (value, ref, field) => {
+    const entries = readDenseArray(value);
+    if (!entries || entries.length < 3) return fail(ref, field, 'expected at least 3 names');
+    entries.forEach((entry, i) => text(entry, ref, child(field, String(i))));
+    if (new Set(entries).size !== entries.length) fail(ref, field, 'expected unique names');
+};
+const ntrPleas: Rule = (value, ref, field) => {
+    const entries = readDenseArray(value);
+    if (!entries?.length) return fail(ref, field, 'expected nonempty array');
+    if (entries.some((entry, i) => !Number.isSafeInteger(entry) || (entry as number) <= 0 ||
+        i > 0 && (entries[i - 1] as number) <= (entry as number)))
+        fail(ref, field, 'expected descending positive integers');
+};
+
+export function validateNpcNtr(value: unknown): NpcNtrCatalog {
+    const ref = 'npc-ntr.json#', stat = integerInRange(0, 100), loss = integerInRange(-Number.MAX_SAFE_INTEGER, 0);
+    const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'], venues = ['tavern', 'brothel', 'slum'];
+    const spots = ['post', ...venues], tiers = ['pure', 'curious', 'willing', 'corrupted'];
+    const fields = (keys: string[], rule: Rule) => ntrObject(Object.fromEntries(keys.map(key => [key, rule])));
+    const template = (...tokens: string[]): Rule => (raw, file, field) => {
+        text(raw, file, field);
+        for (const token of tokens) if (!(raw as string).includes(token)) fail(file, field, 'expected ' + token);
+    };
+    const bodyParts: Rule = (raw, file, field) => {
+        const data = record(raw, file, field);
+        for (const key of Object.keys(data)) if (!parts.includes(key)) fail(file, child(field, key), 'unknown part');
+        fields(parts, list(text))(data, file, field);
+    };
+    const views: Rule = (raw, file, field) => {
+        ntrMap(ntrObject({ clear: boolean, identifies: boolean, playerArousal: stat }))(raw, file, field);
+        if (!Object.values(raw as NpcNtrCatalog['peek']['views']).some(view => view.clear))
+            fail(file, field, 'expected at least one clear view');
+    };
+    try {
+        ntrObject({
+            marker: literal('TRIAL'), gate: ntrObject({ bondMin: stat }),
+            tiers: fields(['curious', 'willing', 'corrupted'], stat), coreSharePercent: stat, settlePerWeek: nonnegative,
+            neglectThresholds: fields(['veryClose', 'close', 'warm'], tuple([stat, positive])),
+            plan: ntrObject({ tierPercent: fields(tiers, stat), perNeglectWeekPercent: stat, corruptionDivisor: positive,
+                arousalDivisor: positive, capPercent: stat, encounterPercent: fields(tiers, stat), laneWeightBonus: nonnegative }),
+            regulars: ntrObject({ max: integerInRange(1, 3), familiarFacePercent: stat,
+                classWeights: fields(venues, fields(['merchants', 'luminaries', 'free', 'makers', 'bound'], positive)), names: ntrNames }),
+            intervene: ntrObject({ basePercent: stat, perTierPercent: stat, trustDivisor: positive,
+                clamp: tuple([stat, stat]), successLive: loss }),
+            outcomes: ntrObject({ harassment: ntrObject({ live: stat, neglectLive: stat, pureStress: stat, arousal: stat }),
+                encounter: ntrObject({ live: stat, sexExp: tuple([stat, stat]), lightShame: stat, darkCorruption: stat,
+                    cityCorruptionCapPerWeek: stat }) }),
+            tierBehaviour: ntrObject({ curious: ntrObject({ consent: loss, affectionPerWeek: loss, respectPerWeek: loss }),
+                willing: ntrObject({ consent: loss, affectionPerWeek: loss, respectPerWeek: loss, jealousyPercent: stat }),
+                corrupted: ntrObject({ consent: loss, refusePercent: stat, affectionPerWeek: loss, respectPerWeek: loss, skipPercent: stat }) }),
+            letGo: ntrObject({ skipPercent: stat, distractedBonusPercent: stat }),
+            style: ntrObject({ publicMin: stat, preference: fields(['novelty', 'roleplay', 'privacy', 'tenderness'], integer),
+                flaw: fields(['proud', 'impatient', 'greedy', 'jealous', 'lazy'], integer), coverPercent: stat,
+                showOff: ntrObject({ joy: stat, stress: loss }) }),
+            gossip: ntrObject({ closenessMin: stat, percent: stat }), pleas: ntrPleas, confrontationsMax: positive,
+            venues: list(oneOf(...venues)),
+            body: ntrObject({ parts: bodyParts, intimacyAct: fields(parts, text),
+                harassmentParts: fields(['mouth', 'breast', 'vagina', 'ass'], text),
+                extras: fields(['mouth', 'vagina'], tuple([text, stat])), labels: ntrMap(text) }),
+            text: ntrObject({ warning: fields(['harassment', 'encounter'], template('{name}')), excuse: list(template('{name}')),
+                event: fields(['harassment', 'encounter'], template('{name}')), tierUp: fields(['curious', 'willing', 'corrupted'], template('{name}')),
+                stranger: text, letGo: template('{name}'), peeked: template('{spot}'), caught: template('{name}'), view: ntrMap(text) }),
+            peek: ntrObject({ caughtPercent: stat, caughtMax: nonnegative, coverPerCatchPercent: stat, stylePerCatch: stat,
+                spots: fields(spots, text), clearPercent: stat, views, spotCover: fields(spots, text) }),
+        })(value, ref, '');
+        const data = value as NpcNtrCatalog;
+        if (!(data.tiers.curious < data.tiers.willing && data.tiers.willing < data.tiers.corrupted))
+            fail(ref, 'tiers', 'expected ascending thresholds');
+        if (data.intervene.clamp[0] > data.intervene.clamp[1]) fail(ref, 'intervene.clamp', 'expected ascending bounds');
+        for (const [part, acts] of Object.entries(data.body.parts)) {
+            for (const act of [...acts, 'earlier']) text(data.body.labels[act], ref, 'body.labels.' + act);
+            if (!acts.includes(data.body.intimacyAct[part])) fail(ref, 'body.intimacyAct.' + part, 'expected an act of ' + part);
+        }
+        for (const [part, act] of Object.entries(data.body.harassmentParts))
+            if (!data.body.parts[part].includes(act)) fail(ref, 'body.harassmentParts.' + part, 'expected an act of ' + part);
+        for (const [part, [act]] of Object.entries(data.body.extras))
+            if (!data.body.parts[part].includes(act)) fail(ref, 'body.extras.' + part, 'expected an act of ' + part);
+        for (const spot of spots) {
+            const viewId = data.peek.spotCover[spot as keyof typeof data.peek.spotCover];
+            if (!Object.hasOwn(data.peek.views, viewId) || data.peek.views[viewId].clear !== false)
+                fail(ref, 'peek.spotCover.' + spot, 'expected an obscured view');
+        }
+        for (const [id, view] of Object.entries(data.peek.views))
+            template(...(view.clear ? view.identifies ? ['{name}', '{man}'] : ['{name}'] : ['{spot}']))(data.text.view[id], ref, 'text.view.' + id);
+        return data;
+    } catch (error) {
+        if (error instanceof CatalogError && error.ref === ref) error.message = error.message.replace(ref + '.', ref);
+        throw error;
+    }
 }

@@ -22,7 +22,7 @@ it('preserves Market manager posts in both economies and adds Town Hall', () => 
 });
 
 import { TRIAL_BUILDINGS } from '../../index.js';
-it('pins all twenty-five active town building names to the approved catalog', () => {
+it('pins all twenty-six active town building names to the approved catalog', () => {
   const names = {
     "watch-house": "Watch House", "military-barracks": "Military Barracks",
     'common-housing': 'Common Housing',
@@ -48,6 +48,7 @@ it('pins all twenty-five active town building names to the approved catalog', ()
     guild: 'Guild',
     'auction-house': 'Auction House',
     'slave-market': 'Slave Market',
+    brothel: 'Brothel',
   };
   expect(Object.fromEntries(Object.entries(TRIAL_BUILDINGS)
     .filter(([, definition]) => definition.terrain.includes('town'))
@@ -59,7 +60,6 @@ it('pins reserved staff metadata without enabling reserved buildings', () => {
   expect(Object.fromEntries(Object.entries(SOCIETY_BUILDINGS)
     .filter(([, info]) => info.reserved)
     .map(([id, info]) => [id, { staff: info.staff, reserved: info.reserved }]))).toEqual({
-    brothel: { staff: null, reserved: true },
     'black-market': { staff: null, reserved: true },
     arena: { staff: null, reserved: true },
   });
