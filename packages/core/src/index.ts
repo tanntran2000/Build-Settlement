@@ -1,4 +1,4 @@
-export * from "./domain/character.js";
+﻿export * from "./domain/character.js";
 export * from "./domain/population.js";
 export * from "./domain/relationship.js";
 export * from "./domain/memory.js";
@@ -65,3 +65,5 @@ export { validateNpcBonds } from './data/validate.js';
 export * from './bonds/rules.js';
 export { deepFreeze } from './data/validate.js';
 export { createSeededRandom } from './world/random.js';
+export * from './ntr/catalog.js';
+export { validateNpcNtr, CatalogError } from './data/validate.js';
