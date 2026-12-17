@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.6 **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt v0.6 (Recommended)". v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
+**Status:** v0.7 **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -47,6 +47,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 18. Meaning of letting her go: "\"Buông\" có nghĩa là người chơi (Player) sẽ ko để tâm hay cố gắng tạo quan hệ với NPC đó nữa và cho NPC tự do làm" (§9.3).
 19. Peeking: "tôi khá thích cơ chế có địa điểm mà NPC đó lén lút giao hợp với người khác và Player có thể chọn để rình và xem trộm", placed by "Gộp vào P7-E (Recommended)" (§7.2).
 20. What a peek gives: "Arousal Player + có thể bị bắt gặp (Recommended)" (§7.2).
+21. Peek views: "2 mức là mức chỉ thấy bóng đen sau vật thể như bạn đề xuất / Mức thấy được mờ là cơ thể của 2 người nhưng bị mờ do: ánh đèn, hơi nước, rèm che... / còn 3 mức là / Thấy toàn bộ cơ thể 2 người như hình / Thấy chỉ 1 nửa cơ thể NPC (Nữ) và toàn thân với Nam / Thấy toàn bộ cơ thể NPC (nữ) và 1 phần cơ thể (thường dương vật, tay, chân,..) của nam"; values approved with "Duyệt v0.7 (Recommended)" (§7.3).
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -126,11 +127,23 @@ An event the Boundaries grid allows (§10) still shows its warning, but Interven
 ### 7.2 Peek (owner decisions 19–20)
 - **Hiding spot:** each venue has one spot in data (TRIAL text): post "a gap in the storeroom door", Tavern "the back room", Brothel "the wagon behind the Brothel", Slum "a boarded window in the alley". The warning names the venue, never the spot or the man.
 - **Scene:** the report and her sheet show a short line ("You watched through a boarded window in the alley.") and an image frame for the spot. Images stay empty until P7-ART; the frame reads well empty.
-- **Result:** the Player's Arousal +15 (TRIAL). On an unapproved event, the event is **discovered** (§9.2) unless she covers it (§9.1).
+- **Result:** the Player's Arousal by view (§7.3). On an unapproved event, the event is **discovered** (§9.2) unless she covers it (§9.1).
 - **Caught:** on a hidden, unapproved event, a seeded roll (TRIAL 15 %) means she notices him. The report says so. Her `caught` count rises by 1 (max 3):
   - Light (style < 50): she hides harder: her cover chance +10 per catch.
   - Dark (style ≥ 50 after the catch): her style score +10 per catch, so she turns public sooner.
   - A public event is never "caught": she wants to be seen.
+
+### 7.3 Peek views (owner decision 21)
+A peek that is not covered shows one of five views (seeded, TRIAL):
+1. **Obscured or clear:** 50 % / 50 %; a public event is always clear.
+2. **Obscured views**, chosen by the spot's cover in data (tent, screen, wall → Shadow; steam, curtain, lamp glare → Blur). The event is discovered but the man is **not identified**: its confrontation card reads "a man" and his lane stays hidden.
+   - **Shadow:** dark shapes behind the cover. Player Arousal +5.
+   - **Blur:** both bodies, blurred by light, steam or a curtain. Player Arousal +10.
+3. **Clear views**, one of three with equal chance:
+   - **Both:** both bodies in full. The man is identified. Arousal +15.
+   - **Him:** half of her, all of him. The man is identified. Arousal +10.
+   - **Her:** all of her, part of him. The man is not identified. Arousal +15.
+- An identified man's lane is shown on her sheet as discovered. Each view has an image slot per venue in data, empty until P7-ART; more views need data only.
 
 ## 8. Tier behaviour
 
@@ -213,7 +226,7 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 
 ## 14. Data, save and checks
 
-- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'peek' | null, caught: 0–3, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
+- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'peek' | null, caught: 0–3, lastView: view id | null, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
 - **Body record per NPC:** `body: { [part]: { [act]: { [partnerKey]: count } } }`, partner keys `player`, `strangers` and regular ids; zero entries are not stored. Old per-part counters migrate into a single row per part labelled "Earlier" with partners "You" and "Strangers", so no history is lost. About 300 bytes per NPC at most.
 - One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed, `letGo` false.
 - **Data file** `npc-ntr.json` with validator (DATA-01 pattern): every TRIAL value above, venue and class weights, regular names, warning, excuse and tier-up texts.

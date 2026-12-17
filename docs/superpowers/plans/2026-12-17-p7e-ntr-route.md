@@ -250,3 +250,14 @@ Owner (Tân), 2026-12-17, verbatim: "Gộp vào P7-E (Recommended)" and "Arousal
 - **UI (E4):** the Peek button replaces Watch; after a Peek, the scene line and an empty image frame for the spot; `npcNtrView` gains `peek: { spot: string; line: string } | null`.
 - **Tests:** E1.1 pins the new data and the missing-spot error; E1.2 rejects `caught` 4; E2.2 adds Player Arousal +15, the catch at 15 % with cap 3, cover +10 per catch (Light), style +10 per catch (Dark), and no catch on public or approved events; E3.1 renames Watch to Peek.
 - The Activity tab idea (owner screenshots) goes to the back of the queue, not into P7-E.
+
+### Correction 2 (2026-12-17): five peek views (spec v0.7 §7.3)
+
+Owner (Tân), 2026-12-17: decision 21 (spec §2, verbatim there) and "Duyệt v0.7 (Recommended)".
+- **Decision 1 data:** `peek` gains `"clearPercent": 50`, `"views": { "shadow": { "clear": false, "identifies": false, "playerArousal": 5 }, "blur": { "clear": false, "identifies": false, "playerArousal": 10 }, "both": { "clear": true, "identifies": true, "playerArousal": 15 }, "him": { "clear": true, "identifies": true, "playerArousal": 10 }, "her": { "clear": true, "identifies": false, "playerArousal": 15 } }` and `"spotCover": { "post": "shadow", "tavern": "blur", "brothel": "blur", "slum": "shadow" }`; `playerArousal` 15 from Correction 1 is removed. Texts per view: `"view": { "shadow": "Only shadows moved behind {spot}.", "blur": "Two shapes, blurred through {spot}.", "both": "You saw {name} and {man} clearly.", "him": "You saw {man} clearly, and part of {name}.", "her": "You saw {name} clearly; the man stayed half hidden." }`. The validator requires every `spotCover` value to be an obscured view and at least one clear view.
+- **Decision 2 types:** `NpcNtr` gains `lastView: string | null` after `caught`; `discovered` gains a lane only when the view identifies the man; an obscured or unidentified view adds the confrontation with `laneId` kept internally and shown as "a man".
+- **Decision 3 invariants:** `lastView` is null or a key of `peek.views`.
+- **Decision 4 salts:** view `ntr-view:<week>:<npcId>`.
+- **Decision 5:** `emptyNtr()` and the v17 upgrade set `lastView: null`.
+- **E2.2 tests:** clear 50 % at the draw edge; public always clear; spot cover picks Shadow or Blur; clear view equal thirds; Arousal per view; identify rules; the confrontation text "a man" for unidentified views.
+- **E4:** the scene shows the view line and an empty image frame for venue × view; `npcNtrView.peek` becomes `{ spot: string; view: string; line: string } | null`.
