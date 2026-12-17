@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.4 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
+**Status:** v0.5 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -43,6 +43,8 @@ P7-E brainstorm (Tân, 2026-12-17):
 14. From the reference study: "Live/Core (Recommended)", "Thanh riêng cho từng gã (Recommended)", "Báo trước + 3 lựa chọn (Recommended)", "Bảng ranh giới".
 15. Letting her go: "Khi NPC trở nên quá sâu thì Player có thể buông và cho NPC hoạt động như bình thường nhưng tỉ lệ lơ đãng và trốn việc để gặp tình nhân vẫn cao khiến hiệu suất công việc giảm" (§9.3).
 16. Body history: "tôi cần NPC có bản thiết kế status cơ thể giống như thế này" (owner screenshots of a body-history panel), placed by "Gộp vào P7-E (Recommended)" (§13.1).
+17. Future body parts: "sau này sẽ thêm các bộ phận khác như armpit, foot,... nhưng là cơ chế sau này trước mắt chưa cần nhưng nên chuẩn bị để nhớ" (§13.1, §14).
+18. Meaning of letting her go: "\"Buông\" có nghĩa là người chơi (Player) sẽ ko để tâm hay cố gắng tạo quan hệ với NPC đó nữa và cho NPC tự do làm" (§9.3).
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -145,11 +147,13 @@ Each NPC has a **style score** = her Mind (0 Light … 100 Dark) + trait modifie
 
 - Undiscovered events never create cards. Approved events never create cards.
 
-### 9.3 Let her go (owner decision 15)
-When her level is **Corrupted**, the sheet offers **Let her go** (no action point, confirmed by a dialog).
-- She lives normally with the Player again: the Corrupted rows of §8 toward the Player (consent penalty, refusal chance, affection and respect loss) stop; her open Confrontation cards are cleared and no new ones are made.
-- Her lovers stay: events still happen with no warning choice, as open report lines; her lanes keep their values and still grow.
+### 9.3 Let her go (owner decisions 15 and 18)
+When her level is **Corrupted**, the sheet offers **Let her go** (no action point, confirmed by a dialog). It means the Player gives up on her as a partner: he stops caring for the relationship and leaves her free.
+- **The relationship stops:** Date and Intimacy are no longer offered to her; she makes no requests to the Player; she leaves the attention count (no `weeksNeglected`, no jealousy toward or from her over the Player); her bond arc (P7-D) stops advancing. Talk, Praise, Discipline and Order rest stay, as with any household member.
+- **No more conflict:** the Corrupted rows of §8 toward the Player (consent penalty, refusal chance, affection and respect loss) stop; her Confrontation cards are cleared and no new ones are made; no warning choices are offered.
+- **She is free:** her encounters still happen, as open report lines; her lanes keep their values and still grow; they never raise Sharing (the Player did not share her, he let her go).
 - **Work suffers:** she skips work 35 % of weeks (TRIAL); in weeks she works, her post bonus is cut by 30 % (TRIAL, "distracted").
+- She stays in the household: she can still be moved, posted or sold as today.
 - Let her go is lasting in P7-E: it cannot be undone. P7-G may read it (a let-go NPC is more likely to turn on a kidnap).
 
 ## 10. Boundaries grid (approve)
@@ -190,6 +194,7 @@ All rolls use new seeded streams of their own.
 A new tab on the NPC sheet, **Body history**, replacing the per-part sex counters now on the History tab (the 18+ tab keeps Lust, Arousal, Beauty).
 - **Grid:** one card per body part, the five parts Haven already uses (Hand, Mouth, Breast, Vagina, Ass). Each card: an image slot, the part name, her Sex-exp tier for that part (Novice, Professional, Expert, as today), the total recorded count, and "Open details".
 - **Details page:** "Back to grid", previous/next part buttons, the image slot, and one row per act for that part: the act name, its count, and the partners recorded ("You", each regular by name, "Strangers"), or "No recorded partners".
+- **Parts and acts come from data, not code:** the part list and each part's acts are entries in the data file, and the record is keyed by their ids, so later parts (the owner named armpit and foot, decision 17) are a data addition plus their image slots, with no save shape change. P7-E ships only the five parts below.
 - **Acts per part (TRIAL list in data, labels short and clinical):** Hand — Handjob; Mouth — Kissing, Oral, Swallow; Breast — Groped, Breast play; Vagina — Groped, Fingering, Sex, Creampie; Ass — Groped, Anal. "Groped" is what harassment events record (§7.1): the part touched is drawn by seed from Breast, Vagina, Ass and Mouth (a forced kiss counts as Kissing).
 - **Images:** empty frames in P7-E. Claude does not draw; the art step (P7-ART) fills them. The page must read well with no image.
 - Player intimacy actions (P7-C) and NTR encounters both write to this record; Sex-exp gains stay as today.
@@ -227,7 +232,7 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 4. Intervene success uses her tier and her trust, because the Player has no skills yet.
 5. Venues for "DJ bar": the Tavern at night; no new building.
 6. Two new traits `bold` and `shy` to feed the style score.
-7. Confrontation answers are Plead / Allow from now. The earlier "Release her" answer is replaced by Let her go (§9.3), offered only at Corrupted and lasting.
+7. Confrontation answers are Plead / Allow from now. The earlier "Release her" answer is replaced by Let her go (§9.3), offered only at Corrupted and lasting. After it, Date and Intimacy are closed to her and her bond arc stops; Talk, Praise, Discipline and Order rest stay.
 8. Sharing has no gameplay effect in P7-E beyond the report.
 9. Corrupted's weekly affection and respect losses stop at the bond gate, so the final level lasts (decision 11).
 10. Confrontation cards capped at 5 per NPC.
