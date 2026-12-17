@@ -277,3 +277,9 @@ Owner (Tân), 2026-12-17, verbatim: "thêm vào cùng tính năng tính số l�
 - **Writers (E2/E3):** Player intimacy → together; unapproved harassment or encounter → cheating; approved → shared.
 - **Tests:** E1.2 adds the sum invariant (a broken sum is rejected) and the migration split; E2/E3 assert the `how` bucket of each write; E4 asserts the bar labels and counts.
 - **E4:** `npcBodyView` parts gain `how: { together: number; cheating: number; shared: number }`; the details page shows the bar with text labels and counts (not colour alone).
+
+### Correction 5 (2026-12-17): Relationship tab (spec v0.9)
+
+Owner (Tân), 2026-12-17, verbatim: "Tab Relationship riêng (Recommended)"; Journal, moods and profile text: "Xếp sau P7-E (Recommended)" (queued).
+- **E4 only, no state or save change:** the "Outside" block becomes a new Relationship tab on the NPC sheet with one card per bar (Player bond, each lane, Sharing, style hidden/public), each card showing Live, Core and the tier label, plus the Boundaries line and button; the warned event, Peek scene, confrontation cards and Let her go stay on this tab. `NpcOutsideBlock.svelte` in the E4 allowlist is renamed `NpcRelationshipTab.svelte`; `npcNtrView` gains `bond: { live: number; tier: string }` and `style: 'hidden' | 'public'`.
+- E1–E3 are unchanged.

@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.8 **G1 approved** by the owner (Tân), 2026-12-17: v0.8 adds "How it happened" per body part (§13.1, decision 22); v0.7 was approved verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
+**Status:** v0.9 **G1 approved** by the owner (Tân), 2026-12-17: v0.9 moves the NTR bars to a Relationship tab (§13, decision 23); v0.8 adds "How it happened" per body part (§13.1, decision 22); v0.7 was approved verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -49,6 +49,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 20. What a peek gives: "Arousal Player + có thể bị bắt gặp (Recommended)" (§7.2).
 21. Peek views: "2 mức là mức chỉ thấy bóng đen sau vật thể như bạn đề xuất / Mức thấy được mờ là cơ thể của 2 người nhưng bị mờ do: ánh đèn, hơi nước, rèm che... / còn 3 mức là / Thấy toàn bộ cơ thể 2 người như hình / Thấy chỉ 1 nửa cơ thể NPC (Nữ) và toàn thân với Nam / Thấy toàn bộ cơ thể NPC (nữ) và 1 phần cơ thể (thường dương vật, tay, chân,..) của nam"; values approved with "Duyệt v0.7 (Recommended)" (§7.3).
 22. How it happened: "thêm vào cùng tính năng tính số lần quan hệ đối với từng bộ phận" (§13.1, §14). Marriage: "Thêm cơ chế hôn nhân" — a new idea, queued after P7-E, not in this spec.
+23. Relationship tab: "Tab Relationship riêng (Recommended)" (§13). Journal, moods (Horny/Lonely) and the About me / perspective / loved gifts profile: "Xếp sau P7-E (Recommended)" — queued, not in this spec.
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -211,7 +212,7 @@ All rolls use new seeded streams of their own.
 
 ## 13. UI (PC first)
 
-- **NPC sheet, Profile tab:** an "Outside" block: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Peek buttons; after a Peek, the scene line and the spot's image frame; Confrontation cards; a Boundaries button opening the grid; at Corrupted, a Let her go button with a confirm dialog, and a "let go" label afterwards.
+- **NPC sheet, Relationship tab** (new tab, owner decision 23; it replaces the "Outside" block planned for the Profile tab): one card per bar, each with Live, Core and tier label — her bond with the Player, each lane, Sharing and her style (hidden / public) — plus a Boundaries line and button. Its content: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Peek buttons; after a Peek, the scene line and the spot's image frame; Confrontation cards; a Boundaries button opening the grid; at Corrupted, a Let her go button with a confirm dialog, and a "let go" label afterwards.
 - **Week report:** warnings, excuses, discovered events and tier-up lines grouped under the NPC, P7-D letter style. A tier-up line is written in her voice, short and non-graphic (TRIAL text in data).
 - **Build menu:** the Brothel. **Date:** the Brothel as a venue.
 - The E09 focus-ring audit covers the new buttons at 1280 and 1600 px.
