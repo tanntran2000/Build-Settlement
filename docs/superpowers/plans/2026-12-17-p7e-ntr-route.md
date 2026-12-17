@@ -267,3 +267,13 @@ Owner (Tân), 2026-12-17: decision 21 (spec §2, verbatim there) and "Duyệt v0
 Owner (Tân), 2026-12-17, verbatim: "Dùng withPlayer (Recommended)" and "Duyệt 86 file, sang RED (Recommended)".
 - **Decision 5 body mapping:** the Player's earlier counts come from the existing key `withPlayer.<part>` (written at `simulation/src/npc-interaction-command.ts:69`); `sex.<part>.player` is read only when `withPlayer.<part>` is absent; the two are never summed; a present `withPlayer.<part>` wins even at zero; zero entries are omitted; the original counters stay. Exact tests cover the precedence.
 - **E1 allowlist:** the 86 paths in the Builder's Step 0 `allowlist.json` (22 plan product paths, 45 existing tests, 6 new tests and baselines, 10 v18 fixtures, 3 golden and proof paths) and the before → after rows in its `BEFORE-AFTER.md`, with Corrections 1 and 2 folded into the new files. No new per-test timeout.
+
+### Correction 4 (2026-12-17): How it happened per part (spec v0.8)
+
+Owner (Tân), 2026-12-17, verbatim: "thêm vào cùng tính năng tính số lần quan hệ đối với từng bộ phận". Marriage ("Thêm cơ chế hôn nhân") is a new idea queued after P7-E, not in this plan.
+- **Decision 2 type:** `NpcBody = Partial<Record<string, { acts: Partial<Record<string, Partial<Record<string, number>>>>; how: { together: number; cheating: number; shared: number } }>>`; a part entry exists only when it has a non-zero act; `how` keeps zeros.
+- **Decision 3 invariants:** for every part, `together + cheating + shared` equals the sum of all act counts on that part; all are safe non-negative integers.
+- **Decision 5:** `bodyFromCounters` puts Player "Earlier" counts into `how.together` and outsider "Earlier" counts into `how.cheating`; `addBody(body, part, act, partner, how: 'together' | 'cheating' | 'shared')`.
+- **Writers (E2/E3):** Player intimacy → together; unapproved harassment or encounter → cheating; approved → shared.
+- **Tests:** E1.2 adds the sum invariant (a broken sum is rejected) and the migration split; E2/E3 assert the `how` bucket of each write; E4 asserts the bar labels and counts.
+- **E4:** `npcBodyView` parts gain `how: { together: number; cheating: number; shared: number }`; the details page shows the bar with text labels and counts (not colour alone).

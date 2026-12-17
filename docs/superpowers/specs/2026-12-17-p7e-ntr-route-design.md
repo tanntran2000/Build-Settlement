@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.7 **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
+**Status:** v0.8 **G1 approved** by the owner (Tân), 2026-12-17: v0.8 adds "How it happened" per body part (§13.1, decision 22); v0.7 was approved verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -48,6 +48,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 19. Peeking: "tôi khá thích cơ chế có địa điểm mà NPC đó lén lút giao hợp với người khác và Player có thể chọn để rình và xem trộm", placed by "Gộp vào P7-E (Recommended)" (§7.2).
 20. What a peek gives: "Arousal Player + có thể bị bắt gặp (Recommended)" (§7.2).
 21. Peek views: "2 mức là mức chỉ thấy bóng đen sau vật thể như bạn đề xuất / Mức thấy được mờ là cơ thể của 2 người nhưng bị mờ do: ánh đèn, hơi nước, rèm che... / còn 3 mức là / Thấy toàn bộ cơ thể 2 người như hình / Thấy chỉ 1 nửa cơ thể NPC (Nữ) và toàn thân với Nam / Thấy toàn bộ cơ thể NPC (nữ) và 1 phần cơ thể (thường dương vật, tay, chân,..) của nam"; values approved with "Duyệt v0.7 (Recommended)" (§7.3).
+22. How it happened: "thêm vào cùng tính năng tính số lần quan hệ đối với từng bộ phận" (§13.1, §14). Marriage: "Thêm cơ chế hôn nhân" — a new idea, queued after P7-E, not in this spec.
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -224,10 +225,12 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 - **Images:** empty frames in P7-E. Claude does not draw; the art step (P7-ART) fills them. The page must read well with no image.
 - Player intimacy actions (P7-C) and NTR encounters both write to this record; Sex-exp gains stay as today.
 
+- **How it happened (owner decision 22):** each part's details page shows a segmented bar with counts above the act rows: **Together** (with the Player), **Cheating** (an unapproved event), **Shared** (an event the Boundaries grid allowed). Every act recorded on a part adds 1 to exactly one of the three. The "Earlier" rows count as Together for the Player and Cheating for outsiders.
+
 ## 14. Data, save and checks
 
 - **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'peek' | null, caught: 0–3, lastView: view id | null, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
-- **Body record per NPC:** `body: { [part]: { [act]: { [partnerKey]: count } } }`, partner keys `player`, `strangers` and regular ids; zero entries are not stored. Old per-part counters migrate into a single row per part labelled "Earlier" with partners "You" and "Strangers", so no history is lost. About 300 bytes per NPC at most.
+- **Body record per NPC:** `body: { [part]: { acts: { [act]: { [partnerKey]: count } }, how: { together, cheating, shared } } }`, partner keys `player`, `strangers` and regular ids; zero entries are not stored. Old per-part counters migrate into a single row per part labelled "Earlier" with partners "You" and "Strangers", so no history is lost. About 300 bytes per NPC at most.
 - One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed, `letGo` false.
 - **Data file** `npc-ntr.json` with validator (DATA-01 pattern): every TRIAL value above, venue and class weights, regular names, warning, excuse and tier-up texts.
 - **Invariants:** Live ≥ Core; all values in [0, 100]; at most 3 regulars and 4 lanes; a planned event only for a gated NPC; a Mansion NPC has no planned event and no new Live gain; confrontations only for unapproved discovered events and never while `letGo`; `letGo` only at Corrupted or above Core 75 at the time it was set.
