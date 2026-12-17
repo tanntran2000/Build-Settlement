@@ -289,3 +289,8 @@ Owner (Tân), 2026-12-17, verbatim: "Tab Relationship riêng (Recommended)"; Jou
 E1 GREEN measured 203,425 B gzip against 198,881 B at base, which is over the 200,000 B cap. Owner (Tân), 2026-12-17, verbatim: "Nâng giới hạn", then "250 KB".
 - **Global Constraints (UI):** the first download stays under **250,000 B gzip**. Every PR reports its delta against its base. A PR that brings the first download to 250,000 B or more is a HOLD. The +300 B per-PR growth stop from the E1 GREEN brief is withdrawn.
 - AGENTS.md §2.3 changes from "< 200KB gzip" to "< 250KB gzip" in the next roadmap docs PR. That PR also carries the post-P7-E queue order. The owner merges it.
+
+### Correction 7 (2026-12-17): first-download test follows the 250 KB cap
+
+Owner (Tân), 2026-12-17, verbatim: "Cho sửa, thêm vào E1 (Recommended)".
+- The E1 allowlist gains `tests/e2e/first-download.spec.ts` (87 paths). Only lines 7, 8 and 49 change: 200 KB → 250 KB, `BUDGET = 200_000` → `250_000`, and "under 200,000 B gzip" → "under 250,000 B gzip". No other assertion changes.
