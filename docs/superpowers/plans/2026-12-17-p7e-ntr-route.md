@@ -283,3 +283,9 @@ Owner (Tân), 2026-12-17, verbatim: "thêm vào cùng tính năng tính số l�
 Owner (Tân), 2026-12-17, verbatim: "Tab Relationship riêng (Recommended)"; Journal, moods and profile text: "Xếp sau P7-E (Recommended)" (queued).
 - **E4 only, no state or save change:** the "Outside" block becomes a new Relationship tab on the NPC sheet with one card per bar (Player bond, each lane, Sharing, style hidden/public), each card showing Live, Core and the tier label, plus the Boundaries line and button; the warned event, Peek scene, confrontation cards and Let her go stay on this tab. `NpcOutsideBlock.svelte` in the E4 allowlist is renamed `NpcRelationshipTab.svelte`; `npcNtrView` gains `bond: { live: number; tier: string }` and `style: 'hidden' | 'public'`.
 - E1–E3 are unchanged.
+
+### Correction 6 (2026-12-17): first-download budget raised to 250 KB
+
+E1 GREEN measured 203,425 B gzip against 198,881 B at base, which is over the 200,000 B cap. Owner (Tân), 2026-12-17, verbatim: "Nâng giới hạn", then "250 KB".
+- **Global Constraints (UI):** the first download stays under **250,000 B gzip**. Every PR reports its delta against its base. A PR that brings the first download to 250,000 B or more is a HOLD. The +300 B per-PR growth stop from the E1 GREEN brief is withdrawn.
+- AGENTS.md §2.3 changes from "< 200KB gzip" to "< 250KB gzip" in the next roadmap docs PR. That PR also carries the post-P7-E queue order. The owner merges it.
