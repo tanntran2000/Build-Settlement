@@ -1702,3 +1702,23 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/roadmap-03-pr139/`](https://github.com/tanntran2000/Build-Settlement/tree/42e8bfc41ea0457dca7ce9c26508ecd0a468e8b6/docs/verification/roadmap-03-pr139) on `docs/roadmap-03-evidence` (`42e8bfc`).
 - **Owner instructions** (verbatim): "road-map -> gói dọn -> P7-E còn voice từ từ tính".
 - **Disclosed.** The #139 entry itself lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand.
+
+## MAINT-01 (R-038 per-NPC copies, week report NPC type, focus ring test) — PR #140 G6 (2026-12-17 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `d363679`.
+
+- **What changed.** Every simulation command that copies the session now gives each NPC record its own copy (R-038, nine sites; End Week keeps 18 copies). The week report NPC list has one exported `WeekReportNpcContext` type. The E09 audit checks the focus ring against the viewport and every scrolling ancestor at 1280 and 1600 px.
+- **Merge.** PR #140 (`feat/maint-01`, three commits plus Correction 3, 13 files) was merged under G5 at 2026-12-17T02:43:45Z (GitHub account `tanntran2000`).
+  - Merge commit: `d363679afe914a08464c1214e66b434e7e607432`, with parents `1cdf323` and `ae7576a`.
+  - Accepted head: `ae7576a783e3ffd71c91983acf4a1b8d163d6e6e`. Base: `1cdf323` (ROADMAP-03 #139 merged).
+- **Trees.** The merge tree `32cb9b5330c434df29af9e98528f11f306daaa7e` is identical to the accepted head tree `32cb9b5330c434df29af9e98528f11f306daaa7e`. Claude checked this locally.
+- **Main CI.** Quality Gate run [49961705048](https://github.com/tanntran2000/Build-Settlement/actions/runs/49961705048) (push, at the merge SHA). SUCCESS:
+  - unit test files: 202/202;
+  - smoke: 554/554 (28.9 min).
+- **Pre-merge.**
+  - **Builder** gpt-6.1-sol xhigh (thread `mcp:d4ecf481`): Step 0 HOLD → Correction 1; gate 6 HOLD (21 copies vs 18) → Correction 2; two tooling HOLDs released by Claude (size script, partial edit).
+  - **Astra 6.2 high:** round 1 at `8764957` FAIL with one P2 test gap (thread `mcp:9be39276`) → Correction 3 (test only) → round 2 at `ae7576a` PASS (thread `mcp:81d52916`).
+  - **Claude Tester at `ae7576a`:** gates 1–7 exit 0 (154 architecture, 4,182 unit), smoke 554/554. PR CI run 49944401356 succeeded at the same head. First download +66 B gzip (limit +100 B).
+- **Evidence.** [`docs/verification/maint-01-pr140/`](https://github.com/tanntran2000/Build-Settlement/tree/67e5893da6fa58236644300d2498b2293b7aecbc/docs/verification/maint-01-pr140) on `docs/maint-01` (`67e5893`).
+- **Owner instructions** (verbatim): "road-map -> gói dọn -> P7-E còn voice từ từ tính"; "Duyệt WP, sửa cả 9 chỗ (Recommended)"; "A: NPC thường giữ nguyên; NPC dùng chung thì tách ra (Recommended)"; "Sửa lại chỗ 8 và 9, giữ 18 lần copy (Recommended)"; "Sửa test, chạy lại, Astra xem lại (Recommended)"; merge report "140 đã merge và xanh".
+- **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand.
