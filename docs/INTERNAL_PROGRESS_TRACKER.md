@@ -1722,3 +1722,23 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/maint-01-pr140/`](https://github.com/tanntran2000/Build-Settlement/tree/67e5893da6fa58236644300d2498b2293b7aecbc/docs/verification/maint-01-pr140) on `docs/maint-01` (`67e5893`).
 - **Owner instructions** (verbatim): "road-map -> gói dọn -> P7-E còn voice từ từ tính"; "Duyệt WP, sửa cả 9 chỗ (Recommended)"; "A: NPC thường giữ nguyên; NPC dùng chung thì tách ra (Recommended)"; "Sửa lại chỗ 8 và 9, giữ 18 lần copy (Recommended)"; "Sửa test, chạy lại, Astra xem lại (Recommended)"; merge report "140 đã merge và xanh".
 - **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand.
+
+## P7-E E1 (NTR data, state, body record, Brothel, ruleset 18) — PR #141 G6 (2026-12-18 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `e762c9d`.
+
+- **What changed.** The NTR catalog (`npc-ntr.json`) and its validator; per-NPC NTR state (lanes, plans, confrontations, `caught`, `lastView`) and a body record per part with act counts and how buckets (together / cheating / shared) under an exact-sum invariant; the Brothel building in the Slum; ruleset `tile-society-18` with the v17 save upgrade and the v14–v16 chain. No End Week, command or UI behaviour yet (E2–E4).
+- **Merge.** PR #141 (`feat/p7e-e1-ntr-state`, five commits, 88 files) was merged under G5 at 2026-12-17T15:36:43Z (GitHub account `tanntran2000`).
+  - Merge commit: `e762c9d0ca3025347f17b38caba02ae9addec0d8`, with parents `d363679` and `0b47ce4`.
+  - Accepted head: `0b47ce4481e83d96a7af7a8eb988fb042a55e136`. Base: `d363679` (MAINT-01 #140 merged).
+- **Trees.** The merge tree `3a986f020969da8e5793260ae29d3a55758a3dbc` is identical to the accepted head tree `3a986f020969da8e5793260ae29d3a55758a3dbc`. Claude checked this locally.
+- **Main CI.** Quality Gate run [50090535967](https://github.com/tanntran2000/Build-Settlement/actions/runs/50090535967) (push, at the merge SHA). SUCCESS:
+  - unit: 207/207 files, 4,418/4,418 tests;
+  - smoke: 554/554 (23.4 min).
+- **Pre-merge.**
+  - **Builder** gpt-6.1-sol xhigh (thread `mcp:1e9ae442`): Step 0 HOLD → Correction 3; size HOLD → Correction 6 (first download cap 250,000 B); two missed pins → Corrections 7 and 8; timeouts at `3ef56c3` → owner-ordered isolation (25/25 pass) and full reruns.
+  - **Astra 6.2 high:** round 1 at `3ef56c3` FAIL, four P2 + one P3 (thread `mcp:b47e9e2c`) → Correction 9 → round 2 at `0b47ce4` PASS (thread `mcp:c0c22aa4`); its nonblocking P3 (`upgrade-v17.test.ts:278`) is fixed at the start of E2 (Correction 10).
+  - **Claude Tester at `0b47ce4`:** gates 1–7 exit 0 (154 architecture, 4,418 unit), smoke 554/554. PR CI run 50072613484 succeeded at the same head. First download 203,469 B gzip (+4,588 B vs `d363679`, cap 250,000 B).
+- **Evidence.** [`docs/verification/p7e-e1-pr141/`](https://github.com/tanntran2000/Build-Settlement/tree/2ce76a90d93e76806acd8233b3a0b531057b003d/docs/verification/p7e-e1-pr141) on `docs/p7-npc-design` (`2ce76a9`).
+- **Owner instructions** (verbatim): "Duyệt P7-E"; "Duyệt plan, giao E1 (Recommended)"; "Duyệt v0.6 (Recommended)"; "Duyệt v0.7 (Recommended)"; "Dùng withPlayer (Recommended)"; "Duyệt 86 file, sang RED (Recommended)"; "thêm vào cùng tính năng tính số lần quan hệ đối với từng bộ phận"; "Nâng giới hạn", "250 KB"; "Cho sửa, thêm vào E1 (Recommended)"; "Cho sửa, chạy tiếp (Recommended)"; "Chạy riêng rồi chạy lại (Recommended)"; "Sửa cả 5, Astra lần 2 (Recommended)"; "Sửa ở đầu E2, E1 gửi merge (Recommended)".
+- **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`, together with the AGENTS.md §2.3 change to 250 KB (Correction 6). Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand.
