@@ -1,216 +1,216 @@
-# P7-E — NPC ↔ city men: the NTR route (design spec v0.1)
+# P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.1 draft for G1. This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
+**Status:** v0.2 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
-- **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5 (neglect), §6.3 (gossip), §7 (NTR route), §9 (P7-E row), §12 (homes). P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
+- **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
+- **Reference study:** a structure-only study of one reference game, owner-supplied (local note `docs/research/2026-12-17-ntr-reference-study.md`, not committed). Nothing is copied; every mechanic below is rebuilt on Haven's weekly loop.
 
 All NPCs are female adults (18+). Adult content is mechanics only: stats, counters, outcomes and short non-graphic report lines. UI and data text is English. Public text never names other games. Every number marked TRIAL is a starting value for balance and lives in a data file.
 
 ## 1. Intent
 
-P7-C gave the Player a weekly budget of attention and counts the weeks an NPC goes without it. P7-D gave NPCs their own wants, friends and rivals. P7-E closes the loop: an NPC who is close to the Player, lives outside the Mansion, and is left alone too long starts to look elsewhere. A named man from the city appears, the Player sees clues, and he can win her back, confront it, or accept it. If he does nothing, she eventually leaves the city with that man.
+The NTR route is a slow pull, not a single punishment. Men in the city first harass an NPC; she is embarrassed or annoyed. If it keeps happening and the Player is not there for her, she starts to enjoy it, pulls away from him, and slips away from work to meet men. A Light NPC hides it and makes excuses; a Dark NPC does it in the open and wants him to see. At the deepest level she stays in the city but refuses him and looks down on him.
 
-The Player should feel: "Every NPC I keep close costs me attention. If I spread myself too thin, I lose someone — and I could see it coming."
+The Player has two answers: **prevent** it (attention, protection, stepping in) or **approve** it (set what she may do and with whom). Everything he approves stops being betrayal.
+
+The Player should feel: "I can see her slipping, I know who is pulling her, and I chose what happened — by acting, by allowing it, or by not being there."
 
 ## 2. Authority (owner decisions, verbatim)
 
-Earlier decisions this spec builds on (Tân, 2026-11-17 unless noted):
+Earlier decisions (Tân, 2026-11-17 unless noted):
 1. P7 focus: "Tập trung mạnh vào việc tương tác giữa NPC - Player, NPC-NPC, NPC với người dân trong thành (NTR Route)".
-2. NTR trigger = a close bond plus neglect (direction §5.5). NTR setting: "Always on" (no off switch).
-3. NTR only for NPCs living outside the Mansion: "NTR chỉ diễn ra đối với các NPC nằm ngoài mainson".
-4. House rule: "Keep Free/Faithful (Recommended)".
-5. Lost = defection to the bandits (direction §7.10), which needs P7-G.
-6. P7 split v0.2, P7-E row: "Approve v0.2 split (Recommended)".
-7. Roadmap order after A1 (2026-12-16): "road-map -> gói dọn -> P7-E còn voice từ từ tính".
+2. NTR trigger = a close bond plus neglect; NTR is "Always on".
+3. "NTR chỉ diễn ra đối với các NPC nằm ngoài mainson".
+4. Defection to the bandits needs P7-G (direction §7.10).
+5. Roadmap (2026-12-16): "road-map -> gói dọn -> P7-E còn voice từ từ tính".
 
-P7-E G0 dialog (Tân, 2026-12-17):
-8. Scope: "Đủ vòng NTR, 'Lost' chờ P7-G (Recommended)".
-9. Timings: "Chậm hơn (x2)" — every TRIAL week count in direction §5.5 and §7.2 is doubled.
-10. Brothel: "Mở Brothel + nơi hẹn hò (Recommended)" — buildable, a meeting venue and a Player date venue; posting NPCs to work there waits for P7-F.
-11. Lost until P7-G: "Bỏ trốn khỏi thành (Recommended)" — she leaves the city with her rival; P7-G later turns this into defection to the bandits.
+P7-E brainstorm (Tân, 2026-12-17):
+6. Scope: "Đủ vòng NTR, 'Lost' chờ P7-G (Recommended)".
+7. Timings: "Chậm hơn (x2)".
+8. Brothel: "Mở Brothel + nơi hẹn hò (Recommended)".
+9. The owner's route, verbatim:
+   > NTR sẽ xảy ra theo từng mức độ
+   > Ban đầu đối tượng tiếp cận NPC chỉ theo hướng Harrasment (đụng chạm mông,ngực,môi,bộ phận sinh dục,...). Thái độ lúc này là ngượng ngùng hoặc khó chịu khi bị harrasment
+   > sau khi bị harrasment quá nhiều + Player ko quan tâm thì NPC sẽ sinh ra cảm giác thích thú và rời xa từ từ player. Thái độ lúc này sẽ né tránh và ngượng ngùng với Player. Thỉnh thoảng NPC đó sẽ biến mất (ko làm việc) để đi giao hợp với các NPC nam ở ngoài tại các khu vực như brothel, DJ bar, slum,....
+   > Ngoài ra NTR có 2 dạng đc kê thêm vào như NTR kín -> hoạt động khiến Player ko biết hoặc tạo các tiếng động, hành động lúc Player tỏ ra nghi vấn. Vẫn ham muốn NTR nhưng ko muốn Player phát hiện
+   > NTR public -> hoạt động các hành động giao cấu tại nơi đông người hoặc ngay trước mặt Player và tỏ ra ý muốn player thấy được nó. Player thấy đc thì mức độ pleasure và tinh thần tăng
+   > ở mức độ cuối sẽ có % từ chối giao hợp với Player và sẽ có những thái độ khinh thưởng hoặc tỏ ra ko muốn cùng Player. Tần suất biến mất trong lúc làm việc tăng mạnh hơn. Hầu hết ở mức độ cuối NTR Public sẽ trở nên mạnh và nhiều hơn
+10. Hidden or public: "theo Mind: Light thì kín, Dark thì công khai / Ngoài ra kết hợp với tính cách hoặc trait".
+11. Final level: "Ở lại, mức cuối là trạng thái kéo dài (Recommended)" — this replaces decision "Bỏ trốn khỏi thành (Recommended)" given earlier the same day.
+12. The men: "Vài gã quen mặt có tên (Recommended)".
+13. Player answers: "nên có 2 cách là ngăn chặn và chấp thuận".
+14. From the reference study: "Live/Core (Recommended)", "Thanh riêng cho từng gã (Recommended)", "Báo trước + 3 lựa chọn (Recommended)", "Bảng ranh giới".
 
 ## 3. Goals, non-goals, anti-goals
 
 **Goals**
-1. An NTR stage per NPC, 0–5, driven by `weeksNeglected`, Arousal and seeded rolls (§5).
-2. A named rival from the city's classes, with a `hold` the Player must beat (§6).
-3. The `seekMan` intent switched on, with outsider-event outcomes (§7).
-4. Clues in the week report; discovery by Watch, gossip or the Open stage (§8).
-5. Player responses: win back, confront, accept (§9), and a per-NPC house rule Free/Faithful (§10).
-6. The Brothel: buildable in the Slum, a venue for `seekMan` and Dark NPCs, and a Player date venue (§11).
-7. Lost: she leaves the city with her rival (§5.3).
+1. Per-NPC NTR lanes — one per named regular (at most 3) and one for strangers — each with Live and Core values 0–100 and four tiers (§5).
+2. Harassment and encounter events, warned one week ahead, with three Player choices (§6, §7).
+3. Tier behaviour: discomfort, avoidance, absences from work, refusal and contempt (§8).
+4. Hidden and public styles from Mind and traits; discovery and confrontation (§9).
+5. A per-NPC Boundaries grid; approved events raise a separate Sharing value instead of NTR (§10).
+6. The Brothel: buildable in the Slum, a venue and a Player date venue (§11).
 
 **Non-goals (later phases)**
-- Defection to the bandits, rescue missions, kidnap (P7-G).
-- Posting NPCs to work at the Brothel, Brothel income (P7-F work slots).
-- Wandering women and netori (P7-H). NPC descriptions and outfits (P7-DESC). Illustrations (P7-ART).
-- Mansion stages Maid → Concubine → Wife raising the weight of a betrayal (Mansion sub-project; Mansion NPCs are never at risk anyway).
+- Defection to the bandits on kidnap, rescue missions (P7-G). P7-G reads the lanes defined here.
+- Posting NPCs to work at the Brothel, Brothel income, paid encounters (P7-F).
+- Wandering women and netori (P7-H). Descriptions, outfits (P7-DESC). Illustrations (P7-ART).
+- A new "DJ bar" building: P7-E uses the Tavern at night, the Brothel and the Slum ring as venues; a new building is a separate owner decision.
 
 **Anti-goals (a failure even if it works)**
-- An NPC lost with no clue the Player could have seen first.
+- An NPC reaching the final level with no warning line the Player could have read first.
 - Graphic text in any report line, letter or label.
-- A Mansion NPC, or an NPC with no bond to the Player, entering the route.
-- Any change to the result of a week for a save with no NPC at risk (determinism of existing play).
+- A Mansion NPC, or an NPC with no bond to the Player, losing anything to the route.
+- Any change to the result of a week for a save with no NPC on the route.
 
-## 4. Who is at risk
+## 4. Who is on the route
 
-An NPC enters or stays on the route only while both hold:
-- **She lives outside the Mansion:** `household.home` is a Retainers' Hall, not the Mansion plot.
-- **She has a bond to the Player:** bond = the integer mean of `affection` and `attraction` (TRIAL) is at least 40.
+Same gate as v0.1: she lives in a Retainers' Hall (not the Mansion) and her bond to the Player — the integer mean of `affection` and `attraction` — is at least 40 (TRIAL). While the gate is closed no new event is planned for her and her Live values settle toward Core (§5.2); her Core values never fall. Moving her into the Mansion is the strongest protection.
 
-If either stops holding (she moves into the Mansion, or her bond drops below 40), her stage returns to Content and any rival is removed, with one report line. An NPC with no bond whose Mind is Dark may still visit the Brothel by her own intent (§11); that is behaviour, not NTR.
+A Dark NPC with no bond may still visit the Brothel by her own intent: behaviour, not NTR, no lane change.
 
-## 5. Stages (TRIAL, doubled per decision 9)
+## 5. Lanes, Live and Core
 
-| # | Stage | Enters when | Visible to the Player |
-|---|---|---|---|
-| 0 | **Content** | default; any attention while Longing | — |
-| 1 | **Longing** | `weeksNeglected` reaches her threshold (§5.1) | a vague clue line (§8) |
-| 2 | **Temptation** | 4 more weeks in Longing without attention, or Arousal 100 while Longing | a rival appears (§6); a clue line |
-| 3 | **Secret affair** | a seeded weekly roll while Tempted (§5.2) | clues only; true stage hidden until discovered |
-| 4 | **Open** | 8 weeks in Secret affair without discovery | she no longer hides: stage and rival shown |
-| 5 | **Lost** | 8 weeks in Open | she leaves the city (§5.3) |
+### 5.1 Lanes
+Each NPC on the route has up to four lanes: **Strangers** (anonymous men) and up to **3 named regulars**. A regular is a light record `{ name, class }` drawn by seed from the five classes, weighted by class size and venue (Tavern → Merchants and Luminaries; Brothel and Slum → Makers and Bound; TRIAL). A new regular appears when a stranger-lane harassment event rolls a "familiar face" (TRIAL 30 %) and she has fewer than 3. Each lane has `live` and `core`, 0–100.
 
-### 5.1 Neglect thresholds
+### 5.2 Live and Core
+- **Live** drives behaviour now. **Core** is a lasting floor: Live never falls below it.
+- Each NTR gain adds its full amount to Live and a share to Core (TRIAL 25 %).
+- Each week with no event in a lane, its Live settles toward Core by 2 (TRIAL).
+- The NPC's **level** is the tier of her highest Live lane. Her **lead man** is that lane.
 
-| Bond | Weeks without attention before Longing |
-|---|---|
-| very close (≥ 80) | 4 |
-| close (60–79) | 6 |
-| warm (40–59) | 10 |
-| below 40 | never (§4) |
-
-The P7-C trait **impatient** (her neglect threshold is 1 week shorter) applies to this table.
-
-### 5.2 The affair roll
-Each week while Tempted: chance = base 15 % (TRIAL) − 10 % if her Mind is Light − `shame` / 10 % + 10 % if her Mind is Dark, clamped to [2 %, 60 %]. The roll uses its own seeded stream so it does not shift any existing stream.
-
-### 5.3 Lost (until P7-G)
-At Lost she leaves the city with her rival in the same End Week:
-- she is removed from the roster, her post and her bed are freed, her bonds are removed;
-- she stays in the departed list by name, as sold NPCs do today, with the reason "left the city with {rival}";
-- the week report carries one letter from the household.
-
-Lost cannot be undone in P7-E. P7-G replaces this step with defection to the bandits and a rescue option.
-
-## 6. The rival
-
-At Temptation a **named man** is drawn by seed: a class from the city's five classes (Free, Makers, Luminaries, Merchants, Bound), weighted by class size and by her venue — Tavern favours Merchants and Luminaries, Brothel favours Makers and Bound (TRIAL weights) — and a name from a data list.
-
-- Record: `{ name, class, hold }`, `hold` 0–100, one rival per NPC at a time.
-- `hold` +10 each week of Secret affair or Open, +5 for each outsider event (TRIAL).
-- The rival is removed when she returns to Longing or Content.
-
-## 7. Outsider time (`seekMan` intent)
-
-`seekMan` is switched on in the intent data for NPCs at Temptation or later (house rule Faithful) and for NPCs on house rule Free. Its venue is the Tavern, or the Brothel if one is built. Weights use her Arousal, Lust and Mind (TRIAL).
-
-Each outsider event (direction §7.8):
-- Arousal → 0; her `intimacy` need is met;
-- Sex-exp +5–10 to one part; the history counter "with outsiders" for that part +1;
-- rival `hold` + (§6); from Secret affair on, affection to the Player −2;
-- a Light NPC gains `shame` +5;
-- a Dark NPC adds city Corruption +1, capped at +3 per week for the whole city (TRIAL);
-- the Player's other close NPCs (affection ≥ 60) gain `jealousy` +2, only if the affair is discovered.
-
-## 8. Clues and discovery
-
-- Each stage adds one short clue line to the week report. Clues for Longing and Temptation are vague ("She waited for you again."); clues for Secret affair are concrete ("She came back late from the Tavern."). Text lives in data.
-- `discovered` turns true by any of:
-  - **Watch her** — a new Player action, 1 action point: reveals her true stage and the rival's name;
-  - **gossip** — each week a close friend (bond closeness ≥ 60, P7-D) has a 25 % seeded chance (TRIAL) to reveal it;
-  - reaching **Open**.
-- Before discovery, the NPC sheet shows the clue only, never the stage number.
-
-## 9. Player responses
-
-| Stage | Response | Effect (TRIAL) |
+### 5.3 Tiers (owner levels, decision 9)
+| Live | Tier | Owner's level |
 |---|---|---|
-| Longing | any attention | back to Content |
-| Temptation | a date or intimacy | back to Longing; rival removed |
-| Secret affair (discovered) | **Win back** = each attention action on her | rival `hold` −15 per action; at 0 she returns to Content and the rival is removed |
-| | **Confront** (1 action point) | `hold` −40 at once; trust −5, resentment +8 |
-| Open | Win back | `hold` −8 per action (double cost) |
-| | **Accept it** (no cost) | house rule set to Free (§10): the route ends, no further loss |
-| Lost | — | none in P7-E |
+| 0–24 | **Pure** | harassed; embarrassed or annoyed; still turns to the Player |
+| 25–49 | **Curious** | starts to enjoy it; avoids him, shy around him; slips away now and then |
+| 50–74 | **Willing** | slips away more; hidden or public encounters |
+| 75–100 | **Corrupted** | final level (lasting): refuses him by chance, contempt, slips away often, mostly public |
 
-The existing Discipline action (P7-C) still works on her; it has no NTR-specific effect.
+## 6. Weekly events and warnings
 
-## 10. House rule per NPC
+End Week plans at most **one event per NPC for the next week** (TRIAL) and writes a warning line in the report. The event resolves in the following End Week.
 
-| Rule | Effect |
-|---|---|
-| **Faithful** (default) | outsider time is betrayal: §5 stages run |
-| **Free** | outsider time is allowed: no stages, no clues, no rival, no loss; outsider events still apply §7 except affection loss and jealousy; this is netorase |
+- **Chance to plan an event:** base from her highest Live tier (Pure 10 %, Curious 20 %, Willing 30 %, Corrupted 45 %; TRIAL, already halved for decision 7), + `weeksNeglected` × 3 %, + city Corruption / 10 %, + her Arousal / 20 %, capped at 70 %.
+- **Kind:** **Harassment** while every lane is Pure; from Curious on, an **Encounter** (she slips away to a venue) or Harassment, weighted by tier.
+- **Man:** a lane picked by weight (Live + 10); Strangers or a regular.
+- **Venue:** her post's building for harassment; the Tavern (night), the Brothel if built, or the Slum ring for encounters.
+- **Warning line:** one vague report line naming her and the venue, never the man (TRIAL text in data), e.g. "Someone keeps lingering near her at the Tavern."
 
-Changing the rule is a free command (no action point), refused while a refusal or notice is pending. Switching Free → Faithful starts her at Content.
+## 7. Player choices on a warned event
+
+During planning, the Player may answer a warned event on the NPC sheet. If he does nothing, **Leave** applies.
+
+| Choice | Cost | Effect |
+|---|---|---|
+| **Intervene** | 1 action point | a seeded roll: success stops the event and lowers that lane's Live by 5; failure lets it happen and the Player does not see it. Chance = 70 % − 15 % per tier above Pure + her trust / 5 %, clamped [10 %, 90 %] (TRIAL) |
+| **Watch** | 1 action point | the event happens; the Player sees it: it is **discovered** (§9) |
+| **Leave** | — | the event happens unseen (a public event is still seen, §9.1) |
+
+An event the Boundaries grid allows (§10) still shows its warning, but Intervene is the only choice that changes it; Watch and Leave let it run as approved.
+
+### 7.1 Outcomes (unapproved)
+- **Harassment:** that lane Live +4 (+2 more if `weeksNeglected` ≥ her threshold from v0.1 §5.1, doubled: 4/6/10); her Stress +3 while Pure; her Arousal +10.
+- **Encounter:** that lane Live +6; she misses work that week (post bonus lost, §8); Arousal → 0, `intimacy` met; Sex-exp +5–10 to one part; history counter "with outsiders" +1; a Light NPC gains `shame` +5; a Dark NPC adds city Corruption +1 (capped +3 per city per week).
+
+## 8. Tier behaviour
+
+| Tier | Toward the Player | Work |
+|---|---|---|
+| Pure | none | none |
+| Curious | consent −5 for date and intimacy; affection −1 per week | Encounters cost her post that week |
+| Willing | consent −10; affection −1 per week; jealousy toward his other close NPCs halved | as Curious, encounters more often (§6) |
+| Corrupted | consent −20, and a 25 % chance to refuse intimacy outright (refusal uses the P7-C refusal flow); affection −2 per week; respect −1 per week (contempt) | an extra 25 % weekly chance to skip work even with no event |
+
+All values TRIAL. The weekly affection loss stops at her bond gate (40): the route never removes itself by pushing her below the gate.
+
+## 9. Hidden and public
+
+### 9.1 Style
+Each NPC has a **style score** = her Mind (0 Light … 100 Dark) + trait modifiers (TRIAL: `bold` +20, `shy` −20, `impatient` +5; two new traits `bold` and `shy` join the trait pool). Score ≥ 50 → **public**, else **hidden**. The score is read each event, so a Light NPC can turn public as her Mind darkens.
+- **Hidden:** the event is unknown unless discovered. The report shows an **excuse** line instead ("She said she was helping at the Tavern late."). Watch on a hidden event has a chance she covers it (TRIAL 20 %): the Player sees only the excuse and it stays undiscovered.
+- **Public:** the event is always discovered. If the Player chose Watch, the event "shows off": her Joy +10 and Stress −10 (decision 9: "Player thấy đc thì mức độ pleasure và tinh thần tăng").
+
+### 9.2 Discovery and confrontation
+- An unapproved event becomes **discovered** by Watch, by being public, or by gossip (a close friend, P7-D closeness ≥ 60, has a 25 % weekly chance to tell; TRIAL).
+- Each discovered unapproved event creates one **Confrontation** card on her sheet, answered with no action point:
+  - **Plead:** that lane Live −10, then −7, −5, −3… for each later plea on the same NPC (TRIAL); never below Core.
+  - **Allow from now:** adds that man (or Strangers) and that event kind to her Boundaries grid (§10).
+  - **Release her:** ends her bond: affection and attraction drop below the gate, she leaves the route; nothing else changes.
+- Undiscovered events never create cards. Approved events never create cards.
+
+## 10. Boundaries grid (approve)
+
+Per NPC, a grid of **who** (Strangers, each named regular) × **what** (Harassment, Encounter). Every cell starts **Not allowed**. The Player can set cells at any time on her sheet (no action point), refused while a P7-C refusal or notice is pending.
+
+An allowed event:
+- raises her **Sharing** value (Live/Core like a lane, same 25 % Core share) instead of the man's NTR lane;
+- never creates a Confrontation, never adds tier behaviour of §8 by itself;
+- still applies the encounter outcomes of §7.1 except affection loss and jealousy;
+- shows in the report as an open line (it is not hidden).
+
+Sharing has tiers for the UI only (Loyal 0–24, Intrigued 25–49, Open 50–74, Shared 75–100). It has no effect in P7-E beyond the report; later phases (P7-F paid work, endings) may read it.
 
 ## 11. The Brothel
 
-- `brothel` loses `reserved` and becomes buildable in the Slum ring with a TRIAL cost and upkeep in data.
-- It is a venue for `seekMan` (§7) and for the Dark-NPC visit intent (no bond needed).
-- It is a new Player date venue, with its own hobby match left empty (TRIAL).
-- Posting NPCs to work there, and any income, wait for P7-F.
-
-This changes the building catalog and the ruleset, so it bumps the ruleset once (to `tile-society-18`).
+Unchanged from v0.1 §11: `brothel` becomes buildable in the Slum ring (TRIAL cost and upkeep), it is an encounter venue and a Player date venue with no hobby match; posting NPCs to work there waits for P7-F. One ruleset bump to `tile-society-18`.
 
 ## 12. Order inside End Week
 
-After the P7-D intent and bond steps, before the report is built:
-1. Risk check (§4): reset NPCs who left the route.
-2. Stage advance from `weeksNeglected`, Arousal and the affair roll (§5).
-3. Rival draw at Temptation; `hold` growth (§6).
-4. Outsider events from this week's `seekMan` intents (§7).
-5. Gossip discovery (§8).
-6. Lost departures (§5.3).
-7. Clue lines into the report.
+After the P7-D intent and bond steps, before the report:
+1. Gate check (§4).
+2. Resolve last week's warned events with the Player's choices (§7), outcomes (§7.1), discovery (§9).
+3. Gossip discovery (§9.2).
+4. Tier behaviour (§8) and settling (§5.2).
+5. Plan next week's events and write warnings (§6).
 
-Player actions during planning (attention, Watch, Confront, Accept, house rule) apply at once, as P7-C actions do.
+All rolls use new seeded streams of their own.
 
 ## 13. UI (PC first)
 
-- **NPC sheet:** an NTR line on the Profile tab — the clue only before discovery; after discovery the stage name, the rival's name and class, and `hold` as a bar. House rule toggle. Buttons Watch her, Confront, Accept it where they apply, using the P7-C action pattern and its refusal rules.
-- **Week report:** clue lines grouped under the NPC, in the P7-D letter style; the Lost letter.
-- **Build menu:** the Brothel in the Slum list. **Date:** the Brothel as a venue.
-- Keyboard and focus follow the existing sheet; the E09 focus-ring audit covers the new buttons at 1280 and 1600 px.
+- **NPC sheet, Profile tab:** an "Outside" block: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Watch buttons; Confrontation cards; a Boundaries button opening the grid.
+- **Week report:** warnings, excuses, discovered events and tier-up lines grouped under the NPC, P7-D letter style. A tier-up line is written in her voice, short and non-graphic (TRIAL text in data).
+- **Build menu:** the Brothel. **Date:** the Brothel as a venue.
+- The E09 focus-ring audit covers the new buttons at 1280 and 1600 px.
 
 ## 14. Data, save and checks
 
-- **New per-NPC state:** `ntr: { stage 0–5, weeksInStage, discovered, houseRule 'faithful' | 'free', rival: { name, class, hold } | null }`. One save version bump in E1, with a migration that gives every NPC Content, Faithful, no rival.
-- **Data file** `npc-ntr.json` with validator (DATA-01 pattern): thresholds, roll chances, rival weights and names, `hold` steps, outcomes, clue texts.
-- **Invariants:** stage in 0–5; a rival exists only at stages 2–4; a Mansion NPC is always at stage 0; `hold` clamped to [0, 100]; house rule Free implies stage 0; all stats stay clamped.
-- **A1 guard bot:** gains the new commands and the invariants above; the 500-seed run reports how many NPCs reach each stage per seed, as a balance check (report only).
-- Save size: the new state is about 60 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
+- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'watch' | null, confrontations: [{ id, laneId, kind, week }], boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
+- One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed.
+- **Data file** `npc-ntr.json` with validator (DATA-01 pattern): every TRIAL value above, venue and class weights, regular names, warning, excuse and tier-up texts.
+- **Invariants:** Live ≥ Core; all values in [0, 100]; at most 3 regulars and 4 lanes; a planned event only for a gated NPC; a Mansion NPC has no planned event and no new Live gain; confrontations only for unapproved discovered events.
+- **A1 guard bot:** gains the new commands and invariants; the 500-seed run reports, per seed, how many NPCs reach each tier by week 40 (report only).
 
 ## 15. Delivery (4 PRs, the P7-D pattern)
 
 | PR | Content |
 |---|---|
-| **E1** | state, save bump and migration, data file and validator, invariants; no behaviour change |
-| **E2** | End Week rules: risk check, stages, rival, `seekMan` outcomes, gossip, Lost departure |
-| **E3** | Player commands (Watch, Confront, Accept, win-back effect, house rule) and the Brothel unlock with the ruleset bump |
-| **E4** | UI: sheet line and buttons, report clue lines and Lost letter, build menu, date venue |
-
-Each PR follows the WP flow (Step 0 HOLD, RED first, shared runner, Tester, Astra, §6 evidence).
+| **E1** | state, save bump and migration, data file and validator, invariants, `bold`/`shy` traits; no behaviour change |
+| **E2** | End Week: gate, lanes, Live/Core, regulars, event planning and warnings, outcomes, tier behaviour, style, gossip |
+| **E3** | Player commands: Intervene, Watch, Confrontation answers, Boundaries grid, Sharing; the Brothel unlock and ruleset bump |
+| **E4** | UI: sheet block and buttons, grid, report lines, build menu, date venue |
 
 ## 16. Risks
 
-- **Balance:** doubled timings may make the route rare in short games. Mitigation: the A1 bot's stage counts per 500 seeds; all numbers are TRIAL in data.
-- **Determinism:** the new rolls must use their own seeded streams so existing saves without NPCs at risk keep their results; E2 adds a golden check for this.
-- **Lost is final in P7-E:** a Player can lose an NPC with no way back until P7-G. The 8 + 8 weeks of Secret affair and Open, with clues, are the guard.
-- **Text tone:** every clue and letter line is reviewed for non-graphic wording.
+- **Size:** this is larger than v0.1 (four lanes, a grid, three choices). Mitigation: E2 can split into E2a (lanes, events, outcomes) and E2b (tier behaviour, style, gossip) if Step 0 shows it is too big.
+- **Balance:** event chances and the Core share decide whether the route is common or rare. The A1 bot's tier counts per 500 seeds are the check; every value is TRIAL in data.
+- **Readability:** four bars per NPC can overwhelm; the sheet shows lanes only once something is discovered.
+- **Text tone:** every warning, excuse and tier-up line is reviewed for non-graphic wording.
 
 ## 17. Calls made by Claude (check while reading)
 
-1. Bond for risk = mean of affection and attraction, threshold 40 (direction §5.5 "affection + attraction").
-2. "Doubled" applies to week counts only (thresholds 4/6/10, +4, 8, 8), not to chances or `hold` steps.
-3. Lost only by 8 weeks in Open; the direction's "failed win-back" path to Lost is left out, because win-back has no fail state here.
-4. The direction's **Forbid** response is covered by the Faithful default and is not a separate action; **Punish** stays the existing Discipline action.
-5. Watch and Confront cost 1 action point each; Accept and the house rule cost none.
-6. Corruption from Dark outsider events is capped at +3 per city per week.
-7. Jealousy from outsider events applies only after discovery, so hidden affairs leave no trace on other NPCs.
-8. The Brothel gets no hobby match as a date venue for now.
+1. Bond gate = mean of affection and attraction ≥ 40, as v0.1.
+2. "Slower x2" is kept by halving the event chances against the reference-style pace and doubling the neglect thresholds (4/6/10).
+3. At most one planned event per NPC per week; warnings never name the man.
+4. Intervene success uses her tier and her trust, because the Player has no skills yet.
+5. Venues for "DJ bar": the Tavern at night; no new building.
+6. Two new traits `bold` and `shy` to feed the style score.
+7. Confrontation answers are Plead / Allow from now / Release her; "Release" ends the bond but does not remove her from the household (selling stays the existing Slave Market flow).
+8. Sharing has no gameplay effect in P7-E beyond the report.
+9. Corrupted's weekly affection and respect losses stop at the bond gate, so the final level lasts (decision 11).
+10. Confrontation cards capped at 5 per NPC.
 
 ## 18. Open questions for the owner (G1)
 
