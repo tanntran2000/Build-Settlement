@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.5 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
+**Status:** v0.5 **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E". Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -61,6 +61,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 - Defection to the bandits on kidnap, rescue missions (P7-G). P7-G reads the lanes defined here.
 - Posting NPCs to work at the Brothel, Brothel income, paid encounters (P7-F).
 - Wandering women and netori (P7-H). Descriptions, outfits (P7-DESC). Illustrations (P7-ART).
+- Pregnancy: a large future mode the owner plans after the first playtest build (2026-12-17); not part of P7-E. Nothing here should block it (the body record and lanes keep partner identity).
 - A new "DJ bar" building: P7-E uses the Tavern at night, the Brothel and the Slum ring as venues; a new building is a separate owner decision.
 
 **Anti-goals (a failure even if it works)**
