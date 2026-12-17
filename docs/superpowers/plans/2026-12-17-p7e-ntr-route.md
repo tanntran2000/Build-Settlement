@@ -310,3 +310,9 @@ Astra round 1 on PR #141 at `3ef56c3` (T3 mcp:b47e9e2c-a51e-411f-9a88-7bb386eb2e
 - **F4 (P2), `packages/core/src/data/validate.ts` spotCover check:** a reference must be an own key of `peek.views` with `clear === false`. Regression: `"toString"` gives the error at `npc-ntr.json#peek.spotCover.<spot>`.
 - **F5 (P3), `packages/core/src/ntr/__tests__/npc-ntr-state.test.ts` S002:** compare against the committed `generator-v17.json`: strip only `ntr` and `body` from each generated NPC and compare the rest directly for all 150 rows, without calling production `secretFor`.
 - **Scope:** each fix and its regression stay inside the 88 approved paths. A fix that needs any other path, or changes a fixture, golden or value pin, is a HOLD with file:line and the reason. Tests are written first and fail at `3ef56c3` before the fix. No timeout changes. Then gates 1–7, full `CI=1` smoke and the size check run again at the new head, followed by the Tester run and Astra round 2.
+
+### Correction 10 (2026-12-17): Astra round 2 P3 moves to E2
+
+Astra round 2 on PR #141 at `0b47ce4` (T3 mcp:c0c22aa4-a7b5-4cd5-b5e4-e7338a0bf7cb): PASS, one nonblocking P3. `packages/persistence/src/__tests__/upgrade-v17.test.ts:278` re-encodes `state` and compares it with the string it just encoded, so it cannot fail; line 279 still checks the exact rejection. Owner (Tân), 2026-12-17, verbatim: "Sửa ở đầu E2, E1 gửi merge (Recommended)".
+- E1 merges at `0b47ce4` unchanged.
+- **E2 first step:** replace line 278 with a positive control: the same pending-choice and pending-confrontation cases with `letGo = false` must round-trip successfully. `upgrade-v17.test.ts` joins the E2 allowlist for this change only.

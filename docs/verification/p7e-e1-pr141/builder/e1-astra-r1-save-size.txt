@@ -1,0 +1,72 @@
+HEAD: 0b47ce4481e83d96a7af7a8eb988fb042a55e136
+Tree: 3a986f020969da8e5793260ae29d3a55758a3dbc
+Base: d363679afe914a08464c1214e66b434e7e607432
+Branch: feat/p7e-e1-ntr-state
+Phase: e1-astra-r1-save-size
+UTC start: 2026-12-17T14:10:50.870Z
+
+UTC start: 2026-12-17T14:10:50.873Z
+Command: npm test -- packages/persistence/src/__tests__/upgrade-v17.test.ts --testNamePattern=U011 --reporter=verbose --silent=false
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v17.test.ts --testNamePattern=U011 --reporter=verbose --silent=false
+
+
+ RUN  v4.1.12 C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01
+
+stdout | packages/persistence/src/__tests__/upgrade-v17.test.ts > U011 round trips 100 full NPC records within the unchanged 1 MiB cap
+P7E_E1_SAVE_SIZE_BYTES=531483
+
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U001 exports the historical version constant
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U002 adds only ntr and body and the ruleset while preserving exact old bytes
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U003 upgrades City World and NPC World without crossing formats
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v14 input all the way to v18
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v15 input all the way to v18
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v16 input all the way to v18
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U005 loads portable v17 and detaches stored rows without rewriting historical input
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U006 requires and validates original v17 bonds with the exact row error
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates empty counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates positive outsider counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates existing withPlayer counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates large counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates alias fallback counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates precedence counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates present zero counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates present zero keeps outsider counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates both partners with precedence counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates alias and outsider counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates zero-only counters counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates aggregate counters only counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates maximum outsider counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates maximum Player counters and preserves them through both persistence paths
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U008 refuses missing field without changing the old data
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U008 refuses extra old field without changing the old data
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U008 refuses wrong saved week without changing the old data
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U008 refuses wrong supplied week without changing the old data
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U008 refuses accessor without changing the old data
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing body unrepairable
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current broken sum unrepairable
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing how unrepairable
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U010 owns new records independently even when old NPC counters share an object
+ ✓ packages/persistence/src/__tests__/upgrade-v17.test.ts > U011 round trips 100 full NPC records within the unchanged 1 MiB cap 997ms
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v14 checkpoint containing a v18-only Brothel without changing its source
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v15 checkpoint containing a v18-only Brothel without changing its source
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v16 checkpoint containing a v18-only Brothel without changing its source
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v17 checkpoint containing a v18-only Brothel without changing its source
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending choice through the save validator
+ ↓ packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending confrontation through the save validator
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 37 skipped (38)
+   Start at  21:10:52
+   Duration  2.35s (transform 813ms, setup 0ms, import 1.05s, tests 1000ms, environment 0ms)
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-17T14:10:54.679Z
+
+Phase completed: e1-astra-r1-save-size
+UTC end: 2026-12-17T14:10:54.680Z
