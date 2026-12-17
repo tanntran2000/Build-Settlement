@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.3 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
+**Status:** v0.4 draft for G1, rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). This document alone does not authorise code, a push or a PR. The implementation plan comes after G1.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -42,6 +42,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 13. Player answers: "nên có 2 cách là ngăn chặn và chấp thuận".
 14. From the reference study: "Live/Core (Recommended)", "Thanh riêng cho từng gã (Recommended)", "Báo trước + 3 lựa chọn (Recommended)", "Bảng ranh giới".
 15. Letting her go: "Khi NPC trở nên quá sâu thì Player có thể buông và cho NPC hoạt động như bình thường nhưng tỉ lệ lơ đãng và trốn việc để gặp tình nhân vẫn cao khiến hiệu suất công việc giảm" (§9.3).
+16. Body history: "tôi cần NPC có bản thiết kế status cơ thể giống như thế này" (owner screenshots of a body-history panel), placed by "Gộp vào P7-E (Recommended)" (§13.1).
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -52,6 +53,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 4. Hidden and public styles from Mind and traits; discovery and confrontation (§9).
 5. A per-NPC Boundaries grid; approved events raise a separate Sharing value instead of NTR (§10).
 6. The Brothel: buildable in the Slum, a venue and a Player date venue (§11).
+7. A Body history tab: per body part, its tier, a recorded count, and counts per act with the partners recorded (§13.1).
 
 **Non-goals (later phases)**
 - Defection to the bandits on kidnap, rescue missions (P7-G). P7-G reads the lanes defined here.
@@ -184,9 +186,18 @@ All rolls use new seeded streams of their own.
 - **Build menu:** the Brothel. **Date:** the Brothel as a venue.
 - The E09 focus-ring audit covers the new buttons at 1280 and 1600 px.
 
+### 13.1 Body history tab (owner decision 16)
+A new tab on the NPC sheet, **Body history**, replacing the per-part sex counters now on the History tab (the 18+ tab keeps Lust, Arousal, Beauty).
+- **Grid:** one card per body part, the five parts Haven already uses (Hand, Mouth, Breast, Vagina, Ass). Each card: an image slot, the part name, her Sex-exp tier for that part (Novice, Professional, Expert, as today), the total recorded count, and "Open details".
+- **Details page:** "Back to grid", previous/next part buttons, the image slot, and one row per act for that part: the act name, its count, and the partners recorded ("You", each regular by name, "Strangers"), or "No recorded partners".
+- **Acts per part (TRIAL list in data, labels short and clinical):** Hand — Handjob; Mouth — Kissing, Oral, Swallow; Breast — Groped, Breast play; Vagina — Groped, Fingering, Sex, Creampie; Ass — Groped, Anal. "Groped" is what harassment events record (§7.1): the part touched is drawn by seed from Breast, Vagina, Ass and Mouth (a forced kiss counts as Kissing).
+- **Images:** empty frames in P7-E. Claude does not draw; the art step (P7-ART) fills them. The page must read well with no image.
+- Player intimacy actions (P7-C) and NTR encounters both write to this record; Sex-exp gains stay as today.
+
 ## 14. Data, save and checks
 
 - **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'watch' | null, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
+- **Body record per NPC:** `body: { [part]: { [act]: { [partnerKey]: count } } }`, partner keys `player`, `strangers` and regular ids; zero entries are not stored. Old per-part counters migrate into a single row per part labelled "Earlier" with partners "You" and "Strangers", so no history is lost. About 300 bytes per NPC at most.
 - One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed, `letGo` false.
 - **Data file** `npc-ntr.json` with validator (DATA-01 pattern): every TRIAL value above, venue and class weights, regular names, warning, excuse and tier-up texts.
 - **Invariants:** Live ≥ Core; all values in [0, 100]; at most 3 regulars and 4 lanes; a planned event only for a gated NPC; a Mansion NPC has no planned event and no new Live gain; confrontations only for unapproved discovered events and never while `letGo`; `letGo` only at Corrupted or above Core 75 at the time it was set.
@@ -196,10 +207,10 @@ All rolls use new seeded streams of their own.
 
 | PR | Content |
 |---|---|
-| **E1** | state, save bump and migration, data file and validator, invariants, `bold`/`shy` traits; no behaviour change |
+| **E1** | state, save bump and migration (including the body record and the old counters), data file and validator, invariants, `bold`/`shy` traits; no behaviour change |
 | **E2** | End Week: gate, lanes, Live/Core, regulars, event planning and warnings, outcomes, tier behaviour, style, gossip |
 | **E3** | Player commands: Intervene, Watch, Confrontation answers, Let her go, Boundaries grid, Sharing; the Brothel unlock and ruleset bump |
-| **E4** | UI: sheet block and buttons, grid, report lines, build menu, date venue |
+| **E4** | UI: sheet block and buttons, boundaries grid, Body history tab, report lines, build menu, date venue |
 
 ## 16. Risks
 
@@ -220,6 +231,9 @@ All rolls use new seeded streams of their own.
 8. Sharing has no gameplay effect in P7-E beyond the report.
 9. Corrupted's weekly affection and respect losses stop at the bond gate, so the final level lasts (decision 11).
 10. Confrontation cards capped at 5 per NPC.
+11. Body history keeps Haven's five parts (not four) and the act list above; a regular who is later replaced keeps his name in her record.
+12. Old per-part counters become an "Earlier" row instead of being guessed into acts.
+13. The difficulty knobs in the owner's screenshot (NTR gain, Core pressure, recovery speed) are a new idea and go to the back of the queue, not into P7-E.
 
 ## 18. Open questions for the owner (G1)
 
