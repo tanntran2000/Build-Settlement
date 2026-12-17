@@ -58,7 +58,7 @@ describe('seeded NPC generation', () => {
     expect([generated.npc.character.id, generated.npc.character.name, generated.npc.character.age, generated.npc.life.origin])
       .toStrictEqual([id, name, age, origin]);
     expect(generated.npc.interaction).toStrictEqual({ weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null });
-    const { interaction, intent, arc, secret, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
+    const { interaction, intent, arc, secret, ntr, body, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
     expect(sha({ ...generated, npc })).toBe(hash);
     expect(api.npcValueMilli(generated.npc, source, slot === 'lot')).toBe(price);
   });

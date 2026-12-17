@@ -48,7 +48,7 @@ export function buildOptions(city:TileTrialState,tileId:string):{typeId:string;l
  if(!city.tiles.some(t=>t.id===tileId)) return [];
  return Object.entries(TRIAL_BUILDINGS).filter(([id,d])=>id!=='market'&&!d.terrain.includes('town')).map(([typeId,d])=>({typeId,label:d.name,available:true}));
 }
-const reservedNames:Record<string,string>={'watch-house':'Watch House',warehouse:'Warehouse',smithy:'Smithy',library:'Library',brothel:'Brothel','black-market':'Black Market',arena:'Arena','drug-store':'Drug Store'};
+const reservedNames:Record<string,string>={'watch-house':'Watch House',warehouse:'Warehouse',smithy:'Smithy',library:'Library','black-market':'Black Market',arena:'Arena','drug-store':'Drug Store'};
 export function staffPools(city:TileTrialState) {
  const workforce=societyWorkforce(city.society!);
  const pools={basic:{assigned:0,available:workforce.free+workforce.bound},makers:{assigned:0,available:workforce.makers},luminaries:{assigned:0,available:workforce.luminaries},merchants:{assigned:0,available:workforce.merchants}};

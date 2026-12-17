@@ -17,10 +17,13 @@ import { createWorldSession,isWorldSessionState } from './session.js';
 import type { WorldResult,WorldSessionState } from './types.js';
 
 import type { DifficultyId } from '../trial/difficulty.js';
+import { NPC_NTR } from '../ntr/catalog.js';
+import { isNpcNtr, isNpcBody } from '../ntr/invariants.js';
+import type { NpcNtr, NpcBody } from '../ntr/types.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody }
 export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
@@ -67,12 +70,13 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
     const names = new Set<string>(), residents = new Map<string, number>();
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
-      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret']) || !isNpcLife(npc.life)) return false;
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']) || !isNpcLife(npc.life)) return false;
       if (!historical && (!isNpcInteraction(npc.interaction) ||
           !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
-          !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week))) return false;
+          !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
+          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
       if (!validateHousehold(household)) return false;
@@ -80,6 +84,9 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
       if (!isNamedCharacterRecord(c) || c.gender !== 'female' || c.age < CHARACTER_LIMITS.ageMin ||
           npcAge(npc.life, city.world.week) < CHARACTER_LIMITS.ageMin || !Number.isInteger(c.relationshipToPlayer.affection) ||
           ids.has(c.id) || names.has(c.name)) return false;
+      const ntr = npc.ntr as NpcNtr;
+      if (!historical && ntr.planned !== null && (household.home === 'estate-1' ||
+          Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
       if (c.legalStatus !== (household.status === 'slave' ? 'enslaved' : 'contract_bound') || household.boughtWeek > city.world.week) return false;
       if (!traits || !traits.every(t => oneOf(t, traitIds)) || new Set(traits).size !== traits.length) return false;
       const capacity = homeBeds(city, household.home);

@@ -17,7 +17,7 @@ it('round-trips a valid session as detached data in its own format', () => {
   const before = structuredClone(s), text = encode(s);
   expect(CHARACTER_LIFE_SAVE_FORMAT).toBe('haven.character-life-session.save');
   const { format, schemaVersion, cityRulesetId } = JSON.parse(text);
-  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-17' });
+  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-18' });
   expect(Object.keys(JSON.parse(text))).toEqual(['format', 'schemaVersion', 'cityRulesetId', 'state']);
   const loaded = deserializeCharacterLifeSave(text);
   expect(loaded).toEqual({ success: true, state: before });
@@ -91,6 +91,6 @@ it('gives identical results on repeated operations', () => {
 
 it('keeps the generic incompatible message for a v3 envelope with the wrong format', () => {
  const value=envelope();value.format='wrong.format';
- expect(value.cityRulesetId).toBe('tile-society-17');
+ expect(value.cityRulesetId).toBe('tile-society-18');
  expect(deserializeCharacterLifeSave(JSON.stringify(value))).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:INCOMPATIBLE}});
 });

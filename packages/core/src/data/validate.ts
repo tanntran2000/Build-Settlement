@@ -321,7 +321,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-17";
+    readonly rulesetId: "tile-society-18";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -572,7 +572,7 @@ const lawSchema = object({
     }),
 });
 const BUILDING_IDS = [
-    "sheep-pasture", "herb-garden", "quarry", "weaver", "watch-house", "military-barracks", "library", "warehouse", "farm", "processor", "logging", "mine", "workshop", "common-housing", "makers-rowhouses", "scholars-quarters", "merchant-townhouses", "elite-manor", "tavern", "hospital", "town-hall", "builders-yard", "academy", "town-market", "trading-post", "counting-house", "slave-quarters", "drug-store", "smithy", "mansion", "retainers-hall", "guild", "auction-house", "slave-market"
+    "sheep-pasture", "herb-garden", "quarry", "weaver", "watch-house", "military-barracks", "library", "warehouse", "farm", "processor", "logging", "mine", "workshop", "common-housing", "makers-rowhouses", "scholars-quarters", "merchant-townhouses", "elite-manor", "tavern", "hospital", "town-hall", "builders-yard", "academy", "town-market", "trading-post", "counting-house", "slave-quarters", "drug-store", "smithy", "mansion", "retainers-hall", "guild", "auction-house", "slave-market", "brothel"
 ];
 const SOCIETY_IDS = [
     "common-housing", "makers-rowhouses", "scholars-quarters", "merchant-townhouses", "elite-manor", "tavern", "hospital", "town-hall", "builders-yard", "academy", "town-market", "trading-post", "counting-house", "slave-quarters", "military-barracks", "watch-house", "warehouse", "smithy", "library", "brothel", "black-market", "arena", "drug-store", "mansion", "retainers-hall", "guild", "auction-house", "slave-market"
@@ -696,7 +696,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-17"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-18"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative

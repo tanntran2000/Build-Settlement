@@ -12,7 +12,7 @@ for (const version of readdirSync(root)) {
       const before = serializeCharacterLifeSave(s);
       const decoded = recordsToSession(sessionToRecords('main', s));
       const after = serializeCharacterLifeSave(decoded);
-      if (version === 'society-v14' || version === 'society-v15' || version === 'society-v16') {
+      if (version === 'society-v14' || version === 'society-v15' || version === 'society-v16' || version === 'society-v17') {
         const upgraded = deserializeCharacterLifeSave(readFileSync(new URL(version + '/' + file, root), 'utf8'));
         expect(before.success).toBe(false);
         expect(upgraded.success).toBe(true);
@@ -22,7 +22,7 @@ for (const version of readdirSync(root)) {
         expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', decoded)))).toEqual(after);
         return;
       }
-      if (version === 'society-v17') {
+      if (version === 'society-v18') {
         expect(before.success).toBe(true); expect(after.success).toBe(true);
         if (!before.success || !after.success) throw Error('Current fixture must serialize successfully');
         expect(after.text).toBe(before.text);
@@ -76,7 +76,7 @@ it('rebuilds v12 detached rows with household NPCs and refuses the checkpoint wi
   const playerRow = rows.find(row => row.table === 'characters' && row.id === 'player')!.value as { player: { purse?: unknown; needs?: unknown; actions?: unknown; road?: unknown } };
   const { purse, needs, actions, road, ...historicalPlayer } = playerRow.player;
   playerRow.player = historicalPlayer;
-  const historicalNpcs = current.npcs.map(value => { const { interaction, intent, arc, secret, household: { room, role, training, ...household }, ...npc } = value as typeof value & { intent?: unknown; arc?: unknown; secret?: unknown }; return { ...npc, household }; });
+  const historicalNpcs = current.npcs.map(value => { const { interaction, intent, arc, secret, ntr, body, household: { room, role, training, ...household }, ...npc } = value as typeof value & { intent?: unknown; arc?: unknown; secret?: unknown }; return { ...npc, household }; });
   const npcRows = rows.filter(row => row.table === 'characters' && row.id !== 'player');
   npcRows.forEach((row, index) => { (row.value as { npc: unknown }).npc = historicalNpcs[index]; });
   const before = structuredClone(rows);
