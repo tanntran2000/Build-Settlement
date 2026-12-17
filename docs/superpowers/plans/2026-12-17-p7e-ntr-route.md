@@ -232,3 +232,21 @@ List every test, fixture, pin and literal E1 changes (`WorldNpc` key lists, rule
 ---
 
 ## Corrections
+
+### Correction 1 (2026-12-17): Watch becomes Peek (spec v0.6 §7.2)
+
+Owner (Tân), 2026-12-17, verbatim: "Gộp vào P7-E (Recommended)" and "Arousal Player + có thể bị bắt gặp (Recommended)". Spec v0.6 replaces Watch with Peek. Status: pending owner re-approval with spec v0.6.
+
+- **Decision 1 data:** add
+  `"peek": { "playerArousal": 15, "caughtPercent": 15, "caughtMax": 3, "coverPerCatchPercent": 10, "stylePerCatch": 10,
+             "spots": { "post": "a gap in the storeroom door", "tavern": "the back room", "brothel": "the wagon behind the Brothel", "slum": "a boarded window in the alley" } }`
+  and texts `"peeked": "You watched through {spot}."`, `"caught": "{name} saw you watching."`. The validator requires a spot for every venue in `venues` plus `post`.
+- **Decision 2 types:** `choice: 'intervene' | 'peek' | null`; `NpcNtr` gains `caught: number` (0–3) after `pleas`.
+- **Decision 3 invariants:** `caught` is an integer 0–`caughtMax`.
+- **Decision 4 salts:** add catch `ntr-caught:<week>:<npcId>`.
+- **Decision 5 upgrade:** `emptyNtr()` and the v17 upgrade set `caught: 0`.
+- **Decision 8 commands:** `NTR_CHOOSE { choice: 'intervene' | 'peek' }`.
+- **Peek resolution (E2):** Player `needs.arousal` +15 (clamped) on any peeked event; on a hidden unapproved event the cover roll uses 20 % + 10 % × `caught` for a Light NPC, then the catch roll (15 %) raises `caught` (capped); a Dark NPC's style score adds 10 × `caught`; a public event is never caught; report lines `peeked` and `caught` (Decision 7 `line` gains both).
+- **UI (E4):** the Peek button replaces Watch; after a Peek, the scene line and an empty image frame for the spot; `npcNtrView` gains `peek: { spot: string; line: string } | null`.
+- **Tests:** E1.1 pins the new data and the missing-spot error; E1.2 rejects `caught` 4; E2.2 adds Player Arousal +15, the catch at 15 % with cap 3, cover +10 per catch (Light), style +10 per catch (Dark), and no catch on public or approved events; E3.1 renames Watch to Peek.
+- The Activity tab idea (owner screenshots) goes to the back of the queue, not into P7-E.

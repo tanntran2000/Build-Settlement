@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.5 **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E". Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
+**Status:** v0.6 draft, awaiting the owner's re-approval. v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -45,6 +45,8 @@ P7-E brainstorm (Tân, 2026-12-17):
 16. Body history: "tôi cần NPC có bản thiết kế status cơ thể giống như thế này" (owner screenshots of a body-history panel), placed by "Gộp vào P7-E (Recommended)" (§13.1).
 17. Future body parts: "sau này sẽ thêm các bộ phận khác như armpit, foot,... nhưng là cơ chế sau này trước mắt chưa cần nhưng nên chuẩn bị để nhớ" (§13.1, §14).
 18. Meaning of letting her go: "\"Buông\" có nghĩa là người chơi (Player) sẽ ko để tâm hay cố gắng tạo quan hệ với NPC đó nữa và cho NPC tự do làm" (§9.3).
+19. Peeking: "tôi khá thích cơ chế có địa điểm mà NPC đó lén lút giao hợp với người khác và Player có thể chọn để rình và xem trộm", placed by "Gộp vào P7-E (Recommended)" (§7.2).
+20. What a peek gives: "Arousal Player + có thể bị bắt gặp (Recommended)" (§7.2).
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -112,14 +114,23 @@ During planning, the Player may answer a warned event on the NPC sheet. If he do
 | Choice | Cost | Effect |
 |---|---|---|
 | **Intervene** | 1 action point | a seeded roll: success stops the event and lowers that lane's Live by 5; failure lets it happen and the Player does not see it. Chance = 70 % − 15 % per tier above Pure + her trust / 5 %, clamped [10 %, 90 %] (TRIAL) |
-| **Watch** | 1 action point | the event happens; the Player sees it: it is **discovered** (§9) |
+| **Peek** | 1 action point | the event happens; the Player goes to its hiding spot and watches it unseen (§7.2) |
 | **Leave** | — | the event happens unseen (a public event is still seen, §9.1) |
 
-An event the Boundaries grid allows (§10) still shows its warning, but Intervene is the only choice that changes it; Watch and Leave let it run as approved.
+An event the Boundaries grid allows (§10) still shows its warning, but Intervene is the only choice that changes it; Peek and Leave let it run as approved (a Peek still gives the Player's Arousal, never a catch).
 
 ### 7.1 Outcomes (unapproved)
 - **Harassment:** that lane Live +4 (+2 more if `weeksNeglected` ≥ her threshold from v0.1 §5.1, doubled: 4/6/10); her Stress +3 while Pure; her Arousal +10.
 - **Encounter:** that lane Live +6; she misses work that week (post bonus lost, §8); Arousal → 0, `intimacy` met; Sex-exp +5–10 to one part; history counter "with outsiders" +1; a Light NPC gains `shame` +5; a Dark NPC adds city Corruption +1 (capped +3 per city per week).
+
+### 7.2 Peek (owner decisions 19–20)
+- **Hiding spot:** each venue has one spot in data (TRIAL text): post "a gap in the storeroom door", Tavern "the back room", Brothel "the wagon behind the Brothel", Slum "a boarded window in the alley". The warning names the venue, never the spot or the man.
+- **Scene:** the report and her sheet show a short line ("You watched through a boarded window in the alley.") and an image frame for the spot. Images stay empty until P7-ART; the frame reads well empty.
+- **Result:** the Player's Arousal +15 (TRIAL). On an unapproved event, the event is **discovered** (§9.2) unless she covers it (§9.1).
+- **Caught:** on a hidden, unapproved event, a seeded roll (TRIAL 15 %) means she notices him. The report says so. Her `caught` count rises by 1 (max 3):
+  - Light (style < 50): she hides harder: her cover chance +10 per catch.
+  - Dark (style ≥ 50 after the catch): her style score +10 per catch, so she turns public sooner.
+  - A public event is never "caught": she wants to be seen.
 
 ## 8. Tier behaviour
 
@@ -136,12 +147,12 @@ All values TRIAL. The weekly affection loss stops at her bond gate (40): the rou
 ## 9. Hidden and public
 
 ### 9.1 Style
-Each NPC has a **style score** = her Mind (0 Light … 100 Dark) + trait modifiers (TRIAL: `bold` +20, `shy` −20, `impatient` +5; two new traits `bold` and `shy` join the trait pool). Score ≥ 50 → **public**, else **hidden**. The score is read each event, so a Light NPC can turn public as her Mind darkens.
-- **Hidden:** the event is unknown unless discovered. The report shows an **excuse** line instead ("She said she was helping at the Tavern late."). Watch on a hidden event has a chance she covers it (TRIAL 20 %): the Player sees only the excuse and it stays undiscovered.
-- **Public:** the event is always discovered. If the Player chose Watch, the event "shows off": her Joy +10 and Stress −10 (decision 9: "Player thấy đc thì mức độ pleasure và tinh thần tăng").
+Each NPC has a **style score** = her Mind (0 Light … 100 Dark) + her existing preference and flaw values (TRIAL, plan Decision 12: `novelty` +15, `roleplay` +10, `privacy` −20, `tenderness` −10, `proud` −10, `impatient` +5, `greedy` +5) + 10 per catch if Dark (§7.2). No new traits. Score ≥ 50 → **public**, else **hidden**. The score is read each event, so a Light NPC can turn public as her Mind darkens.
+- **Hidden:** the event is unknown unless discovered. The report shows an **excuse** line instead ("She said she was helping at the Tavern late."). Peek on a hidden event has a chance she covers it (TRIAL 20 %, +10 per catch for a Light NPC): the Player sees only the excuse and it stays undiscovered.
+- **Public:** the event is always discovered. If the Player chose Peek, the event "shows off": her Joy +10 and Stress −10 (decision 9: "Player thấy đc thì mức độ pleasure và tinh thần tăng").
 
 ### 9.2 Discovery and confrontation
-- An unapproved event becomes **discovered** by Watch, by being public, or by gossip (a close friend, P7-D closeness ≥ 60, has a 25 % weekly chance to tell; TRIAL).
+- An unapproved event becomes **discovered** by Peek, by being public, or by gossip (a close friend, P7-D closeness ≥ 60, has a 25 % weekly chance to tell; TRIAL).
 - Each discovered unapproved event creates one **Confrontation** card on her sheet, answered with no action point:
   - **Plead:** that lane Live −10, then −7, −5, −3… for each later plea on the same NPC (TRIAL); never below Core.
   - **Allow from now:** adds that man (or Strangers) and that event kind to her Boundaries grid (§10).
@@ -186,7 +197,7 @@ All rolls use new seeded streams of their own.
 
 ## 13. UI (PC first)
 
-- **NPC sheet, Profile tab:** an "Outside" block: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Watch buttons; Confrontation cards; a Boundaries button opening the grid; at Corrupted, a Let her go button with a confirm dialog, and a "let go" label afterwards.
+- **NPC sheet, Profile tab:** an "Outside" block: her level and lead man **only for what is discovered**, otherwise the last warning or excuse line; each lane as a bar with a Core mark (Strangers, regulars by name); her Sharing bar; the warned event with Intervene / Peek buttons; after a Peek, the scene line and the spot's image frame; Confrontation cards; a Boundaries button opening the grid; at Corrupted, a Let her go button with a confirm dialog, and a "let go" label afterwards.
 - **Week report:** warnings, excuses, discovered events and tier-up lines grouped under the NPC, P7-D letter style. A tier-up line is written in her voice, short and non-graphic (TRIAL text in data).
 - **Build menu:** the Brothel. **Date:** the Brothel as a venue.
 - The E09 focus-ring audit covers the new buttons at 1280 and 1600 px.
@@ -202,7 +213,7 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 
 ## 14. Data, save and checks
 
-- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'watch' | null, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
+- **New per-NPC state:** `ntr: { lanes: [{ manId: 'strangers' | regular id, live, core }], regulars: [{ id, name, class }], sharing: { live, core }, pleas, planned: { kind, laneId, venue } | null, choice: 'intervene' | 'peek' | null, caught: 0–3, confrontations: [{ id, laneId, kind, week }], letGo: boolean, boundaries: { [laneId]: { harassment: boolean, encounter: boolean } } }`. Confrontation cards are capped at 5 per NPC (oldest dropped). About 300 bytes per NPC; 100 NPCs stay far inside the 1 MiB cap.
 - **Body record per NPC:** `body: { [part]: { [act]: { [partnerKey]: count } } }`, partner keys `player`, `strangers` and regular ids; zero entries are not stored. Old per-part counters migrate into a single row per part labelled "Earlier" with partners "You" and "Strangers", so no history is lost. About 300 bytes per NPC at most.
 - One save version bump in E1, with a migration: empty lanes, no regulars, Sharing 0, nothing planned, all cells Not allowed, `letGo` false.
 - **Data file** `npc-ntr.json` with validator (DATA-01 pattern): every TRIAL value above, venue and class weights, regular names, warning, excuse and tier-up texts.
@@ -213,9 +224,9 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 
 | PR | Content |
 |---|---|
-| **E1** | state, save bump and migration (including the body record and the old counters), data file and validator, invariants, `bold`/`shy` traits; no behaviour change |
+| **E1** | state, save bump and migration (including the body record and the old counters), data file and validator, invariants, `caught` field; no behaviour change |
 | **E2** | End Week: gate, lanes, Live/Core, regulars, event planning and warnings, outcomes, tier behaviour, style, gossip |
-| **E3** | Player commands: Intervene, Watch, Confrontation answers, Let her go, Boundaries grid, Sharing; the Brothel unlock and ruleset bump |
+| **E3** | Player commands: Intervene, Peek, Confrontation answers, Let her go, Boundaries grid, Sharing; the Brothel unlock and ruleset bump |
 | **E4** | UI: sheet block and buttons, boundaries grid, Body history tab, report lines, build menu, date venue |
 
 ## 16. Risks
@@ -232,7 +243,7 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 3. At most one planned event per NPC per week; warnings never name the man.
 4. Intervene success uses her tier and her trust, because the Player has no skills yet.
 5. Venues for "DJ bar": the Tavern at night; no new building.
-6. Two new traits `bold` and `shy` to feed the style score.
+6. The style score reads her existing preference and flaw (plan Decision 12, approved); no new traits.
 7. Confrontation answers are Plead / Allow from now. The earlier "Release her" answer is replaced by Let her go (§9.3), offered only at Corrupted and lasting. After it, Date and Intimacy are closed to her and her bond arc stops; Talk, Praise, Discipline and Order rest stay.
 8. Sharing has no gameplay effect in P7-E beyond the report.
 9. Corrupted's weekly affection and respect losses stop at the bond gate, so the final level lasts (decision 11).
@@ -240,6 +251,7 @@ A new tab on the NPC sheet, **Body history**, replacing the per-part sex counter
 11. Body history keeps Haven's five parts (not four) and the act list above; a regular who is later replaced keeps his name in her record.
 12. Old per-part counters become an "Earlier" row instead of being guessed into acts.
 13. The difficulty knobs in the owner's screenshot (NTR gain, Core pressure, recovery speed) are a new idea and go to the back of the queue, not into P7-E.
+14. Peek values (TRIAL): Player Arousal +15, catch 15 %, cover +10 or style +10 per catch, at most 3 catches; one hiding spot per venue; the Activity tab in the owner's screenshots (who was involved, how it happened, body mix) is a new idea and goes to the back of the queue.
 
 ## 18. Open questions for the owner (G1)
 
