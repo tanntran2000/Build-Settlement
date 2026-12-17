@@ -1,0 +1,234 @@
+# P7-E NTR Route Implementation Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** NPCs who live outside the Mansion and are close to the Player can be pulled toward named men of the city through harassment and encounters, tracked per man as Live/Core lanes, warned a week ahead, answered by Intervene/Watch, Confrontation, a Boundaries grid or Let her go, and recorded on a new Body history tab.
+
+**Architecture:**
+- **Data and state (E1):** one new data file `npc-ntr.json`; each NPC gets `ntr` and `body` (new last keys of `WorldNpc`); the Brothel becomes a buildable building. E1 defines the full v18 shape, so the ruleset moves once (17 → 18) with `upgrade-v17.ts`, and v14–v16 chain through it.
+- **End Week (E2):** a new step `runNtrStep` inside `runInteractionWeek`, after the P7-D bond and arc steps, in spec §12 order; absences and the distracted cut read `ntr` where the post bonus is built.
+- **Commands (E3):** `NTR_CHOOSE`, `NTR_CONFRONT`, `NTR_BOUNDARY`, `NTR_LET_GO`; the Corrupted and let-go rules hook into the existing consent, request, neglect and arc code; Date gains the Brothel venue.
+- **UI (E4):** an "Outside" block on the NPC sheet, a Boundaries grid, a Body history tab, report lines and the Brothel in the build menu.
+
+**Tech Stack:** TypeScript, Svelte 5, Vite, Vitest, Playwright, IndexedDB (DATA-01). No new dependencies.
+
+**Spec:** `docs/superpowers/specs/2026-12-17-p7e-ntr-route-design.md` v0.5 on `docs/p7-npc-design` at `a005eb2`, G1 approved by Tân, 2026-12-17, verbatim: "Duyệt P7-E". Direction: `2026-11-17-p7-npc-direction.md` v0.5.
+
+**Plan approval:** pending the owner (G1 for this plan).
+
+**Base:** `main` `d363679` (MAINT-01 #140).
+
+---
+
+## Global Constraints
+
+- **LAW-02:** core and simulation stay pure TypeScript; the UI reads state and dispatches commands only.
+- **LAW-03:** every draw uses `npcLifeRandom(worldSeed, <salt>)` with the salts in Decision 4; no existing stream changes; reload between commands gives the same next result; End Week for 100 NPCs stays under 50 ms per tick. A save with no NPC on the route gives byte-identical End Week results to `main` apart from the new keys.
+- **LAW-04:** a refused or invalid command changes nothing; every stat and lane value is an integer in [0, 100]; the Decision 3 invariants hold after every command and every End Week.
+- **LAW-06:** ruleset `tile-society-18`; a v17 save upgrades through `upgrade-v17.ts` with the Decision 5 defaults and no other change; v14–v16 saves chain through it in every load path that upgrades today; older checkpoints keep their current refusal.
+- **Data:** every number TRIAL and in `npc-ntr.json` (Brothel cost in `buildings.json`), none in code; validator errors `npc-ntr.json#<path>: <rule>`; JSON imports use `with { type: 'json' }`.
+- **Copy:** English only, ledger style, short and non-graphic; act labels short and clinical; public text never names other games; tiers have text labels, never colour alone.
+- **UI:** PC first; e2e at 1280 and 1600; existing 320/375 tests keep passing; every new control has a keyboard path and a disabled reason; first download stays under 200,000 B gzip (new UI goes in the lazy NPC sheet and report chunks); the E09 focus-ring audit covers every new button.
+- **Tests:** RED before product edits (Claude dry-runs RED at the base); no assertion, value, timeout or threshold loosened; a new per-test timeout is an owner decision.
+- **Step 0:** every PR starts with a read-only preflight HOLD listing every existing test, fixture, pin, literal or file outside the allowlist it changes, file:line before → after, each line pinned with `git show origin/main:<file> | sed -n`.
+- **Gates** at the exact head on a quiet machine: `git diff --check origin/main...HEAD`, lint, typecheck, `check:architecture`, `test:architecture`, `npm test`, build; then `CI=1 npm run test:smoke` in the same shell. Builder runs tests only through `_shared/haven-run.cjs`.
+- **Evidence (AGENTS.md §6):** `docs/verification/p7e-e<N>-pr<M>/`; `SHA256SUMS.txt` covers every file except itself.
+- **Merge:** rebase each PR onto the latest main and re-run gates and smoke at the rebased head before G5. Only dot or Tân merges.
+
+## Decisions
+
+1. **Data** `packages/core/src/data/npc-ntr.json`, validated by `validateNpcNtr` in `data/validate.ts`, exported as `NPC_NTR` from `core/src/ntr/catalog.ts`. Percent values are integers; a chance is drawn as `draw < percent / 100`.
+   ```
+   { "marker": "TRIAL",
+     "gate": { "bondMin": 40 },
+     "tiers": { "curious": 25, "willing": 50, "corrupted": 75 },
+     "coreSharePercent": 25, "settlePerWeek": 2,
+     "neglectThresholds": { "veryClose": [80, 4], "close": [60, 6], "warm": [40, 10] },
+     "plan": { "tierPercent": { "pure": 10, "curious": 20, "willing": 30, "corrupted": 45 },
+               "perNeglectWeekPercent": 3, "corruptionDivisor": 10, "arousalDivisor": 20, "capPercent": 70,
+               "encounterPercent": { "pure": 0, "curious": 50, "willing": 70, "corrupted": 85 }, "laneWeightBonus": 10 },
+     "regulars": { "max": 3, "familiarFacePercent": 30,
+                   "classWeights": { "tavern": { "merchants": 3, "luminaries": 3, "free": 1, "makers": 1, "bound": 1 },
+                                     "brothel": { "makers": 3, "bound": 3, "free": 1, "merchants": 1, "luminaries": 1 },
+                                     "slum":    { "makers": 3, "bound": 3, "free": 1, "merchants": 1, "luminaries": 1 } },
+                   "names": ["Aldric", "Bram", "Corwin", "Dagny", "Edric", "Fenn", "Garrett", "Halvard", "Ivo", "Jory",
+                             "Kester", "Lorne", "Merrick", "Niall", "Osric", "Pell", "Quill", "Roald", "Sten", "Tobin"] },
+     "intervene": { "basePercent": 70, "perTierPercent": 15, "trustDivisor": 5, "clamp": [10, 90], "successLive": -5 },
+     "outcomes": { "harassment": { "live": 4, "neglectLive": 2, "pureStress": 3, "arousal": 10 },
+                   "encounter":  { "live": 6, "sexExp": [5, 10], "lightShame": 5, "darkCorruption": 1, "cityCorruptionCapPerWeek": 3 } },
+     "tierBehaviour": { "curious":   { "consent": -5,  "affectionPerWeek": -1, "respectPerWeek": 0 },
+                        "willing":   { "consent": -10, "affectionPerWeek": -1, "respectPerWeek": 0, "jealousyPercent": 50 },
+                        "corrupted": { "consent": -20, "refusePercent": 25, "affectionPerWeek": -2, "respectPerWeek": -1, "skipPercent": 25 } },
+     "letGo": { "skipPercent": 35, "distractedBonusPercent": 70 },
+     "style": { "publicMin": 50,
+                "preference": { "novelty": 15, "roleplay": 10, "privacy": -20, "tenderness": -10 },
+                "flaw": { "proud": -10, "impatient": 5, "greedy": 5, "jealous": 0, "lazy": 0 },
+                "coverPercent": 20, "showOff": { "joy": 10, "stress": -10 } },
+     "gossip": { "closenessMin": 60, "percent": 25 },
+     "pleas": [10, 7, 5, 3], "confrontationsMax": 5,
+     "venues": ["tavern", "brothel", "slum"],
+     "body": { "parts": { "hand": ["handjob"], "mouth": ["kissing", "oral", "swallow"], "breast": ["groped", "breastPlay"],
+                          "vagina": ["groped", "fingering", "sex", "creampie"], "ass": ["groped", "anal"] },
+               "intimacyAct": { "hand": "handjob", "mouth": "oral", "breast": "breastPlay", "vagina": "sex", "ass": "anal" },
+               "harassmentParts": { "mouth": "kissing", "breast": "groped", "vagina": "groped", "ass": "groped" },
+               "extras": { "mouth": ["swallow", 30], "vagina": ["creampie", 30] },
+               "labels": { "handjob": "Handjob", "kissing": "Kissing", "oral": "Oral", "swallow": "Swallow", "groped": "Groped",
+                           "breastPlay": "Breast play", "fingering": "Fingering", "sex": "Sex", "creampie": "Creampie", "anal": "Anal",
+                           "earlier": "Earlier" } },
+     "text": { "warning": { "harassment": "Someone keeps lingering near {name} at the {venue}.", "encounter": "{name} seems restless about the {venue}." },
+               "excuse": ["{name} said she was helping at the {venue} late.", "{name} said she lost track of time.", "{name} said a friend needed her."],
+               "event": { "harassment": "A man bothered {name} at the {venue}.", "encounter": "{name} spent the night with {man} at the {venue}." },
+               "tierUp": { "curious": "{name}: \"Some of the men here look at me differently now.\"",
+                           "willing": "{name}: \"I don't need you to wait up for me.\"",
+                           "corrupted": "{name}: \"You were never there. They were.\"" },
+               "stranger": "a stranger", "letGo": "{name} is no longer yours to keep. She goes where she likes." } }
+   ```
+   `bondMin` reads the integer mean of `relationshipToPlayer.affection` and `.attraction`. Lanes are ordered `strangers`, `r1`, `r2`, `r3`. `venue` "slum" means any Slum-ring tile. The style preference and flaw values replace spec call 6 (Decision 12).
+2. **Types** in `core/src/ntr/types.ts`:
+   ```
+   type LaneId = 'strangers' | 'r1' | 'r2' | 'r3';
+   type NtrTier = 'pure' | 'curious' | 'willing' | 'corrupted';
+   type NtrEventKind = 'harassment' | 'encounter';
+   type NtrVenue = 'post' | 'tavern' | 'brothel' | 'slum';
+   interface NtrLane { id: LaneId; live: number; core: number }
+   interface NtrRegular { id: Exclude<LaneId, 'strangers'>; name: string; socialClass: 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound' }
+   interface NtrPlanned { week: number; kind: NtrEventKind; laneId: LaneId; venue: NtrVenue; part: SexPart; absent: boolean }
+   interface NtrConfrontation { id: string; laneId: LaneId; kind: NtrEventKind; week: number }
+   interface NpcNtr {
+     lanes: NtrLane[]; regulars: NtrRegular[]; sharing: { live: number; core: number }; pleas: number;
+     planned: NtrPlanned | null; choice: 'intervene' | 'watch' | null; discovered: LaneId[];
+     confrontations: NtrConfrontation[]; letGo: boolean; boundaries: Partial<Record<LaneId, { harassment: boolean; encounter: boolean }>>;
+     lastTier: NtrTier }
+   type NpcBody = Partial<Record<string, Partial<Record<string, Partial<Record<string, number>>>>>>; // part → act → partner → count
+   ```
+   `WorldNpc` gains `ntr: NpcNtr; body: NpcBody` after `secret`. Partner keys are `player`, `strangers`, `r1`–`r3`. `planned.absent` is true when she will miss work that week (an encounter, a Corrupted skip or a let-go skip). `discovered` lists lanes whose stage the Player has seen.
+3. **Invariants** in `core/src/ntr/invariants.ts` (`isNpcNtr(raw, week)`, `isNpcBody(raw)`), wired into `validNpcList`: lanes ordered, `strangers` always present, one lane per regular and none without; `live ≥ core`; all values integers 0–100; `regulars.length ≤ 3`; `planned` only with `week` = current week + 1 or current week, only for an NPC outside the Mansion; `choice` only with `planned`; `confrontations.length ≤ 5`, each for an existing lane; `letGo` only when some lane's Core ≥ `tiers.corrupted` or Live ≥ it — checked at command time, stored as boolean; `boundaries` keys are existing lanes; `body` parts and acts are keys of `body.parts` plus `earlier`, partner keys known, counts positive safe integers.
+4. **Seeded salts:** plan `ntr-plan:<week>:<npcId>`; regular draw `ntr-regular:<week>:<npcId>`; intervene `ntr-intervene:<week>:<npcId>`; cover `ntr-cover:<week>:<npcId>`; gossip `ntr-gossip:<week>:<npcId>`; refusal `ntr-refuse:<week>:<npcId>:<seq>`; skip `ntr-skip:<week>:<npcId>`; body extras `ntr-extra:<week>:<npcId>`; excuse pick `ntr-excuse:<week>:<npcId>`.
+5. **Ruleset and upgrade (E1).** `tile-society-17` → `18` in `trial/society.ts`, `data/tuning.json`, `data/validate.ts`. New `persistence/src/upgrade-v17.ts` shaped like `upgrade-v16.ts`: each NPC gets `ntr` = `{ lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 }, pleas: 0, planned: null, choice: null, discovered: [], confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure' }` and `body` built from her counters: for each part with `sex.<part>.outsider` > 0, `body[part].earlier.strangers` = that count; for each part with `sex.<part>.player` > 0 (if present), `body[part].earlier.player` = that count; the counters stay. `generateNpc` gives new NPCs the same `ntr` and `body` from their generated counters. The Brothel: a full building definition in `buildings.json` (name "Brothel", operation "society", terrain town, maxLevel 1, maxWorkers 0, cost gold 8000 / wood 4000 / iron 2000, upkeep 1500 milli) and `reserved: false` in its tier entry; the `brothel` entry leaves `reservedNames` in `ui/src/society-view.ts`.
+6. **End Week (E2)** inside `runInteractionWeek`, after the P7-D arc and secret steps and before lock clearing, NPC id order: (a) gate (spec §4); (b) resolve this week's `planned` with `choice` (spec §7, §7.1, §9.1); (c) gossip (§9.2); (d) tier behaviour and settling (§8, §5.2), tier-up lines; (e) plan next week (§6), including Corrupted and let-go skips into `planned.absent`. The post bonus code (`trial/items.ts:192`, `simulation/workshop-operation.ts:15`) skips an NPC whose `planned.week` = this week and `absent`, and scales a let-go NPC's skills by `distractedBonusPercent` / 100 (rounded down) when she works.
+7. **Report.** `InteractionReport` gains optional `ntr: { npcId: string; line: 'warning' | 'excuse' | 'event' | 'tierUp' | 'confrontation' | 'letGo'; text: string }[]`, omitted when empty, so weeks without NTR keep their bytes.
+8. **Commands (E3)** in new `simulation/src/npc-ntr-command.ts`, routed by `character-life-command.ts`, with `expectedRevision`:
+   - `NTR_CHOOSE { npcId, choice: 'intervene' | 'watch' }` — 1 action point; codes `UNKNOWN_NPC`, `NO_EVENT`, `ALREADY_CHOSEN`, `NO_ACTION_POINTS`, `LET_GO`, `STALE_COMMAND`.
+   - `NTR_CONFRONT { npcId, confrontationId, answer: 'plead' | 'allow' }` — no point; `plead` lowers that lane's Live by `pleas[min(pleas, 3)]` (floor Core) and `pleas` +1; `allow` sets that lane × kind allowed; codes `UNKNOWN_NPC`, `NO_CONFRONTATION`, `STALE_COMMAND`.
+   - `NTR_BOUNDARY { npcId, laneId, kind, allowed }` — no point; refused `PENDING` while a P7-C refusal or notice is open; `UNKNOWN_LANE`, `LET_GO`.
+   - `NTR_LET_GO { npcId }` — no point; `NOT_CORRUPTED` when no lane Live ≥ 75; `ALREADY_LET_GO`; clears confrontations and choice.
+   - `NPC_ACTION` date gains optional `venue: 'tavern' | 'brothel'` (default tavern); brothel needs a built Brothel (`NO_VENUE`); no hobby match at the Brothel.
+9. **Hooks (E3).** Consent: `consentChance` adds the tier's `consent` term for date and intimacy; at Corrupted an intimacy action first draws `refusePercent` (salt `ntr-refuse`) and on a hit takes the P7-C refusal path. Let go: date and intimacy refused `LET_GO`; requests, `weeksNeglected`, jealousy over the Player and the arc step skip her. Player intimacy writes `body[part][intimacyAct[part]].player` +1 and the extra act on its draw. Approved events raise `sharing` (Live + amount, Core + share) instead of the lane.
+10. **Guard bot.** `simulation/src/__tests__/guard-bot/` gains the four commands, the Decision 3 invariants and, in the 500-seed run, a per-seed count of NPCs reaching each tier by week 40 (report only, no threshold).
+11. **E2 split.** If E2 Step 0 shows more than about 1,500 changed lines, E2 splits into E2a (gate, lanes, regulars, planning, warnings, outcomes, body record) and E2b (tier behaviour, style, cover, gossip, confrontations, absences, distracted cut); the split is a Step 0 decision for the owner.
+12. **Style score (replaces spec call 6).** No new traits: the generator's draws stay unchanged. The score is Mind + the NPC's `household.will.preference` and `household.will.flaw` values from Decision 1 `style`. This needs the owner's approval with the plan.
+13. **Brothel in E1 (replaces spec §15 placement).** The single ruleset bump carries the Brothel catalog change, so the Brothel is buildable from E1; it becomes a venue in E2 and a date venue in E3. This needs the owner's approval with the plan.
+
+## File allowlist
+
+```
+PR E1  core: data/npc-ntr.json (new), data/validate.ts (validateNpcNtr, ruleset 18), data/tuning.json, data/buildings.json (brothel),
+       ntr/catalog.ts, types.ts, invariants.ts, body.ts (new: bodyFromCounters, addBody), world/npc.ts (keys, validators),
+       world/npc-generator.ts (ntr, body), trial/society.ts (ruleset), index.ts
+       persistence: upgrade-v17.ts (new), upgrade-v16.ts (chain), session-records.ts, character-life-save.ts, world-session-save.ts, index.ts
+       ui: character-life-session.ts, world-npc-session.ts, world-session.ts (accept v17), society-view.ts (brothel not reserved)
+       tests: new; fixtures/society-v18 (new); golden + path diff; edits approved at Step 0
+PR E2  core: ntr/rules.ts (new: tiers, gate, chances, style, regular draw), trial/items.ts (absent, distracted)
+       simulation: npc-ntr-week.ts (new), npc-interaction-week.ts (order), workshop-operation.ts (absent, distracted), trial/types.ts (report)
+       tests: new + guard-bot invariants and tier counts; edits approved at Step 0
+PR E3  core: interaction/rules.ts (tier consent term)
+       simulation: npc-ntr-command.ts (new), npc-interaction-command.ts (date venue, refusal draw, let-go, body record), npc-interaction-week.ts
+       (let-go skips), npc-bonds-week.ts and npc-arcs-week.ts (let-go skips), character-life-command.ts (routing)
+       tests: new + guard-bot commands; edits approved at Step 0
+PR E4  ui: npc-ntr-view.ts (new), NpcOutsideBlock.svelte (new), NpcBoundariesGrid.svelte (new), NpcBodyHistory.svelte (new),
+       NpcSheet.svelte, npc-sheet-view.ts (body tab replaces per-part counters), report-letters.ts, SoloWeekReport.svelte, build menu, date venue picker
+       tests: new unit + tests/e2e/npc-ntr.spec.ts (new), npc-bonds.spec.ts E09 list; edits approved at Step 0
+```
+
+## Review Focus
+
+1. **Moving an NPC into the Mansion with a planned encounter.** The event is cancelled at the next End Week (gate closed), no Live is gained, her Core is unchanged and the warning does not resolve as an event (E2).
+2. **Selling or releasing an NPC with lanes, confrontations and a pending choice.** Her action point spent on Intervene is not refunded; nothing of hers remains in reports after the sale week; invariants hold on the next save (E3).
+3. **A v17 save whose NPC history counters are empty or very large.** `body` gets only non-zero "Earlier" rows, and counts above 1,000,000 round-trip unchanged (E1).
+4. **A regular lane at Live 100 while every other lane is 0.** Her level is Corrupted, Let her go is offered, and after it the Player's Date returns `LET_GO` with the state byte-identical (E3).
+5. **An approved cell with a warned event.** Watch and Leave run it as approved (Sharing rises, no lane change, no confrontation); Intervene still stops it (E3).
+
+---
+
+## PR E1 — Data, state, Brothel, ruleset 18
+
+### Task E1.0: Step 0 preflight (HOLD)
+List every test, fixture, pin and literal E1 changes (`WorldNpc` key lists, ruleset 17 literals and `historicalSocietyRuleset`, v16/v15/v14 upgrade tests and path diffs, generator pins and hashes, building catalog pins and counts, reserved-building tests and UI labels, golden files, UI loaders), file:line before → after, plus any file outside the allowlist. Confirm that no existing generator draw changes. HOLD once.
+
+### Task E1.1: Data file and validator
+**Files:** `core/src/data/npc-ntr.json`, `data/validate.ts`, `ntr/catalog.ts`; test `core/src/ntr/__tests__/npc-ntr-data.test.ts` (new).
+**Produces:** `NPC_NTR`, `validateNpcNtr(raw: unknown): NpcNtrCatalog`, type `NpcNtrCatalog`.
+- [ ] **Step 1: RED:** the file passes; a pin for every number and string in Decision 1; each malformed field fails with `npc-ntr.json#<path>: <rule>` (tiers not ascending, a percent outside 0–100, `clamp` reversed, a class or venue not known, fewer than 3 names or a duplicate name, a part not in `SexPart`, an act missing a label, `intimacyAct` naming an act not listed for its part, `pleas` empty or not descending, a text missing `{name}`).
+- [ ] **Step 2:** run, expect FAIL (module missing). **Step 3:** implement. **Step 4:** GREEN; commit `feat(core): npc ntr data and validator`.
+
+### Task E1.2: State, invariants, body record, Brothel, ruleset 18 and upgrade
+**Files:** per allowlist E1 except Task E1.1's; tests `core/src/ntr/__tests__/npc-ntr-state.test.ts` (new), `persistence/src/__tests__/upgrade-v17.test.ts` (new).
+**Consumes:** `NPC_NTR`. **Produces:** the Decision 2 types and Decision 3 validators, `emptyNtr(): NpcNtr`, `bodyFromCounters(counters: Record<string, number>): NpcBody`, `addBody(body: NpcBody, part: SexPart, act: string, partner: string): void`, ruleset 18, `upgradeV17City`, `upgradeV17WorldSession`, `upgradeV17NpcWorldSession`, `upgradeV17Session(raw: unknown, week: number): CharacterLifeSessionState | null`, `V17_RULESET`.
+- [ ] **Step 1: RED:**
+  - `generateNpc` keeps every existing field byte-identical to `main` for 50 seeds × 3 sources and adds `ntr` = `emptyNtr()` and `body` = `bodyFromCounters(her counters)`;
+  - each Decision 3 rule rejects its broken case (lanes out of order, missing `strangers`, a lane with no regular, Live below Core, 101, a fourth regular, `choice` without `planned`, a sixth confrontation, a confrontation for an unknown lane, an unknown body act or partner, a zero count);
+  - the Brothel is buildable on a Slum tile with the Decision 5 cost and upkeep, and no longer shown as reserved;
+  - a v17 save upgrades with only the Decision 5 fields added (path diff); v16, v15 and v14 saves with NPCs reach v18 through the chain; every load path accepts v17; a v13 save is still refused;
+  - the round trip of 100 NPCs with 4 lanes, 5 confrontations and a full body record each is byte-identical and ≤ 1 MiB;
+  - Review Focus 3.
+- [ ] **Step 2:** run, expect FAIL. **Step 3:** implement; generate `society-v18/`; regenerate the golden once with the path diff (allowed: `npcs[*].ntr`, `npcs[*].body`, the brothel catalog entry, ruleset id).
+- [ ] **Step 4:** GREEN; commit `feat(core): npc ntr state, body record, brothel and ruleset 18`.
+
+### Task E1.3: E1 gates and evidence (Global Constraints).
+
+---
+
+## PR E2 — End Week
+
+### Task E2.0: Step 0 preflight (HOLD): END_WEEK order tests and clone-count pins, interaction report shape tests, post bonus and workshop tests, tick budget test, guard-bot invariant list; decide the Decision 11 split.
+
+### Task E2.1: Gate, lanes, planning, outcomes, body record
+**Files:** `ntr/rules.ts`, `npc-ntr-week.ts`, `npc-interaction-week.ts`, `trial/types.ts`; test `simulation/src/__tests__/npc-ntr-week.test.ts` (new).
+**Produces:** `ntrTier(live: number): NtrTier`, `npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId }`, `onRoute(session, npc): boolean`, `planChancePercent(session, npc): number`, `runNtrStep(session, input: { week: number; seed: number }): InteractionReport['ntr']`.
+- [ ] **Step 1: RED:** gate at bond 39/40 and Mansion vs Retainers' Hall; a gate-closed NPC gets no plan and settles; tier edges 24/25, 49/50, 74/75; plan chance hand-computed for a fixture (tier + neglect × 3 + Corruption / 10 + Arousal / 20, cap 70) and the draw repeat on reload; one plan per NPC; harassment while all lanes Pure, encounter share by tier; lane pick by Live + 10; a regular appears at the 30 % draw only below 3, with class by venue weights and a seeded name; warning text never contains the man; Leave outcomes exact (harassment +4, +2 when neglected past her threshold 4/6/10, Stress +3 while Pure, Arousal +10; encounter +6, Arousal 0, intimacy met, Sex-exp in [5, 10], shame +5 Light, Corruption +1 Dark capped +3 per week); Core gains 25 % (rounded down); settling −2 toward Core with no event; body record: harassment adds Groped (or Kissing on Mouth) for the lane's partner, encounter adds the part's act and the extra at its draw; Review Focus 1; determinism; 100 NPCs × 60 weeks under the tick budget; a save with nobody on the route gives `main`'s End Week result.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): ntr lanes, planning and outcomes`.
+
+### Task E2.2: Tier behaviour, style, discovery, absences
+**Files:** `ntr/rules.ts`, `npc-ntr-week.ts`, `trial/items.ts`, `workshop-operation.ts`; test `simulation/src/__tests__/npc-ntr-behaviour.test.ts` (new).
+**Produces:** `styleScore(npc: WorldNpc): number`, `isPublic(npc): boolean`.
+- [ ] **Step 1: RED:** weekly affection and respect losses per tier, stopping at the bond gate; style score at 49/50 with each preference and flaw value; hidden events undiscovered unless Watch; Watch on a hidden event covered at the 20 % draw (excuse line, still undiscovered); public events always discovered; Watch on a public event adds Joy +10 and Stress −10; gossip from a friend at closeness 59/60 at 25 %; one confrontation per discovered unapproved event, capped at 5 (oldest dropped); none for undiscovered or approved events; encounter and Corrupted 25 % skip set `planned.absent`; an absent NPC gives no post skills that week; tier-up lines when the level rises; guard-bot invariants and per-seed tier counts.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): ntr tier behaviour, style and discovery`.
+
+### Task E2.3: E2 gates and evidence.
+
+---
+
+## PR E3 — Commands, hooks, Brothel date
+
+### Task E3.0: Step 0 preflight (HOLD): consent and refusal tests (P7-C), date command tests, request, neglect, jealousy and arc tests, command routing tests, guard-bot command list.
+
+### Task E3.1: Player commands
+**Files:** `npc-ntr-command.ts`, `character-life-command.ts`, `npc-ntr-week.ts`; test `simulation/src/__tests__/npc-ntr-command.test.ts` (new).
+**Produces:** the four Decision 8 commands.
+- [ ] **Step 1: RED:** each command's effects and each error code with the state byte-identical; Intervene costs 1 point and resolves at 70 % − 15 % per tier above Pure + trust / 5 within [10, 90] (edges at trust 0/5), success −5 Live and no event; Watch costs 1 point and discovers; pleas −10, −7, −5, −3, −3 and never below Core; Allow sets the cell; approved events raise Sharing only; Let her go only from Live 75; Review Focus 2, 4 and 5.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): ntr player commands`.
+
+### Task E3.2: Hooks and the Brothel date
+**Files:** `interaction/rules.ts`, `npc-interaction-command.ts`, `npc-interaction-week.ts`, `npc-bonds-week.ts`, `npc-arcs-week.ts`; test `simulation/src/__tests__/npc-ntr-hooks.test.ts` (new).
+- [ ] **Step 1: RED:** consent terms −5/−10/−20 by tier on date and intimacy; at Corrupted the 25 % outright refusal uses the P7-C refusal path; a let-go NPC refuses date and intimacy with `LET_GO`, makes no request, gains no `weeksNeglected`, gives and takes no jealousy over the Player, and her arc does not advance; Talk, Praise, Discipline and Order rest still work on her; let-go skips at 35 % and her post skills at 70 % (rounded down); Player intimacy writes the body record; date at the Brothel needs a built Brothel (`NO_VENUE`) and has no hobby match; guard-bot command list and invariants after every command.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(simulation): ntr hooks and brothel date`.
+
+### Task E3.3: E3 gates and evidence.
+
+---
+
+## PR E4 — UI
+
+### Task E4.0: Step 0 preflight (HOLD): NpcSheet tests, History tab counter tests, report letter tests, build menu tests, date picker tests, first-download pins, E09 button list.
+
+### Task E4.1: Outside block, boundaries grid, Body history, report lines
+**Files:** per allowlist E4; tests `ui/src/__tests__/npc-ntr-view.test.ts` (new), `tests/e2e/npc-ntr.spec.ts` (new).
+**Produces:** `npcNtrView(session, npcId): { level: string | null; lead: string | null; lanes: { name: string; live: number; core: number; tier: string }[]; sharing: { live: number; core: number; tier: string }; warning: string | null; choices: { choice: 'intervene' | 'watch'; enabled: boolean; reason: string | null }[]; confrontations: { id: string; text: string }[]; letGo: { offered: boolean; done: boolean } }`, `npcBodyView(session, npcId): { parts: { id: string; name: string; tier: string; recorded: number; acts: { label: string; count: number; partners: string[] }[] }[] }`.
+- [ ] **Step 1: RED:** before discovery the block shows only the last warning or excuse; after discovery the level, lead man and lane bars with a Core mark; Sharing bar with its tier label; Intervene and Watch with disabled reasons (no points, already chosen, let go); confrontation cards with Plead and Allow; the Boundaries grid (who × Harassment / Encounter) toggles cells; Let her go only at Corrupted with a confirm dialog, then a "let go" label; Body history grid of five parts with tier and recorded count, details page with Back to grid, previous and next, acts with counts and partners ("You", regular names, "Strangers") or "No recorded partners", empty image frames that read well with no image; the History tab no longer shows per-part sex counters; report lines grouped under the NPC; the Brothel in the Slum build list and the date venue picker; keyboard path; 1280 and 1600; E09 covers the new buttons; first download under 200,000 B; one 1280 screenshot each of the Outside block, the grid and Body history.
+- [ ] **Step 2:** RED. **Step 3:** implement. **Step 4:** GREEN; commit `feat(ui): ntr outside block, boundaries and body history`.
+
+### Task E4.2: E4 gates and evidence.
+
+---
+
+## Corrections
