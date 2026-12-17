@@ -235,7 +235,7 @@ List every test, fixture, pin and literal E1 changes (`WorldNpc` key lists, rule
 
 ### Correction 1 (2026-12-17): Watch becomes Peek (spec v0.6 §7.2)
 
-Owner (Tân), 2026-12-17, verbatim: "Gộp vào P7-E (Recommended)" and "Arousal Player + có thể bị bắt gặp (Recommended)". Spec v0.6 replaces Watch with Peek. Status: pending owner re-approval with spec v0.6.
+Owner (Tân), 2026-12-17, verbatim: "Gộp vào P7-E (Recommended)" and "Arousal Player + có thể bị bắt gặp (Recommended)". Spec v0.6 replaces Watch with Peek. Approved with spec v0.6, verbatim: "Duyệt v0.6 (Recommended)".
 
 - **Decision 1 data:** add
   `"peek": { "playerArousal": 15, "caughtPercent": 15, "caughtMax": 3, "coverPerCatchPercent": 10, "stylePerCatch": 10,
