@@ -1,0 +1,857 @@
+Source: https://github.com/tanntran2000/Build-Settlement/actions/runs/50320383489 (job 155221384153), head_sha ce8ac0fa24a0c8c77b220a1543c6efea2e3faa6e, conclusion success.
+Excerpt: steps 'npm test' summary and 'npx playwright install' + 'npm run test:smoke' (log lines 776-1681). GitHub Actions sets CI=true for every step.
+
+2026-12-18T14:57:33.4842158Z  [32m✓[39m packages/ui/src/__tests__/wounds-end-copy.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+2026-12-18T14:57:33.5972878Z  [32m✓[39m packages/ui/src/__tests__/version.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 2[2mms[22m[39m
+2026-12-18T14:57:33.6058135Z 
+2026-12-18T14:57:33.6077305Z [2m Test Files [22m [1m[32m207 passed[39m[22m[90m (207)[39m
+2026-12-18T14:57:33.6095298Z [2m      Tests [22m [1m[32m4418 passed[39m[22m[90m (4418)[39m
+2026-12-18T14:57:33.6096117Z [2m   Start at [22m 14:55:13
+2026-12-18T14:57:33.6098516Z [2m   Duration [22m 140.01s[2m (transform 3.56s, setup 0ms, import 22.99s, tests 95.76s, environment 15ms)[22m
+2026-12-18T14:57:33.6099918Z 
+[...]
+2026-12-18T14:57:48.2073381Z ##[group]Run npx playwright install --with-deps chromium
+2026-12-18T14:57:48.2073985Z [36;1mnpx playwright install --with-deps chromium[0m
+2026-12-18T14:57:48.2109668Z shell: /usr/bin/bash -e {0}
+2026-12-18T14:57:48.2109909Z ##[endgroup]
+2026-12-18T14:57:48.8853070Z Installing dependencies...
+2026-12-18T14:57:48.9000168Z Switching to root user to install dependencies...
+2026-12-18T14:57:49.0313082Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-18T14:57:49.0846428Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-18T14:57:49.1108012Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-18T14:57:49.1163058Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-18T14:57:49.1232004Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-18T14:57:49.1294307Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-18T14:57:49.1611069Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [213 kB]
+2026-12-18T14:57:49.1882612Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [228 kB]
+2026-12-18T14:57:49.2052543Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+2026-12-18T14:57:49.2175261Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+2026-12-18T14:57:49.2212149Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+2026-12-18T14:57:49.2381847Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+2026-12-18T14:57:49.2401961Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+2026-12-18T14:57:49.2421832Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2026-12-18T14:57:49.2441722Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2026-12-18T14:57:49.2442932Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+2026-12-18T14:57:49.2481836Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [189 kB]
+2026-12-18T14:57:49.2492622Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+2026-12-18T14:57:49.2946447Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+2026-12-18T14:57:49.2957880Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [144 kB]
+2026-12-18T14:57:49.2967313Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+2026-12-18T14:57:49.2974270Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+2026-12-18T14:57:51.9279631Z Fetched 5307 kB in 1s (10.6 MB/s)
+2026-12-18T14:57:52.5322573Z Reading package lists...
+2026-12-18T14:57:52.5556024Z Reading package lists...
+2026-12-18T14:57:52.7123254Z Building dependency tree...
+2026-12-18T14:57:52.7131078Z Reading state information...
+2026-12-18T14:57:52.7447673Z libasound2t64 is already the newest version (1.2.15.3-1ubuntu1.3).
+2026-12-18T14:57:52.7448387Z libasound2t64 set to manually installed.
+2026-12-18T14:57:52.7449143Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-18T14:57:52.7449894Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-18T14:57:52.7450558Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-18T14:57:52.7451304Z libatk1.0-0t64 set to manually installed.
+2026-12-18T14:57:52.7451978Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-18T14:57:52.7452612Z libatspi2.0-0t64 set to manually installed.
+2026-12-18T14:57:52.7453187Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-18T14:57:52.7454467Z libcairo2 set to manually installed.
+2026-12-18T14:57:52.7455115Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.6).
+2026-12-18T14:57:52.7455723Z libcups2t64 set to manually installed.
+2026-12-18T14:57:52.7456336Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4.1).
+2026-12-18T14:57:52.7456917Z libdbus-1-3 set to manually installed.
+2026-12-18T14:57:52.7457536Z libdrm2 is already the newest version (2.4.134-3~ubuntu0.26.04.1).
+2026-12-18T14:57:52.7458128Z libdrm2 set to manually installed.
+2026-12-18T14:57:52.7458730Z libgbm1 is already the newest version (26.2.4-1ubuntu1~26.04.1).
+2026-12-18T14:57:52.7459309Z libgbm1 set to manually installed.
+2026-12-18T14:57:52.7459904Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-18T14:57:52.7460516Z libglib2.0-0t64 set to manually installed.
+2026-12-18T14:57:52.7461377Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-18T14:57:52.7462058Z libnspr4 set to manually installed.
+2026-12-18T14:57:52.7477281Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-18T14:57:52.7479814Z libnss3 set to manually installed.
+2026-12-18T14:57:52.7491567Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-18T14:57:52.7501508Z libx11-6 set to manually installed.
+2026-12-18T14:57:52.7502190Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-18T14:57:52.7502856Z libxcb1 set to manually installed.
+2026-12-18T14:57:52.7503484Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-18T14:57:52.7504121Z libxcomposite1 set to manually installed.
+2026-12-18T14:57:52.7504713Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-18T14:57:52.7505275Z libxdamage1 set to manually installed.
+2026-12-18T14:57:52.7505867Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-18T14:57:52.7506431Z libxext6 set to manually installed.
+2026-12-18T14:57:52.7507011Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-18T14:57:52.7507624Z libxfixes3 set to manually installed.
+2026-12-18T14:57:52.7508207Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-18T14:57:52.7508782Z libxkbcommon0 set to manually installed.
+2026-12-18T14:57:52.7509400Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-18T14:57:52.7510004Z libxrandr2 set to manually installed.
+2026-12-18T14:57:52.7510605Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-18T14:57:52.7511553Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-18T14:57:52.7512302Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-18T14:57:52.7512933Z libfontconfig1 set to manually installed.
+2026-12-18T14:57:52.7513592Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-18T14:57:52.7514219Z libfreetype6 set to manually installed.
+2026-12-18T14:57:52.7514867Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-18T14:57:52.7515511Z fonts-liberation set to manually installed.
+2026-12-18T14:57:52.7999341Z Solving dependencies...
+2026-12-18T14:57:52.8767595Z The following additional packages will be installed:
+2026-12-18T14:57:52.8773371Z   libpangocairo-1.0-0 libpangoft2-1.0-0 xfonts-encodings xfonts-utils
+2026-12-18T14:57:52.8779171Z Recommended packages:
+2026-12-18T14:57:52.8779706Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-18T14:57:52.8982276Z The following NEW packages will be installed:
+2026-12-18T14:57:52.8983295Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-18T14:57:52.8989334Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-18T14:57:52.8990064Z   xfonts-utils
+2026-12-18T14:57:52.8994427Z The following packages will be upgraded:
+2026-12-18T14:57:52.8998297Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-18T14:57:52.9184729Z 3 upgraded, 9 newly installed, 0 to remove and 48 not upgraded.
+2026-12-18T14:57:52.9185757Z Need to get 22.2 MB of archives.
+2026-12-18T14:57:52.9186896Z After this operation, 80.2 MB of additional disk space will be used.
+2026-12-18T14:57:52.9187719Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-18T14:57:52.9514965Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-18T14:57:53.0009256Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-18T14:57:53.0395930Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-18T14:57:53.0413759Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-18T14:57:53.0976771Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-18T14:57:53.1702642Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+2026-12-18T14:57:53.1711578Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+2026-12-18T14:57:53.1735239Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+2026-12-18T14:57:53.1748471Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-18T14:57:53.1782923Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-18T14:57:53.1795323Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-18T14:57:53.1824036Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-18T14:57:53.4921715Z Fetched 22.2 MB in 0s (80.1 MB/s)
+2026-12-18T14:57:53.5140310Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-18T14:57:53.5475142Z (Reading database ... 
+2026-12-18T14:57:53.5475584Z (Reading database ... 5%
+2026-12-18T14:57:53.5475939Z (Reading database ... 10%
+2026-12-18T14:57:53.5477513Z (Reading database ... 15%
+2026-12-18T14:57:53.5477872Z (Reading database ... 20%
+2026-12-18T14:57:53.5478193Z (Reading database ... 25%
+2026-12-18T14:57:53.5478506Z (Reading database ... 30%
+2026-12-18T14:57:53.5478746Z (Reading database ... 35%
+2026-12-18T14:57:53.5478951Z (Reading database ... 40%
+2026-12-18T14:57:53.5479158Z (Reading database ... 45%
+2026-12-18T14:57:53.5479643Z (Reading database ... 50%
+2026-12-18T14:57:53.5701931Z (Reading database ... 55%
+2026-12-18T14:57:53.6260069Z (Reading database ... 60%
+2026-12-18T14:57:53.6541339Z (Reading database ... 65%
+2026-12-18T14:57:53.6810754Z (Reading database ... 70%
+2026-12-18T14:57:53.7087054Z (Reading database ... 75%
+2026-12-18T14:57:53.7697574Z (Reading database ... 80%
+2026-12-18T14:57:53.9154213Z (Reading database ... 85%
+2026-12-18T14:57:54.0348259Z (Reading database ... 90%
+2026-12-18T14:57:54.1741335Z (Reading database ... 95%
+2026-12-18T14:57:54.1742198Z (Reading database ... 100%
+2026-12-18T14:57:54.1744116Z (Reading database ... 214874 files and directories currently installed.)
+2026-12-18T14:57:54.1785393Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-18T14:57:54.1940649Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-18T14:57:54.3533003Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-18T14:57:54.3655588Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-18T14:57:54.3672352Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-18T14:57:54.5333124Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-18T14:57:54.5449640Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-18T14:57:54.5456923Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-18T14:57:54.5702535Z Selecting previously unselected package fonts-unifont.
+2026-12-18T14:57:54.5790125Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-18T14:57:54.5802213Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-18T14:57:54.9426758Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-18T14:57:54.9551884Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-18T14:57:54.9685717Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-18T14:57:55.2163642Z Preparing to unpack .../05-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-18T14:57:55.2212240Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-18T14:57:55.2559969Z Preparing to unpack .../06-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-18T14:57:55.2592458Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-18T14:57:55.2966690Z Preparing to unpack .../07-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-18T14:57:55.2990446Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-18T14:57:55.3232667Z Selecting previously unselected package xfonts-encodings.
+2026-12-18T14:57:55.3356458Z Preparing to unpack .../08-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-18T14:57:55.3378946Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-18T14:57:55.3628211Z Selecting previously unselected package xfonts-utils.
+2026-12-18T14:57:55.3754700Z Preparing to unpack .../09-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-18T14:57:55.3761583Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-18T14:57:55.4112584Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-18T14:57:55.4213480Z Preparing to unpack .../10-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-18T14:57:55.4220377Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-18T14:57:55.4593665Z Selecting previously unselected package xfonts-scalable.
+2026-12-18T14:57:55.4714648Z Preparing to unpack .../11-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-18T14:57:55.4726544Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-18T14:57:55.5234005Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-18T14:57:55.5257652Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-18T14:57:55.5396218Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-18T14:57:55.5418825Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-18T14:57:55.5438922Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-18T14:57:55.5459023Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-18T14:57:55.5515375Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-18T14:57:55.5530446Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-18T14:57:55.5551474Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-18T14:57:55.5571681Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-18T14:57:55.5590690Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-18T14:57:55.5641019Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-18T14:57:55.6040630Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-18T14:57:55.6412914Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+2026-12-18T14:57:55.8421398Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-18T14:57:55.8476576Z Not building database; man-db/auto-update is not 'true'.
+2026-12-18T14:57:55.8491347Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-18T14:57:56.6211707Z 
+2026-12-18T14:57:56.6212598Z Running kernel seems to be up-to-date.
+2026-12-18T14:57:56.6213142Z 
+2026-12-18T14:57:56.6213413Z Restarting services...
+2026-12-18T14:57:56.6300142Z 
+2026-12-18T14:57:56.6300485Z Service restarts being deferred:
+2026-12-18T14:57:56.6321872Z  systemctl restart hosted-compute-agent.service
+2026-12-18T14:57:56.6322225Z 
+2026-12-18T14:57:56.6322429Z No containers need to be restarted.
+2026-12-18T14:57:56.6322664Z 
+2026-12-18T14:57:56.6322903Z No user sessions are running outdated binaries.
+2026-12-18T14:57:56.6323181Z 
+2026-12-18T14:57:56.6323535Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-18T14:57:57.5807781Z Downloading Chrome for Testing 159.0.8154.6 (playwright chromium v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-linux64.zip
+2026-12-18T14:57:57.9383893Z |                                                                                |   0% of 199.3 MiB
+2026-12-18T14:57:58.0971033Z |■■■■■■■■                                                                        |  10% of 199.3 MiB
+2026-12-18T14:57:58.2108890Z |■■■■■■■■■■■■■■■■                                                                |  20% of 199.3 MiB
+2026-12-18T14:57:58.2837158Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 199.3 MiB
+2026-12-18T14:57:58.3790192Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 199.3 MiB
+2026-12-18T14:57:58.4602206Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 199.3 MiB
+2026-12-18T14:57:58.5708775Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 199.3 MiB
+2026-12-18T14:57:58.6848676Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 199.3 MiB
+2026-12-18T14:57:58.7825610Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 199.3 MiB
+2026-12-18T14:57:58.8397980Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 199.3 MiB
+2026-12-18T14:57:58.9764142Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 199.3 MiB
+2026-12-18T14:58:01.7324759Z Chrome for Testing 159.0.8154.6 (playwright chromium v1255) downloaded to /home/runner/.cache/ms-playwright/chromium-1255
+2026-12-18T14:58:01.7326476Z Downloading FFmpeg (playwright ffmpeg v1013) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1013/ffmpeg-linux.zip
+2026-12-18T14:58:02.0438401Z |                                                                                |   0% of 2.2 MiB
+2026-12-18T14:58:02.0565384Z |■■■■■■■■                                                                        |  10% of 2.2 MiB
+2026-12-18T14:58:02.0625841Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.2 MiB
+2026-12-18T14:58:02.0660860Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.2 MiB
+2026-12-18T14:58:02.0679393Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.2 MiB
+2026-12-18T14:58:02.0705503Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.2 MiB
+2026-12-18T14:58:02.0709013Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.2 MiB
+2026-12-18T14:58:02.0747279Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.2 MiB
+2026-12-18T14:58:02.0761425Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.2 MiB
+2026-12-18T14:58:02.0774744Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.2 MiB
+2026-12-18T14:58:02.0783226Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.2 MiB
+2026-12-18T14:58:02.1286664Z FFmpeg (playwright ffmpeg v1013) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1013
+2026-12-18T14:58:02.1289041Z Downloading Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) from https://cdn.playwright.dev/builds/cft/159.0.8154.6/linux64/chrome-headless-shell-linux64.zip
+2026-12-18T14:58:02.4556579Z |                                                                                |   0% of 125.7 MiB
+2026-12-18T14:58:02.5488216Z |■■■■■■■■                                                                        |  10% of 125.7 MiB
+2026-12-18T14:58:02.6087415Z |■■■■■■■■■■■■■■■■                                                                |  20% of 125.7 MiB
+2026-12-18T14:58:02.6906645Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 125.7 MiB
+2026-12-18T14:58:02.7414565Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 125.7 MiB
+2026-12-18T14:58:02.7832253Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 125.7 MiB
+2026-12-18T14:58:02.8477149Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 125.7 MiB
+2026-12-18T14:58:02.8953168Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 125.7 MiB
+2026-12-18T14:58:02.9596920Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 125.7 MiB
+2026-12-18T14:58:02.9954332Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 125.7 MiB
+2026-12-18T14:58:03.0289997Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 125.7 MiB
+2026-12-18T14:58:05.3320037Z Chrome Headless Shell 159.0.8154.6 (playwright chromium-headless-shell v1255) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1255
+2026-12-18T14:58:05.4004417Z ##[group]Run npm run test:smoke
+2026-12-18T14:58:05.4004841Z [36;1mnpm run test:smoke[0m
+2026-12-18T14:58:05.4045237Z shell: /usr/bin/bash -e {0}
+2026-12-18T14:58:05.4045482Z ##[endgroup]
+2026-12-18T14:58:05.5933544Z 
+2026-12-18T14:58:05.5934192Z > build-settlement@0.1.0 pretest:smoke
+2026-12-18T14:58:05.5935041Z > npm run build:regression --workspace=@haven/ui
+2026-12-18T14:58:05.5935550Z 
+2026-12-18T14:58:05.6950399Z 
+2026-12-18T14:58:05.6951434Z > @haven/ui@0.1.0 build:regression
+2026-12-18T14:58:05.6952269Z > vite build regression --config vite.config.ts --outDir dist
+2026-12-18T14:58:05.6952769Z 
+2026-12-18T14:58:06.0449101Z [36mvite v6.4.6 [32mbuilding for production...[36m[39m
+2026-12-18T14:58:06.0799228Z transforming...
+2026-12-18T14:58:08.8617336Z [32m✓[39m 346 modules transformed.
+2026-12-18T14:58:09.1619078Z rendering chunks...
+2026-12-18T14:58:09.3903347Z computing gzip size...
+2026-12-18T14:58:09.4098839Z [2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.44 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+2026-12-18T14:58:09.4100366Z [2mdist/[22m[2massets/[22m[32mPixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+2026-12-18T14:58:09.4102187Z [2mdist/[22m[2massets/[22m[35mRolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+2026-12-18T14:58:09.4103772Z [2mdist/[22m[2massets/[22m[35mAcquisitionPanel-UiO7PClW.css       [39m[1m[2m  0.74 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+2026-12-18T14:58:09.4105325Z [2mdist/[22m[2massets/[22m[35mMarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+2026-12-18T14:58:09.4106770Z [2mdist/[22m[2massets/[22m[35mItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+2026-12-18T14:58:09.4108228Z [2mdist/[22m[2massets/[22m[35mWorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+2026-12-18T14:58:09.4109688Z [2mdist/[22m[2massets/[22m[35mEquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+2026-12-18T14:58:09.4110617Z [33m
+2026-12-18T14:58:09.4112189Z [2mdist/[22m[2massets/[22m[35mMansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+2026-12-18T14:58:09.4113532Z [2mdist/[22m[2massets/[22m[35mNpcSheet-CHmUqYCi.css               [39m[1m[2m  3.09 kB[22m[1m[22m[2m │ gzip:   0.96 kB[22m
+2026-12-18T14:58:09.4114861Z [2mdist/[22m[2massets/[22m[35mSoloWeekReport-WaDJP6zV.css         [39m[1m[2m  4.26 kB[22m[1m[22m[2m │ gzip:   1.20 kB[22m
+2026-12-18T14:58:09.4116169Z [2mdist/[22m[2massets/[22m[35mindex-DoJjWli4.css                  [39m[1m[2m 28.06 kB[22m[1m[22m[2m │ gzip:   5.87 kB[22m
+2026-12-18T14:58:09.4117447Z [2mdist/[22m[2massets/[22m[36mRolePicker-CVOJZZYv.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+2026-12-18T14:58:09.4118765Z [2mdist/[22m[2massets/[22m[36mMarketPanel-EE8Kh_p1.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+2026-12-18T14:58:09.4120056Z [2mdist/[22m[2massets/[22m[36mItemCard-DXNx0NKk.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+2026-12-18T14:58:09.4121546Z [2mdist/[22m[2massets/[22m[36mWorkshopPanel-G87IIplw.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.27 kB[22m
+2026-12-18T14:58:09.4122943Z [2mdist/[22m[2massets/[22m[36mAcquisitionPanel-BeJjmYnn.js        [39m[1m[2m  9.33 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+2026-12-18T14:58:09.4124316Z [2mdist/[22m[2massets/[22m[36mEquipmentView-CExo3pIJ.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.52 kB[22m
+2026-12-18T14:58:09.4125707Z [2mdist/[22m[2massets/[22m[36mMansionPanel-BIsG_NPU.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+2026-12-18T14:58:09.4127578Z [2mdist/[22m[2massets/[22m[36mNpcSheet-pvRSe02v.js                [39m[1m[2m 23.96 kB[22m[1m[22m[2m │ gzip:   8.45 kB[22m
+2026-12-18T14:58:09.4129010Z [2mdist/[22m[2massets/[22m[36mSoloWeekReport-DzkKZK6s.js          [39m[1m[2m 39.78 kB[22m[1m[22m[2m │ gzip:  12.19 kB[22m
+2026-12-18T14:58:09.4130385Z [2mdist/[22m[2massets/[22m[36mindex-DGNot4iR.js                   [39m[1m[33m611.31 kB[39m[22m[2m │ gzip: 197.61 kB[22m
+2026-12-18T14:58:09.4131583Z [32m✓ built in 3.36s[39m
+2026-12-18T14:58:09.4151950Z (!) Some chunks are larger than 500 kB after minification. Consider:
+2026-12-18T14:58:09.4152808Z - Using dynamic import() to code-split the application
+2026-12-18T14:58:09.4154014Z - Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+2026-12-18T14:58:09.4155381Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+2026-12-18T14:58:09.4687792Z 
+2026-12-18T14:58:09.4688668Z > build-settlement@0.1.0 test:smoke
+2026-12-18T14:58:09.4689489Z > playwright test
+2026-12-18T14:58:09.4689870Z 
+2026-12-18T14:58:14.8597307Z 
+2026-12-18T14:58:14.8598214Z Running 554 tests using 1 worker
+2026-12-18T14:58:14.8598715Z 
+2026-12-18T14:58:18.0171311Z   ✓    1 [chromium] › tests/e2e/acquisition.spec.ts:25:1 › acquisition loading respects focus moved to page text on resolve and reject (2.4s)
+2026-12-18T14:58:26.0233242Z   ✓    2 [chromium] › tests/e2e/acquisition.spec.ts:76:3 › acquisition panels, keyboard bids and real report rows at 1280px (8.0s)
+2026-12-18T14:58:35.3877941Z   ✓    3 [chromium] › tests/e2e/acquisition.spec.ts:76:3 › acquisition panels, keyboard bids and real report rows at 1600px (9.3s)
+2026-12-18T14:58:41.1046023Z   ✓    4 [chromium] › tests/e2e/acquisition.spec.ts:150:1 › sells a market slave and releases a servant from the roster with exact weekly rows (5.7s)
+2026-12-18T14:58:43.8604647Z Largest acquisition checkpoint {"saveBytes":380843,"emptyWeekBytes":378823,"acquisitionDeltaBytes":2020,"indexedDbRowJsonBytes":396569,"rowCount":105,"npcCount":100,"stock":12,"lots":2,"actionsPerLot":[4,4],"departures":14,"recentEntriesPerNpc":20}
+2026-12-18T14:58:43.8642829Z   ✓    5 [chromium] › tests/e2e/acquisition.spec.ts:183:1 › round-trips the largest representative 100-NPC market checkpoint through IndexedDB and JSON (2.7s)
+2026-12-18T14:58:45.1623324Z   ✓    6 [chromium] › tests/e2e/acquisition.spec.ts:255:3 › acquisition tabs fit 320px and selecting an ordinary tile restores management focus (1.3s)
+2026-12-18T14:58:46.5023154Z   ✓    7 [chromium] › tests/e2e/acquisition.spec.ts:255:3 › acquisition tabs fit 375px and selecting an ordinary tile restores management focus (1.3s)
+2026-12-18T14:58:47.3848522Z   ✓    8 [chromium] › tests/e2e/autosave.spec.ts:28:1 › On by default: Plan next week writes one checkpoint equal to the real export (864ms)
+2026-12-18T14:58:48.1081962Z   ✓    9 [chromium] › tests/e2e/autosave.spec.ts:38:1 › Off: End Week and Plan next week leave the slot and checkpoint IO unchanged (713ms)
+2026-12-18T14:58:48.8230149Z   ✓   10 [chromium] › tests/e2e/autosave.spec.ts:45:1 › Write failure: the exact autosave status appears and previous bytes survive (703ms)
+2026-12-18T14:58:49.4963062Z   ✓   11 [chromium] › tests/e2e/autosave.spec.ts:53:1 › Never: creating a New Game and importing a checkpoint do not autosave (659ms)
+2026-12-18T14:59:57.7053328Z   ✓   12 [chromium] › tests/e2e/character-life-boundary.spec.ts:282:1 › same-session UI projection through assignment and full week (1.1m)
+2026-12-18T15:00:10.1243452Z   ✓   13 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 375px (12.4s)
+2026-12-18T15:00:23.2683100Z   ✓   14 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 1280px (13.1s)
+2026-12-18T15:00:24.7235227Z   ✓   15 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 1600px › native control text preserves active and inactive contrast (1.4s)
+2026-12-18T15:01:36.9400417Z   ✓   16 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 1600px › life shell accessibility baseline (1.2m)
+2026-12-18T15:01:45.0163333Z   ✓   17 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 1600px › long character and report content reflows (8.1s)
+2026-12-18T15:01:46.3814729Z   ✓   18 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 1280px › native control text preserves active and inactive contrast (1.4s)
+2026-12-18T15:02:57.8194384Z   ✓   19 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 1280px › life shell accessibility baseline (1.2m)
+2026-12-18T15:03:05.5535743Z   ✓   20 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 1280px › long character and report content reflows (7.7s)
+2026-12-18T15:03:06.8804221Z   ✓   21 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 375px › native control text preserves active and inactive contrast (1.3s)
+2026-12-18T15:04:16.3473285Z   ✓   22 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 375px › life shell accessibility baseline (1.2m)
+2026-12-18T15:04:23.8588985Z   ✓   23 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 375px › long character and report content reflows (7.5s)
+2026-12-18T15:04:25.1927183Z   ✓   24 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 320px › native control text preserves active and inactive contrast (1.3s)
+2026-12-18T15:05:35.1300768Z   ✓   25 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 320px › life shell accessibility baseline (1.2m)
+2026-12-18T15:05:42.8570153Z   ✓   26 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 320px › long character and report content reflows (7.7s)
+2026-12-18T15:05:43.2199498Z   ✓   27 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:407:1 › ledger font family at 1280px (351ms)
+2026-12-18T15:05:43.9473673Z   ✓   28 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:413:1 › ledger fonts blocked reflows at 375px with 44px buttons (714ms)
+2026-12-18T15:05:45.3465521Z   ✓   29 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 320px (1.4s)
+2026-12-18T15:05:46.6253350Z   ✓   30 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 375px (1.3s)
+2026-12-18T15:05:48.0196870Z   ✓   31 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1280px (1.4s)
+2026-12-18T15:05:49.3333196Z   ✓   32 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1600px (1.3s)
+2026-12-18T15:05:52.3503129Z   ✓   33 [chromium] › tests/e2e/character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 375px (3.0s)
+2026-12-18T15:05:55.6841818Z   ✓   34 [chromium] › tests/e2e/character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 1280px (3.3s)
+2026-12-18T15:05:56.6137280Z   ✓   35 [chromium] › tests/e2e/character-life-navigation.spec.ts:155:1 › leaving Report does not acknowledge the week (919ms)
+2026-12-18T15:05:58.0153107Z   ✓   36 [chromium] › tests/e2e/character-life-navigation.spec.ts:195:1 › food stock remains reachable when sidebar collapses (1.4s)
+2026-12-18T15:05:58.1447293Z   ✓   37 [chromium] › tests/e2e/character-life-navigation.spec.ts:220:1 › report calendar parser reconstructs absolute weeks independently (108ms)
+2026-12-18T15:06:26.1215061Z   ✓   38 [chromium] › tests/e2e/character-life-navigation.spec.ts:225:1 › fulfillment states match strip and report (27.9s)
+2026-12-18T15:06:26.6559076Z   ✓   39 [chromium] › tests/e2e/character-life-navigation.spec.ts:252:1 › near-full requirement track retains 99.99 percent exactly (525ms)
+2026-12-18T15:06:32.7054384Z   ✓   40 [chromium] › tests/e2e/character-life-navigation.spec.ts:266:1 › all Life calendar surfaces cross year boundaries (6.0s)
+2026-12-18T15:06:33.4455665Z   ✓   41 [chromium] › tests/e2e/character-life-navigation.spec.ts:301:1 › rejected load keeps absolute week 41 diagnostic beside Year 2 presentation (729ms)
+2026-12-18T15:06:36.7953358Z   ✓   42 [chromium] › tests/e2e/character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Information (3.3s)
+2026-12-18T15:06:40.2769485Z   ✓   43 [chromium] › tests/e2e/character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Player (3.5s)
+2026-12-18T15:06:43.6446012Z   ✓   44 [chromium] › tests/e2e/character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Population (3.4s)
+2026-12-18T15:06:46.5475476Z   ✓   45 [chromium] › tests/e2e/character-life-navigation.spec.ts:348:3 › full-body placeholder preserves profile disclosure at 375px (2.9s)
+2026-12-18T15:06:49.3983249Z   ✓   46 [chromium] › tests/e2e/character-life-navigation.spec.ts:348:3 › full-body placeholder preserves profile disclosure at 1280px (2.8s)
+2026-12-18T15:06:51.4377578Z   ✓   47 [chromium] › tests/e2e/character-life-navigation.spec.ts:412:1 › age-17 checkpoint rejection preserves the valid profile and open adult disclosure (2.0s)
+2026-12-18T15:06:56.9277046Z   ✓   48 [chromium] › tests/e2e/character-life-navigation.spec.ts:439:1 › one character window remembers areas and closes new-person disclosures (5.5s)
+2026-12-18T15:06:58.4291911Z   ✓   49 [chromium] › tests/e2e/character-life-navigation.spec.ts:497:1 › inventory shows equipment and player unavailable areas stay honest (1.5s)
+2026-12-18T15:07:01.3299122Z   ✓   50 [chromium] › tests/e2e/character-life-navigation.spec.ts:520:1 › NPC Work uses the displayed post and reports stale choices locally (2.9s)
+2026-12-18T15:07:02.5943454Z   ✓   51 [chromium] › tests/e2e/character-life-navigation.spec.ts:588:1 › life shell navigation is read-only (1.2s)
+2026-12-18T15:07:04.1036566Z   ✓   52 [chromium] › tests/e2e/character-life-navigation.spec.ts:620:1 › city actions retain costs and targeted errors (1.5s)
+2026-12-18T15:07:05.3474327Z   ✓   53 [chromium] › tests/e2e/character-life-navigation.spec.ts:667:1 › turn repeat is guarded without stealing focus (1.2s)
+2026-12-18T15:07:06.0334686Z   ✓   54 [chromium] › tests/e2e/character-life-navigation.spec.ts:719:1 › unavailable Life Plan next week is visibly inactive (672ms)
+2026-12-18T15:07:06.1048237Z   ✓   55 [chromium] › tests/e2e/character-life-navigation.spec.ts:756:1 › report oracle formatter preserves grouped exact milli values (61ms)
+2026-12-18T15:07:06.1830738Z   ✓   56 [chromium] › tests/e2e/character-life-navigation.spec.ts:762:1 › report oracle parser preserves grouped exact milli integers (65ms)
+2026-12-18T15:07:06.2664346Z   ✓   57 [chromium] › tests/e2e/character-life-navigation.spec.ts:768:1 › report oracle parser rejects malformed grouping and sub-milli precision (68ms)
+2026-12-18T15:07:07.1086020Z   ✓   58 [chromium] › tests/e2e/character-life-navigation.spec.ts:772:1 › UI snapshots retain ErrorLog history, counts and diagnostic feedback (828ms)
+2026-12-18T15:07:08.1474025Z   ✓   59 [chromium] › tests/e2e/character-life-navigation.spec.ts:793:1 › checkpoint feedback normalization rejects unrelated diagnostic changes (1.0s)
+2026-12-18T15:07:12.2248209Z   ✓   60 [chromium] › tests/e2e/character-life-navigation.spec.ts:823:1 › unapplied drafts survive navigation with committed-only resolution (4.1s)
+2026-12-18T15:07:13.6661793Z   ✓   61 [chromium] › tests/e2e/character-life-navigation.spec.ts:881:1 › unapplied drafts follow distinct workforce and post lifetimes (1.4s)
+2026-12-18T15:07:15.9303411Z   ✓   62 [chromium] › tests/e2e/character-life-navigation.spec.ts:939:3 › same-id load resets UI only after publication: Continue (2.3s)
+2026-12-18T15:07:16.6899667Z   ✓   63 [chromium] › tests/e2e/character-life-navigation.spec.ts:966:3 › same-ID Player private disclosure resets on successful Continue (748ms)
+2026-12-18T15:07:18.9451129Z   ✓   64 [chromium] › tests/e2e/character-life-navigation.spec.ts:939:3 › same-id load resets UI only after publication: Import (2.2s)
+2026-12-18T15:07:19.7472469Z   ✓   65 [chromium] › tests/e2e/character-life-navigation.spec.ts:966:3 › same-ID Player private disclosure resets on successful Import (791ms)
+2026-12-18T15:07:23.2383580Z   ✓   66 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: invalid JSON (3.5s)
+2026-12-18T15:07:26.7605533Z   ✓   67 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: incompatible schema (3.5s)
+2026-12-18T15:07:29.8632125Z   ✓   68 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: oversize (3.1s)
+2026-12-18T15:07:33.1753182Z   ✓   69 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: invalid local Continue (3.3s)
+2026-12-18T15:07:36.2573490Z   ✓   70 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: read rejection (3.1s)
+2026-12-18T15:07:39.4283565Z   ✓   71 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: Report phase (3.2s)
+2026-12-18T15:07:42.6062092Z   ✓   72 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: stale revision (3.2s)
+2026-12-18T15:07:45.1566014Z   ✓   73 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: superseded reads (2.5s)
+2026-12-18T15:07:47.2715744Z   ✓   74 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: newer Import (2.1s)
+2026-12-18T15:07:49.3215708Z   ✓   75 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: later Continue (2.0s)
+2026-12-18T15:07:49.9725111Z   ✓   76 [chromium] › tests/e2e/character-life-navigation.spec.ts:1083:1 › rejected and superseded loads preserve UI intent: open Player disclosure (639ms)
+2026-12-18T15:07:51.9191198Z   ✓   77 [chromium] › tests/e2e/character-life-navigation.spec.ts:1096:1 › rejected and superseded loads preserve UI intent: targeted workforce error (1.9s)
+2026-12-18T15:07:57.0126044Z   ✓   78 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: shortage (5.1s)
+2026-12-18T15:08:02.4540357Z   ✓   79 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: zero (5.4s)
+2026-12-18T15:08:07.6352181Z   ✓   80 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: precision (5.2s)
+2026-12-18T15:08:12.9388493Z   ✓   81 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: service (5.3s)
+2026-12-18T15:08:18.3550226Z   ✓   82 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: empty (5.4s)
+2026-12-18T15:08:35.8546451Z   ✓   83 [chromium] › tests/e2e/character-life-navigation.spec.ts:1161:5 › player flows at 1280px › F1 weekly turn — keyboard (17.5s)
+2026-12-18T15:08:36.9775483Z   ✓   84 [chromium] › tests/e2e/character-life-navigation.spec.ts:1232:5 › player flows at 1280px › turn pointer repeats remain guarded (1.1s)
+2026-12-18T15:08:43.1787018Z   ✓   85 [chromium] › tests/e2e/character-life-navigation.spec.ts:1263:5 › player flows at 1280px › F2 manager assignment — keyboard (6.2s)
+2026-12-18T15:08:47.6703451Z   ✓   86 [chromium] › tests/e2e/character-life-navigation.spec.ts:1303:5 › player flows at 1280px › F3 read people (4.5s)
+2026-12-18T15:08:55.5330313Z   ✓   87 [chromium] › tests/e2e/character-life-navigation.spec.ts:1371:5 › player flows at 1280px › F4 session reset and atomic failures (7.8s)
+2026-12-18T15:09:11.4606888Z   ✓   88 [chromium] › tests/e2e/character-life-navigation.spec.ts:1161:5 › player flows at 375px › F1 weekly turn — keyboard (15.9s)
+2026-12-18T15:09:12.5328903Z   ✓   89 [chromium] › tests/e2e/character-life-navigation.spec.ts:1232:5 › player flows at 375px › turn pointer repeats remain guarded (1.1s)
+2026-12-18T15:09:17.6322641Z   ✓   90 [chromium] › tests/e2e/character-life-navigation.spec.ts:1263:5 › player flows at 375px › F2 manager assignment — keyboard (5.1s)
+2026-12-18T15:09:21.8299018Z   ✓   91 [chromium] › tests/e2e/character-life-navigation.spec.ts:1303:5 › player flows at 375px › F3 read people (4.2s)
+2026-12-18T15:09:29.2063957Z   ✓   92 [chromium] › tests/e2e/character-life-navigation.spec.ts:1371:5 › player flows at 375px › F4 session reset and atomic failures (7.4s)
+2026-12-18T15:09:29.8317933Z   ✓   93 [chromium] › tests/e2e/character-life-navigation.spec.ts:1440:1 › B2 Report view switches after End Week and guards double Enter (611ms)
+2026-12-18T15:09:30.6905649Z   ✓   94 [chromium] › tests/e2e/character-life-navigation.spec.ts:1463:1 › B2 City Report City preserves export and saved checkpoint (846ms)
+2026-12-18T15:09:32.8747988Z   ✓   95 [chromium] › tests/e2e/character-life-navigation.spec.ts:1480:1 › B2 pending load error remains visible while Report is selected (2.2s)
+2026-12-18T15:09:33.1491642Z   ✓   96 [chromium] › tests/e2e/character-life.spec.ts:23:1 › start screen shows Character Life with New Game, Continue locally, Import (245ms)
+2026-12-18T15:09:33.6997468Z   ✓   97 [chromium] › tests/e2e/character-life.spec.ts:33:1 › Create character is disabled until a name is entered; age 17 shows the age message (543ms)
+2026-12-18T15:09:34.4928203Z   ✓   98 [chromium] › tests/e2e/character-life.spec.ts:55:1 › Next/Back keep entered values across tabs; arrow keys move between tabs (780ms)
+2026-12-18T15:09:35.0553644Z   ✓   99 [chromium] › tests/e2e/character-life.spec.ts:93:1 › Cancel returns to start and a new draft is empty (550ms)
+2026-12-18T15:09:35.5973037Z   ✓  100 [chromium] › tests/e2e/character-life.spec.ts:110:1 › double click on Create character opens exactly one game (530ms)
+2026-12-18T15:09:36.0731297Z   ✓  101 [chromium] › tests/e2e/character-life.spec.ts:125:1 › preset changes appearance fields; Review shows the short line (465ms)
+2026-12-18T15:09:36.6010025Z   ✓  102 [chromium] › tests/e2e/character-life.spec.ts:145:1 › private adult section is collapsed by default and records optional values (514ms)
+2026-12-18T15:09:36.8702660Z   ✓  103 [chromium] › tests/e2e/character-life.spec.ts:164:1 › Continue locally with empty slot shows the message and stays on start (257ms)
+2026-12-18T15:09:37.1323244Z   ✓  104 [chromium] › tests/e2e/character-life.spec.ts:173:1 › importing a foreign file shows the Character Life message and stays on start (251ms)
+2026-12-18T15:09:39.0523157Z   ✓  105 [chromium] › tests/e2e/character-life.spec.ts:213:1 › after creation the Player window is alone; importing 3 generated NPCs opens one profile at a time (1.9s)
+2026-12-18T15:09:40.3083127Z   ✓  106 [chromium] › tests/e2e/character-life.spec.ts:250:1 › assigning a Hall resident to field-1 changes its long text to "currently manages the Farm." (1.2s)
+2026-12-18T15:09:40.9214940Z   ✓  107 [chromium] › tests/e2e/character-life.spec.ts:262:1 › Private section is collapsed by default (599ms)
+2026-12-18T15:09:42.4845977Z   ✓  108 [chromium] › tests/e2e/character-life.spec.ts:274:1 › Save locally, reload, Continue locally restores player name, profiles and posts (1.6s)
+2026-12-18T15:09:44.6303075Z   ✓  109 [chromium] › tests/e2e/character-life.spec.ts:293:1 › Export then Import in a new game restores the session; file name matches the life pattern (2.1s)
+2026-12-18T15:09:45.9905256Z   ✓  110 [chromium] › tests/e2e/character-life.spec.ts:312:1 › importing an NPC-world export into world-life is rejected with the Character Life incompatible message and nothing changes (1.4s)
+2026-12-18T15:09:46.6410643Z   ✓  111 [chromium] › tests/e2e/character-life.spec.ts:326:1 › life Save locally leaves the NPC-world and world slots unchanged (636ms)
+2026-12-18T15:09:47.8946167Z   ✓  112 [chromium] › tests/e2e/character-life.spec.ts:340:1 › Life report and checkpoint operations preserve every other-mode slot byte-for-byte (1.2s)
+2026-12-18T15:09:48.9695243Z   ✓  113 [chromium] › tests/e2e/character-life.spec.ts:359:1 › Import during Report shows "Choose Plan next week before importing." (1.1s)
+2026-12-18T15:09:49.6700845Z   ✓  114 [chromium] › tests/e2e/character-life.spec.ts:416:1 › 64-character unbroken name, birth name, label and biography stay inside their cards at 375px (687ms)
+2026-12-18T15:09:50.8056748Z   ✓  115 [chromium] › tests/e2e/character-life.spec.ts:421:1 › desktop profiles are unaffected: short values stay on one line and long text still fits at 1280px (1.1s)
+2026-12-18T15:09:53.0880260Z   ✓  116 [chromium] › tests/e2e/crafting.spec.ts:33:1 › C1 1280 builds a Smithy, refines 2 Iron, upgrades a Player ring, cancels, brews and receives outputs (2.2s)
+2026-12-18T15:09:57.1119606Z   ✓  117 [chromium] › tests/e2e/crafting.spec.ts:75:1 › C1 keyboard Place and Cancel keep surviving focus, and hidden Brew never enters Characters tab order (4.0s)
+2026-12-18T15:09:58.1064969Z   ✓  118 [chromium] › tests/e2e/crafting.spec.ts:93:1 › C1 Hospital and Drug Store Brew tabs permit unstaffed orders and preserve the default Buy path (982ms)
+2026-12-18T15:09:58.8063545Z   ✓  119 [chromium] › tests/e2e/crafting.spec.ts:107:1 › C1 queue holds inputs/Money, shows ready outputs, and failed cancel stays atomic with a panel error (687ms)
+2026-12-18T15:10:02.1163242Z   ✓  120 [chromium] › tests/e2e/crafting.spec.ts:122:1 › F1 no-Herbs Hospital forecast agrees with End Week and explains why the queue waits (3.3s)
+2026-12-18T15:10:02.6734750Z   ✓  121 [chromium] › tests/e2e/crafting.spec.ts:157:1 › C2 Common/Rare cards name the Smithy material; Epic and Legendary cards have no upgrade hint (548ms)
+2026-12-18T15:10:05.6043606Z   ✓  122 [chromium] › tests/e2e/crafting.spec.ts:167:1 › C2 Quartermaster visible tables reconstruct every craft event, waiting output and idle workshop (2.9s)
+2026-12-18T15:10:07.8022815Z   ✓  123 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility smithy-queue at 1280 (2.2s)
+2026-12-18T15:10:10.4874864Z   ✓  124 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility brew-tab at 1280 (2.7s)
+2026-12-18T15:10:13.1846324Z   ✓  125 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility drug-store-brew at 1280 (2.7s)
+2026-12-18T15:10:16.2962013Z   ✓  126 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility quartermaster-rows at 1280 (3.1s)
+2026-12-18T15:10:18.3375419Z   ✓  127 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility smithy-queue at 1600 (2.0s)
+2026-12-18T15:10:21.1398343Z   ✓  128 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility brew-tab at 1600 (2.8s)
+2026-12-18T15:10:23.8686401Z   ✓  129 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility drug-store-brew at 1600 (2.7s)
+2026-12-18T15:10:26.6876419Z   ✓  130 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility quartermaster-rows at 1600 (2.8s)
+2026-12-18T15:10:33.5031674Z   ✓  131 [chromium] › tests/e2e/crafting.spec.ts:237:33 › C2 new workshops and report reflow at 320 (6.8s)
+2026-12-18T15:10:40.0706391Z   ✓  132 [chromium] › tests/e2e/crafting.spec.ts:237:33 › C2 new workshops and report reflow at 375 (6.6s)
+2026-12-18T15:10:42.9994858Z   ✓  133 [chromium] › tests/e2e/crime.spec.ts:11:55 › robbery report and resulting state match the crafted save (2.9s)
+2026-12-18T15:10:45.9663505Z   ✓  134 [chromium] › tests/e2e/crime.spec.ts:11:55 › raid report and resulting state match the crafted save (3.0s)
+2026-12-18T15:10:49.1287006Z   ✓  135 [chromium] › tests/e2e/crime.spec.ts:11:55 › wound report and resulting state match the crafted save (3.1s)
+2026-12-18T15:10:50.2780600Z   ✓  136 [chromium] › tests/e2e/crime.spec.ts:24:1 › assassination clears checkpoint, Continue refuses and New Game works (1.1s)
+2026-12-18T15:10:53.3354947Z   ✓  137 [chromium] › tests/e2e/crisis.spec.ts:11:1 › Demand card locks End Week; Pay applies once and appears in the next report (3.0s)
+2026-12-18T15:10:55.0025294Z   ✓  138 [chromium] › tests/e2e/crisis.spec.ts:18:1 › all choices show availability reasons and dispatch through Information (1.7s)
+2026-12-18T15:10:56.0253214Z   ✓  139 [chromium] › tests/e2e/crisis.spec.ts:23:1 › last hungry Rebellion week clears save; reload offers New Game at Calm (1.0s)
+2026-12-18T15:10:56.5365954Z   ✓  140 [chromium] › tests/e2e/crisis.spec.ts:29:1 › Fallen screen New Game opens Character Creation directly (502ms)
+2026-12-18T15:10:57.3125241Z   ✓  141 [chromium] › tests/e2e/crisis.spec.ts:32:1 › normal End Week preserves a manual checkpoint byte-for-byte (764ms)
+2026-12-18T15:10:57.9663846Z   ✓  142 [chromium] › tests/e2e/crisis.spec.ts:38:1 › B2 pending crisis dispatches from Report and leaves the view selected (637ms)
+2026-12-18T15:10:59.3083226Z   ✓  143 [chromium] › tests/e2e/difficulty.spec.ts:6:3 › New Game difficulty is keyboard-selectable and survives storage at 1280 (1.3s)
+2026-12-18T15:11:00.6980568Z   ✓  144 [chromium] › tests/e2e/difficulty.spec.ts:6:3 › New Game difficulty is keyboard-selectable and survives storage at 1600 (1.4s)
+2026-12-18T15:11:03.7750410Z   ✓  145 [chromium] › tests/e2e/error-log.spec.ts:45:1 › both entries expose an English panel; real JSON download persists on its origin while games reset (2.9s)
+2026-12-18T15:11:05.8026315Z   ✓  146 [chromium] › tests/e2e/error-log.spec.ts:71:1 › real guard failures and alternating global errors retain only the last five groups (2.0s)
+2026-12-18T15:11:07.3863554Z   ✓  147 [chromium] › tests/e2e/error-log.spec.ts:91:5 › weekly throw dispatcher failure never records or renders arbitrary error data (1.6s)
+2026-12-18T15:11:08.7037779Z   ✓  148 [chromium] › tests/e2e/error-log.spec.ts:91:5 › weekly unknown dispatcher failure never records or renders arbitrary error data (1.3s)
+2026-12-18T15:11:10.4853618Z   ✓  149 [chromium] › tests/e2e/error-log.spec.ts:109:1 › global capture ignores raw event objects and resources, bounds storms, and uses the latest mode clock without network (1.8s)
+2026-12-18T15:11:11.0838436Z   ✓  150 [chromium] › tests/e2e/error-log.spec.ts:141:1 › weekly native uncaught errors and rejected promises are captured after initialization without exporting their contents (589ms)
+2026-12-18T15:11:12.8923680Z   ✓  151 [chromium] › tests/e2e/error-log.spec.ts:155:1 › production keeps old R1 log records on its origin and captures the new Weekly clock without bridging regression storage (1.8s)
+2026-12-18T15:11:14.4543386Z   ✓  152 [chromium] › tests/e2e/error-log.spec.ts:180:3 › getter storage failure keeps export and gameplay working in RAM without retries (1.6s)
+2026-12-18T15:11:16.0043749Z   ✓  153 [chromium] › tests/e2e/error-log.spec.ts:180:3 › quota storage failure keeps export and gameplay working in RAM without retries (1.5s)
+2026-12-18T15:11:16.9182186Z   ✓  154 [chromium] › tests/e2e/error-log.spec.ts:199:1 › corrupt storage discards only the logger key; export failure keeps the in-memory log (902ms)
+2026-12-18T15:11:17.2845073Z   ✓  155 [chromium] › tests/e2e/error-log.spec.ts:213:1 › panel remains usable with no active settlement and keyboard-triggered download (351ms)
+2026-12-18T15:11:17.3172136Z   ✓  156 [chromium] › tests/e2e/first-download.spec.ts:49:1 › the first download is under 250,000 B gzip (20ms)
+2026-12-18T15:11:18.0834791Z   ✓  157 [chromium] › tests/e2e/first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens (758ms)
+2026-12-18T15:11:19.4947014Z   ✓  158 [chromium] › tests/e2e/first-download.spec.ts:68:1 › opening a panel loads its own file (1.4s)
+2026-12-18T15:11:21.0887322Z   ✓  159 [chromium] › tests/e2e/first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working (1.6s)
+2026-12-18T15:11:26.1167365Z   ✓  160 [chromium] › tests/e2e/first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable (5.0s)
+2026-12-18T15:11:27.3716190Z   ✓  161 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load focuses its heading after loading at 1280px (1.2s)
+2026-12-18T15:11:28.6410256Z   ✓  162 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load keeps the next-week control focused at 1280px (1.3s)
+2026-12-18T15:11:29.9186282Z   ✓  163 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load keeps body focus after success at 1280px (1.3s)
+2026-12-18T15:11:31.1933118Z   ✓  164 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load keeps body focus after failure at 1280px (1.3s)
+2026-12-18T15:11:32.6879624Z   ✓  165 [chromium] › tests/e2e/first-download.spec.ts:259:1 › a held report load keeps focus inside the Information dialog at 1280px (1.5s)
+2026-12-18T15:11:35.3863300Z   ✓  166 [chromium] › tests/e2e/first-download.spec.ts:291:1 › a held report load followed by End Week uses the resolved report and focus at 1280px (2.7s)
+2026-12-18T15:11:35.9906092Z   ✓  167 [chromium] › tests/e2e/garrison.spec.ts:8:1 › New Game shows zero soldiers and fits both widths (587ms)
+2026-12-18T15:11:39.5735581Z   ✓  168 [chromium] › tests/e2e/garrison.spec.ts:12:1 › Watch House staffing, level-two capacity and three-worker refusal (3.6s)
+2026-12-18T15:11:42.3658458Z   ✓  169 [chromium] › tests/e2e/garrison.spec.ts:21:1 › crafted raid reports garrison deaths with complete Order parity (2.8s)
+2026-12-18T15:11:56.4406222Z   ✓  170 [chromium] › tests/e2e/goods-stock.spec.ts:5:85 › Society five-week report and navigation parity at 375px (14.1s)
+2026-12-18T15:12:11.0744574Z   ✓  171 [chromium] › tests/e2e/goods-stock.spec.ts:5:85 › Society five-week report and navigation parity at 1280px (14.6s)
+2026-12-18T15:12:16.6933545Z   ✓  172 [chromium] › tests/e2e/home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280 (5.6s)
+2026-12-18T15:12:17.9723312Z   ✓  173 [chromium] › tests/e2e/home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1280 (1.3s)
+2026-12-18T15:12:23.8626110Z   ✓  174 [chromium] › tests/e2e/home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600 (5.9s)
+2026-12-18T15:12:25.3053258Z   ✓  175 [chromium] › tests/e2e/home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1600 (1.4s)
+2026-12-18T15:12:26.0942455Z   ✓  176 [chromium] › tests/e2e/home-robbery.spec.ts:137:1 › rejects a robbery card one milli above Money and preserves the session and local checkpoint (779ms)
+2026-12-18T15:12:27.7204460Z   ✓  177 [chromium] › tests/e2e/home-robbery.spec.ts:160:1 › shows the exact card exposure and option losses after a permitted donation (1.6s)
+2026-12-18T15:12:29.2033697Z   ✓  178 [chromium] › tests/e2e/home-robbery.spec.ts:181:1 › blocks a 5 Money Market purchase only while the same balance includes a 4 Money hold (1.5s)
+2026-12-18T15:12:31.9484679Z   ✓  179 [chromium] › tests/e2e/home-robbery.spec.ts:220:1 › shows crisis first and resumes between the two answers from IndexedDB and JSON (2.7s)
+2026-12-18T15:12:36.3585697Z   ✓  180 [chromium] › tests/e2e/household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1280 (4.4s)
+2026-12-18T15:12:40.8020164Z   ✓  181 [chromium] › tests/e2e/household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1600 (4.4s)
+2026-12-18T15:12:41.5373217Z   ✓  182 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of a real v13 checkpoint keeps the older-version alert (718ms)
+2026-12-18T15:12:42.2404847Z   ✓  183 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of malformed JSON explains that the game was preserved (688ms)
+2026-12-18T15:12:42.9922466Z   ✓  184 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of a robbery card one milli above Money explains that the game was preserved (743ms)
+2026-12-18T15:12:43.8513432Z   ✓  185 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of a file over 1 MiB keeps the size alert (850ms)
+2026-12-18T15:12:44.8374371Z   ✓  186 [chromium] › tests/e2e/import-alert.spec.ts:75:1 › in-game import during Report keeps the phase alert (976ms)
+2026-12-18T15:12:45.9703027Z   ✓  187 [chromium] › tests/e2e/items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state (1.1s)
+2026-12-18T15:12:46.5416729Z   ✓  188 [chromium] › tests/e2e/items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects (559ms)
+2026-12-18T15:12:47.4392369Z   ✓  189 [chromium] › tests/e2e/items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels (884ms)
+2026-12-18T15:12:51.0602990Z   ✓  190 [chromium] › tests/e2e/items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect (3.6s)
+2026-12-18T15:12:52.3203601Z   ✓  191 [chromium] › tests/e2e/items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell (1.3s)
+2026-12-18T15:12:53.0423059Z   ✓  192 [chromium] › tests/e2e/items.spec.ts:104:1 › C2 claims temporary storage through the command path (709ms)
+2026-12-18T15:12:54.0496853Z   ✓  193 [chromium] › tests/e2e/items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health (998ms)
+2026-12-18T15:12:56.6972631Z   ✓  194 [chromium] › tests/e2e/items.spec.ts:125:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards (2.6s)
+2026-12-18T15:12:57.2925394Z   ✓  195 [chromium] › tests/e2e/items.spec.ts:131:1 › C2 health line and wounds death letter use the exact approved copy (585ms)
+2026-12-18T15:13:01.9057597Z   ✓  196 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility equipment at 1280 (4.6s)
+2026-12-18T15:13:04.4790238Z   ✓  197 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility market at 1280 (2.6s)
+2026-12-18T15:13:06.6932970Z   ✓  198 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility potions at 1280 (2.2s)
+2026-12-18T15:13:07.5303223Z   ✓  199 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility letters at 1280 (825ms)
+2026-12-18T15:13:12.2769432Z   ✓  200 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility equipment at 1600 (4.7s)
+2026-12-18T15:13:14.8235902Z   ✓  201 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility market at 1600 (2.5s)
+2026-12-18T15:13:16.8826002Z   ✓  202 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility potions at 1600 (2.0s)
+2026-12-18T15:13:17.6117516Z   ✓  203 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility letters at 1600 (716ms)
+2026-12-18T15:13:18.3316288Z C1 attempt 3 Farm proof {"effective":61,"percent":2,"extraWheat":80,"visibleWheatDelta":"0.08"}
+2026-12-18T15:13:18.7207785Z   ✓  204 [chromium] › tests/e2e/items.spec.ts:189:1 › C1 card preview and keyboard equip on a posted NPC change the next report (1.1s)
+2026-12-18T15:13:19.7846421Z   ✓  205 [chromium] › tests/e2e/items.spec.ts:219:1 › C1 Destroy confirms, cancels and accepts with the keyboard (1.1s)
+2026-12-18T15:13:22.8389696Z   ✓  206 [chromium] › tests/e2e/items.spec.ts:229:1 › Review F1 Destroy restores keyboard focus after removal, Cancel and Escape (3.0s)
+2026-12-18T15:13:27.4070501Z   ✓  207 [chromium] › tests/e2e/laws.spec.ts:9:1 › New Game builds and staffs the Council, votes and reports Poor Relief (4.6s)
+2026-12-18T15:13:37.9543115Z   ✓  208 [chromium] › tests/e2e/laws.spec.ts:23:1 › crafted laws show full slots, repeal cooldown and resolve the promise after four weeks (10.5s)
+2026-12-18T15:13:39.4682393Z   ✓  209 [chromium] › tests/e2e/ledger.spec.ts:62:1 › B3 empty Report and blocked fonts retain the fallback at both widths (1.5s)
+2026-12-18T15:13:44.4592855Z   ✓  210 [chromium] › tests/e2e/ledger.spec.ts:78:3 › B3 new-game letters preserve rows, Details and complete report parity (5.0s)
+2026-12-18T15:13:49.6523574Z   ✓  211 [chromium] › tests/e2e/ledger.spec.ts:78:3 › B3 crime-raid letters preserve rows, Details and complete report parity (5.2s)
+2026-12-18T15:13:54.8333576Z   ✓  212 [chromium] › tests/e2e/ledger.spec.ts:78:3 › B3 crime-wound letters preserve rows, Details and complete report parity (5.2s)
+2026-12-18T15:14:00.0899869Z   ✓  213 [chromium] › tests/e2e/ledger.spec.ts:78:3 › B3 laws letters preserve rows, Details and complete report parity (5.2s)
+2026-12-18T15:14:03.4635705Z   ✓  214 [chromium] › tests/e2e/ledger.spec.ts:126:1 › B3 urgent letter precedes reports and keeps crisis command behavior (3.4s)
+2026-12-18T15:14:04.1742953Z   ✓  215 [chromium] › tests/e2e/ledger.spec.ts:148:3 › B3 rebellion is one sealed letter with unchanged fall behavior (700ms)
+2026-12-18T15:14:04.8743139Z   ✓  216 [chromium] › tests/e2e/ledger.spec.ts:148:3 › B3 assassination is one sealed letter with unchanged fall behavior (687ms)
+2026-12-18T15:14:09.6207308Z   ✓  217 [chromium] › tests/e2e/mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1280 (4.7s)
+2026-12-18T15:14:14.5603813Z   ✓  218 [chromium] › tests/e2e/mansion-furniture.spec.ts:14:3 › furnishes and trains with real Tab paths at 1600 (4.9s)
+2026-12-18T15:14:15.7225813Z   ✓  219 [chromium] › tests/e2e/mansion-furniture.spec.ts:67:3 › F5 clears training with real preceding-control keys at 1280 (1.2s)
+2026-12-18T15:14:16.7511329Z   ✓  220 [chromium] › tests/e2e/mansion-furniture.spec.ts:80:3 › F5 renders three extra beds and two ordinary slots at 1280 (1.0s)
+2026-12-18T15:14:18.3502833Z   ✓  221 [chromium] › tests/e2e/mansion-furniture.spec.ts:94:3 › F5 held Money Buy boundary and its accessible reason at 1280 (1.6s)
+2026-12-18T15:14:19.3866584Z   ✓  222 [chromium] › tests/e2e/mansion-furniture.spec.ts:107:3 › F10 following piece never inherits a moved piece destination at 1280 (1.0s)
+2026-12-18T15:14:20.6433903Z   ✓  223 [chromium] › tests/e2e/mansion-furniture.spec.ts:67:3 › F5 clears training with real preceding-control keys at 1600 (1.2s)
+2026-12-18T15:14:21.7403219Z   ✓  224 [chromium] › tests/e2e/mansion-furniture.spec.ts:80:3 › F5 renders three extra beds and two ordinary slots at 1600 (1.1s)
+2026-12-18T15:14:23.2872338Z   ✓  225 [chromium] › tests/e2e/mansion-furniture.spec.ts:94:3 › F5 held Money Buy boundary and its accessible reason at 1600 (1.5s)
+2026-12-18T15:14:24.4046765Z   ✓  226 [chromium] › tests/e2e/mansion-furniture.spec.ts:107:3 › F10 following piece never inherits a moved piece destination at 1600 (1.1s)
+2026-12-18T15:14:25.2406591Z   ✓  227 [chromium] › tests/e2e/mansion-needs.spec.ts:5:3 › shows Player needs, grace and the exact Needs report row at 1280 (822ms)
+2026-12-18T15:14:26.5143486Z   ✓  228 [chromium] › tests/e2e/mansion-needs.spec.ts:30:3 › uses the preceding tab to assign and promote a Mansion resident at 1280 (1.3s)
+2026-12-18T15:14:27.3722261Z   ✓  229 [chromium] › tests/e2e/mansion-needs.spec.ts:5:3 › shows Player needs, grace and the exact Needs report row at 1600 (849ms)
+2026-12-18T15:14:28.6195765Z   ✓  230 [chromium] › tests/e2e/mansion-needs.spec.ts:30:3 › uses the preceding tab to assign and promote a Mansion resident at 1600 (1.2s)
+2026-12-18T15:14:29.0408433Z   ✓  231 [chromium] › tests/e2e/mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 40 and grace ending W1 (411ms)
+2026-12-18T15:14:29.4613054Z   ✓  232 [chromium] › tests/e2e/mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W2 (410ms)
+2026-12-18T15:14:29.8564691Z   ✓  233 [chromium] › tests/e2e/mansion-needs.spec.ts:70:3 › F3 Planning Order targets with stress 100 and grace ending W1 (386ms)
+2026-12-18T15:14:31.2584109Z   ✓  234 [chromium] › tests/e2e/mansion-roles.spec.ts:13:3 › assigns and clears a role with a visible fit room, cap and weekly breakdown at 1280 (1.4s)
+2026-12-18T15:14:32.6852681Z   ✓  235 [chromium] › tests/e2e/mansion-roles.spec.ts:13:3 › assigns and clears a role with a visible fit room, cap and weekly breakdown at 1600 (1.4s)
+2026-12-18T15:14:39.5142443Z   ✓  236 [chromium] › tests/e2e/mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1280 (6.8s)
+2026-12-18T15:14:46.6713380Z   ✓  237 [chromium] › tests/e2e/mansion-rooms.spec.ts:23:3 › builds and upgrades rooms and moves residents by keyboard at 1600 (7.1s)
+2026-12-18T15:14:47.9085633Z   ✓  238 [chromium] › tests/e2e/mansion-rooms.spec.ts:63:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room (1.2s)
+2026-12-18T15:14:49.1081438Z   ✓  239 [chromium] › tests/e2e/mansion-rooms.spec.ts:77:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged (1.2s)
+2026-12-18T15:14:49.5683297Z   ✓  240 [chromium] › tests/e2e/mansion-rooms.spec.ts:103:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only (451ms)
+2026-12-18T15:14:50.3839590Z   ✓  241 [chromium] › tests/e2e/mansion-rooms.spec.ts:119:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker (807ms)
+2026-12-18T15:14:51.0913563Z   ✓  242 [chromium] › tests/e2e/mansion-rooms.spec.ts:178:1 › successfully imports a v14 checkpoint in game without writing the local slot (699ms)
+2026-12-18T15:14:51.5154352Z   ✓  243 [chromium] › tests/e2e/mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is empty (416ms)
+2026-12-18T15:14:51.9243477Z   ✓  244 [chromium] › tests/e2e/mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v13 (397ms)
+2026-12-18T15:14:52.3318647Z   ✓  245 [chromium] › tests/e2e/mansion-rooms.spec.ts:199:3 › R2-01 preserves the v14 slot without metadata when legacy is v15 (394ms)
+2026-12-18T15:14:53.2611859Z   ✓  246 [chromium] › tests/e2e/mansion-rooms.spec.ts:234:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit (921ms)
+2026-12-18T15:14:53.6153672Z   ✓  247 [chromium] › tests/e2e/mansion-rooms.spec.ts:308:3 › R3-01 preserves intact v14 inserted between IndexedDB reads (341ms)
+2026-12-18T15:14:53.8499932Z   ✓  248 [chromium] › tests/e2e/mansion-rooms.spec.ts:308:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads (226ms)
+2026-12-18T15:14:54.0682399Z   ✓  249 [chromium] › tests/e2e/mansion-rooms.spec.ts:308:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads (210ms)
+2026-12-18T15:14:54.2836175Z   ✓  250 [chromium] › tests/e2e/mansion-rooms.spec.ts:308:3 › R3-01 preserves v16 missing city inserted between IndexedDB reads (207ms)
+2026-12-18T15:14:54.7262946Z   ✓  251 [chromium] › tests/e2e/mansion-rooms.spec.ts:363:1 › R3-02 shows a damaged current slot as damaged on the title (427ms)
+2026-12-18T15:14:56.6503574Z   ✓  252 [chromium] › tests/e2e/npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px (1.9s)
+2026-12-18T15:15:11.4913275Z   ✓  253 [chromium] › tests/e2e/npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px (14.8s)
+2026-12-18T15:15:13.9322814Z   ✓  254 [chromium] › tests/e2e/npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px (2.4s)
+2026-12-18T15:15:15.3311872Z   ✓  255 [chromium] › tests/e2e/npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px (1.4s)
+2026-12-18T15:15:16.5714854Z   ✓  256 [chromium] › tests/e2e/npc-actions.spec.ts:82:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px (1.2s)
+2026-12-18T15:15:19.9003200Z   ✓  257 [chromium] › tests/e2e/npc-actions.spec.ts:87:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px (3.3s)
+2026-12-18T15:15:23.8403213Z   ✓  258 [chromium] › tests/e2e/npc-actions.spec.ts:98:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px (3.9s)
+2026-12-18T15:15:30.9147148Z   ✓  259 [chromium] › tests/e2e/npc-actions.spec.ts:108:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px (7.1s)
+2026-12-18T15:15:32.3973837Z   ✓  260 [chromium] › tests/e2e/npc-actions.spec.ts:118:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px (1.5s)
+2026-12-18T15:15:33.8913586Z   ✓  261 [chromium] › tests/e2e/npc-actions.spec.ts:121:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px (1.5s)
+2026-12-18T15:15:35.9953235Z   ✓  262 [chromium] › tests/e2e/npc-actions.spec.ts:128:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px (2.1s)
+2026-12-18T15:15:44.5674517Z   ✓  263 [chromium] › tests/e2e/npc-actions.spec.ts:136:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px (8.6s)
+2026-12-18T15:15:46.5554773Z   ✓  264 [chromium] › tests/e2e/npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px (2.0s)
+2026-12-18T15:16:01.3392343Z   ✓  265 [chromium] › tests/e2e/npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px (14.8s)
+2026-12-18T15:16:03.7436740Z   ✓  266 [chromium] › tests/e2e/npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px (2.4s)
+2026-12-18T15:16:05.1486046Z   ✓  267 [chromium] › tests/e2e/npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px (1.4s)
+2026-12-18T15:16:06.4325692Z   ✓  268 [chromium] › tests/e2e/npc-actions.spec.ts:82:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px (1.3s)
+2026-12-18T15:16:09.9333151Z   ✓  269 [chromium] › tests/e2e/npc-actions.spec.ts:87:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px (3.5s)
+2026-12-18T15:16:13.9613602Z   ✓  270 [chromium] › tests/e2e/npc-actions.spec.ts:98:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px (4.0s)
+2026-12-18T15:16:20.7580185Z   ✓  271 [chromium] › tests/e2e/npc-actions.spec.ts:108:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px (6.8s)
+2026-12-18T15:16:22.2003176Z   ✓  272 [chromium] › tests/e2e/npc-actions.spec.ts:118:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px (1.4s)
+2026-12-18T15:16:23.4606497Z   ✓  273 [chromium] › tests/e2e/npc-actions.spec.ts:121:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px (1.2s)
+2026-12-18T15:16:25.6574257Z   ✓  274 [chromium] › tests/e2e/npc-actions.spec.ts:128:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px (2.2s)
+2026-12-18T15:16:34.3876655Z   ✓  275 [chromium] › tests/e2e/npc-actions.spec.ts:136:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px (8.7s)
+2026-12-18T15:16:35.3707192Z   ✓  276 [chromium] › tests/e2e/npc-bonds.spec.ts:124:3 › NPC bonds at 1280px › shows the stored intent and next arc gate without changing the sheet tabs at 1280px (954ms)
+2026-12-18T15:16:36.2319408Z   ✓  277 [chromium] › tests/e2e/npc-bonds.spec.ts:132:3 › NPC bonds at 1280px › shows all five bond bands with exact numbers and id order at 1280px (852ms)
+2026-12-18T15:16:40.7964740Z   ✓  278 [chromium] › tests/e2e/npc-bonds.spec.ts:136:3 › NPC bonds at 1280px › keeps an unrevealed secret absent from sheet and Homes at 1280px (4.6s)
+2026-12-18T15:16:41.9431643Z   ✓  279 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers spy with accept once through the command boundary at 1280px (1.1s)
+2026-12-18T15:16:43.0333189Z   ✓  280 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers spy with punish once through the command boundary at 1280px (1.1s)
+2026-12-18T15:16:44.2056984Z   ✓  281 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers spy with use once through the command boundary at 1280px (1.2s)
+2026-12-18T15:16:45.2563341Z   ✓  282 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers debtor with accept once through the command boundary at 1280px (1.0s)
+2026-12-18T15:16:46.4077836Z   ✓  283 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers debtor with punish once through the command boundary at 1280px (1.1s)
+2026-12-18T15:16:47.6153028Z   ✓  284 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers debtor with use once through the command boundary at 1280px (1.2s)
+2026-12-18T15:16:48.7356172Z   ✓  285 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers noble with accept once through the command boundary at 1280px (1.1s)
+2026-12-18T15:16:49.8186326Z   ✓  286 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers noble with punish once through the command boundary at 1280px (1.1s)
+2026-12-18T15:16:51.0234100Z   ✓  287 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers noble with use once through the command boundary at 1280px (1.2s)
+2026-12-18T15:16:52.1003616Z   ✓  288 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers thief with accept once through the command boundary at 1280px (1.1s)
+2026-12-18T15:16:53.1516250Z   ✓  289 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers thief with punish once through the command boundary at 1280px (1.0s)
+2026-12-18T15:16:54.3381861Z   ✓  290 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1280px › answers thief with use once through the command boundary at 1280px (1.2s)
+2026-12-18T15:16:56.9615675Z   ✓  291 [chromium] › tests/e2e/npc-bonds.spec.ts:158:3 › NPC bonds at 1280px › keeps debtor Accept discoverable while Money cannot pay at 1280px (2.6s)
+2026-12-18T15:16:59.0393296Z   ✓  292 [chromium] › tests/e2e/npc-bonds.spec.ts:172:3 › NPC bonds at 1280px › marks only a revealed unanswered secret in Homes and refreshes after answering at 1280px (2.1s)
+2026-12-18T15:17:02.3656476Z   ✓  293 [chromium] › tests/e2e/npc-bonds.spec.ts:181:3 › NPC bonds at 1280px › shows the stored lord trait tier benefits downsides and road counts at 1280px (3.3s)
+2026-12-18T15:17:03.8715028Z   ✓  294 [chromium] › tests/e2e/npc-bonds.spec.ts:199:3 › NPC bonds at 1280px › groups new arc band and secret events with the closing intents at 1280px (1.5s)
+2026-12-18T15:17:05.2890130Z   ✓  295 [chromium] › tests/e2e/npc-bonds.spec.ts:212:3 › NPC bonds at 1280px › distinguishes requests from the NPC who wanted you but did not ask at 1280px (1.4s)
+2026-12-18T15:17:06.6983924Z   ✓  296 [chromium] › tests/e2e/npc-bonds.spec.ts:222:3 › NPC bonds at 1280px › keeps departed NPC names and action order after Release and Sell at 1280px (1.4s)
+2026-12-18T15:17:08.1824117Z   ✓  297 [chromium] › tests/e2e/npc-bonds.spec.ts:249:3 › NPC bonds at 1280px › keeps every secret choice visible with measured keyboard contrast at 1280px (1.5s)
+2026-12-18T15:17:09.6015940Z   ✓  298 [chromium] › tests/e2e/npc-bonds.spec.ts:263:3 › NPC bonds at 1280px › keeps focus where the player moved it while the NPC sheet loads at 1280px (1.4s)
+2026-12-18T15:17:10.5955598Z   ✓  299 [chromium] › tests/e2e/npc-bonds.spec.ts:124:3 › NPC bonds at 1600px › shows the stored intent and next arc gate without changing the sheet tabs at 1600px (983ms)
+2026-12-18T15:17:11.5343601Z   ✓  300 [chromium] › tests/e2e/npc-bonds.spec.ts:132:3 › NPC bonds at 1600px › shows all five bond bands with exact numbers and id order at 1600px (927ms)
+2026-12-18T15:17:16.6492884Z   ✓  301 [chromium] › tests/e2e/npc-bonds.spec.ts:136:3 › NPC bonds at 1600px › keeps an unrevealed secret absent from sheet and Homes at 1600px (5.1s)
+2026-12-18T15:17:17.7509040Z   ✓  302 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers spy with accept once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:18.8695621Z   ✓  303 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers spy with punish once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:20.0387149Z   ✓  304 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers spy with use once through the command boundary at 1600px (1.2s)
+2026-12-18T15:17:21.2028745Z   ✓  305 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers debtor with accept once through the command boundary at 1600px (1.2s)
+2026-12-18T15:17:22.4373913Z   ✓  306 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers debtor with punish once through the command boundary at 1600px (1.2s)
+2026-12-18T15:17:23.6696093Z   ✓  307 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers debtor with use once through the command boundary at 1600px (1.2s)
+2026-12-18T15:17:24.8205078Z   ✓  308 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers noble with accept once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:25.9663713Z   ✓  309 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers noble with punish once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:27.0992628Z   ✓  310 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers noble with use once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:28.2043743Z   ✓  311 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers thief with accept once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:29.3193388Z   ✓  312 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers thief with punish once through the command boundary at 1600px (1.1s)
+2026-12-18T15:17:30.5033596Z   ✓  313 [chromium] › tests/e2e/npc-bonds.spec.ts:144:59 › NPC bonds at 1600px › answers thief with use once through the command boundary at 1600px (1.2s)
+2026-12-18T15:17:33.1063461Z   ✓  314 [chromium] › tests/e2e/npc-bonds.spec.ts:158:3 › NPC bonds at 1600px › keeps debtor Accept discoverable while Money cannot pay at 1600px (2.6s)
+2026-12-18T15:17:35.1623320Z   ✓  315 [chromium] › tests/e2e/npc-bonds.spec.ts:172:3 › NPC bonds at 1600px › marks only a revealed unanswered secret in Homes and refreshes after answering at 1600px (2.0s)
+2026-12-18T15:17:38.4067714Z   ✓  316 [chromium] › tests/e2e/npc-bonds.spec.ts:181:3 › NPC bonds at 1600px › shows the stored lord trait tier benefits downsides and road counts at 1600px (3.2s)
+2026-12-18T15:17:39.9009677Z   ✓  317 [chromium] › tests/e2e/npc-bonds.spec.ts:199:3 › NPC bonds at 1600px › groups new arc band and secret events with the closing intents at 1600px (1.5s)
+2026-12-18T15:17:41.5533133Z   ✓  318 [chromium] › tests/e2e/npc-bonds.spec.ts:212:3 › NPC bonds at 1600px › distinguishes requests from the NPC who wanted you but did not ask at 1600px (1.6s)
+2026-12-18T15:17:43.0146461Z   ✓  319 [chromium] › tests/e2e/npc-bonds.spec.ts:222:3 › NPC bonds at 1600px › keeps departed NPC names and action order after Release and Sell at 1600px (1.5s)
+2026-12-18T15:17:44.2860193Z   ✓  320 [chromium] › tests/e2e/npc-bonds.spec.ts:249:3 › NPC bonds at 1600px › keeps every secret choice visible with measured keyboard contrast at 1600px (1.3s)
+2026-12-18T15:17:45.5771271Z   ✓  321 [chromium] › tests/e2e/npc-bonds.spec.ts:263:3 › NPC bonds at 1600px › keeps focus where the player moved it while the NPC sheet loads at 1600px (1.3s)
+2026-12-18T15:17:46.8695244Z   ✓  322 [chromium] › tests/e2e/npc-bonds.spec.ts:273:33 › reflows bonds secret and lord trait at 320px (1.3s)
+2026-12-18T15:17:48.3020191Z   ✓  323 [chromium] › tests/e2e/npc-bonds.spec.ts:273:33 › reflows bonds secret and lord trait at 375px (1.4s)
+2026-12-18T15:17:51.8602855Z   ✓  324 [chromium] › tests/e2e/npc-homes.spec.ts:6:35 › homes show capacity and a keyboard Move clears the city post at 1280px (3.5s)
+2026-12-18T15:17:55.4059809Z   ✓  325 [chromium] › tests/e2e/npc-homes.spec.ts:6:35 › homes show capacity and a keyboard Move clears the city post at 1600px (3.5s)
+2026-12-18T15:17:56.9102701Z   ✓  326 [chromium] › tests/e2e/npc-sheet.spec.ts:88:3 › NPC sheet at 1280px › Profile shows life origin, ageing, hobbies, traits and affection (1.5s)
+2026-12-18T15:17:58.1624367Z   ✓  327 [chromium] › tests/e2e/npc-sheet.spec.ts:118:3 › NPC sheet at 1280px › Skills shows the five scores and independent Not working status (1.2s)
+2026-12-18T15:17:58.9986637Z   ✓  328 [chromium] › tests/e2e/npc-sheet.spec.ts:147:3 › NPC sheet at 1280px › 18+ shows the Mind marker and approved numeric rows (825ms)
+2026-12-18T15:17:59.8624927Z   ✓  329 [chromium] › tests/e2e/npc-sheet.spec.ts:184:3 › NPC sheet at 1280px › History shows grouped counters and all twenty recent events (852ms)
+2026-12-18T15:18:01.1915080Z   ✓  330 [chromium] › tests/e2e/npc-sheet.spec.ts:207:3 › NPC sheet at 1280px › NPC sheet has one tab stop and linked keyboard panels (1.3s)
+2026-12-18T15:18:04.1046306Z   ✓  331 [chromium] › tests/e2e/npc-sheet.spec.ts:245:3 › NPC sheet at 1280px › Weekly report renders the three NPC life outcomes and keeps full parity (2.9s)
+2026-12-18T15:18:05.5275342Z   ✓  332 [chromium] › tests/e2e/npc-sheet.spec.ts:88:3 › NPC sheet at 1600px › Profile shows life origin, ageing, hobbies, traits and affection (1.4s)
+2026-12-18T15:18:06.6233304Z   ✓  333 [chromium] › tests/e2e/npc-sheet.spec.ts:118:3 › NPC sheet at 1600px › Skills shows the five scores and independent Not working status (1.1s)
+2026-12-18T15:18:07.4420013Z   ✓  334 [chromium] › tests/e2e/npc-sheet.spec.ts:147:3 › NPC sheet at 1600px › 18+ shows the Mind marker and approved numeric rows (811ms)
+2026-12-18T15:18:08.2964494Z   ✓  335 [chromium] › tests/e2e/npc-sheet.spec.ts:184:3 › NPC sheet at 1600px › History shows grouped counters and all twenty recent events (843ms)
+2026-12-18T15:18:09.6306100Z   ✓  336 [chromium] › tests/e2e/npc-sheet.spec.ts:207:3 › NPC sheet at 1600px › NPC sheet has one tab stop and linked keyboard panels (1.3s)
+2026-12-18T15:18:12.6387065Z   ✓  337 [chromium] › tests/e2e/npc-sheet.spec.ts:245:3 › NPC sheet at 1600px › Weekly report renders the three NPC life outcomes and keeps full parity (3.0s)
+2026-12-18T15:18:13.7317473Z   ✓  338 [chromium] › tests/e2e/npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px (1.1s)
+2026-12-18T15:18:14.5462808Z   ✓  339 [chromium] › tests/e2e/npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px (802ms)
+2026-12-18T15:18:15.5563188Z   ✓  340 [chromium] › tests/e2e/npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px (996ms)
+2026-12-18T15:18:16.5681157Z   ✓  341 [chromium] › tests/e2e/npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px (999ms)
+2026-12-18T15:18:17.1847862Z   ✓  342 [chromium] › tests/e2e/order.spec.ts:7:1 › Information order rows are unique and fit mobile and desktop (600ms)
+2026-12-18T15:18:20.0323349Z   ✓  343 [chromium] › tests/e2e/order.spec.ts:13:1 › Slum Watch House is staffed and Order report matches engine (2.8s)
+2026-12-18T15:18:21.2325611Z   ✓  344 [chromium] › tests/e2e/order.spec.ts:21:1 › Barracks worker digits reject empty and unsafe drafts without dispatch (1.2s)
+2026-12-18T15:18:22.2623340Z   ✓  345 [chromium] › tests/e2e/order.spec.ts:26:1 › Library offers all topics and order survives Save Continue Export Import (1.0s)
+2026-12-18T15:18:22.8515389Z   ✓  346 [chromium] › tests/e2e/outside.spec.ts:13:1 › outside starts with 30 plots, 10 open and 20 locked (573ms)
+2026-12-18T15:18:23.3556433Z   ✓  347 [chromium] › tests/e2e/outside.spec.ts:14:1 › wall extension opens ring 2 and clearing progress (491ms)
+2026-12-18T15:18:24.5873560Z   ✓  348 [chromium] › tests/e2e/outside.spec.ts:15:1 › clears pasture and produces Cloth through Sheep Pasture and Weaver (1.2s)
+2026-12-18T15:18:25.4559057Z   ✓  349 [chromium] › tests/e2e/outside.spec.ts:16:1 › research completes and Deep Shaft adds 60 deposit (860ms)
+2026-12-18T15:18:26.0374738Z   ✓  350 [chromium] › tests/e2e/outside.spec.ts:17:1 › full Wheat store spoils with exact report reason (573ms)
+2026-12-18T15:18:27.0884233Z   ✓  351 [chromium] › tests/e2e/outside.spec.ts:18:1 › Save Continue Export Import preserves checkpoint bytes (1.0s)
+2026-12-18T15:18:27.9333558Z   ✓  352 [chromium] › tests/e2e/outside.spec.ts:21:1 › navigation without End Week keeps export byte identical (835ms)
+2026-12-18T15:18:28.5662978Z   ✓  353 [chromium] › tests/e2e/outside.spec.ts:22:1 › outside has no horizontal overflow at mobile and desktop widths (619ms)
+2026-12-18T15:18:29.3214208Z   ✓  354 [chromium] › tests/e2e/outside.spec.ts:23:48 › invalid clearing draft "abc" stays local (741ms)
+2026-12-18T15:18:30.0502731Z   ✓  355 [chromium] › tests/e2e/outside.spec.ts:23:48 › invalid clearing draft "" stays local (722ms)
+2026-12-18T15:18:30.8664426Z   ✓  356 [chromium] › tests/e2e/outside.spec.ts:23:48 › invalid clearing draft "9007199254740992" stays local (805ms)
+2026-12-18T15:18:31.6213028Z   ✓  357 [chromium] › tests/e2e/outside.spec.ts:28:1 › above-pool clearing shows the engine error without changing the session (745ms)
+2026-12-18T15:18:32.3735610Z   ✓  358 [chromium] › tests/e2e/outside.spec.ts:33:62 › assigned clearing workers handle empty input (742ms)
+2026-12-18T15:18:33.1456316Z   ✓  359 [chromium] › tests/e2e/outside.spec.ts:33:62 › assigned clearing workers handle filtered-text input (762ms)
+2026-12-18T15:18:33.9073334Z   ✓  360 [chromium] › tests/e2e/outside.spec.ts:33:62 › assigned clearing workers handle zero input (750ms)
+2026-12-18T15:18:35.6733160Z   ✓  361 [chromium] › tests/e2e/outside.spec.ts:43:52 › clearing workers filter typing and paste before guarded dispatch (1.8s)
+2026-12-18T15:18:37.5693386Z   ✓  362 [chromium] › tests/e2e/outside.spec.ts:43:52 › building workers filter typing and paste before guarded dispatch (1.9s)
+2026-12-18T15:18:38.1670023Z   ✓  363 [chromium] › tests/e2e/outside.spec.ts:57:1 › city and Information test IDs are unique for all ten stored goods (587ms)
+2026-12-18T15:18:44.0072113Z   ✓  364 [chromium] › tests/e2e/purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1280 (5.8s)
+2026-12-18T15:18:49.8006771Z   ✓  365 [chromium] › tests/e2e/purse.spec.ts:6:3 › uses the Player purse, reports both transactions and round-trips at 1600 (5.8s)
+2026-12-18T15:18:53.0012910Z   ✓  366 [chromium] › tests/e2e/purse.spec.ts:114:1 › reports fractional Easy donation Gold after reloading a saved week (3.2s)
+2026-12-18T15:18:56.9564490Z   ✓  367 [chromium] › tests/e2e/smoke.spec.ts:9:1 › regression build cannot overwrite or enter the production artifact (3.9s)
+2026-12-18T15:18:59.4257085Z   ✓  368 [chromium] › tests/e2e/smoke.spec.ts:33:1 › advances society weeks through commands, floors shortage stocks at zero and reports why (2.5s)
+2026-12-18T15:19:00.2249730Z   ✓  369 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at / (783ms)
+2026-12-18T15:19:01.0289214Z   ✓  370 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at /?mode=weekly (794ms)
+2026-12-18T15:19:01.8222210Z   ✓  371 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at /?mode=tiles (784ms)
+2026-12-18T15:19:02.6233318Z   ✓  372 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at /?mode=population (789ms)
+2026-12-18T15:19:03.4153527Z   ✓  373 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at /?mode=world (781ms)
+2026-12-18T15:19:04.2179124Z   ✓  374 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at /?mode=world-npc (793ms)
+2026-12-18T15:19:04.9772687Z   ✓  375 [chromium] › tests/e2e/society.spec.ts:15:2 › one society New Game at /?mode=world-life (750ms)
+2026-12-18T15:19:05.6462609Z   ✓  376 [chromium] › tests/e2e/society.spec.ts:22:1 › tier lists and locked plots enforce the engine rules (659ms)
+2026-12-18T15:19:06.2377554Z   ✓  377 [chromium] › tests/e2e/society.spec.ts:29:1 › Builders Yard opens Ring 2 and its plots (579ms)
+2026-12-18T15:19:07.6513163Z   ✓  378 [chromium] › tests/e2e/society.spec.ts:32:1 › Academy trains exactly two residents each of two weeks (1.4s)
+2026-12-18T15:19:08.1430614Z   ✓  379 [chromium] › tests/e2e/society.spec.ts:36:1 › hungry Bound report matches the seeded executor result (481ms)
+2026-12-18T15:19:10.0773010Z   ✓  380 [chromium] › tests/e2e/society.spec.ts:39:1 › one slot round-trips and rejects older or other-mode imports atomically (1.9s)
+2026-12-18T15:19:11.1018179Z   ✓  381 [chromium] › tests/e2e/society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 320px (1.0s)
+2026-12-18T15:19:12.1526010Z   ✓  382 [chromium] › tests/e2e/society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 375px (1.0s)
+2026-12-18T15:19:13.2823023Z   ✓  383 [chromium] › tests/e2e/society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1280px (1.1s)
+2026-12-18T15:19:14.3672889Z   ✓  384 [chromium] › tests/e2e/society.spec.ts:48:40 › navigation preserves bytes and full-ring layout at 1600px (1.1s)
+2026-12-18T15:19:16.7898859Z   ✓  385 [chromium] › tests/e2e/society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1280px (2.4s)
+2026-12-18T15:19:19.3582922Z   ✓  386 [chromium] › tests/e2e/society.spec.ts:51:32 › opens Ring 4 and uses the fixed estate controls at 1600px (2.6s)
+2026-12-18T15:19:20.1802866Z   ✓  387 [chromium] › tests/e2e/society.spec.ts:81:1 › NPC choices include the inside Market and a built Town Hall (808ms)
+2026-12-18T15:19:21.0551558Z   ✓  388 [chromium] › tests/e2e/storage.spec.ts:20:1 › Save locally reload and Continue preserve the identical exportLife (857ms)
+2026-12-18T15:19:21.7405010Z   ✓  389 [chromium] › tests/e2e/storage.spec.ts:23:1 › autosave stores exactly the exported live session (675ms)
+2026-12-18T15:19:22.5224512Z   ✓  390 [chromium] › tests/e2e/storage.spec.ts:26:1 › legacy addInitScript seed migrates once and keeps the legacy bytes (772ms)
+2026-12-18T15:19:23.0363733Z   ✓  391 [chromium] › tests/e2e/storage.spec.ts:31:1 › fallen migrated city clears every table and legacy and cannot resurrect after reload (501ms)
+2026-12-18T15:19:23.9403143Z   ✓  392 [chromium] › tests/e2e/storage.spec.ts:36:1 › an injected write abort keeps the last save and exact failure message (893ms)
+2026-12-18T15:19:25.1992502Z   ✓  393 [chromium] › tests/e2e/storage.spec.ts:39:1 › two tabs saving A B A leave exactly the last A session (1.3s)
+2026-12-18T15:19:25.9467087Z   ✓  394 [chromium] › tests/e2e/storage.spec.ts:42:1 › blocked IndexedDB stays playable warns once and exports (738ms)
+2026-12-18T15:19:26.2013376Z   ✓  395 [chromium] › tests/e2e/storage.spec.ts:45:1 › title menu waits for the initial async storage read (243ms)
+2026-12-18T15:19:29.2473192Z   ✓  396 [chromium] › tests/e2e/storage.spec.ts:50:1 › three started saved and fallen games retain only one marker without record growth (3.0s)
+2026-12-18T15:19:30.3043187Z   ✓  397 [chromium] › tests/e2e/storage.spec.ts:59:1 › fix1 F2: pending Continue cannot overwrite a newer Planning command (1.0s)
+2026-12-18T15:19:31.3173412Z   ✓  398 [chromium] › tests/e2e/storage.spec.ts:65:1 › fix1 F2: pending Main menu cannot exit after a newer Planning command (996ms)
+2026-12-18T15:19:32.2166677Z   ✓  399 [chromium] › tests/e2e/storage.spec.ts:73:1 › fix1 F2: a newer rejected Import keeps its feedback over pending Continue (886ms)
+2026-12-18T15:19:32.9723283Z   ✓  400 [chromium] › tests/e2e/storage.spec.ts:81:1 › fix1 F2: the latest Continue supersedes an earlier held result (741ms)
+2026-12-18T15:19:33.6593559Z   ✓  401 [chromium] › tests/e2e/storage.spec.ts:89:1 › fix1 F3: temporarily blocked localStorage retries legacy migration without a marker (679ms)
+2026-12-18T15:19:34.4548049Z   ✓  402 [chromium] › tests/e2e/storage.spec.ts:105:1 › fix2 F1: recovered legacy A cannot replace B saved while migration was blocked (786ms)
+2026-12-18T15:19:35.2439260Z   ✓  403 [chromium] › tests/e2e/storage.spec.ts:121:53 › fix2 F3: stale success Save feedback cannot replace a rejected Import (777ms)
+2026-12-18T15:19:35.9186426Z   ✓  404 [chromium] › tests/e2e/storage.spec.ts:121:53 › fix2 F3: stale failure Save feedback cannot replace a rejected Import (656ms)
+2026-12-18T15:19:36.8939665Z   ✓  405 [chromium] › tests/e2e/storage.spec.ts:131:1 › fix2 F3: Save supersedes a pending Continue without changing the live session (963ms)
+2026-12-18T15:19:37.5398128Z   ✓  406 [chromium] › tests/e2e/storage.spec.ts:138:1 › fix2 F3: Save supersedes a pending Main menu and keeps the session open (635ms)
+2026-12-18T15:19:38.5263347Z   ✓  407 [chromium] › tests/e2e/storage.spec.ts:144:1 › fix2 F3: a Planning command supersedes pending Save feedback (975ms)
+2026-12-18T15:19:39.9205143Z   ✓  408 [chromium] › tests/e2e/storage.spec.ts:150:1 › fix2 F3: a delayed autosave failure cannot replace a later week status (1.4s)
+2026-12-18T15:19:41.7592267Z   ✓  409 [chromium] › tests/e2e/storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after existing B (1.8s)
+2026-12-18T15:19:43.1014627Z   ✓  410 [chromium] › tests/e2e/storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after empty (1.3s)
+2026-12-18T15:19:44.6173382Z   ✓  411 [chromium] › tests/e2e/storage.spec.ts:161:71 › fix3 browser: atomic migration preserves C after marker winner (1.5s)
+2026-12-18T15:19:45.4953966Z   ✓  412 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:40:3 › displays exact Gold 8796093022208001 without changing its checkpoint integer (863ms)
+2026-12-18T15:19:46.4313446Z   ✓  413 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:40:3 › displays exact Gold 9007199254740991 without changing its checkpoint integer (923ms)
+2026-12-18T15:19:48.0130373Z   ✓  414 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 1280px and repeated failures preserve state (1.6s)
+2026-12-18T15:19:49.8941285Z   ✓  415 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 1280px and repeated failures preserve state (1.9s)
+2026-12-18T15:19:51.7133873Z   ✓  416 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 1280px and repeated failures preserve state (1.8s)
+2026-12-18T15:19:53.5795896Z   ✓  417 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 1280px and repeated failures preserve state (1.9s)
+2026-12-18T15:19:55.1126384Z   ✓  418 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 1280px and repeated failures preserve state (1.5s)
+2026-12-18T15:19:57.0616294Z   ✓  419 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 1280px and repeated failures preserve state (1.9s)
+2026-12-18T15:19:58.2595337Z   ✓  420 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 1280px (1.2s)
+2026-12-18T15:19:59.7460577Z   ✓  421 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 390px and repeated failures preserve state (1.5s)
+2026-12-18T15:20:01.4978869Z   ✓  422 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 390px and repeated failures preserve state (1.7s)
+2026-12-18T15:20:03.2296914Z   ✓  423 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 390px and repeated failures preserve state (1.7s)
+2026-12-18T15:20:04.9773637Z   ✓  424 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 390px and repeated failures preserve state (1.7s)
+2026-12-18T15:20:06.4623484Z   ✓  425 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 390px and repeated failures preserve state (1.5s)
+2026-12-18T15:20:08.3443263Z   ✓  426 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 390px and repeated failures preserve state (1.9s)
+2026-12-18T15:20:09.5078547Z   ✓  427 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 390px (1.2s)
+2026-12-18T15:20:11.0069674Z   ✓  428 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › terrain Build rejection stays contextual at 320px and repeated failures preserve state (1.5s)
+2026-12-18T15:20:12.7749537Z   ✓  429 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Gold Build rejection stays contextual at 320px and repeated failures preserve state (1.8s)
+2026-12-18T15:20:14.5233193Z   ✓  430 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Wood Build rejection stays contextual at 320px and repeated failures preserve state (1.7s)
+2026-12-18T15:20:16.3803268Z   ✓  431 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Iron Build rejection stays contextual at 320px and repeated failures preserve state (1.8s)
+2026-12-18T15:20:17.8782823Z   ✓  432 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › terrain Replace rejection stays contextual at 320px and repeated failures preserve state (1.5s)
+2026-12-18T15:20:19.7443347Z   ✓  433 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:62:5 › Gold Upgrade rejection stays contextual at 320px and repeated failures preserve state (1.9s)
+2026-12-18T15:20:20.8403353Z   ✓  434 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:103:3 › Pause arithmetic rejection is beside its control at 320px (1.1s)
+2026-12-18T15:20:21.7202758Z   ✓  435 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:123:1 › checkpoint errors stay in checkpoints and a valid load clears building feedback (871ms)
+2026-12-18T15:20:22.3858084Z   ✓  436 [chromium] › tests/e2e/tile-feedback-precision.spec.ts:137:1 › stock ledger preserves grouped integer milli digits and a negative net (656ms)
+2026-12-18T15:20:36.8715598Z   ✓  437 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:23:1 › saves a multiweek plan locally, continues after reload and resumes the same economics (14.5s)
+2026-12-18T15:20:38.6703243Z   ✓  438 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (tiles) (1.8s)
+2026-12-18T15:20:39.7843337Z   ✓  439 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (tiles) (1.1s)
+2026-12-18T15:20:40.9875466Z   ✓  440 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:42.2023208Z   ✓  441 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:43.4271674Z   ✓  442 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:44.6173261Z   ✓  443 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:45.8917789Z   ✓  444 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (tiles) (1.3s)
+2026-12-18T15:20:47.2683108Z   ✓  445 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (tiles) (1.4s)
+2026-12-18T15:20:48.4593697Z   ✓  446 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:49.7026340Z   ✓  447 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:51.0234087Z   ✓  448 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (tiles) (1.3s)
+2026-12-18T15:20:52.2642750Z   ✓  449 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (tiles) (1.2s)
+2026-12-18T15:20:54.3183678Z   ✓  450 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (tiles) (2.0s)
+2026-12-18T15:20:55.4573531Z   ✓  451 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (tiles) (1.1s)
+2026-12-18T15:20:56.5013128Z   ✓  452 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (tiles) (1.0s)
+2026-12-18T15:20:57.4076025Z   ✓  453 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (tiles) (893ms)
+2026-12-18T15:20:59.1363499Z   ✓  454 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (tiles) (1.7s)
+2026-12-18T15:21:00.4933123Z   ✓  455 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (tiles) (1.3s)
+2026-12-18T15:21:02.3236152Z   ✓  456 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:29:2 › explicit save replaces only its own slot and file import never writes it (population) (1.8s)
+2026-12-18T15:21:03.4307051Z   ✓  457 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects missing while preserving full state and both slots (population) (1.1s)
+2026-12-18T15:21:04.5493488Z   ✓  458 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects malformed while preserving full state and both slots (population) (1.1s)
+2026-12-18T15:21:05.7319875Z   ✓  459 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects empty object while preserving full state and both slots (population) (1.2s)
+2026-12-18T15:21:06.9943503Z   ✓  460 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects opposite mode while preserving full state and both slots (population) (1.3s)
+2026-12-18T15:21:08.1523603Z   ✓  461 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects version while preserving full state and both slots (population) (1.1s)
+2026-12-18T15:21:09.3100804Z   ✓  462 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects ruleset while preserving full state and both slots (population) (1.2s)
+2026-12-18T15:21:10.4956017Z   ✓  463 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects map while preserving full state and both slots (population) (1.2s)
+2026-12-18T15:21:11.7596737Z   ✓  464 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects negative stock while preserving full state and both slots (population) (1.3s)
+2026-12-18T15:21:12.9433953Z   ✓  465 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects report phase while preserving full state and both slots (population) (1.2s)
+2026-12-18T15:21:14.2792992Z   ✓  466 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects oversize while preserving full state and both slots (population) (1.3s)
+2026-12-18T15:21:15.6173247Z   ✓  467 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:32:164 › rejects revision overflow while preserving full state and both slots (population) (1.3s)
+2026-12-18T15:21:17.8853041Z   ✓  468 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:36:2 › blocked or full storage preserves full state, both slots and file backups (population) (2.3s)
+2026-12-18T15:21:18.9533592Z   ✓  469 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:46:49 › a delayed file import cannot overwrite a successful Continue (population) (1.1s)
+2026-12-18T15:21:20.1280054Z   ✓  470 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:46:49 › a late file read rejection cannot replace Continue feedback (population) (1.2s)
+2026-12-18T15:21:21.1055112Z   ✓  471 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:51:2 › failed Continue leaves a pending valid import usable (population) (968ms)
+2026-12-18T15:21:23.1553519Z   ✓  472 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:54:2 › checkpoint IO stays manual, Planning-only and isolated (population) (2.0s)
+2026-12-18T15:21:24.5696987Z   ✓  473 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:60:2 › the last explicit same-mode tab save wins without automatically loading (population) (1.4s)
+2026-12-18T15:21:33.0146232Z   ✓  474 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 1280px (8.4s)
+2026-12-18T15:21:41.3441416Z   ✓  475 [chromium] › tests/e2e/tile-local-checkpoint.spec.ts:68:31 › population local checkpoint restores grown cohorts and next-week parity at 390px (8.3s)
+2026-12-18T15:21:50.2600035Z   ✓  476 [chromium] › tests/e2e/tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 1280px (8.9s)
+2026-12-18T15:21:58.5893621Z   ✓  477 [chromium] › tests/e2e/tile-population.spec.ts:7:31 › society population grows once, preserves workforce and roundtrips at 390px (8.3s)
+2026-12-18T15:21:59.4747574Z   ✓  478 [chromium] › tests/e2e/tile-population.spec.ts:14:1 › older ruleset files cannot replace the society game (877ms)
+2026-12-18T15:22:13.9136831Z   ✓  479 [chromium] › tests/e2e/tile-save.spec.ts:8:1 › exports a real file, restores a multiweek plan and resumes the same economics (14.4s)
+2026-12-18T15:22:16.4908908Z   ✓  480 [chromium] › tests/e2e/tile-save.spec.ts:16:1 › invalid, incompatible, report and oversized files preserve the plan (2.5s)
+2026-12-18T15:22:17.6592954Z   ✓  481 [chromium] › tests/e2e/tile-save.spec.ts:20:1 › a delayed import cannot overwrite gameplay that advanced while reading (1.2s)
+2026-12-18T15:22:18.6223222Z   ✓  482 [chromium] › tests/e2e/tile-save.spec.ts:23:1 › the latest selected import wins even when an older read completes last (953ms)
+2026-12-18T15:22:19.7005508Z   ✓  483 [chromium] › tests/e2e/tile-save.spec.ts:27:1 › a file read failure is recoverable and never changes the game (1.1s)
+2026-12-18T15:22:25.8602023Z   ✓  484 [chromium] › tests/e2e/tile-save.spec.ts:30:1 › the previous report is UI-only and survives cancel or invalid import until a valid load clears it (6.2s)
+2026-12-18T15:22:26.8284802Z   ✓  485 [chromium] › tests/e2e/tile-trial.spec.ts:5:1 › one game entry rejects unsuitable placement without spending (954ms)
+2026-12-18T15:22:36.7923772Z   ✓  486 [chromium] › tests/e2e/tile-trial.spec.ts:8:1 › builds production and inside Market, serves Goods once, then upgrades and replaces (10.0s)
+2026-12-18T15:22:39.2582392Z   ✓  487 [chromium] › tests/e2e/tile-trial.spec.ts:14:1 › invalid worker and unaffordable replacement preserve plan (2.5s)
+2026-12-18T15:22:44.6504030Z   ✓  488 [chromium] › tests/e2e/tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 1280px (5.4s)
+2026-12-18T15:22:49.9615965Z   ✓  489 [chromium] › tests/e2e/tile-trial.spec.ts:22:31 › double-click Plan next week preserves the new plan at 390px (5.3s)
+2026-12-18T15:22:54.7033780Z   ✓  490 [chromium] › tests/e2e/tile-trial.spec.ts:25:1 › repeated keyboard activation cannot turn planning into another End Week (4.7s)
+2026-12-18T15:22:55.6083638Z   ✓  491 [chromium] › tests/e2e/tile-trial.spec.ts:28:1 › repeated touch taps at Plan coordinates preserve planning until intentional End Week (892ms)
+2026-12-18T15:23:00.1394362Z   ✓  492 [chromium] › tests/e2e/tile-workforce.spec.ts:41:1 › confirmed equal assignments survive three weeks and checkpoint restoration without another assignment (4.5s)
+2026-12-18T15:23:01.2333483Z   ✓  493 [chromium] › tests/e2e/tile-workforce.spec.ts:71:1 › editor distinguishes confirmed workforce from a draft without committing on blur or Enter (1.1s)
+2026-12-18T15:23:03.4731878Z   ✓  494 [chromium] › tests/e2e/tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 1280px (2.2s)
+2026-12-18T15:23:05.3907186Z   ✓  495 [chromium] › tests/e2e/tile-workforce.spec.ts:97:3 › rejected assignment shows a local error and the unchanged confirmed amount at 390px (1.9s)
+2026-12-18T15:23:05.8073677Z   ✓  496 [chromium] › tests/e2e/title.spec.ts:6:3 › B1 in-game Options › Options plaque opens the shared dialog (393ms)
+2026-12-18T15:23:06.3295423Z   ✓  497 [chromium] › tests/e2e/title.spec.ts:11:3 › B1 in-game Options › Options changes apply immediately in game (505ms)
+2026-12-18T15:23:06.7766829Z   ✓  498 [chromium] › tests/e2e/title.spec.ts:18:3 › B1 in-game Options › About downloads the real error log in game (434ms)
+2026-12-18T15:23:07.2193951Z   ✓  499 [chromium] › tests/e2e/title.spec.ts:28:3 › B1 in-game Options › Session no longer renders ErrorLog (432ms)
+2026-12-18T15:23:07.4994253Z   ✓  500 [chromium] › tests/e2e/title.spec.ts:37:1 › fallback and version position (269ms)
+2026-12-18T15:23:07.8207146Z   ✓  501 [chromium] › tests/e2e/title.spec.ts:44:1 › keyboard wraps, Home End, focus ring and Enter (309ms)
+2026-12-18T15:23:08.3498468Z   ✓  502 [chromium] › tests/e2e/title.spec.ts:53:1 › Options persist and Large uses 3px (516ms)
+2026-12-18T15:23:08.6613279Z   ✓  503 [chromium] › tests/e2e/title.spec.ts:65:1 › fullscreen refusal (301ms)
+2026-12-18T15:23:08.9483170Z   ✓  504 [chromium] › tests/e2e/title.spec.ts:71:1 › About and error log (275ms)
+2026-12-18T15:23:09.2539433Z   ✓  505 [chromium] › tests/e2e/title.spec.ts:77:1 › Quit and return (299ms)
+2026-12-18T15:23:09.5362153Z   ✓  506 [chromium] › tests/e2e/title.spec.ts:81:38 › art integer scale and reduce motion false (268ms)
+2026-12-18T15:23:09.8002750Z   ✓  507 [chromium] › tests/e2e/title.spec.ts:81:38 › art integer scale and reduce motion true (253ms)
+2026-12-18T15:23:10.2062993Z   ✓  508 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 320 normal (397ms)
+2026-12-18T15:23:10.5917554Z   ✓  509 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 320 large (375ms)
+2026-12-18T15:23:10.9773019Z   ✓  510 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 375 normal (373ms)
+2026-12-18T15:23:11.3766986Z   ✓  511 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 375 large (384ms)
+2026-12-18T15:23:11.8102737Z   ✓  512 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 1280 normal (421ms)
+2026-12-18T15:23:12.2412860Z   ✓  513 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 1280 large (422ms)
+2026-12-18T15:23:12.6932889Z   ✓  514 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 1600 normal (441ms)
+2026-12-18T15:23:13.2212831Z   ✓  515 [chromium] › tests/e2e/title.spec.ts:89:89 › layout 1600 large (513ms)
+2026-12-18T15:23:13.4798130Z   ✓  516 [chromium] › tests/e2e/title.spec.ts:107:1 › empty slot disables Continue and focuses New Game (248ms)
+2026-12-18T15:23:14.3454220Z   ✓  517 [chromium] › tests/e2e/title.spec.ts:110:1 › manual save enables cached Continue with exactly one mount read (855ms)
+2026-12-18T15:23:14.6011546Z   ✓  518 [chromium] › tests/e2e/title.spec.ts:119:1 › old checkpoint disables Continue with reason (243ms)
+2026-12-18T15:23:15.1133221Z   ✓  519 [chromium] › tests/e2e/title.spec.ts:123:1 › valid Load checkpoint replaces stale mount cache (501ms)
+2026-12-18T15:23:15.4882998Z   ✓  520 [chromium] › tests/e2e/title.spec.ts:129:50 › Load refuses oversize and keeps title (366ms)
+2026-12-18T15:23:15.7643251Z   ✓  521 [chromium] › tests/e2e/title.spec.ts:129:50 › Load refuses old and keeps title (261ms)
+2026-12-18T15:23:16.2782809Z   ✓  522 [chromium] › tests/e2e/title.spec.ts:133:1 › double New Game and Create produce one session (507ms)
+2026-12-18T15:23:16.5573480Z   ✓  523 [chromium] › tests/e2e/title.spec.ts:139:49 › options storage junk still renders title (265ms)
+2026-12-18T15:23:16.8607597Z   ✓  524 [chromium] › tests/e2e/title.spec.ts:139:49 › options storage throws still renders title (291ms)
+2026-12-18T15:23:17.5493185Z   ✓  525 [chromium] › tests/e2e/title.spec.ts:148:1 › Large report at 320px keeps all six letters and stock ledger inside the page (680ms)
+2026-12-18T15:23:17.8556422Z   ✓  526 [chromium] › tests/e2e/title.spec.ts:174:1 › Fullscreen reflects live document changes while Options stays open (295ms)
+2026-12-18T15:23:18.6273606Z   ✓  527 [chromium] › tests/e2e/title.spec.ts:184:1 › fallen city clears cached Continue after New Game and creation Cancel (758ms)
+2026-12-18T15:23:18.9489289Z   ✓  528 [chromium] › tests/e2e/title.spec.ts:197:1 › Quit invalidates a pending checkpoint file read (311ms)
+2026-12-18T15:23:19.6668742Z   ✓  529 [chromium] › tests/e2e/title.spec.ts:221:3 › B2 Main menu › Main menu saves and refreshes focused Continue on the title (705ms)
+2026-12-18T15:23:20.2190285Z   ✓  530 [chromium] › tests/e2e/title.spec.ts:229:3 › B2 Main menu › Main menu is locked with its reason throughout Report (541ms)
+2026-12-18T15:23:20.9203024Z   ✓  531 [chromium] › tests/e2e/title.spec.ts:238:3 › B2 Main menu › Main menu write failure keeps Planning, the session and the previous save (688ms)
+2026-12-18T15:23:22.7686383Z   ✓  532 [chromium] › tests/e2e/workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 1280px (1.8s)
+2026-12-18T15:23:24.7244276Z   ✓  533 [chromium] › tests/e2e/workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 1280px (1.9s)
+2026-12-18T15:23:26.6379866Z   ✓  534 [chromium] › tests/e2e/workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 1280px (1.9s)
+2026-12-18T15:23:28.3699180Z   ✓  535 [chromium] › tests/e2e/workforce-draft-error.spec.ts:27:5 › editing rejected workforce to valid clears only its old error at 390px (1.7s)
+2026-12-18T15:23:30.1370188Z   ✓  536 [chromium] › tests/e2e/workforce-draft-error.spec.ts:27:5 › editing rejected workforce to still invalid clears only its old error at 390px (1.8s)
+2026-12-18T15:23:31.8343670Z   ✓  537 [chromium] › tests/e2e/workforce-draft-error.spec.ts:27:5 › editing rejected workforce to confirmed value clears only its old error at 390px (1.7s)
+2026-12-18T15:23:33.5963322Z   ✓  538 [chromium] › tests/e2e/world-npc-session.spec.ts:12:1 › an imported roster lists 3 generated NPCs, all unassigned, with stats, traits and post-skill status (1.7s)
+2026-12-18T15:23:36.2696166Z   ✓  539 [chromium] › tests/e2e/world-npc-session.spec.ts:24:1 › same pinned seed reproduces names; clicks never reroll them (2.7s)
+2026-12-18T15:23:37.6019255Z   ✓  540 [chromium] › tests/e2e/world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot (1.3s)
+2026-12-18T15:23:39.2316603Z   ✓  541 [chromium] › tests/e2e/world-npc-session.spec.ts:30:1 › pause keeps the post; replacing the building clears it (1.6s)
+2026-12-18T15:23:40.6073512Z   ✓  542 [chromium] › tests/e2e/world-npc-session.spec.ts:33:1 › assignment is refused in Report and kept through the week (1.4s)
+2026-12-18T15:23:43.4382078Z   ✓  543 [chromium] › tests/e2e/world-npc-session.spec.ts:36:1 › save, continue, export and import preserve posts and resolved names; slots stay separate (2.8s)
+2026-12-18T15:23:44.2153094Z   ✓  544 [chromium] › tests/e2e/world-npc-session.spec.ts:41:1 › non-Life world files are refused without changing the game or either older slot (763ms)
+2026-12-18T15:23:45.3262931Z   ✓  545 [chromium] › tests/e2e/world-session.spec.ts:22:1 › U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data (1.1s)
+2026-12-18T15:23:46.6149323Z   ✓  546 [chromium] › tests/e2e/world-session.spec.ts:25:1 › U2: End Week while import is pending rejects both halves and preserves all three slots (1.3s)
+2026-12-18T15:23:50.3343160Z   ✓  547 [chromium] › tests/e2e/world-session.spec.ts:28:63 › U3: successful Continue invalidates pending success and its feedback (3.7s)
+2026-12-18T15:23:54.0992350Z   ✓  548 [chromium] › tests/e2e/world-session.spec.ts:28:63 › U3: successful Continue invalidates pending invalid JSON and its feedback (3.8s)
+2026-12-18T15:23:57.8743456Z   ✓  549 [chromium] › tests/e2e/world-session.spec.ts:28:63 › U3: successful Continue invalidates pending read rejection and its feedback (3.8s)
+2026-12-18T15:23:58.8005304Z   ✓  550 [chromium] › tests/e2e/world-session.spec.ts:31:1 › U3: failed Continue leaves a pending valid import eligible (916ms)
+2026-12-18T15:24:00.4042211Z   ✓  551 [chromium] › tests/e2e/world-session.spec.ts:34:1 › U4: only newest reversed import publishes city and outside; older failures cannot replace feedback (1.6s)
+2026-12-18T15:24:06.8076762Z   ✓  552 [chromium] › tests/e2e/world-session.spec.ts:37:1 › U5/U6b: wrong-slot bytes never overwrite or fall back at any old bookmark (6.4s)
+2026-12-18T15:24:07.3612919Z   ✓  553 [chromium] › tests/e2e/world-session.spec.ts:40:1 › U8: Report locks all four checkpoint controls (542ms)
+2026-12-18T15:24:20.8584191Z   ✓  554 [chromium] › tests/e2e/world-session.spec.ts:43:1 › U9: local and portable saves restore the whole populated session and uninterrupted next week (13.5s)
+2026-12-18T15:24:23.1272021Z 
+2026-12-18T15:24:23.1273727Z   Slow test file: [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts (5.8m)
+2026-12-18T15:24:23.1276447Z   Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+2026-12-18T15:24:23.1277526Z   554 passed (26.2m)
