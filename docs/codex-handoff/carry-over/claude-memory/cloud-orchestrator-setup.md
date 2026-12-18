@@ -19,3 +19,12 @@ Owner Tân, 2026-12-18, verbatim: "Giữ Claude cloud" (asked: orchestrate from 
 **Known TUF trap:** git there checks out with CRLF (core.autocrlf), which breaks byte-pinned fixtures such as the E2a oracle (`p7e-e2-main-baseline.json`). Fix used in release r2: re-checkout only the pinned file with `git -c core.autocrlf=false checkout -- <file>`.
 
 Related: [[codex-cloud-handoff-box]], [[wp-dry-run-and-shared-runner]], [[classify-work-items]].
+
+**Workflow decision (Tân, 2026-12-18 ~15:00Z), verbatim:** "Tôi cần vẫn theo thông tin cũ là vẫn để Builder trên T3 với model Sol 6.1 extra high fast của codex làm / sau đó bạn là người điều phối khi thấy làm xong thì giao việc lên file bàn giao ngay tại repo để codex cloud làm reviewer / Bên cạnh đó bạn tiếp tục làm Tester để kiểm tra. / Vì bạn ko trực tiếp gửi lệnh cho T3 đc vì Bạn là claude clound nên tôi mới phải tạo 1 tác vụ Claude khác ngay trên máy TUF có tên T3 Claude trên TUF để bạn có thể kêu nó gửi lệnh cho T3 làm / Sau đó khi đã đạt thì kêu Codex clound merg và theo dõi CI và báo với bạn khi hoàn thành bằng việc bàn giao / Bạn check và xác nhận sau đó tiến hành xây tiếp theo một vòng tự động / Khi cần ý kiến tôi thì hỏi để tôi xác nhận"
+
+How to apply:
+- Builder (T3 Codex gpt-6.1-sol xhigh fast) builds, runs the runner and pushes; the cloud Claude never pushes code instead of it.
+- Cloud Claude dispatches the Builder only through "T3 Claude trên TUF" (session_01MZML9ut2BzDUxvTmmuJR4y, t3_thread_launch / t3_thread_send; relays to `carry-over/builder-status/` + SendMessage). Its auto mode asks Tân before each t3_thread_send unless he allows it there.
+- After the Builder pushes: cloud Claude runs the Tester pass and writes a `review` task in `docs/codex-handoff/tasks/` for Codex Cloud.
+- On PASS: Codex Cloud merges and watches CI, reporting by handoff file; cloud Claude checks, confirms (G6) and starts the next WP automatically. Merge by Codex Cloud conflicts with AGENTS.md G5 ("dot hoặc Human") and mailbox protocol v1.2 until Tân confirms the designation explicitly (asked 2026-12-18).
+- Ask Tân only for decisions.
