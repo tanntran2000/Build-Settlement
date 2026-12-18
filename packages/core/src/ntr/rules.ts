@@ -18,6 +18,12 @@ export function onRoute(session: CharacterLifeSessionState, npc: WorldNpc): bool
   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
   return home?.building?.typeId === 'retainers-hall' && bond >= NPC_NTR.gate.bondMin;
 }
+// Callers own this NPC before changing its pending state.
+export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {
+  if (onRoute(session, npc)) return;
+  npc.ntr.planned = null;
+  npc.ntr.choice = null;
+}
 export function ntrPostAbsent(session: CharacterLifeSessionState, npc: WorldNpc, workWeek: number, seed: number): boolean {
   if (!onRoute(session, npc)) return false;
   if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;

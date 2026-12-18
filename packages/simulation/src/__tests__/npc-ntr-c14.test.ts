@@ -64,6 +64,35 @@ it('C14_F1 decline closes the route gate before final validation and preserves t
   next.household.notice = null; next.ntr.planned = null; next.ntr.choice = null; expected.city.revision++;
   expect(result.next).toStrictEqual(expected); expect(s).toStrictEqual(before);
 });
+it('C15_F1 successful force closes the Hall servant route before validation without changing the input', () => {
+  const s = fixture(), npc = s.npcs[0], week = s.city.world.week;
+  Object.assign(npc.character.relationshipToPlayer, { affection: 40, attraction: 40, trust: 80, fear: 10, resentment: 20 });
+  Object.assign(npc.life, { mind: 20, lust: 10, arousal: 30, stress: 0 });
+  npc.life.sexExp.hand = { level: 'novice', exp: 0 }; npc.character.emotions.shame = 0;
+  npc.character.needs.intimacy = 12; npc.household.obedience = 100; s.player.needs.arousal = 50;
+  s.player.actions = { week, entries: [{ seq: 0, action: 'intimacy', npcId: npc.character.id, outcome: 'refused' }],
+    pending: { seq: 0, npcId: npc.character.id, action: 'intimacy', part: 'hand' } };
+  due(s); npc.ntr.choice = 'peek';
+  expect(npc.household.status).toBe('servant'); expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  expect(core.forceChance(npc).percent).toBe(80);
+  vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) =>
+    salt === `act:${week}:0:force` || salt === `act:${week}:0:sexExp` ? () => 0 : original.random!(seed, salt));
+  expect(core.actionRoll(s.city.world.worldMetadata.worldSeed, week, 0, 'force')).toBe(0);
+  const before = structuredClone(s), bytes = JSON.stringify(s), result = executeCharacterLifeCommand(s,
+    { type: 'ANSWER_REFUSAL', choice: 'force', expectedRevision: s.city.revision });
+  expect(s).toStrictEqual(before); expect(JSON.stringify(s)).toBe(bytes);
+  expect(result.success, 'C15_F1 target: successful force settles after the route closes').toBe(true);
+  if (!result.success) throw Error(result.error.message);
+  const expected = structuredClone(before), next = expected.npcs[0];
+  Object.assign(next.character.relationshipToPlayer, { affection: 35, trust: 75, fear: 15, resentment: 28 });
+  Object.assign(next.life, { mind: 25, lust: 12, arousal: 0 }); next.life.sexExp.hand = { level: 'novice', exp: 5 };
+  next.character.needs.intimacy = 100; next.interaction.lastActionWeek.intimacy = week; next.interaction.forcedThisTerm = 1;
+  next.life.history = { counters: { 'withPlayer.hand': 1, forcedByPlayer: 1, 'player.intimacy': 1 },
+    recent: [{ week, kind: 'You shared a private moment.' }] };
+  next.ntr.planned = null; next.ntr.choice = null; expected.player.needs.arousal = 25;
+  expected.player.actions.entries[0].outcome = 'forced'; expected.player.actions.pending = null; expected.city.revision++;
+  expect(result.next).toStrictEqual(expected); expect(result.next.npcs[0].ntr === npc.ntr).toBe(false);
+});
 it.each([false, true])('C14_F2 all outcomes precede planning with reversed storage %s', reversed => {
   const s = fixture(2), [early, late] = s.npcs;
   late.life.mind = 100; due(s, 1, 'encounter', 'hand');
