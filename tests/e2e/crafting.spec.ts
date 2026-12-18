@@ -2,6 +2,7 @@ import { test, expect, type Page } from '@playwright/test';
 import { ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState } from '../../packages/core/src/index.ts';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { mkdir, writeFile } from 'node:fs/promises';
+import { evidencePath } from './evidence.helpers.ts';
 import { makeLifeWithNpcs, importLife, exportLife, go, selectPerson, selectArea, keyActivate, tabTo, expectOneCharacterWindow, expectReport, openReportDetails, reportRegion } from './character-life-navigation.helpers.ts';
 
 function act(s: CharacterLifeSessionState, type: string, fields: Record<string, unknown> = {}) {
@@ -136,7 +137,6 @@ test('F1 no-Herbs Hospital forecast agrees with End Week and explains why the qu
   expect(await exportLife(page)).toEqual(act(result.next, 'NEXT_WEEK'));
 });
 
-const evidence = 'C:/Users/Admin/.t3/local-drafts/p6b-prC';
 function reportSession() {
   let s = supplied();
   s.npcs[0].character.skills.technical = 80;
@@ -195,8 +195,8 @@ async function auditPanel(page: Page, root: ReturnType<Page['locator']>, name: s
     const controls = [...root.querySelectorAll('button,input,select,summary')].filter(el => el.getClientRects().length).map(el => { const box = el.getBoundingClientRect(); return { text: el.textContent?.trim(), width: box.width, height: box.height, left: box.left, right: box.right }; });
     return { viewport: innerWidth, texts, clipped, controls, overflow: document.documentElement.scrollWidth > innerWidth };
   });
-  await mkdir(`${evidence}/accessibility`, { recursive: true });
-  await writeFile(`${evidence}/accessibility/${name}-${width}.json`, JSON.stringify(measured, null, 2) + '\n', 'utf8');
+  await mkdir(evidencePath('p6b-prC', 'accessibility'), { recursive: true });
+  await writeFile(evidencePath('p6b-prC', 'accessibility', `${name}-${width}.json`), JSON.stringify(measured, null, 2) + '\n', 'utf8');
   expect(measured.overflow).toBe(false); expect(measured.clipped).toEqual([]);
   expect(measured.texts.filter(t => t.ratio + .01 < t.required || t.size < 14)).toEqual([]);
   expect(measured.controls.filter(c => c.width < 24 || c.height < 24 || c.left < -.5 || c.right > width + .5)).toEqual([]);
@@ -208,10 +208,10 @@ async function auditPanel(page: Page, root: ReturnType<Page['locator']>, name: s
     expect(focus.hidden).toBe(false); expect(focus.style, `keyboard outline: ${await control.textContent()}`).not.toBe('none'); expect(focus.width).toBeGreaterThanOrEqual(2);
   }
   if (width === 1280) {
-    await mkdir(`${evidence}/screenshots`, { recursive: true });
+    await mkdir(evidencePath('p6b-prC', 'screenshots'), { recursive: true });
     const reveal = (node: HTMLElement | SVGElement) => { node.scrollIntoView({ block: 'start' }); for (let p = node.parentElement; p; p = p.parentElement) if (p.scrollHeight > p.clientHeight && /auto|scroll/.test(getComputedStyle(p).overflowY)) p.scrollTop = Math.max(0, p.scrollTop - 140); };
-    await root.evaluate(reveal); await page.screenshot({ path: `${evidence}/screenshots/${name}-1280.png` });
-    if (name === 'quartermaster-rows') { await reportRegion(page).locator('.letters-grid').evaluate(reveal); await page.screenshot({ path: `${evidence}/screenshots/steward-quartermaster-1280.png` }); }
+    await root.evaluate(reveal); await page.screenshot({ path: evidencePath('p6b-prC', 'screenshots', `${name}-1280.png`) });
+    if (name === 'quartermaster-rows') { await reportRegion(page).locator('.letters-grid').evaluate(reveal); await page.screenshot({ path: evidencePath('p6b-prC', 'screenshots', 'steward-quartermaster-1280.png') }); }
   }
 }
 

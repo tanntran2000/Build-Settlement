@@ -1,6 +1,7 @@
 import { test, expect, type Page, type Locator } from '@playwright/test';
 import { ITEM_CATALOG, ITEM_TRIAL, buildItemWeekContext, itemRandom, drawItemRarity, type CharacterLifeSessionState } from '../../packages/core/src/index.ts';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
+import { evidencePath } from './evidence.helpers.ts';
 import { deserializeCharacterLifeSave } from '../../packages/persistence/src/index.ts';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { makeLifeWithNpcs, importLife, exportLife, selectPerson, selectArea, go, reportRegion, openReportDetails, reportUnits, expectReport, tabTo } from './character-life-navigation.helpers.ts';
@@ -42,7 +43,6 @@ test('C1 paper doll, totals, filters and Materials expose real item state',async
   await expect(panel.getByText(/^Regen \+/)).toHaveCount(0);
 });
 
-const evidence='C:/Users/Admin/.t3/local-drafts/p6a-prC';
 test('C3 Legendary cards describe their catalog effects',async({page})=>{
   const s=funded();
   s.city.society!.items.inventory=['wardens-oath','crown-of-embers','ironhide-gloves','ledger-of-plenty'].map((defId,k)=>({id:k+1,defId}));
@@ -59,7 +59,7 @@ test('C3 Legendary cards describe their catalog effects',async({page})=>{
 
 test('C3 Player and NPC silhouettes have their distinct accessible labels',async({page})=>{
   const s=funded();await importLife(page,s);
-  await mkdir(`${evidence}/screenshots`,{recursive:true});
+  await mkdir(evidencePath('p6a-prC', 'screenshots'),{recursive:true});
   for(const [id,label,name] of [
     [s.player.character.id,'Character silhouette','equipment-player'],
     [s.npcs[0].character.id,'NPC silhouette','equipment-npc'],
@@ -67,7 +67,7 @@ test('C3 Player and NPC silhouettes have their distinct accessible labels',async
     const panel=await inventory(page,id);
     await expect(panel.getByRole('img',{name:label,exact:true})).toBeVisible();
     await panel.evaluate(node=>{node.scrollIntoView({block:'start'});for(let p=node.parentElement;p;p=p.parentElement)if(p.scrollHeight>p.clientHeight&&/auto|scroll/.test(getComputedStyle(p).overflowY))p.scrollTop=Math.max(0,p.scrollTop-140);});
-    await page.screenshot({path:`${evidence}/screenshots/${name}-1280.png`,fullPage:true});
+    await page.screenshot({path:evidencePath('p6a-prC', 'screenshots', `${name}-1280.png`),fullPage:true});
   }
 });
 
@@ -133,7 +133,7 @@ test('C2 health line and wounds death letter use the exact approved copy',async(
   await importLife(page,s);await expect(page.getByText('Health 63 / 100 · Regen +4/week',{exact:true})).toBeVisible();
   const decoded=deserializeCharacterLifeSave(await readFile('packages/persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json','utf8'));if(!decoded.success)throw Error('wound fixture');decoded.state.player.character.health=20;
   await importLife(page,decoded.state);await page.getByTestId('life-end-week').click();await expect(page.getByRole('heading',{name:'Your Lord Has Died',exact:true})).toBeVisible();await expect(page.getByText(/^Your wounds proved fatal\./)).toBeVisible();
-  await mkdir(`${evidence}/screenshots`,{recursive:true});await page.screenshot({path:`${evidence}/screenshots/death-letter-1280.png`,fullPage:true});
+  await mkdir(evidencePath('p6a-prC', 'screenshots'),{recursive:true});await page.screenshot({path:evidencePath('p6a-prC', 'screenshots', 'death-letter-1280.png'),fullPage:true});
 });
 
 async function auditItems(page:Page,root:Locator,name:string,width:number){
@@ -157,8 +157,8 @@ async function auditItems(page:Page,root:Locator,name:string,width:number){
     const controls=[...node.querySelectorAll('button,input,select')].filter(visible).map(e=>{const r=e.getBoundingClientRect();return {label:e.getAttribute('aria-label')??e.textContent?.trim()??'',width:r.width,height:r.height};});
     return {texts,clipped,controls,pageOverflow:document.documentElement.scrollWidth>innerWidth};
   });
-  await mkdir(`${evidence}/accessibility`,{recursive:true});await mkdir(`${evidence}/screenshots`,{recursive:true});
-  await writeFile(`${evidence}/accessibility/${name}-${width}.json`,JSON.stringify(measured,null,2),'utf8');
+  await mkdir(evidencePath('p6a-prC', 'accessibility'),{recursive:true});await mkdir(evidencePath('p6a-prC', 'screenshots'),{recursive:true});
+  await writeFile(evidencePath('p6a-prC', 'accessibility', `${name}-${width}.json`),JSON.stringify(measured,null,2),'utf8');
   expect(measured.pageOverflow).toBe(false);expect(measured.clipped).toEqual([]);
   expect(measured.texts.filter(t=>t.contrast+.01<t.required)).toEqual([]);
   expect(measured.controls.filter(c=>c.width<24||c.height<24)).toEqual([]);
@@ -167,7 +167,7 @@ async function auditItems(page:Page,root:Locator,name:string,width:number){
   }
   if(width===1280){
     await root.evaluate(node=>{node.scrollIntoView({block:'start'});for(let p=node.parentElement;p;p=p.parentElement)if(p.scrollHeight>p.clientHeight&&/auto|scroll/.test(getComputedStyle(p).overflowY))p.scrollTop=Math.max(0,p.scrollTop-140);});
-    await page.screenshot({path:`${evidence}/screenshots/${name}-${width}.png`,fullPage:true});
+    await page.screenshot({path:evidencePath('p6a-prC', 'screenshots', `${name}-${width}.png`),fullPage:true});
   }
 }
 for(const width of [1280,1600])for(const name of ['equipment','market','potions','letters'])test(`C2 accessibility ${name} at ${width}`,async({page})=>{
