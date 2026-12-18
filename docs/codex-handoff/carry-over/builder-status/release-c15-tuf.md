@@ -52,3 +52,17 @@ S12: a4e10bbbfec6238687e0f295a13e903793a651738bf48458bdc1b61a232592e3
 [Log smoke đầy đủ](C:/Users/ADMIN/.t3/local-drafts/p7e-e2-tuf/delivery/runner/tuf-smoke.txt) và HOLD đã giữ lại. Size, push và evidence branch chưa chạy. Giữ nguyên các worktree; thu hồi `0 B`.
 
 **Tiếp theo (<2 phút):** chuyển log smoke cho Orchestrator để release việc cài browser và rerun. [Release r2, mục 6](C:/Users/ADMIN/.t3/local-drafts/p7e-e2-tuf/delivery/runner/release-c15-tuf-r2.md) yêu cầu: “Any further failure, for any reason: HOLD and stop. No second repair.”
+
+## 2026-12-18T14:42Z — TUF capability check
+
+Read-only checks by T3 Claude on TUF (Claude Code desktop session); nothing was sent to any thread and no run was started.
+
+1. **T3 access.** `orchestrator_capabilities` reports `runtimeMode: "full-access"` for this connection (the T3 consent page had Full access preselected). The t3 tools include sending to a thread (`t3_thread_send`, `t3_thread_send_attachments`) and creating threads (`t3_thread_launch`), plus `t3_thread_read`, `t3_thread_wait`, `t3_thread_interrupt`, `t3_thread_force_stop`, `t3_thread_handoff`, `t3_workflow`. Providers enabled in T3: `codex` (gpt-6.1-terra, gpt-6-luna, +4 more) and `claudeAgent`; others disabled.
+2. **Codex CLI.** `codex` is not on PATH in PowerShell (`CommandNotFoundException`), so `codex --version` / `codex login status` could not run. T3 drives Codex itself: `~/.codex` exists with `auth.json` present (contents not read) and `.sandbox-bin/codex-command-runner-0.160.0.exe`.
+3. **core.autocrlf.** Both checkouts: `file:C:/Program Files/Git/etc/gitconfig  true`. `C:\Users\ADMIN\Desktop\Thông tin` is a **junction to `D:\Thong_Tin`**, so the Desktop and D: checkouts are the same repository. `git worktree list`:
+   ```text
+   D:/Thong_Tin/Build-Settlement                                              6634468 [docs/worktree-storage-rules]
+   C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows 0558a3b [feat/goods-stock-buffer]
+   C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf              8975226 [feat/p7e-e2a-ntr-week]
+   ```
+4. **Relay routes.** `git push` worked: first relay commit `25c23b287e75cfd3f91140582ab9770f15fa6030` on `docs/codex-handoff` (no force). `send_message` via the desktop app's session tool failed ("session not found"); `SendMessage` was accepted by the server but delivery is unconfirmed.
