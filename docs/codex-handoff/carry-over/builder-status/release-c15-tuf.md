@@ -66,3 +66,7 @@ Read-only checks by T3 Claude on TUF (Claude Code desktop session); nothing was 
    C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf              8975226 [feat/p7e-e2a-ntr-week]
    ```
 4. **Relay routes.** `git push` worked: first relay commit `25c23b287e75cfd3f91140582ab9770f15fa6030` on `docs/codex-handoff` (no force). `send_message` via the desktop app's session tool failed ("session not found"); `SendMessage` was accepted by the server but delivery is unconfirmed.
+
+## 2026-12-18T14:5xZ — Release r3 (Playwright Chromium 1255), owner-approved
+
+Owner decision (Tân), verbatim: "Cho cài và chạy tiếp". Release: `carry-over/briefs/release-c15-tuf-r3.md`, sent to the Builder thread by T3 Claude on TUF.
