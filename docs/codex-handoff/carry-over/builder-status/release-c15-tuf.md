@@ -24,3 +24,31 @@ Tân's message to the Builder, verbatim: "Duyệt tạo worktree thứ hai, ti�
 
 Builder (relayed by Tân): steps 1–7 done; quiet passed at round 3/12 (mean 9.2 %, max 14 %, ports free). Timing exit 1 at `p7e-e2-path-diff.ts:166`: oracle SHA-256 expected 010bb061…0834, received bf2daf7d…eb67a. No S1/S12 numbers. Gates, smoke, size, push not run. Logs kept on TUF: `delivery/runner/tuf-timing-r1.txt`, `c15-timing-tuf-r1.json`.
 Orchestrator check: the received hash equals the committed LF oracle converted to CRLF, so TUF's checkout (core.autocrlf) changed the bytes. Release r2: `carry-over/briefs/release-c15-tuf-r2.md` (re-checkout only the oracle with LF, new quiet, new timing label).
+
+## 2026-12-18T14:33:49Z — Builder turn (relayed by T3 Claude on TUF)
+
+T3 thread "Resolve E2a C15 Timing HOLD" (`14376e81-6f27-458e-85c1-09244c745991`), run 4, status completed. Final message, verbatim:
+
+**HOLD tại bước 10/13; bước 1–9 đã xong.** Smoke thiếu Chromium headless shell `1255`: **2 passed, 552 failed**, exit `1`.
+
+Oracle đã khôi phục đúng LF/hash. Quiet r2 đạt vòng **2/12**: CPU trung bình **9,8%**, tối đa **13%**, hai cổng trống.
+
+[Timing r2](C:/Users/ADMIN/.t3/local-drafts/p7e-e2-tuf/delivery/runner/c15-timing-tuf-r2.json) đạt, exit `0`; đơn vị ms:
+
+| Checkpoint | Median | p95 | Max | Cold |
+|---|---:|---:|---:|---:|
+| S1 | 22,674 | 25,512 | 27,543 | 48,583 |
+| S12 | 29,208 | 31,684 | 34,601 | 34,670 |
+
+`resultSha256`:
+
+```text
+S1:  3796bd2c318ad1361bf9ff8b65dc2a2b8b1e1d3fd30f07f022b01470731a567e
+S12: a4e10bbbfec6238687e0f295a13e903793a651738bf48458bdc1b61a232592e3
+```
+
+**7/7 gates exit `0`**, gồm **4.532 unit tests** và **154 architecture tests**. HEAD vẫn là `8975226fd3f960b596375a576acec263fcd46045`; worktree sạch.
+
+[Log smoke đầy đủ](C:/Users/ADMIN/.t3/local-drafts/p7e-e2-tuf/delivery/runner/tuf-smoke.txt) và HOLD đã giữ lại. Size, push và evidence branch chưa chạy. Giữ nguyên các worktree; thu hồi `0 B`.
+
+**Tiếp theo (<2 phút):** chuyển log smoke cho Orchestrator để release việc cài browser và rerun. [Release r2, mục 6](C:/Users/ADMIN/.t3/local-drafts/p7e-e2-tuf/delivery/runner/release-c15-tuf-r2.md) yêu cầu: “Any further failure, for any reason: HOLD and stop. No second repair.”
