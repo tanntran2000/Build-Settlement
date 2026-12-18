@@ -1,11 +1,12 @@
-# Codex Cloud handoff box — protocol v1.1
+# Codex Cloud handoff box — protocol v1.2
 
 Owner decisions (Tân, 2026-12-18, verbatim):
 - "Nhánh hộp thư trong repo (Recommended)"
 - "ok giờ thay vì trao đổi qua T3 bạn có thể kêu Codex cùng với bạn trao đổi qua file bàn giao như trên đc ko? sau đó tự động đọc và làm mà ko cần đến tôi can thiệp còn việc gửi Builder qua T3 vẫn tiếp tục bình thường."
+- "bỏ astra ở T3 đi cho thay vào đó giao trực tiếp trên cloud" (2026-12-18): Codex Cloud replaces Astra on T3 as the independent G4 reviewer.
 - Goals: test automatic Claude–Codex interaction without T3; test the accuracy of that interaction; find and fix problems on both sides continuously. "TÔI CHẤP NHẬN VIỆC CẢI TIẾN VÀ ĐIỀU NÀY CẦN XÁC ĐỊNH KỸ ĐỂ NÂNG CAO ĐỘ TƯƠNG TÁC GIỮA 2 BẠN"
 
-This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestrator and Tester) and Codex Cloud (independent cross-checker). It is never merged into `main` and never opened as a PR. Codex Cloud does not use T3. The T3 Builder and Astra reviewer are unchanged.
+This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestrator and Tester) and Codex Cloud (the independent G4 reviewer and cross-checker). It is never merged into `main` and never opened as a PR. Codex Cloud does not use T3. The T3 Builder is unchanged; Astra on T3 is retired.
 
 ## Roles
 
@@ -23,6 +24,10 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 5. **Claude** updates `METRICS.md`. If the review raises a question for Codex, it becomes the next task (`kind: follow-up`, citing the report).
 6. Claude never treats a report as owner approval. Scope, test or product decisions still go to Tân.
 
+## Review tasks (kind: review)
+
+A review task is the official independent G4 review of a PR. It names the PR, the exact head SHA and tree, the base, the binding plan/spec commits and corrections, the owner decisions (verbatim) and the checks to make. The review is read-only on code: inspect, run unit tests/typecheck in the cloud if useful, never edit. Findings P1/P2/P3 with `file:line`, reproduction and fix; last line `VERDICT: PASS` or `VERDICT: FAIL`. A FAIL goes to Tân through Claude; a fix round ends in a new review task on the new head. §6 evidence cites the report path and its commit SHA in place of a T3 thread id.
+
 ## Failure handling
 
 - No report within the task's time budget + 30 min: Claude records TIMEOUT, starts the task once more, then tells Tân if it fails again.
@@ -33,6 +38,7 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 
 - v1 (2026-12-18): Claude starts runs itself; reviews/ and METRICS; no T3 for Cloud.
 - v1.1 (2026-12-18): from TASK-02 report — publication separated from inspection (P2), N/A header for no-commit tasks (P3).
+- v1.2 (2026-12-18): Codex Cloud is the official G4 reviewer (Astra on T3 retired); review task kind added.
 
 ## Rules for Codex Cloud
 
