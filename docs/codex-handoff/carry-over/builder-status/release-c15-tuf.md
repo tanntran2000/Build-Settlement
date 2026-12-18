@@ -19,3 +19,8 @@ Release text given to Tân to paste in the TUF thread:
 
 Tân's message to the Builder, verbatim: "Duyệt tạo worktree thứ hai, tiếp tục theo brief." Builder: steps 3–5 done (worktree clean, HEAD 8975226…, tree f837c758…, config changed only in the two paths); step 6 `npm ci` exit 0; step 7 quiet round 1 not quiet (CPU mean 33.6 %, max 40 %, ports 4173/4174 free), next round after 300 s (about 21:05:50 local). Timing not run yet.
 `t3 status` on TUF (run by Tân via the Builder thread): service not installed; T3 Connect on, linked to his account; local network off.
+
+## 2026-12-18T14:2xZ — HOLD at step 8 (oracle hash), released r2 by Orchestrator (tooling fault)
+
+Builder (relayed by Tân): steps 1–7 done; quiet passed at round 3/12 (mean 9.2 %, max 14 %, ports free). Timing exit 1 at `p7e-e2-path-diff.ts:166`: oracle SHA-256 expected 010bb061…0834, received bf2daf7d…eb67a. No S1/S12 numbers. Gates, smoke, size, push not run. Logs kept on TUF: `delivery/runner/tuf-timing-r1.txt`, `c15-timing-tuf-r1.json`.
+Orchestrator check: the received hash equals the committed LF oracle converted to CRLF, so TUF's checkout (core.autocrlf) changed the bytes. Release r2: `carry-over/briefs/release-c15-tuf-r2.md` (re-checkout only the oracle with LF, new quiet, new timing label).
