@@ -1,0 +1,95 @@
+E2a C15 TUF Builder evidence — release r4
+
+Role: T3 Builder on the TUF PC. Independent Tester and Codex Cloud review are the Orchestrator's next steps.
+Tested and pushed HEAD: 8975226fd3f960b596375a576acec263fcd46045
+Tested tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Base: e762c9d0ca3025347f17b38caba02ae9addec0d8
+Branch: feat/p7e-e2a-ntr-week
+Source remote ref confirmed by tuf-push: 8975226fd3f960b596375a576acec263fcd46045 refs/heads/feat/p7e-e2a-ntr-week
+Source push: regular fast-forward c193d314f9c03c854d1d1f10d9296b952f863578 → 8975226fd3f960b596375a576acec263fcd46045; exit 0; confirmed 2026-12-18T17:19:45.963Z.
+Evidence branch: evidence/p7e-e2a-c15-tuf. The enclosing git commit is the evidence commit.
+
+Preflight
+Machine: TanTran-TUFLaptop, ASUS TUF Gaming F15 FX506HE_FX506HE.
+T3 environmentId: 922c2540-1fc9-4c9c-81c6-851f8b3b8b7d.
+Node v24.22.1; npm 11.19.1; git version 2.56.0.windows.1.
+Clone access path: C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement.
+Registered main checkout: D:/Thong_Tin/Build-Settlement.
+Release worktree: C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf.
+Initial required remote refs matched c193d314f9c03c854d1d1f10d9296b952f863578 and 8975226fd3f960b596375a576acec263fcd46045.
+Shared runner self-test: ALL PASS, exit 0. npm ci: exit 0.
+
+Release and preservation history
+Owner exception: "Duyệt tạo worktree thứ hai, tiếp tục theo brief."
+r1: timing invocation stopped before measurements because the oracle checkout was CRLF. Raw log and failed JSON are retained; HOLD is in released/HOLD-tuf-timing-r1.txt.
+r2: restored only the oracle from git with LF; no git config, test, code, threshold or timeout change. Oracle SHA256 before/after passing timing: 010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834.
+r2: timing and gates passed; first smoke failed with Chromium 1255 missing (2 passed, 552 failed). Raw smoke log is retained; HOLD is in released/HOLD-tuf-smoke.txt.
+Owner browser-install decision: "Cho cài và chạy tiếp".
+r3: pinned Chromium/headless shell 1255 and FFmpeg 1013 installed in the user cache; exit 0; worktree clean.
+Owner stop decision: "Dừng lượt kiểm tra".
+r3: quiet was cancelled at the owner's request before passing, after four completed rounds in the raw log. STOPPED-tuf-quiet-r3.txt records cancellation, not an exhausted quiet failure.
+r4: Tân confirmed TUF was free; resumed only from quiet and reused the pinned browser and prior passing timing/gates.
+Release r4 source: 997286e3a0f2032489d8d2d6e9396db0157adcb2.
+release-c15-tuf-r4.md SHA256: 76E6F2AB6CD22A790AABC4FFA8AD6157808493B75FCBB40B1D8106BFB7B6C9B6.
+Releases r2, r3 and r4 are included verbatim.
+
+Quiet checks used for the passing runs
+tuf-quiet-r2: passed round 2/12; mean 9.8%, max 13%; ports 4173/4174 free; exit 0.
+tuf-quiet-r4: passed round 2/12; mean 8.8%, max 13%; ports 4173/4174 free; exit 0.
+Earlier quiet logs, including the cancelled r3 attempt, remain unchanged.
+
+Timing: tuf-timing-r2, exit 0, cap warmed median <50 ms
+Targeted timing test: 1 passed; 18 skipped by the requested --testNamePattern=across60. The later full unit suite passed all 4532 tests.
+Method: complete END_WEEK dispatch; 100 NPCs; 32 warm-ups and 200 measured samples per checkpoint. Raw results and input snapshots are included.
+label | median ms | p95 ms | max ms | cold ms | resultSha256
+S1 | 22.674100 | 25.512200 | 27.542800 | 48.583400 | 3796bd2c318ad1361bf9ff8b65dc2a2b8b1e1d3fd30f07f022b01470731a567e
+S12 | 29.208350 | 31.683700 | 34.601000 | 34.670100 | a4e10bbbfec6238687e0f295a13e903793a651738bf48458bdc1b61a232592e3
+
+Gates: tuf-gates, all seven commands exit 0 at the tested HEAD/tree
+1. git diff --check origin/main...HEAD
+2. npm run lint
+3. npm run typecheck
+4. npm run check:architecture
+5. npm run test:architecture — 154 passed, 0 failed
+6. npm test — 4532 passed in 209 files, 0 failed
+7. npm run build
+
+Full smoke: CI=1 npm run test:smoke, label tuf-smoke-r2
+554 passed, 0 failed, exit 0; 31.8 minutes.
+UTC start: 2026-12-18T16:46:14.837Z. Phase end: 2026-12-18T17:18:10.218Z.
+HEAD/tree and clean worktree were verified before and after smoke by the shared runner.
+
+First download: tuf-size, exit 0
+Command: npx playwright test tests/e2e/first-download.spec.ts --reporter=json
+11 passed, 0 skipped, 0 unexpected, 0 flaky.
+Annotation: 206426 B gzip: assets/index-CCrjhSs6.js, assets/index-DoJjWli4.css
+Cap: 250000 B gzip. The measured first download meets the cap.
+
+Before source push
+21 changed paths were within the approved 21-path allowlist.
+Credential-pattern scan of the 21 current changed files found no matches (rg exit 1 = no matches; audit command exit 0).
+Patterns covered private-key headers, AWS access-key IDs, GitHub token prefixes and OpenAI token prefixes. This is a pattern scan, not a claim of exhaustive secret detection.
+
+Artifact handling
+All delivery .txt and .json files are included, except an active HOLD.txt if one exists. The released/ records and release documents r2–r4 are included.
+Both timing input snapshots are below 5 MB and are included: S1 556736 B; S12 692556 B. No oversized input snapshot was excluded.
+15 screenshots remain at their original paths; see SCREENSHOT-OUTPUTS.txt for paths, SHA256 hashes, sizes and times.
+C:/Users/Admin/.t3/local-drafts/p6a-prC: 10 screenshots, 770581 B.
+C:/Users/Admin/.t3/local-drafts/p6b-prC: 5 screenshots, 348024 B.
+
+Preserved earlier evidence SHA256
+C38E94AF71CEA8B4DDE7600FC25B6FEF45C288FB1AE35B57CB399576C05EC853  tuf-timing-r1.txt
+EB0E4DE020395C6DAED80E5C84A8FB094361883CAF74FCE8916DCC0725B67F84  c15-timing-tuf-r1.json
+1031D12DC4C0744AE992AD0BC7CF4071B6F1AACEE0FF29CDFF12E8B31DAF8B80  tuf-smoke.txt
+047ED0A91BEA882B3A9938FB566AB92DF102D2E4E16F1E9BDB86299865709ED8  STOPPED-tuf-quiet-r3.txt
+2B7C57F5A1B92308C42AF9874A568B7B68CBD12A058B78838283B831F447930F  tuf-quiet-r3.txt
+
+Retained environments
+D:/Thong_Tin/Build-Settlement — shared main checkout; retained.
+C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows — existing earlier-work checkout with local files; retained.
+C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf — exact C15 checkout retained for independent follow-up.
+No cleanup was performed. Storage reclaimed: 0 bytes.
+
+No source commit, optimization, threshold change, timeout change or merge was made by this Builder release.
+Orchestrator next: independent Tester run and Codex Cloud review (TASK-03).
+

@@ -1,0 +1,36 @@
+Orchestrator release r2 — oracle-only tooling repair on TUF
+Date: 2026-12-18
+Release source commit: b7a479a81e96811accdb0bffdb32fac82c2f6f5e
+release-c15-tuf-r2.md SHA256: D3D7F76636BD1D8863AD5945D01B655F6C69EDF074FE47980586824329E4573C
+HEAD: 8975226fd3f960b596375a576acec263fcd46045
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Worktree: C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf
+Oracle: packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+
+Step 1 observed output:
+git config --show-origin --get core.autocrlf
+file:C:/Program Files/Git/etc/gitconfig true
+git ls-files --eol <oracle>
+i/lf w/crlf attr/ packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+
+Step 2:
+Moved HOLD.txt to released/HOLD-tuf-timing-r1.txt.
+tuf-timing-r1.txt SHA256 before/after: C38E94AF71CEA8B4DDE7600FC25B6FEF45C288FB1AE35B57CB399576C05EC853
+c15-timing-tuf-r1.json SHA256 before/after: EB0E4DE020395C6DAED80E5C84A8FB094361883CAF74FCE8916DCC0725B67F84
+Both r1 files remained unchanged.
+
+Step 3 executed only for the oracle:
+Remove-Item -LiteralPath <worktree>/<oracle>
+git -C <worktree> -c core.autocrlf=false checkout -- <oracle>
+Checkout exit code: 0
+No git config was changed; no other worktree file was touched by the repair.
+
+Step 4 observed output:
+i/lf w/lf attr/ packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+Oracle SHA256: 010BB061277F8E605B58BE59C5A67B2F909A307BBE10A7A092E4956382070834
+git status --porcelain: empty
+HEAD: 8975226fd3f960b596375a576acec263fcd46045
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Verification command exit code: 0
+
+The r1 HOLD is preserved, not deleted. Any further failure requires HOLD with no second repair.

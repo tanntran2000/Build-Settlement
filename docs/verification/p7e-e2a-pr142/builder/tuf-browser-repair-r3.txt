@@ -1,0 +1,30 @@
+Orchestrator release r3 — pinned Playwright browser installation on TUF
+Date: 2026-12-18
+Release source commit: d99e6cff7189e8adf329b6f28f428fbb1ee0f420
+release-c15-tuf-r3.md SHA256: 4E6206061E29802C3D90D4FBEA56AFB204286C336D34A924D9B4E51A1705CEEB
+Owner decision, verbatim: "Cho cài và chạy tiếp"
+
+HEAD: 8975226fd3f960b596375a576acec263fcd46045
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Worktree: C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf
+
+Preservation:
+Moved HOLD.txt to released/HOLD-tuf-smoke.txt.
+Original tuf-smoke.txt SHA256 before/after: 1031D12DC4C0744AE992AD0BC7CF4071B6F1AACEE0FF29CDFF12E8B31DAF8B80
+The failed smoke log remained unchanged.
+
+Installation through the shared runner:
+run:tuf-pw-install -- npx playwright install chromium
+Exit code: 0
+UTC end: 2026-12-18T14:56:54.033Z
+Chrome for Testing 159.0.8154.6 (Chromium revision 1255)
+Chrome Headless Shell 159.0.8154.6 (revision 1255)
+FFmpeg revision 1013
+Downloaded into C:/Users/ADMIN/AppData/Local/ms-playwright/.
+git status --porcelain after installation: empty
+No source, lockfile, dependency or git config change was made.
+
+Per release r3, retain screenshots written by crafting.spec.ts and items.spec.ts under:
+C:/Users/Admin/.t3/local-drafts/p6a-prC
+C:/Users/Admin/.t3/local-drafts/p6b-prC
+Any failure requires HOLD with the exact output and stop.
