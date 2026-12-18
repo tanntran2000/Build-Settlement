@@ -49,3 +49,4 @@
 - [Post-P7-E queue order](post-p7e-queue-order.md) — Tân 2026-12-17 fixed order: P7-E → DESC→H→F→G→P6-C → marriage+mood → P7-ART → Journal (no VOICE) → Activity → difficulty → Pregnancy
 - [Codex Cloud handoff box](codex-cloud-handoff-box.md) — Tân 2026-12-18: Claude auto-starts Cloud via codex exec --cloud; tasks/reports/reviews on branch docs/codex-handoff; METRICS each task; Cloud = official G4 reviewer, Astra on T3 retired 2026-12-18
 - [Classify work items](classify-work-items.md) — Tân 2026-12-18: group every update by Builder/Codex Cloud/Claude/Chờ anh; Cloud feasibility verdict after ~3 PRs
+- [Cloud orchestrator setup](cloud-orchestrator-setup.md) — Tân 2026-12-18 "Giữ Claude cloud": cloud Claude orchestrates/tests, Builder T3 on TUF, relay via Tân or Admin-PC Claude; TUF CRLF trap
