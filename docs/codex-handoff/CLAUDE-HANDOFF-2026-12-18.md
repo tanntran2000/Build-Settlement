@@ -1,6 +1,6 @@
 # Claude session handoff — Haven (Build-Settlement), 2026-12-18
 
-Written by the outgoing Claude session (Opus 5.5, Orchestrator + Tester) for a new Claude session started by the owner Tân on Claude Code cloud. Read this whole file, then `AGENTS.md`, before acting.
+Written by the outgoing Claude session (Opus 5.5, Orchestrator + Tester) for a new Claude session started by the owner Tân on Claude Code cloud. Read this whole file, then `AGENTS.md`, then `docs/codex-handoff/carry-over/README.md` and `carry-over/claude-memory/MEMORY.md` (the full memory: every past owner decision, verbatim), before acting. Owner instruction (verbatim, 2026-12-18): "toàn bộ quy trình và những điều tôi đã bàn với bạn từ trước tới giờ nhớ mang qua sạch sẽ".
 
 ## 1. Who does what
 
@@ -17,7 +17,7 @@ Owner decisions on these roles (verbatim, 2026-12-18): "Nhánh hộp thư trong 
 ## 2. What a cloud session can and cannot reach
 
 - **Can:** the GitHub repo (all branches), `gh` if authenticated, running lint/typecheck/unit/build in the cloud.
-- **Cannot (local to the owner's PC):** T3 CLI and the Builder thread; Builder evidence under `C:/Users/Admin/.t3/local-drafts/p7e-e2/` (2,411 files: GREEN-REPORT.md, runner logs, timing JSON); the Builder worktree `C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01`; `codex exec --cloud` (needs the owner's Codex login); Claude's local memory files.
+- **Cannot (local to the owner's PC):** T3 CLI and the Builder thread; Builder evidence under `C:/Users/Admin/.t3/local-drafts/p7e-e2/` (2,411 files: GREEN-REPORT.md, runner logs, timing JSON); the Builder worktree `C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01`; `codex exec --cloud` (needs the owner's Codex login). Claude's memory (52 notes) and the E2a briefs/key reports ARE copied to `docs/codex-handoff/carry-over/` on this branch; keep new decisions there too (append to the matching note, update its MEMORY.md line).
 - So from the cloud you can review, plan, write corrections/tasks on git branches, and talk to Tân. Dispatching the Builder or starting Codex Cloud runs needs the owner's PC (or TUF once T3 is linked there).
 
 ## 3. Current work: P7-E E2a, PR #142
