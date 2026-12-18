@@ -1,0 +1,19 @@
+# Current Builder state — C15 candidate timing HOLD
+
+Model gpt-6.1-sol, xhigh. Head 8975226fd3f960b596375a576acec263fcd46045; tree f837c758c9c4b284ebe63e7e1d438ab4d3a4336f. Base e762c9d0ca3025347f17b38caba02ae9addec0d8. Branch feat/p7e-e2a-ntr-week. Worktree C:/Users/Admin/.t3/worktrees/Build-Settlement/qa-g6-closeout-01. Use this worktree for all repo commands; default D: checkout is not assigned.
+
+Binding C15 plan d9960503d697a8cd6059e6f0e590a5681f0afd61; local binding-plan-c15.md. Owner: "Sửa cả 2, Astra lần 3 (Recommended)". Step 0 accepted, no uncovered route. Lookup HOLD was explicitly released; correct read-only helper packages/core/src/__tests__/helpers/npcs.ts was read and remains unchanged, outside allowlist.
+
+RED at C193: red:e2a-c15-contracts-r1, 183 total, two intended failures / 181 passing controls, no setup failure, unexpected pass, skip or timeout. GREEN: run:e2a-c15-green-r1, 369/369 in seven files, 153.954 s, test exit 0, HEAD C193 with uncommitted C15 candidate. Those 21 byte pins match subsequent commit 8975226, subject fix(core): cover remaining NTR gate and save paths; seven changed files +127/−26. Commit-before-timing explicitly authorized because the unchanged harness requires a clean committed candidate.
+
+quiet:e2a-c15-timing-quiet-r1 passed round 3 at 2026-12-18T13:05:55.053Z: samples 1,2,3,5,15, mean 5.2%, max 15%, ports 4173/4174 free. No quiet threshold or config change.
+
+run:e2a-c15-candidate-timing-r1 FAILED at exact committed 8975226, 2026-12-18T13:08:09.332Z–13:08:47.300Z. S1 100 on-route NPCs, bonds0, week101: cold59.5393, median32.6345, p9580.2944, max140.9793 ms. S12 100 on-route NPCs, bonds249, week113: cold64.8091, median60.10515, p95131.9410, max264.3411 ms. Required median <50 at each checkpoint, so S12 fails. Assertion npc-interaction-simple.test.ts:396:202 report.met false vs true. One selected failure, 18 filtered cases, no setup failure or timeout. Own duration34881.3953 ms, existing600000 limit unchanged. Test1/runner1. No retry or optimization; cause unproven despite pre-run quiet qualification.
+
+Raw c15-candidate-timing-r1.json contains all samples, source commit/tree, before/after oracle hashes and diagnostics; c15-candidate-timing-test-r1.json has exact assertion/stack. runner/e2a-c15-candidate-timing-r1.txt full output UTC/exits. Active runner/HOLD.txt retained; C15-TIMING-FAILURE.txt copy. C15-TIMING-COMPARISON.json compares accepted e762 main medians39.0471/42.90865 with C15, deltas−6.4126/+17.1965 ms. Main not rerun.
+
+After failure, all21 filesystem byte pins and all21 raw committed blob hashes verified against C15-GREEN-SOURCE-SNAPSHOT.json / C15-COMMITTED-SOURCE.json. Both RED files still match C15-RED-SOURCE-SNAPSHOT.json. Frozen oracle SHA010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834 unchanged; read-only helper unchanged. Status empty; working/cached diff and quiet exits0. Remote read exit0 still c193d314f9c03c854d1d1f10d9296b952f863578. No new push.
+
+MANDATORY HOLD. No active process. No gates1–7, smoke, size or push at C15 head. No PR edit/merge/force. Do not run anything further until explicit release. A queued message never releases HOLD. No source/test/timeout/threshold edits. Shared runner only for all runs, commits and push; no new wrapper, stash/reset/clean/checkout/refresh or source parking. Preserve BOM/EOL; no sed/native text pipes/inline python-c. Any future Playwright rerun requires copying test-results first; smoke failure artifacts copied before HOLD; never edit any file while smoke runs.
+
+Authoritative delivery/GREEN-REPORT.md and delivery/C15-TIMING-HOLD.md; README.md, STATUS.json, FINAL-AUDIT-C15-TIMING-HOLD.json and SHA256SUMS refreshed. Prior full continuation history preserved in BUILDER-STATE-PRE-C15-TIMING-HOLD.md. Historical C193 green report retained as GREEN-REPORT-C14-PUSHED.md; do not claim it as C15 exact-head evidence. Worktree retained; reclaimed0B.
