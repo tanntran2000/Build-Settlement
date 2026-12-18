@@ -16,3 +16,4 @@ Owner Tân, 2026-12-03, verbatim: "Duyệt A + B" (after asking why R-026 kept l
 
 **Why:** R-026 HOLD 1, 2, 5 came from new Builder wrappers each release; HOLD 3, 4 from Claude writing test specs and an allowlist without running/grepping. Earlier WPs showed the same (4 of 6 HOLDs from wrappers).
 **How to apply:** every new WP from R-026's successor on; add a "Step 0 dry-run by Claude" line and the runner path to each brief. Related: [[r026-perf-status]], [[plan-deviations-need-owner]], [[evidence-in-git-mandatory]].
+- 2026-12-18, Tân, verbatim: "Đưa runner lên git" (so the TUF Builder can run E2a C15). Runner + E2a config now in `docs/codex-handoff/carry-over/shared-runner/` (0c56572); on another machine only `worktree` and `delivery` change in the config; a head committed elsewhere needs `tested-head.json` written by hand and checked with `git rev-parse`. TUF release brief: `carry-over/briefs/release-c15-tuf.md`.
