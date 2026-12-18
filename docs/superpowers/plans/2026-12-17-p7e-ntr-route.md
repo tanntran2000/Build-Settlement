@@ -334,3 +334,10 @@ Owner (Tân), 2026-12-18, verbatim: "Thêm 'tiếp xúc lâu' vào E2b (Recommen
 - **E2a unchanged:** it ships the flat familiar-face chance (30 %) and the venue class weights.
 - **E2b adds:** familiar-face chance = 10 % + Strangers Live / 4, +15 % when the event is at her own post, capped at 60 %; a regular met at her post is drawn from the post's class weights, one met at a venue keeps the venue weights. All values are TRIAL in `npc-ntr.json` with validator rules (base, divisor, post bonus, cap in [0, 100]; post class weights cover every post building). No new save key and no new draw: it reuses the familiar-face draw and the regular-class draw at the same stream positions.
 - **E2b allowlist gains** `packages/content/data/npc-ntr.json` (or its actual path), `packages/core/src/data/validate.ts` and the NTR data test file. The E2b Step 0 lists the exact paths and every pin of the 30 % value.
+
+### Correction 13 (2026-12-18): E2a missed report pin (14th path)
+
+E2a gate 6 at `7f3f844` (Builder `mcp:1e9ae442`, `p7e-e2/delivery/MISSED-PIN.json`): 4,500 passed, 1 failed. `packages/simulation/src/__tests__/npc-intents.test.ts:119` ("ranks Seek Player requests by score then id with an exact unasked remainder") pins the full week report; its fixture meets the NTR route gate, so the report now carries the specified `ntr` warning rows. The Step 0 inventory missed this file. Owner (Tân), 2026-12-18, verbatim: "Thêm file 14, sửa 2 kỳ vọng (Recommended)".
+- `npc-intents.test.ts` joins the E2a allowlist (14 paths), for this change only.
+- Exactly two expectations on line 119 change: the full report expectation gains the two observed `ntr` warning rows (values from `MISSED-PIN.json`), and the exact `Object.keys` order gains `ntr` last. No fixture, other assertion or product change.
+- Gates 1–7, full `CI=1` smoke and the size check run again at the new head.
