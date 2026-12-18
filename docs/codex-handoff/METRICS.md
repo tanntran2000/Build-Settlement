@@ -8,6 +8,7 @@ Maintained by Claude. One row per task. Reviewed with Tân every 5 tasks to prop
 | TASK-02 | protocol check | Claude, `codex exec --cloud` | < 2 min | yes | 2 confirmed / 0 / 0 | Claude: short env id + open stdin failed once | README v1.1 adopts both findings |
 | TASK-03 | review (PR #143 AGENTS G5 @ ce8ac0fa) | Codex Cloud scheduled fallback (no paste) | ~120 min from task commit | yes | 2 confirmed (P2, P3) / 0 / 0; review `reviews/TASK-03.md` | Run started by a Cloud-side schedule, not by Claude or Tân | FAIL → fix at `d08d7735`; protocol v1.3 (merge kind, gated); re-review TASK-04 |
 | TASK-04 | review (PR #143 r2 @ d08d7735 + README v1.3) | pending | pending | pending | pending | — | — |
+| TASK-05 | review (PR #142 E2a r3 @ 8975226) | pending | pending | pending | pending | — | — |
 
 ## Protocol changes
 
