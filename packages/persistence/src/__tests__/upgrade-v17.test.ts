@@ -275,6 +275,6 @@ it.each(['choice', 'confrontation'] as const)('C9F3 rejects letGo with a pending
   else ntr.confrontations.push({ id: 'c9-card', laneId: 'strangers', kind: 'encounter', week });
   const invalid = encode(state, 18);
   const loaded = persistence.deserializeCharacterLifeSave(invalid);
-  expect(encode(state, 18)).toBe(invalid);
+  ntr.letGo = false; expect(persistence.deserializeCharacterLifeSave(encode(state, 18))).toStrictEqual({ success: true, state });
   expect(loaded).toStrictEqual(INVALID);
 });
