@@ -1,4 +1,4 @@
-# Codex Cloud handoff box — protocol v1
+# Codex Cloud handoff box — protocol v1.1
 
 Owner decisions (Tân, 2026-12-18, verbatim):
 - "Nhánh hộp thư trong repo (Recommended)"
@@ -18,7 +18,7 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 
 1. **Claude** commits `tasks/TASK-NN.md` (header: id, kind, commit to inspect, time budget, outputs) and starts Codex Cloud itself from the owner's laptop (`codex exec --cloud`). The owner is not needed.
 2. **Codex Cloud** fetches this branch, reads this README, then the newest task with no report. One task per run.
-3. **Codex Cloud** commits `reports/TASK-NN.md` and pushes to `docs/codex-handoff`. On a push conflict: `git pull --rebase origin docs/codex-handoff`, then push again; never force-push.
+3. **Codex Cloud** publishes from a clean checkout of the latest `docs/codex-handoff` tip (never from the inspected code SHA): commit only `reports/TASK-NN.md`, push `HEAD:refs/heads/docs/codex-handoff`. On a push conflict: fetch again; if the report already exists, stop; otherwise replay only the report commit on the new tip and push. Never force-push, never bring code commits into the mailbox.
 4. **Claude** polls the branch, reads the report, checks every finding against code or tests, and commits `reviews/TASK-NN.md`: each finding marked CONFIRMED, REFUTED (with proof) or UNCHECKED, plus protocol problems seen.
 5. **Claude** updates `METRICS.md`. If the review raises a question for Codex, it becomes the next task (`kind: follow-up`, citing the report).
 6. Claude never treats a report as owner approval. Scope, test or product decisions still go to Tân.
@@ -29,10 +29,15 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 - A report that breaks the format or the rules: Claude records it in METRICS and fixes the README or the task template, not the report.
 - Codex Cloud unsure of a task: report `VERDICT: HOLD` with one question. Claude answers in a follow-up task.
 
+## Protocol versions
+
+- v1 (2026-12-18): Claude starts runs itself; reviews/ and METRICS; no T3 for Cloud.
+- v1.1 (2026-12-18): from TASK-02 report — publication separated from inspection (P2), N/A header for no-commit tasks (P3).
+
 ## Rules for Codex Cloud
 
 - Read `AGENTS.md` §1 (Hard Laws) and §4 (Anti-Loop) before every task.
-- Inspect the exact commit the task names, checked out detached in your own workspace; do not change the environment's pinned commit.
+- Inspect the exact commit the task names, checked out detached in your own workspace; do not change the environment's pinned commit. Keep inspection and publication separate (step 3). Use at most one auxiliary checkout (AGENTS.md §5).
 - You may read code and run tests, lint, typecheck and build in the cloud.
 - The only write you may make: add your report file, commit, push to `docs/codex-handoff`. Never push elsewhere, never force-push, never open, comment on, approve or merge a PR, never edit `.github/`, never add dependencies, never post to T3.
 - Cloud browser smoke is not evidence (reconnects interrupt it). Do not run the full smoke unless the task asks; say plainly if a check could not run.
@@ -40,7 +45,7 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 
 ## Report format
 
-- Header: task id, commit inspected (full SHA), tree, date (UTC), model, how the run was started.
+- Header: task id, commit inspected (full SHA) and tree, mailbox head read, date (UTC), model, how the run was started. When the task names no code commit, write `code inspection: N/A` and skip the code checkout.
 - Results: tables first, then findings as P1/P2/P3 with `file:line`, reproduction, suggested fix.
 - `## Limits`: what was not checked and why.
 - Last line exactly: `VERDICT: PASS`, `VERDICT: FAIL` or `VERDICT: HOLD`.
