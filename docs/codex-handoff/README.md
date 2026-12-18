@@ -1,4 +1,4 @@
-# Codex Cloud handoff box — protocol v1.2
+# Codex Cloud handoff box — protocol v1.3
 
 Owner decisions (Tân, 2026-12-18, verbatim):
 - "Nhánh hộp thư trong repo (Recommended)"
@@ -13,7 +13,7 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 | Who | Writes | Never |
 |---|---|---|
 | Claude | `tasks/TASK-NN.md`, `reviews/TASK-NN.md`, `METRICS.md`, this README | edits a report |
-| Codex Cloud | `reports/TASK-NN.md` only | edits tasks, reviews, metrics, README; any other branch |
+| Codex Cloud | `reports/TASK-NN.md` only; on an active `merge` task, also the GitHub merge of the one PR it names | edits tasks, reviews, metrics, README; any other branch |
 
 ## Lifecycle of a task
 
@@ -28,6 +28,21 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 
 A review task is the official independent G4 review of a PR. It names the PR, the exact head SHA and tree, the base, the binding plan/spec commits and corrections, the owner decisions (verbatim) and the checks to make. The review is read-only on code: inspect, run unit tests/typecheck in the cloud if useful, never edit. Findings P1/P2/P3 with `file:line`, reproduction and fix; last line `VERDICT: PASS` or `VERDICT: FAIL`. A FAIL goes to Tân through Claude; a fix round ends in a new review task on the new head. §6 evidence cites the report path and its commit SHA in place of a T3 thread id.
 
+## Merge tasks (kind: merge)
+
+Active only while `AGENTS.md` on `main` contains the G5 sub-bullet "Codex Cloud merge (ngoại lệ được ủy quyền)" (PR #143). Until then, answer any merge task with `VERDICT: HOLD`. A `review` task never authorizes a merge.
+
+The task names: the PR, its head SHA and tree, the base, the review report path and commit (`VERDICT: PASS` at that head), the Orchestrator's Tester pass and the §6 evidence path and commit at that head, and the owner's approval verbatim. Codex Cloud checks every G5 condition itself at merge time:
+
+1. The review report for that exact head says `VERDICT: PASS`, and no later report on the PR says otherwise.
+2. The §6 evidence is committed and names that head as tested.
+3. Every check run on the head is completed with `success` (required: `quality-gate`), and the PR is not behind `main` (`GET repos/{owner}/{repo}/compare/{head}...main` shows `ahead_by == 0`, i.e. main has nothing the PR lacks).
+4. The PR head on GitHub equals the task's SHA, the PR is open and mergeable, and Codex Cloud did not author it.
+
+Then merge with `PUT repos/{owner}/{repo}/pulls/{n}/merge`, `merge_method=merge`, `sha=<task head SHA>` (GitHub refuses a moved head). No squash, rebase, force-push, approval, comment, code or `.github/` edit. If any check fails or the call is refused: do not retry with other settings; report `VERDICT: HOLD` with the failing check.
+
+After merging, watch the `main` CI run for the merge commit to the end. The report gives the merge SHA, the PR head SHA, both tree hashes, the `main` CI run id and its conclusion. Last line: `VERDICT: PASS` (merged, `main` CI green), `VERDICT: FAIL` (merged, `main` CI not green), `VERDICT: HOLD` (not merged). Claude then does G6.
+
 ## Failure handling
 
 - No report within the task's time budget + 30 min: Claude records TIMEOUT, starts the task once more, then tells Tân if it fails again.
@@ -39,13 +54,14 @@ A review task is the official independent G4 review of a PR. It names the PR, th
 - v1 (2026-12-18): Claude starts runs itself; reviews/ and METRICS; no T3 for Cloud.
 - v1.1 (2026-12-18): from TASK-02 report — publication separated from inspection (P2), N/A header for no-commit tasks (P3).
 - v1.2 (2026-12-18): Codex Cloud is the official G4 reviewer (Astra on T3 retired); review task kind added.
+- v1.3 (2026-12-18): from TASK-03 report — merge task kind (owner: "Sau đó khi đã đạt thì kêu Codex clound merg và theo dõi CI và báo với bạn khi hoàn thành bằng việc bàn giao"), active only once the AGENTS.md G5 Codex Cloud exception is on `main`.
 
 ## Rules for Codex Cloud
 
 - Read `AGENTS.md` §1 (Hard Laws) and §4 (Anti-Loop) before every task.
 - Inspect the exact commit the task names, checked out detached in your own workspace; do not change the environment's pinned commit. Keep inspection and publication separate (step 3). Use at most one auxiliary checkout (AGENTS.md §5).
 - You may read code and run tests, lint, typecheck and build in the cloud.
-- The only write you may make: add your report file, commit, push to `docs/codex-handoff`. Never push elsewhere, never force-push, never open, comment on, approve or merge a PR, never edit `.github/`, never add dependencies, never post to T3.
+- The only write you may make: add your report file, commit, push to `docs/codex-handoff`. Never push elsewhere, never force-push, never open, comment on or approve a PR, never merge one except the PR named in an active `merge` task (see Merge tasks), never edit `.github/`, never add dependencies, never post to T3.
 - Cloud browser smoke is not evidence (reconnects interrupt it). Do not run the full smoke unless the task asks; say plainly if a check could not run.
 - No secrets, tokens or personal data. UTF-8; check Vietnamese text survives.
 
