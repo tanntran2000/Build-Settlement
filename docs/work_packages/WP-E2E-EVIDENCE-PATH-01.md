@@ -1,6 +1,7 @@
-# WP-E2E-EVIDENCE-PATH-01 — Browser smoke evidence leaves the checkout clean (v0.1 — DRAFT, awaiting owner approval)
+# WP-E2E-EVIDENCE-PATH-01 — Browser smoke evidence leaves the checkout clean (v1.0 — Approved)
 
-> **Status**: G1 draft. No code changes until owner Tân approves this exact version (quote the approval and this file's SHA-256 in v1.0).
+> **Approval provenance**: Owner approved draft v0.1 on 2026-12-18 in the Builder's cloud session, verbatim: "Approve WP v0.1". Approved draft: commit `210652f30fdffcc5ce27ee5f0ff8ad5602fd7e3e`, file SHA-256 `1a36c13505356f28a4092dba3f1eea36727235335f6ab6bf051fc82013ab8e4c`. v1.0 changes only this header block; the plan below is the approved v0.1 text.
+> **Not yet authorized**: opening the PR (G4). The Builder asks the owner before opening it.
 > **Base**: `main` at `e762c9d0ca3025347f17b38caba02ae9addec0d8` (Merge PR #141).
 > **Branch**: `claude/loving-gauss-7fdbbr` (the cloud session's assigned branch; WP, code and evidence all live here).
 > **Builder**: Claude (cloud session). **Tester / Reviewer**: independent, assigned by the owner or orchestrator. **Merge**: dot or Tân only (G5).
