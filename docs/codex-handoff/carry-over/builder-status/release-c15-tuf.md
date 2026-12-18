@@ -70,3 +70,13 @@ Read-only checks by T3 Claude on TUF (Claude Code desktop session); nothing was 
 ## 2026-12-18T14:5xZ — Release r3 (Playwright Chromium 1255), owner-approved
 
 Owner decision (Tân), verbatim: "Cho cài và chạy tiếp". Release: `carry-over/briefs/release-c15-tuf-r3.md`, sent to the Builder thread by T3 Claude on TUF.
+
+## 2026-12-18T15:13:37Z — Builder turn (relayed by T3 Claude on TUF)
+
+T3 thread "Resolve E2a C15 Timing HOLD" (`14376e81-6f27-458e-85c1-09244c745991`), run 5 (release r3), status completed. During quiet r3 the Builder asked in T3: "RDR2 đang dùng khoảng 35% CPU, nên máy chưa đạt quiet theo brief (trung bình ≤10%). Bạn muốn tiếp tục chờ trong lúc bạn lưu/thoát game, hay dừng lượt kiểm tra?" (options "Tiếp tục chờ; tôi sẽ thoát RDR2" / "Dừng lượt kiểm tra"). T3 Claude did not answer it; it was answered in T3 directly with the stop option (Builder at 15:12:35Z: "Tôi sẽ dừng lượt kiểm tra theo yêu cầu…"). Final message, verbatim:
+
+**Đã dừng tại bước 10/13.** Tiến trình quiet đã tắt; không còn runner kiểm tra đang chạy.
+
+Chromium 1255 đã cài thành công. Smoke mới, size và push chưa chạy; toàn bộ log được giữ lại.
+
+**Tiếp theo (<1 phút):** mở [biên bản dừng](C:/Users/ADMIN/.t3/local-drafts/p7e-e2-tuf/delivery/runner/STOPPED-tuf-quiet-r3.txt) để xem trạng thái đã lưu.
