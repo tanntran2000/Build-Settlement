@@ -1,6 +1,6 @@
 # P7-E — NPC ↔ city men: the NTR route (design spec v0.2)
 
-**Status:** v0.9 **G1 approved** by the owner (Tân), 2026-12-17: v0.9 moves the NTR bars to a Relationship tab (§13, decision 23); v0.8 adds "How it happened" per body part (§13.1, decision 22); v0.7 was approved verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
+**Status:** v0.10 **draft for G1** (2026-12-18): v0.10 adds long contact to how regulars appear (§5.1.1, decision 24); it changes E2b only. v0.9 **G1 approved** by the owner (Tân), 2026-12-17: v0.9 moves the NTR bars to a Relationship tab (§13, decision 23); v0.8 adds "How it happened" per body part (§13.1, decision 22); v0.7 was approved verbatim: "Duyệt v0.7 (Recommended)" (v0.7 adds the five peek views, §7.3, decision 21; v0.6 was approved with "Duyệt v0.6 (Recommended)"). v0.5 (`a005eb2`) was **G1 approved** by the owner (Tân), 2026-12-17, verbatim: "Duyệt P7-E"; v0.6 only replaces Watch with Peek (§7.2, decisions 19–20) and records the plan's approved style rule (§9.1, plan `ffe0771` Decision 12). Claude's calls in §17 stand as written. It was rewritten after the owner's brainstorm of 2026-12-17 (v0.1 `6682272` is superseded). The implementation plan comes next; this document alone does not authorise code, a push or a PR.
 
 - **Base:** `main` `d363679` (MAINT-01 #140). Ruleset today `tile-society-17`.
 - **Direction:** `2026-11-17-p7-npc-direction.md` v0.5 §5.5, §6.3, §7, §12 — §7.2–§7.6 are replaced by this spec. P7-C spec `2026-12-07-p7c-npc-player-design.md`; P7-D spec `2026-12-12-p7d-intents-bonds-design.md`.
@@ -50,6 +50,7 @@ P7-E brainstorm (Tân, 2026-12-17):
 21. Peek views: "2 mức là mức chỉ thấy bóng đen sau vật thể như bạn đề xuất / Mức thấy được mờ là cơ thể của 2 người nhưng bị mờ do: ánh đèn, hơi nước, rèm che... / còn 3 mức là / Thấy toàn bộ cơ thể 2 người như hình / Thấy chỉ 1 nửa cơ thể NPC (Nữ) và toàn thân với Nam / Thấy toàn bộ cơ thể NPC (nữ) và 1 phần cơ thể (thường dương vật, tay, chân,..) của nam"; values approved with "Duyệt v0.7 (Recommended)" (§7.3).
 22. How it happened: "thêm vào cùng tính năng tính số lần quan hệ đối với từng bộ phận" (§13.1, §14). Marriage: "Thêm cơ chế hôn nhân" — a new idea, queued after P7-E, not in this spec.
 23. Relationship tab: "Tab Relationship riêng (Recommended)" (§13). Journal, moods (Horny/Lonely) and the About me / perspective / loved gifts profile: "Xếp sau P7-E (Recommended)" — queued, not in this spec.
+24. Who seduces her: "Thêm 'tiếp xúc lâu' vào E2b (Recommended)" — long contact makes a regular more likely, and the regular comes from the place she spends time (§5.1.1). Making every man in the city an individual is not in this spec.
 
 ## 3. Goals, non-goals, anti-goals
 
@@ -85,6 +86,12 @@ A Dark NPC with no bond may still visit the Brothel by her own intent: behaviour
 
 ### 5.1 Lanes
 Each NPC on the route has up to four lanes: **Strangers** (anonymous men) and up to **3 named regulars**. A regular is a light record `{ name, class }` drawn by seed from the five classes, weighted by class size and venue (Tavern → Merchants and Luminaries; Brothel and Slum → Makers and Bound; TRIAL). A new regular appears when a stranger-lane harassment event rolls a "familiar face" (TRIAL 30 %) and she has fewer than 3. Each lane has `live` and `core`, 0–100.
+
+#### 5.1.1 Long contact (decision 24, E2b)
+The Strangers lane stands for every man in the city. The longer she is in contact with them, the more likely one of them becomes a named regular.
+- **Familiar-face chance** after a stranger-lane harassment = 10 % + Strangers Live / 4, plus 15 % when the event happens at her own post, capped at 60 % (all TRIAL, in `npc-ntr.json`). Strangers Live already carries the contact: every harassment raises it, quiet weeks let it settle.
+- **Where he comes from:** a regular met at her post is drawn from the classes that work there (the post's own class weights in data); one met at a venue keeps the venue weights of §5.1.
+- Still at most 3 regulars and 4 lanes. No new save key: contact is read from existing state (Strangers Live, her post, the event venue). E2a ships the flat 30 % first; E2b replaces it with this rule and moves no other draw.
 
 ### 5.2 Live and Core
 - **Live** drives behaviour now. **Core** is a lasting floor: Live never falls below it.
