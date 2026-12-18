@@ -14,3 +14,8 @@ Owner decision (Tân), verbatim: "Cho tạo worktree tạm" — exception to the
 
 Release text given to Tân to paste in the TUF thread:
 "Orchestrator release, approved by Tân: at step 3, create the C15 worktree as a second, temporary auxiliary worktree exactly as the brief says. Do not touch, clean or reuse the existing auxiliary worktree or any of its untracked or ignored files. After step 12, report the C15 worktree but do not remove it; removal needs a separate release. Continue from step 3."
+
+## 2026-12-18T14:05Z — HOLD released; steps 3–6 done, quiet round 1 busy (from Tân's screenshot)
+
+Tân's message to the Builder, verbatim: "Duyệt tạo worktree thứ hai, tiếp tục theo brief." Builder: steps 3–5 done (worktree clean, HEAD 8975226…, tree f837c758…, config changed only in the two paths); step 6 `npm ci` exit 0; step 7 quiet round 1 not quiet (CPU mean 33.6 %, max 40 %, ports 4173/4174 free), next round after 300 s (about 21:05:50 local). Timing not run yet.
+`t3 status` on TUF (run by Tân via the Builder thread): service not installed; T3 Connect on, linked to his account; local network off.
