@@ -1,5 +1,5 @@
 import {
-  addBody, chooseNtrRegular, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+  addBody, chooseNtrRegular, isNtrEventPart, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type WorldNpc,
 } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
@@ -96,7 +96,7 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
   for (const npc of ordered) {
     const ntr = npc.ntr, eligible = onRoute(session, npc);
     let eventLane: LaneId | undefined;
-    if (!eligible) { ntr.planned = null; ntr.choice = null; }
+    if (!eligible || ntr.planned !== null && !isNtrEventPart(ntr.planned.kind, ntr.planned.part)) { ntr.planned = null; ntr.choice = null; }
     else if (ntr.planned?.week === eventWeek) {
       const event = ntr.planned;
       if (stopped(npc, event, input.seed)) eventLane = event.laneId;
@@ -104,11 +104,18 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
       ntr.planned = null; ntr.choice = null;
     }
     for (const lane of ntr.lanes) if (lane.id !== eventLane) lane.live = Math.max(lane.core, lane.live - NPC_NTR.settlePerWeek);
-    if (!eligible || ntr.planned !== null) continue;
+  }
+  // Every outcome (including city Corruption) is final before any next-week roll.
+  for (const npc of ordered) {
+    const ntr = npc.ntr;
+    if (!onRoute(session, npc) || ntr.planned !== null) continue;
     const draw = npcLifeRandom(input.seed, `ntr-plan:${input.week}:${npc.character.id}`);
     ntr.planned = planNtrEvent(session, npc, input.week, [draw(), draw(), draw(), draw(), draw()]);
-    if (ntr.planned) lines.push({ npcId: npc.character.id, line: 'warning', text: NPC_NTR.text.warning[ntr.planned.kind]
-      .replaceAll('{name}', npc.character.name).replaceAll('{venue}', venueName(session, npc, ntr.planned.venue)) });
+    if (ntr.planned) {
+      ntr.planned.absent = ntrPostAbsent(session, npc, input.week, input.seed);
+      lines.push({ npcId: npc.character.id, line: 'warning', text: NPC_NTR.text.warning[ntr.planned.kind]
+        .replaceAll('{name}', npc.character.name).replaceAll('{venue}', venueName(session, npc, ntr.planned.venue)) });
+    }
   }
   return lines.length ? lines : undefined;
 }

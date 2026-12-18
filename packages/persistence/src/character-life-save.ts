@@ -1,4 +1,4 @@
-import { hasWeeklyKeys,isCharacterLifeSessionState,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';
+import { hasWeeklyKeys,isCharacterLifeSessionState,isNtrEventPart,NPC_NTR,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';
 import { TILE_SAVE_MAX_BYTES } from './tile-trial-save.js';
 import { captureSaveData,type WorldSaveFailure } from './world-session-save.js';
 import { savedSessionWeek, upgradeV14Session, V14_RULESET } from './upgrade-v14.js';
@@ -48,7 +48,23 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
     const provenance = state && typeof state === 'object' ? outsideProvenance(Object.getOwnPropertyDescriptor(state, 'outside')?.value) : 'malformed';
     if (provenance === 'malformed') return fail('INVALID_SAVE_STATE', 'Checkpoint has malformed outside world provenance.');
     if (provenance === 'unsupported') return fail('INCOMPATIBLE_SAVE', 'Unsupported outside world generator or scenario. No migration was performed.');
+    // JSON.parse owns this copy. Probe only the incompatible known part; strict
+    // validation must still reject every other malformed field before recovery.
+    const recovered: Record<string, unknown>[] = [];
+    const npcs: unknown = state && typeof state === 'object' ? Object.getOwnPropertyDescriptor(state, 'npcs')?.value : undefined;
+    if (Array.isArray(npcs)) for (const npc of npcs) {
+      const ntr: unknown = npc && typeof npc === 'object' ? Object.getOwnPropertyDescriptor(npc, 'ntr')?.value : undefined;
+      if (!ntr || typeof ntr !== 'object' || Array.isArray(ntr)) continue;
+      const planned: unknown = Object.getOwnPropertyDescriptor(ntr, 'planned')?.value;
+      if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
+          typeof planned.part !== 'string' || !Object.hasOwn(NPC_NTR.body.parts, planned.part)) continue;
+      const parts = planned.kind === 'harassment' ? NPC_NTR.body.harassmentParts : planned.kind === 'encounter' ? NPC_NTR.body.intimacyAct : null;
+      if (parts && !isNtrEventPart(planned.kind, planned.part)) {
+        planned.part = Object.keys(parts)[0]; recovered.push(ntr as Record<string, unknown>);
+      }
+    }
     if (!isCharacterLifeSessionState(state)) return fail('INVALID_SAVE_STATE', INVALID_STATE);
+    for (const ntr of recovered) { ntr.planned = null; ntr.choice = null; }
     return { success: true, state };
   } catch { return fail('INVALID_SAVE', 'Could not read a valid checkpoint JSON. Your game was preserved.'); }
 }

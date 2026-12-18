@@ -1,6 +1,6 @@
 import type { CharacterLifeSessionState } from '../character/types.js';
 import type { WorldNpc } from '../world/npc.js';
-import type { SexPart } from '../world/npc-life.js';
+import { npcLifeRandom, type SexPart } from '../world/npc-life.js';
 import { NPC_NTR } from './catalog.js';
 import type { LaneId, NpcNtr, NtrPlanned, NtrRegular, NtrTier, NtrVenue } from './types.js';
 
@@ -17,6 +17,13 @@ export function onRoute(session: CharacterLifeSessionState, npc: WorldNpc): bool
   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
   return home?.building?.typeId === 'retainers-hall' && bond >= NPC_NTR.gate.bondMin;
+}
+export function ntrPostAbsent(session: CharacterLifeSessionState, npc: WorldNpc, workWeek: number, seed: number): boolean {
+  if (!onRoute(session, npc)) return false;
+  if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;
+  const percent = npc.ntr.letGo ? NPC_NTR.letGo.skipPercent
+    : npcLevel(npc.ntr).tier === 'corrupted' ? NPC_NTR.tierBehaviour.corrupted.skipPercent : 0;
+  return percent > 0 && npcLifeRandom(seed, `ntr-skip:${workWeek}:${npc.character.id}`)() < percent / 100;
 }
 export function planChancePercent(session: CharacterLifeSessionState, npc: WorldNpc): number {
   const rules = NPC_NTR.plan;

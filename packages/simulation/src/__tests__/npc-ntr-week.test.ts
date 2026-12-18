@@ -46,9 +46,9 @@ function step(source: S, change?: (closing: S) => void) {
   expect(JSON.stringify(source)).toBe(before);
   return { session, lines };
 }
-function rolls(values: Partial<Record<'plan' | 'regular' | 'extra', number[]>>) {
+function rolls(values: Partial<Record<'plan' | 'regular' | 'extra' | 'skip', number[]>>) {
   vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => {
-    const key = (['plan', 'regular', 'extra'] as const).find(prefix => salt.startsWith('ntr-' + prefix + ':'));
+    const key = (['plan', 'regular', 'extra', 'skip'] as const).find(prefix => salt.startsWith('ntr-' + prefix + ':'));
     if (!key) return original.random!(seed, salt);
     const row = values[key] ?? (key === 'extra' ? [0, 0.999999] : [0.999999]); let index = 0;
     return () => row[index++] ?? 0.999999;

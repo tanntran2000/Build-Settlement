@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+  actionPointsLeft, interactionDelta, NPC_BONDS, NPC_INTERACTION, onRoute, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -146,6 +146,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
         npc.interaction.lastRefusedWeek = next.city.world.week;
         npc.character.emotions.sadness = clampStat(Math.trunc(npc.character.emotions.sadness + NPC_BONDS.drives.sadnessOnRefusal));
       }
+      if (!onRoute(next, npc)) { npc.ntr.planned = null; npc.ntr.choice = null; }
       npc.household.notice = null;
       next.city.revision = trialSafe(next.city.revision + 1);
       if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
