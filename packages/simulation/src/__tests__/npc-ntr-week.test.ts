@@ -7,7 +7,7 @@ import { BASELINE_KINDS, captureMainBaseline, compareMainScenario, mainFixture }
 // Only the seeded stream primitive is doubled. State, rules, codecs and the dispatcher stay real.
 const original = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
 vi.mock('../../../core/src/world/npc-life.js', async load => {
-  const real = await load<typeof import('../../../core/src/world/npc-life.js')>();
+  const real = await load<typeof import('@haven/core')>();
   original.random = real.npcLifeRandom;
   return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
 });

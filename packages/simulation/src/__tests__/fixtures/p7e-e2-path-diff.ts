@@ -67,7 +67,6 @@ function openCommands(state: S): Command[] {
 }
 function apply(state: S, raw: Command) {
   const result = executeCharacterLifeCommand(state, raw);
-  assert.equal(result.success, true);
   if (!result.success) throw Error(result.error.message);
   return result;
 }
