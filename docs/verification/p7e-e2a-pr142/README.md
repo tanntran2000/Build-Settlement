@@ -43,7 +43,7 @@
 | Astra r1 | `1018fdf` | mcp:b74c21c1-aa8a-494d-bc0c-2ad6d8c5d3ee | FAIL — 4 P2 + 1 P3 → C14 |
 | Astra r2 | `c193d31` | mcp:f17ad0c4-d7d9-4c34-9e73-76047c5e508c | FAIL — 2 P2 → C15 |
 | Codex Cloud TASK-01 (cross-check) | `c193d31` | `docs/codex-handoff/reports/TASK-01.md`; Claude review `reviews/TASK-01.md` at `d802e37` | both P2 reproduced; 1 P3 (raw direct callers, not player-facing) |
-| Codex Cloud TASK-05 | `8975226` | `docs/codex-handoff/reports/TASK-05.md` (task at `792045e4`) | pending |
+| Codex Cloud TASK-05 | `8975226` | `docs/codex-handoff/reports/TASK-05.md` at `bfb864a5` (task at `792045e4`); Claude review `reviews/TASK-05.md` at `629884ba` | **VERDICT: PASS**; 0 new findings; TASK-01 P3 carried forward, nonblocking |
 
 ## Owner decisions (Tân, verbatim)
 
