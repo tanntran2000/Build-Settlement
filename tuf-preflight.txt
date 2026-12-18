@@ -1,0 +1,48 @@
+E2a C15 TUF release preflight — 2026-12-18
+
+Release brief fetched from origin/docs/codex-handoff at:
+a7ee9a333a805dee4836c7b259912d9cb002dc12
+docs/codex-handoff/carry-over/briefs/release-c15-tuf.md
+
+Execution environment:
+T3 environmentId: 922c2540-1fc9-4c9c-81c6-851f8b3b8b7d
+Hostname: TanTran-TUFLaptop
+Manufacturer/model: ASUSTeK COMPUTER INC. / ASUS TUF Gaming F15 FX506HE_FX506HE
+Clone access path: C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement
+Registered main checkout: D:/Thong_Tin/Build-Settlement
+
+Observed preflight commands:
+node -v: v24.22.1
+npm -v: PowerShell blocked npm.ps1 because script execution is disabled.
+npm.cmd -v: 11.19.1 (the single no-file-change command correction)
+git --version: git version 2.56.0.windows.1
+git fetch origin main feat/p7e-e2a-ntr-week wip/p7e-e2a-c15-8975226 docs/codex-handoff: exit 0
+origin/feat/p7e-e2a-ntr-week: c193d314f9c03c854d1d1f10d9296b952f863578
+origin/wip/p7e-e2a-c15-8975226: 8975226fd3f960b596375a576acec263fcd46045
+
+Worktrees listed before creation:
+D:/Thong_Tin/Build-Settlement 663446807cbae2acd9fcf41391b8e694f3754beb [docs/worktree-storage-rules]
+C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows 0558a3b17d0e356990093b3d279aa795656b9804 [feat/goods-stock-buffer]
+The existing auxiliary worktree has untracked .playwright-mcp/ and ignored local files; it was retained.
+
+Owner exception authorized in this T3 thread, verbatim:
+"Duyệt tạo worktree thứ hai, tiếp tục theo brief."
+
+Created release worktree:
+C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf
+Branch: feat/p7e-e2a-ntr-week
+HEAD: 8975226fd3f960b596375a576acec263fcd46045
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+git status --porcelain: empty
+Config verification: only worktree and delivery differ from the shared config; allowlist has 21 paths.
+
+Shared runner self-test:
+Source: origin/docs/codex-handoff:docs/codex-handoff/carry-over/shared-runner
+Command: node haven-run.selftest.cjs C:/Users/ADMIN/.t3/local-drafts/_shared/selftest-c15-tuf-r1
+Observed terminal result: ALL PASS
+Process exit code: 0
+Runner copied byte-for-byte from the tested pair to C:/Users/ADMIN/.t3/local-drafts/_shared/.
+haven-run.cjs SHA256: 9BF8430C54039A723F2A2D6727A4BC58F48943B176B241E68E6F02505BD32EA1
+haven-run.selftest.cjs SHA256: AED1755508A8950B41B431D51D4BE46CD6CFC340B24B6B61E5A46F99396D43DF
+
+No worktree was removed. Storage reclaimed: 0 bytes.

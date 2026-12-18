@@ -1,0 +1,71 @@
+HEAD: 8975226fd3f960b596375a576acec263fcd46045
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Base: e762c9d0ca3025347f17b38caba02ae9addec0d8
+Branch: feat/p7e-e2a-ntr-week
+Phase: tuf-timing-r1
+UTC start: 2026-12-18T14:11:20.354Z
+
+UTC start: 2026-12-18T14:11:20.356Z
+Command: npm test -- packages/simulation/src/__tests__/npc-interaction-simple.test.ts --testNamePattern=across60
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/npc-interaction-simple.test.ts --testNamePattern=across60
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf
+
+E2A_MAIN_DIAGNOSTIC {"checkpoint":"setup","stage":"pinned-main","index":null,"week":null,"utc":"2026-12-18T14:11:22.784Z","errorCode":null,"error":{"name":"AssertionError","message":"Expected values to be strictly equal:\n+ actual - expected\n\n+ 'bf2daf7d31c9e200a8246ef64a2b126263db19c26b11288c4618255d034eb67a'\n- '010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834'\n","stack":"AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'bf2daf7d31c9e200a8246ef64a2b126263db19c26b11288c4618255d034eb67a'\n- '010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834'\n\n    at measurePinnedMain (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:166:54)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/packages/simulation/src/__tests__/npc-interaction-simple.test.ts:395:20\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"}}
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 1 failed | 18 skipped) 199ms
+   × preserves deterministic complete End Week for 100 NPCs across60 weeks 197ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  21:11:21
+   Duration  1.56s (transform 933ms, setup 0ms, import 1.17s, tests 199ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > preserves deterministic complete End Week for 100 NPCs across60 weeks
+AssertionError: Expected values to be strictly equal:
++ actual - expected
+
++ 'bf2daf7d31c9e200a8246ef64a2b126263db19c26b11288c4618255d034eb67a'
+- '010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834'
+
+
+Expected: "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834"
+Received: "bf2daf7d31c9e200a8246ef64a2b126263db19c26b11288c4618255d034eb67a"
+
+ ❯ measurePinnedMain packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:166:54
+    164|       assert.equal(git('status', '--porcelain=v1', '--untracked-files=…
+    165|     }
+    166|     report.oracleSha256Before = oracleHash(); assert.equal(report.orac…
+       |                                                      ^
+    167|     let state = mainFixture('hall-39', 100);
+    168|     for (const npc of state.npcs) Object.assign(npc.character.relation…
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:395:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-18T14:11:22.875Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm test -- packages/simulation/src/__tests__/npc-interaction-simple.test.ts --testNamePattern=across60
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-18T14:11:22.877Z
