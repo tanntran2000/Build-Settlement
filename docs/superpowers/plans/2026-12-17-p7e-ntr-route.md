@@ -341,3 +341,13 @@ E2a gate 6 at `7f3f844` (Builder `mcp:1e9ae442`, `p7e-e2/delivery/MISSED-PIN.jso
 - `npc-intents.test.ts` joins the E2a allowlist (14 paths), for this change only.
 - Exactly two expectations on line 119 change: the full report expectation gains the two observed `ntr` warning rows (values from `MISSED-PIN.json`), and the exact `Object.keys` order gains `ntr` last. No fixture, other assertion or product change.
 - Gates 1–7, full `CI=1` smoke and the size check run again at the new head.
+
+### Correction 14 (2026-12-18): Astra round 1 fixes in E2a
+
+Astra round 1 on PR #142 at `1018fdf` (T3 mcp:b74c21c1-aa8a-494d-bc0c-2ad6d8c5d3ee): FAIL, 4 P2 + 1 P3; no-route oracle and 14-path scope held. Owner (Tân), 2026-12-18, verbatim: "Sửa cả 5, Astra lần 2 (Recommended)".
+1. **Gate closes mid-week.** A successful command that drops an NPC below the route gate (e.g. declining a request, `household-week.ts:145`) clears that NPC's `planned` and `choice` before final validation; the command succeeds and applies its normal effects. Regression through the dispatcher: decline succeeds, affection loss applied, both fields cleared, input unchanged.
+2. **Resolve before planning (spec §12).** The week uses the sorted roster in two passes: first resolve due events and settle lanes for every NPC, then plan against the final city state (Corruption included). Regression: two NPCs where a later NPC's Dark encounter moves the earlier NPC's plan chance across the roll.
+3. **Skip-only absence (C11.4).** One shared pure predicate uses draw 1 of `ntr-skip:<workWeek>:<npcId>` with the existing Corrupted 25 % and let-go 35 % catalog values; a real plan mirrors it into `planned.absent`; an event-free week evaluates it with `planned === null`. Post bonus and distracted cut stay in E2b.
+4. **Plan part matches kind.** The save validator rejects a planned part that the event kind's catalog does not allow; an already-accepted v18 save with an incompatible part recovers deterministically (the plan is dropped, no body act is invented). Regression: load then `END_WEEK`.
+5. **Legacy RNG pin (P3).** Representative legacy stream calls and outputs are pinned to values captured at `e762c9d`, through the real dispatcher for an active event; the NTR planning-salt assertion stays.
+- **Scope:** the E2a allowlist gains `packages/simulation/src/household-week.ts`, `packages/core/src/ntr/invariants.ts` and the test files that hold their regressions (Builder lists the exact paths before editing; any further path is a HOLD). Tests first, failing at `1018fdf`. No timeout change. Then quiet check, gates 1–7, full `CI=1` smoke, size and the 50 ms timing at the new head, followed by the Tester run and Astra round 2.
