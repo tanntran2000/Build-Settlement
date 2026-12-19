@@ -1,0 +1,57 @@
+HEAD: d1265edd102df4185ddf4a36d9517952ca05f367
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Base: d1265edd102df4185ddf4a36d9517952ca05f367
+Branch: feat/p7e-e2b1-long-contact
+Phase: e2b1-implement-green
+UTC start: 2026-12-19T01:53:45.215Z
+
+UTC start: 2026-12-19T01:53:45.218Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/implement-green.cjs C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1
+STDOUT:
+
+STDERR:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: packages/core/src/ntr/catalog.ts: unique anchor       names: string[] };
+
+1 !== 2
+
+    at replace (C:\Users\ADMIN\.t3\local-drafts\p7e-e2b1\implement-green.cjs:19:12)
+    at C:\Users\ADMIN\.t3\local-drafts\p7e-e2b1\implement-green.cjs:29:10
+    at edit (C:\Users\ADMIN\.t3\local-drafts\p7e-e2b1\implement-green.cjs:22:17)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7e-e2b1\implement-green.cjs:26:1)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 1,
+  expected: 2,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit code: 1
+UTC end: 2026-12-19T01:53:45.322Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/implement-green.cjs C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-19T01:53:45.324Z

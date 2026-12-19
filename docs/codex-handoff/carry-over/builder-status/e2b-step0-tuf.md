@@ -35,3 +35,28 @@ Builder final message, verbatim:
 3. Product and oracle unchanged. Step 0 paperwork and both checksum manifests verified. No commit or push.
 
 Open [RED-REPORT.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/RED-REPORT.md) to review the results.
+
+## 2026-12-19T01:54:04Z — Builder HOLD, E2b.1 GREEN step 2 (relayed by T3 Claude on TUF)
+
+- Same thread, run 3, status completed. Release `e2b1-green-tuf.md` at cffa191, sent 2026-12-19T01:49:51Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi GREEN".
+- T3 Claude checked worktree `<T3>/worktrees/Build-Settlement/p7e-e2b1` after the HOLD: HEAD `d1265edd102df4185ddf4a36d9517952ca05f367`; `git status --porcelain` shows only the two RED test files modified (`npc-ntr-data.test.ts`, `npc-ntr-week.test.ts`); no production file changed, no commit.
+- New delivery files relayed to `carry-over/p7e-e2b1-local/`: `implement-green.cjs`, `delivery/runner/e2b1-implement-green.txt`, `delivery/runner/HOLD.txt` (the folder's SHA256SUMS.txt predates them). T3 Claude's reading of the log: the assertion is `1 !== 2`, i.e. the anchor `      names: string[] };` occurs twice in `catalog.ts` (not unique), so the editor script stopped before any write.
+
+Builder final message, verbatim:
+
+**HOLD — step 1 of 5 done.**
+
+The editor failed before writing production files:
+
+```text
+AssertionError: packages/core/src/ntr/catalog.ts:
+unique anchor       names: string[] };
+1 !== 2
+Exit code: 1
+```
+
+The replacement anchor used incorrect indentation. Correcting that anchor requires a new release because the brief mandates HOLD on any failure.
+
+Only the two accepted RED test edits remain. No GREEN run, commit, timing, gates, smoke, or push occurred.
+
+Next: review the [full failure log](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-implement-green.txt).
