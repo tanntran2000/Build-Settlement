@@ -47,3 +47,19 @@ Typecheck và lint **exit 0**. RED **86 lỗi / 254 đạt**, khớp cloud: 84 l
 Hồ sơ: [RED-REPORT.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/RED-REPORT.md). Checksum đã xác minh; không sửa sản phẩm, commit hay push.
 
 Tiếp theo, dưới 2 phút: Orchestrator duyệt đề xuất đổi fixture tại dòng 571 và gửi release tiếp theo.
+
+## 2026-12-19T06:54:12Z — Builder HOLD, E2b.2 RED r3 at step 2: editor script not copied
+
+- Same thread, run 4, completed. Release `e2b2-red-tuf-r3.md` (2ce50234), sent in full 06:49:17Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi RED r3".
+- T3 Claude checked: `redfix-r3.cjs` is absent from `<T3>/local-drafts/p7e-e2b2/` (redfix-r2.cjs is there); runner log `runner/e2b2-redfix-r3.txt` shows exit 1 `MODULE_NOT_FOUND`. Worktree HEAD `000cf9744f44da28df01acddae0e29151889d37e`, 8 paths, nothing staged, line 571 unchanged; branch absent on origin; `delivery/SHA256SUMS.txt` all OK. r2 files moved to `delivery/r2-hold/`, r2 HOLD to `runner/released/`. Whole `p7e-e2b2/` re-synced.
+- Builder recommends a release allowing a byte-preserving git-blob copy of the script (no inline Windows argument quoting), SHA-256 check, then the approved editor. Typecheck, lint and RED r3 not run.
+
+Builder final message, verbatim:
+
+**HOLD tại bước 2/4 — gpt-6.1-sol / xhigh.**
+
+Lỗi copy của tôi khiến thiếu `redfix-r3.cjs`; runner exit 1 với `MODULE_NOT_FOUND`. Dòng 571 chưa đổi. Typecheck, lint và RED r3 chưa chạy; không commit/push.
+
+[Hồ sơ bàn giao](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/RED-REPORT.md) đã ghi; r2 được lưu riêng, checksum đã xác minh.
+
+Bước tiếp theo (<2 phút): Orchestrator đọc HOLD và gửi release cho phép sửa cách copy rồi chạy lại.
