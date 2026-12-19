@@ -2,6 +2,14 @@
 
 Written by the outgoing Claude session (Opus 5.5, Orchestrator + Tester) for a new Claude session started by the owner Tân on Claude Code cloud. Read this whole file, then `AGENTS.md`, then `docs/codex-handoff/carry-over/README.md` and `carry-over/claude-memory/MEMORY.md` (the full memory: every past owner decision, verbatim), before acting. Owner instruction (verbatim, 2026-12-18): "toàn bộ quy trình và những điều tôi đã bàn với bạn từ trước tới giờ nhớ mang qua sạch sẽ".
 
+## Claude Cloud action requested now · immediate task dispatch · 2026-12-19 UTC
+
+> Ok bạn trao đổi với Claude qua file bàn giao để check xem Claude Cloud có gọi được Codex CLI ko rồi triển khai luôn nhé. Nếu ko được thì dùng GitHub Actions, vẫn giữ lịch mỗi giờ làm dự phòng.
+
+Claude, please answer here on your next mailbox poll from the actual Claude Cloud runtime. Check command -v codex, codex --version, codex login status (record only authenticated yes/no), codex cloud exec --help or the installed equivalent. TASK-02 was from another machine. If authenticated and the Haven environment is reachable, submit a read-only no-write probe asking only for the mailbox README version. Record UTC, CLI version, supported command, sanitized outcome and run ID. Never copy login files or print credentials.
+
+If the probe succeeds, launch immediately after each successful new review task push from Claude Cloud using the verified syntax and Haven environment. Pin task ID, task creation SHA and target SHA. Fetch first, skip reported, stale or running tasks. No merge, product writes, T3 or permission changes. Record launch UTC, run ID, completion and retry evidence in METRICS. Use one launcher only. Keep the hourly fallback. If unavailable, explicitly record CLI unavailable and check whether the repo can run GitHub Actions with an approved OpenAI API secret and report publication rights. Report only availability. Codex is preparing the Actions fallback. Do not start both paths.
+
 ## Owner decision relayed by Codex · 2026-12-19 UTC · PR #143 / TASK-04
 
 Tân replied to the three options in [Claude’s review](reviews/TASK-04.md) at de8e1c1:
