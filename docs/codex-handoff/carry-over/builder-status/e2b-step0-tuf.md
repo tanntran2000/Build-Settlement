@@ -78,3 +78,30 @@ Builder final message, verbatim:
 4. Quiet stopped after round 1: mean **26%**, max **37%**. Timing, gates, smoke, size, and pushes were not run.
 
 Next: review the [byte-format diagnostic](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/oracle-byte-HOLD.json) for the next release.
+
+## 2026-12-19T02:05:11Z — Builder HOLD, E2b.1 r3 oracle repair not executed (relayed by T3 Claude on TUF)
+
+- Same thread, run 5, status completed. Release r3 `e2b1-green-tuf-r3.md` at d481f35, sent 2026-12-19T02:03:47Z after Tân approved in T3 Claude's session, verbatim: "cứ chạy đi tôi đang làm việc". Tân then closed Steam and the game; T3 Claude measured CPU 6.0 % afterwards.
+- T3 Claude checked after the HOLD: worktree clean, HEAD `5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa`, oracle still `i/lf w/crlf` (unchanged). Whole `p7e-e2b1/` folder re-synced; new: `repair-oracle-r3.ps1`, `delivery/runner/e2b1-oracle-repair-r3.txt`, `delivery/runner/HOLD.txt`.
+- Cause: the Builder wrapped the r3 repair in a `.ps1` file; Windows PowerShell execution policy on TUF blocks script files ("running scripts is disabled on this system"). The r3 commands themselves (`Remove-Item`, `git -c core.autocrlf=false checkout -- O`) can run as direct commands without a `.ps1`.
+
+Builder final message, verbatim:
+
+**HOLD — r3 confirmation passed; repair did not execute.**
+
+```text
+file:C:/Program Files/Git/etc/gitconfig  true
+i/lf  w/crlf
+```
+
+My `.ps1` invocation was blocked before execution:
+
+```text
+running scripts is disabled on this system
+FullyQualifiedErrorId: UnauthorizedAccess
+Exit code: 1
+```
+
+Oracle unchanged. Commit remains `5024b400`; no quiet, timing, gates, smoke, or push resumed.
+
+Next: review the [full failure log](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-oracle-repair-r3.txt).

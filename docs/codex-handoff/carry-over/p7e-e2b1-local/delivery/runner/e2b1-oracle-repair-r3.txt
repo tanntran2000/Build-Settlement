@@ -1,0 +1,35 @@
+HEAD: 5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa
+Tree: c0cc8db3feed966d40269cc3b8971ed78d76ee8b
+Base: d1265edd102df4185ddf4a36d9517952ca05f367
+Branch: feat/p7e-e2b1-long-contact
+Phase: e2b1-oracle-repair-r3
+UTC start: 2026-12-19T02:04:51.995Z
+
+UTC start: 2026-12-19T02:04:51.998Z
+Command: powershell.exe -NoProfile -File C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/repair-oracle-r3.ps1
+STDOUT:
+
+STDERR:
+File C:\Users\ADMIN\.t3\local-drafts\p7e-e2b1\repair-oracle-r3.ps1 cannot be loaded because running scripts is 
+disabled on this system. For more information, see about_Execution_Policies at 
+https:/go.microsoft.com/fwlink/?LinkID=135170.
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+
+Exit code: 1
+UTC end: 2026-12-19T02:04:52.399Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: powershell.exe -NoProfile -File C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/repair-oracle-r3.ps1
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-19T02:04:52.402Z
