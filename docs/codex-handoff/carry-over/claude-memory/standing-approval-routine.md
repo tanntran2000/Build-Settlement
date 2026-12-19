@@ -5,6 +5,8 @@ type: feedback
 ---
 Owner (Tân), 2026-12-19, verbatim: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy"
 
+Refined the same day, verbatim: "Ưu tiên tự động vận hành có lỗi hoặc cần brainstorming quan trọng để tạo tính năng mới thì kêu tôi / Hoặc những lỗi nghiêm trọng cần tôi quyết định"
+
 **Why:** each routine send needed Tân twice (cloud chat + TUF session), which stalled the pipeline (TASK-10 waited ~15 min; RED r2–r4 each waited).
 
 **How to apply** (Claude cloud and T3 Claude on TUF alike):
@@ -18,6 +20,8 @@ Proceed without asking, and report after:
 Still ask Tân first (serious):
 - G5 merge (dot or Tân only), anything that writes `main` directly;
 - scope, plan or spec changes: a new Correction, a path outside the allowlist, a changed assertion or expected value, a threshold, a WP split, a new WP (G1);
-- an AGENTS.md §4 HOLD (second failed attempt on one issue) or a review VERDICT FAIL;
+- an AGENTS.md §4 HOLD (second failed attempt on one issue: AGENTS.md requires reporting it to the Human);
+- a review VERDICT FAIL whose fix would change scope, the spec, an approved assertion or expected value, or needs a design choice. A FAIL with confirmed findings that can be fixed inside the WP without any of these is handled automatically: fix release, Tester, re-review, then report;
 - deletions (worktrees, evidence, branches), force-push, `.github/`, AGENTS.md, dependencies, permissions, environment or secrets;
+- new features and important brainstorming (G0/G1);
 - anything the owner has not decided before, or anything unclear.
