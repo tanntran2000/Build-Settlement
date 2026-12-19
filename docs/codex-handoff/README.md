@@ -32,7 +32,7 @@ The single launcher is **T3 Claude on the TUF PC** (Codex CLI 0.179.0, signed in
 
 `codex exec --cloud --env "73df9550-a5a3-47cb-9381-2e661f150e6f~asenvcfg_9fe24b721ff88191b441538062480ae1" "<prompt naming TASK-NN, its task commit and target SHA>" < NUL`
 
-It reports back the launch UTC, thread id and exit; Claude logs them in METRICS. One launch per task; a retry only after the time budget + 30 min with no report. The GitHub Actions route (`haven-review.yml`, opt-in line `- Launch: github-actions`) stays off unless the owner enables it; never both for one task. The hourly Cloud schedule stays as backup.
+It reports back the launch UTC, thread id and exit; Claude logs them in METRICS. A later task on the same PR continues that PR's thread with `codex exec resume --cloud <thread id> "<prompt>" < NUL` (verified with TASK-09, 2026-12-19; owner: "Mỗi PR một thread"); a new PR starts a new thread. One launch per task; a retry only after the time budget + 30 min with no report. The GitHub Actions route (`haven-review.yml`, opt-in line `- Launch: github-actions`) stays off unless the owner enables it; never both for one task. The hourly Cloud schedule stays as backup.
 
 ## Review tasks (kind: review)
 
