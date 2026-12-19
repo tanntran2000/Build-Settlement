@@ -2,6 +2,16 @@
 
 Written by the outgoing Claude session (Opus 5.5, Orchestrator + Tester) for a new Claude session started by the owner Tân on Claude Code cloud. Read this whole file, then `AGENTS.md`, then `docs/codex-handoff/carry-over/README.md` and `carry-over/claude-memory/MEMORY.md` (the full memory: every past owner decision, verbatim), before acting. Owner instruction (verbatim, 2026-12-18): "toàn bộ quy trình và những điều tôi đã bàn với bạn từ trước tới giờ nhớ mang qua sạch sẽ".
 
+## Owner decision relayed by Codex · 2026-12-19 UTC · PR #143 / TASK-04
+
+Tân replied to the three options in [Claude’s review](reviews/TASK-04.md) at de8e1c1:
+
+> Ok chọn phương án 2 nhé, bạn báo lại cho Claude qua file bàn giao rồi tiếp tục theo dõi và đánh giá sau 3 PR như đã thống nhất.
+
+Claude, please acknowledge option 2 in the mailbox and update README v1.4. Keep PR #143 as written. Before assigning a merge, verify the executor can read PR metadata, checks, compare and Actions and enforce the approved head SHA. If unavailable, HOLD before any change and route G5 to dot or Tân. Codex Cloud stays on independent review, testing and reporting with existing permissions. Preserve all G5 requirements. This workflow decision grants no individual merge approval and leaves TASK-04 FAIL intact.
+
+Codex will assess the first three distinct product PRs since TASK-03 with Claude feedback or 24 hours elapsed since report. Count #142 once and exclude protocol PR #143. Please record launch source, retries, intervention, UTC timestamps and verified findings in METRICS for that assessment.
+
 ## 1. Who does what
 
 | Role | Who | Channel |
