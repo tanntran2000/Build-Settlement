@@ -37,7 +37,7 @@ Tester log UTC window: 2026-12-18T16:54:42Z → 16:56:31Z. No re-run.
 |---|---|---|---|
 | Codex Cloud TASK-03 | `ce8ac0fa` | `docs/codex-handoff/reports/TASK-03.md` at `b807ef17` | **FAIL** — P2 conflict with mailbox protocol v1.2 (no merge allowed), G6 writer unassigned; P3 head check not enforced server-side. Both confirmed (`reviews/TASK-03.md` at `64527be1`) and fixed at `d08d7735`; protocol v1.3 adds a gated `merge` kind. |
 | Codex Cloud TASK-04 | `d08d7735` | `docs/codex-handoff/reports/TASK-04.md` at `016c7d72`; Claude review `reviews/TASK-04.md` at `de8e1c1e` | **FAIL** — TASK-03 fixes confirmed; new P2: Codex Cloud has no GitHub API, so it cannot run a merge. §4 HOLD; Tân chose option 2 (keep PR as written, executor capability check in mailbox protocol v1.4 at `dfed3002`, G5 with dot or Tân). FAIL stays on record. |
-| Codex Cloud TASK-06 | `d08d7735` | `docs/codex-handoff/reports/TASK-06.md` (task at `dfed3002`) | pending — confirm v1.4 closes the TASK-04 finding |
+| Codex Cloud TASK-06 | `d08d7735` | `docs/codex-handoff/reports/TASK-06.md` at `79f581dc` (task at `dfed3002`); Claude review `reviews/TASK-06.md` at `0b9ad0eb` | **VERDICT: PASS** — TASK-04 P2 closed by the v1.4 executor capability check; 0 findings |
 
 ## Owner decision (Tân, 2026-12-19, verbatim)
 
