@@ -24,9 +24,9 @@ function edit(file, transform) {
   updates.push({ file, before: sha(bytes), bytes: Buffer.from(after.replace(/\n/g, '\r\n')) });
 }
 edit('packages/core/src/ntr/catalog.ts', (text, replace) => {
-  text = replace(text, 'regulars: { max: number; familiarFacePercent: number;',
-    'regulars: { max: number; familiarFace: { basePercent: number; liveDivisor: number; postBonusPercent: number; capPercent: number };');
-  return replace(text, "      names: string[] };", "      postClassWeights: Record<string, Record<'merchants' | 'luminaries' | 'free' | 'makers' | 'bound', number>>;\n      names: string[] };");
+  return replace(text,
+    "  regulars: { max: number; familiarFacePercent: number;\n    classWeights: Record<'tavern' | 'brothel' | 'slum', Record<'merchants' | 'luminaries' | 'free' | 'makers' | 'bound', number>>;\n    names: string[] };",
+    "  regulars: { max: number; familiarFace: { basePercent: number; liveDivisor: number; postBonusPercent: number; capPercent: number };\n    classWeights: Record<'tavern' | 'brothel' | 'slum', Record<'merchants' | 'luminaries' | 'free' | 'makers' | 'bound', number>>;\n    postClassWeights: Record<string, Record<'merchants' | 'luminaries' | 'free' | 'makers' | 'bound', number>>;\n    names: string[] };");
 });
 edit('packages/core/src/data/npc-ntr.json', text => {
   const data = JSON.parse(text), old = data.regulars;

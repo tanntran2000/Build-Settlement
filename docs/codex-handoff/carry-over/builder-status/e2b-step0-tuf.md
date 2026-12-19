@@ -60,3 +60,21 @@ The replacement anchor used incorrect indentation. Correcting that anchor requir
 Only the two accepted RED test edits remain. No GREEN run, commit, timing, gates, smoke, or push occurred.
 
 Next: review the [full failure log](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-implement-green.txt).
+
+## 2026-12-19T01:59:46Z — Builder HOLD, E2b.1 GREEN r2 at timing pre-check (relayed by T3 Claude on TUF)
+
+- Same thread, run 4, status completed. Release r2 `e2b1-green-tuf-r2.md` at b7a41b0, sent 2026-12-19T01:56:20Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi r2".
+- T3 Claude checked after the HOLD: worktree `p7e-e2b1` clean; HEAD `5024b400` "feat(simulation): ntr long contact for regulars (E2b.1)" on `d1265edd`, exactly the 7 allowlisted paths (+404 / −30); `feat/p7e-e2b1-long-contact` not on origin (no push). Whole `<T3>/local-drafts/p7e-e2b1/` folder re-synced to `carry-over/p7e-e2b1-local/` byte for byte (new: `commit-message.txt`, `delivery/green-edit.json`, `delivery/oracle-byte-HOLD.json`, runner logs `e2b1-implement-green-r2`, `e2b1-green-r2`, `e2b1-green.json`, `e2b1-commit`, `e2b1-quiet`, `tested-head.json`, plus the r2 `released/` move).
+- Note: this is the same oracle CRLF issue as E2a C15 r1 (TUF `core.autocrlf=true`); the E2a fix (release r2 there) re-checked out only the oracle with LF in that worktree.
+
+Builder final message, verbatim:
+
+**HOLD — steps 1–2 of 5 done; step 3 blocked.**
+
+1. Editor retry passed; **197/197 tests pass**, with RED tests unchanged.
+2. Commit: `5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa`  
+   Tree: `c0cc8db3feed966d40269cc3b8971ed78d76ee8b`
+3. Oracle has **272 CRLF endings**. Raw hash starts `bf2daf7d`; the timing helper requires `010bb061`. LF normalization **in memory** matches exactly. Oracle untouched; worktree clean.
+4. Quiet stopped after round 1: mean **26%**, max **37%**. Timing, gates, smoke, size, and pushes were not run.
+
+Next: review the [byte-format diagnostic](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/oracle-byte-HOLD.json) for the next release.
