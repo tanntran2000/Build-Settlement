@@ -35,13 +35,17 @@ The container ships Chromium revision 1243, and the repo pins `@playwright/test`
 
 ## Required CI
 
-Pending; this file is refreshed with the run id and totals when it finishes.
+- Quality Gate run [50452810225](https://github.com/tanntran2000/Build-Settlement/actions/runs/50452810225): **success**, event `pull_request`, head `bb99d392`, merge ref `47ae60a6` (bb99d39 into 000cf974). Unit 4,561/4,561 in 209 files; smoke 554/554 (26.9 min). Completed 2026-12-19T06:41:44Z.
+- claude-review run 50452810254: success ("No issues found").
+- GitHub `mergeable_state`: clean.
 
 ## Independent review
 
-Pending (Codex Cloud via `docs/codex-handoff`).
+- Codex Cloud TASK-10: **VERDICT: PASS**, 0 findings, 5/5 checks. Report `docs/codex-handoff/reports/TASK-10.md` at `6d40332523a179fdc59d9d3871e16c7bac66f65e`. New PR #145 thread `6b262295-2d98-83ec-bca5-c3d9c8f8113e`; launched by T3 Claude on TUF 06:22:08Z, end 06:24:43Z, exit 0.
+- Claude review of the report: accurate, PASS stands. `docs/codex-handoff/reviews/TASK-10.md` at `97e7b7b45df9510a8fa55dbadd463b413a1f8f7f`.
 
 ## Owner decisions (Tân, verbatim)
 
 - "Thực hiện tác vụ này tại đây: “Remove hard-coded Windows evidence paths in e2e”"
 - "Mở PR cho bản sửa đường dẫn Windows"
+- "Duyệt gửi TASK-10" (cloud chat) and "Duyệt gửi r2 và TASK-10" (TUF session)
