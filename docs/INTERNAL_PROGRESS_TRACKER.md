@@ -1763,3 +1763,29 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/p7e-e2a-pr142/`](https://github.com/tanntran2000/Build-Settlement/tree/310f79a804655d1de52ecb7910181878dcabacdf/docs/verification/p7e-e2a-pr142) on `docs/p7-npc-design` (`310f79a`); Builder raw logs on `evidence/p7e-e2a-c15-tuf` (`8c213b0`).
 - **Owner instructions** (verbatim): "Duyệt cả 5 theo A (Recommended)"; "Thêm file 14, sửa 2 kỳ vọng (Recommended)"; "Sửa cả 5, Astra lần 2 (Recommended)"; "Sửa cả 2, Astra lần 3 (Recommended)"; "Để tôi chuyển T3 qua máy TUF để làm mạnh hơn"; "bỏ astra ở T3 đi cho thay vào đó giao trực tiếp trên cloud"; "Cho cài và chạy tiếp"; "Dừng lượt kiểm tra"; "hiện tại đã để máy trống giờ bắt đầu làm tiếp đi"; "Để Cloud tự chạy"; "Cho ghi G6 lên docs/codex-orchestrator-handoff".
 - **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand (PR head was 0 behind `main` before the merge).
+
+## AGENTS.md G5 amendment (Codex Cloud merge exception) — PR #143 G6 (2026-12-19 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `76c5435`.
+
+- **What changed.** Docs only, `AGENTS.md` (+3/−2).
+  - G5 names Codex Cloud as a delegated merger, under a mailbox `merge` task with four exact-head conditions (its own `VERDICT: PASS`, the Tester pass and committed §6 evidence, green required CI with the PR not behind `main`, and the head SHA sent as the GitHub merge `sha`).
+  - §6.2 accepts a Codex Cloud report path and commit SHA in place of a T3 thread id.
+  - In practice no merge task goes to Codex Cloud yet. Mailbox protocol v1.4 (`dfed3002`) requires an executor capability check first, and Codex Cloud has no GitHub API, so G5 stays with dot or Tân.
+- **Merge.** PR #143 (`docs/agents-g5-cloud-merge`, 3 commits) was merged under G5 at 2026-12-19T02:16:58Z (GitHub account `tanntran2000`).
+  - Merge commit: `76c5435a219c9c5e749d5a44d72e3acd5c797745`, with parents `d1265ed` and `ed2050e`.
+  - Accepted head: `ed2050e0504fcd780b86b2958170675f4f40b7e8`. It merges `main` `d1265ed` into `d08d773` with no conflict. Base: `d1265ed`.
+- **Trees.** The merge tree `7fabbd1f532c5612ea38431a484adf2cc82e4807` is identical to the accepted head tree `7fabbd1f532c5612ea38431a484adf2cc82e4807`. Claude checked this locally.
+- **Main CI.** Quality Gate run [50430615887](https://github.com/tanntran2000/Build-Settlement/actions/runs/50430615887) (push, at the merge SHA). SUCCESS:
+  - unit: 209/209 files, 4,532/4,532 tests;
+  - smoke: 554/554 (32.2 min).
+- **Pre-merge.**
+  - **Review (Codex Cloud):**
+    - TASK-03 at `ce8ac0f` FAIL, fixed at `d08d773`.
+    - TASK-04 at `d08d773` FAIL: Codex Cloud has no GitHub API. This led to the §4 HOLD and owner option 2 (protocol v1.4).
+    - TASK-06 at `d08d773` PASS (report `79f581dc`, Claude review `0b9ad0eb`).
+    - TASK-07 at `ed2050e` PASS (report `1edd4b43`, Claude review `31e294cb`).
+  - **Claude Tester at `ed2050e`:** gates 1–7 exit 0 (154 architecture, 4,532 unit, 209 files). Local smoke N/A (docs-only, §6.2). PR CI run 50427230005 succeeded at the same head (smoke 554/554).
+- **Evidence.** [`docs/verification/agents-g5-cloud-merge-pr143/`](https://github.com/tanntran2000/Build-Settlement/tree/85209c8cef1609f9fb1b8c45ee390908947ef715/docs/verification/agents-g5-cloud-merge-pr143) on `docs/agents-g5-cloud-merge-evidence` (`85209c8`).
+- **Owner instructions** (verbatim): "Sau đó khi đã đạt thì kêu Codex clound merg và theo dõi CI và báo với bạn khi hoàn thành bằng việc bàn giao"; "Sửa AGENTS cho Cloud"; "bỏ astra ở T3 đi cho thay vào đó giao trực tiếp trên cloud"; "Ok chọn phương án 2 nhé, bạn báo lại cho Claude qua file bàn giao rồi tiếp tục theo dõi và đánh giá sau 3 PR như đã thống nhất."; "Cập nhật rồi kiểm lại"; "Cho ghi G6 lên docs/codex-orchestrator-handoff".
+- **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand (PR head was 0 behind `main` before the merge).
