@@ -45,7 +45,12 @@
   },
   "regulars": {
     "max": 3,
-    "familiarFacePercent": 30,
+    "familiarFace": {
+      "basePercent": 10,
+      "liveDivisor": 4,
+      "postBonusPercent": 15,
+      "capPercent": 60
+    },
     "classWeights": {
       "tavern": {
         "merchants": 3,
@@ -67,6 +72,120 @@
         "free": 1,
         "merchants": 1,
         "luminaries": 1
+      }
+    },
+    "postClassWeights": {
+      "farm": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "processor": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "logging": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "mine": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "workshop": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "town-hall": {
+        "merchants": 1,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 0,
+        "bound": 0
+      },
+      "town-market": {
+        "merchants": 1,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 0,
+        "bound": 0
+      },
+      "quarry": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "sheep-pasture": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "herb-garden": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "weaver": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "watch-house": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "military-barracks": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "smithy": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "hospital": {
+        "merchants": 0,
+        "luminaries": 1,
+        "free": 0,
+        "makers": 0,
+        "bound": 0
+      },
+      "drug-store": {
+        "merchants": 1,
+        "luminaries": 1,
+        "free": 1,
+        "makers": 3,
+        "bound": 3
       }
     },
     "names": [

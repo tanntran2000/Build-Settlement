@@ -28,7 +28,13 @@ function regularLane(session: Session, npc: WorldNpc, event: NtrPlanned, seed: n
   if (event.kind !== 'harassment' || event.laneId !== 'strangers' || npc.ntr.regulars.length >= NPC_NTR.regulars.max) return event.laneId;
   const draw = npcLifeRandom(seed, `ntr-regular:${event.week}:${npc.character.id}`);
   const face = draw(), socialClass = draw(), name = draw();
-  if (face >= NPC_NTR.regulars.familiarFacePercent / 100) return event.laneId;
+  const rules = NPC_NTR.regulars.familiarFace;
+  const post = event.venue === 'post' ? session.city.tiles.find(tile => tile.id === npc.postTileId)?.building?.typeId : undefined;
+  const bonus = post !== undefined && Object.hasOwn(NPC_NTR.regulars.postClassWeights, post) ? rules.postBonusPercent : 0;
+  // Read Strangers Live before this event's gain or rerouting to a new regular.
+  const live = npc.ntr.lanes.find(lane => lane.id === 'strangers')!.live;
+  const percent = Math.min(rules.capPercent, rules.basePercent + live / rules.liveDivisor + bonus);
+  if (face >= percent / 100) return event.laneId;
   const regular = chooseNtrRegular(session, npc, event.venue, socialClass, name);
   if (!regular) return event.laneId;
   npc.ntr.regulars = [...npc.ntr.regulars, regular];

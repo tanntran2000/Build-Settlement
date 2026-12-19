@@ -9,8 +9,9 @@ export interface NpcNtrCatalog {
   plan: { tierPercent: Record<'pure' | 'curious' | 'willing' | 'corrupted', number>;
     perNeglectWeekPercent: number; corruptionDivisor: number; arousalDivisor: number; capPercent: number;
     encounterPercent: Record<'pure' | 'curious' | 'willing' | 'corrupted', number>; laneWeightBonus: number };
-  regulars: { max: number; familiarFacePercent: number;
+  regulars: { max: number; familiarFace: { basePercent: number; liveDivisor: number; postBonusPercent: number; capPercent: number };
     classWeights: Record<'tavern' | 'brothel' | 'slum', Record<'merchants' | 'luminaries' | 'free' | 'makers' | 'bound', number>>;
+    postClassWeights: Record<string, Record<'merchants' | 'luminaries' | 'free' | 'makers' | 'bound', number>>;
     names: string[] };
   intervene: { basePercent: number; perTierPercent: number; trustDivisor: number; clamp: [number, number]; successLive: number };
   outcomes: { harassment: { live: number; neglectLive: number; pureStress: number; arousal: number };

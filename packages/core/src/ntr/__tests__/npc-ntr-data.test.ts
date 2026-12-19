@@ -50,7 +50,12 @@ const EXPECTED = {
   },
   "regulars": {
     "max": 3,
-    "familiarFacePercent": 30,
+    "familiarFace": {
+      "basePercent": 10,
+      "liveDivisor": 4,
+      "postBonusPercent": 15,
+      "capPercent": 60
+    },
     "classWeights": {
       "tavern": {
         "merchants": 3,
@@ -72,6 +77,120 @@ const EXPECTED = {
         "free": 1,
         "merchants": 1,
         "luminaries": 1
+      }
+    },
+    "postClassWeights": {
+      "farm": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "processor": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "logging": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "mine": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "workshop": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "town-hall": {
+        "merchants": 1,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 0,
+        "bound": 0
+      },
+      "town-market": {
+        "merchants": 1,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 0,
+        "bound": 0
+      },
+      "quarry": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "sheep-pasture": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "herb-garden": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "weaver": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "watch-house": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "military-barracks": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 1,
+        "makers": 0,
+        "bound": 1
+      },
+      "smithy": {
+        "merchants": 0,
+        "luminaries": 0,
+        "free": 0,
+        "makers": 1,
+        "bound": 0
+      },
+      "hospital": {
+        "merchants": 0,
+        "luminaries": 1,
+        "free": 0,
+        "makers": 0,
+        "bound": 0
+      },
+      "drug-store": {
+        "merchants": 1,
+        "luminaries": 1,
+        "free": 1,
+        "makers": 3,
+        "bound": 3
       }
     },
     "names": [
@@ -327,6 +446,9 @@ const EXPECTED = {
   }
 };
 
+function currentData(): typeof EXPECTED {
+  return JSON.parse(readFileSync(new URL('../../data/npc-ntr.json', import.meta.url), 'utf8')) as typeof EXPECTED;
+}
 type Data = Record<string, unknown>;
 type Validator = (raw: unknown) => unknown;
 function validator(): Validator {
@@ -347,6 +469,10 @@ function exactError(run: () => unknown, message: string): void {
 }
 it('D001 exports the complete approved catalog including all five Peek views', () => {
   expect(Reflect.get(core, 'NPC_NTR')).toStrictEqual(EXPECTED);
+  const value: unknown = Reflect.get(core, 'NPC_NTR');
+  const catalog = value as typeof EXPECTED;
+  for (const weights of Object.values(catalog.regulars.postClassWeights))
+    expect(Object.keys(weights)).toStrictEqual(['merchants', 'luminaries', 'free', 'makers', 'bound']);
 });
 it('D002 validates the real JSON data to the complete approved value', () => {
   const validate = validator();
@@ -384,45 +510,79 @@ const malformed: [string, string, unknown, string, boolean?][] = [
   ['view both without man', 'text.view.both', 'You saw {name}.', 'npc-ntr.json#text.view.both: expected {man}'],
 ];
 it.each(malformed)('D004 rejects %s with the exact CatalogError', (_name, path, value, message, remove) => {
-  const validate = validator(), raw = structuredClone(EXPECTED), before = JSON.stringify(EXPECTED);
+  const validate = validator(), raw = structuredClone(currentData()), before = JSON.stringify(EXPECTED);
   put(raw, path, value, remove);
   exactError(() => validate(raw), message);
   expect(JSON.stringify(EXPECTED)).toBe(before);
 });
 const percentages = ['coreSharePercent', 'plan.tierPercent.pure', 'plan.capPercent', 'plan.encounterPercent.corrupted',
-  'regulars.familiarFacePercent', 'intervene.basePercent', 'tierBehaviour.corrupted.refusePercent',
+  'intervene.basePercent', 'tierBehaviour.corrupted.refusePercent',
   'tierBehaviour.corrupted.skipPercent', 'letGo.skipPercent', 'letGo.distractedBonusPercent',
   'style.coverPercent', 'gossip.percent', 'peek.caughtPercent', 'peek.clearPercent', 'peek.coverPerCatchPercent'];
 it.each(percentages.flatMap(path => [-1, 101, 0.5].map(value => [path, value] as const)))(
   'D005 rejects percent %s = %s', (path, value) => {
-    const validate = validator(), raw = structuredClone(EXPECTED);
+    const validate = validator(), raw = structuredClone(currentData());
     put(raw, path, value);
     exactError(() => validate(raw), 'npc-ntr.json#' + path + ': expected integer in [0, 100]');
   },
 );
 it.each(['post', 'tavern', 'brothel', 'slum'])('D006 requires the %s Peek spot', venue => {
-  const validate = validator(), raw = structuredClone(EXPECTED);
+  const validate = validator(), raw = structuredClone(currentData());
   put(raw, 'peek.spots.' + venue, undefined, true);
   exactError(() => validate(raw), 'npc-ntr.json#peek.spots.' + venue + ': expected nonempty string');
 });
 it.each(['post', 'tavern', 'brothel', 'slum'])('D007 rejects a clear spotCover at %s', venue => {
-  const validate = validator(), raw = structuredClone(EXPECTED);
+  const validate = validator(), raw = structuredClone(currentData());
   put(raw, 'peek.spotCover.' + venue, 'both');
   exactError(() => validate(raw), 'npc-ntr.json#peek.spotCover.' + venue + ': expected an obscured view');
 });
 it('D008 requires at least one clear view', () => {
-  const validate = validator(), raw = structuredClone(EXPECTED);
+  const validate = validator(), raw = structuredClone(currentData());
   for (const view of Object.values(raw.peek.views)) view.clear = false;
   exactError(() => validate(raw), 'npc-ntr.json#peek.views: expected at least one clear view');
 });
 it.each(['shadow', 'blur', 'both', 'him', 'her'])('D009 validates the complete %s view fields', view => {
-  const validate = validator(), raw = structuredClone(EXPECTED);
+  const validate = validator(), raw = structuredClone(currentData());
   put(raw, 'peek.views.' + view + '.playerArousal', -1);
   exactError(() => validate(raw), 'npc-ntr.json#peek.views.' + view + '.playerArousal: expected integer in [0, 100]');
 });
 
 it.each(['post', 'tavern', 'brothel', 'slum'])('C9F4 rejects inherited toString as the %s Peek cover with the exact error', spot => {
-  const validate = validator(), raw = structuredClone(EXPECTED);
+  const validate = validator(), raw = structuredClone(currentData());
   put(raw, 'peek.spotCover.' + spot, 'toString');
   exactError(() => validate(raw), 'npc-ntr.json#peek.spotCover.' + spot + ': expected an obscured view');
+});
+
+it.each(['basePercent', 'postBonusPercent', 'capPercent'].flatMap(key => [-1, 101, 0.5].map(value => [key, value] as const)))(
+  'C16_DATA_PERCENT rejects familiarFace.%s = %s at its exact path', (key, value) => {
+    const raw = structuredClone(EXPECTED), path = 'regulars.familiarFace.' + key;
+    put(raw, path, value);
+    exactError(() => validator()(raw), 'npc-ntr.json#' + path + ': expected integer in [0, 100]');
+  },
+);
+it.each([0, -1, 101, 0.5])('C16_DATA_DIVISOR rejects %s with the exact 1-100 rule', value => {
+  const raw = structuredClone(EXPECTED);
+  put(raw, 'regulars.familiarFace.liveDivisor', value);
+  exactError(() => validator()(raw), 'npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]');
+});
+it.each([1, 100])('C16_DATA_DIVISOR accepts the valid boundary %s', value => {
+  const raw = structuredClone(EXPECTED);
+  put(raw, 'regulars.familiarFace.liveDivisor', value);
+  let actual: unknown, error: unknown;
+  try { actual = validator()(raw); } catch (caught) { error = caught; }
+  expect({ actual, error }).toStrictEqual({ actual: raw, error: undefined });
+});
+const contactMalformed: [string, string, unknown, string, boolean?][] = [
+  ['missing post', 'regulars.postClassWeights.farm', null, 'npc-ntr.json#regulars.postClassWeights.farm: expected object', true],
+  ['extra post', 'regulars.postClassWeights.unknown', { merchants: 0, luminaries: 0, free: 1, makers: 0, bound: 1 }, 'npc-ntr.json#regulars.postClassWeights.unknown: unexpected field'],
+  ['unknown class', 'regulars.postClassWeights.farm.unknown', 1, 'npc-ntr.json#regulars.postClassWeights.farm.unknown: unexpected field'],
+  ['negative weight', 'regulars.postClassWeights.farm.free', -1, 'npc-ntr.json#regulars.postClassWeights.farm.free: expected integer >= 0'],
+  ['fractional weight', 'regulars.postClassWeights.farm.free', 0.5, 'npc-ntr.json#regulars.postClassWeights.farm.free: expected integer >= 0'],
+  ['zero-sum row', 'regulars.postClassWeights.farm', { merchants: 0, luminaries: 0, free: 0, makers: 0, bound: 0 }, 'npc-ntr.json#regulars.postClassWeights.farm: expected positive row sum'],
+  ['obsolete flat field', 'regulars.familiarFacePercent', 30, 'npc-ntr.json#regulars.familiarFacePercent: unexpected field'],
+];
+it.each(contactMalformed)('C16_DATA_POST rejects %s with its exact CatalogError', (_name, path, value, message, remove) => {
+  const raw = structuredClone(EXPECTED);
+  put(raw, path, value, remove);
+  exactError(() => validator()(raw), message);
 });

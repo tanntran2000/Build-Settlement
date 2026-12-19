@@ -46,12 +46,12 @@ function step(source: S, change?: (closing: S) => void) {
   expect(JSON.stringify(source)).toBe(before);
   return { session, lines };
 }
-function rolls(values: Partial<Record<'plan' | 'regular' | 'extra' | 'skip', number[]>>) {
+function rolls(values: Partial<Record<'plan' | 'regular' | 'extra' | 'skip', number[]>>, onDraw?: (key: string, position: number, value: number) => void) {
   vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => {
     const key = (['plan', 'regular', 'extra', 'skip'] as const).find(prefix => salt.startsWith('ntr-' + prefix + ':'));
     if (!key) return original.random!(seed, salt);
     const row = values[key] ?? (key === 'extra' ? [0, 0.999999] : [0.999999]); let index = 0;
-    return () => row[index++] ?? 0.999999;
+    return () => { const value = row[index++] ?? 0.999999; onDraw?.(key, index, value); return value; };
   });
 }
 function regulars(n: N, values: [number, number][]) {
@@ -151,17 +151,25 @@ it('E2A_WARNING uses the actual post name, never a selected regular name', () =>
   const s = fixture(); npc(s).postTileId = 'field-1'; regulars(npc(s), [[50, 50]]); rolls({ plan: [0, 0.999999, 0.999999, 0, 0] });
   const r = step(s); expect(r.lines).toStrictEqual([{ npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` }]);
 });
-it.each([[0.299999, true], [0.3, false]] as const)('E2A_REGULAR familiar-face edge %s creates %s', (draw, yes) => {
-  const s = fixture(); due(s); const society = s.city.society!;
-  society.classes = { free: 0, makers: { common: 100, elite: 0 }, luminaries: { common: 0, elite: 0 }, merchants: { common: 0, elite: 0 }, bound: { free: 0, makers: 0, luminaries: 0, merchants: 0 } };
-  for (const cohort of s.city.world.settlements[s.city.world.activeSettlementId!].cohorts) cohort.count = 0;
-  s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count = 100;
-  s.city.tiles.find(tile => tile.id === 'field-1')!.building!.workers = 0;
-  npc(s).life.history.counters['sex.mouth.outsider'] = 2; npc(s).body = { mouth: { acts: { earlier: { strangers: 2 } }, how: { together: 0, cheating: 2, shared: 0 } } };
-  rolls({ regular: [draw, 0, 0] }); const n = npc(step(s).session);
-  expect(n.ntr.regulars).toStrictEqual(yes ? [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }] : []);
-  expect(n.ntr.lanes).toStrictEqual(yes ? [{ id: 'strangers', live: 0, core: 0 }, { id: 'r1', live: 4, core: 1 }] : [{ id: 'strangers', live: 4, core: 1 }]);
-  expect(n.body).toStrictEqual({ mouth: { acts: { earlier: { strangers: 2 }, kissing: { [yes ? 'r1' : 'strangers']: 1 } }, how: { together: 0, cheating: 3, shared: 0 } } });
+it('E2B1_REGULAR unposted Live 0 uses the paired 0.099999/0.1 edge with exact history', () => {
+  const actual = [0.099999, 0.1].map(draw => {
+    const s = fixture(); due(s); const society = s.city.society!;
+    society.classes = { free: 0, makers: { common: 100, elite: 0 }, luminaries: { common: 0, elite: 0 }, merchants: { common: 0, elite: 0 }, bound: { free: 0, makers: 0, luminaries: 0, merchants: 0 } };
+    for (const cohort of s.city.world.settlements[s.city.world.activeSettlementId!].cohorts) cohort.count = 0;
+    s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count = 100;
+    s.city.tiles.find(tile => tile.id === 'field-1')!.building!.workers = 0;
+    npc(s).life.history.counters['sex.mouth.outsider'] = 2;
+    npc(s).body = { mouth: { acts: { earlier: { strangers: 2 } }, how: { together: 0, cheating: 2, shared: 0 } } };
+    rolls({ regular: [draw, 0, 0] }); const n = npc(step(s).session);
+    return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body };
+  });
+  expect(actual).toStrictEqual([
+    { regulars: [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }],
+      lanes: [{ id: 'strangers', live: 0, core: 0 }, { id: 'r1', live: 4, core: 1 }],
+      body: { mouth: { acts: { earlier: { strangers: 2 }, kissing: { r1: 1 } }, how: { together: 0, cheating: 3, shared: 0 } } } },
+    { regulars: [], lanes: [{ id: 'strangers', live: 4, core: 1 }],
+      body: { mouth: { acts: { earlier: { strangers: 2 }, kissing: { strangers: 1 } }, how: { together: 0, cheating: 3, shared: 0 } } } },
+  ]);
 });
 it('E2A_REGULAR caps named men at three without replacing their records or history', () => {
   const s = fixture(); regulars(npc(s), [[0, 0], [0, 0], [0, 0]]); due(s); rolls({ regular: [0, 0, 0] }); const n = npc(step(s).session);
@@ -232,7 +240,7 @@ it('E2A_PUBLIC End Week resolves a due plan and preserves the input with indepen
   expect(s).toStrictEqual(before); expect(result.next.npcs[0].ntr === result.next.npcs[1].ntr).toBe(false); expect(result.next.npcs[0].body === result.next.npcs[1].body).toBe(false);
   expect([result.next.npcs[0].ntr.planned?.week ?? null, result.next.npcs[1].ntr.planned?.week ?? null].every(week => week === null || week === s.city.world.week + 1)).toBe(true);
 });
-it('E2A_REGULAR post uses Slum weights multiplied by city class population', () => {
+it('E2A_REGULAR unposted Hall fallback uses Slum weights multiplied by city class population', () => {
   const s = fixture(); due(s); const society = s.city.society!;
   society.classes = { free: 10, makers: { common: 20, elite: 0 }, luminaries: { common: 30, elite: 0 }, merchants: { common: 40, elite: 0 }, bound: { free: 50, makers: 0, luminaries: 0, merchants: 0 } };
   const cohorts = s.city.world.settlements[s.city.world.activeSettlementId!].cohorts; for (const c of cohorts) c.count = 0; cohorts[0].count = 150;
@@ -273,4 +281,76 @@ it('E2A_RELOAD a real seeded next-week plan repeats after a codec reload', () =>
   const s = fixture(); npc(s).interaction.weeksNeglected = 20;
   const first = step(reloaded(s)), second = step(reloaded(s));
   expect(npc(first.session).ntr.planned?.week).toBe(s.city.world.week + 1); expect(second).toStrictEqual(first);
+});
+
+function contactPopulation(s: S, counts: readonly [number, number, number, number, number]): void {
+  const [free, makers, luminaries, merchants, bound] = counts;
+  s.city.society!.classes = { free, makers: { common: makers, elite: 0 }, luminaries: { common: luminaries, elite: 0 },
+    merchants: { common: merchants, elite: 0 }, bound: { free: bound, makers: 0, luminaries: 0, merchants: 0 } };
+  const cohorts = s.city.world.settlements[s.city.world.activeSettlementId!].cohorts;
+  for (const cohort of cohorts) cohort.count = 0;
+  cohorts[0].count = free + makers + luminaries + merchants + bound;
+}
+const contactChances = [
+  ['own post zero', 'field-1', 'post', 0, 0.249999, 0.25, 'free', 0, 4],
+  ['unposted Live 4', null, 'post', 4, 0.109999, 0.11, 'makers', 2, 8],
+  ['unposted Live 40', null, 'post', 40, 0.199999, 0.2, 'makers', 38, 44],
+  ['unposted Live 100', null, 'post', 100, 0.349999, 0.35, 'makers', 98, 100],
+  ['own post Live 4', 'field-1', 'post', 4, 0.259999, 0.26, 'free', 2, 8],
+  ['own post Live 40', 'field-1', 'post', 40, 0.349999, 0.35, 'free', 38, 44],
+  ['own post Live 100', 'field-1', 'post', 100, 0.499999, 0.5, 'free', 98, 100],
+  ['quarter-percent stays unrounded', null, 'post', 1, 0.102499, 0.1025, 'makers', 0, 5],
+  ['a real post gives no Tavern bonus', 'field-1', 'tavern', 0, 0.099999, 0.1, 'merchants', 0, 4],
+] as const;
+it.each(contactChances)('C16_CONTACT %s reads Live before gain with paired exact edges', (_name, post, venue, live, below, edge, socialClass, settled, gained) => {
+  const actual = [below, edge].map(face => {
+    const s = fixture(); contactPopulation(s, [100, 100, 100, 100, 100]);
+    npc(s).postTileId = post; npc(s).ntr.lanes[0].live = live; due(s);
+    npc(s).ntr.planned!.venue = venue;
+    if (venue === 'tavern') s.city.tiles.find(tile => tile.id === 'service-1')!.building = { typeId: 'tavern', level: 1, workers: 0, enabled: true };
+    rolls({ regular: [face, 0, 0] }); const n = npc(step(s).session);
+    return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body };
+  });
+  expect(actual).toStrictEqual([
+    { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+      lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1', live: 4, core: 1 }],
+      body: body('mouth', 'kissing', 'r1') },
+    { regulars: [], lanes: [{ id: 'strangers', live: gained, core: 1 }],
+      body: body('mouth', 'kissing', 'strangers') },
+  ]);
+});
+it('C16_POST_CLASSES uses basic, Makers, Merchants, Luminaries and Drug Store histograms', () => {
+  const actual: Record<string, Record<string, number>> = {};
+  for (const [typeId, tileId] of [['farm', 'field-1'], ['workshop', 'plain-2'], ['town-hall', 'service-1'], ['hospital', 'service-1'], ['drug-store', 'slum-1']]) {
+    const s = fixture(); contactPopulation(s, [10, 20, 30, 40, 50]); npc(s).postTileId = tileId;
+    s.city.tiles.find(tile => tile.id === tileId)!.building = { typeId, level: 1, workers: 0, enabled: true }; due(s);
+    const histogram = { free: 0, makers: 0, luminaries: 0, merchants: 0, bound: 0 };
+    for (let i = 0; i < 29; i++) {
+      rolls({ regular: [0, (i + 0.5) / 29, 0] }); const n = npc(step(s).session);
+      histogram[n.ntr.regulars[0].socialClass]++;
+    }
+    actual[typeId] = histogram;
+  }
+  expect(actual).toStrictEqual({
+    farm: { free: 5, makers: 0, luminaries: 0, merchants: 0, bound: 24 },
+    workshop: { free: 0, makers: 29, luminaries: 0, merchants: 0, bound: 0 },
+    'town-hall': { free: 0, makers: 0, luminaries: 0, merchants: 29, bound: 0 },
+    hospital: { free: 0, makers: 0, luminaries: 29, merchants: 0, bound: 0 },
+    'drug-store': { free: 1, makers: 6, luminaries: 3, merchants: 4, bound: 15 },
+  });
+});
+it('C16_REGULAR_STREAM keeps face/class/name draws 1/2/3 when the new face threshold rejects', () => {
+  const s = fixture(); due(s);
+  const used: { position: number; value: number }[] = [];
+  rolls({ regular: [0.2, 0.25, 0.75] }, (key, position, value) => {
+    if (key === 'regular') used.push({ position, value });
+  });
+  vi.mocked(core.npcLifeRandom).mockClear(); const n = npc(step(s).session);
+  expect(used).toStrictEqual([{ position: 1, value: 0.2 }, { position: 2, value: 0.25 }, { position: 3, value: 0.75 }]);
+  expect(vi.mocked(core.npcLifeRandom).mock.calls.filter(([, salt]) => salt.startsWith('ntr-regular:'))).toStrictEqual([
+    [42, 'ntr-regular:' + s.city.world.week + ':' + npc(s).character.id],
+  ]);
+  expect({ regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body }).toStrictEqual({
+    regulars: [], lanes: [{ id: 'strangers', live: 4, core: 1 }], body: body('mouth', 'kissing', 'strangers'),
+  });
 });
