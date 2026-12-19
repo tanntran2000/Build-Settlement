@@ -1,4 +1,4 @@
-# Codex Cloud handoff box — protocol v1.5
+# Codex Cloud handoff box — protocol v1.6
 
 Owner decisions (Tân, 2026-12-18, verbatim):
 - "Nhánh hộp thư trong repo (Recommended)"
@@ -6,6 +6,7 @@ Owner decisions (Tân, 2026-12-18, verbatim):
 - "bỏ astra ở T3 đi cho thay vào đó giao trực tiếp trên cloud" (2026-12-18): Codex Cloud replaces Astra on T3 as the independent G4 reviewer.
 - "Để Cloud tự chạy" (2026-12-18): Codex Cloud may start runs by its own scheduled fallback; the owner does not paste.
 - "Ok chọn phương án 2 nhé, bạn báo lại cho Claude qua file bàn giao rồi tiếp tục theo dõi và đánh giá sau 3 PR như đã thống nhất." (2026-12-19, relayed by Codex in `CLAUDE-HANDOFF-2026-12-18.md` at dde1fb30): option 2 of `reviews/TASK-04.md` — keep PR #143 as written, add the executor capability check below, G5 stays with dot or Tân until a capable executor exists.
+- "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy" (2026-12-19): standing approval for routine steps (see Standing approval below).
 - Goals: test automatic Claude–Codex interaction without T3; test the accuracy of that interaction; find and fix problems on both sides continuously. "TÔI CHẤP NHẬN VIỆC CẢI TIẾN VÀ ĐIỀU NÀY CẦN XÁC ĐỊNH KỸ ĐỂ NÂNG CAO ĐỘ TƯƠNG TÁC GIỮA 2 BẠN"
 
 This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestrator and Tester) and Codex Cloud (the independent G4 reviewer and cross-checker). It is never merged into `main` and never opened as a PR. Codex Cloud does not use T3. The T3 Builder is unchanged; Astra on T3 is retired.
@@ -69,6 +70,13 @@ After merging, watch the `main` CI run for the merge commit to the end. The repo
 - v1.3 (2026-12-18): from TASK-03 report — merge task kind (owner: "Sau đó khi đã đạt thì kêu Codex clound merg và theo dõi CI và báo với bạn khi hoàn thành bằng việc bàn giao"), active only once the AGENTS.md G5 Codex Cloud exception is on `main`.
 - v1.4 (2026-12-19): from TASK-04 report and owner option 2 — executor capability check before any merge task (Codex Cloud currently fails it: no GitHub API); runs may start by Cloud's scheduled fallback; assessment after three product PRs (see METRICS).
 - v1.5 (2026-12-19): single launcher = T3 Claude on TUF via `codex exec --cloud` right after each task push (owner: "Ok bạn trao đổi với Claude qua file bàn giao để check xem Claude Cloud có gọi được Codex CLI ko rồi triển khai luôn nhé. Nếu ko được thì dùng GitHub Actions, vẫn giữ lịch mỗi giờ làm dự phòng."; Claude Cloud cannot, TUF can); Actions route staged but off.
+- v1.6 (2026-12-19): standing approval for routine steps (owner quote above); relays are add/overwrite only.
+
+## Standing approval (v1.6)
+
+Claude and the launcher (T3 Claude on TUF) carry out routine steps without asking Tân first, and report them after: review tasks and their launches (a new thread per PR, `resume` for the same PR), Builder briefs and releases inside an approved WP and plan (including test-only typing or input fixes that keep every assertion and expected value), relays (add/overwrite only, never delete mailbox files), METRICS, reviews, §6 evidence and G6, opening an approved WP's PR after the Tester pass, and a clean update of a PR branch from `main`. Each record quotes the standing approval above.
+
+Still ask Tân first: G5 merges, and anything that writes `main`; scope, plan or spec changes (a new Correction, a path outside the allowlist, a changed assertion or expected value, a threshold, a split, a new WP); an AGENTS.md §4 HOLD or a review `VERDICT: FAIL`; deletions, force-push, `.github/`, `AGENTS.md`, dependencies, permissions, environment or secrets; anything new or unclear. A review task still never authorises a merge.
 
 ## Rules for Codex Cloud
 

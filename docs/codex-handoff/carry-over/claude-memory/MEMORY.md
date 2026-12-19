@@ -51,3 +51,4 @@
 - [Classify work items](classify-work-items.md) — Tân 2026-12-18: group every update by Builder/Codex Cloud/Claude/Chờ anh; Cloud feasibility verdict after ~3 PRs
 - [Cloud orchestrator setup](cloud-orchestrator-setup.md) — Tân 2026-12-18 "Giữ Claude cloud": cloud Claude orchestrates/tests, Builder T3 on TUF, relay via Tân or Admin-PC Claude; TUF CRLF trap
 - [TUF quiet policy](tuf-quiet-policy.md) — Tân 2026-12-19 "Duyệt ngưỡng 30/50": quiet only before timing, 30/50 via runner keys, one timing rerun then HOLD; from releases after E2b.1 r4
+- [Standing approval, routine steps](standing-approval-routine.md) — Tân 2026-12-19 "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy": routine sends/launches/relays/evidence/PR open go ahead and are reported; merges, scope/plan changes, §4 HOLD, FAIL, deletions, config still go to Tân
