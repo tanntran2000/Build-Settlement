@@ -1,0 +1,259 @@
+Cloud full smoke, attempt 1 at bbcdcf3e (stopped; not evidence).
+Cause: this container has Chromium revision 1243 at /opt/pw-browsers; the repo pins @playwright/test 1.65.1, so every test failed at browser launch in 1-2 ms (194 failed, 3 passed when stopped). Environment, not code. Run 2 uses the Chromium override (cloud-smoke-supplementary-bbcdcf3.txt).
+
+Tested HEAD: bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1
+Tested tree: e1f88dd5cac803419677d8053b2a1fe8b623f72b
+Command: CI=1 npm run test:smoke
+UTC start: 2026-12-19T03:06:24Z
+
+> build-settlement@0.1.0 pretest:smoke
+> npm run build:regression --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 build:regression
+> vite build regression --config vite.config.ts --outDir dist
+
+[36mvite v6.4.6 [32mbuilding for production...[36m[39m
+transforming...
+[32m✓[39m 348 modules transformed.
+rendering chunks...
+computing gzip size...
+[2mdist/[22m[32mindex.html                                 [39m[1m[2m  0.44 kB[22m[1m[22m[2m │ gzip:   0.30 kB[22m
+[2mdist/[22m[2massets/[22m[32mPixelifySans-Variable-lrcDQVzA.ttf  [39m[1m[2m 79.16 kB[22m[1m[22m
+[2mdist/[22m[2massets/[22m[35mRolePicker-BgwNWjpW.css             [39m[1m[2m  0.39 kB[22m[1m[22m[2m │ gzip:   0.26 kB[22m
+[2mdist/[22m[2massets/[22m[35mAcquisitionPanel-UiO7PClW.css       [39m[1m[2m  0.74 kB[22m[1m[22m[2m │ gzip:   0.36 kB[22m
+[2mdist/[22m[2massets/[22m[35mMarketPanel-DrZ9KgzH.css            [39m[1m[2m  0.89 kB[22m[1m[22m[2m │ gzip:   0.44 kB[22m
+[2mdist/[22m[2massets/[22m[35mItemCard-CkCUtSXT.css               [39m[1m[2m  1.02 kB[22m[1m[22m[2m │ gzip:   0.43 kB[22m
+[2mdist/[22m[2massets/[22m[35mWorkshopPanel-C8IvObKn.css          [39m[1m[2m  1.81 kB[22m[1m[22m[2m │ gzip:   0.67 kB[22m
+[2mdist/[22m[2massets/[22m[35mEquipmentView-rxclIZqw.css          [39m[1m[2m  1.94 kB[22m[1m[22m[2m │ gzip:   0.74 kB[22m
+[2mdist/[22m[2massets/[22m[35mMansionPanel-BXnyFyze.css           [39m[1m[2m  2.66 kB[22m[1m[22m[2m │ gzip:   0.77 kB[22m
+[2mdist/[22m[2massets/[22m[35mNpcSheet-CHmUqYCi.css               [39m[1m[2m  3.09 kB[22m[1m[22m[2m │ gzip:   0.96 kB[22m
+[2mdist/[22m[2massets/[22m[35mSoloWeekReport-WaDJP6zV.css         [39m[1m[2m  4.26 kB[22m[1m[22m[2m │ gzip:   1.20 kB[22m
+[2mdist/[22m[2massets/[22m[35mindex-DoJjWli4.css                  [39m[1m[2m 28.06 kB[22m[1m[22m[2m │ gzip:   5.87 kB[22m
+[2mdist/[22m[2massets/[22m[36mRolePicker-B6HfUxgb.js              [39m[1m[2m  1.68 kB[22m[1m[22m[2m │ gzip:   0.91 kB[22m
+[2mdist/[22m[2massets/[22m[36mMarketPanel-IL0upmkP.js             [39m[1m[2m  4.75 kB[22m[1m[22m[2m │ gzip:   2.04 kB[22m
+[2mdist/[22m[2massets/[22m[36mItemCard-DkNtmXV4.js                [39m[1m[2m  4.78 kB[22m[1m[22m[2m │ gzip:   1.80 kB[22m
+[2mdist/[22m[2massets/[22m[36mWorkshopPanel-7efKX-kK.js           [39m[1m[2m  8.01 kB[22m[1m[22m[2m │ gzip:   3.28 kB[22m
+[2mdist/[22m[2massets/[22m[36mAcquisitionPanel-pDim4dy7.js        [39m[1m[2m  9.33 kB[22m[1m[22m[2m │ gzip:   3.76 kB[22m
+[2mdist/[22m[2massets/[22m[36mEquipmentView-J8kzH4BT.js           [39m[1m[2m 10.36 kB[22m[1m[22m[2m │ gzip:   4.52 kB[22m
+[2mdist/[22m[2massets/[22m[36mMansionPanel-CzHiEodp.js            [39m[1m[2m 15.44 kB[22m[1m[22m[2m │ gzip:   5.03 kB[22m
+[2mdist/[22m[2massets/[22m[36mNpcSheet-Bz5SOwZU.js                [39m[1m[2m 23.96 kB[22m[1m[22m[2m │ gzip:   8.45 kB[22m
+[2mdist/[22m[2massets/[22m[36mSoloWeekReport-BSGjRoE6.js          [39m[1m[2m 39.78 kB[22m[1m[22m[2m │ gzip:  12.19 kB[22m
+[2mdist/[22m[2massets/[22m[36mindex-AZ0Dt4w-.js                   [39m[1m[33m621.58 kB[39m[22m[2m │ gzip: 201.01 kB[22m
+[33m
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 2.85s[39m
+
+> build-settlement@0.1.0 test:smoke
+> playwright test
+
+
+Running 554 tests using 1 worker
+
+  ✘    1 [chromium] › tests/e2e/acquisition.spec.ts:25:1 › acquisition loading respects focus moved to page text on resolve and reject (2ms)
+  ✘    2 [chromium] › tests/e2e/acquisition.spec.ts:76:3 › acquisition panels, keyboard bids and real report rows at 1280px (1ms)
+  ✘    3 [chromium] › tests/e2e/acquisition.spec.ts:76:3 › acquisition panels, keyboard bids and real report rows at 1600px (2ms)
+  ✘    4 [chromium] › tests/e2e/acquisition.spec.ts:150:1 › sells a market slave and releases a servant from the roster with exact weekly rows (1ms)
+  ✘    5 [chromium] › tests/e2e/acquisition.spec.ts:183:1 › round-trips the largest representative 100-NPC market checkpoint through IndexedDB and JSON (1ms)
+  ✘    6 [chromium] › tests/e2e/acquisition.spec.ts:255:3 › acquisition tabs fit 320px and selecting an ordinary tile restores management focus (1ms)
+  ✘    7 [chromium] › tests/e2e/acquisition.spec.ts:255:3 › acquisition tabs fit 375px and selecting an ordinary tile restores management focus (1ms)
+  ✘    8 [chromium] › tests/e2e/autosave.spec.ts:28:1 › On by default: Plan next week writes one checkpoint equal to the real export (1ms)
+  ✘    9 [chromium] › tests/e2e/autosave.spec.ts:38:1 › Off: End Week and Plan next week leave the slot and checkpoint IO unchanged (1ms)
+  ✘   10 [chromium] › tests/e2e/autosave.spec.ts:45:1 › Write failure: the exact autosave status appears and previous bytes survive (1ms)
+  ✘   11 [chromium] › tests/e2e/autosave.spec.ts:53:1 › Never: creating a New Game and importing a checkpoint do not autosave (1ms)
+  ✘   12 [chromium] › tests/e2e/character-life-boundary.spec.ts:282:1 › same-session UI projection through assignment and full week (1ms)
+  ✘   13 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 375px (1ms)
+  ✘   14 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:8:3 › Goods stock accessibility at 1280px (1ms)
+  ✘   15 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 1600px › native control text preserves active and inactive contrast (1ms)
+  ✘   16 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 1600px › life shell accessibility baseline (1ms)
+  ✘   17 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 1600px › long character and report content reflows (1ms)
+  ✘   18 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 1280px › native control text preserves active and inactive contrast (1ms)
+  ✘   19 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 1280px › life shell accessibility baseline (1ms)
+  ✘   20 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 1280px › long character and report content reflows (1ms)
+  ✘   21 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 375px › native control text preserves active and inactive contrast (1ms)
+  ✘   22 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 375px › life shell accessibility baseline (1ms)
+  ✘   23 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 375px › long character and report content reflows (1ms)
+  ✘   24 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:213:5 › accessibility at 320px › native control text preserves active and inactive contrast (1ms)
+  ✘   25 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:253:5 › accessibility at 320px › life shell accessibility baseline (1ms)
+  ✘   26 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:334:5 › accessibility at 320px › long character and report content reflows (2ms)
+  ✘   27 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:407:1 › ledger font family at 1280px (1ms)
+  ✘   28 [chromium] › tests/e2e/character-life-navigation-accessibility.spec.ts:413:1 › ledger fonts blocked reflows at 375px with 44px buttons (1ms)
+  ✘   29 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 320px (1ms)
+  ✘   30 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 375px (1ms)
+  ✘   31 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1280px (1ms)
+  ✘   32 [chromium] › tests/e2e/character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1600px (1ms)
+  ✘   33 [chromium] › tests/e2e/character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 375px (1ms)
+  ✘   34 [chromium] › tests/e2e/character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 1280px (1ms)
+  ✘   35 [chromium] › tests/e2e/character-life-navigation.spec.ts:155:1 › leaving Report does not acknowledge the week (1ms)
+  ✘   36 [chromium] › tests/e2e/character-life-navigation.spec.ts:195:1 › food stock remains reachable when sidebar collapses (1ms)
+  ✘   37 [chromium] › tests/e2e/character-life-navigation.spec.ts:220:1 › report calendar parser reconstructs absolute weeks independently (1ms)
+  ✘   38 [chromium] › tests/e2e/character-life-navigation.spec.ts:225:1 › fulfillment states match strip and report (1ms)
+  ✘   39 [chromium] › tests/e2e/character-life-navigation.spec.ts:252:1 › near-full requirement track retains 99.99 percent exactly (1ms)
+  ✘   40 [chromium] › tests/e2e/character-life-navigation.spec.ts:266:1 › all Life calendar surfaces cross year boundaries (1ms)
+  ✘   41 [chromium] › tests/e2e/character-life-navigation.spec.ts:301:1 › rejected load keeps absolute week 41 diagnostic beside Year 2 presentation (1ms)
+  ✘   42 [chromium] › tests/e2e/character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Information (1ms)
+  ✘   43 [chromium] › tests/e2e/character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Player (1ms)
+  ✘   44 [chromium] › tests/e2e/character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Population (1ms)
+  ✘   45 [chromium] › tests/e2e/character-life-navigation.spec.ts:348:3 › full-body placeholder preserves profile disclosure at 375px (1ms)
+  ✘   46 [chromium] › tests/e2e/character-life-navigation.spec.ts:348:3 › full-body placeholder preserves profile disclosure at 1280px (1ms)
+  ✘   47 [chromium] › tests/e2e/character-life-navigation.spec.ts:412:1 › age-17 checkpoint rejection preserves the valid profile and open adult disclosure (2ms)
+  ✘   48 [chromium] › tests/e2e/character-life-navigation.spec.ts:439:1 › one character window remembers areas and closes new-person disclosures (1ms)
+  ✘   49 [chromium] › tests/e2e/character-life-navigation.spec.ts:497:1 › inventory shows equipment and player unavailable areas stay honest (1ms)
+  ✘   50 [chromium] › tests/e2e/character-life-navigation.spec.ts:520:1 › NPC Work uses the displayed post and reports stale choices locally (1ms)
+  ✘   51 [chromium] › tests/e2e/character-life-navigation.spec.ts:588:1 › life shell navigation is read-only (2ms)
+  ✘   52 [chromium] › tests/e2e/character-life-navigation.spec.ts:620:1 › city actions retain costs and targeted errors (2ms)
+  ✘   53 [chromium] › tests/e2e/character-life-navigation.spec.ts:667:1 › turn repeat is guarded without stealing focus (1ms)
+  ✘   54 [chromium] › tests/e2e/character-life-navigation.spec.ts:719:1 › unavailable Life Plan next week is visibly inactive (1ms)
+  ✘   55 [chromium] › tests/e2e/character-life-navigation.spec.ts:756:1 › report oracle formatter preserves grouped exact milli values (2ms)
+  ✘   56 [chromium] › tests/e2e/character-life-navigation.spec.ts:762:1 › report oracle parser preserves grouped exact milli integers (2ms)
+  ✘   57 [chromium] › tests/e2e/character-life-navigation.spec.ts:768:1 › report oracle parser rejects malformed grouping and sub-milli precision (2ms)
+  ✘   58 [chromium] › tests/e2e/character-life-navigation.spec.ts:772:1 › UI snapshots retain ErrorLog history, counts and diagnostic feedback (1ms)
+  ✘   59 [chromium] › tests/e2e/character-life-navigation.spec.ts:793:1 › checkpoint feedback normalization rejects unrelated diagnostic changes (2ms)
+  ✘   60 [chromium] › tests/e2e/character-life-navigation.spec.ts:823:1 › unapplied drafts survive navigation with committed-only resolution (1ms)
+  ✘   61 [chromium] › tests/e2e/character-life-navigation.spec.ts:881:1 › unapplied drafts follow distinct workforce and post lifetimes (1ms)
+  ✘   62 [chromium] › tests/e2e/character-life-navigation.spec.ts:939:3 › same-id load resets UI only after publication: Continue (1ms)
+  ✘   63 [chromium] › tests/e2e/character-life-navigation.spec.ts:966:3 › same-ID Player private disclosure resets on successful Continue (1ms)
+  ✘   64 [chromium] › tests/e2e/character-life-navigation.spec.ts:939:3 › same-id load resets UI only after publication: Import (1ms)
+  ✘   65 [chromium] › tests/e2e/character-life-navigation.spec.ts:966:3 › same-ID Player private disclosure resets on successful Import (1ms)
+  ✘   66 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: invalid JSON (1ms)
+  ✘   67 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: incompatible schema (1ms)
+  ✘   68 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: oversize (1ms)
+  ✘   69 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: invalid local Continue (1ms)
+  ✘   70 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: read rejection (1ms)
+  ✘   71 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: Report phase (1ms)
+  ✘   72 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: stale revision (2ms)
+  ✘   73 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: superseded reads (1ms)
+  ✘   74 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: newer Import (1ms)
+  ✘   75 [chromium] › tests/e2e/character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: later Continue (1ms)
+  ✘   76 [chromium] › tests/e2e/character-life-navigation.spec.ts:1083:1 › rejected and superseded loads preserve UI intent: open Player disclosure (1ms)
+  ✘   77 [chromium] › tests/e2e/character-life-navigation.spec.ts:1096:1 › rejected and superseded loads preserve UI intent: targeted workforce error (1ms)
+  ✘   78 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: shortage (1ms)
+  ✘   79 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: zero (1ms)
+  ✘   80 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: precision (1ms)
+  ✘   81 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: service (1ms)
+  ✘   82 [chromium] › tests/e2e/character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: empty (1ms)
+  ✘   83 [chromium] › tests/e2e/character-life-navigation.spec.ts:1161:5 › player flows at 1280px › F1 weekly turn — keyboard (1ms)
+  ✘   84 [chromium] › tests/e2e/character-life-navigation.spec.ts:1232:5 › player flows at 1280px › turn pointer repeats remain guarded (1ms)
+  ✘   85 [chromium] › tests/e2e/character-life-navigation.spec.ts:1263:5 › player flows at 1280px › F2 manager assignment — keyboard (2ms)
+  ✘   86 [chromium] › tests/e2e/character-life-navigation.spec.ts:1303:5 › player flows at 1280px › F3 read people (1ms)
+  ✘   87 [chromium] › tests/e2e/character-life-navigation.spec.ts:1371:5 › player flows at 1280px › F4 session reset and atomic failures (1ms)
+  ✘   88 [chromium] › tests/e2e/character-life-navigation.spec.ts:1161:5 › player flows at 375px › F1 weekly turn — keyboard (1ms)
+  ✘   89 [chromium] › tests/e2e/character-life-navigation.spec.ts:1232:5 › player flows at 375px › turn pointer repeats remain guarded (1ms)
+  ✘   90 [chromium] › tests/e2e/character-life-navigation.spec.ts:1263:5 › player flows at 375px › F2 manager assignment — keyboard (1ms)
+  ✘   91 [chromium] › tests/e2e/character-life-navigation.spec.ts:1303:5 › player flows at 375px › F3 read people (1ms)
+  ✘   92 [chromium] › tests/e2e/character-life-navigation.spec.ts:1371:5 › player flows at 375px › F4 session reset and atomic failures (1ms)
+  ✘   93 [chromium] › tests/e2e/character-life-navigation.spec.ts:1440:1 › B2 Report view switches after End Week and guards double Enter (1ms)
+  ✘   94 [chromium] › tests/e2e/character-life-navigation.spec.ts:1463:1 › B2 City Report City preserves export and saved checkpoint (1ms)
+  ✘   95 [chromium] › tests/e2e/character-life-navigation.spec.ts:1480:1 › B2 pending load error remains visible while Report is selected (1ms)
+  ✘   96 [chromium] › tests/e2e/character-life.spec.ts:23:1 › start screen shows Character Life with New Game, Continue locally, Import (1ms)
+  ✘   97 [chromium] › tests/e2e/character-life.spec.ts:33:1 › Create character is disabled until a name is entered; age 17 shows the age message (1ms)
+  ✘   98 [chromium] › tests/e2e/character-life.spec.ts:55:1 › Next/Back keep entered values across tabs; arrow keys move between tabs (1ms)
+  ✘   99 [chromium] › tests/e2e/character-life.spec.ts:93:1 › Cancel returns to start and a new draft is empty (1ms)
+  ✘  100 [chromium] › tests/e2e/character-life.spec.ts:110:1 › double click on Create character opens exactly one game (1ms)
+  ✘  101 [chromium] › tests/e2e/character-life.spec.ts:125:1 › preset changes appearance fields; Review shows the short line (1ms)
+  ✘  102 [chromium] › tests/e2e/character-life.spec.ts:145:1 › private adult section is collapsed by default and records optional values (1ms)
+  ✘  103 [chromium] › tests/e2e/character-life.spec.ts:164:1 › Continue locally with empty slot shows the message and stays on start (1ms)
+  ✘  104 [chromium] › tests/e2e/character-life.spec.ts:173:1 › importing a foreign file shows the Character Life message and stays on start (1ms)
+  ✘  105 [chromium] › tests/e2e/character-life.spec.ts:213:1 › after creation the Player window is alone; importing 3 generated NPCs opens one profile at a time (1ms)
+  ✘  106 [chromium] › tests/e2e/character-life.spec.ts:250:1 › assigning a Hall resident to field-1 changes its long text to "currently manages the Farm." (1ms)
+  ✘  107 [chromium] › tests/e2e/character-life.spec.ts:262:1 › Private section is collapsed by default (1ms)
+  ✘  108 [chromium] › tests/e2e/character-life.spec.ts:274:1 › Save locally, reload, Continue locally restores player name, profiles and posts (1ms)
+  ✘  109 [chromium] › tests/e2e/character-life.spec.ts:293:1 › Export then Import in a new game restores the session; file name matches the life pattern (1ms)
+  ✘  110 [chromium] › tests/e2e/character-life.spec.ts:312:1 › importing an NPC-world export into world-life is rejected with the Character Life incompatible message and nothing changes (1ms)
+  ✘  111 [chromium] › tests/e2e/character-life.spec.ts:326:1 › life Save locally leaves the NPC-world and world slots unchanged (1ms)
+  ✘  112 [chromium] › tests/e2e/character-life.spec.ts:340:1 › Life report and checkpoint operations preserve every other-mode slot byte-for-byte (1ms)
+  ✘  113 [chromium] › tests/e2e/character-life.spec.ts:359:1 › Import during Report shows "Choose Plan next week before importing." (1ms)
+  ✘  114 [chromium] › tests/e2e/character-life.spec.ts:416:1 › 64-character unbroken name, birth name, label and biography stay inside their cards at 375px (1ms)
+  ✘  115 [chromium] › tests/e2e/character-life.spec.ts:421:1 › desktop profiles are unaffected: short values stay on one line and long text still fits at 1280px (1ms)
+  ✘  116 [chromium] › tests/e2e/crafting.spec.ts:33:1 › C1 1280 builds a Smithy, refines 2 Iron, upgrades a Player ring, cancels, brews and receives outputs (1ms)
+  ✘  117 [chromium] › tests/e2e/crafting.spec.ts:75:1 › C1 keyboard Place and Cancel keep surviving focus, and hidden Brew never enters Characters tab order (1ms)
+  ✘  118 [chromium] › tests/e2e/crafting.spec.ts:93:1 › C1 Hospital and Drug Store Brew tabs permit unstaffed orders and preserve the default Buy path (1ms)
+  ✘  119 [chromium] › tests/e2e/crafting.spec.ts:107:1 › C1 queue holds inputs/Money, shows ready outputs, and failed cancel stays atomic with a panel error (2ms)
+  ✘  120 [chromium] › tests/e2e/crafting.spec.ts:122:1 › F1 no-Herbs Hospital forecast agrees with End Week and explains why the queue waits (1ms)
+  ✘  121 [chromium] › tests/e2e/crafting.spec.ts:157:1 › C2 Common/Rare cards name the Smithy material; Epic and Legendary cards have no upgrade hint (1ms)
+  ✘  122 [chromium] › tests/e2e/crafting.spec.ts:167:1 › C2 Quartermaster visible tables reconstruct every craft event, waiting output and idle workshop (1ms)
+  ✘  123 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility smithy-queue at 1280 (1ms)
+  ✘  124 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility brew-tab at 1280 (1ms)
+  ✘  125 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility drug-store-brew at 1280 (2ms)
+  ✘  126 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility quartermaster-rows at 1280 (1ms)
+  ✘  127 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility smithy-queue at 1600 (1ms)
+  ✘  128 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility brew-tab at 1600 (1ms)
+  ✘  129 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility drug-store-brew at 1600 (1ms)
+  ✘  130 [chromium] › tests/e2e/crafting.spec.ts:219:3 › C2 accessibility quartermaster-rows at 1600 (1ms)
+  ✘  131 [chromium] › tests/e2e/crafting.spec.ts:237:33 › C2 new workshops and report reflow at 320 (2ms)
+  ✘  132 [chromium] › tests/e2e/crafting.spec.ts:237:33 › C2 new workshops and report reflow at 375 (2ms)
+  ✘  133 [chromium] › tests/e2e/crime.spec.ts:11:55 › robbery report and resulting state match the crafted save (2ms)
+  ✘  134 [chromium] › tests/e2e/crime.spec.ts:11:55 › raid report and resulting state match the crafted save (2ms)
+  ✘  135 [chromium] › tests/e2e/crime.spec.ts:11:55 › wound report and resulting state match the crafted save (2ms)
+  ✘  136 [chromium] › tests/e2e/crime.spec.ts:24:1 › assassination clears checkpoint, Continue refuses and New Game works (2ms)
+  ✘  137 [chromium] › tests/e2e/crisis.spec.ts:11:1 › Demand card locks End Week; Pay applies once and appears in the next report (2ms)
+  ✘  138 [chromium] › tests/e2e/crisis.spec.ts:18:1 › all choices show availability reasons and dispatch through Information (1ms)
+  ✘  139 [chromium] › tests/e2e/crisis.spec.ts:23:1 › last hungry Rebellion week clears save; reload offers New Game at Calm (2ms)
+  ✘  140 [chromium] › tests/e2e/crisis.spec.ts:29:1 › Fallen screen New Game opens Character Creation directly (1ms)
+  ✘  141 [chromium] › tests/e2e/crisis.spec.ts:32:1 › normal End Week preserves a manual checkpoint byte-for-byte (1ms)
+  ✘  142 [chromium] › tests/e2e/crisis.spec.ts:38:1 › B2 pending crisis dispatches from Report and leaves the view selected (1ms)
+  ✘  143 [chromium] › tests/e2e/difficulty.spec.ts:6:3 › New Game difficulty is keyboard-selectable and survives storage at 1280 (1ms)
+  ✘  144 [chromium] › tests/e2e/difficulty.spec.ts:6:3 › New Game difficulty is keyboard-selectable and survives storage at 1600 (2ms)
+  ✘  145 [chromium] › tests/e2e/error-log.spec.ts:45:1 › both entries expose an English panel; real JSON download persists on its origin while games reset (1ms)
+  ✘  146 [chromium] › tests/e2e/error-log.spec.ts:71:1 › real guard failures and alternating global errors retain only the last five groups (1ms)
+  ✘  147 [chromium] › tests/e2e/error-log.spec.ts:91:5 › weekly throw dispatcher failure never records or renders arbitrary error data (1ms)
+  ✘  148 [chromium] › tests/e2e/error-log.spec.ts:91:5 › weekly unknown dispatcher failure never records or renders arbitrary error data (1ms)
+  ✘  149 [chromium] › tests/e2e/error-log.spec.ts:109:1 › global capture ignores raw event objects and resources, bounds storms, and uses the latest mode clock without network (1ms)
+  ✘  150 [chromium] › tests/e2e/error-log.spec.ts:141:1 › weekly native uncaught errors and rejected promises are captured after initialization without exporting their contents (1ms)
+  ✘  151 [chromium] › tests/e2e/error-log.spec.ts:155:1 › production keeps old R1 log records on its origin and captures the new Weekly clock without bridging regression storage (1ms)
+  ✘  152 [chromium] › tests/e2e/error-log.spec.ts:180:3 › getter storage failure keeps export and gameplay working in RAM without retries (1ms)
+  ✘  153 [chromium] › tests/e2e/error-log.spec.ts:180:3 › quota storage failure keeps export and gameplay working in RAM without retries (2ms)
+  ✘  154 [chromium] › tests/e2e/error-log.spec.ts:199:1 › corrupt storage discards only the logger key; export failure keeps the in-memory log (1ms)
+  ✘  155 [chromium] › tests/e2e/error-log.spec.ts:213:1 › panel remains usable with no active settlement and keyboard-triggered download (1ms)
+  ✓  156 [chromium] › tests/e2e/first-download.spec.ts:49:1 › the first download is under 250,000 B gzip (27ms)
+  ✘  157 [chromium] › tests/e2e/first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens (1ms)
+  ✘  158 [chromium] › tests/e2e/first-download.spec.ts:68:1 › opening a panel loads its own file (1ms)
+  ✘  159 [chromium] › tests/e2e/first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working (1ms)
+  ✘  160 [chromium] › tests/e2e/first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable (2ms)
+  ✘  161 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load focuses its heading after loading at 1280px (1ms)
+  ✘  162 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load keeps the next-week control focused at 1280px (1ms)
+  ✘  163 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load keeps body focus after success at 1280px (1ms)
+  ✘  164 [chromium] › tests/e2e/first-download.spec.ts:201:3 › a held report load keeps body focus after failure at 1280px (1ms)
+  ✘  165 [chromium] › tests/e2e/first-download.spec.ts:259:1 › a held report load keeps focus inside the Information dialog at 1280px (1ms)
+  ✘  166 [chromium] › tests/e2e/first-download.spec.ts:291:1 › a held report load followed by End Week uses the resolved report and focus at 1280px (2ms)
+  ✘  167 [chromium] › tests/e2e/garrison.spec.ts:8:1 › New Game shows zero soldiers and fits both widths (1ms)
+  ✘  168 [chromium] › tests/e2e/garrison.spec.ts:12:1 › Watch House staffing, level-two capacity and three-worker refusal (1ms)
+  ✘  169 [chromium] › tests/e2e/garrison.spec.ts:21:1 › crafted raid reports garrison deaths with complete Order parity (1ms)
+  ✘  170 [chromium] › tests/e2e/goods-stock.spec.ts:5:85 › Society five-week report and navigation parity at 375px (1ms)
+  ✘  171 [chromium] › tests/e2e/goods-stock.spec.ts:5:85 › Society five-week report and navigation parity at 1280px (1ms)
+  ✘  172 [chromium] › tests/e2e/home-robbery.spec.ts:21:3 › renders and answers the normal home robbery at 1280 (1ms)
+  ✘  173 [chromium] › tests/e2e/home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1280 (1ms)
+  ✘  174 [chromium] › tests/e2e/home-robbery.spec.ts:21:3 › renders and answers the easy home robbery at 1600 (1ms)
+  ✘  175 [chromium] › tests/e2e/home-robbery.spec.ts:90:3 › describes all controls blocked by the Money reserve at 1600 (1ms)
+  ✘  176 [chromium] › tests/e2e/home-robbery.spec.ts:137:1 › rejects a robbery card one milli above Money and preserves the session and local checkpoint (1ms)
+  ✘  177 [chromium] › tests/e2e/home-robbery.spec.ts:160:1 › shows the exact card exposure and option losses after a permitted donation (1ms)
+  ✘  178 [chromium] › tests/e2e/home-robbery.spec.ts:181:1 › blocks a 5 Money Market purchase only while the same balance includes a 4 Money hold (1ms)
+  ✘  179 [chromium] › tests/e2e/home-robbery.spec.ts:220:1 › shows crisis first and resumes between the two answers from IndexedDB and JSON (1ms)
+  ✘  180 [chromium] › tests/e2e/household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1280 (1ms)
+  ✘  181 [chromium] › tests/e2e/household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1600 (1ms)
+  ✘  182 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of a real v13 checkpoint keeps the older-version alert (1ms)
+  ✘  183 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of malformed JSON explains that the game was preserved (1ms)
+  ✘  184 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of a robbery card one milli above Money explains that the game was preserved (1ms)
+  ✘  185 [chromium] › tests/e2e/import-alert.spec.ts:58:3 › in-game import of a file over 1 MiB keeps the size alert (1ms)
+  ✘  186 [chromium] › tests/e2e/import-alert.spec.ts:75:1 › in-game import during Report keeps the phase alert (1ms)
+  ✘  187 [chromium] › tests/e2e/items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state (1ms)
+  ✘  188 [chromium] › tests/e2e/items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects (1ms)
+  ✘  189 [chromium] › tests/e2e/items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels (1ms)
+  ✘  190 [chromium] › tests/e2e/items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect (1ms)
+  ✘  191 [chromium] › tests/e2e/items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell (1ms)
+  ✘  192 [chromium] › tests/e2e/items.spec.ts:104:1 › C2 claims temporary storage through the command path (1ms)
+  ✘  193 [chromium] › tests/e2e/items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health (1ms)
+  ✘  194 [chromium] › tests/e2e/items.spec.ts:125:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards (1ms)
+  ✘  195 [chromium] › tests/e2e/items.spec.ts:131:1 › C2 health line and wounds death letter use the exact approved copy (1ms)
+  ✘  196 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility equipment at 1280 (1ms)
+  ✘  197 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility market at 1280 (1ms)
+  ✘  198 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility potions at 1280 (1ms)
+  ✘  199 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility letters at 1280 (2ms)
+  ✘  200 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility equipment at 1600 (2ms)
+  ✘  201 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility market at 1600 (2ms)
+  ✘  202 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility potions at 1600 (2ms)
+  ✘  203 [chromium] › tests/e2e/items.spec.ts:173:93 › C2 accessibility letters at 1600 (2ms)
+  ✘  204 [chromium] › tests/e2e/items.spec.ts:189:1 › C1 card preview and keyboard equip on a posted NPC change the next report (2ms)
