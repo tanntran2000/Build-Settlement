@@ -1,5 +1,5 @@
 diff --git a/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts b/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts
-index b9b02384..7f829eea 100644
+index b9b02384..6a374d7f 100644
 --- a/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts
 +++ b/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts
 @@ -387,6 +387,8 @@ const EXPECTED = {
@@ -20,7 +20,7 @@ index b9b02384..7f829eea 100644
 +  ['missing unidentified text', 'text.unidentifiedMan', null, 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', true],
 +  ['empty unidentified text', 'text.unidentifiedMan', '', 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', false],
 +  ['missing confrontation text', 'text.confrontation', null, 'npc-ntr.json#text.confrontation: expected nonempty string', true],
-+  ['empty confrontation text', 'text.confrontation', '', 'npc-ntr.json#text.confrontation: expected nonempty string'],
++  ['empty confrontation text', 'text.confrontation', '', 'npc-ntr.json#text.confrontation: expected nonempty string', false],
 +  ['confrontation without name', 'text.confrontation', 'An unanswered confrontation.', 'npc-ntr.json#text.confrontation: expected {name}', false],
 +] as const)('E2B2_DATA_TEXT rejects %s with its exact path and rule', (_name, path, value, message, remove) => {
 +  const raw = structuredClone(currentData()); put(raw, path, value, remove);
@@ -616,7 +616,7 @@ new file mode 100644
 +    level(n, 75, 'corrupted'); n.ntr.letGo = true; if (mode === 'absent') due(s);
 +    s.city.society!.items.equipped[n.character.id] = { necklace: { id: 1, defId: 'ledger-of-plenty' } }; s.city.society!.items.nextItemId = 2;
 +    rolls(); const before = JSON.stringify(s), ctx = core.buildItemWeekContext(s);
-+    const expectedContext = { ...ctx, postSkills: mode === 'absent' ? {} : { 'field-1': { management: 60, technical: 63, medical: 42, combat: 28, negotiation: 14 } },
++    const expectedContext: core.ItemWeekContext = { ...ctx, postSkills: mode === 'absent' ? {} : { 'field-1': { management: 60, technical: 63, medical: 42, combat: 28, negotiation: 14 } },
 +    postTraits: mode === 'absent' ? {} : { 'field-1': ['ledger'] } };
 +    const raw = resolveWorkshopOperation(s.city, s.npcs), prepared = resolveWorkshopOperation(s.city, expectedContext);
 +    expect(raw).toStrictEqual(prepared); expect(resolveWorkshopOperation(s.city, ctx)).toStrictEqual(prepared);

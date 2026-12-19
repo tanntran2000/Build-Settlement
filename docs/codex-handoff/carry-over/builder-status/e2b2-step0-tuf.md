@@ -31,3 +31,19 @@ Baseline **268/268 đạt**. Typecheck exit **2**: `TS2345`, tuple tại dòng 5
 Hồ sơ: [RED-REPORT.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/RED-REPORT.md). Có patch **555 dòng / 8 file test**, kết quả JSON và checksum đã xác minh. Không sửa mã sản phẩm, commit, push hay mở PR.
 
 Tiếp theo, dưới 2 phút: Orchestrator đọc phần sửa dòng 596 và phát brief release để tiếp tục.
+
+## 2026-12-19T06:29:23Z — Builder HOLD, E2b.2 RED r2: two protected C16 controls fail
+
+- Same thread, run 3, completed. Release `e2b2-red-tuf-r2.md` (e6a541ff), sent in full ~06:22Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi r2 và TASK-10".
+- T3 Claude checked: worktree p7e-e2b2 HEAD `000cf9744f44da28df01acddae0e29151889d37e`, 8 changed paths, nothing staged, no commit; `feat/p7e-e2b2-ntr-behaviour` absent on origin; `delivery/SHA256SUMS.txt` all OK; 31 files, none over 5 MB. Whole `p7e-e2b2/` re-synced.
+- RED-REPORT.md: typecheck 0, lint 0; RED 86 failed / 254 passed (matches cloud). 84 intended failures; 2 protected `C16_DATA_DIVISOR` acceptance controls (values 1 and 100) fail at `npc-ntr-data.test.ts:575` because line 571 clones `EXPECTED`, which now carries the two new text keys that base's closed schema rejects. Builder proposes, not applied: line 571 `structuredClone(EXPECTED)` → `structuredClone(currentData())`, assertions unchanged.
+
+Builder final message, verbatim:
+
+**HOLD — r2 bàn giao 4/4; gpt-6.1-sol / xhigh.**
+
+Typecheck và lint **exit 0**. RED **86 lỗi / 254 đạt**, khớp cloud: 84 lỗi đúng mục tiêu, nhưng **2 control C16** lỗi tại dòng 575 nên chưa đạt nghiệm thu.
+
+Hồ sơ: [RED-REPORT.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/RED-REPORT.md). Checksum đã xác minh; không sửa sản phẩm, commit hay push.
+
+Tiếp theo, dưới 2 phút: Orchestrator duyệt đề xuất đổi fixture tại dòng 571 và gửi release tiếp theo.
