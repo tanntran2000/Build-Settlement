@@ -1537,7 +1537,7 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
                 extras: fields(['mouth', 'vagina'], tuple([text, stat])), labels: ntrMap(text) }),
             text: ntrObject({ warning: fields(['harassment', 'encounter'], template('{name}')), excuse: list(template('{name}')),
                 event: fields(['harassment', 'encounter'], template('{name}')), tierUp: fields(['curious', 'willing', 'corrupted'], template('{name}')),
-                stranger: text, letGo: template('{name}'), peeked: template('{spot}'), caught: template('{name}'), view: ntrMap(text) }),
+                stranger: text, unidentifiedMan: text, confrontation: template('{name}'), letGo: template('{name}'), peeked: template('{spot}'), caught: template('{name}'), view: ntrMap(text) }),
             peek: ntrObject({ caughtPercent: stat, caughtMax: nonnegative, coverPerCatchPercent: stat, stylePerCatch: stat,
                 spots: fields(spots, text), clearPercent: stat, views, spotCover: fields(spots, text) }),
         })(value, ref, '');

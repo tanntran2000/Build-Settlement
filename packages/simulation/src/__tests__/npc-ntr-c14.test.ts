@@ -109,7 +109,11 @@ it.each([false, true])('C14_F2 all outcomes precede planning with reversed stora
   expect(next.city.society!.corruption).toBe(1);
   expect(next.npcs.find(npc => npc.character.id === early.character.id)!.ntr.planned, 'C14_F2 target: final Corruption raises 10 percent to 10.1 percent').toStrictEqual(
     { week: s.city.world.week + 1, kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false });
-  expect(lines).toStrictEqual([{ npcId: early.character.id, line: 'warning', text: `Someone keeps lingering near ${early.character.name} at the Retainers' Hall.` }]);
+  expect(lines).toStrictEqual([
+    { npcId: late.character.id, line: 'event', text: late.character.name + ' spent the night with a stranger at the Slum.' },
+    { npcId: late.character.id, line: 'confrontation', text: late.character.name + ' has an unanswered confrontation.' },
+    { npcId: early.character.id, line: 'warning', text: `Someone keeps lingering near ${early.character.name} at the Retainers' Hall.` },
+  ]);
   expect(s).toStrictEqual(before);
 });
 it.each([[false, 0.249999, true], [false, 0.25, false], [true, 0.349999, true], [true, 0.35, false]] as const)(

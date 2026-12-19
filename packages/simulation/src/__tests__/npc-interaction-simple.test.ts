@@ -392,7 +392,7 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
   if (measurement) {
     const expectedHead = process.env.P7E_E2_MEASURE_CANDIDATE ? process.env.P7E_E2_EXPECT_HEAD : undefined;
     if (process.env.P7E_E2_MEASURE_CANDIDATE) expect(typeof expectedHead).toBe('string');
-    const report = measurePinnedMain(measurement, expectedHead);
+    const report = measurePinnedMain(measurement, expectedHead, process.env.P7E_E2_INPUT_PREFIX);
     expect(report.met, JSON.stringify({ capMedianMs: report.capMedianMs, checkpoints: report.rows.map(row => ({ label: row.label, median: row.median, p95: row.p95, max: row.max, cold: row.cold })) })).toBe(true); return;
   }
   function replay(active = false) {

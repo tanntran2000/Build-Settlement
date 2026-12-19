@@ -509,3 +509,73 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () => 
   expect(replayed.hashes).toEqual(out.hashes);
   expect(replayed.weeksPlayed).toBe(4);
 }, TIMEOUT);
+
+type NtrCheck = (state: S) => GuardFailure | null;
+function ntrChecker(): NtrCheck {
+  const { properties } = bot(), value: unknown = Reflect.get(properties, 'checkNtrInvariants');
+  expect(typeof value, 'E2B2 target: independent checkNtrInvariants').toBe('function');
+  return value as NtrCheck;
+}
+it.each([
+  ['negative Live', (s: S) => { s.npcs[0].ntr.lanes[0].live = -1; }],
+  ['Live below Core', (s: S) => { s.npcs[0].ntr.lanes[0].core = 1; }],
+  ['Sharing above range', (s: S) => { s.npcs[0].ntr.sharing.live = 101; }],
+  ['regular without lane', (s: S) => { s.npcs[0].ntr.regulars.push({ id: 'r1', name: 'Aldric', socialClass: 'makers' }); }],
+  ['lane without regular', (s: S) => { s.npcs[0].ntr.lanes.push({ id: 'r1', live: 0, core: 0 }); }],
+  ['duplicate discovery', (s: S) => { s.npcs[0].ntr.discovered = ['strangers', 'strangers']; }],
+  ['choice without event', (s: S) => { s.npcs[0].ntr.choice = 'peek'; }],
+  ['caught cap', (s: S) => { s.npcs[0].ntr.caught = 4; }],
+  ['unknown view', (s: S) => { s.npcs[0].ntr.lastView = 'missing'; }],
+  ['future event week', (s: S) => { s.npcs[0].ntr.planned = { week: s.city.world.week + 2,
+    kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false }; }],
+  ['six cards', (s: S) => { s.npcs[0].ntr.confrontations = Array.from({ length: 6 }, (_, i) => ({
+    id: 'card-' + i, laneId: 'strangers', kind: 'harassment', week: 1 })); }],
+  ['duplicate card id', (s: S) => { s.npcs[0].ntr.confrontations = [0, 1].map(() => ({
+    id: 'same', laneId: 'strangers', kind: 'harassment', week: 1 })); }],
+  ['unknown card lane', (s: S) => { s.npcs[0].ntr.confrontations = [{ id: 'one', laneId: 'r1', kind: 'harassment', week: 1 }]; }],
+  ['letGo card', (s: S) => { s.npcs[0].ntr.letGo = true;
+    s.npcs[0].ntr.confrontations = [{ id: 'one', laneId: 'strangers', kind: 'harassment', week: 1 }]; }],
+] as const)('E2B2_GUARD_INVARIANT independently rejects %s', async (_name, change) => {
+  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js');
+  const state = mainFixture('hall-39', 1), before = snapshot(state); change(state);
+  const invalid = snapshot(state);
+  expect(ntrChecker()(state)).toStrictEqual({ property: 'P1', step: 0, message: 'NTR invariant failed.' });
+  expect(snapshot(state)).toBe(invalid); expect(snapshot(mainFixture('hall-39', 1))).toBe(before);
+});
+
+it('E2B2_GUARD_BODY rejects a broken sum independently and accepts an unidentified historical card', async () => {
+  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js');
+  const valid = mainFixture('hall-39', 1), n = valid.npcs[0]; n.ntr.confrontations = [
+    { id: 'unidentified', laneId: 'strangers', kind: 'harassment', week: 1 }];
+  const broken = structuredClone(valid); broken.npcs = broken.npcs.map(npc => structuredClone(npc));
+  broken.npcs[0].body.mouth!.how.cheating++;
+  const check = ntrChecker();
+  expect([check(valid), check(broken)]).toStrictEqual([null, { property: 'P1', step: 0, message: 'NTR body invariant failed.' }]);
+});
+
+it('E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane through checkStep', async () => {
+  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js');
+  const before = mainFixture('hall-39', 1), next = structuredClone(before);
+  next.npcs = next.npcs.map(npc => structuredClone(npc));
+  next.npcs[0].body = { mouth: { acts: { oral: { r1: 1 } }, how: { together: 0, cheating: 1, shared: 0 } } };
+  expect(isLiveCharacterLifeSessionState(next), 'Existing validator permits a known partner key without its lane').toBe(true);
+  const { properties } = bot();
+  expect(properties.checkStep(before, snapshot(before), { success: true, next }, false)).toStrictEqual({
+    property: 'P1', step: 0, message: 'NTR body partner has no lane.',
+  });
+});
+
+it('E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41', async () => {
+  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js'), { run } = bot();
+  const value: unknown = Reflect.get(run, 'createNtrTierTracker');
+  expect(typeof value, 'E2B2 target: createNtrTierTracker').toBe('function');
+  type Tracker = { observe(npcs: readonly core.WorldNpc[], workWeek: number): void; snapshot(): unknown };
+  const tracker = (value as () => Tracker)(), s = mainFixture('hall-39', 5);
+  for (const [i, n] of s.npcs.entries()) n.ntr.lanes[0] = { id: 'strangers', live: [25, 50, 75, 50, 100][i], core: 0 };
+  const source = snapshot(s); tracker.observe(s.npcs.slice(0, 3), 1);
+  expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 1, reached: { curious: 3, willing: 2, corrupted: 1 } });
+  const later = structuredClone(s.npcs.slice(0, 4)); later[1].ntr.lanes[0].live = 75;
+  tracker.observe(later, 40); tracker.observe(s.npcs, 41); tracker.observe(later, 40);
+  expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 40, reached: { curious: 4, willing: 3, corrupted: 2 } });
+  expect(snapshot(s)).toBe(source);
+});

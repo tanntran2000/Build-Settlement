@@ -1,4 +1,4 @@
-import { createPlayerActionLog, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
+import { createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
 import { recordNpcLifeEvent } from './npc-life-week.js';
 import { acceptPendingRefusal } from './npc-interaction-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -49,9 +49,12 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       (rivalAttention ? NPC_BONDS.bonds.jealousyRival.add : 0));
     const delta = others > 0 ? interactionDelta(npc, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]])
       : -NPC_INTERACTION.jealousy.decay;
-    npc.character.emotions.jealousy = others > 0 && darkTier > 0
+    const current = npc.character.emotions.jealousy;
+    const next = others > 0 && darkTier > 0
       ? interactionStat(npc, npc.character.emotions.jealousy, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]], 100 + NPC_BONDS.lordTraits.dark.jealousyPerTierPercent * darkTier)
-      : Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
+      : Math.min(100, Math.max(0, Math.trunc(current + delta)));
+    npc.character.emotions.jealousy = next > current && !npc.ntr.letGo && onRoute(session, npc) && npcLevel(npc.ntr).tier === 'willing'
+      ? current + Math.trunc((next - current) * NPC_NTR.tierBehaviour.willing.jealousyPercent / 100) : next;
   }
   for (const npc of ordered) {
     npc.interaction.weeksNeglected = attention.has(npc.character.id) ? 0

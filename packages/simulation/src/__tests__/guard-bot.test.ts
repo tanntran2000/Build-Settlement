@@ -244,3 +244,14 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
     }, FIXED_TIMEOUTS['committed-replays']);
   });
 }
+
+it('E2B2_GUARD_REPORT carries partial week-40 tier diagnostics without changing fixed baselines or command selection', () => {
+  const result = runGuard({ seed: 1, difficulty: 'normal', weeks: 40 }, {
+    commands: [{ type: 'SET_LEVY', expectedRevision: 0, percent: 0 }],
+  });
+  const diagnostic: unknown = Reflect.get(result, 'ntrTiers');
+  expect(diagnostic).toStrictEqual({ targetWeek: 40, observedThroughWeek: 0, reached: { curious: 0, willing: 0, corrupted: 0 } });
+  expect({ weeks: result.weeksPlayed, failure: result.failure, commands: result.commands }).toStrictEqual({
+    weeks: 0, failure: null, commands: [{ type: 'SET_LEVY', expectedRevision: 0, percent: 0 }],
+  });
+});

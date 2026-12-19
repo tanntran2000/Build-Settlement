@@ -387,6 +387,8 @@ const EXPECTED = {
       "corrupted": "{name}: \"You were never there. They were.\""
     },
     "stranger": "a stranger",
+    "unidentifiedMan": "a man",
+    "confrontation": "{name} has an unanswered confrontation.",
     "letGo": "{name} is no longer yours to keep. She goes where she likes.",
     "peeked": "You watched through {spot}.",
     "caught": "{name} saw you watching.",
@@ -566,7 +568,7 @@ it.each([0, -1, 101, 0.5])('C16_DATA_DIVISOR rejects %s with the exact 1-100 rul
   exactError(() => validator()(raw), 'npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]');
 });
 it.each([1, 100])('C16_DATA_DIVISOR accepts the valid boundary %s', value => {
-  const raw = structuredClone(EXPECTED);
+  const raw = structuredClone(currentData());
   put(raw, 'regulars.familiarFace.liveDivisor', value);
   let actual: unknown, error: unknown;
   try { actual = validator()(raw); } catch (caught) { error = caught; }
@@ -584,5 +586,16 @@ const contactMalformed: [string, string, unknown, string, boolean?][] = [
 it.each(contactMalformed)('C16_DATA_POST rejects %s with its exact CatalogError', (_name, path, value, message, remove) => {
   const raw = structuredClone(EXPECTED);
   put(raw, path, value, remove);
+  exactError(() => validator()(raw), message);
+});
+
+it.each([
+  ['missing unidentified text', 'text.unidentifiedMan', null, 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', true],
+  ['empty unidentified text', 'text.unidentifiedMan', '', 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', false],
+  ['missing confrontation text', 'text.confrontation', null, 'npc-ntr.json#text.confrontation: expected nonempty string', true],
+  ['empty confrontation text', 'text.confrontation', '', 'npc-ntr.json#text.confrontation: expected nonempty string', false],
+  ['confrontation without name', 'text.confrontation', 'An unanswered confrontation.', 'npc-ntr.json#text.confrontation: expected {name}', false],
+] as const)('E2B2_DATA_TEXT rejects %s with its exact path and rule', (_name, path, value, message, remove) => {
+  const raw = structuredClone(currentData()); put(raw, path, value, remove);
   exactError(() => validator()(raw), message);
 });

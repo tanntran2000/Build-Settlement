@@ -1,10 +1,10 @@
 import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, createSeededRandom, deepFreeze,
-  crisisOptions, societyPopulation, RECIPES, type CharacterLifeSessionState } from '@haven/core';
+  crisisOptions, societyPopulation, RECIPES, NPC_NTR, type WorldNpc, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave } from '@haven/persistence';
 import * as game from '../../character-life-command.js';
 import * as commands from './commands.js';
 import * as properties from './properties.js';
-import type { Execute, GuardFailure, GuardResult, GuardRun, ReplayFile } from './types.js';
+import type { Execute, GuardFailure, GuardResult, GuardRun, NtrTierDiagnostic, ReplayFile } from './types.js';
 
 export function startSession(run: GuardRun): CharacterLifeSessionState {
   if (!Number.isSafeInteger(run.seed) || run.seed < 0 || run.seed > 0xffffffff ||
@@ -81,11 +81,32 @@ function workshopReason(state: CharacterLifeSessionState, raw: unknown): string 
   return (recipe.workshops as readonly string[]).includes(b.typeId) ? 'enabled-compatible' : 'wrong-kind:' + b.typeId;
 }
 
+export function createNtrTierTracker() {
+  const reached = { curious: new Set<string>(), willing: new Set<string>(), corrupted: new Set<string>() };
+  let observedThroughWeek = 0;
+  return {
+    observe(npcs: readonly WorldNpc[], workWeek: number): void {
+      if (!Number.isSafeInteger(workWeek) || workWeek < 0 || workWeek > 40) return;
+      observedThroughWeek = Math.max(observedThroughWeek, workWeek);
+      for (const npc of npcs) {
+        const live = Math.max(...npc.ntr.lanes.map(lane => lane.live));
+        for (const tier of ['curious', 'willing', 'corrupted'] as const)
+          if (live >= NPC_NTR.tiers[tier]) reached[tier].add(npc.character.id);
+      }
+    },
+    snapshot(): NtrTierDiagnostic {
+      return { targetWeek: 40, observedThroughWeek,
+        reached: { curious: reached.curious.size, willing: reached.willing.size, corrupted: reached.corrupted.size } };
+    },
+  };
+}
+
 export function runGuard(run: GuardRun,
   opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number;
     onRefusal?: (type: string, code: string, message: string, step: number, detail?: string) => void } = {}): GuardResult {
   let state = startSession(run), actions = 0, reportDrawn = false, mustProbeFall = false;
   const stalledAttempts = new Map<string, number>();
+  const ntrTiers = run.weeks >= 40 ? createNtrTierTracker() : undefined;
   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
     [...commands.ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }])),
@@ -150,6 +171,7 @@ export function runGuard(run: GuardRun,
     }
     if (type === 'END_WEEK' && progressed) {
       result.weeksPlayed++;
+      ntrTiers?.observe(state.npcs, before.city.world.week);
       actions = 0;
       reportDrawn = false;
     } else if (before.city.phase === 'planning') actions++;
@@ -163,6 +185,10 @@ export function runGuard(run: GuardRun,
       state = decoded.state;
       result.reloadAt = step;
     }
+  }
+  if (ntrTiers) {
+    result.ntrTiers = ntrTiers.snapshot();
+    if (!opts.commands && !opts.execute) console.log('GUARD_NTR_TIERS ' + JSON.stringify({ run, ...result.ntrTiers }));
   }
   if (result.failure && !opts.commands && !opts.execute)
     console.error('GUARD_BOT_REPLAY ' + JSON.stringify(toReplay(run, result)));

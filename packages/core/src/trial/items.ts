@@ -1,4 +1,5 @@
 import { npcCityPostActive } from '../mansion/rules.js';
+import { ntrPostSkills } from '../ntr/rules.js';
 import json from '../data/items.json' with { type: 'json' };
 import { deepFreeze, validateItems } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
@@ -191,7 +192,8 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
-    postSkills[npc.postTileId]=effectiveSkills(npc.character.skills,worn,socialClass);postTraits[npc.postTileId]=traits(worn,socialClass);
+    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass));
+    if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
   }
   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
     playerRegen:player.filter(d=>d.kind==='player'&&applies(d,null)).reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0)};
