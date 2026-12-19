@@ -1,0 +1,1512 @@
+{
+  "utc": "2026-12-19T01:43:19.371Z",
+  "builder": "gpt-6.1-sol / xhigh",
+  "base": "d1265edd102df4185ddf4a36d9517952ca05f367",
+  "tree": "f837c758c9c4b284ebe63e7e1d438ab4d3a4336f",
+  "baseline": {
+    "passed": 168,
+    "failed": 0
+  },
+  "red": {
+    "total": 197,
+    "failures": 37,
+    "controls": 160,
+    "unexpectedPasses": 0,
+    "setupFailures": 0,
+    "skipped": 0
+  },
+  "failures": [
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2B1_REGULAR unposted Live 0 uses the paired 0.099999/0.1 edge with exact history",
+      "expected": "Draws .099999/.1 produce [r1 Aldric, none], preserving exact lane/body history",
+      "actual": "Both create r1 Aldric (Makers); second event is rerouted instead of Strangers",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:166:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:166:18",
+      "durationMs": 21.176699999999983,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:166:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT own post zero reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both create Makers regulars with old Slum weights; expected Free then none",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 12.570099999999911,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT unposted Live 4 reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both create a regular under flat 30%; exact-edge branch should be Strangers",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 12.602600000000166,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT unposted Live 40 reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both create a regular under flat 30%; exact-edge branch should be Strangers",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 12.163499999999658,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT unposted Live 100 reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both give no regular under flat 30%; first regular is missing",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 12.100600000000213,
+      "failureMessages": [
+        "AssertionError: expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT own post Live 4 reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both create Makers regulars with old Slum weights; expected Free then none",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 13.178699999999935,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT own post Live 40 reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both give no regular under flat 30%; first regular is missing",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 14.01720000000023,
+      "failureMessages": [
+        "AssertionError: expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT own post Live 100 reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both give no regular under flat 30%; first regular is missing",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 13.091399999999794,
+      "failureMessages": [
+        "AssertionError: expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT quarter-percent stays unrounded reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both create a regular under flat 30%; exact-edge branch should be Strangers",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 12.832100000000082,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_CONTACT a real post gives no Tavern bonus reads Live before gain with paired exact edges",
+      "expected": "Paired lower/exact edge gives [one regular, none], exact pre-gain lane/body and own-post class",
+      "actual": "Both create a regular under flat 30%; exact-edge branch should be Strangers",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18",
+      "durationMs": 11.560500000000047,
+      "failureMessages": [
+        "AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_POST_CLASSES uses basic, Makers, Merchants, Luminaries and Drug Store histograms",
+      "expected": "29 samples: Farm Free5/Bound24; Workshop Makers29; Town Hall Merchants29; Hospital Luminaries29; Drug Store Slum",
+      "actual": "All five use {free:1,makers:6,luminaries:3,merchants:4,bound:15}",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:334:18",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:334:18",
+      "durationMs": 333.8262999999997,
+      "failureMessages": [
+        "AssertionError: expected { …(5) } to strictly equal { farm: { free: 5, …(4) }, …(4) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:334:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "C16_REGULAR_STREAM keeps face/class/name draws 1/2/3 when the new face threshold rejects",
+      "expected": "Face .2 rejects; Strangers Live4/Core1/body Strangers; draws [.2,.25,.75]",
+      "actual": "Draw/factory assertions pass; old threshold creates r1 Pell (Makers), lane/body rerouted",
+      "assertion": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:353:74",
+      "caseLocation": "packages/simulation/src/__tests__/npc-ntr-week.test.ts:353:74",
+      "durationMs": 7.207900000000336,
+      "failureMessages": [
+        "AssertionError: expected { …(3) } to strictly equal { regulars: [], …(2) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/simulation/src/__tests__/npc-ntr-week.test.ts:353:74\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D001 exports the complete approved catalog including all five Peek views",
+      "expected": "Full familiarFace {10,4,15,60} and exact 16-row postClassWeights",
+      "actual": "Legacy familiarFacePercent=30; both new fields absent",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:471:40",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:471:40",
+      "durationMs": 16.97550000000001,
+      "failureMessages": [
+        "AssertionError: expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:471:40\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D002 validates the real JSON data to the complete approved value",
+      "expected": "Full familiarFace {10,4,15,60} and exact 16-row postClassWeights",
+      "actual": "Legacy familiarFacePercent=30; both new fields absent",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:479:25",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:479:25",
+      "durationMs": 7.3542999999999665,
+      "failureMessages": [
+        "AssertionError: expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:479:25\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D003 freezes the exported catalog and nested Peek data",
+      "expected": "Full familiarFace {10,4,15,60} and exact 16-row postClassWeights",
+      "actual": "Legacy familiarFacePercent=30; both new fields absent",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:483:17",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:483:17",
+      "durationMs": 5.129199999999855,
+      "failureMessages": [
+        "AssertionError: expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:483:17\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.basePercent = -1 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.basePercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 2.1488999999999123,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.basePercent = 101 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.basePercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.9991999999999734,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.basePercent = 0.5 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.basePercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.8539000000000669,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.postBonusPercent = -1 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.postBonusPercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.7689000000000306,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.postBonusPercent = 101 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.postBonusPercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.809400000000096,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.postBonusPercent = 0.5 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.postBonusPercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.7114999999998872,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.capPercent = -1 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.capPercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.6648999999999887,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.capPercent = 101 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.capPercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.6563999999998487,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_PERCENT rejects familiarFace.capPercent = 0.5 at its exact path",
+      "expected": "npc-ntr.json#regulars.familiarFace.capPercent: expected integer in [0, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5",
+      "durationMs": 0.745200000000068,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_DIVISOR rejects 0 with the exact 1-100 rule",
+      "expected": "npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3",
+      "durationMs": 0.9301000000000386,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_DIVISOR rejects -1 with the exact 1-100 rule",
+      "expected": "npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3",
+      "durationMs": 0.5783000000001266,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_DIVISOR rejects 101 with the exact 1-100 rule",
+      "expected": "npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3",
+      "durationMs": 0.5954000000001543,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_DIVISOR rejects 0.5 with the exact 1-100 rule",
+      "expected": "npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3",
+      "durationMs": 0.791300000000092,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_DIVISOR accepts the valid boundary 1",
+      "expected": "Exact accepted catalog with divisor 1; no error",
+      "actual": "actual undefined; CatalogError: npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29",
+      "durationMs": 4.3474999999998545,
+      "failureMessages": [
+        "AssertionError: expected { actual: undefined, …(1) } to strictly equal { …(2) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_DIVISOR accepts the valid boundary 100",
+      "expected": "Exact accepted catalog with divisor 100; no error",
+      "actual": "actual undefined; CatalogError: npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29",
+      "durationMs": 3.881399999999985,
+      "failureMessages": [
+        "AssertionError: expected { actual: undefined, …(1) } to strictly equal { …(2) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects missing post with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.postClassWeights.farm: expected object",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 1.171199999999999,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects extra post with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.postClassWeights.unknown: unexpected field",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 0.7693000000001575,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects unknown class with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.postClassWeights.farm.unknown: unexpected field",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 0.65300000000002,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects negative weight with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.postClassWeights.farm.free: expected integer >= 0",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 1.531099999999924,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects fractional weight with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.postClassWeights.farm.free: expected integer >= 0",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 0.6821999999999662,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects zero-sum row with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.postClassWeights.farm: expected positive row sum",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 0.6167999999997846,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C16_DATA_POST rejects obsolete flat field with its exact CatalogError",
+      "expected": "npc-ntr.json#regulars.familiarFacePercent: unexpected field",
+      "actual": "npc-ntr.json#regulars.familiarFace: unexpected field",
+      "assertion": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36",
+      "caseLocation": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3",
+      "durationMs": 0.5876000000000658,
+      "failureMessages": [
+        "AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFacePer…' // Object.is equality\n    at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+      ]
+    }
+  ],
+  "passedControls": [
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_BASELINE zero gives complete main result bytes",
+      "status": "passed",
+      "durationMs": 72.04410000000007
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_BASELINE mansion gives complete main result bytes",
+      "status": "passed",
+      "durationMs": 49.69730000000004
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_BASELINE hall-39 gives complete main result bytes",
+      "status": "passed",
+      "durationMs": 40.762500000000045
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_BASELINE mixed gives complete main result bytes",
+      "status": "passed",
+      "durationMs": 39.92530000000011
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 0 is pure",
+      "status": "passed",
+      "durationMs": 0.3363999999999123
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 24 is pure",
+      "status": "passed",
+      "durationMs": 0.11650000000008731
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 25 is curious",
+      "status": "passed",
+      "durationMs": 0.12000000000011823
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 49 is curious",
+      "status": "passed",
+      "durationMs": 0.09829999999988104
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 50 is willing",
+      "status": "passed",
+      "durationMs": 0.10960000000000036
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 74 is willing",
+      "status": "passed",
+      "durationMs": 0.14969999999993888
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 75 is corrupted",
+      "status": "passed",
+      "durationMs": 0.0967000000000553
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_TIER Live 100 is corrupted",
+      "status": "passed",
+      "durationMs": 0.0726999999999407
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_LEVEL uses the highest lane and ordinal lane order for ties",
+      "status": "passed",
+      "durationMs": 7.160600000000159
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_GATE Hall bond 39/39 gives false",
+      "status": "passed",
+      "durationMs": 4.214999999999918
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_GATE Hall bond 39/40 gives false",
+      "status": "passed",
+      "durationMs": 3.748399999999947
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_GATE Hall bond 40/40 gives true",
+      "status": "passed",
+      "durationMs": 3.6666000000000167
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_GATE Hall bond 40/41 gives true",
+      "status": "passed",
+      "durationMs": 3.2736999999999625
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_GATE Mansion closes even at bond 100",
+      "status": "passed",
+      "durationMs": 3.958199999999806
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_CHANCE tier Live 0 uses exact arithmetic and cap",
+      "status": "passed",
+      "durationMs": 3.3256999999998698
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_CHANCE tier Live 25 uses exact arithmetic and cap",
+      "status": "passed",
+      "durationMs": 3.4028999999998177
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_CHANCE tier Live 75 uses exact arithmetic and cap",
+      "status": "passed",
+      "durationMs": 3.780999999999949
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_CLOSED gate settles only Live and leaves full legacy body and report bytes",
+      "status": "passed",
+      "durationMs": 8.549199999999928
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_CLOSED expired bond cancels the pending plan and choice without a gain",
+      "status": "passed",
+      "durationMs": 6.5009000000000015
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_SETTLE no event settles every lane by two without lowering Core",
+      "status": "passed",
+      "durationMs": 6.240299999999934
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN chance edge 0.099999 plans true",
+      "status": "passed",
+      "durationMs": 7.137599999999793
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN chance edge 0.1 plans false",
+      "status": "passed",
+      "durationMs": 6.010500000000093
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Pure reserves five draws and picks harassment part at 0",
+      "status": "passed",
+      "durationMs": 7.775000000000091
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Pure reserves five draws and picks harassment part at 0.25",
+      "status": "passed",
+      "durationMs": 5.511300000000119
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Pure reserves five draws and picks harassment part at 0.5",
+      "status": "passed",
+      "durationMs": 5.197799999999916
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Pure reserves five draws and picks harassment part at 0.75",
+      "status": "passed",
+      "durationMs": 5.049800000000005
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live 25 kind edge 0.499999 is encounter",
+      "status": "passed",
+      "durationMs": 5.334299999999985
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live 25 kind edge 0.5 is harassment",
+      "status": "passed",
+      "durationMs": 5.226199999999835
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live 50 kind edge 0.699999 is encounter",
+      "status": "passed",
+      "durationMs": 5.0728999999998905
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live 50 kind edge 0.7 is harassment",
+      "status": "passed",
+      "durationMs": 5.30600000000004
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live 75 kind edge 0.849999 is encounter",
+      "status": "passed",
+      "durationMs": 6.539700000000039
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live 75 kind edge 0.85 is harassment",
+      "status": "passed",
+      "durationMs": 5.318300000000136
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live plus ten lane weighting at 0 selects strangers",
+      "status": "passed",
+      "durationMs": 5.503699999999981
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live plus ten lane weighting at 0.08333333333333333 selects r1",
+      "status": "passed",
+      "durationMs": 4.934399999999869
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live plus ten lane weighting at 0.4166666666666667 selects r2",
+      "status": "passed",
+      "durationMs": 5.230400000000145
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN Live plus ten lane weighting at 0.999999 selects r2",
+      "status": "passed",
+      "durationMs": 4.8030999999998585
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN preserves a future event and choice without early resolution or duplicate warning",
+      "status": "passed",
+      "durationMs": 5.386999999999944
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_WARNING uses the actual post name, never a selected regular name",
+      "status": "passed",
+      "durationMs": 5.208399999999983
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_REGULAR caps named men at three without replacing their records or history",
+      "status": "passed",
+      "durationMs": 6.102900000000091
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS mouth writes kissing once with the cheating sum",
+      "status": "passed",
+      "durationMs": 5.381099999999833
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS breast writes groped once with the cheating sum",
+      "status": "passed",
+      "durationMs": 5.66619999999989
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS vagina writes groped once with the cheating sum",
+      "status": "passed",
+      "durationMs": 5.094900000000052
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS ass writes groped once with the cheating sum",
+      "status": "passed",
+      "durationMs": 4.967399999999998
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS bond 80 neglected 3 gains Live 4",
+      "status": "passed",
+      "durationMs": 4.718699999999899
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS bond 80 neglected 4 gains Live 6",
+      "status": "passed",
+      "durationMs": 6.012299999999868
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS bond 60 neglected 5 gains Live 4",
+      "status": "passed",
+      "durationMs": 5.502799999999979
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS bond 60 neglected 6 gains Live 6",
+      "status": "passed",
+      "durationMs": 5.080200000000104
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS bond 40 neglected 9 gains Live 4",
+      "status": "passed",
+      "durationMs": 5.067900000000009
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS bond 40 neglected 10 gains Live 6",
+      "status": "passed",
+      "durationMs": 5.313799999999901
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_HARASS clamps stats and lane values and does not add Pure stress at Curious",
+      "status": "passed",
+      "durationMs": 5.473300000000108
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_ENCOUNTER hand writes handjob and exact Leave outcomes",
+      "status": "passed",
+      "durationMs": 5.837799999999788
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_ENCOUNTER mouth writes oral and exact Leave outcomes",
+      "status": "passed",
+      "durationMs": 5.798199999999724
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_ENCOUNTER breast writes breastPlay and exact Leave outcomes",
+      "status": "passed",
+      "durationMs": 7.1973000000002685
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_ENCOUNTER vagina writes sex and exact Leave outcomes",
+      "status": "passed",
+      "durationMs": 6.545399999999972
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_ENCOUNTER ass writes anal and exact Leave outcomes",
+      "status": "passed",
+      "durationMs": 6.081200000000081
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_EXTRA mouth oral swallow edge 0.299999 creates true",
+      "status": "passed",
+      "durationMs": 6.281199999999899
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_EXTRA mouth oral swallow edge 0.3 creates false",
+      "status": "passed",
+      "durationMs": 6.797900000000027
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_EXTRA vagina sex creampie edge 0.299999 creates true",
+      "status": "passed",
+      "durationMs": 6.718899999999849
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_EXTRA vagina sex creampie edge 0.3 creates false",
+      "status": "passed",
+      "durationMs": 8.95010000000002
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_DARK four encounters cap city corruption gain at three per week",
+      "status": "passed",
+      "durationMs": 7.63110000000006
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_SHARED approved harassment raises Sharing and the shared body bucket",
+      "status": "passed",
+      "durationMs": 7.591000000000349
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_SHARED approved encounter raises Sharing and the shared body bucket",
+      "status": "passed",
+      "durationMs": 6.628200000000106
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_DETERMINISM reload and reversed roster storage preserve complete state and ordinal warnings",
+      "status": "passed",
+      "durationMs": 43.50480000000016
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_STREAMS NTR cannot move existing seeded random cursors",
+      "status": "passed",
+      "durationMs": 7.947299999999814
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PUBLIC End Week resolves a due plan and preserves the input with independently owned nested records",
+      "status": "passed",
+      "durationMs": 13.850300000000061
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_REGULAR unposted Hall fallback uses Slum weights multiplied by city class population",
+      "status": "passed",
+      "durationMs": 68.09320000000025
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_REGULAR with 1 existing men adds a successor without reusing a name",
+      "status": "passed",
+      "durationMs": 6.533699999999953
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_REGULAR with 2 existing men adds a successor without reusing a name",
+      "status": "passed",
+      "durationMs": 6.252500000000055
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_PLAN produces one next-week plan per NPC and ordinal warnings without reordering storage",
+      "status": "passed",
+      "durationMs": 6.57510000000002
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_VENUE Brothel built false draw 0 selects tavern",
+      "status": "passed",
+      "durationMs": 6.208399999999983
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_VENUE Brothel built false draw 0.499999 selects tavern",
+      "status": "passed",
+      "durationMs": 5.551099999999678
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_VENUE Brothel built false draw 0.5 selects slum",
+      "status": "passed",
+      "durationMs": 5.21730000000025
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_VENUE Brothel built true draw 0 selects tavern",
+      "status": "passed",
+      "durationMs": 5.512500000000273
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_VENUE Brothel built true draw 0.3333333333333333 selects brothel",
+      "status": "passed",
+      "durationMs": 6.705500000000029
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_VENUE Brothel built true draw 0.6666666666666666 selects slum",
+      "status": "passed",
+      "durationMs": 5.121799999999894
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "test": "E2A_RELOAD a real seeded next-week plan repeats after a codec reload",
+      "status": "passed",
+      "durationMs": 17.799599999999828
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects tiers not ascending with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 2.066300000000183
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects reversed clamp with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.4459000000001652
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects unknown venue with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.1890000000000782
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects unknown class with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 0.9997999999998228
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects too few names with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.7022999999999229
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects duplicate name with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.478399999999965
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects unknown body part with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.4038000000000466
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects missing act label with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.4394999999999527
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects wrong intimacy act with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.1422999999999774
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects empty pleas with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.2067999999999302
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects pleas not descending with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.13149999999996
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects warning without name with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.078800000000001
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects peeked without spot with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.1002000000000862
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects caught without name with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.23050000000012
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects legacy root arousal with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.1289000000001579
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects unknown spot cover with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.1887000000001535
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects view label missing with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.4884999999999309
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects view shadow without spot with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.273300000000063
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects view both without name with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.1883000000000266
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D004 rejects view both without man with the exact CatalogError",
+      "status": "passed",
+      "durationMs": 1.2248000000001866
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent coreSharePercent = -1",
+      "status": "passed",
+      "durationMs": 0.9451999999998861
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent coreSharePercent = 101",
+      "status": "passed",
+      "durationMs": 0.9281000000000859
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent coreSharePercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9380999999998494
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.tierPercent.pure = -1",
+      "status": "passed",
+      "durationMs": 0.9746000000000095
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.tierPercent.pure = 101",
+      "status": "passed",
+      "durationMs": 1.0172999999999774
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.tierPercent.pure = 0.5",
+      "status": "passed",
+      "durationMs": 1.036200000000008
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.capPercent = -1",
+      "status": "passed",
+      "durationMs": 2.6423999999999523
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.capPercent = 101",
+      "status": "passed",
+      "durationMs": 1.110400000000027
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.capPercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.8945999999998548
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.encounterPercent.corrupted = -1",
+      "status": "passed",
+      "durationMs": 1.0498000000000047
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.encounterPercent.corrupted = 101",
+      "status": "passed",
+      "durationMs": 1.0065999999999349
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent plan.encounterPercent.corrupted = 0.5",
+      "status": "passed",
+      "durationMs": 0.9002000000000407
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent intervene.basePercent = -1",
+      "status": "passed",
+      "durationMs": 1.0261000000000422
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent intervene.basePercent = 101",
+      "status": "passed",
+      "durationMs": 0.9031999999999698
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent intervene.basePercent = 0.5",
+      "status": "passed",
+      "durationMs": 1.0247999999999138
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent tierBehaviour.corrupted.refusePercent = -1",
+      "status": "passed",
+      "durationMs": 1.028099999999995
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent tierBehaviour.corrupted.refusePercent = 101",
+      "status": "passed",
+      "durationMs": 0.9137000000000626
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent tierBehaviour.corrupted.refusePercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9323000000001684
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent tierBehaviour.corrupted.skipPercent = -1",
+      "status": "passed",
+      "durationMs": 0.8949000000000069
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent tierBehaviour.corrupted.skipPercent = 101",
+      "status": "passed",
+      "durationMs": 0.8540000000000418
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent tierBehaviour.corrupted.skipPercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9085999999999785
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent letGo.skipPercent = -1",
+      "status": "passed",
+      "durationMs": 0.8946999999998297
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent letGo.skipPercent = 101",
+      "status": "passed",
+      "durationMs": 0.8748000000000502
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent letGo.skipPercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.847400000000107
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent letGo.distractedBonusPercent = -1",
+      "status": "passed",
+      "durationMs": 0.8225999999999658
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent letGo.distractedBonusPercent = 101",
+      "status": "passed",
+      "durationMs": 0.9335000000000946
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent letGo.distractedBonusPercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9546000000000276
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent style.coverPercent = -1",
+      "status": "passed",
+      "durationMs": 0.9745000000000346
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent style.coverPercent = 101",
+      "status": "passed",
+      "durationMs": 0.8442999999999756
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent style.coverPercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9507000000000971
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent gossip.percent = -1",
+      "status": "passed",
+      "durationMs": 1.0036999999999807
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent gossip.percent = 101",
+      "status": "passed",
+      "durationMs": 0.973700000000008
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent gossip.percent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9867999999999029
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.caughtPercent = -1",
+      "status": "passed",
+      "durationMs": 1.0598999999999705
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.caughtPercent = 101",
+      "status": "passed",
+      "durationMs": 1.026299999999992
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.caughtPercent = 0.5",
+      "status": "passed",
+      "durationMs": 1.0100999999999658
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.clearPercent = -1",
+      "status": "passed",
+      "durationMs": 1.0446000000001732
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.clearPercent = 101",
+      "status": "passed",
+      "durationMs": 1.0100999999999658
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.clearPercent = 0.5",
+      "status": "passed",
+      "durationMs": 0.9259000000001834
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.coverPerCatchPercent = -1",
+      "status": "passed",
+      "durationMs": 1.05600000000004
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.coverPerCatchPercent = 101",
+      "status": "passed",
+      "durationMs": 1.0719000000001415
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D005 rejects percent peek.coverPerCatchPercent = 0.5",
+      "status": "passed",
+      "durationMs": 1.0573000000001684
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D006 requires the post Peek spot",
+      "status": "passed",
+      "durationMs": 1.3178000000000338
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D006 requires the tavern Peek spot",
+      "status": "passed",
+      "durationMs": 1.1850999999999203
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D006 requires the brothel Peek spot",
+      "status": "passed",
+      "durationMs": 0.9932999999998628
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D006 requires the slum Peek spot",
+      "status": "passed",
+      "durationMs": 0.9576999999999316
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D007 rejects a clear spotCover at post",
+      "status": "passed",
+      "durationMs": 1.1406999999999243
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D007 rejects a clear spotCover at tavern",
+      "status": "passed",
+      "durationMs": 1.0130000000001473
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D007 rejects a clear spotCover at brothel",
+      "status": "passed",
+      "durationMs": 1.026600000000144
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D007 rejects a clear spotCover at slum",
+      "status": "passed",
+      "durationMs": 1.003099999999904
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D008 requires at least one clear view",
+      "status": "passed",
+      "durationMs": 1.2280000000000655
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D009 validates the complete shadow view fields",
+      "status": "passed",
+      "durationMs": 1.2194999999999254
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D009 validates the complete blur view fields",
+      "status": "passed",
+      "durationMs": 1.1639000000000124
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D009 validates the complete both view fields",
+      "status": "passed",
+      "durationMs": 1.1563000000001011
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D009 validates the complete him view fields",
+      "status": "passed",
+      "durationMs": 1.4603000000001884
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "D009 validates the complete her view fields",
+      "status": "passed",
+      "durationMs": 1.1700999999998203
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C9F4 rejects inherited toString as the post Peek cover with the exact error",
+      "status": "passed",
+      "durationMs": 1.222099999999955
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C9F4 rejects inherited toString as the tavern Peek cover with the exact error",
+      "status": "passed",
+      "durationMs": 1.0537999999999101
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C9F4 rejects inherited toString as the brothel Peek cover with the exact error",
+      "status": "passed",
+      "durationMs": 1.0980000000001837
+    },
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "test": "C9F4 rejects inherited toString as the slum Peek cover with the exact error",
+      "status": "passed",
+      "durationMs": 1.0703000000000884
+    }
+  ],
+  "phases": [
+    {
+      "label": "e2b1-install",
+      "start": "2026-12-19T01:33:00.232Z",
+      "end": "2026-12-19T01:33:05.951Z",
+      "commandExit": 0,
+      "runnerExit": 0
+    },
+    {
+      "label": "e2b1-baseline",
+      "start": "2026-12-19T01:34:07.742Z",
+      "end": "2026-12-19T01:34:11.858Z",
+      "commandExit": 0,
+      "runnerExit": 0
+    },
+    {
+      "label": "e2b1-long-contact-r1",
+      "start": "2026-12-19T01:37:44.655Z",
+      "end": "2026-12-19T01:37:49.131Z",
+      "commandExit": 1,
+      "runnerExit": 0
+    },
+    {
+      "label": "e2b1-long-contact-evidence",
+      "start": "2026-12-19T01:39:03.153Z",
+      "end": "2026-12-19T01:39:07.844Z",
+      "commandExit": 1,
+      "runnerExit": 0
+    }
+  ],
+  "productPins": [
+    {
+      "file": "packages/core/src/ntr/catalog.ts",
+      "committed": "0763eb055af88e06153fae9ed2d2c548ccfeef31",
+      "current": "0763eb055af88e06153fae9ed2d2c548ccfeef31"
+    },
+    {
+      "file": "packages/core/src/data/npc-ntr.json",
+      "committed": "e834cc19eb6b0a5b78b95256b43297d74db28680",
+      "current": "e834cc19eb6b0a5b78b95256b43297d74db28680"
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "committed": "ffce973116d89917f61332efa7ca7ff8817b981e",
+      "current": "ffce973116d89917f61332efa7ca7ff8817b981e"
+    },
+    {
+      "file": "packages/core/src/ntr/rules.ts",
+      "committed": "2cd4fb475afa71ec55b684c02f447d74c9425c88",
+      "current": "2cd4fb475afa71ec55b684c02f447d74c9425c88"
+    },
+    {
+      "file": "packages/simulation/src/npc-ntr-week.ts",
+      "committed": "88eb74036df8a7d5680db834bdc90bce1f3bd178",
+      "current": "88eb74036df8a7d5680db834bdc90bce1f3bd178"
+    }
+  ],
+  "sourcePins": [
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "bytes": 19215,
+      "sha256": "89742763afd54b8e8bbfb091f2843097c538f87a369ef46e200236ce7800372e",
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "bytes": 29244,
+      "sha256": "7828d5c9a4ee1bc0b15ff41468560de83468c880e8c61922a064a07b5c9acf35",
+      "bom": false,
+      "eol": "CRLF"
+    }
+  ],
+  "oracle": {
+    "blob": "ae891b43371614e912e3f4bac7454bff5266feb3",
+    "bytes": 1642610,
+    "sha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834"
+  },
+  "plan": {
+    "blob": "dae6040d5c7e7caa23465c446dda290a9df64e28",
+    "sha256": "838fbca88d9333d8add01eb2b9b406ee092697e8daab1e5b20475b8c352d01e1"
+  },
+  "status": " M packages/core/src/ntr/__tests__/npc-ntr-data.test.ts\n M packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+  "diffStat": " .../core/src/ntr/__tests__/npc-ntr-data.test.ts    | 177 +++++++++++++++++++--\n .../simulation/src/__tests__/npc-ntr-week.test.ts  | 108 +++++++++++--\n 2 files changed, 262 insertions(+), 23 deletions(-)",
+  "diffCheckExit": 0,
+  "worktrees": "worktree D:/Thong_Tin/Build-Settlement\nHEAD 663446807cbae2acd9fcf41391b8e694f3754beb\nbranch refs/heads/docs/worktree-storage-rules\n\nworktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows\nHEAD 0558a3b17d0e356990093b3d279aa795656b9804\nbranch refs/heads/feat/goods-stock-buffer\n\nworktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1\nHEAD d1265edd102df4185ddf4a36d9517952ca05f367\nbranch refs/heads/feat/p7e-e2b1-long-contact"
+}

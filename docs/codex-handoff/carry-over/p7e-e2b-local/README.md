@@ -1,6 +1,6 @@
 # P7-E E2b Step 0 — read-only handback
 
-**Open STEP0-HOLD.md and review its five numbered owner decisions.** Step 0 only; Builder **gpt-6.1-sol / xhigh**, 2026-12-19, local Windows/T3 environment.
+**Historical Step 0: all five option-A choices were approved by "Duyệt cả 5 theo A".** Packaging refreshed with E2b.1 RED. Step 0 only; Builder **gpt-6.1-sol / xhigh**, 2026-12-19, local Windows/T3 environment.
 
 ## Delivery
 
@@ -52,15 +52,19 @@ Codebase-memory was applied, but its old retained-city index is not current-main
 
 ## Housekeeping — item 9
 
-Preflight at d1265edd: target C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf, HEAD 8975226fd3f960b596375a576acec263fcd46045. git status --porcelain and git log origin/main..HEAD are empty; merge-base --is-ancestor exits 0. Ignored entries are node_modules, packages/{core,simulation,ui}/dist, packages/ui/node_modules, packages/ui/regression/dist and test-results. Inspection counted 6679 regular files / 117865872 logical bytes, no nested repository, and five expected npm @haven workspace junctions, all targeting this same worktree. Process command-line scan found no other process referencing the target. Remote evidence/p7e-e2a-c15-tuf remains 8c213b080ea4ab4e620cbc90595d35e597af9bec; no local evidence branch exists. Results have been preserved in these drafts and the existing remote evidence. Removal is explicitly authorized by brief item 9; it will use git worktree remove without --force, then git branch -d only. The other two checkouts are protected.
+Refreshed under brief 66d4b46. These are the prior Step 0 cleanup facts, not another removal.
 
-Cleanup execution/result is pending.
+git worktree remove C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf exited **0**; git branch -d feat/p7e-e2a-ntr-week exited **0**. Status and origin/main..HEAD were empty; merge-base --is-ancestor HEAD origin/main exited **0**. Only reproducible ignored outputs, no nested repo or referencing process.
+
+C: free bytes **316864188416 → 316994289664**, observed increase **130,101,248 B**. Regular files removed totalled 117865872 logical bytes; the disk-free delta is a shared-volume observation.
+
+The checkout registration and .git pointer were removed. **Five dangling npm junctions** remain at p7e-e2a-c15-tuf/node_modules/@haven/{content,core,persistence,simulation,ui}, untouched; 0 regular files/0 logical file bytes. No force/manual cleanup.
+
+Root checkout and unrelated city worktree retained unchanged. Remote evidence/p7e-e2a-c15-tuf verified at **8c213b080ea4ab4e620cbc90595d35e597af9bec**, not deleted. E2b.1 now uses its separately authorized worktree. Reclaimed this turn: **0 B**.
 
 ## Draft verification
 
-VERIFICATION_PENDING
-
-No implementation or test PASS is asserted. These documents make the Step 0 choices reviewable; tests and main CI are not inferred from static inspection.
+Packaging refreshed under brief 66d4b46: config/allowlist JSON parse; factual cleanup section; real LF checksum manifest generated after these edits. The original Step 0 claims no implementation/test PASS. Later E2b.1 RED evidence is separate.
 
 ## Self-evaluation of this handback
 

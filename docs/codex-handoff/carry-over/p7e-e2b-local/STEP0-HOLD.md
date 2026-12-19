@@ -12,6 +12,8 @@
 
 5. **Size/split. A (Recommended): split execution into E2b.1 long contact (about 350 lines) then E2b.2 tier/style/discovery/work/guard behaviour (about 1280 lines), each with its own base, approval and evidence.** Combined estimate: product 440 + tests/test support 1110 + fixtures 80 = **1630 changed lines**, uncertainty 1350–2000. **B:** explicitly approve one approximately 1630-line E2b PR. The requested runner config remains an unrun full-union draft at `feat/p7e-e2b-ntr-behaviour`; it does not choose either delivery option or authorize code.
 
+Owner release 2026-12-19: **"Duyệt cả 5 theo A"**. Correction 16 accepts the choices and splits E2b.1/E2b.2. This is the historical Step 0 record; active RED evidence is in ../p7e-e2b1/delivery/RED-REPORT.md.
+
 ## Pinned authority and execution state
 
 Builder: **gpt-6.1-sol / xhigh**, T3 Code on the local Windows environment. Prepared 2026-12-19. The request is exactly Step 0 from brief commit `52b8217599ce0360b5015cb4c48f46b94a0c9ab4`.
@@ -53,7 +55,15 @@ After release, the same frozen full-byte oracle runs before/after candidate chan
 
 ## Housekeeping result
 
-HOUSEKEEPING_PENDING
+Refreshed under brief 66d4b46. These are the prior Step 0 cleanup facts, not another removal.
+
+git worktree remove C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2a-c15-tuf exited **0**; git branch -d feat/p7e-e2a-ntr-week exited **0**. Status and origin/main..HEAD were empty; merge-base --is-ancestor HEAD origin/main exited **0**. Only reproducible ignored outputs, no nested repo or referencing process.
+
+C: free bytes **316864188416 → 316994289664**, observed increase **130,101,248 B**. Regular files removed totalled 117865872 logical bytes; the disk-free delta is a shared-volume observation.
+
+The checkout registration and .git pointer were removed. **Five dangling npm junctions** remain at p7e-e2a-c15-tuf/node_modules/@haven/{content,core,persistence,simulation,ui}, untouched; 0 regular files/0 logical file bytes. No force/manual cleanup.
+
+Root checkout and unrelated city worktree retained unchanged. Remote evidence/p7e-e2a-c15-tuf verified at **8c213b080ea4ab4e620cbc90595d35e597af9bec**, not deleted. E2b.1 now uses its separately authorized worktree. Reclaimed this turn: **0 B**.
 
 ## Release boundary
 

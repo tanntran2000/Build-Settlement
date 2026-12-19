@@ -20,3 +20,18 @@ Builder final message, verbatim:
 Next action: open the linked file and review the five decision headings.
 
 Earlier Builder progress note (2026-12-19T01:10:16Z), verbatim: "Step 5 of 5: `git worktree remove` and `git branch -d` both exited 0. The folder still contains five dangling npm junctions, so I left those untouched. Disk free space increased by 130,101,248 bytes during removal. I’ll record that result and finish the checksum check."
+
+## 2026-12-19T01:44:30Z — Builder HOLD, E2b.1 setup + RED (relayed by T3 Claude on TUF)
+
+- Same T3 thread "P7-E E2b Step 0", id `mcp:launch:a6a3e3a73661705d95dc27d4b59579025fed931d892bbd29b73a18cd668a4e24`, run 2, status completed. Brief `e2b1-red-tuf.md` at 66d4b46, sent 2026-12-19T01:31:32Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi E2b.1".
+- Relayed byte for byte (no line-ending filter): `<T3>/local-drafts/p7e-e2b1/` (16 files) → `carry-over/p7e-e2b1-local/`; refreshed `<T3>/local-drafts/p7e-e2b/` (8 files, real SHA256SUMS, housekeeping section) → `carry-over/p7e-e2b-local/`. T3 Claude ran `sha256sum -c` on both manifests before copying: all OK. Secret-pattern scan: no hits.
+
+Builder final message, verbatim:
+
+**HOLD — gpt-6.1-sol / xhigh. Steps 5/5 done.**
+
+1. Baseline: **168/168 passed**.
+2. RED: **37 intended failures, 160 passing controls**; no setup failures or skips.
+3. Product and oracle unchanged. Step 0 paperwork and both checksum manifests verified. No commit or push.
+
+Open [RED-REPORT.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/RED-REPORT.md) to review the results.

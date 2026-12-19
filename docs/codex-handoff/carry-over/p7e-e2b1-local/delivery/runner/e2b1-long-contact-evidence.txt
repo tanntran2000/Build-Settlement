@@ -1,0 +1,2592 @@
+HEAD: d1265edd102df4185ddf4a36d9517952ca05f367
+Tree: f837c758c9c4b284ebe63e7e1d438ab4d3a4336f
+Base: d1265edd102df4185ddf4a36d9517952ca05f367
+Branch: feat/p7e-e2b1-long-contact
+Phase: e2b1-long-contact-evidence
+UTC start: 2026-12-19T01:39:03.153Z
+
+UTC start: 2026-12-19T01:39:03.154Z
+Command: npx vitest run packages/core/src/ntr/__tests__/npc-ntr-data.test.ts packages/simulation/src/__tests__/npc-ntr-week.test.ts --reporter=verbose
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1
+
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D001 exports the complete approved catalog including all five Peek views 19ms
+   → expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D002 validates the real JSON data to the complete approved value 9ms
+   → expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D003 freezes the exported catalog and nested Peek data 5ms
+   → expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects tiers not ascending with the exact CatalogError 3ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects reversed clamp with the exact CatalogError 2ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects unknown venue with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects unknown class with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects too few names with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects duplicate name with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects unknown body part with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects missing act label with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects wrong intimacy act with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects empty pleas with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects pleas not descending with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects warning without name with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects peeked without spot with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects caught without name with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects legacy root arousal with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects unknown spot cover with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects view label missing with the exact CatalogError 2ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects view shadow without spot with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects view both without name with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D004 rejects view both without man with the exact CatalogError 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent coreSharePercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent coreSharePercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent coreSharePercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.tierPercent.pure = -1 2ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.tierPercent.pure = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.tierPercent.pure = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.capPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.capPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.capPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.encounterPercent.corrupted = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.encounterPercent.corrupted = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent plan.encounterPercent.corrupted = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent intervene.basePercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent intervene.basePercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent intervene.basePercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent tierBehaviour.corrupted.refusePercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent tierBehaviour.corrupted.refusePercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent tierBehaviour.corrupted.refusePercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent tierBehaviour.corrupted.skipPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent tierBehaviour.corrupted.skipPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent tierBehaviour.corrupted.skipPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent letGo.skipPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent letGo.skipPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent letGo.skipPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent letGo.distractedBonusPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent letGo.distractedBonusPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent letGo.distractedBonusPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent style.coverPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent style.coverPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent style.coverPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent gossip.percent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent gossip.percent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent gossip.percent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.caughtPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.caughtPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.caughtPercent = 0.5 2ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.clearPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.clearPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.clearPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.coverPerCatchPercent = -1 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.coverPerCatchPercent = 101 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D005 rejects percent peek.coverPerCatchPercent = 0.5 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D006 requires the post Peek spot 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D006 requires the tavern Peek spot 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D006 requires the brothel Peek spot 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D006 requires the slum Peek spot 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D007 rejects a clear spotCover at post 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D007 rejects a clear spotCover at tavern 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D007 rejects a clear spotCover at brothel 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D007 rejects a clear spotCover at slum 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D008 requires at least one clear view 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D009 validates the complete shadow view fields 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D009 validates the complete blur view fields 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D009 validates the complete both view fields 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D009 validates the complete him view fields 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D009 validates the complete her view fields 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C9F4 rejects inherited toString as the post Peek cover with the exact error 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C9F4 rejects inherited toString as the tavern Peek cover with the exact error 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C9F4 rejects inherited toString as the brothel Peek cover with the exact error 1ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C9F4 rejects inherited toString as the slum Peek cover with the exact error 1ms
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.basePercent = -1 at its exact path 3ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.basePercent = 101 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.basePercent = 0.5 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.postBonusPercent = -1 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.postBonusPercent = 101 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.postBonusPercent = 0.5 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.capPercent = -1 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.capPercent = 101 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.capPercent = 0.5 at its exact path 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects 0 with the exact 1-100 rule 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects -1 with the exact 1-100 rule 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects 101 with the exact 1-100 rule 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects 0.5 with the exact 1-100 rule 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR accepts the valid boundary 1 5ms
+   → expected { actual: undefined, …(1) } to strictly equal { …(2) }
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR accepts the valid boundary 100 4ms
+   → expected { actual: undefined, …(1) } to strictly equal { …(2) }
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects missing post with its exact CatalogError 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects extra post with its exact CatalogError 2ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects unknown class with its exact CatalogError 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects negative weight with its exact CatalogError 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects fractional weight with its exact CatalogError 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects zero-sum row with its exact CatalogError 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+ × packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects obsolete flat field with its exact CatalogError 1ms
+   → expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFacePer…' // Object.is equality
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE zero gives complete main result bytes 77ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE mansion gives complete main result bytes 53ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE hall-39 gives complete main result bytes 41ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE mixed gives complete main result bytes 44ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 0 is pure 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 24 is pure 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 25 is curious 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 49 is curious 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 50 is willing 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 74 is willing 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 75 is corrupted 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_TIER Live 100 is corrupted 0ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_LEVEL uses the highest lane and ordinal lane order for ties 8ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_GATE Hall bond 39/39 gives false 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_GATE Hall bond 39/40 gives false 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_GATE Hall bond 40/40 gives true 4ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_GATE Hall bond 40/41 gives true 4ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_GATE Mansion closes even at bond 100 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_CHANCE tier Live 0 uses exact arithmetic and cap 4ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_CHANCE tier Live 25 uses exact arithmetic and cap 4ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_CHANCE tier Live 75 uses exact arithmetic and cap 4ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_CLOSED gate settles only Live and leaves full legacy body and report bytes 9ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_CLOSED expired bond cancels the pending plan and choice without a gain 7ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_SETTLE no event settles every lane by two without lowering Core 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN chance edge 0.099999 plans true 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN chance edge 0.1 plans false 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Pure reserves five draws and picks harassment part at 0 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Pure reserves five draws and picks harassment part at 0.25 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Pure reserves five draws and picks harassment part at 0.5 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Pure reserves five draws and picks harassment part at 0.75 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live 25 kind edge 0.499999 is encounter 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live 25 kind edge 0.5 is harassment 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live 50 kind edge 0.699999 is encounter 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live 50 kind edge 0.7 is harassment 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live 75 kind edge 0.849999 is encounter 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live 75 kind edge 0.85 is harassment 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live plus ten lane weighting at 0 selects strangers 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live plus ten lane weighting at 0.08333333333333333 selects r1 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live plus ten lane weighting at 0.4166666666666667 selects r2 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN Live plus ten lane weighting at 0.999999 selects r2 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN preserves a future event and choice without early resolution or duplicate warning 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_WARNING uses the actual post name, never a selected regular name 6ms
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2B1_REGULAR unposted Live 0 uses the paired 0.099999/0.1 edge with exact history 21ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_REGULAR caps named men at three without replacing their records or history 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS mouth writes kissing once with the cheating sum 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS breast writes groped once with the cheating sum 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS vagina writes groped once with the cheating sum 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS ass writes groped once with the cheating sum 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS bond 80 neglected 3 gains Live 4 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS bond 80 neglected 4 gains Live 6 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS bond 60 neglected 5 gains Live 4 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS bond 60 neglected 6 gains Live 6 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS bond 40 neglected 9 gains Live 4 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS bond 40 neglected 10 gains Live 6 7ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_HARASS clamps stats and lane values and does not add Pure stress at Curious 7ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_ENCOUNTER hand writes handjob and exact Leave outcomes 7ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_ENCOUNTER mouth writes oral and exact Leave outcomes 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_ENCOUNTER breast writes breastPlay and exact Leave outcomes 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_ENCOUNTER vagina writes sex and exact Leave outcomes 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_ENCOUNTER ass writes anal and exact Leave outcomes 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_EXTRA mouth oral swallow edge 0.299999 creates true 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_EXTRA mouth oral swallow edge 0.3 creates false 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_EXTRA vagina sex creampie edge 0.299999 creates true 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_EXTRA vagina sex creampie edge 0.3 creates false 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_DARK four encounters cap city corruption gain at three per week 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_SHARED approved harassment raises Sharing and the shared body bucket 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_SHARED approved encounter raises Sharing and the shared body bucket 5ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_DETERMINISM reload and reversed roster storage preserve complete state and ordinal warnings 37ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_STREAMS NTR cannot move existing seeded random cursors 7ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PUBLIC End Week resolves a due plan and preserves the input with independently owned nested records 12ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_REGULAR unposted Hall fallback uses Slum weights multiplied by city class population 64ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_REGULAR with 1 existing men adds a successor without reusing a name 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_REGULAR with 2 existing men adds a successor without reusing a name 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_PLAN produces one next-week plan per NPC and ordinal warnings without reordering storage 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_VENUE Brothel built false draw 0 selects tavern 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_VENUE Brothel built false draw 0.499999 selects tavern 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_VENUE Brothel built false draw 0.5 selects slum 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_VENUE Brothel built true draw 0 selects tavern 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_VENUE Brothel built true draw 0.3333333333333333 selects brothel 7ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_VENUE Brothel built true draw 0.6666666666666666 selects slum 6ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_RELOAD a real seeded next-week plan repeats after a codec reload 19ms
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post zero reads Live before gain with paired exact edges 15ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT unposted Live 4 reads Live before gain with paired exact edges 14ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT unposted Live 40 reads Live before gain with paired exact edges 13ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT unposted Live 100 reads Live before gain with paired exact edges 15ms
+   → expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post Live 4 reads Live before gain with paired exact edges 14ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post Live 40 reads Live before gain with paired exact edges 16ms
+   → expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post Live 100 reads Live before gain with paired exact edges 14ms
+   → expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT quarter-percent stays unrounded reads Live before gain with paired exact edges 14ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT a real post gives no Tavern bonus reads Live before gain with paired exact edges 25ms
+   → expected [ …(2) ] to strictly equal [ …(2) ]
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_POST_CLASSES uses basic, Makers, Merchants, Luminaries and Drug Store histograms 434ms
+   → expected { …(5) } to strictly equal { farm: { free: 5, …(4) }, …(4) }
+ × packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_REGULAR_STREAM keeps face/class/name draws 1/2/3 when the new face threshold rejects 8ms
+   → expected { …(3) } to strictly equal { regulars: [], …(2) }
+
+ Test Files  2 failed (2)
+      Tests  37 failed | 160 passed (197)
+   Start at  08:39:04
+   Duration  3.06s (transform 1.86s, setup 0ms, import 2.36s, tests 1.47s, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 37 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2B1_REGULAR unposted Live 0 uses the paired 0.099999/0.1 edge with exact history
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -43,11 +43,11 @@
+          "acts": {
+            "earlier": {
+              "strangers": 2,
+            },
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 3,
+            "shared": 0,
+@@ -55,13 +55,24 @@
+          },
+        },
+      },
+      "lanes": [
+        {
+-         "core": 1,
++         "core": 0,
+          "id": "strangers",
++         "live": 0,
++       },
++       {
++         "core": 1,
++         "id": "r1",
+          "live": 4,
+        },
+      ],
+-     "regulars": [],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "makers",
++       },
++     ],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:166:18
+    164|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    165|   });
+    166|   expect(actual).toStrictEqual([
+       |                  ^
+    167|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }],
+    168|       lanes: [{ id: 'strangers', live: 0, core: 0 }, { id: 'r1', live:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post zero reads Live before gain with paired exact edges
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -28,34 +28,45 @@
+      ],
+      "regulars": [
+        {
+          "id": "r1",
+          "name": "Aldric",
+-         "socialClass": "free",
++         "socialClass": "makers",
+        },
+      ],
+    },
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+            "together": 0,
+          },
+        },
+      },
+      "lanes": [
++       {
++         "core": 0,
++         "id": "strangers",
++         "live": 0,
++       },
+        {
+          "core": 1,
+-         "id": "strangers",
++         "id": "r1",
+          "live": 4,
+        },
+      ],
+-     "regulars": [],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "makers",
++       },
++     ],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT unposted Live 4 reads Live before gain with paired exact edges
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -37,11 +37,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -49,13 +49,24 @@
+          },
+        },
+      },
+      "lanes": [
+        {
++         "core": 0,
++         "id": "strangers",
++         "live": 2,
++       },
++       {
+          "core": 1,
+-         "id": "strangers",
+-         "live": 8,
++         "id": "r1",
++         "live": 4,
++       },
++     ],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "makers",
+        },
+      ],
+-     "regulars": [],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT unposted Live 40 reads Live before gain with paired exact edges
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -37,11 +37,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -49,13 +49,24 @@
+          },
+        },
+      },
+      "lanes": [
+        {
++         "core": 0,
++         "id": "strangers",
++         "live": 38,
++       },
++       {
+          "core": 1,
+-         "id": "strangers",
+-         "live": 44,
++         "id": "r1",
++         "live": 4,
++       },
++     ],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "makers",
+        },
+      ],
+-     "regulars": [],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT unposted Live 100 reads Live before gain with paired exact edges
+AssertionError: expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "r1": 1,
++             "strangers": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -14,27 +14,16 @@
+          },
+        },
+      },
+      "lanes": [
+        {
+-         "core": 0,
+-         "id": "strangers",
+-         "live": 98,
+-       },
+-       {
+          "core": 1,
+-         "id": "r1",
+-         "live": 4,
+-       },
+-     ],
+-     "regulars": [
+-       {
+-         "id": "r1",
+-         "name": "Aldric",
+-         "socialClass": "makers",
++         "id": "strangers",
++         "live": 100,
+        },
+      ],
++     "regulars": [],
+    },
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post Live 4 reads Live before gain with paired exact edges
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -28,34 +28,45 @@
+      ],
+      "regulars": [
+        {
+          "id": "r1",
+          "name": "Aldric",
+-         "socialClass": "free",
++         "socialClass": "makers",
+        },
+      ],
+    },
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+            "together": 0,
+          },
+        },
+      },
+      "lanes": [
++       {
++         "core": 0,
++         "id": "strangers",
++         "live": 2,
++       },
+        {
+          "core": 1,
+-         "id": "strangers",
+-         "live": 8,
++         "id": "r1",
++         "live": 4,
+        },
+      ],
+-     "regulars": [],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "makers",
++       },
++     ],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post Live 40 reads Live before gain with paired exact edges
+AssertionError: expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "r1": 1,
++             "strangers": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -14,27 +14,16 @@
+          },
+        },
+      },
+      "lanes": [
+        {
+-         "core": 0,
+-         "id": "strangers",
+-         "live": 38,
+-       },
+-       {
+          "core": 1,
+-         "id": "r1",
+-         "live": 4,
+-       },
+-     ],
+-     "regulars": [
+-       {
+-         "id": "r1",
+-         "name": "Aldric",
+-         "socialClass": "free",
++         "id": "strangers",
++         "live": 44,
+        },
+      ],
++     "regulars": [],
+    },
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT own post Live 100 reads Live before gain with paired exact edges
+AssertionError: expected [ { regulars: [], …(2) }, …(1) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "r1": 1,
++             "strangers": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -14,27 +14,16 @@
+          },
+        },
+      },
+      "lanes": [
+        {
+-         "core": 0,
+-         "id": "strangers",
+-         "live": 98,
+-       },
+-       {
+          "core": 1,
+-         "id": "r1",
+-         "live": 4,
+-       },
+-     ],
+-     "regulars": [
+-       {
+-         "id": "r1",
+-         "name": "Aldric",
+-         "socialClass": "free",
++         "id": "strangers",
++         "live": 100,
+        },
+      ],
++     "regulars": [],
+    },
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT quarter-percent stays unrounded reads Live before gain with paired exact edges
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -37,11 +37,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -49,13 +49,24 @@
+          },
+        },
+      },
+      "lanes": [
+        {
++         "core": 0,
++         "id": "strangers",
++         "live": 0,
++       },
++       {
+          "core": 1,
+-         "id": "strangers",
+-         "live": 5,
++         "id": "r1",
++         "live": 4,
++       },
++     ],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "makers",
+        },
+      ],
+-     "regulars": [],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_CONTACT a real post gives no Tavern bonus reads Live before gain with paired exact edges
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -37,11 +37,11 @@
+    {
+      "body": {
+        "mouth": {
+          "acts": {
+            "kissing": {
+-             "strangers": 1,
++             "r1": 1,
+            },
+          },
+          "how": {
+            "cheating": 1,
+            "shared": 0,
+@@ -49,13 +49,24 @@
+          },
+        },
+      },
+      "lanes": [
+        {
+-         "core": 1,
++         "core": 0,
+          "id": "strangers",
++         "live": 0,
++       },
++       {
++         "core": 1,
++         "id": "r1",
+          "live": 4,
+        },
+      ],
+-     "regulars": [],
++     "regulars": [
++       {
++         "id": "r1",
++         "name": "Aldric",
++         "socialClass": "merchants",
++       },
++     ],
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:314:18
+    312|     return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.bod…
+    313|   });
+    314|   expect(actual).toStrictEqual([
+       |                  ^
+    315|     { regulars: [{ id: 'r1', name: 'Aldric', socialClass }],
+    316|       lanes: [{ id: 'strangers', live: settled, core: 0 }, { id: 'r1',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_POST_CLASSES uses basic, Makers, Merchants, Luminaries and Drug Store histograms
+AssertionError: expected { …(5) } to strictly equal { farm: { free: 5, …(4) }, …(4) }
+
+- Expected
++ Received
+
+@@ -5,33 +5,33 @@
+      "luminaries": 3,
+      "makers": 6,
+      "merchants": 4,
+    },
+    "farm": {
+-     "bound": 24,
+-     "free": 5,
+-     "luminaries": 0,
+-     "makers": 0,
+-     "merchants": 0,
++     "bound": 15,
++     "free": 1,
++     "luminaries": 3,
++     "makers": 6,
++     "merchants": 4,
+    },
+    "hospital": {
+-     "bound": 0,
+-     "free": 0,
+-     "luminaries": 29,
+-     "makers": 0,
+-     "merchants": 0,
++     "bound": 15,
++     "free": 1,
++     "luminaries": 3,
++     "makers": 6,
++     "merchants": 4,
+    },
+    "town-hall": {
+-     "bound": 0,
+-     "free": 0,
+-     "luminaries": 0,
+-     "makers": 0,
+-     "merchants": 29,
++     "bound": 15,
++     "free": 1,
++     "luminaries": 3,
++     "makers": 6,
++     "merchants": 4,
+    },
+    "workshop": {
+-     "bound": 0,
+-     "free": 0,
+-     "luminaries": 0,
+-     "makers": 29,
+-     "merchants": 0,
++     "bound": 15,
++     "free": 1,
++     "luminaries": 3,
++     "makers": 6,
++     "merchants": 4,
+    },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:334:18
+    332|     actual[typeId] = histogram;
+    333|   }
+    334|   expect(actual).toStrictEqual({
+       |                  ^
+    335|     farm: { free: 5, makers: 0, luminaries: 0, merchants: 0, bound: 24…
+    336|     workshop: { free: 0, makers: 29, luminaries: 0, merchants: 0, boun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/37]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > C16_REGULAR_STREAM keeps face/class/name draws 1/2/3 when the new face threshold rejects
+AssertionError: expected { …(3) } to strictly equal { regulars: [], …(2) }
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  {
+    "body": {
+      "mouth": {
+        "acts": {
+          "kissing": {
+-           "strangers": 1,
++           "r1": 1,
+          },
+        },
+        "how": {
+          "cheating": 1,
+          "shared": 0,
+@@ -13,12 +13,23 @@
+        },
+      },
+    },
+    "lanes": [
+      {
+-       "core": 1,
++       "core": 0,
+        "id": "strangers",
++       "live": 0,
++     },
++     {
++       "core": 1,
++       "id": "r1",
+        "live": 4,
+      },
+    ],
+-   "regulars": [],
++   "regulars": [
++     {
++       "id": "r1",
++       "name": "Pell",
++       "socialClass": "makers",
++     },
++   ],
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-week.test.ts:353:74
+    351|     [42, 'ntr-regular:' + s.city.world.week + ':' + npc(s).character.i…
+    352|   ]);
+    353|   expect({ regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body …
+       |                                                                          ^
+    354|     regulars: [], lanes: [{ id: 'strangers', live: 4, core: 1 }], body…
+    355|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D001 exports the complete approved catalog including all five Peek views
+AssertionError: expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }
+
+- Expected
++ Received
+
+@@ -210,16 +210,11 @@
+          "luminaries": 3,
+          "makers": 1,
+          "merchants": 3,
+        },
+      },
+-     "familiarFace": {
+-       "basePercent": 10,
+-       "capPercent": 60,
+-       "liveDivisor": 4,
+-       "postBonusPercent": 15,
+-     },
++     "familiarFacePercent": 30,
+      "max": 3,
+      "names": [
+        "Aldric",
+        "Bram",
+        "Corwin",
+@@ -239,124 +234,10 @@
+        "Quill",
+        "Roald",
+        "Sten",
+        "Tobin",
+      ],
+-     "postClassWeights": {
+-       "drug-store": {
+-         "bound": 3,
+-         "free": 1,
+-         "luminaries": 1,
+-         "makers": 3,
+-         "merchants": 1,
+-       },
+-       "farm": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "herb-garden": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "hospital": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 1,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "logging": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "military-barracks": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "mine": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "processor": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "quarry": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "sheep-pasture": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "smithy": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "town-hall": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 1,
+-       },
+-       "town-market": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 1,
+-       },
+-       "watch-house": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "weaver": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "workshop": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-     },
+    },
+    "settlePerWeek": 2,
+    "style": {
+      "coverPercent": 20,
+      "flaw": {
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:471:40
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+    471|   expect(Reflect.get(core, 'NPC_NTR')).toStrictEqual(EXPECTED);
+       |                                        ^
+    472|   const catalog = Reflect.get(core, 'NPC_NTR') as typeof EXPECTED;
+    473|   for (const weights of Object.values(catalog.regulars.postClassWeight…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D002 validates the real JSON data to the complete approved value
+AssertionError: expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }
+
+- Expected
++ Received
+
+@@ -210,16 +210,11 @@
+          "luminaries": 3,
+          "makers": 1,
+          "merchants": 3,
+        },
+      },
+-     "familiarFace": {
+-       "basePercent": 10,
+-       "capPercent": 60,
+-       "liveDivisor": 4,
+-       "postBonusPercent": 15,
+-     },
++     "familiarFacePercent": 30,
+      "max": 3,
+      "names": [
+        "Aldric",
+        "Bram",
+        "Corwin",
+@@ -239,124 +234,10 @@
+        "Quill",
+        "Roald",
+        "Sten",
+        "Tobin",
+      ],
+-     "postClassWeights": {
+-       "drug-store": {
+-         "bound": 3,
+-         "free": 1,
+-         "luminaries": 1,
+-         "makers": 3,
+-         "merchants": 1,
+-       },
+-       "farm": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "herb-garden": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "hospital": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 1,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "logging": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "military-barracks": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "mine": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "processor": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "quarry": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "sheep-pasture": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "smithy": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "town-hall": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 1,
+-       },
+-       "town-market": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 1,
+-       },
+-       "watch-house": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "weaver": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "workshop": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-     },
+    },
+    "settlePerWeek": 2,
+    "style": {
+      "coverPercent": 20,
+      "flaw": {
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:479:25
+    477|   const validate = validator();
+    478|   const raw: unknown = JSON.parse(readFileSync(new URL('../../data/npc…
+    479|   expect(validate(raw)).toStrictEqual(EXPECTED);
+       |                         ^
+    480| });
+    481| it('D003 freezes the exported catalog and nested Peek data', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > D003 freezes the exported catalog and nested Peek data
+AssertionError: expected { marker: 'TRIAL', …(19) } to strictly equal { marker: 'TRIAL', …(19) }
+
+- Expected
++ Received
+
+@@ -210,16 +210,11 @@
+          "luminaries": 3,
+          "makers": 1,
+          "merchants": 3,
+        },
+      },
+-     "familiarFace": {
+-       "basePercent": 10,
+-       "capPercent": 60,
+-       "liveDivisor": 4,
+-       "postBonusPercent": 15,
+-     },
++     "familiarFacePercent": 30,
+      "max": 3,
+      "names": [
+        "Aldric",
+        "Bram",
+        "Corwin",
+@@ -239,124 +234,10 @@
+        "Quill",
+        "Roald",
+        "Sten",
+        "Tobin",
+      ],
+-     "postClassWeights": {
+-       "drug-store": {
+-         "bound": 3,
+-         "free": 1,
+-         "luminaries": 1,
+-         "makers": 3,
+-         "merchants": 1,
+-       },
+-       "farm": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "herb-garden": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "hospital": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 1,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "logging": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "military-barracks": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "mine": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "processor": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "quarry": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "sheep-pasture": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "smithy": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "town-hall": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 1,
+-       },
+-       "town-market": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 1,
+-       },
+-       "watch-house": {
+-         "bound": 1,
+-         "free": 1,
+-         "luminaries": 0,
+-         "makers": 0,
+-         "merchants": 0,
+-       },
+-       "weaver": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-       "workshop": {
+-         "bound": 0,
+-         "free": 0,
+-         "luminaries": 0,
+-         "makers": 1,
+-         "merchants": 0,
+-       },
+-     },
+    },
+    "settlePerWeek": 2,
+    "style": {
+      "coverPercent": 20,
+      "flaw": {
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:483:17
+    481| it('D003 freezes the exported catalog and nested Peek data', () => {
+    482|   const value: unknown = Reflect.get(core, 'NPC_NTR');
+    483|   expect(value).toStrictEqual(EXPECTED);
+       |                 ^
+    484|   const catalog = value as typeof EXPECTED;
+    485|   expect([Object.isFrozen(catalog), Object.isFrozen(catalog.peek), Obj…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.basePercent = -1 at its exact path
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.basePercent = 101 at its exact path
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.basePercent = 0.5 at its exact path
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ba…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.familiarFace.basePercent: expected integer in [0, 100]"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.postBonusPercent = -1 at its exact path
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.postBonusPercent = 101 at its exact path
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.postBonusPercent = 0.5 at its exact path
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.po…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.familiarFace.postBonusPercent: expected integer in [0, 100]"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.capPercent = -1 at its exact path
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.capPercent = 101 at its exact path
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_PERCENT rejects familiarFace.capPercent = 0.5 at its exact path
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.ca…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.familiarFace.capPercent: expected integer in [0, 100]"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:559:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects 0 with the exact 1-100 rule
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects -1 with the exact 1-100 rule
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects 101 with the exact 1-100 rule
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR rejects 0.5 with the exact 1-100 rule
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFace.li…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:565:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR accepts the valid boundary 1
+AssertionError: expected { actual: undefined, …(1) } to strictly equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "actual": {
+-     "body": {
+-       "extras": {
+-         "mouth": [
+-           "swallow",
+-           30,
+-         ],
+-         "vagina": [
+-           "creampie",
+-           30,
+-         ],
+-       },
+-       "harassmentParts": {
+-         "ass": "groped",
+-         "breast": "groped",
+-         "mouth": "kissing",
+-         "vagina": "groped",
+-       },
+-       "intimacyAct": {
+-         "ass": "anal",
+-         "breast": "breastPlay",
+-         "hand": "handjob",
+-         "mouth": "oral",
+-         "vagina": "sex",
+-       },
+-       "labels": {
+-         "anal": "Anal",
+-         "breastPlay": "Breast play",
+-         "creampie": "Creampie",
+-         "earlier": "Earlier",
+-         "fingering": "Fingering",
+-         "groped": "Groped",
+-         "handjob": "Handjob",
+-         "kissing": "Kissing",
+-         "oral": "Oral",
+-         "sex": "Sex",
+-         "swallow": "Swallow",
+-       },
+-       "parts": {
+-         "ass": [
+-           "groped",
+-           "anal",
+-         ],
+-         "breast": [
+-           "groped",
+-           "breastPlay",
+-         ],
+-         "hand": [
+-           "handjob",
+-         ],
+-         "mouth": [
+-           "kissing",
+-           "oral",
+-           "swallow",
+-         ],
+-         "vagina": [
+-           "groped",
+-           "fingering",
+-           "sex",
+-           "creampie",
+-         ],
+-       },
+-     },
+-     "confrontationsMax": 5,
+-     "coreSharePercent": 25,
+-     "gate": {
+-       "bondMin": 40,
+-     },
+-     "gossip": {
+-       "closenessMin": 60,
+-       "percent": 25,
+-     },
+-     "intervene": {
+-       "basePercent": 70,
+-       "clamp": [
+-         10,
+-         90,
+-       ],
+-       "perTierPercent": 15,
+-       "successLive": -5,
+-       "trustDivisor": 5,
+-     },
+-     "letGo": {
+-       "distractedBonusPercent": 70,
+-       "skipPercent": 35,
+-     },
+-     "marker": "TRIAL",
+-     "neglectThresholds": {
+-       "close": [
+-         60,
+-         6,
+-       ],
+-       "veryClose": [
+-         80,
+-         4,
+-       ],
+-       "warm": [
+-         40,
+-         10,
+-       ],
+-     },
+-     "outcomes": {
+-       "encounter": {
+-         "cityCorruptionCapPerWeek": 3,
+-         "darkCorruption": 1,
+-         "lightShame": 5,
+-         "live": 6,
+-         "sexExp": [
+-           5,
+-           10,
+-         ],
+-       },
+-       "harassment": {
+-         "arousal": 10,
+-         "live": 4,
+-         "neglectLive": 2,
+-         "pureStress": 3,
+-       },
+-     },
+-     "peek": {
+-       "caughtMax": 3,
+-       "caughtPercent": 15,
+-       "clearPercent": 50,
+-       "coverPerCatchPercent": 10,
+-       "spotCover": {
+-         "brothel": "blur",
+-         "post": "shadow",
+-         "slum": "shadow",
+-         "tavern": "blur",
+-       },
+-       "spots": {
+-         "brothel": "the wagon behind the Brothel",
+-         "post": "a gap in the storeroom door",
+-         "slum": "a boarded window in the alley",
+-         "tavern": "the back room",
+-       },
+-       "stylePerCatch": 10,
+-       "views": {
+-         "blur": {
+-           "clear": false,
+-           "identifies": false,
+-           "playerArousal": 10,
+-         },
+-         "both": {
+-           "clear": true,
+-           "identifies": true,
+-           "playerArousal": 15,
+-         },
+-         "her": {
+-           "clear": true,
+-           "identifies": false,
+-           "playerArousal": 15,
+-         },
+-         "him": {
+-           "clear": true,
+-           "identifies": true,
+-           "playerArousal": 10,
+-         },
+-         "shadow": {
+-           "clear": false,
+-           "identifies": false,
+-           "playerArousal": 5,
+-         },
+-       },
+-     },
+-     "plan": {
+-       "arousalDivisor": 20,
+-       "capPercent": 70,
+-       "corruptionDivisor": 10,
+-       "encounterPercent": {
+-         "corrupted": 85,
+-         "curious": 50,
+-         "pure": 0,
+-         "willing": 70,
+-       },
+-       "laneWeightBonus": 10,
+-       "perNeglectWeekPercent": 3,
+-       "tierPercent": {
+-         "corrupted": 45,
+-         "curious": 20,
+-         "pure": 10,
+-         "willing": 30,
+-       },
+-     },
+-     "pleas": [
+-       10,
+-       7,
+-       5,
+-       3,
+-     ],
+-     "regulars": {
+-       "classWeights": {
+-         "brothel": {
+-           "bound": 3,
+-           "free": 1,
+-           "luminaries": 1,
+-           "makers": 3,
+-           "merchants": 1,
+-         },
+-         "slum": {
+-           "bound": 3,
+-           "free": 1,
+-           "luminaries": 1,
+-           "makers": 3,
+-           "merchants": 1,
+-         },
+-         "tavern": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 3,
+-           "makers": 1,
+-           "merchants": 3,
+-         },
+-       },
+-       "familiarFace": {
+-         "basePercent": 10,
+-         "capPercent": 60,
+-         "liveDivisor": 1,
+-         "postBonusPercent": 15,
+-       },
+-       "max": 3,
+-       "names": [
+-         "Aldric",
+-         "Bram",
+-         "Corwin",
+-         "Dagny",
+-         "Edric",
+-         "Fenn",
+-         "Garrett",
+-         "Halvard",
+-         "Ivo",
+-         "Jory",
+-         "Kester",
+-         "Lorne",
+-         "Merrick",
+-         "Niall",
+-         "Osric",
+-         "Pell",
+-         "Quill",
+-         "Roald",
+-         "Sten",
+-         "Tobin",
+-       ],
+-       "postClassWeights": {
+-         "drug-store": {
+-           "bound": 3,
+-           "free": 1,
+-           "luminaries": 1,
+-           "makers": 3,
+-           "merchants": 1,
+-         },
+-         "farm": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "herb-garden": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "hospital": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 1,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "logging": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "military-barracks": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "mine": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "processor": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-         "quarry": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "sheep-pasture": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "smithy": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-         "town-hall": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 1,
+-         },
+-         "town-market": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 1,
+-         },
+-         "watch-house": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "weaver": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-         "workshop": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-       },
+-     },
+-     "settlePerWeek": 2,
+-     "style": {
+-       "coverPercent": 20,
+-       "flaw": {
+-         "greedy": 5,
+-         "impatient": 5,
+-         "jealous": 0,
+-         "lazy": 0,
+-         "proud": -10,
+-       },
+-       "preference": {
+-         "novelty": 15,
+-         "privacy": -20,
+-         "roleplay": 10,
+-         "tenderness": -10,
+-       },
+-       "publicMin": 50,
+-       "showOff": {
+-         "joy": 10,
+-         "stress": -10,
+-       },
+-     },
+-     "text": {
+-       "caught": "{name} saw you watching.",
+-       "event": {
+-         "encounter": "{name} spent the night with {man} at the {venue}.",
+-         "harassment": "A man bothered {name} at the {venue}.",
+-       },
+-       "excuse": [
+-         "{name} said she was helping at the {venue} late.",
+-         "{name} said she lost track of time.",
+-         "{name} said a friend needed her.",
+-       ],
+-       "letGo": "{name} is no longer yours to keep. She goes where she likes.",
+-       "peeked": "You watched through {spot}.",
+-       "stranger": "a stranger",
+-       "tierUp": {
+-         "corrupted": "{name}: \"You were never there. They were.\"",
+-         "curious": "{name}: \"Some of the men here look at me differently now.\"",
+-         "willing": "{name}: \"I don't need you to wait up for me.\"",
+-       },
+-       "view": {
+-         "blur": "Two shapes, blurred through {spot}.",
+-         "both": "You saw {name} and {man} clearly.",
+-         "her": "You saw {name} clearly; the man stayed half hidden.",
+-         "him": "You saw {man} clearly, and part of {name}.",
+-         "shadow": "Only shadows moved behind {spot}.",
+-       },
+-       "warning": {
+-         "encounter": "{name} seems restless about the {venue}.",
+-         "harassment": "Someone keeps lingering near {name} at the {venue}.",
+-       },
+-     },
+-     "tierBehaviour": {
+-       "corrupted": {
+-         "affectionPerWeek": -2,
+-         "consent": -20,
+-         "refusePercent": 25,
+-         "respectPerWeek": -1,
+-         "skipPercent": 25,
+-       },
+-       "curious": {
+-         "affectionPerWeek": -1,
+-         "consent": -5,
+-         "respectPerWeek": 0,
+-       },
+-       "willing": {
+-         "affectionPerWeek": -1,
+-         "consent": -10,
+-         "jealousyPercent": 50,
+-         "respectPerWeek": 0,
+-       },
+-     },
+-     "tiers": {
+-       "corrupted": 75,
+-       "curious": 25,
+-       "willing": 50,
+-     },
+-     "venues": [
+-       "tavern",
+-       "brothel",
+-       "slum",
+-     ],
++   "actual": undefined,
++   "error": CatalogError {
++     "message": "npc-ntr.json#regulars.familiarFace: unexpected field",
++     "ref": "npc-ntr.json#",
++     "name": "CatalogError",
+    },
+-   "error": undefined,
+  }
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29
+    570|   let actual: unknown, error: unknown;
+    571|   try { actual = validator()(raw); } catch (caught) { error = caught; }
+    572|   expect({ actual, error }).toStrictEqual({ actual: raw, error: undefi…
+       |                             ^
+    573| });
+    574| const contactMalformed: [string, string, unknown, string, boolean?][] …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_DIVISOR accepts the valid boundary 100
+AssertionError: expected { actual: undefined, …(1) } to strictly equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "actual": {
+-     "body": {
+-       "extras": {
+-         "mouth": [
+-           "swallow",
+-           30,
+-         ],
+-         "vagina": [
+-           "creampie",
+-           30,
+-         ],
+-       },
+-       "harassmentParts": {
+-         "ass": "groped",
+-         "breast": "groped",
+-         "mouth": "kissing",
+-         "vagina": "groped",
+-       },
+-       "intimacyAct": {
+-         "ass": "anal",
+-         "breast": "breastPlay",
+-         "hand": "handjob",
+-         "mouth": "oral",
+-         "vagina": "sex",
+-       },
+-       "labels": {
+-         "anal": "Anal",
+-         "breastPlay": "Breast play",
+-         "creampie": "Creampie",
+-         "earlier": "Earlier",
+-         "fingering": "Fingering",
+-         "groped": "Groped",
+-         "handjob": "Handjob",
+-         "kissing": "Kissing",
+-         "oral": "Oral",
+-         "sex": "Sex",
+-         "swallow": "Swallow",
+-       },
+-       "parts": {
+-         "ass": [
+-           "groped",
+-           "anal",
+-         ],
+-         "breast": [
+-           "groped",
+-           "breastPlay",
+-         ],
+-         "hand": [
+-           "handjob",
+-         ],
+-         "mouth": [
+-           "kissing",
+-           "oral",
+-           "swallow",
+-         ],
+-         "vagina": [
+-           "groped",
+-           "fingering",
+-           "sex",
+-           "creampie",
+-         ],
+-       },
+-     },
+-     "confrontationsMax": 5,
+-     "coreSharePercent": 25,
+-     "gate": {
+-       "bondMin": 40,
+-     },
+-     "gossip": {
+-       "closenessMin": 60,
+-       "percent": 25,
+-     },
+-     "intervene": {
+-       "basePercent": 70,
+-       "clamp": [
+-         10,
+-         90,
+-       ],
+-       "perTierPercent": 15,
+-       "successLive": -5,
+-       "trustDivisor": 5,
+-     },
+-     "letGo": {
+-       "distractedBonusPercent": 70,
+-       "skipPercent": 35,
+-     },
+-     "marker": "TRIAL",
+-     "neglectThresholds": {
+-       "close": [
+-         60,
+-         6,
+-       ],
+-       "veryClose": [
+-         80,
+-         4,
+-       ],
+-       "warm": [
+-         40,
+-         10,
+-       ],
+-     },
+-     "outcomes": {
+-       "encounter": {
+-         "cityCorruptionCapPerWeek": 3,
+-         "darkCorruption": 1,
+-         "lightShame": 5,
+-         "live": 6,
+-         "sexExp": [
+-           5,
+-           10,
+-         ],
+-       },
+-       "harassment": {
+-         "arousal": 10,
+-         "live": 4,
+-         "neglectLive": 2,
+-         "pureStress": 3,
+-       },
+-     },
+-     "peek": {
+-       "caughtMax": 3,
+-       "caughtPercent": 15,
+-       "clearPercent": 50,
+-       "coverPerCatchPercent": 10,
+-       "spotCover": {
+-         "brothel": "blur",
+-         "post": "shadow",
+-         "slum": "shadow",
+-         "tavern": "blur",
+-       },
+-       "spots": {
+-         "brothel": "the wagon behind the Brothel",
+-         "post": "a gap in the storeroom door",
+-         "slum": "a boarded window in the alley",
+-         "tavern": "the back room",
+-       },
+-       "stylePerCatch": 10,
+-       "views": {
+-         "blur": {
+-           "clear": false,
+-           "identifies": false,
+-           "playerArousal": 10,
+-         },
+-         "both": {
+-           "clear": true,
+-           "identifies": true,
+-           "playerArousal": 15,
+-         },
+-         "her": {
+-           "clear": true,
+-           "identifies": false,
+-           "playerArousal": 15,
+-         },
+-         "him": {
+-           "clear": true,
+-           "identifies": true,
+-           "playerArousal": 10,
+-         },
+-         "shadow": {
+-           "clear": false,
+-           "identifies": false,
+-           "playerArousal": 5,
+-         },
+-       },
+-     },
+-     "plan": {
+-       "arousalDivisor": 20,
+-       "capPercent": 70,
+-       "corruptionDivisor": 10,
+-       "encounterPercent": {
+-         "corrupted": 85,
+-         "curious": 50,
+-         "pure": 0,
+-         "willing": 70,
+-       },
+-       "laneWeightBonus": 10,
+-       "perNeglectWeekPercent": 3,
+-       "tierPercent": {
+-         "corrupted": 45,
+-         "curious": 20,
+-         "pure": 10,
+-         "willing": 30,
+-       },
+-     },
+-     "pleas": [
+-       10,
+-       7,
+-       5,
+-       3,
+-     ],
+-     "regulars": {
+-       "classWeights": {
+-         "brothel": {
+-           "bound": 3,
+-           "free": 1,
+-           "luminaries": 1,
+-           "makers": 3,
+-           "merchants": 1,
+-         },
+-         "slum": {
+-           "bound": 3,
+-           "free": 1,
+-           "luminaries": 1,
+-           "makers": 3,
+-           "merchants": 1,
+-         },
+-         "tavern": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 3,
+-           "makers": 1,
+-           "merchants": 3,
+-         },
+-       },
+-       "familiarFace": {
+-         "basePercent": 10,
+-         "capPercent": 60,
+-         "liveDivisor": 100,
+-         "postBonusPercent": 15,
+-       },
+-       "max": 3,
+-       "names": [
+-         "Aldric",
+-         "Bram",
+-         "Corwin",
+-         "Dagny",
+-         "Edric",
+-         "Fenn",
+-         "Garrett",
+-         "Halvard",
+-         "Ivo",
+-         "Jory",
+-         "Kester",
+-         "Lorne",
+-         "Merrick",
+-         "Niall",
+-         "Osric",
+-         "Pell",
+-         "Quill",
+-         "Roald",
+-         "Sten",
+-         "Tobin",
+-       ],
+-       "postClassWeights": {
+-         "drug-store": {
+-           "bound": 3,
+-           "free": 1,
+-           "luminaries": 1,
+-           "makers": 3,
+-           "merchants": 1,
+-         },
+-         "farm": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "herb-garden": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "hospital": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 1,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "logging": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "military-barracks": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "mine": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "processor": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-         "quarry": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "sheep-pasture": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "smithy": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-         "town-hall": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 1,
+-         },
+-         "town-market": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 1,
+-         },
+-         "watch-house": {
+-           "bound": 1,
+-           "free": 1,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "weaver": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-         "workshop": {
+-           "bound": 0,
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 1,
+-           "merchants": 0,
+-         },
+-       },
+-     },
+-     "settlePerWeek": 2,
+-     "style": {
+-       "coverPercent": 20,
+-       "flaw": {
+-         "greedy": 5,
+-         "impatient": 5,
+-         "jealous": 0,
+-         "lazy": 0,
+-         "proud": -10,
+-       },
+-       "preference": {
+-         "novelty": 15,
+-         "privacy": -20,
+-         "roleplay": 10,
+-         "tenderness": -10,
+-       },
+-       "publicMin": 50,
+-       "showOff": {
+-         "joy": 10,
+-         "stress": -10,
+-       },
+-     },
+-     "text": {
+-       "caught": "{name} saw you watching.",
+-       "event": {
+-         "encounter": "{name} spent the night with {man} at the {venue}.",
+-         "harassment": "A man bothered {name} at the {venue}.",
+-       },
+-       "excuse": [
+-         "{name} said she was helping at the {venue} late.",
+-         "{name} said she lost track of time.",
+-         "{name} said a friend needed her.",
+-       ],
+-       "letGo": "{name} is no longer yours to keep. She goes where she likes.",
+-       "peeked": "You watched through {spot}.",
+-       "stranger": "a stranger",
+-       "tierUp": {
+-         "corrupted": "{name}: \"You were never there. They were.\"",
+-         "curious": "{name}: \"Some of the men here look at me differently now.\"",
+-         "willing": "{name}: \"I don't need you to wait up for me.\"",
+-       },
+-       "view": {
+-         "blur": "Two shapes, blurred through {spot}.",
+-         "both": "You saw {name} and {man} clearly.",
+-         "her": "You saw {name} clearly; the man stayed half hidden.",
+-         "him": "You saw {man} clearly, and part of {name}.",
+-         "shadow": "Only shadows moved behind {spot}.",
+-       },
+-       "warning": {
+-         "encounter": "{name} seems restless about the {venue}.",
+-         "harassment": "Someone keeps lingering near {name} at the {venue}.",
+-       },
+-     },
+-     "tierBehaviour": {
+-       "corrupted": {
+-         "affectionPerWeek": -2,
+-         "consent": -20,
+-         "refusePercent": 25,
+-         "respectPerWeek": -1,
+-         "skipPercent": 25,
+-       },
+-       "curious": {
+-         "affectionPerWeek": -1,
+-         "consent": -5,
+-         "respectPerWeek": 0,
+-       },
+-       "willing": {
+-         "affectionPerWeek": -1,
+-         "consent": -10,
+-         "jealousyPercent": 50,
+-         "respectPerWeek": 0,
+-       },
+-     },
+-     "tiers": {
+-       "corrupted": 75,
+-       "curious": 25,
+-       "willing": 50,
+-     },
+-     "venues": [
+-       "tavern",
+-       "brothel",
+-       "slum",
+-     ],
++   "actual": undefined,
++   "error": CatalogError {
++     "message": "npc-ntr.json#regulars.familiarFace: unexpected field",
++     "ref": "npc-ntr.json#",
++     "name": "CatalogError",
+    },
+-   "error": undefined,
+  }
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:572:29
+    570|   let actual: unknown, error: unknown;
+    571|   try { actual = validator()(raw); } catch (caught) { error = caught; }
+    572|   expect({ actual, error }).toStrictEqual({ actual: raw, error: undefi…
+       |                             ^
+    573| });
+    574| const contactMalformed: [string, string, unknown, string, boolean?][] …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects missing post with its exact CatalogError
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.postClassWeights.farm: expected object"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects extra post with its exact CatalogError
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.postClassWeights.unknown: unexpected field"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects unknown class with its exact CatalogError
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.postClassWeights.farm.unknown: unexpected field"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects negative weight with its exact CatalogError
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects fractional weight with its exact CatalogError
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.postClassWeights.farm.free: expected integer >= 0"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects zero-sum row with its exact CatalogError
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.postClassWeight…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.postClassWeights.farm: expected positive row sum"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/37]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-data.test.ts > C16_DATA_POST rejects obsolete flat field with its exact CatalogError
+AssertionError: expected 'npc-ntr.json#regulars.familiarFace: u…' to be 'npc-ntr.json#regulars.familiarFacePer…' // Object.is equality
+
+Expected: "npc-ntr.json#regulars.familiarFacePercent: unexpected field"
+Received: "npc-ntr.json#regulars.familiarFace: unexpected field"
+
+ ❯ exactError packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:468:36
+    466|   try { run(); } catch (caught) { error = caught; }
+    467|   expect(error).toBeInstanceOf(core.CatalogError);
+    468|   expect((error as Error).message).toBe(message);
+       |                                    ^
+    469| }
+    470| it('D001 exports the complete approved catalog including all five Peek…
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts:586:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/37]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-19T01:39:07.841Z
+PASS: RED: command exits non-zero
+
+Phase completed: e2b1-long-contact-evidence
+UTC end: 2026-12-19T01:39:07.844Z
