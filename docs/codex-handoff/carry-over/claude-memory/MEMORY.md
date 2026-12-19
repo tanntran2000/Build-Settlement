@@ -50,3 +50,4 @@
 - [Codex Cloud handoff box](codex-cloud-handoff-box.md) — Tân 2026-12-18: Claude auto-starts Cloud via codex exec --cloud; tasks/reports/reviews on branch docs/codex-handoff; METRICS each task; Cloud = official G4 reviewer, Astra on T3 retired 2026-12-18; v1.4 2026-12-19 (option 2): Cloud has no GitHub API so no Cloud merges, G5 dot or Tân; assess after 3 product PRs
 - [Classify work items](classify-work-items.md) — Tân 2026-12-18: group every update by Builder/Codex Cloud/Claude/Chờ anh; Cloud feasibility verdict after ~3 PRs
 - [Cloud orchestrator setup](cloud-orchestrator-setup.md) — Tân 2026-12-18 "Giữ Claude cloud": cloud Claude orchestrates/tests, Builder T3 on TUF, relay via Tân or Admin-PC Claude; TUF CRLF trap
+- [TUF quiet policy](tuf-quiet-policy.md) — Tân 2026-12-19 "Duyệt ngưỡng 30/50": quiet only before timing, 30/50 via runner keys, one timing rerun then HOLD; from releases after E2b.1 r4

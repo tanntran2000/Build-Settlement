@@ -40,3 +40,14 @@ Node/npm come from PATH (no path keys). `tested-head.json` is written by `commit
 The 50 ms End Week budget is the repo test `packages/simulation/src/__tests__/npc-interaction-simple.test.ts` (`--testNamePattern=across60`, assertion near line 396), run as
 `run:<label> -- npm test -- packages/simulation/src/__tests__/npc-interaction-simple.test.ts --testNamePattern=across60 --reporter=json --outputFile=<delivery>/<file>.json`
 with the measurement environment variables `P7E_E2_MEASURE_CANDIDATE` and `P7E_E2_EXPECT_HEAD` set by the Builder for that run only (see the test source for the exact values it reads). The pinned main baseline (S12 median 42.90865 ms) is `main-timing-r2.json` on Admin-PC; it is not carried. Run `quiet` first.
+
+## Quiet thresholds (owner 2026-12-19)
+
+Owner decisions (verbatim, relayed from the TUF session and confirmed here): "sao phải đo máy và quy định dưới 10% máy TUF tôi mới up ram lên 32gb xong thì để nó chạy thoải mái đi", "Nới ngưỡng", then "Duyệt ngưỡng 30/50".
+
+- The thresholds are config keys `quietMeanMax` and `quietPeakMax`; their defaults stay 10 and 15, so old configs behave as before. A value outside (0, 100] is a HOLD.
+- Policy for TUF releases after E2b.1 r4 (r4 keeps 10/15):
+  - set `"quietMeanMax": 30, "quietPeakMax": 50` in the run config;
+  - run `quiet` only right before the timing step; gates and smoke run without it;
+  - a timing failure gets one rerun under a new label when the machine is lighter; a second failure is a HOLD to the owner.
+- Checked in the cloud on 2026-12-19: `haven-run.selftest.cjs` ALL PASS (exit 0); with stubbed samples 20/37/25/24/24 (mean 26.0, max 37, the r3 load) the default config fails, the 30/50 config passes, and `quietMeanMax: 0` is a HOLD.

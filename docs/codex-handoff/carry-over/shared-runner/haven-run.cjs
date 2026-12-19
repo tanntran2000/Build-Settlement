@@ -4,11 +4,11 @@
 //   run:<label> -- <exe> [args...]   one logged command (npm → use `npm` as exe)
 //   red:<label> -- <exe> [args...]   one logged RED test command: passes only on a non-zero exit (exit 0 = HOLD)
 //   commit:<label> <messageFile>     allowlist check (porcelain -z) → git add → git commit → tested-head.json
-//   quiet[:<label>]                  5 CPU samples per round; quiet = mean <= 10 %, max <= 15 %, ports 4173/4174 free;
+//   quiet[:<label>]                  5 CPU samples per round; quiet = mean <= quietMeanMax (10) %, max <= quietPeakMax (15) %, ports 4173/4174 free;
 //                                    re-checks every quietIntervalSec (300) up to quietRounds (12) before a HOLD
 //   gates[:<l>] | smoke[:<l>]        AGENTS.md §6 gates 1–7 in order / CI=1 full smoke, at the tested HEAD
 //   push[:<l>] [gatesLabel smokeLabel] regular push (never force); needs passing gates + smoke logs from this HEAD
-// Config: { worktree, delivery, base, branch, allowlist: [repo-relative paths], quietRounds?, quietIntervalSec? }.
+// Config: { worktree, delivery, base, branch, allowlist: [repo-relative paths], quietRounds?, quietIntervalSec?, quietMeanMax?, quietPeakMax? }.
 // Each log is <delivery>/<label>.txt with command, stdout, stderr, exit code and UTC times.
 // Any failure writes <delivery>/HOLD.txt and exits 1; while HOLD.txt exists nothing runs (no further attempt).
 // A log that already exists is never overwritten: a release names a new label (for example commit:task1-rerun).
@@ -94,6 +94,8 @@ try {
       "[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress";
     // WP rule: a busy machine is not a failure; wait and re-check (default 12 rounds, 300 s apart), HOLD only if never quiet.
     const rounds = cfg.quietRounds ?? 12, waitSec = cfg.quietIntervalSec ?? 300;
+    const meanMax = cfg.quietMeanMax ?? 10, peakMax = cfg.quietPeakMax ?? 15;
+    check([meanMax, peakMax].every(x => Number.isFinite(x) && x > 0 && x <= 100), `Quiet thresholds in (0, 100]: ${meanMax}, ${peakMax}`);
     let quiet = false;
     for (let round = 1; round <= rounds && !quiet; round++) {
       if (round > 1) Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, waitSec * 1000);
@@ -101,8 +103,8 @@ try {
       const s = [].concat(d.samples), l = [].concat(d.listeners || []);
       check(s.length === 5 && s.every(x => Number.isFinite(x) && x >= 0 && x <= 100), 'Five valid CPU samples: ' + s.join(', '));
       const mean = s.reduce((a, b) => a + b, 0) / 5, max = Math.max(...s);
-      quiet = mean <= 10 && max <= 15 && l.length === 0;
-      log(`Round ${round}/${rounds}: quiet=${quiet}; mean ${mean.toFixed(1)} % (<= 10), max ${max} % (<= 15), ports 4173/4174 listeners ${l.length}\n`);
+      quiet = mean <= meanMax && max <= peakMax && l.length === 0;
+      log(`Round ${round}/${rounds}: quiet=${quiet}; mean ${mean.toFixed(1)} % (<= ${meanMax}), max ${max} % (<= ${peakMax}), ports 4173/4174 listeners ${l.length}\n`);
     }
     check(quiet, `Machine quiet within ${rounds} round(s)`);
   } else if (kind === 'gates') {
