@@ -105,3 +105,22 @@ Exit code: 1
 Oracle unchanged. Commit remains `5024b400`; no quiet, timing, gates, smoke, or push resumed.
 
 Next: review the [full failure log](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-oracle-repair-r3.txt).
+
+## 2026-12-19T02:13:08Z — Builder HOLD, E2b.1 r4 at gate 3 typecheck (relayed by T3 Claude on TUF)
+
+- Same thread, run 6, status completed. Release r4 `e2b1-green-tuf-r4.md` at 353d0cf, sent 2026-12-19T02:10:20Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi r4".
+- T3 Claude checked after the HOLD: worktree clean, HEAD `5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa`; neither `feat/p7e-e2b1-long-contact` nor `evidence/p7e-e2b1-tuf` exists on origin (no push). Whole `p7e-e2b1/` folder re-synced.
+- Gate log `delivery/runner/e2b1-gates.txt:43–45`: `npc-ntr-data.test.ts(472,19): error TS2352` — `catalog.ts` types `regulars.postClassWeights` as `Record<string, Record<"merchants" | "luminaries" | "free" | "makers" | "bound", number>>`, while the accepted RED test casts to a type with the 16 explicit post keys (`farm`, `processor`, `logging`, `mine`, … `drug-store`). Vitest passed (it does not typecheck); `tsc` fails.
+- Separate owner decision relayed to the Orchestrator by SendMessage: Tân asked to relax the quiet threshold, verbatim "Nới ngưỡng" (no number chosen yet).
+
+Builder final message, verbatim:
+
+**HOLD — step 3 of 5 stopped at gate 3.**
+
+1. Typecheck failed, exit **2**, with `TS2352` at `npc-ntr-data.test.ts:472`. My catalog’s `Record<string, …>` type omits the 16 explicit post keys required by the accepted test.
+2. Candidate: `5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa`  
+   Tree: `c0cc8db3feed966d40269cc3b8971ed78d76ee8b`
+3. GREEN **197/197**. Oracle repair verified. Quiet passed round 1: mean **6%**, max **12%**. Timing medians: S1 **26.088 ms**, S12 **32.024 ms**; [full timing results and hashes](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-timing.json).
+4. Diff check and lint passed. No fix, retry, remaining gates, smoke, size check, or push.
+
+Next: review the [exact gate failure log](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-gates.txt).
