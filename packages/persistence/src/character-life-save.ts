@@ -1,4 +1,4 @@
-import { hasWeeklyKeys,isCharacterLifeSessionState,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';
+import { hasWeeklyKeys,isCharacterLifeSessionState,isNtrEventPart,NPC_NTR,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';
 import { TILE_SAVE_MAX_BYTES } from './tile-trial-save.js';
 import { captureSaveData,type WorldSaveFailure } from './world-session-save.js';
 import { savedSessionWeek, upgradeV14Session, V14_RULESET } from './upgrade-v14.js';
@@ -13,6 +13,27 @@ const OLD = 'This checkpoint is from an older version of Haven and can no longer
 const INVALID_STATE = 'Checkpoint must contain a valid complete Character Life session in Planning.';
 const fail = (code: WorldSaveFailure['error']['code'], message: string): WorldSaveFailure => ({ success: false, error: { code, message } });
 const tooLarge = (text: string) => text.length > TILE_SAVE_MAX_BYTES || new TextEncoder().encode(text).byteLength > TILE_SAVE_MAX_BYTES;
+
+// The caller supplies a detached session or roster and its complete strict validator.
+export function recoverV18NtrPlans<T>(snapshot: unknown, validate: (raw: unknown) => raw is T): snapshot is T {
+  const recovered: Record<string, unknown>[] = [];
+  const npcs: unknown = Array.isArray(snapshot) ? snapshot
+    : snapshot && typeof snapshot === 'object' ? Object.getOwnPropertyDescriptor(snapshot, 'npcs')?.value : undefined;
+  if (Array.isArray(npcs)) for (const npc of npcs) {
+    const ntr: unknown = npc && typeof npc === 'object' ? Object.getOwnPropertyDescriptor(npc, 'ntr')?.value : undefined;
+    if (!ntr || typeof ntr !== 'object' || Array.isArray(ntr)) continue;
+    const planned: unknown = Object.getOwnPropertyDescriptor(ntr, 'planned')?.value;
+    if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
+        typeof planned.part !== 'string' || !Object.hasOwn(NPC_NTR.body.parts, planned.part)) continue;
+    const parts = planned.kind === 'harassment' ? NPC_NTR.body.harassmentParts : planned.kind === 'encounter' ? NPC_NTR.body.intimacyAct : null;
+    if (parts && !isNtrEventPart(planned.kind, planned.part)) {
+      planned.part = Object.keys(parts)[0]; recovered.push(ntr as Record<string, unknown>);
+    }
+  }
+  if (!validate(snapshot)) return false;
+  for (const ntr of recovered) { ntr.planned = null; ntr.choice = null; }
+  return true;
+}
 
 export function serializeCharacterLifeSave(session: unknown): { success: true; text: string } | WorldSaveFailure {
   try {
@@ -48,7 +69,8 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
     const provenance = state && typeof state === 'object' ? outsideProvenance(Object.getOwnPropertyDescriptor(state, 'outside')?.value) : 'malformed';
     if (provenance === 'malformed') return fail('INVALID_SAVE_STATE', 'Checkpoint has malformed outside world provenance.');
     if (provenance === 'unsupported') return fail('INCOMPATIBLE_SAVE', 'Unsupported outside world generator or scenario. No migration was performed.');
-    if (!isCharacterLifeSessionState(state)) return fail('INVALID_SAVE_STATE', INVALID_STATE);
+    // JSON.parse owns this copy; every other malformed field still fails validation.
+    if (!recoverV18NtrPlans(state, isCharacterLifeSessionState)) return fail('INVALID_SAVE_STATE', INVALID_STATE);
     return { success: true, state };
   } catch { return fail('INVALID_SAVE', 'Could not read a valid checkpoint JSON. Your game was preserved.'); }
 }

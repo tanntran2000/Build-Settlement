@@ -26,6 +26,8 @@ export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc,
   npc.household.home = MANSION_TILE_ID;
   npc.household.room = room.id;
   npc.postTileId = null;
+  npc.ntr.planned = null;
+  npc.ntr.choice = null;
   return null;
 }
 

@@ -2,6 +2,7 @@ import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import { NPC_NTR } from './catalog.js';
 import type { NpcBody, NpcNtr } from './types.js';
+import type { SexPart } from '../world/npc-life.js';
 
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 const stat = (value: unknown): value is number => count(value) && value <= 100;
@@ -12,6 +13,11 @@ const map = (value: unknown): value is Record<string, unknown> =>
 const laneOrder = ['strangers', 'r1', 'r2', 'r3'];
 const kind = (value: unknown) => value === 'harassment' || value === 'encounter';
 const meter = (value: unknown) => hasWeeklyKeys(value, ['live', 'core']) && stat(value.live) && stat(value.core) && value.live >= value.core;
+
+export function isNtrEventPart(kind: unknown, part: unknown): part is SexPart {
+  const parts = kind === 'harassment' ? NPC_NTR.body.harassmentParts : kind === 'encounter' ? NPC_NTR.body.intimacyAct : null;
+  return parts !== null && typeof part === 'string' && Object.hasOwn(parts, part);
+}
 
 export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
   try {
@@ -37,7 +43,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
       if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
           planned.week !== week && planned.week !== week + 1 || !kind(planned.kind) || !known(planned.laneId, ordered) ||
           !known(planned.venue, ['post', ...NPC_NTR.venues]) || typeof planned.part !== 'string' ||
-          !Object.hasOwn(NPC_NTR.body.parts, planned.part) || typeof planned.absent !== 'boolean') return false;
+          !isNtrEventPart(planned.kind, planned.part) || typeof planned.absent !== 'boolean') return false;
     }
     if (!(raw.choice === null || raw.planned !== null && known(raw.choice, ['intervene', 'peek']))) return false;
     const discovered = readDenseArray(raw.discovered), cards = readDenseArray(raw.confrontations);

@@ -1,9 +1,11 @@
 ﻿import { readFileSync, readdirSync } from 'node:fs';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { expect, it } from 'vitest';
-import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT } from '@haven/core';
+import { bodyFromCounters, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isCharacterLifeSessionState, type WorldNpc } from '@haven/core';
+import { executeCharacterLifeCommand } from '@haven/simulation';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
 import { sessionToRecords, recordsToSession, StoreRecordError } from '../session-records.js';
+import { createMemoryGameStore } from '../memory-store.js';
 const root = new URL('./fixtures/', import.meta.url);
 for (const version of readdirSync(root)) {
   for (const file of readdirSync(new URL(`${version}/`, root)).filter(f => f.startsWith('life-'))) {
@@ -129,4 +131,57 @@ it.each(['npc','player','npc profile','player record profile','player embedded p
  else if(kind==='player embedded profile')(value.player as {profile:unknown}).profile={id};
  else value.profile={id};
  expectRecordRef(rows,npc?'characters:npc_w1_guild_0':'characters:player');
+});
+
+function c15StoredSession(part: 'hand' | 'mouth') {
+  const state = session(), npc = state.npcs[0];
+  Object.assign(npc.character.relationshipToPlayer, { affection: 80, attraction: 80 });
+  npc.ntr.planned = { week: state.city.world.week, kind: 'harassment', laneId: 'strangers', venue: 'post', part, absent: false };
+  npc.ntr.choice = 'peek'; npc.life.history.counters = { 'withPlayer.hand': 2, 'sex.mouth.outsider': 3 };
+  npc.body = bodyFromCounters(npc.life.history.counters);
+  const compatible = structuredClone(state); compatible.npcs[0].ntr.planned!.part = 'mouth';
+  expect(isCharacterLifeSessionState(compatible), 'C15 otherwise valid stored fixture').toBe(true);
+  return state;
+}
+function freezeRecords(value: unknown): void {
+  if (value === null || typeof value !== 'object') return;
+  for (const child of Object.values(value)) freezeRecords(child);
+  Object.freeze(value);
+}
+it.each(['hand', 'mouth'] as const)('C15_F2 stored main slot loads harassment part %s without rewriting source rows', async part => {
+  const state = c15StoredSession(part), rows = sessionToRecords('main', state), before = structuredClone(rows), bytes = JSON.stringify(rows);
+  const store = createMemoryGameStore(); await store.replaceSlot('main', rows);
+  const stored = (await store.read('main'))!; expect(stored).toStrictEqual(before); freezeRecords(stored);
+  let restored: ReturnType<typeof recordsToSession> | undefined, failure: unknown;
+  try { restored = recordsToSession(stored); } catch (error) { failure = error; }
+  expect(stored).toStrictEqual(before); expect(JSON.stringify(stored)).toBe(bytes);
+  expect(await store.read('main')).toStrictEqual(before);
+  expect(failure, 'C15_F2 target: otherwise valid incompatible stored plan loads through recordsToSession').toBe(undefined);
+  if (!restored) throw Error('Stored checkpoint did not return a session.');
+  const expected = structuredClone(state);
+  if (part === 'hand') { expected.npcs[0].ntr.planned = null; expected.npcs[0].ntr.choice = null; }
+  expect(restored).toStrictEqual(expected); expect(isCharacterLifeSessionState(restored)).toBe(true);
+  if (part === 'hand') {
+    const result = executeCharacterLifeCommand(restored,
+      { type: 'END_WEEK', expectedRevision: restored.city.revision, expectedWeek: restored.city.world.week });
+    expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message);
+    expect(result.next.city.world.week).toBe(state.city.world.week + 1);
+    expect(result.next.npcs[0].body).toStrictEqual(state.npcs[0].body);
+    expect(restored).toStrictEqual(expected);
+  }
+  expect(rows).toStrictEqual(before); expect(JSON.stringify(rows)).toBe(bytes); expect(await store.read('main')).toStrictEqual(before);
+});
+it('C15_F2_CONTROL incompatible stored plan with a second malformed field still rejects unchanged rows', async () => {
+  const state = c15StoredSession('hand'), rows = sessionToRecords('main', state), npcId = state.npcs[0].character.id;
+  (rows.find(row => row.table === 'characters' && row.id === npcId)!.value as { npc: WorldNpc }).npc.ntr.caught = 4;
+  const before = structuredClone(rows), bytes = JSON.stringify(rows), store = createMemoryGameStore();
+  await store.replaceSlot('main', rows); const stored = (await store.read('main'))!; freezeRecords(stored);
+  let failure: unknown;
+  try { recordsToSession(stored); } catch (error) { failure = error; }
+  expect(failure).toBeInstanceOf(StoreRecordError);
+  const error = failure as StoreRecordError;
+  expect({ name: error.name, message: error.message, ref: error.ref }).toStrictEqual({ name: 'StoreRecordError',
+    message: 'Invalid store record: characters:' + npcId, ref: 'characters:' + npcId });
+  expect(stored).toStrictEqual(before); expect(JSON.stringify(stored)).toBe(bytes);
+  expect(rows).toStrictEqual(before); expect(await store.read('main')).toStrictEqual(before);
 });

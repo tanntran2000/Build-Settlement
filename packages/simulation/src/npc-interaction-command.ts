@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, actionRoll, buildingWorkerCap, canForce, consentChance, forceChance, hasWeeklyKeys,
+  actionPointsLeft, actionRoll, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, npcLifeRandom, P7A_TRIAL,
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
@@ -156,6 +156,8 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
       next.player.actions.entries[pending.seq].outcome = success ? 'forced' : 'forceFailed';
       next.player.actions.pending = null;
     }
+    const target = next.npcs.find(npc => npc.character.id === pending.npcId);
+    if (target) clearNtrPlanOutsideRoute(next, target);
     next.city.revision = trialSafe(next.city.revision + 1);
     if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
   } catch { /* validation or overflow preserves the original session */ }

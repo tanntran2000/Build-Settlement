@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { acquisitionNpc, canMoveToMansionRoom, createMansionState, emptyAcquisition, type CharacterLifeSessionState, type MansionRoom } from '@haven/core';
+import { acquisitionNpc, canMoveToMansionRoom, createMansionState, emptyAcquisition, emptyNtr, isLiveCharacterLifeSessionState, type CharacterLifeSessionState, type MansionRoom } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import { NPC_TEST_KEYS, seedFixtureMansionBeds, withNpcs } from '@haven/core/testing/npcs';
 import { command, populate, stock, town as seededTown } from './acquisition-fixture.js';
@@ -155,4 +155,22 @@ it('admits a loaded Concubine entering the Master Suite through either move comm
   expect(success(loaded, 'MOVE_TO_ROOM', { npcId, roomId: suite.id })).toStrictEqual(expected);
   expect(success(loaded, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: suite.id })).toStrictEqual(expected);
   expect(JSON.stringify(loaded)).toBe(before);
+});
+
+it('E2A_MANSION a failed entry is atomic and a successful entry clears the pending plan and choice', () => {
+  const state = household(), n = state.npcs[0], npcId = n.character.id;
+  Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80 }); n.ntr = emptyNtr();
+  n.ntr.lanes[0] = { id: 'strangers', live: 35, core: 8 };
+  n.ntr.planned = { week: state.city.world.week, kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false }; n.ntr.choice = 'peek';
+  expect(isLiveCharacterLifeSessionState(state)).toBe(true); const before = structuredClone(state);
+  expect(command(state, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: 'missing' })).toStrictEqual({ success: false, error: { code: 'INVALID_COMMAND', message: 'Select a Mansion room.' } });
+  expect(state).toStrictEqual(before);
+  const result = command(state, 'MOVE_NPC_HOME', { npcId, homeTileId: 'estate-1', roomId: 'room-3' });
+  expect(result.success, 'E2A target: Mansion entry must clear the plan before validation').toBe(true);
+  if (!result.success) throw Error(result.error.message);
+  const expected = structuredClone(before); expected.city.revision++;
+  Object.assign(expected.npcs[0].household, { home: 'estate-1', room: 'room-3' }); expected.npcs[0].postTileId = null;
+  expected.npcs[0].ntr.planned = null; expected.npcs[0].ntr.choice = null;
+  expect(result.next).toStrictEqual(expected); expect(state).toStrictEqual(before);
+  expect(isLiveCharacterLifeSessionState(result.next)).toBe(true);
 });

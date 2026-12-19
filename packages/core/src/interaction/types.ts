@@ -23,6 +23,7 @@ export interface InteractionReport {
   arcs?: { npcId: string; stage: number; road: 'light' | 'dark' | null }[];
   trait?: LordRoad['trait'];
   secrets?: string[];
+  ntr?: { npcId: string; line: 'warning' | 'excuse' | 'event' | 'tierUp' | 'confrontation' | 'letGo' | 'peeked' | 'caught'; text: string }[];
 }
 export interface NpcInteractionCatalog {
   marker: 'TRIAL'; actionPointsPerWeek: number; actionPointsMax: number;
