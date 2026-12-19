@@ -25,3 +25,7 @@ Still ask Tân first (serious):
 - deletions (worktrees, evidence, branches), force-push, `.github/`, AGENTS.md, dependencies, permissions, environment or secrets;
 - new features and important brainstorming (G0/G1);
 - anything the owner has not decided before, or anything unclear.
+
+**TUF session confirmation:** Tân confirmed in the T3 Claude on TUF session, verbatim: "Đồng ý áp dụng quyền duyệt sẵn" (2026-12-19).
+
+**Batching (quota):** Tân 2026-12-19, verbatim: "có thể gom nhiều thứ lại làm 1 lần đc ko? làm nhỏ vầy tốn quota quá" → "Ok làm vậy đi". Report to Tân only at G5-ready, serious errors needing a decision, or brainstorming; per PR do update-from-main BEFORE review, then Tester + PR + one review + evidence in one pass; TUF messages Claude only at run end (pushed or HOLD); fix small execution errors in the cloud first and send one complete release; batch mailbox commits.
