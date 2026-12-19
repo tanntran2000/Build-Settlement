@@ -469,7 +469,8 @@ function exactError(run: () => unknown, message: string): void {
 }
 it('D001 exports the complete approved catalog including all five Peek views', () => {
   expect(Reflect.get(core, 'NPC_NTR')).toStrictEqual(EXPECTED);
-  const catalog = Reflect.get(core, 'NPC_NTR') as typeof EXPECTED;
+  const value: unknown = Reflect.get(core, 'NPC_NTR');
+  const catalog = value as typeof EXPECTED;
   for (const weights of Object.values(catalog.regulars.postClassWeights))
     expect(Object.keys(weights)).toStrictEqual(['merchants', 'luminaries', 'free', 'makers', 'bound']);
 });
