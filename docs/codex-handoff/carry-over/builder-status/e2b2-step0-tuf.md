@@ -95,3 +95,38 @@ GREEN, typecheck/lint, timing, gates và smoke chưa chạy; chưa commit/push. 
 [Hồ sơ HOLD](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/GREEN-HOLD.md) đã ghi và xác minh checksum.
 
 Bước tiếp theo (<2 phút): Orchestrator duyệt release sửa 5 literal trong helper và cấp nhãn runner mới.
+
+## 2026-12-19T08:33:17Z — Builder done, E2b.2 GREEN r1: pushed
+
+- Same thread, run 7, completed. Release `e2b2-green-tuf-r1.md` (38be4c8d), sent in full 07:55:01Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi GREEN r1". Standing approval later confirmed in that session, verbatim: "Đồng ý áp dụng quyền duyệt sẵn".
+- T3 Claude checked with `git ls-remote`: `refs/heads/feat/p7e-e2b2-ntr-behaviour` = `1db3bf9ee9ce2e31dcc02e6592f22bd3769692ba` (tree `0aecea3359d12ab36c4e4bef4ff3d079c5ff44c6`), one commit on `000cf974`, worktree clean; `delivery/SHA256SUMS.txt` all OK; no file over 5 MB. Relay add/overwrite only.
+
+Builder final message, verbatim:
+
+**5/5 xong — đã push, chưa mở PR.** gpt-6.1-sol / xhigh.
+
+```text
+Commit: 1db3bf9ee9ce2e31dcc02e6592f22bd3769692ba
+Tree:   0aecea3359d12ab36c4e4bef4ff3d079c5ff44c6
+Remote: refs/heads/feat/p7e-e2b2-ntr-behaviour
+```
+
+- GREEN **340/340**; typecheck/lint exit **0**.
+- Gates **7/7**; unit **4.633/4.633**; kiến trúc **154/154**; smoke **554/554**.
+- Diff **789 dòng / 19 đường dẫn**. Quiet đạt vòng **1**, CPU mean/peak **5%/9%**.
+- First-download **208.159 B gzip**, dưới cap **250.000 B**.
+
+Timing, đơn vị ms; cùng input, 32 warm-up và 200 mẫu:
+
+| Mốc | Build | Cold | Median | p95 | Max |
+|---|---|---:|---:|---:|---:|
+| S1 | Base | 49,081 | 20,782 | 23,652 | 26,522 |
+| S1 | Candidate | 46,596 | 21,639 | 23,723 | 26,877 |
+| S12 | Base | 29,663 | 26,390 | 29,061 | 30,532 |
+| S12 | Candidate | 38,971 | 27,050 | 31,507 | 36,807 |
+| B | Base | 27,400 | 24,975 | 27,397 | 28,741 |
+| B | Candidate | 26,192 | 25,179 | 28,349 | 30,707 |
+
+[Hồ sơ, raw và result hash](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/GREEN-REPORT.md) đã xác minh checksum; không có file quá 5 MB.
+
+Bước tiếp theo (<2 phút): T3 Claude relay thư mục `p7e-e2b2/` để Orchestrator bắt đầu Tester.

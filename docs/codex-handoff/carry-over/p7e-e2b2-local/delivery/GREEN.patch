@@ -1,0 +1,1140 @@
+diff --git a/packages/core/src/data/npc-ntr.json b/packages/core/src/data/npc-ntr.json
+index 7bfd2a58..700a3a8e 100644
+--- a/packages/core/src/data/npc-ntr.json
++++ b/packages/core/src/data/npc-ntr.json
+@@ -382,6 +382,8 @@
+       "corrupted": "{name}: \"You were never there. They were.\""
+     },
+     "stranger": "a stranger",
++    "unidentifiedMan": "a man",
++    "confrontation": "{name} has an unanswered confrontation.",
+     "letGo": "{name} is no longer yours to keep. She goes where she likes.",
+     "peeked": "You watched through {spot}.",
+     "caught": "{name} saw you watching.",
+diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+index 227b98d5..04258cee 100644
+--- a/packages/core/src/data/validate.ts
++++ b/packages/core/src/data/validate.ts
+@@ -1537,7 +1537,7 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
+                 extras: fields(['mouth', 'vagina'], tuple([text, stat])), labels: ntrMap(text) }),
+             text: ntrObject({ warning: fields(['harassment', 'encounter'], template('{name}')), excuse: list(template('{name}')),
+                 event: fields(['harassment', 'encounter'], template('{name}')), tierUp: fields(['curious', 'willing', 'corrupted'], template('{name}')),
+-                stranger: text, letGo: template('{name}'), peeked: template('{spot}'), caught: template('{name}'), view: ntrMap(text) }),
++                stranger: text, unidentifiedMan: text, confrontation: template('{name}'), letGo: template('{name}'), peeked: template('{spot}'), caught: template('{name}'), view: ntrMap(text) }),
+             peek: ntrObject({ caughtPercent: stat, caughtMax: nonnegative, coverPerCatchPercent: stat, stylePerCatch: stat,
+                 spots: fields(spots, text), clearPercent: stat, views, spotCover: fields(spots, text) }),
+         })(value, ref, '');
+diff --git a/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts b/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts
+index b9b02384..42ec3b91 100644
+--- a/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts
++++ b/packages/core/src/ntr/__tests__/npc-ntr-data.test.ts
+@@ -387,6 +387,8 @@ const EXPECTED = {
+       "corrupted": "{name}: \"You were never there. They were.\""
+     },
+     "stranger": "a stranger",
++    "unidentifiedMan": "a man",
++    "confrontation": "{name} has an unanswered confrontation.",
+     "letGo": "{name} is no longer yours to keep. She goes where she likes.",
+     "peeked": "You watched through {spot}.",
+     "caught": "{name} saw you watching.",
+@@ -566,7 +568,7 @@ it.each([0, -1, 101, 0.5])('C16_DATA_DIVISOR rejects %s with the exact 1-100 rul
+   exactError(() => validator()(raw), 'npc-ntr.json#regulars.familiarFace.liveDivisor: expected integer in [1, 100]');
+ });
+ it.each([1, 100])('C16_DATA_DIVISOR accepts the valid boundary %s', value => {
+-  const raw = structuredClone(EXPECTED);
++  const raw = structuredClone(currentData());
+   put(raw, 'regulars.familiarFace.liveDivisor', value);
+   let actual: unknown, error: unknown;
+   try { actual = validator()(raw); } catch (caught) { error = caught; }
+@@ -586,3 +588,14 @@ it.each(contactMalformed)('C16_DATA_POST rejects %s with its exact CatalogError'
+   put(raw, path, value, remove);
+   exactError(() => validator()(raw), message);
+ });
++
++it.each([
++  ['missing unidentified text', 'text.unidentifiedMan', null, 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', true],
++  ['empty unidentified text', 'text.unidentifiedMan', '', 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', false],
++  ['missing confrontation text', 'text.confrontation', null, 'npc-ntr.json#text.confrontation: expected nonempty string', true],
++  ['empty confrontation text', 'text.confrontation', '', 'npc-ntr.json#text.confrontation: expected nonempty string', false],
++  ['confrontation without name', 'text.confrontation', 'An unanswered confrontation.', 'npc-ntr.json#text.confrontation: expected {name}', false],
++] as const)('E2B2_DATA_TEXT rejects %s with its exact path and rule', (_name, path, value, message, remove) => {
++  const raw = structuredClone(currentData()); put(raw, path, value, remove);
++  exactError(() => validator()(raw), message);
++});
+diff --git a/packages/core/src/ntr/catalog.ts b/packages/core/src/ntr/catalog.ts
+index 311a6568..6500cc6c 100644
+--- a/packages/core/src/ntr/catalog.ts
++++ b/packages/core/src/ntr/catalog.ts
+@@ -31,7 +31,7 @@ export interface NpcNtrCatalog {
+     extras: Record<string, [string, number]>; labels: Record<string, string> };
+   text: { warning: Record<'harassment' | 'encounter', string>; excuse: string[];
+     event: Record<'harassment' | 'encounter', string>; tierUp: Record<'curious' | 'willing' | 'corrupted', string>;
+-    stranger: string; letGo: string; peeked: string; caught: string; view: Record<string, string> };
++    stranger: string; unidentifiedMan: string; confrontation: string; letGo: string; peeked: string; caught: string; view: Record<string, string> };
+   peek: { caughtPercent: number; caughtMax: number; coverPerCatchPercent: number; stylePerCatch: number;
+     spots: Record<'post' | 'tavern' | 'brothel' | 'slum', string>; clearPercent: number;
+     views: Record<string, { clear: boolean; identifies: boolean; playerArousal: number }>;
+diff --git a/packages/core/src/ntr/rules.ts b/packages/core/src/ntr/rules.ts
+index c89c6c54..15247f70 100644
+--- a/packages/core/src/ntr/rules.ts
++++ b/packages/core/src/ntr/rules.ts
+@@ -1,5 +1,7 @@
+ import type { CharacterLifeSessionState } from '../character/types.js';
+ import type { WorldNpc } from '../world/npc.js';
++import type { Skills } from '../trial/items.js';
++import type { TileTrialState } from '../trial/types.js';
+ import { npcLifeRandom, type SexPart } from '../world/npc-life.js';
+ import { NPC_NTR } from './catalog.js';
+ import type { LaneId, NpcNtr, NtrPlanned, NtrRegular, NtrTier, NtrVenue } from './types.js';
+@@ -13,7 +15,7 @@ export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
+   for (const lane of ntr.lanes) if (lane.live > lead.live) lead = lane;
+   return { tier: ntrTier(lead.live), laneId: lead.id };
+ }
+-export function onRoute(session: CharacterLifeSessionState, npc: WorldNpc): boolean {
++export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
+   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
+   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
+   return home?.building?.typeId === 'retainers-hall' && bond >= NPC_NTR.gate.bondMin;
+@@ -24,7 +26,7 @@ export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc
+   npc.ntr.planned = null;
+   npc.ntr.choice = null;
+ }
+-export function ntrPostAbsent(session: CharacterLifeSessionState, npc: WorldNpc, workWeek: number, seed: number): boolean {
++export function ntrPostAbsent(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, workWeek: number, seed: number): boolean {
+   if (!onRoute(session, npc)) return false;
+   if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;
+   const percent = npc.ntr.letGo ? NPC_NTR.letGo.skipPercent
+@@ -71,3 +73,21 @@ export function chooseNtrRegular(session: CharacterLifeSessionState, npc: WorldN
+   if (!socialClass || !names.length) return undefined;
+   return { id, name: names[Math.floor(nameDraw * names.length)], socialClass };
+ }
++
++export function styleScore(npc: WorldNpc): number {
++  const rules = NPC_NTR.style;
++  const preferences: Readonly<Partial<Record<string, number>>> = rules.preference;
++  const flaws: Readonly<Partial<Record<string, number>>> = rules.flaw;
++  return npc.life.mind + (preferences[npc.household.will.preference.id] ?? 0) + (flaws[npc.household.will.flaw.id] ?? 0) +
++    (npc.life.mind >= rules.publicMin ? NPC_NTR.peek.stylePerCatch * npc.ntr.caught : 0);
++}
++export function isPublic(npc: WorldNpc): boolean { return styleScore(npc) >= NPC_NTR.style.publicMin; }
++
++// Both post readers pass opening city/week/seed and already-equipped skills.
++// Prepared ItemWeekContext maps pass through their consumer unchanged.
++export function ntrPostSkills(city: TileTrialState, npc: WorldNpc, skills: Skills): Skills | undefined {
++  if (ntrPostAbsent({ city }, npc, city.world.week, city.world.worldMetadata.worldSeed)) return undefined;
++  if (!npc.ntr.letGo || !onRoute({ city }, npc)) return skills;
++  return Object.fromEntries(Object.entries(skills).map(([key, value]) =>
++    [key, Math.floor(value * NPC_NTR.letGo.distractedBonusPercent / 100)])) as Skills;
++}
+diff --git a/packages/core/src/trial/items.ts b/packages/core/src/trial/items.ts
+index c06d8226..caa8f727 100644
+--- a/packages/core/src/trial/items.ts
++++ b/packages/core/src/trial/items.ts
+@@ -1,4 +1,5 @@
+ import { npcCityPostActive } from '../mansion/rules.js';
++import { ntrPostSkills } from '../ntr/rules.js';
+ import json from '../data/items.json' with { type: 'json' };
+ import { deepFreeze, validateItems } from '../data/validate.js';
+ import { hasWeeklyKeys } from '../domain/canonical-state.js';
+@@ -191,7 +192,8 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
+   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
+   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
+-    postSkills[npc.postTileId]=effectiveSkills(npc.character.skills,worn,socialClass);postTraits[npc.postTileId]=traits(worn,socialClass);
++    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass));
++    if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
+   }
+   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+     playerRegen:player.filter(d=>d.kind==='player'&&applies(d,null)).reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0)};
+diff --git a/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts b/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
+index 57f8a665..4e4ab285 100644
+--- a/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
++++ b/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
+@@ -110,17 +110,17 @@ function onRouteCount(state: S) { return state.npcs.filter(npc => npc.household.
+   Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2) >= 40).length; }
+ interface TimingRow {
+   label: string; npcs: number; onRoute: number; bonds: number; week: number;
+-  cold: number | null; warmups: number[]; samples: number[];
++  cold: number | null; warmups: number[]; samples: number[]; inputSha256: string;
+   median: number | null; p95: number | null; max: number | null; resultSha256: string | null;
+ }
+-export function measurePinnedMain(output: string, expectedHead = MAIN) {
++export function measurePinnedMain(output: string, expectedHead = E2B2_BASE, inputPrefix?: string) {
+   assert.equal(existsSync(output), false, 'Do not overwrite a main measurement.');
+   const oracleHash = () => createHash('sha256').update(readFileSync(ORACLE)).digest('hex');
+   const oracleSha256 = '010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834';
+-  const report = { sourceCommit: git('rev-parse', 'HEAD'), sourceTree: git('rev-parse', 'HEAD^{tree}'), baseCommit: MAIN, baseTree: TREE,
+-    mode: expectedHead === MAIN ? 'main' : 'candidate', node: process.version, utcStart: new Date().toISOString(), utcEnd: null as string | null,
++  const report = { sourceCommit: git('rev-parse', 'HEAD'), sourceTree: git('rev-parse', 'HEAD^{tree}'), baseCommit: E2B2_BASE, baseTree: E2B2_TREE,
++    mode: expectedHead === E2B2_BASE ? 'base' : 'candidate', node: process.version, utcStart: new Date().toISOString(), utcEnd: null as string | null,
+     method: 'Full END_WEEK dispatch; pending prompts answered through real commands before each Planning checkpoint; clone, validation, logging and output hashing outside timer; 32 warm-ups and 200 measured samples per checkpoint; S1 cold precedes every advance.',
+-    fixture: 'Two Hall homes of 50, all affection/attraction 80 at S1; zero-valued NTR lanes on pinned main.',
++    fixture: 'Identical S1/S12 and bounded B inputs: 100 eligible NPCs, lanes/cards/high tiers/Peek/letGo and valid unique posts; candidate reuses base input bytes.',
+     status: 'running', capMedianMs: 50, met: false, oracleSha256Before: null as string | null, oracleSha256After: null as string | null,
+     rows: [] as TimingRow[], preparation: [] as { checkpoint: string; stage: string; week: number; command: Command; milliseconds: number }[],
+     diagnostic: null as Record<string, unknown> | null };
+@@ -158,26 +158,36 @@ export function measurePinnedMain(output: string, expectedHead = MAIN) {
+     return state;
+   };
+   try {
+-    if (expectedHead === MAIN) assertPinnedMain();
+-    else {
++    assert.equal(git('rev-parse', 'HEAD'), expectedHead);
++    if (expectedHead === E2B2_BASE) {
++      assert.equal(git('rev-parse', 'HEAD^{tree}'), E2B2_TREE);
++      const status = execFileSync('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], { encoding: 'utf8', windowsHide: true });
++      assert(status.split('\0').filter(Boolean).every(row => row.slice(3).includes('/__tests__/')),
++        'Only approved test-support edits may precede base measurement.');
++    } else {
++      assert(inputPrefix, 'Candidate timing must reuse the pinned base input files.');
+       assert.equal(git('rev-parse', 'HEAD'), expectedHead, 'Measure the exact committed candidate.');
+       assert.equal(git('status', '--porcelain=v1', '--untracked-files=all'), '', 'Candidate measurement requires a clean worktree.');
+     }
+     report.oracleSha256Before = oracleHash(); assert.equal(report.oracleSha256Before, oracleSha256);
+     let state = mainFixture('hall-39', 100);
+     for (const npc of state.npcs) Object.assign(npc.character.relationshipToPlayer, { affection: 80, attraction: 80 });
+-    for (const label of ['S1', 'S12']) {
++    for (const label of ['S1', 'S12', 'B']) {
+       context = { checkpoint: label, stage: 'checkpoint', index: null, week: state.city.world.week };
+-      if (label === 'S12') for (let index = 0; index < 12; index++) {
++      if (!inputPrefix && label === 'S12') for (let index = 0; index < 12; index++) {
+         state = ready(state);
+         state = dispatch(state, { type: 'END_WEEK' }, 'advance-end-week', index).result.next;
+         state = dispatch(state, { type: 'NEXT_WEEK' }, 'advance-next-week', index).result.next;
+       }
++      if (inputPrefix) state = JSON.parse(readFileSync(inputPrefix + '.' + label + '-input.json', 'utf8')) as S;
++      else if (label === 'B') state = behaviourCheckpoint();
+       state = ready(state);
+       const snapshot = structuredClone(state), snapshotPath = output + '.' + label + '-input.json';
+-      writeFileSync(snapshotPath, JSON.stringify(snapshot, null, 2) + '\n', { encoding: 'utf8', flag: 'wx' });
++      const inputText = JSON.stringify(snapshot, null, 2) + '\n';
++      if (inputPrefix) assert.equal(inputText, readFileSync(inputPrefix + '.' + label + '-input.json', 'utf8'), 'Identical checkpoint input bytes.');
++      writeFileSync(snapshotPath, inputText, { encoding: 'utf8', flag: 'wx' });
+       const row: TimingRow = { label, npcs: snapshot.npcs.length, onRoute: onRouteCount(snapshot), bonds: snapshot.bonds.length,
+-        week: snapshot.city.world.week, cold: null, warmups: [], samples: [], median: null, p95: null, max: null, resultSha256: null };
++        week: snapshot.city.world.week, cold: null, warmups: [], samples: [], inputSha256: createHash('sha256').update(inputText).digest('hex'), median: null, p95: null, max: null, resultSha256: null };
+       report.rows.push(row); persist();
+       const sample = (stage: string, index: number | null) => {
+         const source = structuredClone(snapshot), { result, milliseconds } = dispatch(source, { type: 'END_WEEK' }, stage, index);
+@@ -202,3 +212,36 @@ export function measurePinnedMain(output: string, expectedHead = MAIN) {
+     persist(); process.stdout.write('E2A_MAIN_DIAGNOSTIC ' + JSON.stringify(report.diagnostic) + '\n'); throw error;
+   }
+ }
++
++export const E2B2_BASE = '000cf9744f44da28df01acddae0e29151889d37e';
++export const E2B2_TREE = '3874891e8cffe9586fbbb1c42a69490280edc64f';
++// Detached v18 input, identical at the comparison base and candidate. No E3 command is fabricated.
++export function behaviourCheckpoint(): S {
++  const s = mainFixture('hall-39', 100), week = s.city.world.week;
++  const posts = [['field-1', 'farm'], ['plain-2', 'workshop'], ['service-1', 'town-hall'], ['slum-1', 'drug-store']] as const;
++  for (const [tileId, typeId] of posts) s.city.tiles.find(t => t.id === tileId)!.building = { typeId, level: 1, workers: 0, enabled: true };
++  for (const [i, n] of s.npcs.entries()) {
++    Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80 });
++    Object.assign(n.life, { mind: i % 2 ? 100 : 0, stress: 20, working: true });
++    n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
++    n.interaction = core.createNpcInteraction();
++    const letGo = i % 5 === 4, lead = letGo ? 75 : [25, 50, 75][i % 3];
++    n.ntr = { ...core.emptyNtr(), regulars: [
++      { id: 'r1', name: 'Aldric', socialClass: 'makers' }, { id: 'r2', name: 'Bram', socialClass: 'free' },
++      { id: 'r3', name: 'Corwin', socialClass: 'merchants' }],
++    lanes: [{ id: 'strangers', live: 25, core: 20 }, { id: 'r1', live: lead, core: lead },
++      { id: 'r2', live: 10, core: 5 }, { id: 'r3', live: 0, core: 0 }],
++    lastTier: lead === 75 ? 'corrupted' : lead === 50 ? 'willing' : 'curious', letGo,
++    choice: letGo ? null : 'peek', discovered: [], confrontations: letGo ? [] : Array.from({ length: 5 }, (_, j) => ({
++      id: 'prior-' + i + '-' + j, laneId: 'r1' as const, kind: 'encounter' as const, week: week - 5 + j })) };
++    const encounter = i % 2 === 1;
++    n.ntr.planned = { week, kind: encounter ? 'encounter' : 'harassment', laneId: 'r1',
++      venue: encounter ? 'slum' : 'post', part: 'mouth', absent: encounter };
++    n.postTileId = null;
++  }
++  for (const [i, npcIndex] of [0, 1, 4, 5].entries()) s.npcs[npcIndex].postTileId = posts[i][0];
++  assert.equal(core.isLiveCharacterLifeSessionState(s), true, 'E2B2 bounded behaviour input is a complete valid checkpoint.');
++  assert.equal(onRouteCount(s), 100);
++  assert.equal(new Set(s.npcs.map(n => n.postTileId).filter(id => id !== null)).size, 4);
++  return s;
++}
+diff --git a/packages/simulation/src/__tests__/guard-bot-self.test.ts b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+index 88e837da..8be465df 100644
+--- a/packages/simulation/src/__tests__/guard-bot-self.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+@@ -509,3 +509,73 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () =>
+   expect(replayed.hashes).toEqual(out.hashes);
+   expect(replayed.weeksPlayed).toBe(4);
+ }, TIMEOUT);
++
++type NtrCheck = (state: S) => GuardFailure | null;
++function ntrChecker(): NtrCheck {
++  const { properties } = bot(), value: unknown = Reflect.get(properties, 'checkNtrInvariants');
++  expect(typeof value, 'E2B2 target: independent checkNtrInvariants').toBe('function');
++  return value as NtrCheck;
++}
++it.each([
++  ['negative Live', (s: S) => { s.npcs[0].ntr.lanes[0].live = -1; }],
++  ['Live below Core', (s: S) => { s.npcs[0].ntr.lanes[0].core = 1; }],
++  ['Sharing above range', (s: S) => { s.npcs[0].ntr.sharing.live = 101; }],
++  ['regular without lane', (s: S) => { s.npcs[0].ntr.regulars.push({ id: 'r1', name: 'Aldric', socialClass: 'makers' }); }],
++  ['lane without regular', (s: S) => { s.npcs[0].ntr.lanes.push({ id: 'r1', live: 0, core: 0 }); }],
++  ['duplicate discovery', (s: S) => { s.npcs[0].ntr.discovered = ['strangers', 'strangers']; }],
++  ['choice without event', (s: S) => { s.npcs[0].ntr.choice = 'peek'; }],
++  ['caught cap', (s: S) => { s.npcs[0].ntr.caught = 4; }],
++  ['unknown view', (s: S) => { s.npcs[0].ntr.lastView = 'missing'; }],
++  ['future event week', (s: S) => { s.npcs[0].ntr.planned = { week: s.city.world.week + 2,
++    kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false }; }],
++  ['six cards', (s: S) => { s.npcs[0].ntr.confrontations = Array.from({ length: 6 }, (_, i) => ({
++    id: 'card-' + i, laneId: 'strangers', kind: 'harassment', week: 1 })); }],
++  ['duplicate card id', (s: S) => { s.npcs[0].ntr.confrontations = [0, 1].map(() => ({
++    id: 'same', laneId: 'strangers', kind: 'harassment', week: 1 })); }],
++  ['unknown card lane', (s: S) => { s.npcs[0].ntr.confrontations = [{ id: 'one', laneId: 'r1', kind: 'harassment', week: 1 }]; }],
++  ['letGo card', (s: S) => { s.npcs[0].ntr.letGo = true;
++    s.npcs[0].ntr.confrontations = [{ id: 'one', laneId: 'strangers', kind: 'harassment', week: 1 }]; }],
++] as const)('E2B2_GUARD_INVARIANT independently rejects %s', async (_name, change) => {
++  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js');
++  const state = mainFixture('hall-39', 1), before = snapshot(state); change(state);
++  const invalid = snapshot(state);
++  expect(ntrChecker()(state)).toStrictEqual({ property: 'P1', step: 0, message: 'NTR invariant failed.' });
++  expect(snapshot(state)).toBe(invalid); expect(snapshot(mainFixture('hall-39', 1))).toBe(before);
++});
++
++it('E2B2_GUARD_BODY rejects a broken sum independently and accepts an unidentified historical card', async () => {
++  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js');
++  const valid = mainFixture('hall-39', 1), n = valid.npcs[0]; n.ntr.confrontations = [
++    { id: 'unidentified', laneId: 'strangers', kind: 'harassment', week: 1 }];
++  const broken = structuredClone(valid); broken.npcs = broken.npcs.map(npc => structuredClone(npc));
++  broken.npcs[0].body.mouth!.how.cheating++;
++  const check = ntrChecker();
++  expect([check(valid), check(broken)]).toStrictEqual([null, { property: 'P1', step: 0, message: 'NTR body invariant failed.' }]);
++});
++
++it('E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane through checkStep', async () => {
++  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js');
++  const before = mainFixture('hall-39', 1), next = structuredClone(before);
++  next.npcs = next.npcs.map(npc => structuredClone(npc));
++  next.npcs[0].body = { mouth: { acts: { oral: { r1: 1 } }, how: { together: 0, cheating: 1, shared: 0 } } };
++  expect(isLiveCharacterLifeSessionState(next), 'Existing validator permits a known partner key without its lane').toBe(true);
++  const { properties } = bot();
++  expect(properties.checkStep(before, snapshot(before), { success: true, next }, false)).toStrictEqual({
++    property: 'P1', step: 0, message: 'NTR body partner has no lane.',
++  });
++});
++
++it('E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41', async () => {
++  const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js'), { run } = bot();
++  const value: unknown = Reflect.get(run, 'createNtrTierTracker');
++  expect(typeof value, 'E2B2 target: createNtrTierTracker').toBe('function');
++  type Tracker = { observe(npcs: readonly core.WorldNpc[], workWeek: number): void; snapshot(): unknown };
++  const tracker = (value as () => Tracker)(), s = mainFixture('hall-39', 5);
++  for (const [i, n] of s.npcs.entries()) n.ntr.lanes[0] = { id: 'strangers', live: [25, 50, 75, 50, 100][i], core: 0 };
++  const source = snapshot(s); tracker.observe(s.npcs.slice(0, 3), 1);
++  expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 1, reached: { curious: 3, willing: 2, corrupted: 1 } });
++  const later = structuredClone(s.npcs.slice(0, 4)); later[1].ntr.lanes[0].live = 75;
++  tracker.observe(later, 40); tracker.observe(s.npcs, 41); tracker.observe(later, 40);
++  expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 40, reached: { curious: 4, willing: 3, corrupted: 2 } });
++  expect(snapshot(s)).toBe(source);
++});
+diff --git a/packages/simulation/src/__tests__/guard-bot.test.ts b/packages/simulation/src/__tests__/guard-bot.test.ts
+index 07f449a8..5f55c577 100644
+--- a/packages/simulation/src/__tests__/guard-bot.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot.test.ts
+@@ -244,3 +244,14 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
+     }, FIXED_TIMEOUTS['committed-replays']);
+   });
+ }
++
++it('E2B2_GUARD_REPORT carries partial week-40 tier diagnostics without changing fixed baselines or command selection', () => {
++  const result = runGuard({ seed: 1, difficulty: 'normal', weeks: 40 }, {
++    commands: [{ type: 'SET_LEVY', expectedRevision: 0, percent: 0 }],
++  });
++  const diagnostic: unknown = Reflect.get(result, 'ntrTiers');
++  expect(diagnostic).toStrictEqual({ targetWeek: 40, observedThroughWeek: 0, reached: { curious: 0, willing: 0, corrupted: 0 } });
++  expect({ weeks: result.weeksPlayed, failure: result.failure, commands: result.commands }).toStrictEqual({
++    weeks: 0, failure: null, commands: [{ type: 'SET_LEVY', expectedRevision: 0, percent: 0 }],
++  });
++});
+diff --git a/packages/simulation/src/__tests__/guard-bot/properties.ts b/packages/simulation/src/__tests__/guard-bot/properties.ts
+index c3b2786e..d9315d29 100644
+--- a/packages/simulation/src/__tests__/guard-bot/properties.ts
++++ b/packages/simulation/src/__tests__/guard-bot/properties.ts
+@@ -1,5 +1,5 @@
+ import { createHash } from 'node:crypto';
+-import { isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
++import { NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
+ import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+ import type { CharacterLifeCommandResult } from '../../character-life-command.js';
+ import * as observation from '../../character-life-observation.js';
+@@ -58,6 +58,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
+   if (!('thrown' in result) && result.success) {
+     if (!isLiveCharacterLifeSessionState(result.next))
+       return failure('P1', 'Successful command returned an invalid live session.');
++    const ntrFailure = checkNtrInvariants(result.next);
++    if (ntrFailure) return ntrFailure;
+     if (result.next.city.phase === 'planning') {
+       try {
+         const decoded = deserializeCharacterLifeSave(saveText(result.next));
+@@ -84,3 +86,60 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
+   }
+   return null;
+ }
++
++// Independent oracle: no call to the production NTR/body validators or tier helper.
++export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailure | null {
++  const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
++  const stat = (value: unknown): value is number => count(value) && value <= 100;
++  const meter = (value: { live: number; core: number }) => stat(value.live) && stat(value.core) && value.live >= value.core;
++  const invalid = () => failure('P1', 'NTR invariant failed.');
++  try {
++    for (const npc of state.npcs) {
++      const ntr = npc.ntr, week = state.city.world.week;
++      const regularIds = ntr.regulars.map(man => man.id), laneIds = ntr.lanes.map(lane => lane.id);
++      const expected = ['strangers', 'r1', 'r2', 'r3'].filter(id => id === 'strangers' || regularIds.includes(id as typeof regularIds[number]));
++      if (ntr.regulars.length > NPC_NTR.regulars.max || new Set(regularIds).size !== regularIds.length ||
++          new Set(ntr.regulars.map(man => man.name)).size !== ntr.regulars.length ||
++          ntr.regulars.some(man => !['r1', 'r2', 'r3'].includes(man.id) || !man.name.trim() || man.name.length > 64 ||
++            !['free', 'makers', 'luminaries', 'merchants', 'bound'].includes(man.socialClass)) ||
++          laneIds.join(',') !== expected.join(',') || ntr.lanes.some(lane => !meter(lane)) || !meter(ntr.sharing) ||
++          !count(ntr.pleas) || !count(ntr.caught) || ntr.caught > NPC_NTR.peek.caughtMax ||
++          ntr.lastView !== null && !Object.hasOwn(NPC_NTR.peek.views, ntr.lastView) ||
++          !['pure', 'curious', 'willing', 'corrupted'].includes(ntr.lastTier) || typeof ntr.letGo !== 'boolean') return invalid();
++      const planned = ntr.planned;
++      if (planned) {
++        const home = state.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;
++        const relation = npc.character.relationshipToPlayer;
++        const parts = planned.kind === 'harassment' ? NPC_NTR.body.harassmentParts : NPC_NTR.body.intimacyAct;
++        if (home !== 'retainers-hall' || Math.floor((relation.affection + relation.attraction) / 2) < NPC_NTR.gate.bondMin ||
++            planned.week !== week && planned.week !== week + 1 || !['harassment', 'encounter'].includes(planned.kind) ||
++            !laneIds.includes(planned.laneId) || !['post', ...NPC_NTR.venues].includes(planned.venue) ||
++            !Object.hasOwn(parts, planned.part) || typeof planned.absent !== 'boolean') return invalid();
++      }
++      if (ntr.choice !== null && (!planned || !['intervene', 'peek'].includes(ntr.choice)) ||
++          new Set(ntr.discovered).size !== ntr.discovered.length || ntr.discovered.some(id => !laneIds.includes(id)) ||
++          ntr.confrontations.length > NPC_NTR.confrontationsMax || ntr.letGo && (ntr.choice !== null || ntr.confrontations.length > 0) ||
++          new Set(ntr.confrontations.map(card => card.id)).size !== ntr.confrontations.length ||
++          ntr.confrontations.some(card => !card.id.trim() || card.id.length > 64 || !laneIds.includes(card.laneId) ||
++            !['harassment', 'encounter'].includes(card.kind) || !count(card.week) || card.week < 1 || card.week > week) ||
++          Object.entries(ntr.boundaries).some(([id, value]) => !laneIds.includes(id as typeof laneIds[number]) ||
++            !value || typeof value.harassment !== 'boolean' || typeof value.encounter !== 'boolean')) return invalid();
++      for (const [part, record] of Object.entries(npc.body)) {
++        const bodyFailure = () => failure('P1', 'NTR body invariant failed.');
++        if (!Object.hasOwn(NPC_NTR.body.parts, part) || !record || !record.acts || !record.how ||
++            !['together', 'cheating', 'shared'].every(key => count(record.how[key as keyof typeof record.how]))) return bodyFailure();
++        let sum = 0n;
++        for (const [act, partners] of Object.entries(record.acts)) {
++          if (act !== 'earlier' && !NPC_NTR.body.parts[part].includes(act) || !partners || !Object.keys(partners).length) return bodyFailure();
++          for (const [partner, value] of Object.entries(partners)) {
++            if (!count(value) || value === 0) return bodyFailure();
++            if (partner !== 'player' && !laneIds.includes(partner as typeof laneIds[number])) return failure('P1', 'NTR body partner has no lane.');
++            sum += BigInt(value);
++          }
++        }
++        if (sum === 0n || sum !== BigInt(record.how.together) + BigInt(record.how.cheating) + BigInt(record.how.shared)) return bodyFailure();
++      }
++    }
++    return null;
++  } catch { return invalid(); }
++}
+diff --git a/packages/simulation/src/__tests__/guard-bot/run.ts b/packages/simulation/src/__tests__/guard-bot/run.ts
+index ea650c74..db839f8c 100644
+--- a/packages/simulation/src/__tests__/guard-bot/run.ts
++++ b/packages/simulation/src/__tests__/guard-bot/run.ts
+@@ -1,10 +1,10 @@
+ import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, createSeededRandom, deepFreeze,
+-  crisisOptions, societyPopulation, RECIPES, type CharacterLifeSessionState } from '@haven/core';
++  crisisOptions, societyPopulation, RECIPES, NPC_NTR, type WorldNpc, type CharacterLifeSessionState } from '@haven/core';
+ import { deserializeCharacterLifeSave } from '@haven/persistence';
+ import * as game from '../../character-life-command.js';
+ import * as commands from './commands.js';
+ import * as properties from './properties.js';
+-import type { Execute, GuardFailure, GuardResult, GuardRun, ReplayFile } from './types.js';
++import type { Execute, GuardFailure, GuardResult, GuardRun, NtrTierDiagnostic, ReplayFile } from './types.js';
+ 
+ export function startSession(run: GuardRun): CharacterLifeSessionState {
+   if (!Number.isSafeInteger(run.seed) || run.seed < 0 || run.seed > 0xffffffff ||
+@@ -81,11 +81,32 @@ function workshopReason(state: CharacterLifeSessionState, raw: unknown): string
+   return (recipe.workshops as readonly string[]).includes(b.typeId) ? 'enabled-compatible' : 'wrong-kind:' + b.typeId;
+ }
+ 
++export function createNtrTierTracker() {
++  const reached = { curious: new Set<string>(), willing: new Set<string>(), corrupted: new Set<string>() };
++  let observedThroughWeek = 0;
++  return {
++    observe(npcs: readonly WorldNpc[], workWeek: number): void {
++      if (!Number.isSafeInteger(workWeek) || workWeek < 0 || workWeek > 40) return;
++      observedThroughWeek = Math.max(observedThroughWeek, workWeek);
++      for (const npc of npcs) {
++        const live = Math.max(...npc.ntr.lanes.map(lane => lane.live));
++        for (const tier of ['curious', 'willing', 'corrupted'] as const)
++          if (live >= NPC_NTR.tiers[tier]) reached[tier].add(npc.character.id);
++      }
++    },
++    snapshot(): NtrTierDiagnostic {
++      return { targetWeek: 40, observedThroughWeek,
++        reached: { curious: reached.curious.size, willing: reached.willing.size, corrupted: reached.corrupted.size } };
++    },
++  };
++}
++
+ export function runGuard(run: GuardRun,
+   opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number;
+     onRefusal?: (type: string, code: string, message: string, step: number, detail?: string) => void } = {}): GuardResult {
+   let state = startSession(run), actions = 0, reportDrawn = false, mustProbeFall = false;
+   const stalledAttempts = new Map<string, number>();
++  const ntrTiers = run.weeks >= 40 ? createNtrTierTracker() : undefined;
+   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
+   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
+     [...commands.ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }])),
+@@ -150,6 +171,7 @@ export function runGuard(run: GuardRun,
+     }
+     if (type === 'END_WEEK' && progressed) {
+       result.weeksPlayed++;
++      ntrTiers?.observe(state.npcs, before.city.world.week);
+       actions = 0;
+       reportDrawn = false;
+     } else if (before.city.phase === 'planning') actions++;
+@@ -164,6 +186,10 @@ export function runGuard(run: GuardRun,
+       result.reloadAt = step;
+     }
+   }
++  if (ntrTiers) {
++    result.ntrTiers = ntrTiers.snapshot();
++    if (!opts.commands && !opts.execute) console.log('GUARD_NTR_TIERS ' + JSON.stringify({ run, ...result.ntrTiers }));
++  }
+   if (result.failure && !opts.commands && !opts.execute)
+     console.error('GUARD_BOT_REPLAY ' + JSON.stringify(toReplay(run, result)));
+   return result;
+diff --git a/packages/simulation/src/__tests__/guard-bot/types.ts b/packages/simulation/src/__tests__/guard-bot/types.ts
+index 558e5072..2956f881 100644
+--- a/packages/simulation/src/__tests__/guard-bot/types.ts
++++ b/packages/simulation/src/__tests__/guard-bot/types.ts
+@@ -4,6 +4,9 @@ import type { CharacterLifeCommandResult } from '../../character-life-command.js
+ export type PropertyId = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
+ export interface GuardRun { seed: number; difficulty: DifficultyId; weeks: number }
+ export interface GuardFailure { property: PropertyId; step: number; message: string }
++export interface NtrTierDiagnostic {
++  targetWeek: number; observedThroughWeek: number; reached: { curious: number; willing: number; corrupted: number };
++}
+ export interface GuardResult {
+   commands: unknown[];
+   hashes: string[];
+@@ -12,6 +15,7 @@ export interface GuardResult {
+   fallen: boolean;
+   failure: GuardFailure | null;
+   reloadAt?: number;
++  ntrTiers?: NtrTierDiagnostic;
+ }
+ export interface ReplayFile extends GuardRun {
+   version: 1 | 2;
+diff --git a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+index 8a02ba4a..cda7fef1 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -392,7 +392,7 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
+   if (measurement) {
+     const expectedHead = process.env.P7E_E2_MEASURE_CANDIDATE ? process.env.P7E_E2_EXPECT_HEAD : undefined;
+     if (process.env.P7E_E2_MEASURE_CANDIDATE) expect(typeof expectedHead).toBe('string');
+-    const report = measurePinnedMain(measurement, expectedHead);
++    const report = measurePinnedMain(measurement, expectedHead, process.env.P7E_E2_INPUT_PREFIX);
+     expect(report.met, JSON.stringify({ capMedianMs: report.capMedianMs, checkpoints: report.rows.map(row => ({ label: row.label, median: row.median, p95: row.p95, max: row.max, cold: row.cold })) })).toBe(true); return;
+   }
+   function replay(active = false) {
+diff --git a/packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts b/packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts
+new file mode 100644
+index 00000000..a611c03d
+--- /dev/null
++++ b/packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts
+@@ -0,0 +1,378 @@
++import { afterEach, beforeEach, expect, it, vi } from 'vitest';
++import * as core from '@haven/core';
++import { deserializeCharacterLifeSave, serializeCharacterLifeSave, recordsToSession, sessionToRecords } from '@haven/persistence';
++import { executeCharacterLifeCommand } from '../character-life-command.js';
++import { runNtrStep } from '../npc-ntr-week.js';
++import { runInteractionWeek } from '../npc-interaction-week.js';
++import { resolveWorkshopOperation } from '../workshop-operation.js';
++import { behaviourCheckpoint, mainFixture } from './fixtures/p7e-e2-path-diff.js';
++
++const original = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
++vi.mock('../../../core/src/world/npc-life.js', async load => {
++  const real = await load<typeof import('@haven/core')>();
++  original.random = real.npcLifeRandom;
++  return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
++});
++type S = core.CharacterLifeSessionState;
++type N = core.WorldNpc;
++type Lines = NonNullable<core.InteractionReport['ntr']>;
++const streams = ['plan', 'regular', 'extra', 'skip', 'cover', 'caught', 'view', 'excuse', 'gossip', 'intervene'] as const;
++type Stream = typeof streams[number];
++type Trace = { salt: string; position: number; value: number };
++const npc = (s: S, i = 0) => s.npcs[i];
++function fixture(count = 1): S {
++  const s = mainFixture('hall-39', count);
++  s.player.needs.arousal = 0;
++  for (const n of s.npcs) {
++    Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80, respect: 60, trust: 80 });
++    Object.assign(n.character.needs, { intimacy: 100, recognition: 100 });
++    Object.assign(n.character.emotions, { joy: 50, shame: 0, sadness: 0, jealousy: 0 });
++    Object.assign(n.life, { mind: 0, stress: 20, lust: 0, arousal: 0, working: true, hobbies: ['reading', 'cooking'] });
++    n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
++    n.interaction = core.createNpcInteraction(); n.ntr = core.emptyNtr(); n.body = {};
++    n.life.history = { counters: {}, recent: [] };
++    for (const part of Object.keys(n.life.sexExp) as core.SexPart[]) n.life.sexExp[part] = { level: 'novice', exp: 0 };
++  }
++  return s;
++}
++function level(n: N, live: number, tier: core.NtrTier): void {
++  n.ntr.lanes[0] = { id: 'strangers', live, core: live }; n.ntr.lastTier = tier;
++}
++function due(s: S, index = 0, kind: core.NtrEventKind = 'encounter', venue: core.NtrVenue = 'slum'): void {
++  npc(s, index).ntr.planned = { week: s.city.world.week, kind, laneId: 'strangers', venue, part: 'mouth', absent: kind === 'encounter' };
++}
++function situation(kind: core.NtrEventKind = 'encounter', venue: core.NtrVenue = 'slum'): S {
++  const s = fixture(); level(npc(s), kind === 'encounter' ? 25 : 0, kind === 'encounter' ? 'curious' : 'pure');
++  due(s, 0, kind, venue); npc(s).ntr.choice = 'peek'; return s;
++}
++function rolls(values: Partial<Record<Stream, readonly number[]>> = {}, trace: Trace[] = [], override?: (salt: string, key: Stream) => readonly number[] | undefined): Trace[] {
++  vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => {
++    const key = streams.find(k => salt.startsWith('ntr-' + k + ':'));
++    if (!key) return original.random!(seed, salt);
++    const row = override?.(salt, key) ?? values[key] ?? (key === 'extra' ? [0, 0.999999] : key === 'view' ? [0, 0] : key === 'excuse' ? [0] : [0.999999]);
++    let position = 0;
++    return () => { const value = row[position++] ?? 0.999999; trace.push({ salt, position, value }); return value; };
++  });
++  return trace;
++}
++function closing(source: S): S {
++  expect(core.isLiveCharacterLifeSessionState(source), 'E2B2 valid Planning setup').toBe(true);
++  const next = structuredClone(source); next.npcs = next.npcs.map(n => structuredClone(n));
++  next.city.world.week++; next.city.phase = 'report'; return next;
++}
++function step(source: S) {
++  const before = JSON.stringify(source), next = closing(source);
++  const lines = runNtrStep(next, { week: next.city.world.week, seed: next.city.world.worldMetadata.worldSeed }) ?? [];
++  expect(JSON.stringify(source)).toBe(before); return { next, lines };
++}
++function line(n: N, kind: Lines[number]['line'], text: string): Lines[number] { return { npcId: n.character.id, line: kind, text }; }
++function card(s: S, laneId: core.LaneId = 'strangers', kind: core.NtrEventKind = 'encounter') {
++  return { id: 'ntr-' + s.city.world.week, laneId, kind, week: s.city.world.week };
++}
++function api<T>(name: string): T {
++  const value: unknown = Reflect.get(core, name);
++  expect(typeof value, 'E2B2 target export: ' + name).toBe('function'); return value as T;
++}
++function scene(s: S, view: string, identified: boolean, arousal: number) {
++  const { next, lines } = step(s), after = npc(next);
++  expect({ view: after.ntr.lastView, discovered: after.ntr.discovered, cards: after.ntr.confrontations,
++    arousal: next.player.needs.arousal, plan: after.ntr.planned, choice: after.ntr.choice }).toStrictEqual({
++    view, discovered: identified ? ['strangers'] : [], cards: [card(s)], arousal, plan: null, choice: null,
++  });
++  return { next, lines };
++}
++beforeEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(original.random!); });
++afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(original.random!); });
++
++it('E2B2_LOSS applies each tier and stops at the integer-mean bond gate without affecting closed/Pure/letGo controls', () => {
++  const cases = [
++    [0, 'pure', 80, 80, 60, false, 80, 60], [25, 'curious', 80, 80, 60, false, 79, 60],
++    [50, 'willing', 80, 80, 60, false, 79, 60], [75, 'corrupted', 80, 80, 60, false, 78, 59],
++    [75, 'corrupted', 41, 40, 0, false, 40, 0], [75, 'corrupted', 41, 39, 60, false, 41, 59],
++    [75, 'corrupted', 0, 80, 60, false, 0, 59], [75, 'corrupted', 39, 39, 60, false, 39, 60],
++    [75, 'corrupted', 80, 80, 60, true, 80, 60],
++  ] as const;
++  rolls();
++  const actual = cases.map(([live, tier, affection, attraction, respect, letGo]) => {
++    const s = fixture(), n = npc(s); level(n, live, tier); n.ntr.letGo = letGo;
++    Object.assign(n.character.relationshipToPlayer, { affection, attraction, respect });
++    const r = step(s), a = npc(r.next);
++    return [a.character.relationshipToPlayer.affection, a.character.relationshipToPlayer.respect];
++  });
++  expect(actual).toStrictEqual([[80, 60], [79, 60], [79, 60], [78, 59], [40, 0], [41, 59], [0, 59], [39, 60], [80, 60]]);
++});
++
++it.each([
++  [54, 'privacy', 'impatient', 0, 39, false], [55, 'privacy', 'impatient', 0, 40, false],
++  [64, 'privacy', 'impatient', 0, 49, false], [65, 'privacy', 'impatient', 0, 50, true],
++  [39, 'novelty', 'proud', 0, 44, false], [45, 'roleplay', 'proud', 0, 45, false],
++  [50, 'tenderness', 'greedy', 0, 45, false], [50, 'privacy', 'jealous', 0, 30, false],
++  [50, 'privacy', 'lazy', 0, 30, false], [49, 'privacy', 'impatient', 3, 34, false],
++  [50, 'privacy', 'impatient', 3, 65, true], [100, 'novelty', 'greedy', 3, 150, true],
++] as const)('E2B2_STYLE Mind %i preference %s flaw %s caught %i gives score %i/public %s', (mind, preference, flaw, caught, score, visible) => {
++  const s = fixture(), n = npc(s); n.life.mind = mind; n.ntr.caught = caught;
++  n.household.will = { preference: { id: preference, strength: 100 }, flaw: { id: flaw, strength: 100 } };
++  expect(api<(n: N) => number>('styleScore')(n)).toBe(score);
++  expect(api<(n: N) => boolean>('isPublic')(n)).toBe(visible);
++});
++
++it.each([[0, 0.199999, true], [0, 0.2, false], [3, 0.499999, true], [3, 0.5, false]] as const)(
++  'E2B2_COVER Light caught %i roll %s covered %s at the exact threshold', (caught, draw, covered) => {
++    const s = situation(), n = npc(s); n.ntr.caught = caught; const trace = rolls({ cover: [draw] });
++    const r = step(s), a = npc(r.next);
++    expect({ view: a.ntr.lastView, discovered: a.ntr.discovered, cards: a.ntr.confrontations, arousal: r.next.player.needs.arousal }).toStrictEqual(
++      covered ? { view: null, discovered: [], cards: [], arousal: 0 }
++        : { view: 'both', discovered: ['strangers'], cards: [card(s)], arousal: 15 });
++    expect(r.lines).toStrictEqual(covered
++      ? [line(n, 'excuse', n.character.name + ' said she was helping at the Slum late.')]
++      : [line(n, 'peeked', 'You watched through a boarded window in the alley.'),
++        line(n, 'event', 'You saw ' + n.character.name + ' and a stranger clearly.'),
++        line(n, 'confrontation', n.character.name + ' has an unanswered confrontation.')]);
++    expect(trace.filter(t => t.salt.startsWith('ntr-cover:'))).toStrictEqual([
++      { salt: 'ntr-cover:' + s.city.world.week + ':' + n.character.id, position: 1, value: draw }]);
++    expect(trace.filter(t => t.salt.startsWith('ntr-view:')).map(t => [t.position, t.value])).toStrictEqual(covered ? [] : [[1, 0], [2, 0]]);
++  });
++
++it.each([
++  ['post', 0.499999, 0, 'both', true, 15], ['post', 0.5, 0, 'shadow', false, 5],
++  ['tavern', 0.5, 0, 'blur', false, 10], ['brothel', 0.5, 0, 'blur', false, 10],
++  ['slum', 0.5, 0, 'shadow', false, 5], ['slum', 0, 1 / 3, 'him', true, 10],
++  ['slum', 0, 2 / 3, 'her', false, 15],
++] as const)('E2B2_VIEW %s clear %s part %s yields %s identified %s arousal %i', (venue, clear, part, view, identified, arousal) => {
++  const s = situation('encounter', venue);
++  const trace = rolls({ view: [clear, part] }); scene(s, view, identified, arousal);
++  expect(trace.filter(t => t.salt.startsWith('ntr-view:')).map(t => [t.position, t.value])).toStrictEqual([[1, clear], [2, part]]);
++});
++
++it.each([[0, 0.149999, 1], [0, 0.15, 0], [3, 0, 3]] as const)(
++  'E2B2_CAUGHT old %i draw %s becomes %i and does not change this events cover input', (old, draw, want) => {
++    const s = situation(); npc(s).ntr.caught = old;
++    const trace = rolls({ cover: [0.999999], caught: [draw] }); const r = step(s), n = npc(r.next);
++    expect({ caught: n.ntr.caught, view: n.ntr.lastView }).toStrictEqual({ caught: want, view: 'both' });
++    expect(r.lines.filter(row => row.line === 'caught')).toStrictEqual(draw < 0.15
++      ? [line(npc(s), 'caught', npc(s).character.name + ' saw you watching.')] : []);
++    expect(trace.filter(t => t.salt.startsWith('ntr-caught:'))).toStrictEqual([
++      { salt: 'ntr-caught:' + s.city.world.week + ':' + n.character.id, position: 1, value: draw }]);
++  });
++
++it('E2B2_PUBLIC forces a clear Peek, keeps its draw-2 position, shows off and clamps Player arousal', () => {
++  const s = situation(), n = npc(s); n.life.mind = 100; n.character.emotions.joy = 95; n.life.stress = 3; s.player.needs.arousal = 95;
++  const trace = rolls({ cover: [0], caught: [0], view: [0.999999, 1 / 3] }); const r = scene(s, 'him', true, 100);
++  expect([npc(r.next).character.emotions.joy, npc(r.next).life.stress, npc(r.next).ntr.caught]).toStrictEqual([100, 0, 0]);
++  expect(trace.filter(t => /ntr-(cover|caught):/.test(t.salt))).toStrictEqual([]);
++  expect(trace.filter(t => t.salt.startsWith('ntr-view:')).map(t => [t.position, t.value])).toStrictEqual([[1, 0.999999], [2, 1 / 3]]);
++});
++
++it.each([0, 1, 2] as const)('E2B2_HIDDEN Leave uses excuse %i with no view, identity or card', pick => {
++  const s = situation(); npc(s).ntr.choice = null; rolls({ excuse: [(pick + 0.5) / 3] });
++  const r = step(s), n = npc(s), copy = npc(r.next);
++  expect(r.lines).toStrictEqual([line(n, 'excuse', [
++    n.character.name + ' said she was helping at the Slum late.',
++    n.character.name + ' said she lost track of time.', n.character.name + ' said a friend needed her.',
++  ][pick])]);
++  expect([copy.ntr.lastView, copy.ntr.discovered, copy.ntr.confrontations]).toStrictEqual([null, [], []]);
++});
++
++it.each(['leave', 'peek'] as const)('E2B2_APPROVED %s is open and never caught or confronted', choice => {
++  const s = situation(), n = npc(s); n.ntr.choice = choice === 'peek' ? 'peek' : null;
++  n.ntr.boundaries.strangers = { harassment: true, encounter: true };
++  const trace = rolls({ cover: [0], caught: [0] }); const r = step(s), after = npc(r.next);
++  expect(r.lines.filter(row => row.line === 'event')).toStrictEqual([line(n, 'event', choice === 'peek'
++    ? 'You saw ' + n.character.name + ' and a stranger clearly.' : n.character.name + ' spent the night with a stranger at the Slum.')]);
++  expect([after.ntr.lanes, after.ntr.sharing, after.ntr.confrontations, after.ntr.caught]).toStrictEqual([
++    [{ id: 'strangers', live: 25, core: 25 }], { live: 6, core: 1 }, [], 0]);
++  expect(trace.filter(t => /ntr-(cover|caught|gossip):/.test(t.salt))).toStrictEqual([]);
++  expect(after.body.mouth).toStrictEqual({ acts: { oral: { strangers: 1 } }, how: { together: 0, cheating: 0, shared: 1 } });
++});
++
++it('E2B2_LET_GO is open, keeps lane growth instead of Sharing, and has no relationship loss or card', () => {
++  const s = situation(), n = npc(s); level(n, 75, 'corrupted'); n.ntr.letGo = true; n.ntr.choice = null;
++  n.ntr.boundaries.strangers = { harassment: true, encounter: true }; rolls(); const r = step(s), after = npc(r.next);
++  expect(r.lines).toStrictEqual([line(n, 'event', n.character.name + ' spent the night with a stranger at the Slum.')]);
++  expect({ lane: after.ntr.lanes, sharing: after.ntr.sharing, cards: after.ntr.confrontations,
++    relationship: [after.character.relationshipToPlayer.affection, after.character.relationshipToPlayer.respect] }).toStrictEqual({
++    lane: [{ id: 'strangers', live: 81, core: 76 }], sharing: { live: 0, core: 0 }, cards: [], relationship: [80, 60] });
++  expect(after.body.mouth).toStrictEqual({ acts: { oral: { strangers: 1 } }, how: { together: 0, cheating: 1, shared: 0 } });
++});
++
++it.each([[59, 0, false], [60, 0.249999, true], [60, 0.25, false]] as const)(
++  'E2B2_GOSSIP closeness %i draw %s discovers %s once per event', (closeness, draw, found) => {
++    const s = fixture(2), [a, b] = s.npcs; level(a, 25, 'curious'); due(s); a.ntr.choice = null;
++    s.bonds = [{ a: a.character.id, b: b.character.id, closeness, rivalry: 0, lovers: false, since: 1 }];
++    const trace = rolls({ gossip: [draw] }), r = step(s), n = npc(r.next);
++    expect(r.lines.filter(row => row.npcId === a.character.id)).toStrictEqual(found
++      ? [line(a, 'event', a.character.name + ' spent the night with a stranger at the Slum.'),
++        line(a, 'confrontation', a.character.name + ' has an unanswered confrontation.')]
++      : [line(a, 'excuse', a.character.name + ' said she was helping at the Slum late.')]);
++    expect([n.ntr.discovered, n.ntr.confrontations]).toStrictEqual(found ? [['strangers'], [card(s)]] : [[], []]);
++    expect(trace.filter(t => t.salt.startsWith('ntr-gossip:'))).toStrictEqual(closeness < 60 ? [] : [
++      { salt: 'ntr-gossip:' + s.city.world.week + ':' + a.character.id, position: 1, value: draw }]);
++  });
++
++it('E2B2_GOSSIP reads the closing bond threshold after drift, with legacy rivalry and Mind pulls retained', () => {
++  const s = fixture(2), [a, b] = s.npcs; level(a, 25, 'curious'); due(s); a.ntr.choice = null;
++  s.bonds = [{ a: a.character.id, b: b.character.id, closeness: 59, rivalry: 0, lovers: false, since: 1 }];
++  rolls({ gossip: [0] }); const next = closing(s), r = runInteractionWeek(next, { week: next.city.world.week, seed: 42 });
++  expect({ cards: npc(next).ntr.confrontations, discovered: npc(next).ntr.discovered, bonds: next.bonds }).toStrictEqual({
++    cards: [card(s)], discovered: ['strangers'], bonds: [{ ...s.bonds[0], closeness: 62 }],
++  });
++  expect(r.report!.ntr!.filter(row => row.npcId === a.character.id)).toStrictEqual([
++    line(a, 'event', a.character.name + ' spent the night with a stranger at the Slum.'),
++    line(a, 'confrontation', a.character.name + ' has an unanswered confrontation.')]);
++});
++
++it('E2B2_CARDS caps at five, drops the oldest and deduplicates Peek plus gossip', () => {
++  const s = fixture(3), n = npc(s); level(n, 25, 'curious'); due(s); n.ntr.choice = 'peek';
++  n.ntr.confrontations = Array.from({ length: 5 }, (_, i) => ({ id: 'old-' + i, laneId: 'strangers', kind: 'encounter', week: 1 }));
++  s.bonds = [{ a: n.character.id, b: npc(s, 1).character.id, closeness: 60, rivalry: 0, lovers: false, since: 1 },
++    { a: n.character.id, b: npc(s, 2).character.id, closeness: 80, rivalry: 0, lovers: false, since: 1 }];
++  const trace = rolls({ gossip: [0] }); const r = step(s);
++  expect(npc(r.next).ntr.confrontations).toStrictEqual([...n.ntr.confrontations.slice(1), card(s)]);
++  expect(r.lines.filter(row => row.line === 'confrontation')).toStrictEqual([
++    line(n, 'confrontation', n.character.name + ' has an unanswered confrontation.')]);
++  expect(trace.filter(t => t.salt.startsWith('ntr-gossip:')).map(t => t.position)).toStrictEqual([]);
++});
++
++it('E2B2_REGULAR discovery uses the new effective lane while retaining face/class/name draw positions', () => {
++  const s = situation('harassment', 'post'), n = npc(s); n.life.mind = 100;
++  s.city.society!.classes = { free: 0, makers: { common: 100, elite: 0 }, luminaries: { common: 0, elite: 0 },
++    merchants: { common: 0, elite: 0 }, bound: { free: 0, makers: 0, luminaries: 0, merchants: 0 } };
++  const cohorts = s.city.world.settlements[s.city.world.activeSettlementId!].cohorts;
++  for (const c of cohorts) c.count = 0; cohorts[0].count = 100;
++  s.city.tiles.find(t => t.id === 'field-1')!.building!.workers = 0;
++  const trace = rolls({ regular: [0, 0, 0] }); const r = step(s);
++  expect([npc(r.next).ntr.regulars, npc(r.next).ntr.discovered, npc(r.next).ntr.confrontations]).toStrictEqual([
++    [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }], ['r1'], [card(s, 'r1', 'harassment')]]);
++  expect(trace.filter(t => t.salt.startsWith('ntr-regular:')).map(t => [t.position, t.value])).toStrictEqual([[1, 0], [2, 0], [3, 0]]);
++});
++
++it('E2B2_INTERVENE success suppresses visibility while failure still resolves an unseen event', () => {
++  const results = [0, 0.999999].map(draw => {
++    const s = situation(); npc(s).ntr.choice = 'intervene'; const trace = rolls({ intervene: [draw] }); const r = step(s);
++    return { lines: r.lines, lane: npc(r.next).ntr.lanes[0], visibility: trace.filter(t => /ntr-(cover|caught|view|gossip):/.test(t.salt)) };
++  });
++  const n = npc(situation());
++  expect(results).toStrictEqual([
++    { lines: [], lane: { id: 'strangers', live: 25, core: 25 }, visibility: [] },
++    { lines: [line(n, 'excuse', n.character.name + ' said she was helping at the Slum late.')],
++      lane: { id: 'strangers', live: 31, core: 26 }, visibility: [] },
++  ]);
++});
++
++it('E2B2_TIER_UP reports only increases, persists the observed tier and preserves closed historical lastTier', () => {
++  const s = fixture(3); for (const n of s.npcs) level(n, 50, 'pure');
++  Object.assign(npc(s, 2).character.relationshipToPlayer, { affection: 39, attraction: 39 });
++  rolls(); const first = step(s);
++  expect(first.lines).toStrictEqual(s.npcs.slice(0, 2).map(n => line(n, 'tierUp', n.character.name + ': "I don\'t need you to wait up for me."')));
++  expect(first.next.npcs.map(n => n.ntr.lastTier)).toStrictEqual(['willing', 'willing', 'pure']);
++  const next = structuredClone(first.next); next.city.phase = 'planning'; next.player.actions = core.createPlayerActionLog(next.city.world.week, false);
++  expect(step(next).lines).toStrictEqual([]);
++});
++
++it('E2B2_JEALOUSY halves final Willing gains and leaves ordinary decay and bond drift unchanged', () => {
++  const actual = [[60, 1, false, 0], [59, 1, false, 0], [60, 1, true, 0], [60, 1, false, 100], [60, 5, false, 0], [60, 0, false, 0]].map(([rivalry, count, self, strength]) => {
++    const s = fixture(2), [a, b] = s.npcs; level(a, 50, 'willing'); a.character.emotions.jealousy = 20;
++    a.household.will.flaw = { id: 'jealous', strength: strength as number };
++    s.bonds = [{ a: a.character.id, b: b.character.id, closeness: 10, rivalry: rivalry as number, lovers: false, since: 1 }];
++    for (let i = 0; i < (count as number); i++) s.player.actions.entries.push({ seq: i, action: 'talk', npcId: b.character.id, outcome: 'done' });
++    if (self) s.player.actions.entries.push({ seq: s.player.actions.entries.length, action: 'talk', npcId: a.character.id, outcome: 'done' });
++    rolls(); const next = closing(s); runInteractionWeek(next, { week: next.city.world.week, seed: 42 });
++    return [npc(next).character.emotions.jealousy, next.bonds[0].rivalry];
++  });
++  expect(actual).toStrictEqual([[22, 59], [21, 58], [21, 59], [24, 59], [25, 59], [15, 59]]);
++});
++
++it('E2B2_POST excludes due/event-free absence and floors equipped skills once, retaining working traits', () => {
++  const actual = ['encounter', 'corrupted-skip', 'corrupted-work', 'letgo-skip', 'letgo-work', 'future', 'rest', 'training', 'closed'].map(mode => {
++    const s = fixture(), n = npc(s); n.postTileId = 'field-1';
++    Object.assign(n.character.skills, { management: 81, technical: 79, medical: 61, combat: 41, negotiation: 21 });
++    s.city.society!.items.equipped[n.character.id] = { necklace: { id: 1, defId: 'ledger-of-plenty' } };
++    s.city.society!.items.nextItemId = 2;
++    if (mode.startsWith('corrupted')) level(n, 75, 'corrupted');
++    if (mode.startsWith('letgo')) { level(n, 75, 'corrupted'); n.ntr.letGo = true; }
++    if (mode === 'encounter' || mode === 'future') { due(s); if (mode === 'future') n.ntr.planned!.week++; }
++    if (mode === 'rest') n.life.working = false;
++    if (mode === 'training') {
++      s.city.society!.mansion.rooms.push({ id: 'room-4', typeId: 'training-yard', level: 1, furniture: [] });
++      s.city.society!.mansion.nextRoomSeq = 5; n.household.training = 'technical';
++    }
++    if (mode === 'closed') { level(n, 75, 'corrupted'); Object.assign(n.character.relationshipToPlayer, { affection: 39, attraction: 39 }); }
++    rolls({ skip: [mode.endsWith('skip') ? 0 : 0.999999] });
++    const before = JSON.stringify(s), ctx = core.buildItemWeekContext(s);
++    const again = core.buildItemWeekContext(s);
++    expect(JSON.stringify(s)).toBe(before); expect(again).toStrictEqual(ctx);
++    return { skills: ctx.postSkills, traits: ctx.postTraits };
++  });
++  const full = { 'field-1': { management: 85, technical: 91, medical: 61, combat: 41, negotiation: 21 } };
++  expect(actual).toStrictEqual([
++    { skills: {}, traits: {} }, { skills: {}, traits: {} }, { skills: full, traits: { 'field-1': ['ledger'] } },
++    { skills: {}, traits: {} }, { skills: { 'field-1': { management: 59, technical: 63, medical: 42, combat: 28, negotiation: 14 } }, traits: { 'field-1': ['ledger'] } },
++    { skills: full, traits: { 'field-1': ['ledger'] } }, { skills: {}, traits: {} }, { skills: {}, traits: {} },
++    { skills: full, traits: { 'field-1': ['ledger'] } },
++  ]);
++});
++
++it('E2B2_WORKSHOP raw and prepared contexts match the hand-authored absent/distracted outputs without double scaling', () => {
++  const actual = ['absent', 'distracted'].map(mode => {
++    const s = fixture(), n = npc(s); n.postTileId = 'field-1';
++    Object.assign(n.character.skills, { management: 81, technical: 79, medical: 61, combat: 41, negotiation: 21 });
++    for (const tile of s.city.tiles) if (tile.building?.typeId === 'farm') tile.building.workers = tile.id === 'field-1' ? 1 : 0;
++    level(n, 75, 'corrupted'); n.ntr.letGo = true; if (mode === 'absent') due(s);
++    s.city.society!.items.equipped[n.character.id] = { necklace: { id: 1, defId: 'ledger-of-plenty' } }; s.city.society!.items.nextItemId = 2;
++    rolls(); const before = JSON.stringify(s), ctx = core.buildItemWeekContext(s);
++    const expectedContext: core.ItemWeekContext = { ...ctx, postSkills: mode === 'absent' ? {} : { 'field-1': { management: 59, technical: 63, medical: 42, combat: 28, negotiation: 14 } },
++    postTraits: mode === 'absent' ? {} : { 'field-1': ['ledger'] } };
++    const raw = resolveWorkshopOperation(s.city, s.npcs), prepared = resolveWorkshopOperation(s.city, expectedContext);
++    expect(raw).toStrictEqual(prepared); expect(resolveWorkshopOperation(s.city, ctx)).toStrictEqual(prepared);
++    expect(JSON.stringify(s)).toBe(before); return raw.stocks.wheat - raw.before.wheat;
++  });
++  expect(actual).toStrictEqual([2000, 2120]);
++});
++
++it('E2B2_ROUTE Mansion moves suppress only the moved NPCs new report rows', () => {
++  const s = fixture(2); for (const n of s.npcs) { level(n, 25, 'curious'); n.life.mind = 100; }
++  due(s); due(s, 1); npc(s).ntr.choice = 'peek'; npc(s, 1).ntr.choice = 'peek';
++  const before = JSON.stringify(s); rolls();
++  const moved = executeCharacterLifeCommand(s, { type: 'MOVE_NPC_HOME', npcId: npc(s).character.id,
++    homeTileId: 'estate-1', roomId: 'room-3', expectedRevision: s.city.revision });
++  expect(moved.success, 'Existing Mansion command setup').toBe(true); if (!moved.success) throw Error(moved.error.message);
++  const r = step(moved.next);
++  expect(r.lines.filter(row => row.line === 'confrontation').map(row => row.npcId)).toStrictEqual([npc(s, 1).character.id]);
++  expect([npc(r.next).ntr.planned, npc(r.next).ntr.choice, npc(r.next).ntr.discovered]).toStrictEqual([null, null, []]);
++  expect(JSON.stringify(s)).toBe(before);
++});
++
++it('E2B2_OWNERSHIP active discovery and body writes isolate aliased NPC records through the real dispatcher', () => {
++  const s = fixture(2); level(npc(s), 25, 'curious'); due(s); npc(s).ntr.choice = 'peek';
++  npc(s, 1).ntr = npc(s).ntr; npc(s, 1).body = npc(s).body;
++  rolls(); const before = JSON.stringify(s), r = executeCharacterLifeCommand(s,
++    { type: 'END_WEEK', expectedRevision: s.city.revision, expectedWeek: s.city.world.week });
++  expect(r.success, 'Existing valid aliased-state dispatch setup').toBe(true); if (!r.success) throw Error(r.error.message);
++  expect(r.next.npcs.map(n => n.ntr.discovered)).toStrictEqual([['strangers'], ['strangers']]);
++  expect([r.next.npcs[0].ntr === r.next.npcs[1].ntr, r.next.npcs[0].body === r.next.npcs[1].body]).toStrictEqual([false, false]);
++  expect(JSON.stringify(s)).toBe(before);
++});
++
++it('E2B2_RELOAD persists identified and unidentified cards through both v18 ingress paths and repeats complete results with reversed storage', () => {
++  const s = fixture(2); for (const n of s.npcs) level(n, 25, 'curious'); due(s); due(s, 1);
++  for (const n of s.npcs) n.ntr.choice = 'peek';
++  rolls({}, [], (salt, key) => key === 'view' && salt.endsWith(npc(s, 1).character.id) ? [0, 2 / 3] : undefined);
++  const r = step(s);
++  expect(r.next.npcs.map(n => ({ view: n.ntr.lastView, discovered: n.ntr.discovered, cards: n.ntr.confrontations }))).toStrictEqual([
++    { view: 'both', discovered: ['strangers'], cards: [card(s)] }, { view: 'her', discovered: [], cards: [card(s)] }]);
++  const checkpoint = structuredClone(r.next);
++  checkpoint.city.phase = 'planning'; checkpoint.player.actions = core.createPlayerActionLog(checkpoint.city.world.week, false);
++  const encoded = serializeCharacterLifeSave(checkpoint); expect(encoded.success).toBe(true); if (!encoded.success) throw Error(encoded.error.message);
++  const decoded = deserializeCharacterLifeSave(encoded.text); expect(decoded).toStrictEqual({ success: true, state: checkpoint });
++  const stored = sessionToRecords('main', checkpoint); expect(recordsToSession(stored)).toStrictEqual(checkpoint);
++  const reverse = structuredClone(s); reverse.npcs.reverse(); reverse.profiles.reverse(); reverse.bonds.reverse(); const again = step(reverse);
++  again.next.npcs.reverse(); again.next.profiles.reverse(); again.next.bonds.reverse(); expect(again).toStrictEqual(r);
++});
++
++it('E2B2_CHECKPOINT exercises 100 eligible NPCs with bounded cards/Peek/letGo and unique valid posts', () => {
++  const s = behaviourCheckpoint(); rolls({ cover: [0.999999], view: [0, 0] }); const r = step(s);
++  expect({ peeked: r.lines.filter(row => row.line === 'peeked').length,
++    cards: r.lines.filter(row => row.line === 'confrontation').length,
++    letGoOpen: r.lines.filter(row => row.line === 'event' && npc(s, s.npcs.findIndex(n => n.character.id === row.npcId)).ntr.letGo).length,
++  }).toStrictEqual({ peeked: 80, cards: 80, letGoOpen: 20 });
++});
+diff --git a/packages/simulation/src/__tests__/npc-ntr-c14.test.ts b/packages/simulation/src/__tests__/npc-ntr-c14.test.ts
+index bb90f274..b15856b6 100644
+--- a/packages/simulation/src/__tests__/npc-ntr-c14.test.ts
++++ b/packages/simulation/src/__tests__/npc-ntr-c14.test.ts
+@@ -109,7 +109,11 @@ it.each([false, true])('C14_F2 all outcomes precede planning with reversed stora
+   expect(next.city.society!.corruption).toBe(1);
+   expect(next.npcs.find(npc => npc.character.id === early.character.id)!.ntr.planned, 'C14_F2 target: final Corruption raises 10 percent to 10.1 percent').toStrictEqual(
+     { week: s.city.world.week + 1, kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false });
+-  expect(lines).toStrictEqual([{ npcId: early.character.id, line: 'warning', text: `Someone keeps lingering near ${early.character.name} at the Retainers' Hall.` }]);
++  expect(lines).toStrictEqual([
++    { npcId: late.character.id, line: 'event', text: late.character.name + ' spent the night with a stranger at the Slum.' },
++    { npcId: late.character.id, line: 'confrontation', text: late.character.name + ' has an unanswered confrontation.' },
++    { npcId: early.character.id, line: 'warning', text: `Someone keeps lingering near ${early.character.name} at the Retainers' Hall.` },
++  ]);
+   expect(s).toStrictEqual(before);
+ });
+ it.each([[false, 0.249999, true], [false, 0.25, false], [true, 0.349999, true], [true, 0.35, false]] as const)(
+diff --git a/packages/simulation/src/__tests__/npc-ntr-week.test.ts b/packages/simulation/src/__tests__/npc-ntr-week.test.ts
+index bc888325..a3c21191 100644
+--- a/packages/simulation/src/__tests__/npc-ntr-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-ntr-week.test.ts
+@@ -149,7 +149,10 @@ it('E2A_PLAN preserves a future event and choice without early resolution or dup
+ });
+ it('E2A_WARNING uses the actual post name, never a selected regular name', () => {
+   const s = fixture(); npc(s).postTileId = 'field-1'; regulars(npc(s), [[50, 50]]); rolls({ plan: [0, 0.999999, 0.999999, 0, 0] });
+-  const r = step(s); expect(r.lines).toStrictEqual([{ npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` }]);
++  const r = step(s); expect(r.lines).toStrictEqual([
++    { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': "I don\'t need you to wait up for me."' },
++    { npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` },
++  ]);
+ });
+ it('E2B1_REGULAR unposted Live 0 uses the paired 0.099999/0.1 edge with exact history', () => {
+   const actual = [0.099999, 0.1].map(draw => {
+@@ -275,7 +278,10 @@ it.each([[false, 0, 'tavern'], [false, 0.499999, 'tavern'], [false, 0.5, 'slum']
+     rolls({ plan: [0, 0, 0, draw, 0] }); const r = step(s);
+     expect(npc(r.session).ntr.planned).toStrictEqual({ week: s.city.world.week + 1, kind: 'encounter', laneId: 'strangers', venue, part: 'hand', absent: true });
+     const label = venue === 'tavern' ? 'Tavern' : venue === 'brothel' ? 'Brothel' : 'Slum';
+-    expect(r.lines).toStrictEqual([{ npcId: npc(s).character.id, line: 'warning', text: `${npc(s).character.name} seems restless about the ${label}.` }]);
++    expect(r.lines).toStrictEqual([
++      { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': "Some of the men here look at me differently now."' },
++      { npcId: npc(s).character.id, line: 'warning', text: `${npc(s).character.name} seems restless about the ${label}.` },
++    ]);
+   });
+ it('E2A_RELOAD a real seeded next-week plan repeats after a codec reload', () => {
+   const s = fixture(); npc(s).interaction.weeksNeglected = 20;
+diff --git a/packages/simulation/src/npc-interaction-week.ts b/packages/simulation/src/npc-interaction-week.ts
+index 39894723..b4858907 100644
+--- a/packages/simulation/src/npc-interaction-week.ts
++++ b/packages/simulation/src/npc-interaction-week.ts
+@@ -1,4 +1,4 @@
+-import { createPlayerActionLog, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
++import { createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
+ import { recordNpcLifeEvent } from './npc-life-week.js';
+ import { acceptPendingRefusal } from './npc-interaction-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -49,9 +49,12 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: {
+       (rivalAttention ? NPC_BONDS.bonds.jealousyRival.add : 0));
+     const delta = others > 0 ? interactionDelta(npc, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]])
+       : -NPC_INTERACTION.jealousy.decay;
+-    npc.character.emotions.jealousy = others > 0 && darkTier > 0
++    const current = npc.character.emotions.jealousy;
++    const next = others > 0 && darkTier > 0
+       ? interactionStat(npc, npc.character.emotions.jealousy, base / (own > 0 ? 2 : 1), [['jealous', NPC_INTERACTION.traits.jealous.gainMultiplier]], 100 + NPC_BONDS.lordTraits.dark.jealousyPerTierPercent * darkTier)
+-      : Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.jealousy + delta)));
++      : Math.min(100, Math.max(0, Math.trunc(current + delta)));
++    npc.character.emotions.jealousy = next > current && !npc.ntr.letGo && onRoute(session, npc) && npcLevel(npc.ntr).tier === 'willing'
++      ? current + Math.trunc((next - current) * NPC_NTR.tierBehaviour.willing.jealousyPercent / 100) : next;
+   }
+   for (const npc of ordered) {
+     npc.interaction.weeksNeglected = attention.has(npc.character.id) ? 0
+diff --git a/packages/simulation/src/npc-ntr-week.ts b/packages/simulation/src/npc-ntr-week.ts
+index ec9ffa2e..87b8fe78 100644
+--- a/packages/simulation/src/npc-ntr-week.ts
++++ b/packages/simulation/src/npc-ntr-week.ts
+@@ -1,5 +1,5 @@
+ import {
+-  addBody, chooseNtrRegular, isNtrEventPart, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
++  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type WorldNpc,
+ } from '@haven/core';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -60,7 +60,7 @@ function stopped(npc: WorldNpc, event: NtrPlanned, seed: number): boolean {
+   lane.live = Math.max(lane.core, clamp(lane.live + rules.successLive));
+   return true;
+ }
+-function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, cityGain: number): { laneId: LaneId; cityGain: number } {
++function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, cityGain: number): { laneId: LaneId; cityGain: number; approved: boolean } {
+   const tier = npcLevel(npc.ntr).tier;
+   const laneId = regularLane(session, npc, event, seed), lane = npc.ntr.lanes.find(row => row.id === laneId)!;
+   const approved = !npc.ntr.letGo && npc.ntr.boundaries[event.laneId]?.[event.kind] === true;
+@@ -90,7 +90,73 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
+       session.city.society!.corruption = clamp(session.city.society!.corruption + amount); cityGain += amount;
+     }
+   }
+-  return { laneId, cityGain };
++  return { laneId, cityGain, approved };
++}
++
++type Lines = NonNullable<InteractionReport['ntr']>;
++const tiers: NtrTier[] = ['pure', 'curious', 'willing', 'corrupted'];
++function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId: LaneId,
++  approved: boolean, seed: number, hasFriend: boolean, lines: Lines): void {
++  const ntr = npc.ntr, publicEvent = isPublic(npc), peek = ntr.choice === 'peek';
++  const row = (line: Lines[number]['line'], text: string) => lines.push({ npcId: npc.character.id, line, text });
++  const fill = (text: string, identified: boolean) => text.replaceAll('{name}', npc.character.name)
++    .replaceAll('{venue}', venueName(session, npc, event.venue)).replaceAll('{spot}', NPC_NTR.peek.spots[event.venue])
++    .replaceAll('{man}', identified ? ntr.regulars.find(man => man.id === laneId)?.name ?? NPC_NTR.text.stranger : NPC_NTR.text.unidentifiedMan);
++  let discovered = approved || ntr.letGo || publicEvent, identified = discovered, covered = false, caught = false;
++  ntr.lastView = null;
++  if (peek) {
++    if (!approved && !ntr.letGo && !publicEvent) {
++      const percent = NPC_NTR.style.coverPercent + (npc.life.mind < NPC_NTR.style.publicMin ? ntr.caught * NPC_NTR.peek.coverPerCatchPercent : 0);
++      covered = npcLifeRandom(seed, "ntr-cover:" + event.week + ":" + npc.character.id)() < percent / 100;
++      caught = npcLifeRandom(seed, "ntr-caught:" + event.week + ":" + npc.character.id)() < NPC_NTR.peek.caughtPercent / 100;
++      if (caught) ntr.caught = Math.min(NPC_NTR.peek.caughtMax, ntr.caught + 1);
++    }
++    if (!covered) {
++      const draw = npcLifeRandom(seed, "ntr-view:" + event.week + ":" + npc.character.id), clearDraw = draw(), partDraw = draw();
++      const clear = Object.keys(NPC_NTR.peek.views).filter(id => NPC_NTR.peek.views[id].clear);
++      ntr.lastView = publicEvent || clearDraw < NPC_NTR.peek.clearPercent / 100
++        ? clear[Math.floor(partDraw * clear.length)] : NPC_NTR.peek.spotCover[event.venue];
++      const view = NPC_NTR.peek.views[ntr.lastView];
++      discovered = true; identified = view.identifies;
++      session.player.needs.arousal = clamp(session.player.needs.arousal + view.playerArousal);
++      if (publicEvent) {
++        npc.character.emotions.joy = clamp(npc.character.emotions.joy + NPC_NTR.style.showOff.joy);
++        npc.life.stress = clamp(npc.life.stress + NPC_NTR.style.showOff.stress);
++      }
++    }
++  }
++  if (!discovered && !approved && !ntr.letGo && hasFriend &&
++      npcLifeRandom(seed, "ntr-gossip:" + event.week + ":" + npc.character.id)() < NPC_NTR.gossip.percent / 100) {
++    discovered = true; identified = true;
++  }
++  if (ntr.lastView !== null) {
++    row('peeked', fill(NPC_NTR.text.peeked, identified));
++    row('event', fill(NPC_NTR.text.view[ntr.lastView], identified));
++  } else if (discovered) row('event', fill(NPC_NTR.text.event[event.kind], true));
++  else {
++    const draw = npcLifeRandom(seed, "ntr-excuse:" + event.week + ":" + npc.character.id)();
++    row('excuse', fill(NPC_NTR.text.excuse[Math.floor(draw * NPC_NTR.text.excuse.length)], false));
++  }
++  if (caught) row('caught', fill(NPC_NTR.text.caught, identified));
++  if (!discovered || approved || ntr.letGo) return;
++  if (identified && !ntr.discovered.includes(laneId)) ntr.discovered = [...ntr.discovered, laneId];
++  const id = 'ntr-' + event.week;
++  if (ntr.confrontations.some(card => card.id === id)) return;
++  const cards = [...ntr.confrontations, { id, laneId, kind: event.kind, week: event.week }];
++  if (cards.length > NPC_NTR.confrontationsMax) {
++    const oldest = cards.reduce((index, card, i) => card.week < cards[index].week ? i : index, 0);
++    cards.splice(oldest, 1);
++  }
++  ntr.confrontations = cards;
++  row('confrontation', fill(NPC_NTR.text.confrontation, identified));
++}
++function tierBehaviour(npc: WorldNpc): void {
++  const tier = npcLevel(npc.ntr).tier;
++  if (tier === 'pure' || npc.ntr.letGo) return;
++  const rules = NPC_NTR.tierBehaviour[tier], bond = npc.character.relationshipToPlayer;
++  const floor = Math.max(0, Math.ceil(2 * NPC_NTR.gate.bondMin - bond.attraction));
++  bond.affection = Math.max(floor, clamp(bond.affection + rules.affectionPerWeek));
++  bond.respect = clamp(bond.respect + rules.respectPerWeek);
+ }
+ 
+ // Like the other interaction steps, this mutates the caller's detached closing
+@@ -98,6 +164,10 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
+ export function runNtrStep(session: Session, input: { week: number; seed: number }): InteractionReport['ntr'] {
+   const lines: NonNullable<InteractionReport['ntr']> = [], eventWeek = input.week - 1;
+   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
++  const residents = new Set(session.npcs.map(npc => npc.character.id)), friends = new Set<string>();
++  for (const bond of session.bonds) if (bond.closeness >= NPC_NTR.gossip.closenessMin && residents.has(bond.a) && residents.has(bond.b)) {
++    friends.add(bond.a); friends.add(bond.b);
++  }
+   let cityGain = 0;
+   for (const npc of ordered) {
+     const ntr = npc.ntr, eligible = onRoute(session, npc);
+@@ -106,10 +176,20 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
+     else if (ntr.planned?.week === eventWeek) {
+       const event = ntr.planned;
+       if (stopped(npc, event, input.seed)) eventLane = event.laneId;
+-      else { const resolved = outcome(session, npc, event, input.seed, cityGain); eventLane = resolved.laneId; cityGain = resolved.cityGain; }
++      else {
++        const resolved = outcome(session, npc, event, input.seed, cityGain); eventLane = resolved.laneId; cityGain = resolved.cityGain;
++        reportEvent(session, npc, event, eventLane, resolved.approved, input.seed, friends.has(npc.character.id), lines);
++      }
+       ntr.planned = null; ntr.choice = null;
+     }
++    if (eligible) tierBehaviour(npc);
+     for (const lane of ntr.lanes) if (lane.id !== eventLane) lane.live = Math.max(lane.core, lane.live - NPC_NTR.settlePerWeek);
++    if (eligible) {
++      const tier = npcLevel(ntr).tier;
++      if (tier !== 'pure' && tiers.indexOf(tier) > tiers.indexOf(ntr.lastTier))
++        lines.push({ npcId: npc.character.id, line: 'tierUp', text: NPC_NTR.text.tierUp[tier].replaceAll('{name}', npc.character.name) });
++      ntr.lastTier = tier;
++    }
+   }
+   // Every outcome (including city Corruption) is final before any next-week roll.
+   for (const npc of ordered) {
+diff --git a/packages/simulation/src/workshop-operation.ts b/packages/simulation/src/workshop-operation.ts
+index e9b8cdd4..c2f7fc2c 100644
+--- a/packages/simulation/src/workshop-operation.ts
++++ b/packages/simulation/src/workshop-operation.ts
+@@ -1,4 +1,4 @@
+-import { npcCityPostActive, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
++import { npcCityPostActive, ntrPostSkills, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
+   applyDifficulty, difficultyProfile, TILE_TRIAL_BALANCE as B, OUTSIDE_TRIAL as O, buildingWorkerCap, npcBeds, trialBuilding,
+   type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
+ import { authorityTaxBps } from './order-week.js';
+@@ -14,7 +14,9 @@ function postContext(state:TileTrialState,context:ItemWeekContext|readonly World
+   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
+   for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
+-    postSkills[npc.postTileId]=effectiveSkills(npc.character.skills,worn,npc.character.socialClass);
++    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass));
++    if(!skills)continue;
++    postSkills[npc.postTileId]=skills;
+     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
+   }
+   return {postSkills,postTraits};

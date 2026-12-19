@@ -1,0 +1,134 @@
+{
+  "status": "HOLD",
+  "acceptance": "GREEN_NOT_RUN",
+  "builder": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "brief": {
+    "commit": "86e0793965af5648b532a4d7464c361fee4ebdb7",
+    "ownerApproval": "Duyệt gửi GREEN E2b.2",
+    "stopRule": "Any failure: HOLD with the exact output."
+  },
+  "base": "000cf9744f44da28df01acddae0e29151889d37e",
+  "head": "000cf9744f44da28df01acddae0e29151889d37e",
+  "tree": "3874891e8cffe9586fbbb1c42a69490280edc64f",
+  "branch": "feat/p7e-e2b2-ntr-behaviour",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+  "checks": {
+    "fetchExit": 0,
+    "initialChangedPaths": 8,
+    "nothingStaged": true,
+    "dataTestLfSha256": "b911cc596852b234555fe1905801c50d61e40a843d8479bd5d1b94205c29f911",
+    "matched": true
+  },
+  "releasedHold": "runner/released/HOLD-e2b2-red-accepted-r4.txt",
+  "acceptedRed": "red-accepted/",
+  "historicalRed": {
+    "failed": 84,
+    "passed": 256,
+    "total": 340,
+    "acceptance": "accepted; this is historical RED, not GREEN"
+  },
+  "implementation": {
+    "command": "node C:/Users/ADMIN/.t3/local-drafts/_shared/haven-run.cjs C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/p7e-e2b2-run.json run:e2b2-implement-green -- node C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/implement-green.cjs C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+    "utcStart": "2026-12-19T07:27:45.511Z",
+    "utcEnd": "2026-12-19T07:27:45.570Z",
+    "commandExit": 1,
+    "runnerExit": 1,
+    "log": "runner/e2b2-implement-green.txt",
+    "helperBodyExecuted": false,
+    "checkoutWrites": 0,
+    "error": {
+      "file": "C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/implement-green.cjs",
+      "line": 84,
+      "name": "SyntaxError",
+      "message": "Unexpected identifier 'ntr'",
+      "cause": "Unescaped nested backticks inside the generated reportEvent template string.",
+      "builderResponsibility": true
+    },
+    "proposedCorrection": {
+      "applied": false,
+      "lines": [
+        84,
+        85,
+        89,
+        103,
+        111
+      ],
+      "description": "Replace the five inner salt template literals with ordinary string concatenation; preserve the exact stream names, event.week and npc.character.id. Do not change a test or product file to repair this helper."
+    }
+  },
+  "typecheck": {
+    "status": "not-run",
+    "exit": null
+  },
+  "lint": {
+    "status": "not-run",
+    "exit": null
+  },
+  "green": {
+    "status": "not-run",
+    "total": null,
+    "passed": null,
+    "failed": null
+  },
+  "size": {
+    "currentAcceptedRedChangedLines": 557,
+    "insertionsIncludingNew": 541,
+    "deletions": 16,
+    "newBehaviourTestLines": 378,
+    "productChangedLines": 0,
+    "productEstimate": 305,
+    "indicativeTotalBeforeImplementation": 862,
+    "split": false
+  },
+  "commit": {
+    "created": false,
+    "sha": null,
+    "tree": null
+  },
+  "quiet": {
+    "status": "not-run",
+    "rounds": null
+  },
+  "timing": {
+    "status": "not-run",
+    "base": null,
+    "candidate": null
+  },
+  "gates": {
+    "status": "not-run",
+    "total": null
+  },
+  "smoke": {
+    "status": "not-run",
+    "total": null
+  },
+  "firstDownload": {
+    "status": "not-run",
+    "gzipBytes": null,
+    "capBytes": 250000
+  },
+  "push": {
+    "status": "not-run",
+    "remoteRefCreated": false,
+    "remoteRef": null
+  },
+  "frozenTestsChangedDuringGreen": false,
+  "productChangesApplied": false,
+  "helperRepaired": false,
+  "retryAttempted": false,
+  "currentHold": "runner/HOLD.txt",
+  "relay": {
+    "by": "T3 Claude on TUF",
+    "destination": "docs/codex-handoff/carry-over/p7e-e2b2-local/",
+    "mode": "add/overwrite only; preserve redfix-r2.cjs and redfix-r3.cjs",
+    "largeArtifactList": "LOCAL-ONLY-ARTIFACTS.txt"
+  },
+  "environments": {
+    "retainedWorktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+    "reason": "Accepted RED and pending GREEN; no cleanup",
+    "reclaimedBytes": 0
+  }
+}
