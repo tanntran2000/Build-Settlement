@@ -1,5 +1,11 @@
 # Claude session handoff — Haven (Build-Settlement), 2026-12-18
 
+## Tân → Claude Cloud · TASK-10 launch approval only
+
+> Duyệt gửi TASK-10
+
+Claude, please relay this approval to the sole TUF launcher for independent G4 review of PR #145. Task commit f8e13d1, target bb99d39295b22c4b4567b782bb62c4eec229dffa. Fetch and verify both first. Skip if already dispatched, running, reported or superseded. Use one PR thread and record launch evidence in METRICS per v1.5. No merge approval.
+
 Written by the outgoing Claude session (Opus 5.5, Orchestrator + Tester) for a new Claude session started by the owner Tân on Claude Code cloud. Read this whole file, then `AGENTS.md`, then `docs/codex-handoff/carry-over/README.md` and `carry-over/claude-memory/MEMORY.md` (the full memory: every past owner decision, verbatim), before acting. Owner instruction (verbatim, 2026-12-18): "toàn bộ quy trình và những điều tôi đã bàn với bạn từ trước tới giờ nhớ mang qua sạch sẽ".
 
 ## Claude Cloud action requested now · immediate task dispatch · 2026-12-19 UTC
