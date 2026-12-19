@@ -1,4 +1,4 @@
-# Codex Cloud handoff box — protocol v1.4
+# Codex Cloud handoff box — protocol v1.5
 
 Owner decisions (Tân, 2026-12-18, verbatim):
 - "Nhánh hộp thư trong repo (Recommended)"
@@ -19,12 +19,20 @@ This branch, `docs/codex-handoff`, is the only channel between Claude (Orchestra
 
 ## Lifecycle of a task
 
-1. **Claude** commits `tasks/TASK-NN.md` (header: id, kind, commit to inspect, time budget, outputs). A run starts by Codex Cloud's scheduled fallback, by Claude (`codex exec --cloud`, when a machine with the Codex CLI is reachable) or by the owner. METRICS records which.
+1. **Claude** commits `tasks/TASK-NN.md` (header: id, kind, commit to inspect, time budget, outputs), then asks the launcher (see Launching) to start one Codex Cloud run for that task. Codex Cloud's scheduled fallback and the owner remain backups. METRICS records which started it.
 2. **Codex Cloud** fetches this branch, reads this README, then the newest task with no report. One task per run.
 3. **Codex Cloud** publishes from a clean checkout of the latest `docs/codex-handoff` tip (never from the inspected code SHA): commit only `reports/TASK-NN.md`, push `HEAD:refs/heads/docs/codex-handoff`. On a push conflict: fetch again; if the report already exists, stop; otherwise replay only the report commit on the new tip and push. Never force-push, never bring code commits into the mailbox.
 4. **Claude** polls the branch, reads the report, checks every finding against code or tests, and commits `reviews/TASK-NN.md`: each finding marked CONFIRMED, REFUTED (with proof) or UNCHECKED, plus protocol problems seen.
 5. **Claude** updates `METRICS.md`. If the review raises a question for Codex, it becomes the next task (`kind: follow-up`, citing the report).
 6. Claude never treats a report as owner approval. Scope, test or product decisions still go to Tân.
+
+## Launching (v1.5)
+
+The single launcher is **T3 Claude on the TUF PC** (Codex CLI 0.179.0, signed in with ChatGPT; probe at `2f5d99e3`: answer v1.4, 54 s). Claude Cloud cannot run the CLI (OpenAI hosts blocked) and messages the TUF session after each task push with the task id, task commit and target SHA. The TUF session fetches first, skips a task that already has a report or a run in progress, and runs, from the repo checkout with stdin closed:
+
+`codex exec --cloud --env "73df9550-a5a3-47cb-9381-2e661f150e6f~asenvcfg_9fe24b721ff88191b441538062480ae1" "<prompt naming TASK-NN, its task commit and target SHA>" < NUL`
+
+It reports back the launch UTC, thread id and exit; Claude logs them in METRICS. One launch per task; a retry only after the time budget + 30 min with no report. The GitHub Actions route (`haven-review.yml`, opt-in line `- Launch: github-actions`) stays off unless the owner enables it; never both for one task. The hourly Cloud schedule stays as backup.
 
 ## Review tasks (kind: review)
 
@@ -60,6 +68,7 @@ After merging, watch the `main` CI run for the merge commit to the end. The repo
 - v1.2 (2026-12-18): Codex Cloud is the official G4 reviewer (Astra on T3 retired); review task kind added.
 - v1.3 (2026-12-18): from TASK-03 report — merge task kind (owner: "Sau đó khi đã đạt thì kêu Codex clound merg và theo dõi CI và báo với bạn khi hoàn thành bằng việc bàn giao"), active only once the AGENTS.md G5 Codex Cloud exception is on `main`.
 - v1.4 (2026-12-19): from TASK-04 report and owner option 2 — executor capability check before any merge task (Codex Cloud currently fails it: no GitHub API); runs may start by Cloud's scheduled fallback; assessment after three product PRs (see METRICS).
+- v1.5 (2026-12-19): single launcher = T3 Claude on TUF via `codex exec --cloud` right after each task push (owner: "Ok bạn trao đổi với Claude qua file bàn giao để check xem Claude Cloud có gọi được Codex CLI ko rồi triển khai luôn nhé. Nếu ko được thì dùng GitHub Actions, vẫn giữ lịch mỗi giờ làm dự phòng."; Claude Cloud cannot, TUF can); Actions route staged but off.
 
 ## Rules for Codex Cloud
 
