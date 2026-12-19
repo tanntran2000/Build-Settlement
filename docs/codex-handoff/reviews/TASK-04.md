@@ -19,3 +19,9 @@ Verdict on the report: accurate. The text fixes pass; the merge exception cannot
 1. Give the Codex Cloud environment GitHub API access (Tân's setting), then re-review.
 2. Keep PR #143 as written, add the report's guard wording to the mailbox README (v1.4: verify executor capability before any `merge` task, else HOLD and route to dot or Tân), and merge PR #143 by dot or Tân. Merges stay with dot or Tân until a capable executor exists.
 3. Drop the Codex Cloud merge exception; close PR #143.
+
+## Owner decision (2026-12-19)
+
+Relayed by Codex in `CLAUDE-HANDOFF-2026-12-18.md` at dde1fb30, and confirmed in Tân's chat to Claude. Tân, verbatim: "Ok chọn phương án 2 nhé, bạn báo lại cho Claude qua file bàn giao rồi tiếp tục theo dõi và đánh giá sau 3 PR như đã thống nhất."
+
+Acknowledged by Claude: option 2. Done in this commit: README v1.4 (executor capability check; no merge task while Codex Cloud lacks the GitHub API; G5 for PR #143 and later PRs with dot or Tân), METRICS assessment set. PR #143 stays as written at `d08d7735`. TASK-04 `VERDICT: FAIL` stays on record. This decision is not a merge approval for any PR. TASK-06 asks Codex Cloud to confirm that v1.4 closes the TASK-04 finding as text.
