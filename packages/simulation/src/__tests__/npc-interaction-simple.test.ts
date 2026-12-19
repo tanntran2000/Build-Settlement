@@ -1,3 +1,4 @@
+import { measurePinnedMain } from './fixtures/p7e-e2-path-diff.js';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
 import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords } from '@haven/persistence';
@@ -387,13 +388,21 @@ it('refuses stale revision and invalid payload atomically', () => {
 });
 
 it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () => {
-  function replay() {
+  const measurement = process.env.P7E_E2_MEASURE_MAIN ?? process.env.P7E_E2_MEASURE_CANDIDATE;
+  if (measurement) {
+    const expectedHead = process.env.P7E_E2_MEASURE_CANDIDATE ? process.env.P7E_E2_EXPECT_HEAD : undefined;
+    if (process.env.P7E_E2_MEASURE_CANDIDATE) expect(typeof expectedHead).toBe('string');
+    const report = measurePinnedMain(measurement, expectedHead);
+    expect(report.met, JSON.stringify({ capMedianMs: report.capMedianMs, checkpoints: report.rows.map(row => ({ label: row.label, median: row.median, p95: row.p95, max: row.max, cold: row.cold })) })).toBe(true); return;
+  }
+  function replay(active = false) {
     let state = town() as Session;
-    populate(state, [...Array<string>(30).fill('estate-1'), ...Array<string>(50).fill('estate-2'), ...Array<string>(20).fill('house-5')]);
+    populate(state, active ? [...Array<string>(50).fill('estate-2'), ...Array<string>(50).fill('house-5')] : [...Array<string>(30).fill('estate-1'), ...Array<string>(50).fill('estate-2'), ...Array<string>(20).fill('house-5')]);
     if (state.player.actions) state.player.actions.week = state.city.world.week;
     for (const npc of state.npcs) {
       npc.household.contract!.weeksLeft = 1000;
-      npc.character.relationshipToPlayer.affection = 50;
+      npc.character.relationshipToPlayer.affection = active ? 80 : 50;
+      if (active) npc.character.relationshipToPlayer.attraction = 80;
       npc.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
     }
     // Start with a feature assertion; base must fail on unsupported NPC_ACTION, not setup tooling.
@@ -429,7 +438,9 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
     state = yard(state);
     state = ok(state, 'SET_TRAINING', { npcId: 'player', skill: 'management' }).next;
     // The first Talk is part of the fixed scenario input; begin the replay at its next full log.
+    if (active) expect(state.npcs.filter(npc => npc.household.home !== 'estate-1' && Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2) >= 40)).toHaveLength(100);
     state = ok(end(state).next, 'NEXT_WEEK').next;
+    if (active) expect(state.npcs.some(npc => npc.ntr.planned !== null), 'E2A target: on-route replay must exercise next-week NTR plans').toBe(true);
     const reports: Readonly<core.TileTrialReport>[] = [];
     let posted: string | null = null;
     for (let index = 0; index < 60; index++) {
@@ -452,6 +463,8 @@ it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () =
     expect(reports).toHaveLength(60);
     return { finalBytes: bytes(state), reports: JSON.stringify(reports) };
   }
+  const activeFirst = replay(true), activeSecond = replay(true);
+  expect(activeSecond).toStrictEqual(activeFirst);
   const first = replay(), second = replay();
   expect(second).toStrictEqual(first);
 }, 600000);

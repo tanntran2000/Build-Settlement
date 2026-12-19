@@ -1,5 +1,6 @@
 ﻿import type { CharacterLifeSessionState, CharacterProfile, WorldNpc, PlayerCharacter, TileTrialState } from '@haven/core';
-import { CHARACTER_LIFE_SAVE_FORMAT } from './character-life-save.js';
+import { CHARACTER_LIFE_SAVE_FORMAT, recoverV18NtrPlans } from './character-life-save.js';
+import { captureSaveData } from './world-session-save.js';
 import { isNpcBondList, createSocietyState, isNamedCharacterRecord, isNpcLife, managerSlotTileIds, npcAge, WORLD_TRAITS, GOODS_STOCK_RULESET, hasWeeklyKeys, isCanonicalGameState, isCharacterProfile, isHistoricalPlayerCharacter, isHistoricalHouseholdNpcList, isPlayerCharacter, isSocietyState, isTileTrialState, isWorldNpcList, isWorldSessionState, SOCIETY_RULESET } from '@haven/core';
 import type { StoredRecord, TableName } from './game-store.js';
 import { upgradeV14Session, V14_RULESET } from './upgrade-v14.js';
@@ -192,16 +193,18 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     if (!v || !v.profile || v.profile.id !== r.id) bad(r);
     if (v.kind === 'player') { if (player || !validPlayer(v.player) || v.player.character.id !== r.id || !isCharacterProfile(v.profile,v.player.character)) bad(r); player = v.player; }
     else if (v.kind === 'npc') {
-      const candidate = [...npcs.map(n => n.npc), v.npc];
-      const validNpcList = current ? isWorldNpcList(candidate, city)
+      // Recover only on an owned plain-data NPC, never on the source store row.
+      const npc = (current ? captureSaveData(v.npc) : v.npc) as WorldNpc;
+      const candidate = [...npcs.map(n => n.npc), npc];
+      const validNpcList = current ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] => isWorldNpcList(raw, city))
         : v17 ? upgradeV17NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
         : v16 ? upgradeV16NpcWorldSession({ city, outside, npcs: candidate }) !== null
         : v15 ? upgradeV15NpcWorldSession({ city, outside, npcs: candidate }) !== null
         : historicalHouseholdRuleset.test(meta.rulesetId) ? isHistoricalHouseholdNpcList(candidate, city)
           : historicalSocietyRuleset.test(meta.rulesetId) && isHistoricalNpcList(candidate, city, historicalNpcLifeRuleset.test(meta.rulesetId));
-      if (!validNpcList || v.npc.character.id !== r.id || !isCharacterProfile(v.profile, v.npc.character) ||
+      if (!validNpcList || npc.character.id !== r.id || !isCharacterProfile(v.profile, npc.character) ||
           !Number.isInteger(v.order) || v.order < 0 || !Number.isInteger(v.profileOrder) || v.profileOrder < 0) bad(r);
-      npcs.push({ npc: v.npc, order: v.order });
+      npcs.push({ npc, order: v.order });
     }
     else bad(r);
     if (v.kind === 'npc') profiles.push({ profile: v.profile,order: v.profileOrder });
