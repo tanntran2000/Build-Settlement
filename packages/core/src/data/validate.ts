@@ -19,7 +19,7 @@ import type { NpcInteractionCatalog } from '../interaction/types.js';
 import type { Occupation } from '../domain/character.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
-import { WORLD_TRAITS } from '../world/npc-content.js';
+import { NPC_MANAGER_BUILDING_TYPES, WORLD_TRAITS } from '../world/npc-content.js';
 import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
 type IMMIGRATION_TRIAL_DEFAULTSData = Readonly<ImmigrationTrialConfig>;
 type TRIAL_BUILDINGSData = Readonly<Record<string, TrialBuildingDefinition>>;
@@ -1497,6 +1497,11 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
         for (const key of Object.keys(data)) if (!parts.includes(key)) fail(file, child(field, key), 'unknown part');
         fields(parts, list(text))(data, file, field);
     };
+    const postClassWeights: Rule = (raw, file, field) => {
+        fields(['merchants', 'luminaries', 'free', 'makers', 'bound'], nonnegative)(raw, file, field);
+        if (Object.values(raw as Record<string, number>).reduce((sum, weight) => sum + weight, 0) <= 0)
+            fail(file, field, 'expected positive row sum');
+    };
     const views: Rule = (raw, file, field) => {
         ntrMap(ntrObject({ clear: boolean, identifies: boolean, playerArousal: stat }))(raw, file, field);
         if (!Object.values(raw as NpcNtrCatalog['peek']['views']).some(view => view.clear))
@@ -1509,8 +1514,10 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
             neglectThresholds: fields(['veryClose', 'close', 'warm'], tuple([stat, positive])),
             plan: ntrObject({ tierPercent: fields(tiers, stat), perNeglectWeekPercent: stat, corruptionDivisor: positive,
                 arousalDivisor: positive, capPercent: stat, encounterPercent: fields(tiers, stat), laneWeightBonus: nonnegative }),
-            regulars: ntrObject({ max: integerInRange(1, 3), familiarFacePercent: stat,
-                classWeights: fields(venues, fields(['merchants', 'luminaries', 'free', 'makers', 'bound'], positive)), names: ntrNames }),
+            regulars: ntrObject({ max: integerInRange(1, 3),
+                familiarFace: ntrObject({ basePercent: stat, liveDivisor: integerInRange(1, 100), postBonusPercent: stat, capPercent: stat }),
+                classWeights: fields(venues, fields(['merchants', 'luminaries', 'free', 'makers', 'bound'], positive)),
+                postClassWeights: fields([...NPC_MANAGER_BUILDING_TYPES], postClassWeights), names: ntrNames }),
             intervene: ntrObject({ basePercent: stat, perTierPercent: stat, trustDivisor: positive,
                 clamp: tuple([stat, stat]), successLive: loss }),
             outcomes: ntrObject({ harassment: ntrObject({ live: stat, neglectLive: stat, pureStress: stat, arousal: stat }),

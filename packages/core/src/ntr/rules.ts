@@ -63,7 +63,9 @@ export function chooseNtrRegular(session: CharacterLifeSessionState, npc: WorldN
   const population = { free: classes.free, makers: classes.makers.common + classes.makers.elite,
     luminaries: classes.luminaries.common + classes.luminaries.elite, merchants: classes.merchants.common + classes.merchants.elite,
     bound: Object.values(classes.bound).reduce((sum, count) => sum + count, 0) };
-  const weights = NPC_NTR.regulars.classWeights[venue === 'post' ? 'slum' : venue];
+  const post = venue === 'post' ? session.city.tiles.find(tile => tile.id === npc.postTileId)?.building?.typeId : undefined;
+  const weights = post !== undefined && Object.hasOwn(NPC_NTR.regulars.postClassWeights, post)
+    ? NPC_NTR.regulars.postClassWeights[post] : NPC_NTR.regulars.classWeights[venue === 'post' ? 'slum' : venue];
   const socialClass = weighted((Object.keys(weights) as NtrRegular['socialClass'][]).map(value => ({ value, weight: population[value] * weights[value] })), classDraw);
   const names = NPC_NTR.regulars.names.filter(name => !ntr.regulars.some(man => man.name === name));
   if (!socialClass || !names.length) return undefined;
