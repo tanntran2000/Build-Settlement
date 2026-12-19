@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Tester gates 1-7 at the exact head (AGENTS.md §6), cloud container.
+set -u
+W=/home/user/haven-c15; L=/tmp/claude-0/s/168926433196/scratchpad/winpath/gates-1-7.txt
+cd $W
+{ echo "Tested HEAD: $(git rev-parse HEAD)"; echo "Tested tree: $(git rev-parse 'HEAD^{tree}')"; echo "Base origin/main: $(git rev-parse origin/main)";
+  echo "Host: Claude Code cloud container, $(nproc) CPU, node $(node -v), npm $(npm -v), $(uname -sr)"; echo "Worktree clean: $([ -z "$(git status --porcelain)" ] && echo yes || echo NO)"; } > $L
+n=0
+for c in "git diff --check origin/main...HEAD" "npm run lint" "npm run typecheck" "npm run check:architecture" "npm run test:architecture" "npm test" "npm run build"; do
+  n=$((n+1)); echo -e "\n===== Gate $n: $c\nUTC start: $(date -u +%FT%TZ)" >> $L
+  bash -c "$c" >> $L 2>&1; rc=$?
+  echo -e "Exit code: $rc\nUTC end: $(date -u +%FT%TZ)" >> $L
+  echo "gate $n exit $rc"
+done
+echo -e "\nWorktree clean after: $([ -z "$(git status --porcelain)" ] && echo yes || echo NO)" >> $L
