@@ -136,7 +136,7 @@ test('F1 no-Herbs Hospital forecast agrees with End Week and explains why the qu
   expect(await exportLife(page)).toEqual(act(result.next, 'NEXT_WEEK'));
 });
 
-const evidence = 'C:/Users/Admin/.t3/local-drafts/p6b-prC';
+const evidence = 'test-results/evidence/p6b-prC';
 function reportSession() {
   let s = supplied();
   s.npcs[0].character.skills.technical = 80;

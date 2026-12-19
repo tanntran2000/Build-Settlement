@@ -42,7 +42,7 @@ test('C1 paper doll, totals, filters and Materials expose real item state',async
   await expect(panel.getByText(/^Regen \+/)).toHaveCount(0);
 });
 
-const evidence='C:/Users/Admin/.t3/local-drafts/p6a-prC';
+const evidence='test-results/evidence/p6a-prC';
 test('C3 Legendary cards describe their catalog effects',async({page})=>{
   const s=funded();
   s.city.society!.items.inventory=['wardens-oath','crown-of-embers','ironhide-gloves','ledger-of-plenty'].map((defId,k)=>({id:k+1,defId}));
