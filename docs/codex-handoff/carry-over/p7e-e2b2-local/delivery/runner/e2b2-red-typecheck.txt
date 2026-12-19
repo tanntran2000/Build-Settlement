@@ -1,0 +1,43 @@
+HEAD: 000cf9744f44da28df01acddae0e29151889d37e
+Tree: 3874891e8cffe9586fbbb1c42a69490280edc64f
+Base: 000cf9744f44da28df01acddae0e29151889d37e
+Branch: feat/p7e-e2b2-ntr-behaviour
+Phase: e2b2-red-typecheck
+UTC start: 2026-12-19T05:40:37.900Z
+
+UTC start: 2026-12-19T05:40:37.902Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/ntr/__tests__/npc-ntr-data.test.ts(598,71): error TS2345: Argument of type '(_name: "missing unidentified text" | "empty unidentified text" | "missing confrontation text" | "empty confrontation text" | "confrontation without name", path: "text.unidentifiedMan" | "text.confrontation", value: "" | ... 1 more ... | null, message: "npc-ntr.json#text.unidentifiedMan: expected nonempty string" | ...' is not assignable to parameter of type '(...args: ["missing unidentified text", "text.unidentifiedMan", null, "npc-ntr.json#text.unidentifiedMan: expected nonempty string", true] | ["empty unidentified text", "text.unidentifiedMan", "", "npc-ntr.json#text.unidentifiedMan: expected nonempty string", false] | [...] | [...] | [...]) => Awaitable<...>'.
+  Types of parameters '_name' and 'args' are incompatible.
+    Type '["missing unidentified text", "text.unidentifiedMan", null, "npc-ntr.json#text.unidentifiedMan: expected nonempty string", true] | ["empty unidentified text", "text.unidentifiedMan", "", "npc-ntr.json#text.unidentifiedMan: expected nonempty string", false] | [...] | [...] | [...]' is not assignable to type '[_name: "missing unidentified text" | "empty unidentified text" | "missing confrontation text" | "empty confrontation text" | "confrontation without name", path: "text.unidentifiedMan" | "text.confrontation", value: "" | ... 1 more ... | null, message: "npc-ntr.json#text.unidentifiedMan: expected nonempty string" | ...'.
+      Type '["empty confrontation text", "text.confrontation", "", "npc-ntr.json#text.confrontation: expected nonempty string"]' is not assignable to type '[_name: "missing unidentified text" | "empty unidentified text" | "missing confrontation text" | "empty confrontation text" | "confrontation without name", path: "text.unidentifiedMan" | "text.confrontation", value: "" | ... 1 more ... | null, message: "npc-ntr.json#text.unidentifiedMan: expected nonempty string" | ...'.
+        Source has 4 element(s) but target requires 5.
+
+STDERR:
+
+Exit code: 2
+UTC end: 2026-12-19T05:40:41.145Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck
+
+2 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-19T05:40:41.146Z

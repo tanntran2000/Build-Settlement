@@ -15,3 +15,19 @@ Hồ sơ: [p7e-e2b2](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/README.md). Đủ 
 Đã gỡ worktree E2b.1 và xóa nhánh local, thu hồi **117.913.781 byte file**. Còn 5 junction với 0 byte file thường; evidence **3.589.443 byte** giữ nguyên.
 
 Tiếp theo, dưới 2 phút: mở [STEP0-HOLD.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/STEP0-HOLD.md), chọn timing **A (`000cf974`, khuyến nghị)** hoặc B (`d1265edd`).
+
+## 2026-12-19T05:44:19Z — Builder HOLD, E2b.2 RED at step 6 typecheck
+
+- Same thread, run 2, completed. Brief `e2b2-red-tuf.md` at 85e5d43b, sent 2026-12-19T05:27:14Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi RED".
+- T3 Claude checked: worktree `<T3>/worktrees/Build-Settlement/p7e-e2b2` HEAD `000cf9744f44da28df01acddae0e29151889d37e`, 7 modified test/support files + 1 new `npc-ntr-behaviour.test.ts`, no commit; `feat/p7e-e2b2-ntr-behaviour` absent on origin; `delivery/SHA256SUMS.txt` all OK; 19 files, 620 KB, none over 5 MB. Whole `p7e-e2b2/` re-synced.
+- Cause (RED-REPORT.md): new row `empty confrontation text` at `npc-ntr-data.test.ts:596` has 4 tuple elements, the callback at :598 needs 5 (`remove`). Builder's proposed fix, not applied: add `false` as the fifth element. Lint and RED not run.
+
+Builder final message, verbatim:
+
+**HOLD tại bước 6/9 — gpt-6.1-sol / xhigh.**
+
+Baseline **268/268 đạt**. Typecheck exit **2**: `TS2345`, tuple tại dòng 596 thiếu phần tử `remove=false`. Brief yêu cầu dừng ngay; tôi chưa sửa, chưa chạy lint/RED.
+
+Hồ sơ: [RED-REPORT.md](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/delivery/RED-REPORT.md). Có patch **555 dòng / 8 file test**, kết quả JSON và checksum đã xác minh. Không sửa mã sản phẩm, commit, push hay mở PR.
+
+Tiếp theo, dưới 2 phút: Orchestrator đọc phần sửa dòng 596 và phát brief release để tiếp tục.

@@ -1,0 +1,950 @@
+{
+  "status": "HOLD",
+  "stage": "E2b.2 baseline and RED",
+  "builder": {
+    "model": "gpt-6.1-sol",
+    "effort": "xhigh"
+  },
+  "brief": {
+    "commit": "85e5d43b",
+    "path": "docs/codex-handoff/carry-over/briefs/e2b2-red-tuf.md",
+    "ownerQuotes": [
+      "Duyệt gửi RED",
+      "A đi"
+    ]
+  },
+  "base": "000cf9744f44da28df01acddae0e29151889d37e",
+  "head": "000cf9744f44da28df01acddae0e29151889d37e",
+  "tree": "3874891e8cffe9586fbbb1c42a69490280edc64f",
+  "branch": "feat/p7e-e2b2-ntr-behaviour",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+  "plan": {
+    "commit": "e54faba194a9a58794ad951cf8677f60286c2699",
+    "blob": "0239e78b5a3db1268b4e355924bc60a2d9c23118",
+    "sha256": "54483fd853530257baa9a81db390b9607c70fc086044699ea23cdf90bcfd35bb"
+  },
+  "runner": {
+    "path": "C:/Users/ADMIN/.t3/local-drafts/_shared/haven-run.cjs",
+    "sourceCommit": "c48da6f3",
+    "sha256": "91b4c0a4f9f2261dbdf05f77921cdb59c0ef142ce4a21dad1515124fb480c2aa",
+    "quietMeanMax": 30,
+    "quietPeakMax": 50,
+    "quietRun": false
+  },
+  "install": {
+    "exit": 0,
+    "log": "runner/e2b2-install.txt",
+    "utcStart": "2026-12-19T05:28:53.632Z",
+    "utcEnd": "2026-12-19T05:28:57.667Z"
+  },
+  "baseline": {
+    "status": "PASS",
+    "testFiles": 6,
+    "testsPassed": 268,
+    "testsFailed": 0,
+    "exit": 0,
+    "seconds": 74.49,
+    "log": "runner/e2b2-baseline.txt",
+    "utcStart": "2026-12-19T05:29:12.066Z",
+    "utcEnd": "2026-12-19T05:30:27.855Z"
+  },
+  "writeRed": {
+    "exit": 0,
+    "productEdits": 0,
+    "changedPaths": 8,
+    "log": "runner/e2b2-write-red.txt"
+  },
+  "typecheck": {
+    "status": "FAIL",
+    "expectedExit": 0,
+    "commandExit": 2,
+    "runnerExit": 1,
+    "code": "TS2345",
+    "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+    "diagnosticLine": 598,
+    "causeLine": 596,
+    "cause": "The empty-confrontation tuple has four values, while the callback requires five including remove.",
+    "proposedFix": "Append false as the fifth element of the row at line 596. Not applied; owner release required by brief gate 6.",
+    "log": "runner/e2b2-red-typecheck.txt",
+    "utcStart": "2026-12-19T05:40:37.902Z",
+    "utcEnd": "2026-12-19T05:40:41.145Z",
+    "fullOutput": "HEAD: 000cf9744f44da28df01acddae0e29151889d37e\nTree: 3874891e8cffe9586fbbb1c42a69490280edc64f\nBase: 000cf9744f44da28df01acddae0e29151889d37e\nBranch: feat/p7e-e2b2-ntr-behaviour\nPhase: e2b2-red-typecheck\nUTC start: 2026-12-19T05:40:37.900Z\n\nUTC start: 2026-12-19T05:40:37.902Z\nCommand: npm run typecheck\nSTDOUT:\n\n> build-settlement@0.1.0 typecheck\n> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui\n\n\n> build-settlement@0.1.0 typecheck:core\n> tsc -p packages/core/tsconfig.json --noEmit\n\npackages/core/src/ntr/__tests__/npc-ntr-data.test.ts(598,71): error TS2345: Argument of type '(_name: \"missing unidentified text\" | \"empty unidentified text\" | \"missing confrontation text\" | \"empty confrontation text\" | \"confrontation without name\", path: \"text.unidentifiedMan\" | \"text.confrontation\", value: \"\" | ... 1 more ... | null, message: \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\" | ...' is not assignable to parameter of type '(...args: [\"missing unidentified text\", \"text.unidentifiedMan\", null, \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\", true] | [\"empty unidentified text\", \"text.unidentifiedMan\", \"\", \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\", false] | [...] | [...] | [...]) => Awaitable<...>'.\r\n  Types of parameters '_name' and 'args' are incompatible.\r\n    Type '[\"missing unidentified text\", \"text.unidentifiedMan\", null, \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\", true] | [\"empty unidentified text\", \"text.unidentifiedMan\", \"\", \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\", false] | [...] | [...] | [...]' is not assignable to type '[_name: \"missing unidentified text\" | \"empty unidentified text\" | \"missing confrontation text\" | \"empty confrontation text\" | \"confrontation without name\", path: \"text.unidentifiedMan\" | \"text.confrontation\", value: \"\" | ... 1 more ... | null, message: \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\" | ...'.\r\n      Type '[\"empty confrontation text\", \"text.confrontation\", \"\", \"npc-ntr.json#text.confrontation: expected nonempty string\"]' is not assignable to type '[_name: \"missing unidentified text\" | \"empty unidentified text\" | \"missing confrontation text\" | \"empty confrontation text\" | \"confrontation without name\", path: \"text.unidentifiedMan\" | \"text.confrontation\", value: \"\" | ... 1 more ... | null, message: \"npc-ntr.json#text.unidentifiedMan: expected nonempty string\" | ...'.\r\n        Source has 4 element(s) but target requires 5.\r\n\nSTDERR:\n\nExit code: 2\nUTC end: 2026-12-19T05:40:41.145Z\n\nHOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck\n\n2 !== 0\n\n    at run (C:\\Users\\ADMIN\\.t3\\local-drafts\\_shared\\haven-run.cjs:48:10)\n    at Object.<anonymous> (C:\\Users\\ADMIN\\.t3\\local-drafts\\_shared\\haven-run.cjs:76:5)\n    at Module._compile (node:internal/modules/cjs/loader:1929:14)\n    at Object..js (node:internal/modules/cjs/loader:2060:10)\n    at Module.load (node:internal/modules/cjs/loader:1651:32)\n    at Module._load (node:internal/modules/cjs/loader:1443:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47\nUTC: 2026-12-19T05:40:41.146Z\n"
+  },
+  "lint": {
+    "status": "NOT_RUN",
+    "exit": null,
+    "reason": "Mandatory HOLD after nonzero typecheck."
+  },
+  "red": {
+    "status": "NOT_RUN",
+    "exit": null,
+    "testResultComparisons": [],
+    "reason": "Mandatory HOLD at brief gate 6. No focused red: command executed.",
+    "plannedNewCases": 72,
+    "plannedChangedCases": 12,
+    "plannedCases": 84,
+    "templates": 34,
+    "tests": [
+      {
+        "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+        "line": 472,
+        "name": "D001 exports the complete approved catalog including all five Peek views",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 473,
+            "source": "expect(Reflect.get(core, 'NPC_NTR')).toStrictEqual(EXPECTED)"
+          },
+          {
+            "line": 477,
+            "source": "expect(Object.keys(weights)).toStrictEqual(['merchants', 'luminaries', 'free', 'makers', 'bound'])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+        "line": 479,
+        "name": "D002 validates the real JSON data to the complete approved value",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 482,
+            "source": "expect(validate(raw)).toStrictEqual(EXPECTED)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+        "line": 484,
+        "name": "D003 freezes the exported catalog and nested Peek data",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 486,
+            "source": "expect(value).toStrictEqual(EXPECTED)"
+          },
+          {
+            "line": 488,
+            "source": "expect([Object.isFrozen(catalog), Object.isFrozen(catalog.peek), Object.isFrozen(catalog.peek.views),\r\n    Object.isFrozen(catalog.peek.views.both), Object.isFrozen(catalog.body.parts)]).toStrictEqual([true, true, true, true, true])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+        "line": 592,
+        "name": "E2B2_DATA_TEXT rejects %s with its exact path and rule",
+        "caseCount": 5,
+        "parameters": [
+          "['missing unidentified text', 'text.unidentifiedMan', null, 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', true]",
+          "['empty unidentified text', 'text.unidentifiedMan', '', 'npc-ntr.json#text.unidentifiedMan: expected nonempty string', false]",
+          "['missing confrontation text', 'text.confrontation', null, 'npc-ntr.json#text.confrontation: expected nonempty string', true]",
+          "['empty confrontation text', 'text.confrontation', '', 'npc-ntr.json#text.confrontation: expected nonempty string']",
+          "['confrontation without name', 'text.confrontation', 'An unanswered confrontation.', 'npc-ntr.json#text.confrontation: expected {name}', false]"
+        ],
+        "expectedAssertions": [],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 87,
+        "name": "E2B2_LOSS applies each tier and stops at the integer-mean bond gate without affecting closed/Pure/letGo controls",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 102,
+            "source": "expect(actual).toStrictEqual([[80, 60], [79, 60], [79, 60], [78, 59], [40, 0], [41, 59], [0, 59], [39, 60], [80, 60]])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 105,
+        "name": "E2B2_STYLE Mind %i preference %s flaw %s caught %i gives score %i/public %s",
+        "caseCount": 12,
+        "parameters": [
+          "[54, 'privacy', 'impatient', 0, 39, false]",
+          "[55, 'privacy', 'impatient', 0, 40, false]",
+          "[64, 'privacy', 'impatient', 0, 49, false]",
+          "[65, 'privacy', 'impatient', 0, 50, true]",
+          "[39, 'novelty', 'proud', 0, 44, false]",
+          "[45, 'roleplay', 'proud', 0, 45, false]",
+          "[50, 'tenderness', 'greedy', 0, 45, false]",
+          "[50, 'privacy', 'jealous', 0, 30, false]",
+          "[50, 'privacy', 'lazy', 0, 30, false]",
+          "[49, 'privacy', 'impatient', 3, 34, false]",
+          "[50, 'privacy', 'impatient', 3, 65, true]",
+          "[100, 'novelty', 'greedy', 3, 150, true]"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 115,
+            "source": "expect(api<(n: N) => number>('styleScore')(n)).toBe(score)"
+          },
+          {
+            "line": 116,
+            "source": "expect(api<(n: N) => boolean>('isPublic')(n)).toBe(visible)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 119,
+        "name": "E2B2_COVER Light caught %i roll %s covered %s at the exact threshold",
+        "caseCount": 4,
+        "parameters": [
+          "[0, 0.199999, true]",
+          "[0, 0.2, false]",
+          "[3, 0.499999, true]",
+          "[3, 0.5, false]"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 123,
+            "source": "expect({ view: a.ntr.lastView, discovered: a.ntr.discovered, cards: a.ntr.confrontations, arousal: r.next.player.needs.arousal }).toStrictEqual(\r\n      covered ? { view: null, discovered: [], cards: [], arousal: 0 }\r\n        : { view: 'both', discovered: ['strangers'], cards: [card(s)], arousal: 15 })"
+          },
+          {
+            "line": 126,
+            "source": "expect(r.lines).toStrictEqual(covered\r\n      ? [line(n, 'excuse', n.character.name + ' said she was helping at the Slum late.')]\r\n      : [line(n, 'peeked', 'You watched through a boarded window in the alley.'),\r\n        line(n, 'event', 'You saw ' + n.character.name + ' and a stranger clearly.'),\r\n        line(n, 'confrontation', n.character.name + ' has an unanswered confrontation.')])"
+          },
+          {
+            "line": 131,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-cover:'))).toStrictEqual([\r\n      { salt: 'ntr-cover:' + s.city.world.week + ':' + n.character.id, position: 1, value: draw }])"
+          },
+          {
+            "line": 133,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-view:')).map(t => [t.position, t.value])).toStrictEqual(covered ? [] : [[1, 0], [2, 0]])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 136,
+        "name": "E2B2_VIEW %s clear %s part %s yields %s identified %s arousal %i",
+        "caseCount": 7,
+        "parameters": [
+          "['post', 0.499999, 0, 'both', true, 15]",
+          "['post', 0.5, 0, 'shadow', false, 5]",
+          "['tavern', 0.5, 0, 'blur', false, 10]",
+          "['brothel', 0.5, 0, 'blur', false, 10]",
+          "['slum', 0.5, 0, 'shadow', false, 5]",
+          "['slum', 0, 1 / 3, 'him', true, 10]",
+          "['slum', 0, 2 / 3, 'her', false, 15]"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 144,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-view:')).map(t => [t.position, t.value])).toStrictEqual([[1, clear], [2, part]])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 147,
+        "name": "E2B2_CAUGHT old %i draw %s becomes %i and does not change this events cover input",
+        "caseCount": 3,
+        "parameters": [
+          "[0, 0.149999, 1]",
+          "[0, 0.15, 0]",
+          "[3, 0, 3]"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 151,
+            "source": "expect({ caught: n.ntr.caught, view: n.ntr.lastView }).toStrictEqual({ caught: want, view: 'both' })"
+          },
+          {
+            "line": 152,
+            "source": "expect(r.lines.filter(row => row.line === 'caught')).toStrictEqual(draw < 0.15\r\n      ? [line(npc(s), 'caught', npc(s).character.name + ' saw you watching.')] : [])"
+          },
+          {
+            "line": 154,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-caught:'))).toStrictEqual([\r\n      { salt: 'ntr-caught:' + s.city.world.week + ':' + n.character.id, position: 1, value: draw }])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 158,
+        "name": "E2B2_PUBLIC forces a clear Peek, keeps its draw-2 position, shows off and clamps Player arousal",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 161,
+            "source": "expect([npc(r.next).character.emotions.joy, npc(r.next).life.stress, npc(r.next).ntr.caught]).toStrictEqual([100, 0, 0])"
+          },
+          {
+            "line": 162,
+            "source": "expect(trace.filter(t => /ntr-(cover|caught):/.test(t.salt))).toStrictEqual([])"
+          },
+          {
+            "line": 163,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-view:')).map(t => [t.position, t.value])).toStrictEqual([[1, 0.999999], [2, 1 / 3]])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 166,
+        "name": "E2B2_HIDDEN Leave uses excuse %i with no view, identity or card",
+        "caseCount": 3,
+        "parameters": [
+          "0",
+          "1",
+          "2"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 169,
+            "source": "expect(r.lines).toStrictEqual([line(n, 'excuse', [\r\n    n.character.name + ' said she was helping at the Slum late.',\r\n    n.character.name + ' said she lost track of time.', n.character.name + ' said a friend needed her.',\r\n  ][pick])])"
+          },
+          {
+            "line": 173,
+            "source": "expect([copy.ntr.lastView, copy.ntr.discovered, copy.ntr.confrontations]).toStrictEqual([null, [], []])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 176,
+        "name": "E2B2_APPROVED %s is open and never caught or confronted",
+        "caseCount": 2,
+        "parameters": [
+          "'leave'",
+          "'peek'"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 180,
+            "source": "expect(r.lines.filter(row => row.line === 'event')).toStrictEqual([line(n, 'event', choice === 'peek'\r\n    ? 'You saw ' + n.character.name + ' and a stranger clearly.' : n.character.name + ' spent the night with a stranger at the Slum.')])"
+          },
+          {
+            "line": 182,
+            "source": "expect([after.ntr.lanes, after.ntr.sharing, after.ntr.confrontations, after.ntr.caught]).toStrictEqual([\r\n    [{ id: 'strangers', live: 25, core: 25 }], { live: 6, core: 1 }, [], 0])"
+          },
+          {
+            "line": 184,
+            "source": "expect(trace.filter(t => /ntr-(cover|caught|gossip):/.test(t.salt))).toStrictEqual([])"
+          },
+          {
+            "line": 185,
+            "source": "expect(after.body.mouth).toStrictEqual({ acts: { oral: { strangers: 1 } }, how: { together: 0, cheating: 0, shared: 1 } })"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 188,
+        "name": "E2B2_LET_GO is open, keeps lane growth instead of Sharing, and has no relationship loss or card",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 191,
+            "source": "expect(r.lines).toStrictEqual([line(n, 'event', n.character.name + ' spent the night with a stranger at the Slum.')])"
+          },
+          {
+            "line": 192,
+            "source": "expect({ lane: after.ntr.lanes, sharing: after.ntr.sharing, cards: after.ntr.confrontations,\r\n    relationship: [after.character.relationshipToPlayer.affection, after.character.relationshipToPlayer.respect] }).toStrictEqual({\r\n    lane: [{ id: 'strangers', live: 81, core: 76 }], sharing: { live: 0, core: 0 }, cards: [], relationship: [80, 60] })"
+          },
+          {
+            "line": 195,
+            "source": "expect(after.body.mouth).toStrictEqual({ acts: { oral: { strangers: 1 } }, how: { together: 0, cheating: 1, shared: 0 } })"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 198,
+        "name": "E2B2_GOSSIP closeness %i draw %s discovers %s once per event",
+        "caseCount": 3,
+        "parameters": [
+          "[59, 0, false]",
+          "[60, 0.249999, true]",
+          "[60, 0.25, false]"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 203,
+            "source": "expect(r.lines.filter(row => row.npcId === a.character.id)).toStrictEqual(found\r\n      ? [line(a, 'event', a.character.name + ' spent the night with a stranger at the Slum.'),\r\n        line(a, 'confrontation', a.character.name + ' has an unanswered confrontation.')]\r\n      : [line(a, 'excuse', a.character.name + ' said she was helping at the Slum late.')])"
+          },
+          {
+            "line": 207,
+            "source": "expect([n.ntr.discovered, n.ntr.confrontations]).toStrictEqual(found ? [['strangers'], [card(s)]] : [[], []])"
+          },
+          {
+            "line": 208,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-gossip:'))).toStrictEqual(closeness < 60 ? [] : [\r\n      { salt: 'ntr-gossip:' + s.city.world.week + ':' + a.character.id, position: 1, value: draw }])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 212,
+        "name": "E2B2_GOSSIP reads the closing bond threshold after drift, with legacy rivalry and Mind pulls retained",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 216,
+            "source": "expect({ cards: npc(next).ntr.confrontations, discovered: npc(next).ntr.discovered, bonds: next.bonds }).toStrictEqual({\r\n    cards: [card(s)], discovered: ['strangers'], bonds: [{ ...s.bonds[0], closeness: 62 }],\r\n  })"
+          },
+          {
+            "line": 219,
+            "source": "expect(r.report!.ntr!.filter(row => row.npcId === a.character.id)).toStrictEqual([\r\n    line(a, 'event', a.character.name + ' spent the night with a stranger at the Slum.'),\r\n    line(a, 'confrontation', a.character.name + ' has an unanswered confrontation.')])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 224,
+        "name": "E2B2_CARDS caps at five, drops the oldest and deduplicates Peek plus gossip",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 230,
+            "source": "expect(npc(r.next).ntr.confrontations).toStrictEqual([...n.ntr.confrontations.slice(1), card(s)])"
+          },
+          {
+            "line": 231,
+            "source": "expect(r.lines.filter(row => row.line === 'confrontation')).toStrictEqual([\r\n    line(n, 'confrontation', n.character.name + ' has an unanswered confrontation.')])"
+          },
+          {
+            "line": 233,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-gossip:')).map(t => t.position)).toStrictEqual([])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 236,
+        "name": "E2B2_REGULAR discovery uses the new effective lane while retaining face/class/name draw positions",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 244,
+            "source": "expect([npc(r.next).ntr.regulars, npc(r.next).ntr.discovered, npc(r.next).ntr.confrontations]).toStrictEqual([\r\n    [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }], ['r1'], [card(s, 'r1', 'harassment')]])"
+          },
+          {
+            "line": 246,
+            "source": "expect(trace.filter(t => t.salt.startsWith('ntr-regular:')).map(t => [t.position, t.value])).toStrictEqual([[1, 0], [2, 0], [3, 0]])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 249,
+        "name": "E2B2_INTERVENE success suppresses visibility while failure still resolves an unseen event",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 255,
+            "source": "expect(results).toStrictEqual([\r\n    { lines: [], lane: { id: 'strangers', live: 25, core: 25 }, visibility: [] },\r\n    { lines: [line(n, 'excuse', n.character.name + ' said she was helping at the Slum late.')],\r\n      lane: { id: 'strangers', live: 31, core: 26 }, visibility: [] },\r\n  ])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 262,
+        "name": "E2B2_TIER_UP reports only increases, persists the observed tier and preserves closed historical lastTier",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 266,
+            "source": "expect(first.lines).toStrictEqual(s.npcs.slice(0, 2).map(n => line(n, 'tierUp', n.character.name + ': \"I don\\'t need you to wait up for me.\"')))"
+          },
+          {
+            "line": 267,
+            "source": "expect(first.next.npcs.map(n => n.ntr.lastTier)).toStrictEqual(['willing', 'willing', 'pure'])"
+          },
+          {
+            "line": 269,
+            "source": "expect(step(next).lines).toStrictEqual([])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 272,
+        "name": "E2B2_JEALOUSY halves final Willing gains and leaves ordinary decay and bond drift unchanged",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 282,
+            "source": "expect(actual).toStrictEqual([[22, 59], [21, 58], [21, 59], [24, 59], [25, 59], [15, 59]])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 285,
+        "name": "E2B2_POST excludes due/event-free absence and floors equipped skills once, retaining working traits",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 303,
+            "source": "expect(JSON.stringify(s)).toBe(before)"
+          },
+          {
+            "line": 303,
+            "source": "expect(again).toStrictEqual(ctx)"
+          },
+          {
+            "line": 307,
+            "source": "expect(actual).toStrictEqual([\r\n    { skills: {}, traits: {} }, { skills: {}, traits: {} }, { skills: full, traits: { 'field-1': ['ledger'] } },\r\n    { skills: {}, traits: {} }, { skills: { 'field-1': { management: 60, technical: 63, medical: 42, combat: 28, negotiation: 14 } }, traits: { 'field-1': ['ledger'] } },\r\n    { skills: full, traits: { 'field-1': ['ledger'] } }, { skills: {}, traits: {} }, { skills: {}, traits: {} },\r\n    { skills: full, traits: { 'field-1': ['ledger'] } },\r\n  ])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 315,
+        "name": "E2B2_WORKSHOP raw and prepared contexts match the hand-authored absent/distracted outputs without double scaling",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 326,
+            "source": "expect(raw).toStrictEqual(prepared)"
+          },
+          {
+            "line": 326,
+            "source": "expect(resolveWorkshopOperation(s.city, ctx)).toStrictEqual(prepared)"
+          },
+          {
+            "line": 327,
+            "source": "expect(JSON.stringify(s)).toBe(before)"
+          },
+          {
+            "line": 329,
+            "source": "expect(actual).toStrictEqual([2000, 2140])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 332,
+        "name": "E2B2_ROUTE Mansion moves suppress only the moved NPCs new report rows",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 338,
+            "source": "expect(moved.success, 'Existing Mansion command setup').toBe(true)"
+          },
+          {
+            "line": 340,
+            "source": "expect(r.lines.filter(row => row.line === 'confrontation').map(row => row.npcId)).toStrictEqual([npc(s, 1).character.id])"
+          },
+          {
+            "line": 341,
+            "source": "expect([npc(r.next).ntr.planned, npc(r.next).ntr.choice, npc(r.next).ntr.discovered]).toStrictEqual([null, null, []])"
+          },
+          {
+            "line": 342,
+            "source": "expect(JSON.stringify(s)).toBe(before)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 345,
+        "name": "E2B2_OWNERSHIP active discovery and body writes isolate aliased NPC records through the real dispatcher",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 350,
+            "source": "expect(r.success, 'Existing valid aliased-state dispatch setup').toBe(true)"
+          },
+          {
+            "line": 351,
+            "source": "expect(r.next.npcs.map(n => n.ntr.discovered)).toStrictEqual([['strangers'], ['strangers']])"
+          },
+          {
+            "line": 352,
+            "source": "expect([r.next.npcs[0].ntr === r.next.npcs[1].ntr, r.next.npcs[0].body === r.next.npcs[1].body]).toStrictEqual([false, false])"
+          },
+          {
+            "line": 353,
+            "source": "expect(JSON.stringify(s)).toBe(before)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 356,
+        "name": "E2B2_RELOAD persists identified and unidentified cards through both v18 ingress paths and repeats complete results with reversed storage",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 361,
+            "source": "expect(r.next.npcs.map(n => ({ view: n.ntr.lastView, discovered: n.ntr.discovered, cards: n.ntr.confrontations }))).toStrictEqual([\r\n    { view: 'both', discovered: ['strangers'], cards: [card(s)] }, { view: 'her', discovered: [], cards: [card(s)] }])"
+          },
+          {
+            "line": 365,
+            "source": "expect(encoded.success).toBe(true)"
+          },
+          {
+            "line": 366,
+            "source": "expect(decoded).toStrictEqual({ success: true, state: checkpoint })"
+          },
+          {
+            "line": 367,
+            "source": "expect(recordsToSession(stored)).toStrictEqual(checkpoint)"
+          },
+          {
+            "line": 369,
+            "source": "expect(again).toStrictEqual(r)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+        "line": 372,
+        "name": "E2B2_CHECKPOINT exercises 100 eligible NPCs with bounded cards/Peek/letGo and unique valid posts",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 374,
+            "source": "expect({ peeked: r.lines.filter(row => row.line === 'peeked').length,\r\n    cards: r.lines.filter(row => row.line === 'confrontation').length,\r\n    letGoOpen: r.lines.filter(row => row.line === 'event' && npc(s, s.npcs.findIndex(n => n.character.id === row.npcId)).ntr.letGo).length,\r\n  }).toStrictEqual({ peeked: 80, cards: 80, letGoOpen: 20 })"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+        "line": 519,
+        "name": "E2B2_GUARD_INVARIANT independently rejects %s",
+        "caseCount": 14,
+        "parameters": [
+          "['negative Live', (s: S) => { s.npcs[0].ntr.lanes[0].live = -1; }]",
+          "['Live below Core', (s: S) => { s.npcs[0].ntr.lanes[0].core = 1; }]",
+          "['Sharing above range', (s: S) => { s.npcs[0].ntr.sharing.live = 101; }]",
+          "['regular without lane', (s: S) => { s.npcs[0].ntr.regulars.push({ id: 'r1', name: 'Aldric', socialClass: 'makers' }); }]",
+          "['lane without regular', (s: S) => { s.npcs[0].ntr.lanes.push({ id: 'r1', live: 0, core: 0 }); }]",
+          "['duplicate discovery', (s: S) => { s.npcs[0].ntr.discovered = ['strangers', 'strangers']; }]",
+          "['choice without event', (s: S) => { s.npcs[0].ntr.choice = 'peek'; }]",
+          "['caught cap', (s: S) => { s.npcs[0].ntr.caught = 4; }]",
+          "['unknown view', (s: S) => { s.npcs[0].ntr.lastView = 'missing'; }]",
+          "['future event week', (s: S) => { s.npcs[0].ntr.planned = { week: s.city.world.week + 2,\r\n    kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false }; }]",
+          "['six cards', (s: S) => { s.npcs[0].ntr.confrontations = Array.from({ length: 6 }, (_, i) => ({\r\n    id: 'card-' + i, laneId: 'strangers', kind: 'harassment', week: 1 })); }]",
+          "['duplicate card id', (s: S) => { s.npcs[0].ntr.confrontations = [0, 1].map(() => ({\r\n    id: 'same', laneId: 'strangers', kind: 'harassment', week: 1 })); }]",
+          "['unknown card lane', (s: S) => { s.npcs[0].ntr.confrontations = [{ id: 'one', laneId: 'r1', kind: 'harassment', week: 1 }]; }]",
+          "['letGo card', (s: S) => { s.npcs[0].ntr.letGo = true;\r\n    s.npcs[0].ntr.confrontations = [{ id: 'one', laneId: 'strangers', kind: 'harassment', week: 1 }]; }]"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 542,
+            "source": "expect(ntrChecker()(state)).toStrictEqual({ property: 'P1', step: 0, message: 'NTR invariant failed.' })"
+          },
+          {
+            "line": 543,
+            "source": "expect(snapshot(state)).toBe(invalid)"
+          },
+          {
+            "line": 543,
+            "source": "expect(snapshot(mainFixture('hall-39', 1))).toBe(before)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+        "line": 546,
+        "name": "E2B2_GUARD_BODY rejects a broken sum independently and accepts an unidentified historical card",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 553,
+            "source": "expect([check(valid), check(broken)]).toStrictEqual([null, { property: 'P1', step: 0, message: 'NTR body invariant failed.' }])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+        "line": 556,
+        "name": "E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane through checkStep",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 561,
+            "source": "expect(isLiveCharacterLifeSessionState(next), 'Existing validator permits a known partner key without its lane').toBe(true)"
+          },
+          {
+            "line": 563,
+            "source": "expect(properties.checkStep(before, snapshot(before), { success: true, next }, false)).toStrictEqual({\r\n    property: 'P1', step: 0, message: 'NTR body partner has no lane.',\r\n  })"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+        "line": 568,
+        "name": "E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 571,
+            "source": "expect(typeof value, 'E2B2 target: createNtrTierTracker').toBe('function')"
+          },
+          {
+            "line": 576,
+            "source": "expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 1, reached: { curious: 3, willing: 2, corrupted: 1 } })"
+          },
+          {
+            "line": 579,
+            "source": "expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 40, reached: { curious: 4, willing: 3, corrupted: 2 } })"
+          },
+          {
+            "line": 580,
+            "source": "expect(snapshot(s)).toBe(source)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/guard-bot.test.ts",
+        "line": 248,
+        "name": "E2B2_GUARD_REPORT carries partial week-40 tier diagnostics without changing fixed baselines or command selection",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 253,
+            "source": "expect(diagnostic).toStrictEqual({ targetWeek: 40, observedThroughWeek: 0, reached: { curious: 0, willing: 0, corrupted: 0 } })"
+          },
+          {
+            "line": 254,
+            "source": "expect({ weeks: result.weeksPlayed, failure: result.failure, commands: result.commands }).toStrictEqual({\r\n    weeks: 0, failure: null, commands: [{ type: 'SET_LEVY', expectedRevision: 0, percent: 0 }],\r\n  })"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+        "line": 150,
+        "name": "E2A_WARNING uses the actual post name, never a selected regular name",
+        "caseCount": 1,
+        "parameters": null,
+        "expectedAssertions": [
+          {
+            "line": 152,
+            "source": "expect(r.lines).toStrictEqual([\r\n    { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': \"I don\\'t need you to wait up for me.\"' },\r\n    { npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` },\r\n  ])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+        "line": 273,
+        "name": "E2A_VENUE Brothel built %s draw %s selects %s",
+        "caseCount": 6,
+        "parameters": [
+          "[false, 0, 'tavern']",
+          "[false, 0.499999, 'tavern']",
+          "[false, 0.5, 'slum']",
+          "[true, 0, 'tavern']",
+          "[true, 1 / 3, 'brothel']",
+          "[true, 2 / 3, 'slum']"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 279,
+            "source": "expect(npc(r.session).ntr.planned).toStrictEqual({ week: s.city.world.week + 1, kind: 'encounter', laneId: 'strangers', venue, part: 'hand', absent: true })"
+          },
+          {
+            "line": 281,
+            "source": "expect(r.lines).toStrictEqual([\r\n      { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': \"Some of the men here look at me differently now.\"' },\r\n      { npcId: npc(s).character.id, line: 'warning', text: `${npc(s).character.name} seems restless about the ${label}.` },\r\n    ])"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-c14.test.ts",
+        "line": 96,
+        "name": "C14_F2 all outcomes precede planning with reversed storage %s",
+        "caseCount": 2,
+        "parameters": [
+          "false",
+          "true"
+        ],
+        "expectedAssertions": [
+          {
+            "line": 100,
+            "source": "expect(core.isLiveCharacterLifeSessionState(s)).toBe(true)"
+          },
+          {
+            "line": 109,
+            "source": "expect(next.city.society!.corruption).toBe(1)"
+          },
+          {
+            "line": 110,
+            "source": "expect(next.npcs.find(npc => npc.character.id === early.character.id)!.ntr.planned, 'C14_F2 target: final Corruption raises 10 percent to 10.1 percent').toStrictEqual(\r\n    { week: s.city.world.week + 1, kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false })"
+          },
+          {
+            "line": 112,
+            "source": "expect(lines).toStrictEqual([\r\n    { npcId: late.character.id, line: 'event', text: late.character.name + ' spent the night with a stranger at the Slum.' },\r\n    { npcId: late.character.id, line: 'confrontation', text: late.character.name + ' has an unanswered confrontation.' },\r\n    { npcId: early.character.id, line: 'warning', text: `Someone keeps lingering near ${early.character.name} at the Retainers' Hall.` },\r\n  ])"
+          },
+          {
+            "line": 117,
+            "source": "expect(s).toStrictEqual(before)"
+          }
+        ],
+        "status": "NOT_RUN",
+        "actual": null,
+        "failingAssertionLine": null
+      }
+    ]
+  },
+  "protectedControls": {
+    "beforeEdits": "All six baseline files / 268 cases passed, including frozen no-route, E2a/E2b.1 draws, C16_/E2B1_ and extra-act edges.",
+    "afterEdits": "NOT_RUN",
+    "staticRisks": [
+      {
+        "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+        "line": 571,
+        "cases": [
+          1,
+          100
+        ],
+        "test": "C16_DATA_DIVISOR accepts valid boundary",
+        "finding": "Protected positive controls clone EXPECTED. Its approved two-key extension is rejected by the base's closed text schema before a successful return. This interaction was identified statically; it has not been executed. No control assertion or fixture call was changed."
+      }
+    ]
+  },
+  "oracle": {
+    "sha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834",
+    "blob": "ae891b43371614e912e3f4bac7454bff5266feb3",
+    "workingEol": "LF",
+    "recaptured": false
+  },
+  "diff": {
+    "trackedStat": " .../core/src/ntr/__tests__/npc-ntr-data.test.ts    | 13 ++++\n .../src/__tests__/fixtures/p7e-e2-path-diff.ts     | 65 ++++++++++++++++----\n .../src/__tests__/guard-bot-self.test.ts           | 70 ++++++++++++++++++++++\n .../simulation/src/__tests__/guard-bot.test.ts     | 11 ++++\n .../src/__tests__/npc-interaction-simple.test.ts   |  2 +-\n .../simulation/src/__tests__/npc-ntr-c14.test.ts   |  6 +-\n .../simulation/src/__tests__/npc-ntr-week.test.ts  | 10 +++-\n 7 files changed, 162 insertions(+), 15 deletions(-)\n",
+    "trackedNumstat": "13\t0\tpackages/core/src/ntr/__tests__/npc-ntr-data.test.ts\n54\t11\tpackages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts\n70\t0\tpackages/simulation/src/__tests__/guard-bot-self.test.ts\n11\t0\tpackages/simulation/src/__tests__/guard-bot.test.ts\n1\t1\tpackages/simulation/src/__tests__/npc-interaction-simple.test.ts\n5\t1\tpackages/simulation/src/__tests__/npc-ntr-c14.test.ts\n8\t2\tpackages/simulation/src/__tests__/npc-ntr-week.test.ts\n",
+    "newFile": "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+    "newFileLines": 378,
+    "insertionsIncludingNew": 540,
+    "deletions": 15,
+    "changedLines": 555,
+    "testChangedLines": 490,
+    "fixtureSupportChangedLines": 65,
+    "productChangedLines": 0,
+    "productEstimate": 305,
+    "estimatedTotalAfterProduct": 860,
+    "splitSelected": false
+  },
+  "gitStatus": " M packages/core/src/ntr/__tests__/npc-ntr-data.test.ts\n M packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts\n M packages/simulation/src/__tests__/guard-bot-self.test.ts\n M packages/simulation/src/__tests__/guard-bot.test.ts\n M packages/simulation/src/__tests__/npc-interaction-simple.test.ts\n M packages/simulation/src/__tests__/npc-ntr-c14.test.ts\n M packages/simulation/src/__tests__/npc-ntr-week.test.ts\n?? packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts\n",
+  "commitCreated": false,
+  "pushed": false,
+  "pullRequest": null,
+  "timingRun": false,
+  "buildRun": false,
+  "stopRule": "Brief step 6: Either one non-zero is a HOLD, with the output.",
+  "recordedUtc": "2026-12-19T05:41:21.859Z"
+}
