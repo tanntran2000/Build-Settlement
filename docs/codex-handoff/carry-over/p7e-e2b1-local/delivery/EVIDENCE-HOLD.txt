@@ -1,0 +1,34 @@
+Phase: e2b1-evidence-whitespace
+Command: git diff --cached --check
+Working directory: C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1-evidence-bbcdcf3e
+Exit code: 1
+
+Exact initial diagnostics:
+GREEN-REPORT.md:3: trailing whitespace.
++Head: `bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1`  
+GREEN-REPORT.md:4: trailing whitespace.
++Tree: `e1f88dd5cac803419677d8053b2a1fe8b623f72b`  
+README.md:3: trailing whitespace.
++Head: `bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1`  
+measurement/npc-interaction-simple.test.ts.txt:1: trailing whitespace.
++import { measurePinnedMain } from './fixtures/p7e-e2-path-diff.js';\r
+
+The tool output was display-truncated (34,693 original tokens, 2,035 lines).
+Additional diagnostics flag CRLF-preserved measurement/provenance text and raw logs, plus Markdown hard-break spaces.
+This optional archive check was added by the Builder; it was not one of the prescribed code gates.
+No archive edits, second check, evidence commit, or evidence push followed.
+The 66 evidence files remain staged. The 65-entry raw-byte checksum manifest passed before staging.
+
+Code pushed and verified: bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1
+Code tree: e1f88dd5cac803419677d8053b2a1fe8b623f72b
+Code ref: refs/heads/feat/p7e-e2b1-long-contact
+Focused GREEN: 197/197
+Gates: 7/7; unit 4561/4561 in 209 files; architecture 154/154
+Full CI=1 smoke: 554/554, exit 0, 35.2 minutes
+Size: 206873 B gzip < 250000 B; 11/11 checks passed
+Timing: first r5 attempt passed; S1 median 26.12185 ms; S12 median 31.04055 ms
+Quiet: round 1; mean 11%, max 14%; approved limits 30/50
+No PR opened.
+
+HOLD under r5 step 8. No further attempt.
+UTC: 2026-12-19T03:06:07.8251695Z

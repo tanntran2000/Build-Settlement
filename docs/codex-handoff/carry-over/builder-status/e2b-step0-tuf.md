@@ -124,3 +124,21 @@ Builder final message, verbatim:
 4. Diff check and lint passed. No fix, retry, remaining gates, smoke, size check, or push.
 
 Next: review the [exact gate failure log](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/runner/e2b1-gates.txt).
+
+## 2026-12-19T03:06:27Z — Builder HOLD, E2b.1 r5: code pushed, evidence not pushed (relayed by T3 Claude on TUF)
+
+- Same thread, run 7, status completed. Release r5 `e2b1-green-tuf-r5.md` at c089b5cc, sent 2026-12-19T02:21:00Z after Tân approved in T3 Claude's session, verbatim: "Duyệt gửi r5" (quoted to the Builder as owner approval incl. the one-line test edit).
+- T3 Claude checked with `git ls-remote` after the HOLD: `refs/heads/feat/p7e-e2b1-long-contact` = `bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1` (on origin); `refs/heads/evidence/p7e-e2b1-tuf` absent. Worktree clean; `bbcdcf3e` "test(core): read NPC_NTR through unknown in D001 (E2b.1 typecheck)" changes 1 path (+2/−1) on `5024b400`; tree `e1f88dd5cac803419677d8053b2a1fe8b623f72b`. No PR.
+- Whole `<T3>/local-drafts/p7e-e2b1/` (82 files, 3.5 MB, none over 5 MB) re-synced to `carry-over/p7e-e2b1-local/`, including `delivery/GREEN-REPORT.md` and `delivery/EVIDENCE-HOLD.txt`.
+
+Builder final message, verbatim:
+
+**HOLD — code pushed; evidence remains staged. Step 4 of 5 blocked.**
+
+1. Commit: `bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1`  
+   Tree: `e1f88dd5cac803419677d8053b2a1fe8b623f72b`
+2. Passed: GREEN **197**, gates **7/7**, units **4,561**, architecture **154**, smoke **554**, size checks **11**. First download: **206,873 B gzip**.
+3. Quiet passed round 1: **11% mean / 14% peak**. Timing medians: S1 **26.122 ms**, S12 **31.041 ms**. [Full results and hashes](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/GREEN-REPORT.md).
+4. I added an unnecessary archive whitespace check. It exited **1** on preserved CRLF text and Markdown spaces, triggering r5’s mandatory HOLD. **66 evidence files are staged; no evidence commit, evidence push, or PR.**
+
+Next: review the [HOLD details](C:/Users/ADMIN/.t3/local-drafts/p7e-e2b1/delivery/EVIDENCE-HOLD.txt).

@@ -1,0 +1,42 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const worktree = 'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1';
+const local = __dirname;
+const shared = path.join(local, '../_shared');
+const git = (...args) => cp.execFileSync('git', args, { cwd: worktree });
+const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+assert.equal(git('rev-parse', 'HEAD').toString('utf8').trim(), '5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa');
+assert.equal(git('status', '--porcelain').toString('utf8'), '');
+const runner = path.join(shared, 'haven-run.cjs');
+const backup = path.join(shared, 'haven-run-before-c48da6f.cjs');
+const runnerBytes = git('show', 'c48da6f3:docs/codex-handoff/carry-over/shared-runner/haven-run.cjs');
+const typefixBytes = git('show', 'c089b5cc:docs/codex-handoff/carry-over/p7e-e2b1-local/typefix-r5.cjs');
+const messageBytes = git('show', 'c089b5cc:docs/codex-handoff/carry-over/p7e-e2b1-local/commit-message-r5.txt');
+const configPath = path.join(local, 'p7e-e2b1-run.json');
+const configBytes = fs.readFileSync(configPath);
+const config = JSON.parse(configBytes);
+assert(!Object.hasOwn(config, 'quietMeanMax') && !Object.hasOwn(config, 'quietPeakMax'));
+const configText = configBytes.toString('utf8');
+const anchor = '  "quietRounds": 12,';
+assert.equal(configText.split(anchor).length, 2);
+const configAfter = configText.replace(anchor, '  "quietMeanMax": 30,\n  "quietPeakMax": 50,\n' + anchor);
+const parsedAfter = JSON.parse(configAfter);
+delete parsedAfter.quietMeanMax; delete parsedAfter.quietPeakMax;
+assert.deepEqual(parsedAfter, config);
+fs.copyFileSync(runner, backup, fs.constants.COPYFILE_EXCL);
+const oldRunnerSha256 = sha(fs.readFileSync(backup));
+fs.writeFileSync(runner, runnerBytes);
+assert.equal(sha(fs.readFileSync(runner)), sha(git('show', 'c48da6f3:docs/codex-handoff/carry-over/shared-runner/haven-run.cjs')));
+fs.writeFileSync(configPath, configAfter);
+fs.writeFileSync(path.join(local, 'typefix-r5.cjs'), typefixBytes);
+fs.writeFileSync(path.join(local, 'commit-message-r5.txt'), messageBytes);
+const proof = { utc: new Date().toISOString(), release: 'c089b5cc', runnerSource: 'c48da6f3', oldRunnerSha256,
+  runnerSha256: sha(runnerBytes), typefixSha256: sha(typefixBytes), commitMessageSha256: sha(messageBytes),
+  configBeforeSha256: sha(configBytes), configAfterSha256: sha(Buffer.from(configAfter)), quietMeanMax: 30, quietPeakMax: 50,
+  configOtherFieldsUnchanged: true, ownerRelease: 'Duyệt gửi r5', ownerQuiet: 'Duyệt ngưỡng 30/50' };
+fs.writeFileSync(path.join(local, 'delivery/r5-install.json'), JSON.stringify(proof, null, 2) + '\n');
+process.stdout.write(JSON.stringify(proof, null, 2) + '\n');

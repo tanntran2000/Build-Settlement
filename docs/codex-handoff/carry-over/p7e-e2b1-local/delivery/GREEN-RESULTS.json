@@ -1,0 +1,234 @@
+{
+  "utc": "2026-12-19T03:04:04.207Z",
+  "builder": "gpt-6.1-sol / xhigh",
+  "head": "bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1",
+  "tree": "e1f88dd5cac803419677d8053b2a1fe8b623f72b",
+  "base": "d1265edd102df4185ddf4a36d9517952ca05f367",
+  "branch": "feat/p7e-e2b1-long-contact",
+  "commits": [
+    "5024b400a8e6fb78c8a6cb5de24595f23ef7c5fa",
+    "bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1"
+  ],
+  "focused": {
+    "passed": 197,
+    "total": 197
+  },
+  "gates": {
+    "passed": 7,
+    "total": 7,
+    "unitTests": 4561,
+    "unitFiles": 209,
+    "architectureTests": 154
+  },
+  "quiet": {
+    "label": "e2b1-quiet-r3",
+    "round": 1,
+    "samples": [
+      11,
+      7,
+      13,
+      14,
+      10
+    ],
+    "mean": 11,
+    "peak": 14,
+    "meanLimit": 30,
+    "peakLimit": 50,
+    "portsFree": true
+  },
+  "timing": {
+    "label": "e2b1-timing-r5",
+    "attempts": 1,
+    "capMedianMs": 50,
+    "rows": [
+      {
+        "label": "S1",
+        "cold": 54.215799999999945,
+        "median": 26.12184999999954,
+        "p95": 29.232299999999668,
+        "max": 32.59199999999964,
+        "resultSha256": "3796bd2c318ad1361bf9ff8b65dc2a2b8b1e1d3fd30f07f022b01470731a567e",
+        "week": 101,
+        "onRoute": 100,
+        "bonds": 0
+      },
+      {
+        "label": "S12",
+        "cold": 30.355900000000474,
+        "median": 31.040549999999712,
+        "p95": 34.73040000000037,
+        "max": 38.80359999999928,
+        "resultSha256": "09f12c50ba7c041cf077e4247b0b0b9f2c728e92be70662acaf688c0d1209c95",
+        "week": 113,
+        "onRoute": 100,
+        "bonds": 249
+      }
+    ]
+  },
+  "smoke": {
+    "passed": 554,
+    "ci": "1",
+    "label": "e2b1-smoke-r5"
+  },
+  "size": {
+    "testsPassed": 11,
+    "firstDownloadBytes": 206873,
+    "capBytes": 250000
+  },
+  "sourcePins": [
+    {
+      "file": "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+      "sha256": "378467736f9389e811725508cf28586426c037411da2786b301f29a84ae246d5"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+      "sha256": "7828d5c9a4ee1bc0b15ff41468560de83468c880e8c61922a064a07b5c9acf35"
+    }
+  ],
+  "productUnchangedSince5024b400": [
+    {
+      "file": "packages/core/src/ntr/catalog.ts",
+      "before": "94d53296e31a78551427cab5e02b3798214a7202271e3f5bed349ea17a5ca8ca",
+      "after": "de12480c5c65176ebcd0559e4bbb75181f76af77697b00dc40a34cf3dc6dd8e4",
+      "bytes": 3250,
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "file": "packages/core/src/data/npc-ntr.json",
+      "before": "cf9a43ba7cb33a6e2c27d0208dfc7ed67e6489205355f45f55f62db2ed226a2f",
+      "after": "3e584b802d8ed9d7ac72ad63971117404198acd441b39d7f8cf17b575ee57d65",
+      "bytes": 9171,
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "before": "f92bfaca298a690111dd40c1901b7f030081f830becbc00f1342aebd6bd4011b",
+      "after": "0bf8a8f91bf09ed2b7b2ff665c796129760635a1c0804e9b77fd1f907e58ac4f",
+      "bytes": 89897,
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "file": "packages/core/src/ntr/rules.ts",
+      "before": "34b35a09b3b2dd361943bbec0a20bb6f6d92722f13f3863ec9ad0538ca5ff8f7",
+      "after": "44d47d9a4529c762eca4c4d889dcff94a6aabe75b7d32a1333a81e49c73d17bd",
+      "bytes": 5175,
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "file": "packages/simulation/src/npc-ntr-week.ts",
+      "before": "d24d23b3cc6bc88efde7a13e38cc74bbf917554b3c9c75f8e3fdc79c20f565b5",
+      "after": "c10c41abea7a120369e47d7bde0ba99bbfd293eca274e1eb53503788fe284098",
+      "bytes": 8424,
+      "bom": false,
+      "eol": "CRLF"
+    }
+  ],
+  "oracleSha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834",
+  "phases": {
+    "e2b1-green-r5": {
+      "commands": [
+        "npx vitest run packages/core/src/ntr/__tests__/npc-ntr-data.test.ts packages/simulation/src/__tests__/npc-ntr-week.test.ts"
+      ],
+      "exits": [
+        0
+      ],
+      "utcStart": "2026-12-19T02:22:40.347Z",
+      "utcEnd": "2026-12-19T02:22:44.448Z",
+      "sha256": "88a6845356643ff92154a409b20ab6032495b552f0b9d4b439a1d6f401da51b4"
+    },
+    "e2b1-timing-r5": {
+      "commands": [
+        "npm test -- packages/simulation/src/__tests__/npc-interaction-simple.test.ts --testNamePattern=across60"
+      ],
+      "exits": [
+        0
+      ],
+      "utcStart": "2026-12-19T02:23:22.491Z",
+      "utcEnd": "2026-12-19T02:23:43.759Z",
+      "sha256": "74d2d83e3fcba1fd9e846b269daf5acca4c8ea29a2951788612dd41415bd1987"
+    },
+    "e2b1-gates-r5": {
+      "commands": [
+        "git diff --check origin/main...HEAD",
+        "npm run lint",
+        "npm run typecheck",
+        "npm run check:architecture",
+        "npm run test:architecture",
+        "npm test",
+        "npm run build"
+      ],
+      "exits": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "utcStart": "2026-12-19T02:23:54.955Z",
+      "utcEnd": "2026-12-19T02:27:23.660Z",
+      "sha256": "677344baf69734495e5f2b42832b8ca287fd62208865176a383b88420574e687"
+    },
+    "e2b1-smoke-r5": {
+      "commands": [
+        "npm run test:smoke"
+      ],
+      "exits": [
+        0
+      ],
+      "utcStart": "2026-12-19T02:27:30.761Z",
+      "utcEnd": "2026-12-19T03:02:47.971Z",
+      "sha256": "87af526a8a921d298f9dab6575907ac344460dcdead829ca151eb49583b00069"
+    },
+    "e2b1-size-r5": {
+      "commands": [
+        "npx playwright test tests/e2e/first-download.spec.ts --reporter=json"
+      ],
+      "exits": [
+        0
+      ],
+      "utcStart": "2026-12-19T03:02:59.120Z",
+      "utcEnd": "2026-12-19T03:03:23.083Z",
+      "sha256": "3017a66693a6a32fefab5279f39e53c644f8139940375132d5025602febd13e9"
+    },
+    "e2b1-push": {
+      "commands": [
+        "git push -u origin feat/p7e-e2b1-long-contact",
+        "git ls-remote --heads origin feat/p7e-e2b1-long-contact"
+      ],
+      "exits": [
+        0,
+        0
+      ],
+      "utcStart": "2026-12-19T03:03:46.443Z",
+      "utcEnd": "2026-12-19T03:03:51.471Z",
+      "sha256": "c7b57527b79eda03522f46ea1907bc7029d8d78ff52e4aab5dedea9c65d76548"
+    }
+  },
+  "codeRemoteRef": "refs/heads/feat/p7e-e2b1-long-contact",
+  "evidenceRemoteRef": "refs/heads/evidence/p7e-e2b1-tuf",
+  "owner": [
+    "Duyệt cả 5 theo A",
+    "Duyệt gửi r5",
+    "Duyệt ngưỡng 30/50"
+  ],
+  "scope": [
+    "packages/core/src/data/npc-ntr.json",
+    "packages/core/src/data/validate.ts",
+    "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+    "packages/core/src/ntr/catalog.ts",
+    "packages/core/src/ntr/rules.ts",
+    "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+    "packages/simulation/src/npc-ntr-week.ts"
+  ],
+  "diffStat": "packages/core/src/data/npc-ntr.json                | 121 +++++++++++++-\n packages/core/src/data/validate.ts                 |  13 +-\n .../core/src/ntr/__tests__/npc-ntr-data.test.ts    | 178 +++++++++++++++++++--\n packages/core/src/ntr/catalog.ts                   |   3 +-\n packages/core/src/ntr/rules.ts                     |   4 +-\n .../simulation/src/__tests__/npc-ntr-week.test.ts  | 108 +++++++++++--\n packages/simulation/src/npc-ntr-week.ts            |   8 +-\n 7 files changed, 405 insertions(+), 30 deletions(-)",
+  "worktrees": "worktree D:/Thong_Tin/Build-Settlement\nHEAD 663446807cbae2acd9fcf41391b8e694f3754beb\nbranch refs/heads/docs/worktree-storage-rules\n\nworktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows\nHEAD 0558a3b17d0e356990093b3d279aa795656b9804\nbranch refs/heads/feat/goods-stock-buffer\n\nworktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b1\nHEAD bbcdcf3e203af1c5c77bb33fd4280da0b1bc7bb1\nbranch refs/heads/feat/p7e-e2b1-long-contact",
+  "reclaimedBytesThisRelease": 0,
+  "prCreated": false,
+  "testerReview": "pending Orchestrator handoff"
+}
