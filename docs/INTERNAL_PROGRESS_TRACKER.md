@@ -1789,3 +1789,44 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/agents-g5-cloud-merge-pr143/`](https://github.com/tanntran2000/Build-Settlement/tree/85209c8cef1609f9fb1b8c45ee390908947ef715/docs/verification/agents-g5-cloud-merge-pr143) on `docs/agents-g5-cloud-merge-evidence` (`85209c8`).
 - **Owner instructions** (verbatim): "Sau đó khi đã đạt thì kêu Codex clound merg và theo dõi CI và báo với bạn khi hoàn thành bằng việc bàn giao"; "Sửa AGENTS cho Cloud"; "bỏ astra ở T3 đi cho thay vào đó giao trực tiếp trên cloud"; "Ok chọn phương án 2 nhé, bạn báo lại cho Claude qua file bàn giao rồi tiếp tục theo dõi và đánh giá sau 3 PR như đã thống nhất."; "Cập nhật rồi kiểm lại"; "Cho ghi G6 lên docs/codex-orchestrator-handoff".
 - **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand (PR head was 0 behind `main` before the merge).
+
+## P7-E E2b.1 (NTR long contact for regulars) — PR #144 G6 (2026-12-19 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `000cf97`.
+
+- **What changed.** Correction 16 item 2 (spec v0.10 §5.1.1):
+  - The familiar-face chance for named regulars is `min(60, 10 + Strangers Live / 4 + 15 at her own manager-building post) %`, read before this event's gain.
+  - A new `postClassWeights` map covers the 16 manager buildings; Drug Store uses the Slum weights. These weights are multiplied by the class populations.
+  - Validator rules for the new fields.
+  - Venue weights, the unposted Slum fallback and draws 1–3 of `ntr-regular` are unchanged.
+  - 7 paths.
+- **Merge.** PR #144 (`feat/p7e-e2b1-long-contact`) was merged under G5 at 2026-12-19T04:42:13Z (GitHub account `tanntran2000`).
+  - Merge commit: `000cf9744f44da28df01acddae0e29151889d37e`, with parents `76c5435` and `055042c`.
+  - Accepted head: `055042c113aaed3fa5ed33a409dda91c1851e0d3`, the GitHub "update branch" merge of `main` `76c5435` into `bbcdcf3e` (owner "Cập nhật từ main").
+  - Commits: `5024b40` (GREEN), `bbcdcf3` (D001 typecheck line), `055042c` (update from main).
+- **Trees.** The merge tree `3874891e8cffe9586fbbb1c42a69490280edc64f` is identical to the accepted head tree `3874891e8cffe9586fbbb1c42a69490280edc64f`. Claude checked this locally.
+- **Main CI.** Quality Gate run [50444721346](https://github.com/tanntran2000/Build-Settlement/actions/runs/50444721346) (push, at the merge SHA). SUCCESS:
+  - unit: 209/209 files, 4,561/4,561 tests;
+  - smoke: 554/554 (24.9 min).
+- **Pre-merge.**
+  - **Builder** gpt-6.1-sol xhigh on TUF:
+    - Step 0 HOLD (`8c25605`) → Correction 16 (split into E2b.1 and E2b.2).
+    - RED: 37 intended failures and 160 controls.
+    - GREEN releases:
+      - r1: editor anchor;
+      - r2: CRLF oracle;
+      - r3: blocked `.ps1`;
+      - r4: TS2352 typecheck on an accepted RED line;
+      - r5: one-line test fix, which passed.
+    - The quiet thresholds were relaxed to 30/50 (owner).
+  - **Timing on TUF (cap 50 ms, warmed median, 100 NPCs):** S1 26.122 ms (p95 29.232), S12 31.041 ms (p95 34.730); result hashes equal to E2a.
+  - **Review (Codex Cloud, PR #144 thread `6b25ff51-b1d0-83ec-9e66-0bd3b409f133`):**
+    - TASK-08 at `bbcdcf3` PASS, 0 findings (report `30413a97`, Claude review `aed99113`).
+    - TASK-09 at `055042c` PASS, 0 findings (report `77056601`, Claude review `76bc49f1`).
+  - **Claude Tester at `055042c`:** gates 1–7 exit 0 (154 architecture, 4,561 unit, 209 files); local full smoke 554/554 (cloud, Chromium override). PR CI run 50440942173 succeeded (smoke 554/554). First download 206,873 B gzip (cap 250,000 B), measured by the Builder at `bbcdcf3`.
+- **Evidence.** [`docs/verification/p7e-e2b1-pr144/`](https://github.com/tanntran2000/Build-Settlement/tree/bdb2668bbf6f720ebfce0ef7bdd39ebc26176a47/docs/verification/p7e-e2b1-pr144) on `docs/p7-npc-design` (`bdb2668`). Builder raw logs: `docs/codex-handoff` `9fa8e026`, `carry-over/p7e-e2b1-local/`.
+- **Owner instructions** (verbatim): "Duyệt cả 5 theo A"; "Duyệt gửi E2b Step 0"; "Duyệt gửi E2b.1"; "Duyệt gửi GREEN"; "Duyệt gửi r2"; "Duyệt gửi r4"; "Duyệt gửi r5"; "Duyệt ngưỡng 30/50"; "Duyệt gửi TASK-08"; "Duyệt gửi TASK-09"; "Cập nhật từ main"; "Cho ghi G6 lên docs/codex-orchestrator-handoff".
+- **Disclosed.**
+  - This entry lives on this branch until the next roadmap PR brings it to `main`.
+  - Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand (PR head was 0 behind `main` before the merge).
+  - Pre-existing issue seen by the Tester: some e2e specs hard-code a Windows evidence path, so a Linux smoke run writes an untracked `C:/` folder.
