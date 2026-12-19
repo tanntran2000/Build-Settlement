@@ -1830,3 +1830,24 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - This entry lives on this branch until the next roadmap PR brings it to `main`.
   - Repo is private on the free plan, so branch protection is not enforced; CI and up-to-date status were checked by hand (PR head was 0 behind `main` before the merge).
   - Pre-existing issue seen by the Tester: some e2e specs hard-code a Windows evidence path, so a Linux smoke run writes an untracked `C:/` folder.
+
+## Test hygiene: e2e evidence paths — PR #145 G6 (2026-12-19 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `6183641`.
+
+- **What changed.** `tests/e2e/crafting.spec.ts:139` and `tests/e2e/items.spec.ts:45` now write the P6 accessibility JSON and screenshots under `test-results/evidence/` (git-ignored), not `C:/Users/Admin/.t3/local-drafts/...`. On Linux the old paths were relative, so every smoke run left an untracked `C:/` folder of 43 files. Two lines, test-only; no assertion change.
+- **Merge.** PR #145 (`claude/admiring-maxwell-3xkr2h`) was merged under G5 at 2026-12-19T06:48:56Z (GitHub account `tanntran2000`).
+  - Merge commit: `6183641ebbb7b2d5ee1e166b462cf6eda01eba44`, with parents `000cf97` and `bb99d39`.
+  - Accepted head: `bb99d39295b22c4b4567b782bb62c4eec229dffa` (one commit, 0 behind `main`).
+- **Trees.** The merge tree `53697555a71fbee63e81f5f9d6998ab7069f8235` is identical to the accepted head tree `53697555a71fbee63e81f5f9d6998ab7069f8235`. Claude checked this locally.
+- **Main CI.** Quality Gate run [50456371918](https://github.com/tanntran2000/Build-Settlement/actions/runs/50456371918) (push, at the merge SHA). SUCCESS:
+  - unit: 209/209 files, 4,561/4,561 tests;
+  - smoke: 554/554 (22.5 min).
+- **Pre-merge.**
+  - Tester (cloud) at `bb99d39`: gates 1–7 exit 0; full `CI=1` smoke 554/554 with an empty `git status --porcelain` afterwards.
+  - PR CI: Quality Gate run 50452810225 success (unit 4,561/4,561, smoke 554/554); claude-review success.
+  - Review: Codex Cloud TASK-10, new PR #145 thread `6b262295-2d98-83ec-bca5-c3d9c8f8113e`, **VERDICT: PASS**, 0 findings (report `6d40332`, Claude review `97e7b7b`).
+- **Evidence.** [`docs/verification/e2e-winpath-pr145/`](https://github.com/tanntran2000/Build-Settlement/tree/50fa6c1f38ab2459545a168c2146cc6d05058585/docs/verification/e2e-winpath-pr145) on `docs/codex-orchestrator-handoff` (`50fa6c1`).
+- **Owner instructions** (verbatim): "Thực hiện tác vụ này tại đây: “Remove hard-coded Windows evidence paths in e2e”"; "Mở PR cho bản sửa đường dẫn Windows"; "Duyệt gửi TASK-10"; "Duyệt gửi r2 và TASK-10".
+- **Out of scope, unchanged.** `packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt` (historical text) and `fixtures/p7c-path-diff.ts:106` (manual script) still mention `C:/` paths; the smoke never runs them.
+- **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Branch protection is not enforced on this private free-plan repo; CI and up-to-date status were checked by hand.
