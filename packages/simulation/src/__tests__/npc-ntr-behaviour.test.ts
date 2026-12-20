@@ -376,3 +376,15 @@ it('E2B2_CHECKPOINT exercises 100 eligible NPCs with bounded cards/Peek/letGo an
     letGoOpen: r.lines.filter(row => row.line === 'event' && npc(s, s.npcs.findIndex(n => n.character.id === row.npcId)).ntr.letGo).length,
   }).toStrictEqual({ peeked: 80, cards: 80, letGoOpen: 20 });
 });
+it.each(['collide', 'other'] as const)('E2B2_CARD_ID an older card id (%s) never suppresses the new confrontation after save/reload', mode => {
+  const s = situation(), week = s.city.world.week;
+  const old = { id: mode === 'collide' ? 'ntr-' + week : 'old', laneId: 'strangers' as const, kind: 'harassment' as const, week: week - 1 };
+  npc(s).ntr.confrontations = [old];
+  const encoded = serializeCharacterLifeSave(s); expect(encoded.success).toBe(true); if (!encoded.success) throw Error(encoded.error.message);
+  const decoded = deserializeCharacterLifeSave(encoded.text); expect(decoded).toStrictEqual({ success: true, state: s });
+  if (!decoded.success) throw Error('E2B2_CARD_ID decode');
+  rolls({ cover: [0.999999], view: [0, 0] });
+  const { next, lines } = step(decoded.state), n = npc(next);
+  expect(n.ntr.confrontations).toStrictEqual([old, { ...card(s), id: mode === 'collide' ? 'ntr-' + week + '-2' : 'ntr-' + week }]);
+  expect(lines.filter(l => l.npcId === n.character.id && l.line === 'confrontation')).toHaveLength(1);
+});

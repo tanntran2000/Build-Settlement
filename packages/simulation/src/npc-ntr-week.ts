@@ -140,8 +140,10 @@ function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId:
   if (caught) row('caught', fill(NPC_NTR.text.caught, identified));
   if (!discovered || approved || ntr.letGo) return;
   if (identified && !ntr.discovered.includes(laneId)) ntr.discovered = [...ntr.discovered, laneId];
-  const id = 'ntr-' + event.week;
-  if (ntr.confrontations.some(card => card.id === id)) return;
+  if (ntr.confrontations.some(card => card.week === event.week)) return;
+  const used = new Set(ntr.confrontations.map(card => card.id));
+  let id = 'ntr-' + event.week;
+  for (let n = 2; used.has(id); n++) id = 'ntr-' + event.week + '-' + n;
   const cards = [...ntr.confrontations, { id, laneId, kind: event.kind, week: event.week }];
   if (cards.length > NPC_NTR.confrontationsMax) {
     const oldest = cards.reduce((index, card, i) => card.week < cards[index].week ? i : index, 0);
