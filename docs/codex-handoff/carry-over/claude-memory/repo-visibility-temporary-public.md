@@ -17,3 +17,14 @@ Tân, 2026-11-19, verbatim: "Repo của tôi sẽ là để Private nhưng vì h
 - 2026-12-08 Tân verbatim: "giữ gói miễn phí, kiểm tra tay khi G5" — no GitHub Pro; every G5 message to dot must ask for a manual check that required CI is green at the exact head and the branch is up to date with main.
 
 - 2026-12-16: Tân asked whether CI minutes ran out (A1 audit fail). Estimate from run wall times since 12-08: Quality Gate 35 runs ~1,018 min + review ~36 min of 2,000/month; ~33 min per quality-gate run. gh token lacks `user` scope, so billing API is unreadable. Tân kept private ("Merge main vào nhánh A1, chạy lại kiểm tra").
+
+**2026-12-21: PUBLIC again.** The main CI push run was blocked with "recent account payments have failed or your spending limit needs to be increased".
+- Claude scanned all 1,321 commits for secrets and found none; the matches were scanner regexes.
+- Claude warned that the owner's two emails are in 1,229 commits.
+- Tân, verbatim: "Chuyển Public ngay". The cloud proxy refuses settings writes, so he switched the repository himself.
+- He then created the ruleset "Protect Main" on `main` (id 30081109):
+  - deletion and force-push are blocked;
+  - a PR is required, with 0 approvals and the merge method only;
+  - the `quality-gate` check is required, strict (up to date);
+  - Repository admin bypasses for PRs only.
+- Branch cleanup the same day (Tân: "tiến hành xóa các branches ko xài tới đi ưu tiên xóa tối đã chỉ đề các branches quan trọng thôi"): 81 → 6 branches. The 31 unmerged branches are kept as `archive/<branch>` tags. Script: `carry-over/branch-cleanup/`.
