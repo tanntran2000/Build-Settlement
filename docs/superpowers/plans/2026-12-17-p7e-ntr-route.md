@@ -382,3 +382,56 @@ E2b.2 Step 0 HOLD (Builder on TUF, T3 thread `mcp:launch:f90f1ff65c0f3fda2e0d270
 2. **Scope.** The 19-path union of Correction 16 item 1. E2b.1 already changed 7 of these paths; E2b.2 may change any of the 19, each with the reason given in Step 0 `BEFORE-AFTER.md`. No extra path.
 3. **Size.** Step 0 estimate: 1,375 changed lines (305 product, 970 tests, 100 fixtures; range 1,200–1,500). No split. If the RED or GREEN range goes above about 1,500 lines, the Builder collects one HOLD for the owner.
 4. **RED must compile.** Lesson from E2b.1 r4: the RED run includes `npm run typecheck`, which must exit 0. New exports are read through `unknown`, as in D003.
+
+### Correction 18 (2026-12-21): E3 Step 0 release, split into E3a and E3b
+
+E3 Step 0 HOLD:
+- Builder on TUF, T3 thread "P7-E E3 Step 0".
+- Brief `47bb3b20`.
+- Output: `docs/codex-handoff:docs/codex-handoff/carry-over/p7e-e3-local/` at `ef814393`.
+- Base: `main` `618a0e9372e9496bcb6b5d7858adf40031d12794` (E2b.2 #146 merged).
+
+Five owner decisions. Owner (Tân), 2026-12-21, verbatim: "Duyệt theo A".
+
+1. **Scope and save/log contract.** The E3 allowlist is the 24-path union of the Step 0 `allowlist.json`. It adds twelve paths beyond the PR E3 row; their reasons are in Step 0 `BEFORE-AFTER.md` §1.
+   - `LogAction` gains `ntrChoose`. It is an action-log entry that charges the one action point of `NTR_CHOOSE`. It is omitted from the report's `actions` and is not refunded on sale or release.
+   - `PlayerActionLog.pending` gains an optional date-only `venue` (`'tavern' | 'brothel'`). An old four-key pending record loads as Tavern.
+   - `NPC_INTERACTION.history.date` gains a venue template.
+   - The ruleset stays `tile-society-18`.
+   - No new salt, numeric tuning value, body shape or dependency.
+2. **Routes R01–R08 and draws** (Step 0 `BEFORE-AFTER.md` §4, `DETERMINISM.md`), as proposed. In short:
+   - **Pending refusal.** `NTR_CHOOSE` returns `REFUSAL_OPEN` while a P7-C refusal is open. `NTR_LET_GO` returns `PENDING` while that NPC has a pending refusal. Confrontation Allow shares the grid's `PENDING` guard.
+   - **Let go.**
+     - Force and imported request acceptance return `LET_GO` for a let-go target.
+     - Let go clears an existing request without its expiry penalty.
+     - Imported residual let-go requests cannot be accepted or penalised.
+     - A let-go NPC is excluded from attention in both directions, her neglect is frozen, and she is excluded from Player-jealousy rivalry.
+   - **Body record.** One shared body append for every completed Player intimacy.
+   - **Extras.** Player extras reserve `ntr-extra` draw 1 and use draw 2. Repeated same-week completions reuse that result.
+   - **Sale or release.** After a paid choice, the entry is kept, no report row is written, and nothing of hers resolves later.
+3. **Timing base.** The measurement helper's comparison base moves from `000cf974` / `3874891e` to the E2b.2 merge `618a0e9372e9496bcb6b5d7858adf40031d12794` / `a1132ace5cf36de7ed63fcad214ec5ec3c6b8628`. The rest of Correction 16 item 4 is unchanged:
+   - the same `across60` case and 600,000 ms timeout;
+   - identical S1/S12/B input bytes;
+   - cold, 32 warm-ups, 200 samples;
+   - warmed full-dispatch median strictly under 50 ms;
+   - no oracle change.
+4. **Split.** E3 becomes two PRs, each based on the latest `main` with its own RED, gates, smoke, evidence, review and G5. The Step 0 estimate is 1,820 lines (range 1,550–2,150).
+   - **E3a: commands and let go** (about 1,265 lines). Contents:
+     - the four Decision 8 commands (with Correction 1 names);
+     - the action-log entry, its schema and label;
+     - the complete let-go behaviour (weekly attention, request, neglect, jealousy and arc filters; imported Force and request guards);
+     - guard-bot command generation and list pins;
+     - sale, reload and Review Focus 2, 4 and 5 tests;
+     - the timing metadata (item 3).
+
+     Base: `main` `618a0e93`. Paths: the subset of the 24 that this content needs, fixed in the E3a RED report, with no path outside the 24.
+   - **E3b: consent, refusal, body and Brothel date** (about 555 lines). Contents:
+     - the tier consent terms;
+     - the Corrupted 25 % refusal on the P7-C path;
+     - the Player body record and extras;
+     - the Brothel date with the pending venue and history template;
+     - the exact old-test body and catalog pins.
+
+     It is based on `main` after E3a merges, with a short Step 0 check that re-pins its base and timing metadata.
+5. **Housekeeping.** The TUF worktree `p7e-e2b2` was removed (118,105,540 bytes reclaimed). `git branch -d` refused, because it compares with the docs checkout's HEAD. Since `cba2b674` is in `main`, the Builder may delete the local branch `feat/p7e-e2b2-ntr-behaviour` with `-D`, after checking `git merge-base --is-ancestor cba2b674 origin/main` exits 0. The five dangling workspace junctions stay; removing them is a separate owner decision.
+- Any pin or route the Step 0 did not list is a collected HOLD, not an automatic edit.
