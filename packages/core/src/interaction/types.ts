@@ -8,7 +8,7 @@ export type ActionOutcome = 'done' | 'refused' | 'refusalAccepted' | 'forced' | 
 export interface PlayerActionEntry { seq: number; action: LogAction; npcId: string | null; outcome: ActionOutcome }
 export interface PlayerActionLog {
   week: number; entries: PlayerActionEntry[];
-  pending: { seq: number; npcId: string; action: 'date' | 'intimacy'; part: SexPart | null } | null;
+  pending: { seq: number; npcId: string; action: 'date' | 'intimacy'; part: SexPart | null; venue?: 'tavern' | 'brothel' } | null;
 }
 export interface NpcInteraction {
   weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean;

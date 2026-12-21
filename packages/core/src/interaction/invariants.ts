@@ -33,9 +33,11 @@ export function isPlayerActionLog(raw: unknown): raw is PlayerActionLog {
     }
     const pending = raw.pending;
     if (pending === null) return true;
-    if (!hasWeeklyKeys(pending, ['seq', 'npcId', 'action', 'part']) || !count(pending.seq) || !id(pending.npcId) ||
+    const venueKeys = pending && typeof pending === 'object' && Object.hasOwn(pending, 'venue') ? ['venue'] : [];
+    if (!hasWeeklyKeys(pending, ['seq', 'npcId', 'action', 'part', ...venueKeys]) || !count(pending.seq) || !id(pending.npcId) ||
         (pending.action !== 'date' && pending.action !== 'intimacy') ||
         !(pending.part === null || typeof pending.part === 'string' && parts.includes(pending.part))) return false;
+    if (venueKeys.length && (pending.action !== 'date' || (pending.venue !== 'tavern' && pending.venue !== 'brothel'))) return false;
     const last = entries[entries.length - 1] as Record<string, unknown> | undefined;
     return !!last && last.seq === pending.seq && last.npcId === pending.npcId && last.action === pending.action && last.outcome === 'refused';
   } catch { return false; }

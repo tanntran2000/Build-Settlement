@@ -1,6 +1,6 @@
 import {
-  actionPointsLeft, actionRoll, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, npcLifeRandom, P7A_TRIAL,
+  actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL,
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -34,19 +34,19 @@ function incrementHistory(npc: WorldNpc, key: string): void {
   const previous = Object.hasOwn(counters, key) ? counters[key] : 0;
   npc.life.history.counters = { ...counters, [key]: trialSafe(previous + 1) };
 }
-function history(npc: WorldNpc, action: InteractionAction, week: number): void {
+function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 'tavern' | 'brothel' = 'tavern'): void {
   incrementHistory(npc, 'player.' + action);
-  npc.life.history.recent = [...npc.life.history.recent, { week, kind: NPC_INTERACTION.history[action] }].slice(-P7A_TRIAL.recentCap);
+  npc.life.history.recent = [...npc.life.history.recent, { week, kind: NPC_INTERACTION.history[action].replaceAll('{venue}', venue === 'brothel' ? 'Brothel' : 'Tavern') }].slice(-P7A_TRIAL.recentCap);
 }
 
 // The caller owns a detached session. Requests and successful force use these
 // same action effects and the same experience stream as voluntary completion.
 export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
-  action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false): void {
+  action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern'): void {
   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
   if (action === 'date') {
     const date = rules.actions.date;
-    const match = npc.life.hobbies.includes(date.hobbyMatch.tavern);
+    const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
     relationship.affection = clamp(relationship.affection + delta);
     npc.life.stress = clamp(npc.life.stress + date.stress);
@@ -67,11 +67,18 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     npc.life.mind = clamp(npc.life.mind + intimacy.mindByPart[part]);
     session.player.needs.arousal = clamp(session.player.needs.arousal + intimacy.playerArousal);
     incrementHistory(npc, 'withPlayer.' + part);
+    addBody(npc.body, part, NPC_NTR.body.intimacyAct[part], 'player', 'together');
+    const extra = NPC_NTR.body.extras[part];
+    if (extra) {
+      const random = npcLifeRandom(session.city.world.worldMetadata.worldSeed, 'ntr-extra:' + week + ':' + npc.character.id);
+      random(); // Position 1 stays reserved; Player extras use the established position 2.
+      if (random() < extra[1] / 100) addBody(npc.body, part, extra[0], 'player', 'together');
+    }
   }
   npc.character.needs.intimacy = 100;
   npc.interaction.lastActionWeek[action] = week;
   if (forced) incrementHistory(npc, 'forcedByPlayer');
-  history(npc, action, week);
+  history(npc, action, week, venue);
 }
 
 // Imported pending targets can be absent, locked or carry an irrelevant part.
@@ -100,7 +107,7 @@ export function refusalAnswerAvailability(state: CharacterLifeSessionState, choi
   return null;
 }
 
-export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown): InteractionUnavailable | null {
+export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern'): InteractionUnavailable | null {
   if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
   if (state.player.actions.pending) return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
@@ -111,7 +118,9 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
   if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
     return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
   if (actionPointsLeft(state) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
-  if (action === 'date' && !state.city.tiles.some(tile => tile.building?.typeId === 'tavern' && tile.building.enabled &&
+  if (action === 'date' && venue === 'brothel' && !state.city.tiles.some(tile => tile.building?.typeId === 'brothel'))
+    return unavailable('NO_VENUE', 'A built Brothel is required for a Date.');
+  if (action === 'date' && venue === 'tavern' && !state.city.tiles.some(tile => tile.building?.typeId === 'tavern' && tile.building.enabled &&
       tile.building.workers === buildingWorkerCap('tavern', tile.building.level)))
     return unavailable('NO_TAVERN', 'An operating Tavern is required for a Date.');
   if (action === 'orderRest') {
@@ -140,7 +149,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
       const force = NPC_INTERACTION.force;
       const effects = [['tenderness', NPC_INTERACTION.traits.tenderness.resentmentMultiplier]] as const;
       if (success) {
-        completeConsentAction(next, npc, pending.action, pending.part, pending.seq, true);
+        completeConsentAction(next, npc, pending.action, pending.part, pending.seq, true, pending.venue ?? 'tavern');
         relationship.fear = clamp(relationship.fear + force.success.fear);
         relationship.resentment = clamp(relationship.resentment + interactionDelta(npc, force.success.resentment, effects));
         relationship.trust = clamp(relationship.trust + force.success.trust);
@@ -169,15 +178,18 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
 
 export function executeNpcInteractionCommand(state: CharacterLifeSessionState, raw: Record<string, unknown>): CharacterLifeCommandResult {
   const { action } = raw;
-  const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : [])];
+  const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'venue') ? ['venue'] : [])];
   if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
     return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
+  if (Object.hasOwn(raw, 'venue') && (action !== 'date' || (raw.venue !== 'tavern' && raw.venue !== 'brothel')))
+    return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
+  const venue = raw.venue === 'brothel' ? 'brothel' : 'tavern';
   const selectedPart = action === 'intimacy' ? raw.part : undefined;
   if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
   const { npcId, itemId } = raw;
-  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId);
+  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue);
   if (refusal) return { success: false, error: refusal };
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
   const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
@@ -191,10 +203,12 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
     const seq = next.player.actions.entries.length, week = next.player.actions.week;
     if (action === 'date' || action === 'intimacy') {
       const part = action === 'intimacy' ? selectedPart as SexPart : null;
-      const success = actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
+      const outright = action === 'intimacy' && !npc.ntr.letGo && onRoute(next, npc) && npcLevel(npc.ntr).tier === 'corrupted' &&
+        npcLifeRandom(next.city.world.worldMetadata.worldSeed, 'ntr-refuse:' + week + ':' + npc.character.id + ':' + seq)() < NPC_NTR.tierBehaviour.corrupted.refusePercent / 100;
+      const success = !outright && actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
       next.player.actions.entries.push({ seq, action, npcId: npc.character.id, outcome: success ? 'done' : 'refused' });
-      if (success) completeConsentAction(next, npc, action, part, seq);
-      else next.player.actions.pending = { seq, npcId: npc.character.id, action, part };
+      if (success) completeConsentAction(next, npc, action, part, seq, false, venue);
+      else next.player.actions.pending = { seq, npcId: npc.character.id, action, part, ...(action === 'date' && venue === 'brothel' ? { venue } : {}) };
     } else {
       if (action === 'talk') {
         const effects = [['tenderness', kind], ['greedy', rules.traits.greedy.talkMultiplier]] as const;

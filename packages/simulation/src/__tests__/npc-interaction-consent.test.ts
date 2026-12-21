@@ -120,6 +120,18 @@ function completed(s:S,action:ConsentAction,mutate:(e:S)=>void,part:Part|null=nu
   const e=structuredClone(s),n=npc(e),week=e.city.world.week;mutate(e);e.city.revision++;
   if(e.player.actions.pending){e.player.actions.entries.at(-1)!.outcome=forced?'forced':'done';e.player.actions.pending=null;}
   else e.player.actions.entries.push({seq:e.player.actions.entries.length,action,npcId:n.character.id,outcome:forced?'forced':'done'});
+  if (part !== null) {
+    const acts = { hand: 'handjob', mouth: 'oral', breast: 'breastPlay', vagina: 'sex', ass: 'anal' };
+    const row = n.body[part] ?? { acts: {}, how: { together: 0, cheating: 0, shared: 0 } };
+    const extras = part === 'mouth' ? 'swallow' : part === 'vagina' ? 'creampie' : null;
+    const expectedActs = [acts[part]];
+    if (extras) {
+      const draw = core.npcLifeRandom(e.city.world.worldMetadata.worldSeed, 'ntr-extra:' + week + ':' + n.character.id);
+      draw(); if (draw() < 0.3) expectedActs.push(extras);
+    }
+    for (const act of expectedActs) { row.acts[act] = { ...row.acts[act], player: (row.acts[act]?.player ?? 0) + 1 }; row.how.together++; }
+    n.body[part] = row;
+  }
   n.interaction.lastActionWeek[action]=week;
   for(const key of ['player.'+action,...(part?['withPlayer.'+part]:[]),...(forced?['forcedByPlayer']:[])]) n.life.history.counters[key]=(n.life.history.counters[key]??0)+1;
   n.life.history.recent=[...n.life.history.recent,{week,kind:action==='date'?'You spent time together at the Tavern.':'You shared a private moment.'}].slice(-20);return e;
