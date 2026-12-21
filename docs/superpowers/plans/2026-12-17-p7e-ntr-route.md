@@ -472,3 +472,15 @@ Owner (Tân), 2026-12-21, verbatim: "Duyệt và dọn". This approves decisions
    - Delete each branch with `-D` after `git merge-base --is-ancestor <branch> origin/main` exits 0.
    - Report the bytes reclaimed.
 - Any pin or route the Step 0 did not list is a collected HOLD, not an automatic edit.
+
+### Correction 20 (2026-12-21): E4b missed selector pin
+
+The E4b GREEN HOLD (relay `06b3a866`) happened at full smoke on candidate `84250807`.
+- The Step 0 pin inventory missed `tests/e2e/household.spec.ts:37`. That line looks up the tab with the non-exact selector `getByRole('tab', { name: 'History' })`.
+- The approved new tab "Body history" also matches that selector, so Playwright's strict mode fails at 1280 and 1600.
+- The product is correct: the real History tab is the one focused.
+
+Owner (Tân), 2026-12-21, verbatim: "Duyệt thêm file".
+1. The E4b scope gains `tests/e2e/household.spec.ts`: 16 E4b paths, and 22 paths in the E4 union.
+2. The only edit on line 37 is to add `exact: true`. The focus assertion and its expected value do not change, and nothing else in the file changes.
+3. Before the change, the Orchestrator searched every unit test and every `tests/e2e` file. This is the only non-exact "History" selector.
