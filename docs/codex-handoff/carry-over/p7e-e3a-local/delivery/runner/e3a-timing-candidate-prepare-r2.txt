@@ -1,0 +1,57 @@
+HEAD: 32946978d08775abaab7c7f78ecbf21d258c4e71
+Tree: 94f8968bf71bfd3d7ce5ca95e748078d98d964fa
+Base: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Branch: feat/p7e-e3a-ntr-commands
+Phase: e3a-timing-candidate-prepare-r2
+UTC start: 2026-12-21T04:05:05.814Z
+
+UTC start: 2026-12-21T04:05:05.816Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/timing-worktree.cjs candidate C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3a 32946978d08775abaab7c7f78ecbf21d258c4e71
+STDOUT:
+
+STDERR:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '32946978d08775abaab7c7f78ecbf21d258c4e71'
+- '618a0e9372e9496bcb6b5d7858adf40031d12794'
+
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7e-e3a\timing-worktree.cjs:42:10)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '32946978d08775abaab7c7f78ecbf21d258c4e71',
+  expected: '618a0e9372e9496bcb6b5d7858adf40031d12794',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit code: 1
+UTC end: 2026-12-21T04:05:05.918Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/timing-worktree.cjs candidate C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3a 32946978d08775abaab7c7f78ecbf21d258c4e71
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-21T04:05:05.919Z

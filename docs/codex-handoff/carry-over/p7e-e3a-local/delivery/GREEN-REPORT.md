@@ -1,37 +1,60 @@
-# E3a GREEN r1 — HOLD at candidate timing preparation
+# E3a GREEN r2 — anti-loop HOLD to owner
 
-Model and effort: gpt-6.1-sol / xhigh.
+Progress: r2 steps 1–3 completed. Step 4's required candidate-prepare rerun failed once, before any file write or checkout. This is the second candidate-prepare failure overall, so work stopped under the owner's anti-loop rule. No repair, further attempt, candidate timing, gates, smoke, size measurement or push followed.
 
-Progress: GREEN and steps 3–4 completed. Step 5 completed the base measurement, then stopped on candidate preparation. No candidate timing, gates, smoke, size measurement or push followed.
+## Retained artifact and verification
 
-## Commit
+Commit: 32946978d08775abaab7c7f78ecbf21d258c4e71
 
-- Commit: 32946978d08775abaab7c7f78ecbf21d258c4e71
-- Tree: 94f8968bf71bfd3d7ce5ca95e748078d98d964fa
-- Branch: feat/p7e-e3a-ntr-commands
-- Base: 618a0e9372e9496bcb6b5d7858adf40031d12794
-- Base tree: a1132ace5cf36de7ed63fcad214ec5ec3c6b8628
+Tree: 94f8968bf71bfd3d7ce5ca95e748078d98d964fa
 
-The shared runner committed exactly the 18 allowlist paths and verified a clean worktree immediately after the commit. Diff: 18 files, 585 insertions, 18 deletions; 603 changed lines, below the approximate 1,500-line cap.
+Branch: feat/p7e-e3a-ntr-commands
 
-## GREEN r1
+Diff: 18 files, 585 insertions, 18 deletions; 603 changed lines.
 
-The supplied e3a-testfix-r1.cjs was copied byte-exact from 41862c03. SHA-256: 4B4149A094D2E7A271420D44DE3DBAC1B18C7CA160622160DBEF7BBBCC4E09E1. It applied once and changed only the released SELL fixture setup. The test's LF-normalized post-hash is 7be64389d4e4c492b0466f3809c082430f4fc7263f99f80b956a8bfc7f2bd11f.
+GREEN r1 remains 137/137 focused tests, typecheck exit 0, lint exit 0. No product, test, assertion, threshold or commit change was made for r2.
 
-| Check | Actual result | Evidence |
-|---|---|---|
-| Typecheck | exit 0; Svelte 0 errors, 0 warnings | runner/e3a-green-typecheck-r1.txt |
-| Lint | exit 0 | runner/e3a-green-lint-r1.txt |
-| Focused | exit 0; 137 passed / 137, 5 files passed | runner/e3a-green-r1.txt, green-vitest-r1.json |
-| Commit | exit 0 | runner/e3a-commit.txt |
+## r2 EOL clear
 
-The SELL_NPC regression now passes. No product change was made for r1.
+The prior HOLD and report were moved to runner/released/HOLD-e3a-timing-eol.txt and green-hold-2/GREEN-REPORT.md as instructed.
 
-## Quiet and timing
+The step 2 checks matched: correct HEAD and branch; no content diff; nothing staged. update-index --refresh exited 1 and reported the three expected files as needing update. status still listed exactly those three paths. The authorized checkout of those paths exited 0. The next status was empty; HEAD and tree matched the committed artifact above.
 
-Base quiet passed in round 1/12: CPU samples 8, 1, 5, 5, 5%; mean 4.8%, peak 8%; no listeners on 4173/4174. Candidate quiet was not run.
+Every command, output and exit code is recorded in runner/e3a-eol-clear.txt.
 
-Base timing exited 0. All rows use full END_WEEK dispatch with 100 eligible NPCs, one cold dispatch, 32 warmups and 200 samples. All base medians are strictly below 50 ms. The frozen oracle remained unchanged. Candidate inputs were prepared from these base input files but candidate timing was not run.
+## Candidate-prepare rerun failure
+
+Required runner invocation:
+
+```text
+R run:e3a-timing-candidate-prepare-r2 -- node C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/timing-worktree.cjs candidate C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3a 32946978d08775abaab7c7f78ecbf21d258c4e71
+```
+
+Exit code: 1. Exact relevant stderr:
+
+```text
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '32946978d08775abaab7c7f78ecbf21d258c4e71'
+- '618a0e9372e9496bcb6b5d7858adf40031d12794'
+
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7e-e3a\timing-worktree.cjs:42:10)
+```
+
+Full command, stdout, stderr, stack and UTC times: runner/e3a-timing-candidate-prepare-r2.txt. The runner wrote runner/HOLD.txt.
+
+Cause: the helper's candidate mode is a one-time transition from base back to candidate. Its first assertion requires HEAD to equal base. r2 correctly requires candidate HEAD in steps 2 and 3, so the mandated rerun cannot pass that assertion. This is different from the EOL-only failure covered by the r2 exception. The failing guard precedes all mutations, preserving the clean candidate state established in step 3.
+
+Doubtful assumption: candidate preparation is resumable/idempotent from candidate HEAD. It is not. A subsequent release can omit that already-completed transition and continue directly with candidate quiet/timing. No helper change or additional transition was attempted here.
+
+## Quiet and timing evidence
+
+Base quiet passed round 1/12: mean 4.8%, peak 8%; ports 4173/4174 free. Candidate quiet was not run. Base timing exited 0, using one cold dispatch, 32 warmups and 200 full END_WEEK dispatch samples per checkpoint, with 100 eligible NPCs. Candidate timing was not run.
 
 | Source | Input | Median ms | p95 ms | Max ms | Cold ms |
 |---|---|---:|---:|---:|---:|
@@ -40,48 +63,10 @@ Base timing exited 0. All rows use full END_WEEK dispatch with 100 eligible NPCs
 | 618a0e93 base | B | 25.01580 | 27.56470 | 29.87500 | 28.02120 |
 | 32946978 candidate | S1/S12/B | not run | not run | not run | not run |
 
-| Input | Input SHA-256 | Base result SHA-256 |
-|---|---|---|
-| S1 | fe0e784d48b78b62c879240420664dba3a68d63d0fd80987ca0d430b1a5b00e0 | 3796bd2c318ad1361bf9ff8b65dc2a2b8b1e1d3fd30f07f022b01470731a567e |
-| S12 | 6785fc12317eb107663bc329e2f25cb0f597dd8cd27870599c1d19838f9f8f46 | f77407b830bbd928373ed9e4927e14b3d06e4d18cd657bdb959f2c9d2defdc72 |
-| B | 5e6bfc07cd875e9a1f5aa23fd930957dd2d48e7990d05a679e9b670e4f07881a | 7f3569e5c1c13ee6b455ee9c0515ce6146d096ebedaa86932ce455101024185a |
+Base raw samples, result hashes and identical-input files remain in e3a-timing-base.json and its three input companions. The prior complete base hash table remains in green-hold-2/GREEN-REPORT.md.
 
-Raw data and input files: e3a-timing-base.json and its .S1-input.json, .S12-input.json and .B-input.json companions. The base run log is runner/e3a-timing-base.txt.
+## Remaining release fields
 
-## Failure and retained state
-
-My timing-worktree.cjs reused the approved E2b.2 switch-to-base/support-overlay/return-to-candidate method, with an additional exact working-byte snapshot so the candidate files retain their original BOM/EOL. The return switched back to the candidate branch and restored the saved bytes. Its final clean-worktree assertion failed because Git reported the three new LF files as modified.
-
-Command: node C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/timing-worktree.cjs candidate C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3a 32946978d08775abaab7c7f78ecbf21d258c4e71
-
-Exit code: 1. Exact relevant stderr:
-
-```text
-Previous HEAD position was 618a0e93 Merge pull request #146 from tanntran2000/feat/p7e-e2b2-ntr-behaviour
-Switched to branch 'feat/p7e-e3a-ntr-commands'
-node:assert:152
-  throw new AssertionError(obj);
-  ^
-
-AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
-+ actual - expected
-
-+ ' M packages/simulation/src/__tests__/npc-ntr-command.test.ts\n' +
-+   ' M packages/simulation/src/__tests__/npc-ntr-hooks.test.ts\n' +
-+   ' M packages/simulation/src/npc-ntr-command.ts\n'
-- ''
-
-    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7e-e3a\timing-worktree.cjs:56:10)
-```
-
-The complete stdout, stderr and runner stack are in runner/e3a-timing-candidate-prepare.txt. The runner wrote HOLD.txt. No retry or repair followed.
-
-A read-only handback snapshot still reports those three modified paths; git diff --stat prints no content diff and warns that LF will be replaced by CRLF the next time Git touches each file. This points to an EOL/index status issue in my helper's restore step. It has not been repaired or bypassed. HEAD and branch are back at the candidate, and the exact pre-measurement bytes remain recoverable in timing-worktree-context.json.
-
-## Remaining requested release fields
-
-Gates 1–7: not run. Smoke totals: not run. First-download bytes: not measured. Push: not run. Remote ref: not created or verified by this release. No PR, force operation, stash, reset or clean was used. No explicit file deletion or cleanup was performed; the approved timing method switched committed trees within the existing worktree.
+Gates 1–7: not run. Smoke totals: not run. First-download bytes: not measured. Push: not run. Remote ref: not created or verified by this release. No force push, PR, stash, reset, clean or deletion was performed. No other product path was touched.
 
 Delivery: C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/delivery
-
-Previous HOLD evidence is preserved under green-hold-1/ and runner/released/. The current runner HOLD and all raw evidence are retained for the Orchestrator.
