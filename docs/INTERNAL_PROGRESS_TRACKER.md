@@ -1854,7 +1854,7 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 
 ## P7-E E2b.2 NTR tier behaviour — PR #146 G6 (2026-12-21 UTC)
 
-**G6 HOLD (Claude, Orchestrator/Tester): `main` CI did not run.** The push run [50707123483](https://github.com/tanntran2000/Build-Settlement/actions/runs/50707123483) at the merge SHA failed after 7 s without starting a job. GitHub's annotation: "The job was not started because recent account payments have failed or your spending limit needs to be increased." This is an account billing block, not a code failure. G6 is re-checked once the owner clears it and the job is re-run.
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `618a0e9`. The first push run failed after 7 s without starting a job, because of a GitHub account billing block: "The job was not started because recent account payments have failed or your spending limit needs to be increased." The owner then made the repository public ("Chuyển Public ngay"), and Claude re-ran the failed job once (attempt 2).
 
 - **What changed.** E2b.2, per plan `2026-12-17-p7e-ntr-route.md` at `e54faba1` (Correction 16 items 1, 3 and 4; Correction 17) and spec v0.10:
   - tier loss; style; Peek cover, catch and views;
@@ -1866,7 +1866,14 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - Merge commit: `618a0e9372e9496bcb6b5d7858adf40031d12794`, with parents `6183641` and `cba2b67`.
   - Accepted head: `cba2b674e709cfb26cd7ca76d80d25b40fe41375` (0 behind `main`).
 - **Trees.** The merge tree `a1132ace5cf36de7ed63fcad214ec5ec3c6b8628` is identical to the accepted head tree. It is also identical to the tree of the PR CI merge ref `8fd72ed1`, whose Quality Gate run passed. Claude checked this locally and through the GitHub API.
-- **Main CI.** Not run (billing block, above).
+- **Main CI.** Quality Gate run [50707123483](https://github.com/tanntran2000/Build-Settlement/actions/runs/50707123483), attempt 2 (push, at the merge SHA): SUCCESS.
+  - unit: 210/210 files, 4,635/4,635 tests;
+  - smoke: 554/554 (21.8 min).
+- **Repository settings** (owner, 2026-12-21). The repository is now public. A ruleset "Protect Main" is active on the default branch:
+  - deletion and force-push are blocked;
+  - a pull request is required, with 0 approvals, and Merge is the only allowed method;
+  - `quality-gate` is a required check, with "up to date before merging";
+  - the repository admin may bypass, for pull requests only.
 - **Pre-merge.**
   - Tester (cloud) at `cba2b674`: gates 1–7 exit 0, with unit 4,635 / 4,635 and architecture 154; full `CI=1` smoke 554 / 554; empty `git status` afterwards.
   - Builder (TUF) at `cba2b674`: focused 342 / 342; gates 7 / 7; smoke 554; first download 208,218 B gzip; timing warmed medians S1 20.116, S12 26.043, B 24.844 ms (cap 50; base `000cf974`).
@@ -1883,5 +1890,4 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - "Tôi mở rồi mà ko connect đc. Tạo phiên mới đi".
 - **Disclosed.**
   - This entry lives on this branch until the next roadmap PR brings it to `main`.
-  - Branch protection is not enforced on this private free-plan repo; CI and up-to-date status were checked by hand.
   - The TUF launcher session was replaced by "T3 Claude trên TUF (2)" after the PC lost its connection.
