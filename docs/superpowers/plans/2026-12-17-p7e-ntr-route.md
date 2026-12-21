@@ -435,3 +435,40 @@ Five owner decisions. Owner (Tân), 2026-12-21, verbatim: "Duyệt theo A".
      It is based on `main` after E3a merges, with a short Step 0 check that re-pins its base and timing metadata.
 5. **Housekeeping.** The TUF worktree `p7e-e2b2` was removed (118,105,540 bytes reclaimed). `git branch -d` refused, because it compares with the docs checkout's HEAD. Since `cba2b674` is in `main`, the Builder may delete the local branch `feat/p7e-e2b2-ntr-behaviour` with `-D`, after checking `git merge-base --is-ancestor cba2b674 origin/main` exits 0. The five dangling workspace junctions stay; removing them is a separate owner decision.
 - Any pin or route the Step 0 did not list is a collected HOLD, not an automatic edit.
+
+### Correction 19 (2026-12-21): E4 Step 0 release, split into E4a and E4b
+
+E4 Step 0 HOLD (Builder on TUF, T3 thread "P7-E E4 Step 0", brief `6a88830b`, output `docs/codex-handoff:docs/codex-handoff/carry-over/p7e-e4-local/` at `b792a3f1`). Base: `main` `f2f0227d15939bf5ff252e469b48282f17339d89` (E3b #149 merged).
+
+Owner (Tân), 2026-12-21, verbatim: "Duyệt và dọn". This approves decisions 1–4 as option A and decision 5 as option B.
+
+1. **Scope.** The E4 allowlist is the 21-path union of the Step 0 `allowlist.json`. The changed and protected pins are those of Step 0 `BEFORE-AFTER.md`, including the `npc-bonds.spec.ts` six-tab literal and the exact Una warning prefix. The Brothel build menu already ships from E1, so it is verified only, with no edit. No core, simulation, persistence, catalog, dependency, CI, save or golden path.
+2. **UI contract** (Step 0 `VIEWS.md`). The NPC sheet has six tabs, in this order: Profile, Skills, 18+, Relationship, Body history, History.
+   - `npcNtrView` takes an optional third, read-only report-context argument. The ordinary two-argument call is unchanged. The retained report is forwarded through the three parent components.
+   - With no valid context, `peek` is `null` and no excuse is invented. A historical Peek scene is not rebuilt after reload, and no last-venue key is added.
+   - The Player bond card uses `arcStageName` for its tier and shows "Core: not tracked".
+   - Undiscovered lane bars and lead values stay hidden. Unidentified grid and card rows read "a man".
+3. **Split.** E4 becomes two PRs. Each is based on the latest `main` and has its own RED, gates, smoke, evidence, review and G5. The Step 0 estimate is 1,860 lines (range 1,600–2,300).
+   - **E4a — Relationship tab and Boundaries** (about 1,050 lines):
+     - the NTR half of `npcNtrView`;
+     - the Relationship tab with its cards, Peek scene, confrontation cards and Let her go dialog;
+     - the Boundaries grid;
+     - the report-context plumbing;
+     - the matching unit, e2e and E09 tests, and the exact intermediate tab pins.
+
+     Base `main` `f2f0227d`. Paths are the subset of the 21 that this content needs, fixed in the E4a RED report, with no path outside the 21.
+   - **E4b — Body history, report lines, date venue** (about 900 lines):
+     - `npcBodyView` and the Body history tab with the "how" bar;
+     - History counter filtering;
+     - report NTR grouping and the Una pin;
+     - the Brothel date selector and the existing-menu e2e;
+     - the final six-tab, E09 and reflow pins.
+
+     It is based on `main` after E4a merges, with a short Step 0 re-pin before RED.
+4. **Timing.** No separate paired timing run for the UI-only E4. The existing `across60` case and its 600,000 ms timeout stay inside `npm test` unchanged; there is no End Week, core or simulation change and no timing-helper edit. The first download is measured at GREEN against 209,620 B, with the cap strictly under 250,000 B.
+5. **Housekeeping.** Approved: remove the TUF worktrees `p7e-e3a` and `p7e-e3b` and delete their local branches `feat/p7e-e3a-ntr-commands` and `feat/p7e-e3b-ntr-consent-body`. Step 0 found both clean, merged into `main`, with no untracked files, nested repositories or observed processes, and 236,612,743 B of regular files between them.
+   - Re-check status and ancestry just before removal.
+   - Run `git worktree remove` without `--force`.
+   - Delete each branch with `-D` after `git merge-base --is-ancestor <branch> origin/main` exits 0.
+   - Report the bytes reclaimed.
+- Any pin or route the Step 0 did not list is a collected HOLD, not an automatic edit.
