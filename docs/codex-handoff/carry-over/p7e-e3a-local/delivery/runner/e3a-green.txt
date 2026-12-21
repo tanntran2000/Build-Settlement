@@ -1,0 +1,198 @@
+HEAD: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Tree: a1132ace5cf36de7ed63fcad214ec5ec3c6b8628
+Base: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Branch: feat/p7e-e3a-ntr-commands
+Phase: e3a-green
+UTC start: 2026-12-21T03:51:28.978Z
+
+UTC start: 2026-12-21T03:51:28.980Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts --reporter=default --reporter=json --outputFile.json=C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/delivery/green-vitest.json
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3a
+
+ ✓ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (8 tests) 128ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts (16 tests) 317ms
+ ❯ packages/simulation/src/__tests__/npc-ntr-command.test.ts (70 tests | 1 failed) 1277ms
+   ✓ E3A_CHOICE charges exactly one ntrChoose entry and only stores intervene 44ms
+   ✓ E3A_CHOICE charges exactly one ntrChoose entry and only stores peek 24ms
+   ✓ E3A_STALE NTR_CHOOSE preserves all input bytes 15ms
+   ✓ E3A_STALE NTR_CONFRONT preserves all input bytes 14ms
+   ✓ E3A_STALE NTR_BOUNDARY preserves all input bytes 14ms
+   ✓ E3A_STALE NTR_LET_GO preserves all input bytes 14ms
+   ✓ E3A_UNKNOWN NTR_CHOOSE rejects a missing NPC atomically 13ms
+   ✓ E3A_UNKNOWN NTR_CONFRONT rejects a missing NPC atomically 14ms
+   ✓ E3A_UNKNOWN NTR_BOUNDARY rejects a missing NPC atomically 13ms
+   ✓ E3A_UNKNOWN NTR_LET_GO rejects a missing NPC atomically 13ms
+   ✓ E3A_PHASE NTR_CHOOSE rejects Report without mutation 6ms
+   ✓ E3A_PHASE NTR_CONFRONT rejects Report without mutation 5ms
+   ✓ E3A_PHASE NTR_BOUNDARY rejects Report without mutation 5ms
+   ✓ E3A_PHASE NTR_LET_GO rejects Report without mutation 6ms
+   ✓ E3A_SHAPE NTR_CHOOSE rejects extra own fields 10ms
+   ✓ E3A_SHAPE NTR_CONFRONT rejects extra own fields 11ms
+   ✓ E3A_SHAPE NTR_BOUNDARY rejects extra own fields 12ms
+   ✓ E3A_SHAPE NTR_LET_GO rejects extra own fields 11ms
+   ✓ E3A_CHOICE_KIND rejects unapproved choice watch 12ms
+   ✓ E3A_CHOICE_KIND rejects unapproved choice leave 11ms
+   ✓ E3A_CHOICE_KIND rejects unapproved choice  12ms
+   ✓ E3A_CHOICE_KIND rejects unapproved choice null 11ms
+   ✓ E3A_NO_EVENT refuses a choice with no plan 13ms
+   ✓ E3A_ALREADY_CHOSEN never charges a second point 11ms
+   ✓ E3A_NO_POINTS refuses the sixth paid entry 11ms
+   ✓ E3A_LET_GO blocks NTR_CHOOSE after letting go 12ms
+   ✓ E3A_LET_GO blocks NTR_BOUNDARY after letting go 12ms
+   ✓ E3A_R01 a global pending refusal blocks choice before appending an entry 13ms
+   ✓ E3A_INTERVENE trust0 draw0.699999 reuses E2 resolution 22ms
+   ✓ E3A_INTERVENE trust0 draw0.7 reuses E2 resolution 23ms
+   ✓ E3A_INTERVENE trust5 draw0.709999 reuses E2 resolution 20ms
+   ✓ E3A_INTERVENE trust5 draw0.71 reuses E2 resolution 21ms
+   ✓ E3A_INTERVENE trust100 draw0.899999 reuses E2 resolution 20ms
+   ✓ E3A_INTERVENE trust100 draw0.9 reuses E2 resolution 20ms
+   ✓ E3A_INTERVENE_FLOOR successful stop never crosses Core 20ms
+   ✓ E3A_PEEK paid choice uses existing identifying view and confrontation 20ms
+   ✓ E3A_PLEAS subtracts 10,7,5,3,3 with no point and removes only the answered card 56ms
+   ✓ E3A_PLEAD_FLOOR preserves Core, other lanes and cards exactly 16ms
+   ✓ E3A_NO_CARD rejects an unknown confrontation id 11ms
+   ✓ E3A_ANSWER rejects invalid confrontation answer approve 11ms
+   ✓ E3A_ANSWER rejects invalid confrontation answer  11ms
+   ✓ E3A_ANSWER rejects invalid confrontation answer null 10ms
+   ✓ E3A_ALLOW consumes its card and changes only that lane-kind cell 16ms
+   ✓ E3A_BOUNDARY toggles both kinds for strangers without a point 54ms
+   ✓ E3A_BOUNDARY toggles both kinds for r1 without a point 52ms
+   ✓ E3A_BOUNDARY toggles both kinds for r2 without a point 49ms
+   ✓ E3A_BOUNDARY toggles both kinds for r3 without a point 49ms
+   ✓ E3A_UNKNOWN_LANE rejects a valid lane id without a regular 10ms
+   ✓ E3A_BOUNDARY_SHAPE rejects {"allowed":"true"} 10ms
+   ✓ E3A_BOUNDARY_SHAPE rejects {"allowed":1} 11ms
+   ✓ E3A_BOUNDARY_SHAPE rejects {"kind":"unknown"} 10ms
+   ✓ E3A_R03 target notice blocks boundary permission via NTR_BOUNDARY 11ms
+   ✓ E3A_R03 target notice blocks boundary permission via NTR_CONFRONT 11ms
+   ✓ E3A_R03 global refusal blocks boundary permission via NTR_BOUNDARY 10ms
+   ✓ E3A_R03 global refusal blocks boundary permission via NTR_CONFRONT 10ms
+   ✓ E3A_RF5 approved leave routes gains only to Sharing unless stopped 20ms
+   ✓ E3A_RF5 approved peek routes gains only to Sharing unless stopped 32ms
+   ✓ E3A_RF5 approved intervene routes gains only to Sharing unless stopped 33ms
+   ✓ E3A_NOT_CORRUPTED rejects Live0 even with high Sharing 10ms
+   ✓ E3A_NOT_CORRUPTED rejects Live74 even with high Sharing 10ms
+   ✓ E3A_RF4 highest regular Live75 lets go and closes Date atomically 22ms
+   ✓ E3A_RF4 highest regular Live100 lets go and closes Date atomically 20ms
+   ✓ E3A_ALREADY_LET_GO refuses the lasting transition twice 11ms
+   ✓ E3A_R02 cannot let go while that NPC has a paid pending refusal 10ms
+   ✓ E3A_R04 letting go clears only a request without a refusal or expiry penalty 15ms
+   ✓ E3A_OVERFLOW all-or-nothing preserves Live, card, pleas and AP 11ms
+   ✓ E3A_R038 choosing an NPC detaches aliased NTR/body from every other NPC 16ms
+   ✓ E3A_RELOAD JSON and stored records retain paid choice, pleas, boundaries and next resolution 56ms
+   × E3A_RF2_R08 SELL_NPC retains the spent AP and never resolves departed NTR 23ms
+   ✓ E3A_RF2_R08 RELEASE_NPC retains the spent AP and never resolves departed NTR 43ms
+ ✓ packages/simulation/src/__tests__/guard-bot-self.test.ts (35 tests) 1643ms
+   ✓ real executor seed 1 normal survives four weeks and replays exactly  625ms
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":10096.2456,"baselineRuns":4,"testTimes":[{"name":"fixed-1-normal","milliseconds":2386.6117000000004},{"name":"fixed-1-easy","milliseconds":3068.8391},{"name":"fixed-2-normal","milliseconds":1796.2853999999998},{"name":"fixed-2-easy","milliseconds":1836.1171999999988},{"name":"determinism-1","milliseconds":998.1054999999997},{"name":"coverage","milliseconds":1.8564000000005763},{"name":"committed-replays","milliseconds":0.03800000000046566}],"coverage":{"BUILD":{"tried":37,"accepted":19},"REPLACE":{"tried":18,"accepted":15},"UPGRADE":{"tried":24,"accepted":8},"NPC_ACTION":{"tried":8,"accepted":5},"ANSWER_REFUSAL":{"tried":5,"accepted":2},"ANSWER_SECRET":{"tried":8,"accepted":0},"NTR_CHOOSE":{"tried":2,"accepted":0},"NTR_CONFRONT":{"tried":5,"accepted":0},"NTR_BOUNDARY":{"tried":4,"accepted":0},"NTR_LET_GO":{"tried":3,"accepted":0},"SET_WORKERS":{"tried":16,"accepted":15},"SET_ENABLED":{"tried":14,"accepted":11},"END_WEEK":{"tried":53,"accepted":48},"NEXT_WEEK":{"tried":48,"accepted":44},"ENACT_LAW":{"tried":2,"accepted":0},"REPEAL_LAW":{"tried":4,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":3,"accepted":0},"ASSIGN_NPC":{"tried":4,"accepted":0},"UNASSIGN_NPC":{"tried":6,"accepted":3},"MOVE_NPC_HOME":{"tried":4,"accepted":2},"ANSWER_NOTICE":{"tried":7,"accepted":0},"EXTEND_WALL":{"tried":5,"accepted":0},"SET_TRAINING":{"tried":15,"accepted":9},"CLEAR":{"tried":6,"accepted":0},"SET_RESEARCH":{"tried":11,"accepted":10},"BUILD_DEEP_SHAFT":{"tried":5,"accepted":0},"BUY_ITEM":{"tried":7,"accepted":4},"SELL_ITEM":{"tried":8,"accepted":5},"SELL_MATERIAL":{"tried":6,"accepted":0},"DESTROY_ITEM":{"tried":10,"accepted":6},"EQUIP_ITEM":{"tried":5,"accepted":1},"UNEQUIP_ITEM":{"tried":1,"accepted":0},"USE_CONSUMABLE":{"tried":3,"accepted":1},"BUY_POTION":{"tried":5,"accepted":1},"CLAIM_STORED_ITEM":{"tried":7,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":12,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":6,"accepted":0},"BUY_NPC":{"tried":26,"accepted":19},"BID_NPC":{"tried":5,"accepted":4},"WITHDRAW_BID":{"tried":5,"accepted":3},"SELL_NPC":{"tried":12,"accepted":2},"RELEASE_NPC":{"tried":11,"accepted":9},"SET_LEVY":{"tried":6,"accepted":6},"DONATE_MONEY":{"tried":13,"accepted":7},"ANSWER_ROBBERY":{"tried":4,"accepted":1},"BUILD_ROOM":{"tried":10,"accepted":3},"UPGRADE_ROOM":{"tried":12,"accepted":1},"MOVE_TO_ROOM":{"tried":1,"accepted":0},"SET_ROLE":{"tried":7,"accepted":1},"BUY_FURNITURE":{"tried":10,"accepted":2},"MOVE_FURNITURE":{"tried":10,"accepted":4},"SELL_FURNITURE":{"tried":6,"accepted":0},"MALFORMED":{"tried":12,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":1343.2426000000003,"steps":143,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":1042.025,"steps":143,"weeksPlayed":12,"fallen":false,"reloadAt":81,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":1038.0801000000001,"steps":136,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":1014.6019000000006,"steps":136,"weeksPlayed":12,"fallen":false,"reloadAt":76,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-open-robbery","milliseconds":1015.5587000000005,"steps":136,"weeksPlayed":12,"fallen":false,"reloadAt":104,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":912.9430000000002,"steps":129,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":883.0188999999991,"steps":129,"weeksPlayed":12,"fallen":false,"reloadAt":23,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":956.8418999999994,"steps":129,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":878.9202000000005,"steps":129,"weeksPlayed":12,"fallen":false,"reloadAt":23,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":997.6296000000002,"steps":143,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":4,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":58,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":3,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":76,"message":"This law is not in force."}},"STALE_COMMAND":{"count":7,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":105,"message":"The plan changed. Refresh the action before retrying."}}},"EXTEND_WALL":{"STALE_COMMAND":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":3,"message":"The plan changed. Refresh the action before retrying."}},"PREREQUISITE_MISSING":{"count":7,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":93,"message":"An operating prerequisite building is required."}}},"CLEAR":{"LOCKED_PLOT":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":61,"message":"Extend the wall first."}}},"BUILD_DEEP_SHAFT":{"RESEARCH_REQUIRED":{"count":11,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":122,"message":"Complete Deep Mining first."}}},"PLACE_CRAFT_ORDER":{"FORBIDDEN":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":12,"message":"FORBIDDEN"}},"STALE_COMMAND":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":68,"message":"STALE_COMMAND"}},"RECIPE_UNKNOWN":{"count":19,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":79,"message":"RECIPE_UNKNOWN"}}},"CANCEL_CRAFT_ORDER":{"FORBIDDEN":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":16,"message":"FORBIDDEN"}},"ORDER_UNKNOWN":{"count":10,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":124,"message":"ORDER_UNKNOWN"}}},"MOVE_TO_ROOM":{"STALE_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":124,"message":"The plan changed. Refresh the action before retrying."}}},"SET_ROLE":{"UNKNOWN_NPC":{"count":13,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":55,"message":"Select a known NPC."}},"STALE_COMMAND":{"count":3,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":119,"message":"The plan changed. Refresh the action before retrying."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	37	19
+REPLACE	18	15
+UPGRADE	24	8
+NPC_ACTION	8	5
+ANSWER_REFUSAL	5	2
+ANSWER_SECRET	8	0
+NTR_CHOOSE	2	0
+NTR_CONFRONT	5	0
+NTR_BOUNDARY	4	0
+NTR_LET_GO	3	0
+SET_WORKERS	16	15
+SET_ENABLED	14	11
+END_WEEK	53	48
+NEXT_WEEK	48	44
+ENACT_LAW	2	0
+REPEAL_LAW	4	0
+CHOOSE_CARD_OPTION	3	0
+ASSIGN_NPC	4	0
+UNASSIGN_NPC	6	3
+MOVE_NPC_HOME	4	2
+ANSWER_NOTICE	7	0
+EXTEND_WALL	5	0
+SET_TRAINING	15	9
+CLEAR	6	0
+SET_RESEARCH	11	10
+BUILD_DEEP_SHAFT	5	0
+BUY_ITEM	7	4
+SELL_ITEM	8	5
+SELL_MATERIAL	6	0
+DESTROY_ITEM	10	6
+EQUIP_ITEM	5	1
+UNEQUIP_ITEM	1	0
+USE_CONSUMABLE	3	1
+BUY_POTION	5	1
+CLAIM_STORED_ITEM	7	0
+PLACE_CRAFT_ORDER	12	0
+CANCEL_CRAFT_ORDER	6	0
+BUY_NPC	26	19
+BID_NPC	5	4
+WITHDRAW_BID	5	3
+SELL_NPC	12	2
+RELEASE_NPC	11	9
+SET_LEVY	6	6
+DONATE_MONEY	13	7
+ANSWER_ROBBERY	4	1
+BUILD_ROOM	10	3
+UPGRADE_ROOM	12	1
+MOVE_TO_ROOM	1	0
+SET_ROLE	7	1
+BUY_FURNITURE	10	2
+MOVE_FURNITURE	10	4
+SELL_FURNITURE	6	0
+MALFORMED	12	0
+ ✓ packages/simulation/src/__tests__/guard-bot.test.ts (8 tests) 10103ms
+     ✓ seed 1 normal completes without a guard failure and reloads in Planning  2388ms
+     ✓ seed 1 easy completes without a guard failure and reloads in Planning  3069ms
+     ✓ seed 2 normal completes without a guard failure and reloads in Planning  1796ms
+     ✓ seed 2 easy completes without a guard failure and reloads in Planning  1836ms
+     ✓ seed 1 normal has the same commands and step hashes in a second generated run  998ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  1 failed | 136 passed (137)
+   Start at  10:51:30
+   Duration  11.45s (transform 3.78s, setup 0ms, import 5.34s, tests 13.47s, environment 1ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/delivery/green-vitest.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-command.test.ts > E3A_RF2_R08 SELL_NPC retains the spent AP and never resolves departed NTR
+AssertionError: E3A target: departure succeeds after paid NTR choice: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-command.test.ts:257:79
+    255|   const chosen = ok(s, 'NTR_CHOOSE', { choice: 'intervene' }), id = np…
+    256|   const out = executeCharacterLifeCommand(chosen, { type, expectedRevi…
+    257|   expect(out.success, 'E3A target: departure succeeds after paid NTR c…
+       |                                                                               ^
+    258|   expect(out.next.npcs).toStrictEqual([]); expect(out.next.profiles).t…
+    259|   expect(out.next.player.actions.entries).toStrictEqual([{ seq: 0, act…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-21T03:51:41.720Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts --reporter=default --reporter=json --outputFile.json=C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/delivery/green-vitest.json
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-21T03:51:41.721Z
