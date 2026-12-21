@@ -1919,3 +1919,33 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - One RED test input fix (SELL fixture needed a Slave Market), with no assertion change.
   - Two tooling HOLDs (EOL-only status, then a non-idempotent transition re-run asked for by the Orchestrator's r2 brief). The second was an AGENTS §4 HOLD, released by the owner.
   - This entry lives on this branch until the next roadmap PR brings it to `main`.
+
+## P7-E E3b NTR consent terms, refusal, body record, Brothel date — PR #149 G6 (2026-12-21 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `f2f0227`.
+
+- **What changed.** E3b, per plan at `50ff8de5` (Correction 18 item 4):
+  - tier consent terms −5 / −10 / −20 on date and intimacy;
+  - the Corrupted 25 % refusal through the P7-C refusal path (`ntr-refuse` draw 1, saved seq);
+  - one shared Player body append for voluntary, forced and request intimacy, with extras at `ntr-extra` draw 2 (R06);
+  - the Brothel date (`NO_VENUE`, no hobby match, optional pending `venue`, old record = Tavern; R05);
+  - the `history.date` venue template;
+  - guard date-venue generation;
+  - the TASK-14 P3 case `E3B_RELOAD_PLEAS`.
+- **Merge.** PR #149 (`feat/p7e-e3b-ntr-consent-body`) was merged under G5 at 2026-12-21T07:07:55Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `f2f0227d15939bf5ff252e469b48282f17339d89`, with parents `2fdff22` and `349a776`.
+  - Accepted head: `349a776e90b6136dc47260a60622b38cb4d74518`.
+- **Trees.** The merge tree `df062e6d5118213d96fb3c999c4e23c7f9d64862` is identical to the accepted head tree.
+- **Main CI.** Quality Gate run [50748596332](https://github.com/tanntran2000/Build-Settlement/actions/runs/50748596332) (push, at the merge SHA). SUCCESS:
+  - unit: 212/212 files, 4,794/4,794 tests;
+  - smoke: 554/554 (19.6 min).
+- **Pre-merge.**
+  - Tester (cloud) at `349a776e`: gates 1–7 exit 0, unit 4,794, architecture 154; full `CI=1` smoke 554/554. Eight test files are identical to the frozen RED.
+  - Builder (TUF): focused 306/306; gates 7/7; smoke 554; first download 209,620 B gzip; timing warmed medians S1 21.545, S12 28.862, B 25.740 ms (cap 50, base `2fdff220`), result hashes identical to base.
+  - PR CI: run 50745596440 success; claude-review success.
+  - Review: Codex Cloud TASK-15, **VERDICT: PASS**, no findings (report `bdde127`, Claude review `a7a6e65`).
+    - The committed report came from a Codex run the owner started directly. Owner, verbatim: "Đúng là tôi".
+    - The TUF (2) launch in the PR #149 thread `6b28cb47-1d04-83ec-9096-e027154930a3` also passed and did not overwrite it.
+- **Evidence.** [`docs/verification/p7e-e3b-pr149/`](https://github.com/tanntran2000/Build-Settlement/tree/35cee258ec89092834bf9ab50789ecfb2c4ffddf/docs/verification/p7e-e3b-pr149) on `docs/p7-npc-design` (`35cee25`).
+- **Owner instructions** (verbatim): "Duyệt theo A"; "tiếp tục làm và xây đi"; standing approval "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy".
+- **Disclosed.** One setup HOLD (the oracle EOL repair was missing its first command; released by r1); no test edit after RED. This entry lives on this branch until the next roadmap PR brings it to `main`.
