@@ -1,0 +1,17 @@
+origin/main:packages/ui/src/CharacterLifeCity.svelte:6:  import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
+origin/main:packages/ui/src/CharacterLifeCity.svelte:61:  $: options = buildOptions(state,selectedId);
+origin/main:packages/ui/src/CharacterLifeCity.svelte:62:  $: if (!options.some(o=>o.typeId===typeId&&o.available)) typeId=options.find(o=>o.available)?.typeId??'';
+origin/main:packages/ui/src/CharacterLifeCity.svelte:69:    const message=assignBuildingWorkers(workers,selectedId,oncommand);
+origin/main:packages/ui/src/CharacterLifeCity.svelte:111:    <section class="card" aria-label="Manage tile">
+origin/main:packages/ui/src/CharacterLifeCity.svelte:127:                  {@const rooms = destination === MANSION_TILE_ID ? mansionRoomChoices(state, npcs, resident).filter(option => !option.reason) : []}
+origin/main:packages/ui/src/CharacterLifeCity.svelte:131:                    : !destinations.some(option => option.id === destination && option.free) ? 'That home has no free bed.'
+origin/main:packages/ui/src/CharacterLifeCity.svelte:146:                      <option value="" disabled>Choose a destination home</option>
+origin/main:packages/ui/src/CharacterLifeCity.svelte:147:                      {#each destinations as option (option.id)}
+origin/main:packages/ui/src/CharacterLifeCity.svelte:148:                        <option value={option.id} disabled={!option.free}>{option.label}{option.free ? '' : ' — No free bed'}</option>
+origin/main:packages/ui/src/CharacterLifeCity.svelte:156:                        <option value="">Choose a Mansion room</option>
+origin/main:packages/ui/src/CharacterLifeCity.svelte:157:                        {#each rooms as room (room.id)}<option value={room.id}>{room.label}</option>{/each}
+origin/main:packages/ui/src/CharacterLifeCity.svelte:189:        <details><summary>Building limits</summary><p>Maximum level: {definition.maxLevel}.</p></details>
+origin/main:packages/ui/src/CharacterLifeCity.svelte:211:      <label for="trial-type">Building type</label>
+origin/main:packages/ui/src/CharacterLifeCity.svelte:213:        {#each options as option}<option value={option.typeId} disabled={!option.available}>{option.label}</option>{/each}
+origin/main:packages/ui/src/CharacterLifeCity.svelte:216:      <button disabled={locked || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
+origin/main:packages/ui/src/CharacterLifeCity.svelte:217:        onclick={() => oncommand(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId })}>{selected.building ? 'Replace' : 'Build'}</button>

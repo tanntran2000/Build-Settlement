@@ -1,0 +1,4 @@
+The first draft-artifact verification command exited 1 at finalize-step0.cjs:69.
+Cause: its authority-quote presence check required the literal Tân, but STEP0-HOLD.md referred to the owner without that name. This was missing summary text, not an encoding conversion or product failure.
+Fix: added the actual owner name and authority quotes from the already-read brief to STEP0-HOLD.md. No product, test, source snapshot or expected assertion changed.
+The final invocation's result is recorded in FINAL-VERIFICATION.json and the tool output; SHA256SUMS.txt is generated only after all artifact checks finish.

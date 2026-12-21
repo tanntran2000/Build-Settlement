@@ -1,0 +1,19 @@
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:11:export const MAIN = 'e762c9d0ca3025347f17b38caba02ae9addec0d8';
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:12:export const TREE = '3a986f020969da8e5793260ae29d3a55758a3dbc';
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:23:  assert.equal(git('rev-parse', 'HEAD'), MAIN);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:24:  assert.equal(git('rev-parse', 'HEAD^{tree}'), TREE);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:75:  const baseline: Baseline = { sourceCommit: MAIN, sourceTree: TREE, capturedUtc: new Date().toISOString(),
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:98:  const baseline = readBaseline(); assert.equal(baseline.sourceCommit, MAIN); assert.equal(baseline.sourceTree, TREE);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:120:  const report = { sourceCommit: git('rev-parse', 'HEAD'), sourceTree: git('rev-parse', 'HEAD^{tree}'), baseCommit: E2B2_BASE, baseTree: E2B2_TREE,
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:140:      persist(); throw Error('E2A_MAIN_DISPATCH_FAILED ' + JSON.stringify(report.diagnostic));
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:163:      assert.equal(git('rev-parse', 'HEAD^{tree}'), E2B2_TREE);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:203:      persist(); process.stdout.write('E2A_MAIN_CHECKPOINT ' + JSON.stringify({ ...row, warmups: row.warmups.length, samples: row.samples.length }) + '\n');
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:206:    report.met = report.rows.every(row => row.median !== null && row.median < 50);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:208:    process.stdout.write('E2A_MAIN_TICK ' + JSON.stringify(report) + '\n'); return report;
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:212:    persist(); process.stdout.write('E2A_MAIN_DIAGNOSTIC ' + JSON.stringify(report.diagnostic) + '\n'); throw error;
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:217:export const E2B2_TREE = '94f8968bf71bfd3d7ce5ca95e748078d98d964fa';
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:390:it('preserves deterministic complete End Week for 100 NPCs across60 weeks', () => {
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:391:  const measurement = process.env.P7E_E2_MEASURE_MAIN ?? process.env.P7E_E2_MEASURE_CANDIDATE;
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:400:    populate(state, active ? [...Array<string>(50).fill('estate-2'), ...Array<string>(50).fill('house-5')] : [...Array<string>(30).fill('estate-1'), ...Array<string>(50).fill('estate-2'), ...Array<string>(20).fill('house-5')]);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:458:      expect(closed.next.bonds.length <= 250).toBe(true);
+origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:470:}, 600000);

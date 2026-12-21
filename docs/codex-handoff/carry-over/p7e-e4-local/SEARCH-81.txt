@@ -1,0 +1,328 @@
+origin/main:packages/core/src/medal/__tests__/loadout.test.ts:224:    const snapshot = JSON.parse(JSON.stringify(state));
+origin/main:packages/core/src/medal/__tests__/loadout.test.ts:228:    expect(state).toEqual(snapshot);
+origin/main:packages/core/src/medal/__tests__/loadout.test.ts:253:    const snapshot = JSON.parse(JSON.stringify(state));
+origin/main:packages/core/src/medal/__tests__/loadout.test.ts:257:    expect(state).toEqual(snapshot);
+origin/main:packages/core/src/medal/__tests__/projection.test.ts:111:    const snapshotState = JSON.stringify(state);
+origin/main:packages/core/src/medal/__tests__/projection.test.ts:112:    const snapshotRegistry = JSON.stringify(registry);
+origin/main:packages/core/src/medal/__tests__/projection.test.ts:117:    expect(JSON.stringify(state)).toBe(snapshotState);
+origin/main:packages/core/src/medal/__tests__/projection.test.ts:118:    expect(JSON.stringify(registry)).toBe(snapshotRegistry);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:140:      const snapshot = calculateSocialResources(cohortsA, INITIAL_BALANCE_PROFILE);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:142:      expect(snapshot).toEqual({
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:160:      const snapshot = calculateSocialResources(cohortsB, INITIAL_BALANCE_PROFILE);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:162:      expect(snapshot).toEqual({
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:172:      expect(snapshot.survivalFoodNeedMilli).not.toBe(snapshot.lifestyleFoodDemandMilli);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:188:      const snapshot = calculateSocialResources(cohorts, customProfileMap);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:190:      expect(snapshot.laborCapacityMilli).toBe(3000000); // 10000 * 3000 / 10 = 3,000,000
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:191:      expect(snapshot.purchaseDemandCapacityMilli).toBe(200000);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:192:      expect(snapshot.lifestyleFoodDemandMilli).toBe(200000);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:193:      expect(snapshot.survivalFoodNeedMilli).toBe(100000); // Vẫn dùng SOCIAL_RESOURCE_SCALE = 1000
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:214:      const snapshot = calculateSocialResources([], INITIAL_BALANCE_PROFILE);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:215:      expect(snapshot).toEqual({
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:232:      const snapshotBefore = JSON.stringify(cohorts);
+origin/main:packages/core/src/social/__tests__/pop01a_resource_core.test.ts:236:      expect(JSON.stringify(cohorts)).toBe(snapshotBefore);
+origin/main:packages/core/src/world/__tests__/generate.test.ts:99:it.each(['root', 'tiles', 'tile', 'actors', 'knowledge', 'resources'])('F2: snapshots %s descriptors without virtual property reads', kind => {
+origin/main:packages/core/src/world/__tests__/session.test.ts:9:// Independent approved scenario goldens; all unspecified tiles have no feature.
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:36:  const s=heldAndReady(),before=serializeCharacterLifeSave(s),rows=sessionToRecords('main',s),snapshot=structuredClone(rows);
+origin/main:packages/persistence/src/__tests__/craft-records.test.ts:38:  expect(rebuilt).toEqual(s);expect(serializeCharacterLifeSave(rebuilt)).toEqual(before);expect(rows.reverse()).toEqual(snapshot);
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:199:    const snapshot = () => JSON.stringify(bad.map((row, rowIndex) => rowIndex === index ? { ...row, value: entries } : row));
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:200:    const before = snapshot(), descriptors = Object.getOwnPropertyDescriptors(entries[0]); let error: unknown;
+origin/main:packages/persistence/src/__tests__/upgrade-v16.test.ts:207:    expect(snapshot()).toBe(before); expect(JSON.stringify(await store.read('v17'))).toBe(stored);
+origin/main:packages/persistence/src/character-life-save.ts:18:export function recoverV18NtrPlans<T>(snapshot: unknown, validate: (raw: unknown) => raw is T): snapshot is T {
+origin/main:packages/persistence/src/character-life-save.ts:20:  const npcs: unknown = Array.isArray(snapshot) ? snapshot
+origin/main:packages/persistence/src/character-life-save.ts:21:    : snapshot && typeof snapshot === 'object' ? Object.getOwnPropertyDescriptor(snapshot, 'npcs')?.value : undefined;
+origin/main:packages/persistence/src/character-life-save.ts:33:  if (!validate(snapshot)) return false;
+origin/main:packages/persistence/src/character-life-save.ts:40:    const snapshot = captureSaveData(session);
+origin/main:packages/persistence/src/character-life-save.ts:41:    const city = snapshot && typeof snapshot === 'object' ? Object.getOwnPropertyDescriptor(snapshot, 'city')?.value : undefined;
+origin/main:packages/persistence/src/character-life-save.ts:43:    if (!isCharacterLifeSessionState(snapshot)) return fail('INVALID_SAVE_STATE', INVALID_STATE);
+origin/main:packages/persistence/src/character-life-save.ts:44:    const text = JSON.stringify({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: SOCIETY_RULESET, state: snapshot });
+origin/main:packages/persistence/src/upgrade-v14.ts:85:    const snapshot = record(structuredClone(captureSaveData(raw)));
+origin/main:packages/persistence/src/upgrade-v14.ts:86:    return snapshot && mutate(snapshot) ? finish(snapshot) : null;
+origin/main:packages/persistence/src/upgrade-v14.ts:95:  return convert(raw, upgradeV15WorldSession, snapshot => {
+origin/main:packages/persistence/src/upgrade-v14.ts:96:    const city = record(snapshot.city);
+origin/main:packages/persistence/src/upgrade-v14.ts:101:function convertNpcWorld(snapshot: Data): boolean {
+origin/main:packages/persistence/src/upgrade-v14.ts:102:  const city = record(snapshot.city);
+origin/main:packages/persistence/src/upgrade-v14.ts:105:  return !!mansion && placeResidents(city as unknown as TileTrialState, mansion, snapshot.npcs);
+origin/main:packages/persistence/src/upgrade-v14.ts:114:  return convert(raw, snapshot => upgradeV15Session(snapshot, upgradeWeek), snapshot => {
+origin/main:packages/persistence/src/upgrade-v14.ts:115:    const player = record(snapshot.player);
+origin/main:packages/persistence/src/upgrade-v14.ts:116:    if (!player || Object.hasOwn(player, 'needs') || !convertNpcWorld(snapshot)) return false;
+origin/main:packages/persistence/src/upgrade-v15.ts:31:function convert<T>(raw: unknown, mutate: (snapshot: Data) => boolean, finish: (value: unknown) => T | null): T | null {
+origin/main:packages/persistence/src/upgrade-v15.ts:33:    const snapshot: unknown = structuredClone(captureSaveData(raw));
+origin/main:packages/persistence/src/upgrade-v15.ts:34:    return record(snapshot) && mutate(snapshot) ? finish(snapshot) : null;
+origin/main:packages/persistence/src/upgrade-v15.ts:42:  return convert(raw, snapshot => cityToV16(snapshot.city), upgradeV16WorldSession);
+origin/main:packages/persistence/src/upgrade-v15.ts:45:  return convert(raw, snapshot => cityToV16(snapshot.city) && npcsToV16(snapshot.npcs), upgradeV16NpcWorldSession);
+origin/main:packages/persistence/src/upgrade-v15.ts:49:  return convert(raw, snapshot => {
+origin/main:packages/persistence/src/upgrade-v15.ts:50:    const player = snapshot.player;
+origin/main:packages/persistence/src/upgrade-v15.ts:51:    if (!isV15PlayerCharacter(player) || !record(player) || !record(snapshot.city) ||
+origin/main:packages/persistence/src/upgrade-v15.ts:52:        !record(snapshot.city.world) || snapshot.city.world.week !== week ||
+origin/main:packages/persistence/src/upgrade-v15.ts:53:        !cityToV16(snapshot.city) || !npcsToV16(snapshot.npcs)) return false;
+origin/main:packages/persistence/src/upgrade-v15.ts:57:  }, snapshot => upgradeV16Session(snapshot, week));
+origin/main:packages/persistence/src/upgrade-v16.ts:37:function convert<T>(raw: unknown, change: (snapshot: Data) => unknown, finish: (value: unknown) => T | null): T | null {
+origin/main:packages/persistence/src/upgrade-v16.ts:39:    const snapshot: unknown = structuredClone(captureSaveData(raw));
+origin/main:packages/persistence/src/upgrade-v16.ts:40:    if (!record(snapshot)) return null;
+origin/main:packages/persistence/src/upgrade-v16.ts:41:    return finish(change(snapshot));
+origin/main:packages/persistence/src/upgrade-v16.ts:46:  return convert(raw, snapshot => cityToV17(snapshot) ? snapshot : null, upgradeV17City);
+origin/main:packages/persistence/src/upgrade-v16.ts:49:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, upgradeV17WorldSession);
+origin/main:packages/persistence/src/upgrade-v16.ts:52:  return convert(raw, snapshot => {
+origin/main:packages/persistence/src/upgrade-v16.ts:53:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs']) || !cityToV17(snapshot.city) || !npcsToV17(snapshot.npcs, snapshot.city)) return null;
+origin/main:packages/persistence/src/upgrade-v16.ts:54:    return { city: snapshot.city, outside: snapshot.outside, npcs: snapshot.npcs, bonds: [] };
+origin/main:packages/persistence/src/upgrade-v16.ts:59:  return convert(raw, snapshot => {
+origin/main:packages/persistence/src/upgrade-v16.ts:60:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'player', 'profiles']) || !isV16PlayerCharacter(snapshot.player) ||
+origin/main:packages/persistence/src/upgrade-v16.ts:61:        !record(snapshot.player) || !cityToV17(snapshot.city) || snapshot.city.world.week !== week ||
+origin/main:packages/persistence/src/upgrade-v16.ts:62:        !npcsToV17(snapshot.npcs, snapshot.city)) return null;
+origin/main:packages/persistence/src/upgrade-v16.ts:63:    return { city: snapshot.city, outside: snapshot.outside, npcs: snapshot.npcs, bonds: [],
+origin/main:packages/persistence/src/upgrade-v16.ts:64:      player: { ...snapshot.player, road: { light: 0, dark: 0, trait: null } }, profiles: snapshot.profiles };
+origin/main:packages/persistence/src/upgrade-v17.ts:27:function convert<T>(raw: unknown, change: (snapshot: Data) => unknown, valid: (value: unknown) => value is T): T | null {
+origin/main:packages/persistence/src/upgrade-v17.ts:30:    const snapshot: unknown = structuredClone(captureSaveData(raw));
+origin/main:packages/persistence/src/upgrade-v17.ts:31:    if (!record(snapshot)) return null;
+origin/main:packages/persistence/src/upgrade-v17.ts:32:    const next = change(snapshot);
+origin/main:packages/persistence/src/upgrade-v17.ts:38:  return convert(raw, snapshot => cityToV18(snapshot) ? snapshot : null, isTileTrialState);
+origin/main:packages/persistence/src/upgrade-v17.ts:41:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV18(snapshot.city) ? snapshot : null, isWorldSessionState);
+origin/main:packages/persistence/src/upgrade-v17.ts:44:  return convert(raw, snapshot => {
+origin/main:packages/persistence/src/upgrade-v17.ts:45:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) || !cityToV18(snapshot.city) || !npcsToV18(snapshot.npcs)) return null;
+origin/main:packages/persistence/src/upgrade-v17.ts:46:    return snapshot;
+origin/main:packages/persistence/src/upgrade-v17.ts:51:  return convert(raw, snapshot => {
+origin/main:packages/persistence/src/upgrade-v17.ts:52:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) ||
+origin/main:packages/persistence/src/upgrade-v17.ts:53:        !cityToV18(snapshot.city) || snapshot.city.world.week !== week || !npcsToV18(snapshot.npcs)) return null;
+origin/main:packages/persistence/src/upgrade-v17.ts:54:    return snapshot;
+origin/main:packages/persistence/src/world-session-save.ts:51:    const snapshot = captureSaveData(session);
+origin/main:packages/persistence/src/world-session-save.ts:52:    const city = snapshot && typeof snapshot === 'object' ? Object.getOwnPropertyDescriptor(snapshot, 'city')?.value : undefined;
+origin/main:packages/persistence/src/world-session-save.ts:54:    if (!isWorldSessionState(snapshot)) return fail('INVALID_SAVE_STATE', 'Export requires a valid world session in Planning.');
+origin/main:packages/persistence/src/world-session-save.ts:55:    const text = JSON.stringify({ format: WORLD_SESSION_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: SOCIETY_RULESET, state: snapshot });
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:3:import { CATALOG_SEEDS, runCatalogScenario } from './fixtures/make-catalog-golden.js';
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:5:const golden = JSON.parse(readFileSync(new URL('./fixtures/catalog-golden.json', import.meta.url), 'utf8')) as ReturnType<typeof runCatalogScenario>[];
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:9:  expect(actual).toEqual(golden.find(entry => entry.seed === seed));
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:24:    const { runCatalogScenario: mutated } = await import('./fixtures/make-catalog-golden.js');
+origin/main:packages/simulation/src/__tests__/catalog-golden.test.ts:26:    expect(actual.session).not.toBe(golden[0].session);
+origin/main:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:5:Command: node packages/simulation/src/__tests__/fixtures/golden-path-diff.ts C:/Users/Admin/.t3/local-drafts/p6a-prA/catalog-golden-before.json packages/simulation/src/__tests__/fixtures/catalog-golden.json
+origin/main:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:9:SHA256 fd0f47398dc870e68ccef156dda7d588ffcd5937a7e4437820a3ab8a11147e5e C:/Users/Admin/.t3/local-drafts/p6a-prA/catalog-golden-before.json
+origin/main:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:10:SHA256 f5e1ee1317efb26d893480fdbe9265e3bdfa88457d859074f35f3afe86bc5edb packages/simulation/src/__tests__/fixtures/catalog-golden.json
+origin/main:packages/simulation/src/__tests__/fixtures/golden-path-diff.ts:1:// node packages/simulation/src/__tests__/fixtures/golden-path-diff.ts BEFORE AFTER
+origin/main:packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts:1:// Generate once, before extraction: GENERATE_CATALOG_GOLDEN=1 npx vitest run packages/simulation/src/__tests__/catalog-golden.test.ts
+origin/main:packages/simulation/src/__tests__/fixtures/make-catalog-golden.ts:61:  writeFileSync(new URL('./catalog-golden.json', import.meta.url), JSON.stringify(fixture, null, 2) + '\n', { encoding: 'utf8', flag: 'wx' });
+origin/main:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:7:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:63:const oldGolden = readBase(golden), newGolden = readFileSync(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:64:console.log(golden, sha(oldGolden), '→', sha(newGolden));
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:8:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:35:const beforeBytes = oldBytes(golden), afterBytes = readFileSync(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:41:  assert.deepEqual(newSummary, oldSummary, 'golden scenario order/metadata/report counters changed');
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:52:for (const file of ['make-catalog-golden.ts', 'p6b-path-diff.ts', 'p6b-path-diff.txt']) {
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:58:console.log(`PASS: ${before.length} golden seeds, ${newNames.length} new v9 scenarios; only ruleset/items state paths change; all ${historical.length} historical fixtures are byte-identical; original generator/P6-A path evidence Git blobs unchanged.`);
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:213:PASS: 3 golden seeds, 10 new v9 scenarios; only ruleset/items state paths change; all 53 historical fixtures are byte-identical; original generator/P6-A path evidence Git blobs unchanged.
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-path-diff.ts:8:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-path-diff.ts:35:const raw = pair(golden), before = JSON.parse(raw.before.toString('utf8')), after = JSON.parse(raw.after.toString('utf8'));
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-path-diff.ts:49:console.log(`PASS: 3 golden seeds satisfy the PR B path allowlist; exactly 2 v8 fixtures change only city.society.items.*; ${unchanged} other fixture files are byte-identical.`);
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-path-diff.txt:7:WORKING_STATUS="M packages/core/src/__tests__/catalog-data.test.ts\n M packages/core/src/data/buildings.json\n M packages/core/src/data/validate.ts\n M packages/core/src/trial/__tests__/society-map.test.ts\n M packages/persistence/src/__tests__/fixtures/society-v8/life-5-weeks.json\n M packages/persistence/src/__tests__/fixtures/society-v8/life-laws.json\n M packages/simulation/src/__tests__/character-life-observation.test.ts\n M packages/simulation/src/__tests__/crime-fixtures.test.ts\n M packages/simulation/src/__tests__/fixtures/catalog-golden.json\n M packages/simulation/src/character-life-command.ts\n M tests/e2e/crime.spec.ts\n?? packages/simulation/src/__tests__/fixtures/p6b-path-diff.ts\n?? packages/simulation/src/__tests__/lord-health.test.ts"
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-path-diff.txt:11:File: packages/simulation/src/__tests__/fixtures/catalog-golden.json
+origin/main:packages/simulation/src/__tests__/fixtures/p6b-path-diff.txt:178:PASS: 3 golden seeds satisfy the PR B path allowlist; exactly 2 v8 fixtures change only city.society.items.*; 51 other fixture files are byte-identical.
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:9:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:66:  const before = JSON.parse(original(golden).toString('utf8')), after = JSON.parse(readFileSync(golden, 'utf8'));
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:71:    decoded(oldText, newText, `golden seed ${oldSummary.seed}`); seeds++;
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:74:const protectedFiles = tracked('packages/simulation/src/__tests__/fixtures').filter(file => file !== golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:79:console.log(`PASS: ${seeds} golden seeds, ${newNames.length} v10 scenarios, ${changedLeaves} allowed state leaves; envelopes only 09 -> 10; ${historical.length} historical fixtures and ${protectedFiles.length} generator/evidence blobs unchanged; forbidden paths=0.`);
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:24:golden seed 0: 70 leaves: city.society.rulesetId, npcs.0.life.mind, npcs.0.life.lust, npcs.0.life.lustBase, npcs.0.life.arousal, npcs.0.life.stress, npcs.0.life.beauty, npcs.0.life.birthWeek, npcs.0.life.origin, npcs.0.life.hobbies.0, npcs.0.life.hobbies.1, npcs.0.life.working, npcs.0.life.sexExp.hand.level, npcs.0.life.sexExp.hand.exp, npcs.0.life.sexExp.mouth.level, npcs.0.life.sexExp.mouth.exp, npcs.0.life.sexExp.breast.level, npcs.0.life.sexExp.breast.exp, npcs.0.life.sexExp.vagina.level, npcs.0.life.sexExp.vagina.exp, npcs.0.life.sexExp.ass.level, npcs.0.life.sexExp.ass.exp, npcs.0.life.history.counters, npcs.0.life.history.recent, npcs.1.life.mind, npcs.1.life.lust, npcs.1.life.lustBase, npcs.1.life.arousal, npcs.1.life.stress, npcs.1.life.beauty, npcs.1.life.birthWeek, npcs.1.life.origin, npcs.1.life.hobbies.0, npcs.1.life.hobbies.1, npcs.1.life.working, npcs.1.life.sexExp.hand.level, npcs.1.life.sexExp.hand.exp, npcs.1.life.sexExp.mouth.level, npcs.1.life.sexExp.mouth.exp, npcs.1.life.sexExp.breast.level, npcs.1.life.sexExp.breast.exp, npcs.1.life.sexExp.vagina.level, npcs.1.life.sexExp.vagina.exp, npcs.1.life.sexExp.ass.level, npcs.1.life.sexExp.ass.exp, npcs.1.life.history.counters, npcs.1.life.history.recent, npcs.2.life.mind, npcs.2.life.lust, npcs.2.life.lustBase, npcs.2.life.arousal, npcs.2.life.stress, npcs.2.life.beauty, npcs.2.life.birthWeek, npcs.2.life.origin, npcs.2.life.hobbies.0, npcs.2.life.hobbies.1, npcs.2.life.working, npcs.2.life.sexExp.hand.level, npcs.2.life.sexExp.hand.exp, npcs.2.life.sexExp.mouth.level, npcs.2.life.sexExp.mouth.exp, npcs.2.life.sexExp.breast.level, npcs.2.life.sexExp.breast.exp, npcs.2.life.sexExp.vagina.level, npcs.2.life.sexExp.vagina.exp, npcs.2.life.sexExp.ass.level, npcs.2.life.sexExp.ass.exp, npcs.2.life.history.counters, npcs.2.life.history.recent
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:25:golden seed 0: SHA256 before=b1d865c84b117fce2c3d3cfa61b745e0ac0ae05edbc33c7680a40b0160288195 after=5d6342f1149af7782fbadd7a02dc2c42a257519d48ad0f9151c591e0a3f76427
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:26:golden seed 42: 70 leaves: city.society.rulesetId, npcs.0.life.mind, npcs.0.life.lust, npcs.0.life.lustBase, npcs.0.life.arousal, npcs.0.life.stress, npcs.0.life.beauty, npcs.0.life.birthWeek, npcs.0.life.origin, npcs.0.life.hobbies.0, npcs.0.life.hobbies.1, npcs.0.life.working, npcs.0.life.sexExp.hand.level, npcs.0.life.sexExp.hand.exp, npcs.0.life.sexExp.mouth.level, npcs.0.life.sexExp.mouth.exp, npcs.0.life.sexExp.breast.level, npcs.0.life.sexExp.breast.exp, npcs.0.life.sexExp.vagina.level, npcs.0.life.sexExp.vagina.exp, npcs.0.life.sexExp.ass.level, npcs.0.life.sexExp.ass.exp, npcs.0.life.history.counters, npcs.0.life.history.recent, npcs.1.life.mind, npcs.1.life.lust, npcs.1.life.lustBase, npcs.1.life.arousal, npcs.1.life.stress, npcs.1.life.beauty, npcs.1.life.birthWeek, npcs.1.life.origin, npcs.1.life.hobbies.0, npcs.1.life.hobbies.1, npcs.1.life.working, npcs.1.life.sexExp.hand.level, npcs.1.life.sexExp.hand.exp, npcs.1.life.sexExp.mouth.level, npcs.1.life.sexExp.mouth.exp, npcs.1.life.sexExp.breast.level, npcs.1.life.sexExp.breast.exp, npcs.1.life.sexExp.vagina.level, npcs.1.life.sexExp.vagina.exp, npcs.1.life.sexExp.ass.level, npcs.1.life.sexExp.ass.exp, npcs.1.life.history.counters, npcs.1.life.history.recent, npcs.2.life.mind, npcs.2.life.lust, npcs.2.life.lustBase, npcs.2.life.arousal, npcs.2.life.stress, npcs.2.life.beauty, npcs.2.life.birthWeek, npcs.2.life.origin, npcs.2.life.hobbies.0, npcs.2.life.hobbies.1, npcs.2.life.working, npcs.2.life.sexExp.hand.level, npcs.2.life.sexExp.hand.exp, npcs.2.life.sexExp.mouth.level, npcs.2.life.sexExp.mouth.exp, npcs.2.life.sexExp.breast.level, npcs.2.life.sexExp.breast.exp, npcs.2.life.sexExp.vagina.level, npcs.2.life.sexExp.vagina.exp, npcs.2.life.sexExp.ass.level, npcs.2.life.sexExp.ass.exp, npcs.2.life.history.counters, npcs.2.life.history.recent
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:27:golden seed 42: SHA256 before=2cba4e4f67a947ae5189be89220212dc8d7a00f80e070c83aff0efb36142c8f4 after=786f030b48e82348239df86a3c42997ba5759f016f988074969148492ead752c
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:28:golden seed 20261028: 70 leaves: city.society.rulesetId, npcs.0.life.mind, npcs.0.life.lust, npcs.0.life.lustBase, npcs.0.life.arousal, npcs.0.life.stress, npcs.0.life.beauty, npcs.0.life.birthWeek, npcs.0.life.origin, npcs.0.life.hobbies.0, npcs.0.life.hobbies.1, npcs.0.life.working, npcs.0.life.sexExp.hand.level, npcs.0.life.sexExp.hand.exp, npcs.0.life.sexExp.mouth.level, npcs.0.life.sexExp.mouth.exp, npcs.0.life.sexExp.breast.level, npcs.0.life.sexExp.breast.exp, npcs.0.life.sexExp.vagina.level, npcs.0.life.sexExp.vagina.exp, npcs.0.life.sexExp.ass.level, npcs.0.life.sexExp.ass.exp, npcs.0.life.history.counters, npcs.0.life.history.recent, npcs.1.life.mind, npcs.1.life.lust, npcs.1.life.lustBase, npcs.1.life.arousal, npcs.1.life.stress, npcs.1.life.beauty, npcs.1.life.birthWeek, npcs.1.life.origin, npcs.1.life.hobbies.0, npcs.1.life.hobbies.1, npcs.1.life.working, npcs.1.life.sexExp.hand.level, npcs.1.life.sexExp.hand.exp, npcs.1.life.sexExp.mouth.level, npcs.1.life.sexExp.mouth.exp, npcs.1.life.sexExp.breast.level, npcs.1.life.sexExp.breast.exp, npcs.1.life.sexExp.vagina.level, npcs.1.life.sexExp.vagina.exp, npcs.1.life.sexExp.ass.level, npcs.1.life.sexExp.ass.exp, npcs.1.life.history.counters, npcs.1.life.history.recent, npcs.2.life.mind, npcs.2.life.lust, npcs.2.life.lustBase, npcs.2.life.arousal, npcs.2.life.stress, npcs.2.life.beauty, npcs.2.life.birthWeek, npcs.2.life.origin, npcs.2.life.hobbies.0, npcs.2.life.hobbies.1, npcs.2.life.working, npcs.2.life.sexExp.hand.level, npcs.2.life.sexExp.hand.exp, npcs.2.life.sexExp.mouth.level, npcs.2.life.sexExp.mouth.exp, npcs.2.life.sexExp.breast.level, npcs.2.life.sexExp.breast.exp, npcs.2.life.sexExp.vagina.level, npcs.2.life.sexExp.vagina.exp, npcs.2.life.sexExp.ass.level, npcs.2.life.sexExp.ass.exp, npcs.2.life.history.counters, npcs.2.life.history.recent
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:29:golden seed 20261028: SHA256 before=cb9e0b9917c3c2cf1fa6b7214aa07b9a0449483d05511e1b6aedff20616aca84 after=a2d4cbfb9534c7f9ebed9591e683efd4517b161d2f51dec362f118335bb59f1c
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:30:PASS: 3 golden seeds, 10 v10 scenarios, 841 allowed state leaves; envelopes only 09 -> 10; 63 historical fixtures and 9 generator/evidence blobs unchanged; forbidden paths=0.
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:9:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:60:const before = JSON.parse(original(golden).toString('utf8'));
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:61:const after = JSON.parse(readFileSync(golden, 'utf8'));
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:67:  decoded(oldSession, newSession, `golden seed ${oldSummary.seed}`, 12);
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:69:const protectedArtifacts = tracked('packages/simulation/src/__tests__/fixtures').filter(file => file !== golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:73:console.log(`PASS: 3 golden seeds, 2 changed v10 fixtures, ${leaves} allowed life leaves; envelopes and tile-society-10 unchanged; 71 fixtures (63 historical, 8 current) and 11 generator/evidence blobs unchanged; forbidden paths=0.`);
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:6:golden seed 0: 12 allowed leaves: npcs.0.life.arousal, npcs.0.life.history.counters.birthday, npcs.0.life.history.recent.0.week, npcs.0.life.history.recent.0.kind, npcs.1.life.arousal, npcs.1.life.history.counters.birthday, npcs.1.life.history.recent.0.week, npcs.1.life.history.recent.0.kind, npcs.2.life.arousal, npcs.2.life.history.counters.birthday, npcs.2.life.history.recent.0.week, npcs.2.life.history.recent.0.kind
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:7:golden seed 0: SHA256 before=5d6342f1149af7782fbadd7a02dc2c42a257519d48ad0f9151c591e0a3f76427 after=3e3f02c6c158cbf25027812649889b193743446953db46a9420612876c588cb7
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:8:golden seed 42: 12 allowed leaves: npcs.0.life.arousal, npcs.0.life.history.counters.birthday, npcs.0.life.history.recent.0.week, npcs.0.life.history.recent.0.kind, npcs.1.life.arousal, npcs.1.life.history.counters.birthday, npcs.1.life.history.recent.0.week, npcs.1.life.history.recent.0.kind, npcs.2.life.arousal, npcs.2.life.history.counters.birthday, npcs.2.life.history.recent.0.week, npcs.2.life.history.recent.0.kind
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:9:golden seed 42: SHA256 before=786f030b48e82348239df86a3c42997ba5759f016f988074969148492ead752c after=2eebeecb454d55cc9204f2ca3e91f45fbd281990bc325aa287c32a7ed1f4942b
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:10:golden seed 20261028: 12 allowed leaves: npcs.0.life.arousal, npcs.0.life.history.counters.birthday, npcs.0.life.history.recent.0.week, npcs.0.life.history.recent.0.kind, npcs.1.life.arousal, npcs.1.life.history.counters.birthday, npcs.1.life.history.recent.0.week, npcs.1.life.history.recent.0.kind, npcs.2.life.arousal, npcs.2.life.history.counters.birthday, npcs.2.life.history.recent.0.week, npcs.2.life.history.recent.0.kind
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:11:golden seed 20261028: SHA256 before=a2d4cbfb9534c7f9ebed9591e683efd4517b161d2f51dec362f118335bb59f1c after=6a186904f028df52929f6e226b4513fcd880abca6dbdfaaabfc378592abc5867
+origin/main:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.txt:12:PASS: 3 golden seeds, 2 changed v10 fixtures, 42 allowed life leaves; envelopes and tile-society-10 unchanged; 71 fixtures (63 historical, 8 current) and 11 generator/evidence blobs unchanged; forbidden paths=0.
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:7:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:16:const baseline = original(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:17:const candidate = readFileSync(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:31:assert.equal(candidate.toString('utf8'), JSON.stringify(nextGolden, null, 2) + '\n', 'catalog golden exceeds the B2 allowed paths');
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:57:console.log('PASS: 3 golden seeds, ' + historical.length + ' byte-identical historical fixtures, 10 v12 siblings. Forbidden paths: 0.');
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.txt:7:PASS: 3 golden seeds, 83 byte-identical historical fixtures, 10 v12 siblings. Forbidden paths: 0.
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:7:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:27:const oldGolden = old(golden), currentGolden = readFileSync(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:49:console.log('PASS: ' + rows.length + ' golden seeds, ' + historical.length + ' byte-identical historical fixtures, ' +
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.txt:7:PASS: 3 golden seeds, 93 byte-identical historical fixtures, 10 v13 siblings. Forbidden paths: 0.
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:7:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:25:const oldGolden = original(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:26:const newGolden = readFileSync(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:75:console.log(`PASS: 3 golden seeds, exactly 5 additions to each catalog, ${historical.length} preserved historical fixtures, 10 v11 siblings. Forbidden paths: 0.`);
+origin/main:packages/simulation/src/__tests__/fixtures/p7b-path-diff.txt:7:PASS: 3 golden seeds, exactly 5 additions to each catalog, 73 preserved historical fixtures, 10 v11 siblings. Forbidden paths: 0.
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:8:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:71:const oldGolden = readBase(golden).toString('utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:77:  writeFileSync(golden, JSON.stringify(generated, null, 2) + '\n', 'utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:81:const newGolden = readFileSync(golden, 'utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:82:lines.push(golden + ': ' + sha(oldGolden) + ' -> ' + sha(newGolden));
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:106:writeFileSync('C:/Users/Admin/.t3/local-drafts/p7c-prC1/delivery/golden-path-diff.txt', proof, 'utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:2:packages/simulation/src/__tests__/fixtures/catalog-golden.json: 2c3283692ee64aa66910c6687050f24e6fa5dc7c9b7e30b1f33069f83d42fbf1 -> 49497882e5d14dbe1bd4390570f9609fa8bdfd7db1376a11fd420ea544d1187d
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:1:// Node 24; --generate writes the approved v17 fixtures and golden exactly once.
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:8:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:54:const oldGolden = readBase(golden).toString('utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:59:lines.push(golden + ': ' + sha(oldGolden) + ' -> ' + sha(newGolden));
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:90:  assert.equal(sha(readFileSync(golden)), sha(oldGolden), 'golden may only be generated once');
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:93:  writeFileSync(golden, newGolden, 'utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:95:assert.equal(readFileSync(golden, 'utf8'), newGolden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:98:lines.push('Nine current life fixtures and three golden scenarios contain no NPCs; each gains only empty bonds and zero road.');
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:2:packages/simulation/src/__tests__/fixtures/catalog-golden.json: 49497882e5d14dbe1bd4390570f9609fa8bdfd7db1376a11fd420ea544d1187d -> b05f9c46dbd2882e84e828a9f4cf6d94e4c36485f9042139c3218bd2909daafd
+origin/main:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:45:Nine current life fixtures and three golden scenarios contain no NPCs; each gains only empty bonds and zero road.
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:1:// Node 24. --generate writes the approved fixtures, frozen main baseline and golden once.
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:10:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:22:  if (life) assert.deepEqual(value.state.npcs, [], 'Frozen current fixtures and golden contain no NPCs');
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:42:const oldGolden = readBase(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:52:lines.push(golden + ' SHA-256: ' + sha(oldGolden) + ' -> ' + sha(nextGolden));
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:103:  assert.equal(sha(readFileSync(golden, 'utf8')), sha(oldGolden), 'golden may only be regenerated once');
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:108:  writeFileSync(golden, nextGolden, 'utf8');
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:110:assert.equal(readFileSync(golden, 'utf8'), nextGolden);
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:114:lines.push('Ten v18 fixtures and three golden scenarios verified; zero changes outside approved paths.');
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:42:packages/simulation/src/__tests__/fixtures/catalog-golden.json SHA-256: b05f9c46dbd2882e84e828a9f4cf6d94e4c36485f9042139c3218bd2909daafd -> 695495bf10edcb354247ef19af45352e08d851501c090c1961bc752adc455b03
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:47:Ten v18 fixtures and three golden scenarios verified; zero changes outside approved paths.
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:185:      const snapshot = structuredClone(state), snapshotPath = output + '.' + label + '-input.json';
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:186:      const inputText = JSON.stringify(snapshot, null, 2) + '\n';
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:188:      writeFileSync(snapshotPath, inputText, { encoding: 'utf8', flag: 'wx' });
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:189:      const row: TimingRow = { label, npcs: snapshot.npcs.length, onRoute: onRouteCount(snapshot), bonds: snapshot.bonds.length,
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:190:        week: snapshot.city.world.week, cold: null, warmups: [], samples: [], inputSha256: createHash('sha256').update(inputText).digest('hex'), median: null, p95: null, max: null, resultSha256: null };
+origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:193:        const source = structuredClone(snapshot), { result, milliseconds } = dispatch(source, { type: 'END_WEEK' }, stage, index);
+origin/main:packages/simulation/src/__tests__/fixtures/review-fix1-path-diff.ts:9:const golden = 'packages/simulation/src/__tests__/fixtures/catalog-golden.json';
+origin/main:packages/simulation/src/__tests__/fixtures/review-fix1-path-diff.ts:38:const [oldGolden, newGolden] = readPair(golden);
+origin/main:packages/simulation/src/__tests__/fixtures/review-fix1-path-diff.txt:3:File: packages/simulation/src/__tests__/fixtures/catalog-golden.json
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:104:function snapshot(value: unknown): string {
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:106:  if (text === undefined) throw Error('A session snapshot must be JSON.');
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:109:function hash(value: unknown): string { return createHash('sha256').update(snapshot(value), 'utf8').digest('hex'); }
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:126:    calls++; input = session(value); before = snapshot(input);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:135:  expect(snapshot(input)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:143:    input = session(value); before = snapshot(input);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:154:  expect(snapshot(input)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:165:    inputs.push({ value: state, before: snapshot(state) });
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:173:  for (const input of inputs) expect(snapshot(input.value)).toBe(input.before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:181:    input = session(value); before = snapshot(input);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:189:  expect(snapshot(input)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:198:    input = session(value); before = snapshot(input);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:207:  expect(snapshot(input)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:259:  expect(snapshot(plain.seen[2])).toBe(snapshot(loaded.seen[2]));
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:271:  const before = snapshot(report), random = createSeededRandom(1);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:277:  for (const value of draws) expect(value).toEqual(JSON.parse(snapshot(value)));
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:278:  expect(snapshot(report)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:326:  const before = snapshot(fallen), beforeHash = hash(fallen);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:328:  expect(snapshot(fallen)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:349:  expect(snapshot(fallen)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:376:  expect(snapshot(plain.inputs[1])).toBe(snapshot(loaded.inputs[1]));
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:393:  const tape = structuredClone(baseline.commands), beforeTape = snapshot(tape);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:398:  expect(snapshot(tape)).toBe(beforeTape);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:401:  const file = run.toReplay(RUN, failed), beforeFile = snapshot(file);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:410:  expect(snapshot(file)).toBe(beforeFile);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:425:    const state = deepFreeze(fresh()), before = snapshot(state);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:428:    expect(snapshot(state)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:458:  expect(snapshot(inputs[0])).toBe(snapshot(fresh()));
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:462:  const { run } = bot(), state = deepFreeze(fresh()), before = snapshot(state);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:465:  expect(snapshot(state)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:486:  for (const command of out.commands) expect(command).toEqual(JSON.parse(snapshot(command)));
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:542:  const state = mainFixture('hall-39', 1), before = snapshot(state); change(state);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:543:  const invalid = snapshot(state);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:545:  expect(snapshot(state)).toBe(invalid); expect(snapshot(mainFixture('hall-39', 1))).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:565:  expect(properties.checkStep(before, snapshot(before), { success: true, next }, false)).toStrictEqual({
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:574:  type Tracker = { observe(npcs: readonly core.WorldNpc[], workWeek: number): void; snapshot(): unknown };
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:577:  const source = snapshot(s); tracker.observe(s.npcs.slice(0, 3), 1);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:578:  expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 1, reached: { curious: 3, willing: 2, corrupted: 1 } });
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:581:  expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 40, reached: { curious: 4, willing: 3, corrupted: 2 } });
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:582:  expect(snapshot(s)).toBe(source);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:592:  const before = snapshot(state), found = new Map<string, unknown>();
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:615:  expect(snapshot(state)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:622:  const s = built.next, before = snapshot(s); let found: unknown;
+origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts:630:  expect(properties.checkStep(s, before, result, true)).toBe(null); expect(snapshot(s)).toBe(before);
+origin/main:packages/simulation/src/__tests__/guard-bot/run.ts:97:    snapshot(): NtrTierDiagnostic {
+origin/main:packages/simulation/src/__tests__/guard-bot/run.ts:190:    result.ntrTiers = ntrTiers.snapshot();
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:362:  const snapshot = structuredClone(s), originalBytes = bytes(s), live = end(s), reloaded = end(imported(s));
+origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts:363:  expect(live).toStrictEqual(reloaded); expect(live.next.npcs.map(npc => npc.arc.stage)).toStrictEqual([1, 1]); expect(s).toStrictEqual(snapshot); expect(bytes(s)).toBe(originalBytes);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:161:  const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:170:  expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:181:    const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:189:    expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:202:  const snapshot = structuredClone(input), before = bytes(input), reloaded = imported(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:210:  expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:250:  const snapshot = structuredClone(input), before = bytes(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:259:  expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:269:  const snapshot = structuredClone(input), before = bytes(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:278:  expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:288:  const snapshot = structuredClone(input), before = bytes(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:297:  expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:307:  const snapshot = structuredClone(input), before = bytes(input);
+origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts:315:  expect(input).toStrictEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:86:  const snapshot=()=>({npc:core.generateNpc(42,1,'guild',0),rivals:core.auctionRivals(42,1,'auction-house'),item:core.itemRandom(42,2,'find')(),crime:core.crimeRandom(42,2)(),home:core.homeRobberyRoll(42,2,'home-robbery')});
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:87:  const before=snapshot();
+origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:89:  for(const seed of [0,42,2026]) core.npcLifeRandom(seed,'act:2:0:sexExp')(); expect(snapshot()).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:111:  const snapshot = () => ({ generated: [0, 42, 2026].map(seed => core.generateNpc(seed, 7, 'guild', 0)), rivals: core.auctionRivals(42, 12, 'auction-house'), item: core.itemRandom(42, 12, 'find')(), crime: core.crimeRandom(42, 12)(), robbery: core.homeRobberyRoll(42, 12, 'home-robbery'), consent: core.actionRoll(42, 12, 0, 'consent'), force: core.actionRoll(42, 12, 0, 'force'), experience: random.original!(42, 'act:12:0:sexExp')() });
+origin/main:packages/simulation/src/__tests__/npc-secrets.test.ts:112:  const before = snapshot(), s = eligible(2); vi.mocked(core.npcLifeRandom).mockClear(); fn(s, input(s)); expect(vi.mocked(core.npcLifeRandom).mock.calls).toStrictEqual(s.npcs.map(npc => [42, `secret-reveal:12:${npc.character.id}`])); expect(snapshot()).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:265:  const snapshot = { ...world.value, city: build.nextState };
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:266:  const before = structuredClone(snapshot);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:267:  expect(snapshot.city.tiles.find(tile => tile.id === 'service-1')!.building?.typeId).toBe('guild');
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:268:  expect(snapshot.city.world.settlements[snapshot.city.world.activeSettlementId!].inventory.gold).toBe(112_000);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:269:  const encoded = serializeWorldSessionSave(snapshot);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:271:    type: 'LOAD_TRIAL', snapshot: snapshot.city, expectedRevision: world.value.city.revision,
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:274:  expect(snapshot).toStrictEqual(before);
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:278:  expect(deserializeWorldSessionSave(encoded.text)).toStrictEqual({ success: true, state: snapshot });
+origin/main:packages/simulation/src/__tests__/replay-checkpoint.test.ts:279:  expect(loaded.nextState).toStrictEqual({ ...snapshot.city, revision: snapshot.city.revision + 1 });
+origin/main:packages/simulation/src/__tests__/society-command-transaction.test.ts:142:  it('uses one captured live command snapshot instead of rereading Proxy fields', () => {
+origin/main:packages/simulation/src/__tests__/society-command-transaction.test.ts:168:  it('preserves immutable report snapshots after next-state mutation', () => {
+origin/main:packages/simulation/src/__tests__/society-guard.test.ts:7:it('advances society tile weeks and accepts only matching snapshot economies', () => {
+origin/main:packages/simulation/src/__tests__/society-guard.test.ts:12: for(const [current,snapshot] of [[state,(({ society: _removed, ...old }) => old)(createSocietyState())],[(({ society: _removed, ...old }) => old)(createSocietyState()),state]])
+origin/main:packages/simulation/src/__tests__/society-guard.test.ts:13: expect(executeTileTrialCommand(current,{type:'LOAD_TRIAL',snapshot,expectedRevision:0})).toMatchObject({success:false,error:{code:'INVALID_STATE'}});
+origin/main:packages/simulation/src/__tests__/society-guard.test.ts:14: expect(executeTileTrialCommand(state,{type:'LOAD_TRIAL',snapshot:state,expectedRevision:0}).success).toBe(true);
+origin/main:packages/simulation/src/__tests__/society-guard.test.ts:33:    expect(c.execute(state, { type: 'LOAD_TRIAL', expectedRevision: 0, snapshot: createSocietyState() }))
+origin/main:packages/simulation/src/__tests__/society-renewable-support.test.ts:171:  it('preserves complete gameplay and assignments through sixty weeks of snapshot restores', () => {
+origin/main:packages/simulation/src/__tests__/society-renewable-support.test.ts:177:      resumed = act(resumed, { type: 'LOAD_TRIAL', snapshot: structuredClone(resumed) }).nextState;
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:23:    const current = play(play(saved)); const r = act(current, { type: "LOAD_TRIAL", snapshot: saved });
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:31:    const current = createSocietyState(); const r = act(current, { type: "LOAD_TRIAL", snapshot: saved });
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:33:    fail(r.nextState, { type: "LOAD_TRIAL", snapshot: saved, expectedRevision: current.revision });
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:35:  it("rejects report states, malformed snapshots, changed layouts and revision overflow atomically", () => {
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:37:    fail(report, { type: "LOAD_TRIAL", snapshot: s }); fail(s, { type: "LOAD_TRIAL", snapshot: report });
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:38:    fail(s, { type: "LOAD_TRIAL", snapshot: null });
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:39:    const bad = createSocietyState(); bad.tiles = []; fail(s, { type: "LOAD_TRIAL", snapshot: bad });
+origin/main:packages/simulation/src/__tests__/society-restore-integrity.test.ts:41:    fail(s, { type: "LOAD_TRIAL", snapshot: huge }); fail(huge, { type: "LOAD_TRIAL", snapshot: s });
+origin/main:packages/simulation/src/__tests__/society-run-fixture.test.ts:16: const before=JSON.parse(bytes), snapshot=structuredClone(before);
+origin/main:packages/simulation/src/__tests__/society-run-fixture.test.ts:19: expect(before).toEqual(snapshot);
+origin/main:packages/simulation/src/__tests__/world-npc.test.ts:144:    expect(executeWorldNpcCityCommand(s, { type: 'LOAD_TRIAL', expectedRevision: s.city.revision, snapshot: session().city }))
+origin/main:packages/simulation/src/tile-trial-apply.ts:23:      EXTEND_WALL: [], SET_TRAINING: ["target"], END_WEEK: ["expectedWeek"], NEXT_WEEK: [], LOAD_TRIAL: ["snapshot"], BUILD: ["tileId", "typeId"], REPLACE: ["tileId", "typeId"],
+origin/main:packages/simulation/src/tile-trial-apply.ts:102:      if (c.snapshot && typeof c.snapshot === 'object' && !Object.hasOwn(c.snapshot, 'society')) return fail('INVALID_STATE', 'Checkpoint economy is incompatible with this society city.');
+origin/main:packages/simulation/src/tile-trial-apply.ts:103:      if (!isTileTrialPlanningState(c.snapshot) || !c.snapshot.society) return fail("INVALID_SAVE_STATE", "Checkpoint must contain a valid society Planning state.");
+origin/main:packages/simulation/src/tile-trial-apply.ts:104:      next = structuredClone(c.snapshot);
+origin/main:packages/ui/src/ErrorLog.svelte:37:  <p>Only a file you choose to share can be reviewed. This log contains no save snapshot or stack trace.</p>
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:142: const s=session(),snapshot=structuredClone(s),before=new Map(values);
+origin/main:packages/ui/src/__tests__/character-life-session.test.ts:147: const result=(await saveLocalCharacterLife(s,checkpointDeps));expect(result).toMatchObject({success:false,message:expect.stringContaining('Export checkpoint')});expect(JSON.stringify(result)).not.toContain('private');expect(values).toEqual(before);expect(s).toEqual(snapshot);
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:147:  const snapshot = () => ({ npc: core.generateNpc(42, 1, 'guild', 0), roll: core.actionRoll(42, state.player.actions.week, 0, 'consent') }); const random = snapshot();
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:148:  const v = project(state); expect(v).toStrictEqual(expected(state)); expect(project(state)).toStrictEqual(v); expect(bytes(state)).toBe(before); expect(snapshot()).toStrictEqual(random);
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:138:  it('keeps a crime-only Captain without inventing an Order snapshot', () => {
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:280:describe('Streets first-match headlines and resolved snapshots', () => {
+origin/main:packages/ui/src/character-life-session.ts:45:    const snapshot = captureSaveData(loaded);
+origin/main:packages/ui/src/character-life-session.ts:46:    const version = savedCityRuleset(snapshot);
+origin/main:packages/ui/src/character-life-session.ts:47:    const captured = version === V14_RULESET ? upgradeV14Session(snapshot, savedSessionWeek(snapshot))
+origin/main:packages/ui/src/character-life-session.ts:48:      : version === V15_RULESET ? upgradeV15Session(snapshot, savedSessionWeek(snapshot))
+origin/main:packages/ui/src/character-life-session.ts:49:      : version === V16_RULESET ? upgradeV16Session(snapshot, savedSessionWeek(snapshot))
+origin/main:packages/ui/src/character-life-session.ts:50:      : version === V17_RULESET ? upgradeV17Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
+origin/main:packages/ui/src/report-letters.ts:176:      const snapshot = report.society ?? report.crisis;
+origin/main:packages/ui/src/report-letters.ts:177:      if (snapshot) pair('Tension', snapshot.tensionBefore, snapshot.tensionAfter, true);
+origin/main:packages/ui/src/world-npc-session.ts:11:    const snapshot = captureSaveData(loaded);
+origin/main:packages/ui/src/world-npc-session.ts:12:    const version = savedCityRuleset(snapshot);
+origin/main:packages/ui/src/world-npc-session.ts:13:    const captured = version === V14_RULESET ? upgradeV14NpcWorldSession(snapshot) : version === V15_RULESET ? upgradeV15NpcWorldSession(snapshot) : version === V16_RULESET ? upgradeV16NpcWorldSession(snapshot) : version === V17_RULESET ? upgradeV17NpcWorldSession(snapshot) : snapshot;
+origin/main:packages/ui/src/world-session.ts:10:    const snapshot = captureSaveData(loaded);
+origin/main:packages/ui/src/world-session.ts:11:    const version = savedCityRuleset(snapshot);
+origin/main:packages/ui/src/world-session.ts:12:    const captured = version === V14_RULESET ? upgradeV14WorldSession(snapshot) : version === V15_RULESET ? upgradeV15WorldSession(snapshot) : version === V16_RULESET ? upgradeV16WorldSession(snapshot) : version === V17_RULESET ? upgradeV17WorldSession(snapshot) : snapshot;
+origin/main:packages/ui/src/world-session.ts:14:    const result = executeTileTrialCommand(live.city, { type: 'LOAD_TRIAL', expectedRevision, snapshot: captured.city });
+origin/main:tests/e2e/character-life-navigation.spec.ts:772:test('UI snapshots retain ErrorLog history, counts and diagnostic feedback', async ({ page }) => {
+origin/main:tests/e2e/first-download.spec.ts:7:// R-033: the 250 KB budget counts the first download (owner: "Lần tải đầu").
+origin/main:tests/e2e/first-download.spec.ts:49:test('the first download is under 250,000 B gzip', async () => {
+origin/main:tests/e2e/first-download.spec.ts:51:  test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
+origin/main:tests/e2e/first-download.spec.ts:56:    expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
+origin/main:tests/e2e/first-download.spec.ts:62:test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+origin/main:tests/e2e/first-download.spec.ts:106:  await page.route('**/assets/SoloWeekReport-*.js', async route => {
+origin/main:tests/e2e/first-download.spec.ts:207:    await page.route('**/assets/SoloWeekReport-*.js', async route => {
+origin/main:tests/e2e/first-download.spec.ts:265:  await page.route('**/assets/SoloWeekReport-*.js', async route => {
+origin/main:tests/e2e/first-download.spec.ts:303:  await page.route('**/assets/SoloWeekReport-*.js', async route => {
+origin/main:tests/e2e/npc-actions.spec.ts:124:        await page.route('**/assets/NpcSheet-*.js', async route => { requested(); await held; if (result === 'success') await route.continue(); else await route.abort(); });
+origin/main:tests/e2e/npc-actions.spec.ts:125:        try { const s = fixture(); await page.goto('/?mode=world-life'); await importLife(page, s); await go(page, 'characters'); await keyActivate(page, charactersView(page).getByTestId('character-' + npc(s).character.id)); await seen; await page.getByTestId('life-shell').locator('aside p').first().click(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); release(); if (result === 'success') { await expect(sheet(page)).toBeVisible(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); await expect(actions(page)).toBeVisible(); } else { await expect(characterWindow(page).getByText('Could not load this panel.', { exact: true })).toBeVisible(); expect(await page.evaluate(() => document.activeElement === document.body)).toBe(true); } expect(await characterWindow(page).getByRole('heading').evaluateAll(nodes => nodes.some(n => n === document.activeElement))).toBe(false); } finally { release(); await page.unroute('**/assets/NpcSheet-*.js'); }
+origin/main:tests/e2e/npc-bonds.spec.ts:265:    await page.route('**/assets/NpcSheet-*.js', async route => { requested(); await held; await route.continue(); });

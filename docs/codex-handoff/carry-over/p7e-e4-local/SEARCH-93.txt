@@ -1,0 +1,22 @@
+origin/main:packages/core/src/world/npc-generator.ts:3:import generatorJson from '../data/npc-generator.json' with { type: 'json' };
+origin/main:packages/core/src/world/npc-generator.ts:9:import { WORLD_TRAITS } from './npc-content.js';
+origin/main:packages/core/src/world/npc-generator.ts:10:import { createNpcLifeFromDraws, NPC_HOBBIES, NPC_ORIGINS, npcLifeRandom, P7A_TRIAL, type SexPart } from './npc-life.js';
+origin/main:packages/core/src/world/npc-generator.ts:11:import type { NpcHousehold } from './npc-household.js';
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:5:import { runNtrStep } from '../npc-ntr-week.js';
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:10:vi.mock('../../../core/src/world/npc-life.js', async load => {
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:60:  if (type === 'NTR_CHOOSE') return { npcId: n.character.id, choice: 'peek' };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:61:  if (type === 'NTR_CONFRONT') return { npcId: n.character.id, confrontationId: 'old-card', answer: 'plead' };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:62:  if (type === 'NTR_BOUNDARY') return { npcId: n.character.id, laneId: 'strangers', kind: 'harassment', allowed: true };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:63:  return { npcId: n.character.id };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:103:  Reflect.set(expected.player.actions, 'entries', [{ seq: 0, action: 'ntrChoose', npcId: id, outcome: 'done' }]);
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:110:it.each(TYPES)('E3A_UNKNOWN %s rejects a missing NPC atomically', type => deny(ready(), type, { npcId: 'missing' }, 'UNKNOWN_NPC'));
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:121:  const s = ready(); s.player.actions.entries = Array.from({ length: 5 }, (_, seq) => ({ seq, action: 'talk' as const, npcId: npc(s).character.id, outcome: 'done' as const }));
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:130:  s.player.actions.entries = [{ seq: 0, action: 'date', npcId: id, outcome: 'refused' }];
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:131:  s.player.actions.pending = { seq: 0, action: 'date', npcId: id, part: null };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:195:  s.player.actions.entries = [{ seq: 0, npcId: id, action: 'date', outcome: 'refused' }];
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:196:  s.player.actions.pending = { seq: 0, npcId: id, action: 'date', part: null };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:218:  expect(executeCharacterLifeCommand(next, { type: 'NPC_ACTION', expectedRevision: next.city.revision, npcId: npc(next).character.id, action: 'date' }))
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:228:  s.player.actions.entries = [{ seq: 0, action: 'intimacy', npcId: id, outcome: 'refused' }];
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:229:  s.player.actions.pending = { seq: 0, action: 'intimacy', npcId: id, part: 'hand' };
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:260:  const out = executeCharacterLifeCommand(chosen, { type, expectedRevision: chosen.city.revision, npcId: id });
+origin/main:packages/simulation/src/__tests__/npc-ntr-command.test.ts:263:  expect(out.next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'ntrChoose', npcId: id, outcome: 'done' }]);

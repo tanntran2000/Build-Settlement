@@ -1,0 +1,6 @@
+origin/main:packages/ui/src/TileManagement.svelte:10:  import CharacterLifeCharacters from './CharacterLifeCharacters.svelte';
+origin/main:packages/ui/src/TileManagement.svelte:40:  let lifeCharacters: CharacterLifeCharacters;
+origin/main:packages/ui/src/TileManagement.svelte:127:    if (type === 'LOAD_TRIAL') report = null;
+origin/main:packages/ui/src/TileManagement.svelte:225:    report = null; workers = nextWorkers;
+origin/main:packages/ui/src/TileManagement.svelte:339:        <CharacterLifeCharacters bind:this={lifeCharacters} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
+origin/main:packages/ui/src/TileManagement.svelte:340:          onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles } = next); saveNotice = ''; error = ''; }} />

@@ -1,0 +1,50 @@
+origin/main:packages/ui/src/CharacterLifeCity.svelte:61:  $: options = buildOptions(state,selectedId);
+origin/main:packages/ui/src/NpcActionsPanel.svelte:39:        {#if button.action === 'date' && button.enabled}<p>Tavern</p>{/if}
+origin/main:packages/ui/src/NpcSheet.svelte:21:  const tabs = ['Profile', 'Skills', '18+', 'History'] as const;
+origin/main:packages/ui/src/SoloWeekReport.svelte:6:  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
+origin/main:packages/ui/src/SoloWeekReport.svelte:22:    {@const letters = reportLetters(report)}
+origin/main:packages/ui/src/SoloWeekReport.svelte:159:    {@const interactions = interactionReportGroups(report, npcs)}
+origin/main:packages/ui/src/__tests__/crafting-view.test.ts:227:    const before = JSON.stringify(report), letters = reportLetters(report), quartermaster = letters.find(l => l.id === 'quartermaster')!;
+origin/main:packages/ui/src/__tests__/items-view.test.ts:103:    const letters=reportLetters(r);
+origin/main:packages/ui/src/__tests__/mansion-needs-view.test.ts:18:  expect(reportLetters(report).find(letter => letter.id === 'steward')!.rows).toStrictEqual([
+origin/main:packages/ui/src/__tests__/mansion-needs-view.test.ts:26:  expect(reportLetters(cityOnly).find(letter => letter.id === 'steward')!.rows).toStrictEqual([
+origin/main:packages/ui/src/__tests__/mansion-roles-view.test.ts:58:  const rows = reportLetters(result.report).find(letter => letter.id === 'steward')!.rows;
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:58:function groups(r: Readonly<core.TileTrialReport>, names: readonly { character: { id: string; name: string } }[]): Group[] { const fn: unknown = Reflect.get(letters, 'interactionReportGroups'); expect(typeof fn, 'interactionReportGroups export is required').toBe('function'); return (fn as (r: Readonly<core.TileTrialReport>, n: typeof names) => Group[])(r, names); }
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:88:it('reads the real Tavern guard for Date', () => { // A007
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:92:    const state = imported(s), before = bytes(state); expect(button(project(state), 'date')).toStrictEqual(setting === 'ready' ? button(expected(state), 'date') : denied(state, 'date', 'An operating Tavern is required for a Date.')); expect(bytes(state)).toBe(before);
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:210:  expect(groups(r, [])).toStrictEqual([{ npcId: 'missing', name: 'Unknown NPC', lines: ['Request made'] }]); expect(JSON.stringify(r)).toBe(before); expect(letters.reportLetters(r)).toStrictEqual(letters.reportLetters(report()));
+origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts:231:  expect(letters.reportLetters(input)).toStrictEqual(letters.reportLetters(plain)); expect(letters.reportStamps(input)).toStrictEqual(letters.reportStamps(plain)); expect(letters.householdReportRows(input)).toStrictEqual(letters.householdReportRows(plain)); expect(letters.npcLifeReportRows(input, [])).toStrictEqual(letters.npcLifeReportRows(plain, [])); expect(JSON.stringify(input)).toBe(before);
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:73:function groups(r: core.TileTrialReport, names: readonly Context[]) { const before = JSON.stringify({ r, names }); const value = reading(() => (letters.interactionReportGroups as (r: core.TileTrialReport, names: readonly Context[]) => Group[])(r, names)); expect(JSON.stringify({ r, names })).toBe(before); return value; }
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:254:  const oldLetters = JSON.stringify(letters.reportLetters(report())), oldStamps = JSON.stringify(letters.reportStamps(report()));
+origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts:259:  ]); expect(traitLine(r)).toBe('Lord trait: Beloved Lord — Tier 1.'); expect(JSON.stringify(letters.reportLetters(r))).toBe(oldLetters); expect(JSON.stringify(letters.reportStamps(r))).toBe(oldStamps);
+origin/main:packages/ui/src/__tests__/npc-sheet-view.test.ts:64:      { label: 'Hand · Outsider encounters', count: 4 }, { label: 'Outsider partners', count: 2 },
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:79:  expect(reportLetters(input).find(letter => letter.id === id)).toMatchObject({ id, headline, seal });
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:99:    expect(reportLetters(input)).toEqual(reportLetters(report()));
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:124:    expect(reportLetters(input).map(({ id, sender }) => ({ id, sender }))).toEqual([
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:135:    expect(reportLetters(report({ immigration: immigration() })).map(letter => letter.id)).toEqual(['steward', 'quartermaster', 'census']);
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:145:    const first = reportLetters(input);
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:276:    expect(reportLetters(report({ laws: lawsReport })).some(letter => letter.id === 'council')).toBe(false);
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:346:  return reportLetters(input).find(letter => letter.id === id)!.rows;
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:402:    expect(reportLetters(report()).find(letter => letter.id === 'census')).toMatchObject({ headline: 'The census is unchanged', rows: [] });
+origin/main:packages/ui/src/__tests__/report-letters.test.ts:545:  const letters = reportLetters(input);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:17: expect(buildOptions(city,'service-1')).toEqual([{typeId:'tavern',label:'Tavern',available:true},{typeId:'hospital',label:'Hospital',available:true},{typeId:'town-hall',label:'Town Hall',available:true},{typeId:'military-barracks',label:'Military Barracks',available:true},{typeId:'watch-house',label:'Watch House',available:true},{typeId:'guild',label:'Guild',available:true}]);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:18: expect(buildOptions(city,'house-1').map(x=>x.typeId)).not.toContain('market');
+origin/main:packages/ui/src/__tests__/society-view.test.ts:19: expect(buildOptions(city,'house-1').map(x=>x.typeId)).not.toContain('tavern');
+origin/main:packages/ui/src/__tests__/society-view.test.ts:20: expect(buildOptions(city,'plain-2').map(x=>x.typeId)).toEqual(['sheep-pasture','herb-garden','quarry','weaver','farm','processor','logging','mine','workshop']);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:21: expect(buildOptions(city,'house-5')).toEqual([]);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:22: expect(buildOptions(city,'estate-1')).toEqual([]);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:23: expect(buildOptions(city,'estate-2')).toEqual([]);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:24: expect(buildOptions(city,'house-12')).toEqual([]);
+origin/main:packages/ui/src/__tests__/society-view.test.ts:57:  expect(buildOptions(createSocietyState(), 'slum-1')).toStrictEqual([
+origin/main:packages/ui/src/__tests__/society-view.test.ts:69: expect(buildOptions(city,'slum-1')).toContainEqual({typeId:'watch-house',label:'Watch House · +5 Security in the Slum',available:true});
+origin/main:packages/ui/src/npc-sheet-view.ts:30:  ...parts.map(part => ({ key: 'sex.' + part + '.outsider', label: partLabels[part] + ' · Outsider encounters' })),
+origin/main:packages/ui/src/report-letters.ts:192:export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
+origin/main:packages/ui/src/report-letters.ts:284:export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly WeekReportNpcContext[]) {
+origin/main:packages/ui/src/society-view.ts:33:export function buildOptions(city:TileTrialState,tileId:string):{typeId:string;label:string;available:boolean}[] {
+origin/main:tests/e2e/character-life-navigation.helpers.ts:137:  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']);
+origin/main:tests/e2e/ledger.spec.ts:84:    const panel = reportRegion(page), projected = reportLetters(result.report);
+origin/main:tests/e2e/npc-actions.spec.ts:59:      const noTavern = fixture(); noTavern.city.tiles.find(t => t.id === 'service-1')!.building = null; cases.push({ s: imported(noTavern), names: ['Date (1 action)'], reason: 'An operating Tavern is required for a Date.' });
+origin/main:tests/e2e/npc-actions.spec.ts:76:      const date = actions(page).locator('[data-consent-action="date"]'); await expect(date.getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveAttribute('aria-disabled', 'false'); await expect(date.getByText('Tavern', { exact: true })).toBeVisible();
+origin/main:tests/e2e/npc-actions.spec.ts:119:      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); }
+origin/main:tests/e2e/npc-bonds.spec.ts:130:    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); expect(await exportLife(page)).toStrictEqual(s);
+origin/main:tests/e2e/npc-sheet.spec.ts:9:const names = ['Profile', 'Skills', '18+', 'History'] as const;
