@@ -78,13 +78,17 @@ export async function ntrScreenshot(page: Page, info: TestInfo, width: number, n
 }
 export async function auditNtrControls(page: Page, inspect: (root: Locator) => Promise<void>) {
   const s = await openNtr(page); await openRelationship(page);
+  await expect(ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true })).toBeFocused();
+  await inspect(ntrSheet(page));
   for (const name of ['Intervene (1 action)', 'Peek (1 action)', 'Plead', 'Allow from now', 'Boundaries', 'Let her go']) {
     await tabTo(page, relationship(page).getByRole('button', { name, exact: true })); await inspect(ntrSheet(page));
   }
   await keyActivate(page, relationship(page).getByRole('button', { name: 'Boundaries', exact: true }));
   const table = boundaryTable(page); await expect(table.getByRole('button')).toHaveCount(8);
   for (const button of await table.getByRole('button').all()) { await tabTo(page, button); await inspect(ntrSheet(page)); }
-  await keyActivate(page, relationship(page).getByRole('button', { name: 'Back to Relationship', exact: true }));
+  const back = relationship(page).getByRole('button', { name: 'Back to Relationship', exact: true });
+  await tabTo(page, back); await expect(back).toBeFocused(); await inspect(ntrSheet(page));
+  await keyActivate(page, back);
   const opener = relationship(page).getByRole('button', { name: 'Let her go', exact: true });
   await keyActivate(page, opener);
   const dialog = page.getByRole('dialog', { name: 'Let her go?', exact: true });
@@ -92,6 +96,26 @@ export async function auditNtrControls(page: Page, inspect: (root: Locator) => P
   for (const name of ['Cancel', 'Confirm let go']) { await tabTo(page, dialog.getByRole('button', { name, exact: true })); await inspect(dialog); }
   await page.keyboard.press('Escape'); await expect(dialog).toBeHidden(); await expect(opener).toBeFocused();
   expect(await exportLife(page)).toStrictEqual(s);
+  const input = ntrFixture();
+  input.player.actions.entries = Array.from({ length: 5 }, (_, seq) => ({ seq, npcId: input.npcs[0].character.id, action: 'talk' as const, outcome: 'done' as const }));
+  input.npcs[0].household.notice = 'request';
+  const blocked = ntrCodec(input);
+  await openNtr(page, blocked); await openRelationship(page);
+  await expect(ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true })).toBeFocused();
+  await inspect(ntrSheet(page));
+  const blockedReasons: Record<string, string> = {
+    'Intervene (1 action)': 'No action points remain this week.',
+    'Peek (1 action)': 'No action points remain this week.',
+    'Allow from now': 'Answer the pending refusal or notice first.',
+    'Boundaries': 'Answer the pending refusal or notice first.',
+  };
+  for (const name of ['Intervene (1 action)', 'Peek (1 action)', 'Plead', 'Allow from now', 'Boundaries', 'Let her go']) {
+    const button = relationship(page).getByRole('button', { name, exact: true });
+    await expect(button).toHaveAttribute('aria-disabled', blockedReasons[name] ? 'true' : 'false');
+    if (blockedReasons[name]) await expect(button).toHaveAccessibleDescription(blockedReasons[name]);
+    await tabTo(page, button); await inspect(ntrSheet(page));
+  }
+  expect(await exportLife(page)).toStrictEqual(blocked);
 }
 export async function ntrMetrics(page: Page, root: Locator, info: TestInfo) {
   const value = await root.evaluate(element => {

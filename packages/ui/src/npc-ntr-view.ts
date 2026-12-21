@@ -60,7 +60,8 @@ export function npcNtrView(session: CharacterLifeSessionState, npcId: string, co
     choices: (['intervene', 'peek'] as const).map(choice => ({ choice, ...control(choiceReason) })),
     peek,
     confrontations: ntr.confrontations.map(card => ({
-      id: card.id, text: `${laneName(npc, card.laneId)} · ${title(card.kind)} · Week ${card.week}`,
+      id: card.id,
+      text: `${ntr.discovered.includes(card.laneId) ? laneName(npc, card.laneId) : NPC_NTR.text.unidentifiedMan} · ${title(card.kind)} · Week ${card.week}`,
       choices: (['plead', 'allow'] as const).map(answer => ({ answer, ...control(answer === 'allow' ? boundaryReason : baseReason) })),
     })),
     boundaries: ntr.lanes.map(lane => ({

@@ -167,6 +167,16 @@ describe('E4a NTR projection', () => {
       { laneId: 'r2', name: 'a man', harassment: { allowed: false, ...yes }, encounter: { allowed: false, ...yes } },
     ]);
   });
+  it('E4A_FIX1_CARD masks an undiscovered Strangers card while keeping its permission row', () => {
+    const s = fixture(), ntr = s.npcs[0].ntr;
+    ntr.discovered = [];
+    ntr.confrontations = [{ id: 'obscured-card', laneId: 'strangers', kind: 'encounter', week: 1 }];
+    const hidden = project(checked(s))!;
+    expect(hidden.boundaries.find(row => row.laneId === 'strangers')!.name).toBe('Strangers');
+    expect(hidden.confrontations[0].text, 'E4A_FIX1_CARD: an unidentified card must not reveal its lane').toBe('a man · Encounter · Week 1');
+    ntr.discovered = ['strangers'];
+    expect(project(checked(s))!.confrontations[0].text).toBe('Strangers · Encounter · Week 1');
+  });
   it.each(['refusal', 'notice'] as const)('E4A_V12 %s blocks Allow and boundaries, never free Plead', kind => {
     const s = fixture(); if (kind === 'refusal') pending(s); else s.npcs[0].household.notice = 'request';
     const no = { enabled: false, reason: 'Answer the pending refusal or notice first.' }, v = project(checked(s))!;

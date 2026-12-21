@@ -172,7 +172,11 @@
       {/if}
     </div>
   {/each}
-  {#if session && oncommand}<NpcActionsPanel {session} {npc} {oncommand} />{/if}
+  {#if session && oncommand}
+    {#key npc.ntr.letGo}
+      <NpcActionsPanel {session} {npc} {oncommand} />
+    {/key}
+  {/if}
 </div>
 
 <style>

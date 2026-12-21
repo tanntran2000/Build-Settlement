@@ -103,11 +103,24 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
     expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
     await keyActivate(page, opener); await keyActivate(page, dialog.getByRole('button', { name: 'Cancel', exact: true }));
     expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
+    await test.step('E4A_FIX1_FORM precondition: open Intimacy before Let go', async () => {
+      await keyActivate(page, ntrSheet(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+      await expect(ntrSheet(page).getByLabel('Intimacy part', { exact: true })).toBeVisible();
+    });
     await keyActivate(page, opener); await keyActivate(page, dialog.getByRole('button', { name: 'Confirm let go', exact: true }));
     await expect(dialog).toBeHidden(); await expect(relationship(page).getByText('Let go', { exact: true })).toBeVisible();
+    await test.step('E4A_FIX1_MOVED_ACTIONS: verify retained and removed buttons on the visible sheet', async () => {
+      await expect(ntrSheet(page)).toBeVisible();
+      await expect(ntrSheet(page).getByRole('button', { name: 'Talk (1 action)', exact: true })).toBeVisible();
+      await expect(ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveCount(0);
+      await expect(ntrSheet(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })).toHaveCount(0);
+    });
+    await test.step('E4A_FIX1_FORM: Let go removes every open Intimacy control', async () => {
+      await expect(ntrSheet(page).getByLabel('Intimacy part', { exact: true }), 'E4A_FIX1_FORM: selector must be removed').toHaveCount(0);
+      await expect(ntrSheet(page).getByRole('button', { name: 'Continue (1 action)', exact: true })).toHaveCount(0);
+      await expect(ntrSheet(page).getByRole('button', { name: 'Cancel intimacy', exact: true })).toHaveCount(0);
+    });
     expect(await exportLife(page)).toStrictEqual(expected);
-    await expect(ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveCount(0);
-    await expect(ntrSheet(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })).toHaveCount(0);
   });
   for (const [mode, reason] of [
     ['points', 'No action points remain this week.'], ['chosen', 'This event already has a choice.'],
