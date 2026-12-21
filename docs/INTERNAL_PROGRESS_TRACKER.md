@@ -1851,3 +1851,37 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Thực hiện tác vụ này tại đây: “Remove hard-coded Windows evidence paths in e2e”"; "Mở PR cho bản sửa đường dẫn Windows"; "Duyệt gửi TASK-10"; "Duyệt gửi r2 và TASK-10".
 - **Out of scope, unchanged.** `packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt` (historical text) and `fixtures/p7c-path-diff.ts:106` (manual script) still mention `C:/` paths; the smoke never runs them.
 - **Disclosed.** This entry lives on this branch until the next roadmap PR brings it to `main`. Branch protection is not enforced on this private free-plan repo; CI and up-to-date status were checked by hand.
+
+## P7-E E2b.2 NTR tier behaviour — PR #146 G6 (2026-12-21 UTC)
+
+**G6 HOLD (Claude, Orchestrator/Tester): `main` CI did not run.** The push run [50707123483](https://github.com/tanntran2000/Build-Settlement/actions/runs/50707123483) at the merge SHA failed after 7 s without starting a job. GitHub's annotation: "The job was not started because recent account payments have failed or your spending limit needs to be increased." This is an account billing block, not a code failure. G6 is re-checked once the owner clears it and the job is re-run.
+
+- **What changed.** E2b.2, per plan `2026-12-17-p7e-ntr-route.md` at `e54faba1` (Correction 16 items 1, 3 and 4; Correction 17) and spec v0.10:
+  - tier loss; style; Peek cover, catch and views;
+  - gossip from resident friends; confrontation cards with unique ids;
+  - Hidden Leave excuses; let-go and approved paths; Willing jealousy scaling;
+  - the shared absent/distracted post rule;
+  - test-only guard-bot invariants.
+- **Merge.** PR #146 (`feat/p7e-e2b2-ntr-behaviour`) was merged under G5 at 2026-12-21T01:23:11Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `618a0e9372e9496bcb6b5d7858adf40031d12794`, with parents `6183641` and `cba2b67`.
+  - Accepted head: `cba2b674e709cfb26cd7ca76d80d25b40fe41375` (0 behind `main`).
+- **Trees.** The merge tree `a1132ace5cf36de7ed63fcad214ec5ec3c6b8628` is identical to the accepted head tree. It is also identical to the tree of the PR CI merge ref `8fd72ed1`, whose Quality Gate run passed. Claude checked this locally and through the GitHub API.
+- **Main CI.** Not run (billing block, above).
+- **Pre-merge.**
+  - Tester (cloud) at `cba2b674`: gates 1–7 exit 0, with unit 4,635 / 4,635 and architecture 154; full `CI=1` smoke 554 / 554; empty `git status` afterwards.
+  - Builder (TUF) at `cba2b674`: focused 342 / 342; gates 7 / 7; smoke 554; first download 208,218 B gzip; timing warmed medians S1 20.116, S12 26.043, B 24.844 ms (cap 50; base `000cf974`).
+  - PR CI: Quality Gate run 50699936435 success (unit 4,635, smoke 554); claude-review success.
+  - Review, Codex Cloud, PR #146 thread `6b2642a4-2420-83ec-8cd9-8334f1d0612b`:
+    - TASK-11 at `ff34a58d`: FAIL, 1 P2 (an older card id suppressed a new confrontation), confirmed by Claude and fixed by `cba2b674`;
+    - TASK-12: fallback HOLD, superseded;
+    - TASK-13 at `cba2b674`: **VERDICT: PASS**, P2 closed (report `368856cc`, Claude review `d19cefb6`).
+- **Evidence.** [`docs/verification/p7e-e2b2-pr146/`](https://github.com/tanntran2000/Build-Settlement/tree/5cca35ee368e2c07e4f332c949a071eb03db21a5/docs/verification/p7e-e2b2-pr146) on `docs/p7-npc-design` (`5cca35e`).
+- **Owner instructions** (verbatim, selection; the full list is in the evidence README):
+  - "Duyệt gửi GREEN E2b.2"; "Duyệt gửi GREEN r1";
+  - the standing approval "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy";
+  - "Xong Phần này tạm Hold chờ tôi"; "tiep tuc di";
+  - "Tôi mở rồi mà ko connect đc. Tạo phiên mới đi".
+- **Disclosed.**
+  - This entry lives on this branch until the next roadmap PR brings it to `main`.
+  - Branch protection is not enforced on this private free-plan repo; CI and up-to-date status were checked by hand.
+  - The TUF launcher session was replaced by "T3 Claude trên TUF (2)" after the PC lost its connection.
