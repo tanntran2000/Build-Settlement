@@ -1,62 +1,57 @@
-# E4b GREEN — HOLD at full smoke
+# E4b GREEN r1 — passed and pushed
 
-Release:2d2877dca1bdbe6d9c8cff19f1f15584fda76f2b. Model:gpt-6.1-sol; effort:xhigh.
-Commit:842508078ba206e87de5aec9be54e92ac123bb75.
-Tree:c606efe23869160dcf1daeeda490708337382f0e.
-Base:a098d4d962e27c52c590fdae30a208ff6441e96b.
-Branch:feat/p7e-e4b-ntr-body-history.
+Release: 1129fe6061e3178d5f8486d7470a327bc66df6eb. Correction 20 at 6c8a5be5 records the owner's approval, “Duyệt thêm file”. Model: gpt-6.1-sol; effort: xhigh.
 
-Status: HOLD. Full smoke exposed the missed household.spec.ts:37 History selector pin at1280/1600. The current run was stopped after observing the failures. No repair, first-download step or push. No PR opened. See HOLD.md and MISSED-PIN.md.
+The History selector now matches only the exact History tab beside Body history. Both Household keyboard cases passed in the complete smoke. The second commit changes one line in one approved test path; the assertion and expected focus remain unchanged. No additional product edit was made in r1.
 
-## Implementation and frozen RED
+## Commits and remote
 
-Seven approved product paths implement the read-only npcBodyView, data-driven Body grid/details and exact how counts, masked undiscovered partners, Earlier records, History counter filtering, NTR report grouping and Tavern/Brothel selection through the existing command callback. The final tab order is Profile, Skills,18+,Relationship,Body history,History. Body details reset when their NPC/view data changes; Back remembers the original card across Previous/Next navigation. No core, simulation, persistence, dependency or save change.
-
-All eight accepted RED test hashes match the release. No test or assertion changed during GREEN. GREEN-PREFLIGHT.json in the parent and SIZE.json record verification; GREEN-EDIT.json preserves product EOL/BOM/hashes and the final opener refinement. One-time authors were not rerun. The accepted RED handoff remains in red-accepted/.
-
-## Actual verification so far
-
-| Check | Actual result | Evidence |
+| Commit | Tree | Change |
 |---|---|---|
-| Final focused typecheck | exit0;0 errors/0 warnings | runner/e4b-green-typecheck-final.txt |
-| Final focused lint | exit0 | runner/e4b-green-lint-final.txt |
-| Final focused unit |56/56,exit0 | runner/e4b-green-unit-final.txt;green/unit-final.json |
-| Final focused browser |138/138,0 failed/skipped/flaky,exit0;5.7minutes | runner/e4b-green-e2e-final.txt;green/browser-final.json |
-| Gates at committed HEAD/tree |7/7 commands exit0;full unit4843/4843 in213files;architecture154/154;clean before/after | runner/e4b-gates.txt;GATES-SUMMARY.json |
-| Full smoke |STOPPED/HOLD;604registered,276completed rows:274pass/2fail;no final suite total | runner/e4b-smoke.txt;SMOKE-SUMMARY.json |
-| First download |NOT RUN after HOLD | — |
-| Push |NOT RUN after HOLD;remote ref not verified | — |
+| 842508078ba206e87de5aec9be54e92ac123bb75 | c606efe23869160dcf1daeeda490708337382f0e | E4b Body history, report lines and Brothel date |
+| fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee | 715546e709b897d7c9be598cd03ceda5ccdf680b | Exact Household History selector, Correction 20 |
 
-The initial GREEN also passed unit56/56 and browser138/138. After the small original-opener refinement, every required focused check ran again with final labels. No assertion, timeout, threshold, skip or retry change. No standalone timing run; the existing across60 case remains in npm test.
+Base: a098d4d962e27c52c590fdae30a208ff6441e96b. Branch: feat/p7e-e4b-ntr-body-history. Final worktree is clean with nothing staged.
 
-## Diff, placement and screenshots
+Regular push and ls-remote both exited 0. Remote refs/heads/feat/p7e-e4b-ntr-body-history equals fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee. No force and no PR. Evidence: runner/e4b-push.txt, REMOTE-REF.json and GIT-METADATA.json.
 
-15 files,+574/-25,599 changed lines; new NpcBodyHistory.svelte99lines. All paths are the accepted15-path subset. FINAL.patch/GREEN.patch and DIFF-STAT.txt are the exact committed diff. TESTED-HEAD.json is the runner's commit record. The new Body UI was found only in the lazy NpcSheet build chunk; report rows remain in the report projection/chunk.
+## Verification at the final commit
 
-Both required final1280 screenshots are preserved:
+| Check | Result | Evidence |
+|---|---|---|
+| Gates | 7/7 commands exit 0; clean before and after | runner/e4b-gates-r1.txt; GATES-SUMMARY.json |
+| Lint and typecheck | Both exit 0; typecheck 0 errors, 0 warnings | runner/e4b-gates-r1.txt |
+| Architecture | Check PASS; tests 154/154, no failures/skips | runner/e4b-gates-r1.txt |
+| Full unit suite | 4,843/4,843 in 213 files; 103.83 seconds | runner/e4b-gates-r1.txt |
+| Build and diff check | Both exit 0 | runner/e4b-gates-r1.txt |
+| Full CI smoke, from the start | 604/604; 0 failed, skipped or flaky; 26.8 minutes; exit 0 | runner/e4b-smoke-r1.txt; SMOKE-SUMMARY.json; SMOKE-COMPLETED-CASES.json |
+| Household selector regression | 2/2, at 1280 and 1600; rows 180 and 181 | runner/e4b-smoke-r1.txt; SMOKE-SUMMARY.json |
+| First-download checks | 11/11; 0 unexpected, skipped or flaky; exit 0 | runner/e4b-size.txt; first-download.json; FIRST-DOWNLOAD-SUMMARY.json |
+
+The accepted focused unit 56/56 and browser 138/138 evidence remains in green/unit-final.json and green/browser-final.json at the first E4b commit. The full gates reverified the unit suite at the final commit, and the final full smoke contains all 138 passing rows from the four focused browser files. No redundant focused rerun or separate timing run was added. Retries remain 0.
+
+First download: **209,860 B gzip**, strictly below 250,000 B. The raw test annotation names assets/index-BN5FMEjP.js and assets/index-DoJjWli4.css. This value comes from the required first-download run.
+
+## Scope and exact script
+
+The supplied e4b-household-r1.cjs was copied byte-exact with cmd. SHA-256: B7C74ADEEED815FA634C857F252D28607FE89BC567C9FFD2FC41FBC9CE7732E6. It parsed, then ran once through run:e4b-household-r1. It preserved CRLF and changed the LF-normalised household.spec.ts hash from f4e5c813a02cdc1755661476af9c80e087d3ada0673aaad25d3a35c8dfdeabd1 to 326bdb61d2720aa74b36d26ceb129c6fe9ec97e028ab2266ede414ebdf3802fe. The allowlist and runner config contain 16 paths. The exact commit message was written as UTF-8, LF, no BOM, with no trailing blank line, and passed as a file path to commit:e4b-household-commit. Evidence: GREEN-R1-RELEASE.json and the household runner logs.
+
+Total diff from base: **16 files, +575/−26, 601 changed lines**. NpcBodyHistory.svelte is the sole new product file, 99 lines. The second commit is exactly household.spec.ts, +1/−1. The eight accepted RED test files stayed unchanged during GREEN/r1. FINAL.patch and GREEN.patch include both commits; DIFF-STAT.txt and SIZE.json record the scope. No core, simulation, persistence, dependency, save, threshold, timeout or assertion change.
+
+## Delivery and preserved evidence
+
+Delivery: C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery. Both required final 1280 screenshots are retained:
 
 - C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery/npc-ntr-body-history-1280.png
 - C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery/npc-ntr-body-details-1280.png
 
-Final browser artifacts are in green/final-browser-artifacts/ (61 non-trace files); initial pass artifacts are preserved separately. E09 recorded53 focus samples at each desktop width, including enabled/blocked Body/date controls; the final metrics remain in those artifacts. No passing Playwright trace.zip was copied.
+The previous HOLD marker is preserved at runner/released/HOLD-e4b-household-pin.txt. Its report, results, summaries and original patch are in green-hold-1/. The original two failure diagnostics remain in smoke-hold/. They are historical; the r1 smoke completed all 604 cases successfully. No active runner HOLD remains.
 
-## Delivery size and retained environments
+Every file in p7e-e4b is below 5,000,000 B. No trace from a passing run is retained in the draft. FILE-BUDGET.json records the final inventory. All current manifests are refreshed after packaging. The two oversized accepted-RED failure traces remain outside p7e-e4b, with bytes and SHA-256 in ACCEPTED-RED.json:
 
-The two oversized accepted-RED failure traces were preserved outside p7e-e4b, with bytes/SHA in ACCEPTED-RED.json:
+- C:/Users/ADMIN/.t3/local-drafts/p7e-e4b-large-traces/delivery/r1/browser-artifacts/npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium/trace.zip — 6,257,403 B.
+- C:/Users/ADMIN/.t3/local-drafts/p7e-e4b-large-traces/delivery/r1/browser-artifacts/npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium/trace.zip — 6,058,520 B.
 
-- 6,257,403B: C:/Users/ADMIN/.t3/local-drafts/p7e-e4b-large-traces/delivery/r1/browser-artifacts/npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium/trace.zip
-- 6,058,520B: C:/Users/ADMIN/.t3/local-drafts/p7e-e4b-large-traces/delivery/r1/browser-artifacts/npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium/trace.zip
+No repository files were deleted. No stash, reset or clean. Bytes reclaimed: 0. E4a remains for the owner's separate cleanup decision; E4b remains for review. The main/docs clone and unrelated city-navigation environment were left alone.
 
-Archive manifests were refreshed after relocation, with their former versions preserved as .before-green files. No repository file or trace was deleted. Bytes reclaimed:0; relocating traces is not space reclamation. E4a is retained for the separate owner cleanup decision; E4b is retained for validation and review. All final delivery files must remain below5MB.
-
-Next action under two minutes: relay p7e-e4b/ for the owner release described in MISSED-PIN.md. No further runner command is permitted while runner/HOLD.txt remains active.
-
-## Full-smoke HOLD details
-
-Step0 missed tests/e2e/household.spec.ts:37:63. Its non-exact getByRole('tab',{name:'History'}) resolves to both Body history and History. Both renewal keyboard cases fail at the same strict-mode assertion. The actual History tab is selected; no product workaround or assertion change was made. The required additional test path is outside the15-path subset and21-path union, so the brief requires an owner release. A proposed exact:true selector narrowing is documented, not applied, in MISSED-PIN.md.
-
-The smoke list recorded failures at cases180/181 and continued within the already-running batch until the failure was observed from trace artifacts. We then stopped only the owned Playwright CLI and its descendants, retaining the shared runner to record the HOLD. The final captured list contains276 completed cases (274passed,2failed), out of604 registered;328 have no completed result. There is no final full-suite summary. The stopping exit4294967295 is a cancellation result; the two real assertion failures are separately preserved verbatim in smoke-hold/EXACT-FAILURES.txt and FAILURES.json. The shared runner exit is1. UTC end2026-12-21T12:54:19.623Z.
-
-Both failure traces are below5MB and are retained in smoke-hold/household-renewal-renders--9c848-ith-a-keyboard-path-at-1280-chromium/trace.zip (292723B) and smoke-hold/household-renewal-renders--b3e27-ith-a-keyboard-path-at-1600-chromium/trace.zip (321603B). Exact command/stdout/stderr/HOLD stack:runner/e4b-smoke.txt. Process-stop scope:SMOKE-STOP.json. Clean unchanged commit/tree:HOLD-GIT-METADATA.json. No retry, first-download run, push or additional commit followed.
-
-Final delivery inventory: all inspected files are below5000000B; largest=4651370B. No passing GREEN traces retained. FILE-BUDGET.json records the inventory. All manifests refreshed after this HOLD packaging. Main/docs clone and the unrelated retained city-navigation environment were left alone; E4a and E4b remain for their stated owner/review reasons. No cleanup space was reclaimed.
+Next action under two minutes: relay p7e-e4b/ add/overwrite only.

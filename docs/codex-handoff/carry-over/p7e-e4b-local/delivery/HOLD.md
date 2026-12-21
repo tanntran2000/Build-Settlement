@@ -1,4 +1,10 @@
-# HOLD at full smoke
+# Resolved HOLD — Correction 20
+
+Owner release 1129fe6061e3178d5f8486d7470a327bc66df6eb approved household.spec.ts. The exact selector correction is committed as fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee. Final gates passed 7/7, full smoke 604/604 (Household 2/2), first-download 11/11 at 209,860 B gzip, and regular push verified the remote head. Current results: GREEN-REPORT.md and GREEN-RESULTS.json. The old marker is archived at runner/released/HOLD-e4b-household-pin.txt; no active HOLD remains.
+
+The original diagnosis below is historical. An unchanged copy is in green-hold-1/HOLD.md.
+
+## Original HOLD
 
 Commit842508078ba206e87de5aec9be54e92ac123bb75;treec606efe23869160dcf1daeeda490708337382f0e. Worktree clean. No push.
 

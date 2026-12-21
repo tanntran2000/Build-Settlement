@@ -1,4 +1,8 @@
-# E4b GREEN HOLD — missed History selector pin
+# Resolved missed History selector pin — Correction 20
+
+The owner approved the additional path, and the released byte-exact script added exact: true in commit fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee. Both Household cases passed in the final 604/604 smoke; gates, first-download measurement and regular push passed. See GREEN-REPORT.md. The original proposal below is historical; its unchanged copy is in green-hold-1/MISSED-PIN.md.
+
+## Original diagnosis and proposal
 
 Base:a098d4d962e27c52c590fdae30a208ff6441e96b.
 Candidate:842508078ba206e87de5aec9be54e92ac123bb75;tree:c606efe23869160dcf1daeeda490708337382f0e.
