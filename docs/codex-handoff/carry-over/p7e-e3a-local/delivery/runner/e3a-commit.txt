@@ -1,0 +1,42 @@
+HEAD: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Tree: a1132ace5cf36de7ed63fcad214ec5ec3c6b8628
+Base: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Branch: feat/p7e-e3a-ntr-commands
+Phase: e3a-commit
+UTC start: 2026-12-21T03:59:24.351Z
+PASS: Commit message file C:\Users\ADMIN\.t3\local-drafts\p7e-e3a\commit-message.txt
+PASS: On branch feat/p7e-e3a-ntr-commands
+PASS: Something to commit: 18 path(s)
+PASS: All changed paths in allowlist
+
+UTC start: 2026-12-21T03:59:24.513Z
+Command: git add -A -- packages/core/src/bonds/rules.ts packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/core/src/interaction/invariants.ts packages/core/src/interaction/types.ts packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/guard-bot/commands.ts packages/simulation/src/character-life-command.ts packages/simulation/src/household-week.ts packages/simulation/src/npc-arcs-week.ts packages/simulation/src/npc-bonds-week.ts packages/simulation/src/npc-interaction-command.ts packages/simulation/src/npc-interaction-week.ts packages/ui/src/report-labels.ts packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/npc-ntr-command.ts
+STDOUT:
+
+STDERR:
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-ntr-command.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/__tests__/npc-ntr-hooks.test.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'packages/simulation/src/npc-ntr-command.ts', LF will be replaced by CRLF the next time Git touches it
+
+Exit code: 0
+UTC end: 2026-12-21T03:59:24.620Z
+
+UTC start: 2026-12-21T03:59:24.620Z
+Command: git commit -F C:\Users\ADMIN\.t3\local-drafts\p7e-e3a\commit-message.txt
+STDOUT:
+[feat/p7e-e3a-ntr-commands 32946978] feat(simulation): ntr player commands and let go (E3a)
+ 18 files changed, 585 insertions(+), 18 deletions(-)
+ create mode 100644 packages/simulation/src/__tests__/npc-ntr-command.test.ts
+ create mode 100644 packages/simulation/src/__tests__/npc-ntr-hooks.test.ts
+ create mode 100644 packages/simulation/src/npc-ntr-command.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-21T03:59:24.771Z
+PASS: Worktree clean after commit
+Committed HEAD: 32946978d08775abaab7c7f78ecbf21d258c4e71
+Tree: 94f8968bf71bfd3d7ce5ca95e748078d98d964fa
+
+Phase completed: e3a-commit
+UTC end: 2026-12-21T03:59:24.914Z
