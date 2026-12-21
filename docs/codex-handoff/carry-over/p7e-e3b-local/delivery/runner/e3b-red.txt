@@ -1,0 +1,5122 @@
+HEAD: 2fdff2207835a671d79148fab1f1e50530054825
+Tree: 94f8968bf71bfd3d7ce5ca95e748078d98d964fa
+Base: 2fdff2207835a671d79148fab1f1e50530054825
+Branch: feat/p7e-e3b-ntr-consent-body
+Phase: e3b-red
+UTC start: 2026-12-21T05:43:29.761Z
+
+UTC start: 2026-12-21T05:43:29.762Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/simulation/src/__tests__/npc-interaction-week.test.ts packages/simulation/src/__tests__/npc-ntr-c14.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts --reporter=default --reporter=json --outputFile.json=C:/Users/ADMIN/.t3/local-drafts/p7e-e3b/delivery/red-vitest.json
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (12 tests | 6 failed) 45ms
+   × pins every shipped NPC_INTERACTION value and freezes nested data 14ms
+   × reports exact diagnostics for malformed interaction catalog fields 4ms
+   × mutation probe catches a wrong diagnostic path and a changed shipped numeric value 4ms
+   ✓ new game appends the Player road and generated NPC intent arc and secret 15ms
+   ✓ validates contiguous five-entry logs and matching pending refusal 2ms
+   ✓ rejects removed request thresholds with exact diagnostic paths 2ms
+   ✓ E3A_LOG accepts a paid ntrChoose and preserves a later pending refusal false 0ms
+   ✓ E3A_LOG accepts a paid ntrChoose and preserves a later pending refusal true 0ms
+   × E3B_CATALOG date history requires the exact venue token 1ms
+   × E3B_PENDING accepts date-only optional tavern without changing its bytes 1ms
+   × E3B_PENDING accepts date-only optional brothel without changing its bytes 0ms
+   ✓ E3B_CONTROL pending venue rejects invalid action values and extra fields, keeping old records 0ms
+ ❯ packages/simulation/src/__tests__/npc-ntr-c14.test.ts (28 tests | 1 failed) 432ms
+   ✓ C14_F1 decline closes the route gate before final validation and preserves the input 49ms
+   × C15_F1 successful force closes the Hall servant route before validation without changing the input 58ms
+   ✓ C14_F2 all outcomes precede planning with reversed storage false 22ms
+   ✓ C14_F2 all outcomes precede planning with reversed storage true 19ms
+   ✓ C14_F3 letGo false skip draw 0.249999 yields true at the exact catalog boundary 10ms
+   ✓ C14_F3 letGo false skip draw 0.25 yields false at the exact catalog boundary 10ms
+   ✓ C14_F3 letGo true skip draw 0.349999 yields true at the exact catalog boundary 12ms
+   ✓ C14_F3 letGo true skip draw 0.35 yields false at the exact catalog boundary 10ms
+   ✓ C14_F3 harassment mirrors the scheduled skip for letGo false 8ms
+   ✓ C14_F3 harassment mirrors the scheduled skip for letGo true 9ms
+   ✓ C14_F3 event-free skip stays pure and never fabricates a plan after a failed plan roll 11ms
+   ✓ C14_F3 Pure and closed-gate NPCs do not instantiate a skip stream 7ms
+   ✓ C14_F4 invariant rejects a known body part incompatible with the planned event kind 8ms
+   ✓ C14_F4 load recovers an otherwise valid accepted v18 plan then END_WEEK advances without a body act 40ms
+   ✓ C14_F4_CONTROL recovery still rejects extra plan key 12ms
+   ✓ C14_F4_CONTROL recovery still rejects wrong week 11ms
+   ✓ C14_F4_CONTROL recovery still rejects unknown kind 12ms
+   ✓ C14_F4_CONTROL recovery still rejects unknown part 10ms
+   ✓ C14_F4_CONTROL recovery still rejects unknown lane 11ms
+   ✓ C14_F4_CONTROL recovery still rejects unknown venue 10ms
+   ✓ C14_F4_CONTROL recovery still rejects invalid absent 10ms
+   ✓ C14_F4_CONTROL recovery still rejects invalid choice 10ms
+   ✓ C14_F4_CONTROL recovery still rejects letGo with choice 11ms
+   ✓ C14_F4_CONTROL recovery still rejects invalid meter 11ms
+   ✓ C14_F4_CONTROL recovery still rejects missing NTR key 10ms
+   ✓ C14_F4_CONTROL recovery still rejects closed route gate 10ms
+   ✓ C14_F4_CONTROL compatible plans round-trip without recovery 8ms
+   ✓ C14_F5 pins main legacy draws through a real active-event dispatcher and detects a local stream mutation 22ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-command.test.ts (71 tests) 1703ms
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts (80 tests | 47 failed) 1971ms
+   ✓ E3A_R07 freezes neglect whether attention=false 57ms
+   ✓ E3A_R07 freezes neglect whether attention=true 27ms
+   ✓ E3A_R07 let-go attention does not make another NPC jealous 26ms
+   ✓ E3A_R07 let-go NPC neither receives jealousy nor its ordinary Player decay 30ms
+   ✓ E3A_R07 empty attention leaves let-go jealousy unchanged 26ms
+   ✓ E3A_R07 Player jealousy cannot raise rivalry involving let-go 17ms
+   ✓ E3A_R07 public intent scores omit Seek Player for let-go 13ms
+   ✓ E3A_R07 let-go cannot consume either request or unasked capacity 13ms
+   ✓ E3A_R04 imported residual request clears with no expiry loss or report 21ms
+   ✓ E3A_ARC let-go stage0 and Player road reward remain frozen 13ms
+   ✓ E3A_ARC let-go stage4 and Player road reward remain frozen 11ms
+   ✓ E3A_R02 imported paid refusal cannot Force a let-go NPC 30ms
+   ✓ E3A_R04 imported let-go request cannot accept intimacy 21ms
+   ✓ E3A_R04 declining an imported residual let-go request only clears it 13ms
+   ✓ E3A_ACTIONS LetGo closes romance while Talk Praise Discipline and Order rest still work 45ms
+   ✓ E3A_INTEGRATED LetGo state survives real END_WEEK without neglect or arc advancement 42ms
+   × E3B_TIER exact terms at Live25 on both actions 16ms
+   × E3B_TIER exact terms at Live49 on both actions 10ms
+   × E3B_TIER exact terms at Live50 on both actions 9ms
+   × E3B_TIER exact terms at Live74 on both actions 9ms
+   × E3B_TIER exact terms at Live75 on both actions 8ms
+   × E3B_TIER exact terms at Live100 on both actions 9ms
+   × E3B_TIER highest regular controls the tier and factor order 10ms
+   × E3B_TIER fractional terms retain final-only truncation 9ms
+   ✓ E3B_CONTROL tier applies before the existing upper clamp 9ms
+   ✓ E3B_CONTROL tier exclusion pure preserves old chance and force 11ms
+   ✓ E3B_CONTROL tier exclusion closed preserves old chance and force 9ms
+   ✓ E3B_CONTROL tier exclusion letGo preserves old chance and force 7ms
+   × E3B_REFUSAL strict 25 percent boundary at 0.249999 23ms
+   × E3B_REFUSAL strict 25 percent boundary at 0.25 21ms
+   × E3B_REFUSAL seq follows paid log and replays across JSON and store 67ms
+   ✓ E3B_CONTROL refusal stream absent for lower 20ms
+   ✓ E3B_CONTROL refusal stream absent for closed 20ms
+   ✓ E3B_CONTROL refusal stream absent for letGo 17ms
+   ✓ E3B_CONTROL refusal stream absent for stale 17ms
+   ✓ E3B_CONTROL refusal stream absent for full 15ms
+   ✓ E3B_CONTROL refusal stream absent for pending 24ms
+   ✓ E3B_CONTROL refusal stream absent for shape 16ms
+   × E3B_BODY voluntary appends exactly one hand record 24ms
+   × E3B_BODY voluntary appends exactly one mouth record 32ms
+   × E3B_BODY voluntary appends exactly one breast record 28ms
+   × E3B_BODY voluntary appends exactly one vagina record 26ms
+   × E3B_BODY voluntary appends exactly one ass record 24ms
+   × E3B_BODY force appends exactly one hand record 32ms
+   × E3B_BODY force appends exactly one mouth record 31ms
+   × E3B_BODY force appends exactly one breast record 30ms
+   × E3B_BODY force appends exactly one vagina record 31ms
+   × E3B_BODY force appends exactly one ass record 31ms
+   × E3B_BODY request appends exactly one hand record 25ms
+   × E3B_BODY request appends exactly one mouth record 36ms
+   × E3B_BODY request appends exactly one breast record 28ms
+   × E3B_BODY request appends exactly one vagina record 31ms
+   × E3B_BODY request appends exactly one ass record 27ms
+   × E3B_EXTRA mouth reserves first 0.999999 and uses second 0.299999 22ms
+   × E3B_EXTRA mouth reserves first 0 and uses second 0.3 20ms
+   × E3B_EXTRA vagina reserves first 0.999999 and uses second 0.299999 20ms
+   × E3B_EXTRA vagina reserves first 0 and uses second 0.3 19ms
+   × E3B_EXTRA repeated same-week completions reuse the unsuffixed draw2 31ms
+   × E3B_BODY overflow in base rolls back all effects 32ms
+   × E3B_BODY overflow in extra rolls back all effects 34ms
+   × E3B_R038 voluntary detaches every aliased NPC body 26ms
+   × E3B_R038 force detaches every aliased NPC body 32ms
+   × E3B_R038 request detaches every aliased NPC body 23ms
+   ✓ E3B_CONTROL refused accepted and failed-force paths never append body 49ms
+   × E3B_VENUE missing built Brothel returns NO_VENUE atomically 16ms
+   × E3B_VENUE built Brothel enabled=true workers=0 needs no Tavern 31ms
+   × E3B_VENUE built Brothel enabled=false workers=0 needs no Tavern 30ms
+   × E3B_VENUE roleplay0 musicfalse keeps Brothel affection45 33ms
+   × E3B_VENUE roleplay0 musictrue keeps Brothel affection45 29ms
+   × E3B_VENUE roleplay100 musicfalse keeps Brothel affection47 28ms
+   × E3B_VENUE roleplay100 musictrue keeps Brothel affection47 29ms
+   × E3B_VENUE explicit tavern selection is supported 41ms
+   × E3B_VENUE explicit brothel selection is supported 27ms
+   × E3B_R05 Brothel pending portable reload and Force keep venue after building replacement 24ms
+   × E3B_R05 Brothel pending store reload and Force keep venue after building replacement 25ms
+   ✓ E3B_CONTROL old four-key pending remains Tavern through JSON/store and Force 37ms
+   ✓ E3B_CONTROL unknown or inapplicable venues reject atomically 35ms
+   ✓ E3B_CONTROL Corrupted date bypasses the direct refusal stream 40ms
+   ✓ E3B_CONTROL Corrupted force bypasses the direct refusal stream 22ms
+   ✓ E3B_CONTROL Corrupted request bypasses the direct refusal stream 18ms
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts (36 tests | 1 failed) 2202ms
+   ✓ S01 detects an invalid successful next session as P1 at step 1 39ms
+   ✓ S02 reports an escaping frozen-input write as P2 at step 1 8ms
+   ✓ S03 detects an empty refusal code as P3 at step 1 24ms
+   ✓ S03 detects an empty refusal message as P3 at step 1 22ms
+   ✓ S04 reports an executor Error as P6 at step 1 14ms
+   ✓ S04 reports an observation Error as P6 at step 1 32ms
+   ✓ S05 catches a process-local counter changing step 3 as P4 105ms
+   ✓ S06 catches alias-dependent continuation after reload at step 2 as P5 112ms
+   ✓ S07 draws at least one non-NEXT_WEEK command in 256 Report draws 81ms
+   ✓ S07 checks each executed step through four weeks including Report refusals 100ms
+   ✓ S08 probes CITY_FALLEN once and stops without changing the fallen state 99ms
+   ✓ S09 preserves an open crisis card across a real Planning reload 119ms
+   ✓ S10 replays recorded commands without consulting the current generator 117ms
+   ✓ S11 refuses odd JSON commands without throwing or changing state 45ms
+   ✓ S12 reports a refusal that changed its unfrozen input as P2 11ms
+   ✓ S12 control treats the real executor stale-revision refusal as an ordinary refusal 11ms
+   ✓ real executor seed 1 normal survives four weeks and replays exactly  789ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects negative Live 13ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects Live below Core 9ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects Sharing above range 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects regular without lane 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects lane without regular 9ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects duplicate discovery 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects choice without event 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects caught cap 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects unknown view 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects future event week 9ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects six cards 10ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects duplicate card id 9ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects unknown card lane 8ms
+   ✓ E2B2_GUARD_INVARIANT independently rejects letGo card 8ms
+   ✓ E2B2_GUARD_BODY rejects a broken sum independently and accepts an unidentified historical card 4ms
+   ✓ E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane through checkStep 8ms
+   ✓ E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41 5ms
+   ✓ E3A_GUARD generates all four valid NTR commands and checks each successful state independently 150ms
+   × E3B_GUARD generates an applicable Brothel Date without a Tavern 180ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests | 1 failed) 2247ms
+   ✓ Seek Player can ask below the old Arousal and affection edges 258ms
+   ✓ request cap uses descending Seek Player score then ordinal id 23ms
+   ✓ another notice prevents a new request 31ms
+   × request acceptance is no-roll Intimacy with one point 57ms
+   ✓ decline and expiry scale impatient toward zero 89ms
+   ✓ term end replaces request without an expiry penalty 29ms
+   ✓ lifelong offer takes priority over an open request 16ms
+   ✓ jealousy uses eligibility halving cap and decay exactly 108ms
+   ✓ jealous scaling follows the approved base-cap order 108ms
+   ✓ attention outcomes and departed history have explicit meaning 118ms
+   ✓ neglect resets only for completed attention  310ms
+   ✓ End Week accepts pending before attention and report reset 24ms
+   ✓ an orphan or departing pending target never blocks End Week 53ms
+   ✓ lazy work uses shipped scaled values before rounding 24ms
+   ✓ renewing a servant resets exactly the forced term counter 37ms
+   ✓ forced renewal threshold is one versus two at term end 39ms
+   ✓ lazy exhaustion reaches the household stress-hit term gate 16ms
+   ✓ term end removes training before Mansion reads a request holder 56ms
+   ✓ forced departure reaches closing Mansion roster and equipment 22ms
+   ✓ departure filtering precedes request and neglect processing 17ms
+   ✓ rest recovery does not replay household updates 35ms
+   ✓ ordered rest recovers once and merges report ids 42ms
+   ✓ Order rest then unassign retains relief and clears the flag 32ms
+   ✓ rest recovery feeds the later Bedroom Stress effect 40ms
+   ✓ request expiry precedes Mansion light-role eighty check 27ms
+   ✓ intent selection precedes Bedroom affection gain 38ms
+   ✓ neglect overflow refuses the whole week atomically 19ms
+   ✓ an unanswered lifelong offer can yield a request after cooldown stamp 14ms
+   ✓ an expired eligible request can reissue in the same week 15ms
+   ✓ request notices preserve active Mansion roles and trainees 21ms
+   ✓ lock clearing precedes next Planning and logs reserve training 51ms
+   ✓ interaction reports omit only all-empty and freeze exact arrays 69ms
+   ✓ complete C2 command replays preserve bytes and reports  404ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts (46 tests | 2 failed) 2581ms
+   ✓ consent clamps and all four band edges are exact 93ms
+   ✓ status and action terms use the shipped values 42ms
+   ✓ factors sort absolute terms stably and omit zero terms 12ms
+   ✓ keyed rolls and experience do not advance existing streams 2ms
+   ✓ force clamps bands and ignores Mind 30ms
+   ✓ formula fractions are retained until final chance rounding 19ms
+   ✓ privacy and novelty scale and use only last week 23ms
+   ✓ Intimacy requires a valid selected part atomically 75ms
+   ✓ Date requires an enabled fully staffed Tavern 76ms
+   ✓ consent commands preserve revision phase and lock refusals 79ms
+   ✓ Date applies exact Music and roleplay effects 183ms
+   ✓ completed consent actions clamp every written stat 38ms
+   ✓ refusal spends one point and writes only pending state 42ms
+   × every selected part gains seeded experience and correct Mind 52ms
+   ✓ Accept preserves the spent point and gains exact integer trust 28ms
+   ✓ completed history uses one line and safe exact counters 47ms
+   ✓ open refusal blocks all point spending NPC actions 101ms
+   ✓ open refusal blocks Player joining but permits free clearing 31ms
+   ✓ pending NPC cannot change training 32ms
+   ✓ notice guards distinguish target mutation from point spending 101ms
+   ✓ pending slave cannot be sold or released 43ms
+   ✓ acquisition of other NPCs does not consume the pending point 59ms
+   ✓ an orphan refusal blocks buying the matching Guild offer atomically 50ms
+   ✓ an orphan refusal blocks a matching winning auction bid atomically 107ms
+   ✓ pending target cannot assign unassign or move home 75ms
+   ✓ invalid refusal answers and lifelong force are exact 82ms
+   ✓ locked orphan and odd-part pending imports remain safe 102ms
+   ✓ reload between refusal and answer preserves exact force result 153ms
+   ✓ replacing the pending NPC post is refused atomically 18ms
+   ✓ role normalization cannot mutate a pending NPC indirectly 34ms
+   ✓ pending Mansion room movement is refused 24ms
+   ✓ pending NPC equipment cannot be changed 56ms
+   ✓ unrelated city furniture item and purse commands stay available 160ms
+   ✓ answering a paid Date does not recheck a changed Tavern 25ms
+   ✓ Date affection feeds the next P7-A halving decision 40ms
+   ✓ force costs precede the lifelong notice check 45ms
+   ✓ Date preserves the existing posted recovery rule 27ms
+   ✓ Intimacy Player Arousal is Mansion opening input 17ms
+   ✓ next consent reads the jealousy written this week 16ms
+   ✓ forced Date applies action then exact servant costs 12ms
+   × forced Intimacy applies every cost and scaled resentment 25ms
+   ✓ failed force locks without completing any action 47ms
+   ✓ a locked NPC still accepts the five simple actions 75ms
+   ✓ imported fractional force stats become clamped integers 44ms
+   ✓ observation advertises refusal only while pending in Planning 7ms
+   ✓ reuses checked action and notice fields through the public command boundary 125ms
+
+ Test Files  6 failed | 1 passed (7)
+      Tests  58 failed | 248 passed (306)
+   Start at  12:43:31
+   Duration  4.24s (transform 6.24s, setup 0ms, import 9.23s, tests 11.18s, environment 1ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7e-e3b/delivery/red-vitest.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 58 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > E3B_GUARD generates an applicable Brothel Date without a Tavern
+AssertionError: E3B target: guard generates the Brothel field: expected undefined to strictly equal { type: 'NPC_ACTION', …(4) }
+
+- Expected:
+{
+  "action": "date",
+  "expectedRevision": 1,
+  "npcId": "npc_w1_guild_0",
+  "type": "NPC_ACTION",
+  "venue": "brothel",
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:628:66
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-consent.test.ts > every selected part gains seeded experience and correct Mind
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -928,22 +928,10 @@
+              "cheating": 2,
+              "shared": 0,
+              "together": 0,
+            },
+          },
+-         "hand": {
+-           "acts": {
+-             "handjob": {
+-               "player": 1,
+-             },
+-           },
+-           "how": {
+-             "cheating": 0,
+-             "shared": 0,
+-             "together": 1,
+-           },
+-         },
+          "mouth": {
+            "acts": {
+              "earlier": {
+                "strangers": 3,
+              },
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts:151:482
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-consent.test.ts > forced Intimacy applies every cost and scaled resentment
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -916,22 +916,10 @@
+          "road": null,
+          "stage": 0,
+          "stageWeek": 1,
+        },
+        "body": {
+-         "ass": {
+-           "acts": {
+-             "anal": {
+-               "player": 1,
+-             },
+-           },
+-           "how": {
+-             "cheating": 0,
+-             "shared": 0,
+-             "together": 1,
+-           },
+-         },
+          "breast": {
+            "acts": {
+              "earlier": {
+                "strangers": 2,
+              },
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-consent.test.ts:280:317
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-week.test.ts > request acceptance is no-roll Intimacy with one point
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -916,22 +916,10 @@
+          "road": null,
+          "stage": 0,
+          "stageWeek": 2,
+        },
+        "body": {
+-         "ass": {
+-           "acts": {
+-             "anal": {
+-               "player": 1,
+-             },
+-           },
+-           "how": {
+-             "cheating": 0,
+-             "shared": 0,
+-             "together": 1,
+-           },
+-         },
+          "mouth": {
+            "acts": {
+              "earlier": {
+                "strangers": 2,
+              },
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-week.test.ts:44:1134
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-c14.test.ts > C15_F1 successful force closes the Hall servant route before validation without changing the input
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -915,24 +915,11 @@
+        "arc": {
+          "road": null,
+          "stage": 0,
+          "stageWeek": 1,
+        },
+-       "body": {
+-         "hand": {
+-           "acts": {
+-             "handjob": {
+-               "player": 1,
+-             },
+-           },
+-           "how": {
+-             "cheating": 0,
+-             "shared": 0,
+-             "together": 1,
+-           },
+-         },
+-       },
++       "body": {},
+        "character": {
+          "age": 34,
+          "emotions": {
+            "anger": 0,
+            "fear": 10,
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-c14.test.ts:95:23
+     93|   next.ntr.planned = null; next.ntr.choice = null; expected.player.nee…
+     94|   expected.player.actions.entries[0].outcome = 'forced'; expected.play…
+     95|   expect(result.next).toStrictEqual(expected); expect(result.next.npcs…
+       |                       ^
+     96| });
+     97| it.each([false, true])('C14_F2 all outcomes precede planning with reve…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER exact terms at Live25 on both actions
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER exact terms at Live49 on both actions
+AssertionError: expected [ 65, 50 ] to strictly equal [ 60, 45 ]
+
+- Expected
++ Received
+
+  [
+-   60,
+-   45,
++   65,
++   50,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6
+    212|   const penalty = live < 50 ? 5 : live < 75 ? 10 : 20;
+    213|   expect([core.consentChance(s, npc(s), 'date').percent, core.consentC…
+    214|     .toStrictEqual([65 - penalty, 50 - penalty]);
+       |      ^
+    215| });
+    216| it('E3B_TIER highest regular controls the tier and factor order', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER exact terms at Live50 on both actions
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER exact terms at Live74 on both actions
+AssertionError: expected [ 65, 50 ] to strictly equal [ 55, 40 ]
+
+- Expected
++ Received
+
+  [
+-   55,
+-   40,
++   65,
++   50,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6
+    212|   const penalty = live < 50 ? 5 : live < 75 ? 10 : 20;
+    213|   expect([core.consentChance(s, npc(s), 'date').percent, core.consentC…
+    214|     .toStrictEqual([65 - penalty, 50 - penalty]);
+       |      ^
+    215| });
+    216| it('E3B_TIER highest regular controls the tier and factor order', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER exact terms at Live75 on both actions
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER exact terms at Live100 on both actions
+AssertionError: expected [ 65, 50 ] to strictly equal [ 45, 30 ]
+
+- Expected
++ Received
+
+  [
+-   45,
+-   30,
++   65,
++   50,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6
+    212|   const penalty = live < 50 ? 5 : live < 75 ? 10 : 20;
+    213|   expect([core.consentChance(s, npc(s), 'date').percent, core.consentC…
+    214|     .toStrictEqual([65 - penalty, 50 - penalty]);
+       |      ^
+    215| });
+    216| it('E3B_TIER highest regular controls the tier and factor order', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER highest regular controls the tier and factor order
+AssertionError: expected { Object (percent, band, ...) } to strictly equal { percent: 30, band: 'Unlikely', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "band": "Unlikely",
++   "band": "Uncertain",
+    "factors": [
+      "affection",
+      "attraction",
+-     "outside ties",
++     "Intimacy",
+    ],
+-   "percent": 30,
++   "percent": 50,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:220:53
+    218|   npc(s).ntr.regulars = [{ id: 'r1', name: 'Aldric', socialClass: 'fre…
+    219|   npc(s).ntr.lanes.push({ id: 'r1', live: 75, core: 0 });
+    220|   expect(core.consentChance(s, npc(s), 'intimacy')).toStrictEqual({ pe…
+       |                                                     ^
+    221| });
+    222| it('E3B_TIER fractional terms retain final-only truncation', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_TIER fractional terms retain final-only truncation
+AssertionError: expected [ 65, 50 ] to strictly equal [ 60, 45 ]
+
+- Expected
++ Received
+
+  [
+-   60,
+-   45,
++   65,
++   50,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:226:110
+    224|   Object.assign(npc(s).character.relationshipToPlayer, { affection: 40…
+    225|   npc(s).ntr.lanes[0] = { id: 'strangers', live: 25, core: 0 };
+    226|   expect([core.consentChance(s, npc(s), 'date').percent, core.consentC…
+       |                                                                                                              ^
+    227| });
+    228| it('E3B_CONTROL tier applies before the existing upper clamp', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_REFUSAL strict 25 percent boundary at 0.249999
+AssertionError: E3B target: outright refusal uses paid P7-C outcome: expected 'done' to be 'refused' // Object.is equality
+
+Expected: "refused"
+Received: "done"
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:246:102
+    244|   const s = e3bState(); npc(s).ntr.lanes[0] = { id: 'strangers', live:…
+    245|   e3bRoll({ refuse: draw }); const n = e3bOk(s, 'NPC_ACTION', { npcId:…
+    246|   expect(n.player.actions.entries[0].outcome, 'E3B target: outright re…
+       |                                                                                                      ^
+    247|   expect(vi.mocked(core.npcLifeRandom).mock.calls.filter(([, salt]) =>…
+    248|     .toStrictEqual([[s.city.world.worldMetadata.worldSeed, `ntr-refuse…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_REFUSAL strict 25 percent boundary at 0.25
+AssertionError: expected [] to strictly equal [ [ 42, …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     42,
+-     "ntr-refuse:30:npc_w1_guild_0:0",
+-   ],
+- ]
++ []
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:248:6
+    246|   expect(n.player.actions.entries[0].outcome, 'E3B target: outright re…
+    247|   expect(vi.mocked(core.npcLifeRandom).mock.calls.filter(([, salt]) =>…
+    248|     .toStrictEqual([[s.city.world.worldMetadata.worldSeed, `ntr-refuse…
+       |      ^
+    249|   if (draw < 0.25) {
+    250|     const expected = structuredClone(s); expected.city.revision++;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_REFUSAL seq follows paid log and replays across JSON and store
+AssertionError: E3B target: saved seq is reused: expected null to strictly equal { seq: 1, …(3) }
+
+- Expected:
+{
+  "action": "intimacy",
+  "npcId": "npc_w1_guild_0",
+  "part": "hand",
+  "seq": 1,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:262:80
+    260|   const copies = [s, reload(s), recordsToSession(records)]; const resu…
+    261|   for (const copy of copies) { e3bRoll({ refuse: 0.1 }); results.push(…
+    262|   expect(results[0].player.actions.pending, 'E3B target: saved seq is …
+       |                                                                                ^
+    263|   expect(results[1]).toStrictEqual(results[0]); expect(results[2]).toS…
+    264|   expect(e3bDraws[0].salt).toBe(`ntr-refuse:${s.player.actions.week}:$…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY voluntary appends exactly one hand record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY force appends exactly one hand record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY request appends exactly one hand record
+AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }
+
+- Expected
++ Received
+
+@@ -2,18 +2,15 @@
+    "hand": {
+      "acts": {
+        "earlier": {
+          "player": 2,
+        },
+-       "handjob": {
+-         "player": 1,
+      },
+-     },
+      "how": {
+        "cheating": 0,
+        "shared": 0,
+-       "together": 3,
++       "together": 2,
+      },
+    },
+    "mouth": {
+      "acts": {
+        "earlier": {
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71
+    277| for (const route of ['voluntary', 'force', 'request'] as const) it.eac…
+    278|   const s = e3bState(), before = bytes(s), { opening, next } = e3bComp…
+    279|   expect(npc(next).body, 'E3B target: common completion body append').…
+       |                                                                       ^
+    280|   expect(npc(next).life.sexExp[part]).toStrictEqual({ level: 'novice',…
+    281|   expect(npc(next).life.history.counters['withPlayer.' + part]).toBe(1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY voluntary appends exactly one mouth record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY force appends exactly one mouth record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY request appends exactly one mouth record
+AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }
+
+- Expected
++ Received
+
+@@ -14,16 +14,13 @@
+    "mouth": {
+      "acts": {
+        "earlier": {
+          "strangers": 3,
+        },
+-       "oral": {
+-         "player": 1,
+      },
+-     },
+      "how": {
+        "cheating": 3,
+        "shared": 0,
+-       "together": 1,
++       "together": 0,
+      },
+    },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71
+    277| for (const route of ['voluntary', 'force', 'request'] as const) it.eac…
+    278|   const s = e3bState(), before = bytes(s), { opening, next } = e3bComp…
+    279|   expect(npc(next).body, 'E3B target: common completion body append').…
+       |                                                                       ^
+    280|   expect(npc(next).life.sexExp[part]).toStrictEqual({ level: 'novice',…
+    281|   expect(npc(next).life.history.counters['withPlayer.' + part]).toBe(1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY voluntary appends exactly one breast record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY force appends exactly one breast record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY request appends exactly one breast record
+AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }
+
+- Expected
++ Received
+
+@@ -1,18 +1,6 @@
+  {
+-   "breast": {
+-     "acts": {
+-       "breastPlay": {
+-         "player": 1,
+-       },
+-     },
+-     "how": {
+-       "cheating": 0,
+-       "shared": 0,
+-       "together": 1,
+-     },
+-   },
+    "hand": {
+      "acts": {
+        "earlier": {
+          "player": 2,
+        },
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71
+    277| for (const route of ['voluntary', 'force', 'request'] as const) it.eac…
+    278|   const s = e3bState(), before = bytes(s), { opening, next } = e3bComp…
+    279|   expect(npc(next).body, 'E3B target: common completion body append').…
+       |                                                                       ^
+    280|   expect(npc(next).life.sexExp[part]).toStrictEqual({ level: 'novice',…
+    281|   expect(npc(next).life.history.counters['withPlayer.' + part]).toBe(1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY voluntary appends exactly one vagina record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY force appends exactly one vagina record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY request appends exactly one vagina record
+AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }
+
+- Expected
++ Received
+
+@@ -21,18 +21,6 @@
+        "cheating": 3,
+        "shared": 0,
+        "together": 0,
+      },
+    },
+-   "vagina": {
+-     "acts": {
+-       "sex": {
+-         "player": 1,
+-       },
+-     },
+-     "how": {
+-       "cheating": 0,
+-       "shared": 0,
+-       "together": 1,
+-     },
+-   },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71
+    277| for (const route of ['voluntary', 'force', 'request'] as const) it.eac…
+    278|   const s = e3bState(), before = bytes(s), { opening, next } = e3bComp…
+    279|   expect(npc(next).body, 'E3B target: common completion body append').…
+       |                                                                       ^
+    280|   expect(npc(next).life.sexExp[part]).toStrictEqual({ level: 'novice',…
+    281|   expect(npc(next).life.history.counters['withPlayer.' + part]).toBe(1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY voluntary appends exactly one ass record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY force appends exactly one ass record
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY request appends exactly one ass record
+AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }
+
+- Expected
++ Received
+
+@@ -1,18 +1,6 @@
+  {
+-   "ass": {
+-     "acts": {
+-       "anal": {
+-         "player": 1,
+-       },
+-     },
+-     "how": {
+-       "cheating": 0,
+-       "shared": 0,
+-       "together": 1,
+-     },
+-   },
+    "hand": {
+      "acts": {
+        "earlier": {
+          "player": 2,
+        },
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71
+    277| for (const route of ['voluntary', 'force', 'request'] as const) it.eac…
+    278|   const s = e3bState(), before = bytes(s), { opening, next } = e3bComp…
+    279|   expect(npc(next).body, 'E3B target: common completion body append').…
+       |                                                                       ^
+    280|   expect(npc(next).life.sexExp[part]).toStrictEqual({ level: 'novice',…
+    281|   expect(npc(next).life.history.counters['withPlayer.' + part]).toBe(1…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_EXTRA mouth reserves first 0.999999 and uses second 0.299999
+AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }
+
+- Expected
++ Received
+
+@@ -14,19 +14,13 @@
+    "mouth": {
+      "acts": {
+        "earlier": {
+          "strangers": 3,
+        },
+-       "oral": {
+-         "player": 1,
+-       },
+-       "swallow": {
+-         "player": 1,
+      },
+-     },
+      "how": {
+        "cheating": 3,
+        "shared": 0,
+-       "together": 2,
++       "together": 0,
+      },
+    },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62
+    287|   const s = e3bState(); e3bRoll({ extra: [first, second] });
+    288|   const n = e3bOk(s, 'NPC_ACTION', { npcId: npc(s).character.id, actio…
+    289|   expect(npc(n).body, 'E3B target: extra uses strict draw2').toStrictE…
+       |                                                              ^
+    290|   expect(npc(n).life.sexExp[part]).toStrictEqual({ level: 'novice', ex…
+    291|   expect(e3bDraws.filter(row => row.salt.startsWith('ntr-extra:')).map…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_EXTRA mouth reserves first 0 and uses second 0.3
+AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }
+
+- Expected
++ Received
+
+@@ -14,16 +14,13 @@
+    "mouth": {
+      "acts": {
+        "earlier": {
+          "strangers": 3,
+        },
+-       "oral": {
+-         "player": 1,
+      },
+-     },
+      "how": {
+        "cheating": 3,
+        "shared": 0,
+-       "together": 1,
++       "together": 0,
+      },
+    },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62
+    287|   const s = e3bState(); e3bRoll({ extra: [first, second] });
+    288|   const n = e3bOk(s, 'NPC_ACTION', { npcId: npc(s).character.id, actio…
+    289|   expect(npc(n).body, 'E3B target: extra uses strict draw2').toStrictE…
+       |                                                              ^
+    290|   expect(npc(n).life.sexExp[part]).toStrictEqual({ level: 'novice', ex…
+    291|   expect(e3bDraws.filter(row => row.salt.startsWith('ntr-extra:')).map…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_EXTRA vagina reserves first 0.999999 and uses second 0.299999
+AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }
+
+- Expected
++ Received
+
+@@ -21,21 +21,6 @@
+        "cheating": 3,
+        "shared": 0,
+        "together": 0,
+      },
+    },
+-   "vagina": {
+-     "acts": {
+-       "creampie": {
+-         "player": 1,
+-       },
+-       "sex": {
+-         "player": 1,
+-       },
+-     },
+-     "how": {
+-       "cheating": 0,
+-       "shared": 0,
+-       "together": 2,
+-     },
+-   },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62
+    287|   const s = e3bState(); e3bRoll({ extra: [first, second] });
+    288|   const n = e3bOk(s, 'NPC_ACTION', { npcId: npc(s).character.id, actio…
+    289|   expect(npc(n).body, 'E3B target: extra uses strict draw2').toStrictE…
+       |                                                              ^
+    290|   expect(npc(n).life.sexExp[part]).toStrictEqual({ level: 'novice', ex…
+    291|   expect(e3bDraws.filter(row => row.salt.startsWith('ntr-extra:')).map…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_EXTRA vagina reserves first 0 and uses second 0.3
+AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }
+
+- Expected
++ Received
+
+@@ -21,18 +21,6 @@
+        "cheating": 3,
+        "shared": 0,
+        "together": 0,
+      },
+    },
+-   "vagina": {
+-     "acts": {
+-       "sex": {
+-         "player": 1,
+-       },
+-     },
+-     "how": {
+-       "cheating": 0,
+-       "shared": 0,
+-       "together": 1,
+-     },
+-   },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62
+    287|   const s = e3bState(); e3bRoll({ extra: [first, second] });
+    288|   const n = e3bOk(s, 'NPC_ACTION', { npcId: npc(s).character.id, actio…
+    289|   expect(npc(n).body, 'E3B target: extra uses strict draw2').toStrictE…
+       |                                                              ^
+    290|   expect(npc(n).life.sexExp[part]).toStrictEqual({ level: 'novice', ex…
+    291|   expect(e3bDraws.filter(row => row.salt.startsWith('ntr-extra:')).map…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_EXTRA repeated same-week completions reuse the unsuffixed draw2
+AssertionError: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }
+
+- Expected
++ Received
+
+@@ -14,19 +14,13 @@
+    "mouth": {
+      "acts": {
+        "earlier": {
+          "strangers": 3,
+        },
+-       "oral": {
+-         "player": 2,
+-       },
+-       "swallow": {
+-         "player": 2,
+      },
+-     },
+      "how": {
+        "cheating": 3,
+        "shared": 0,
+-       "together": 4,
++       "together": 0,
+      },
+    },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:297:28
+    295|   const first = e3bOk(s, 'NPC_ACTION', { npcId: npc(s).character.id, a…
+    296|   const second = e3bOk(first, 'NPC_ACTION', { npcId: npc(first).charac…
+    297|   expect(npc(second).body).toStrictEqual(e3bBody(e3bBody(npc(s).body, …
+       |                            ^
+    298|   expect(e3bDraws.filter(row => row.salt.startsWith('ntr-extra:')).map…
+    299|     .toStrictEqual(Array(4).fill(`ntr-extra:${s.player.actions.week}:$…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY overflow in base rolls back all effects
+AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-     "message": "The action failed validation; the original session was preserved.",
++   "next": {
++     "bonds": [],
++     "city": {
++       "goodsStock": {
++         "amountMilli": 1000000,
++         "rulesetId": "tile-population-goods-01",
++       },
++       "happiness": 80,
++       "phase": "planning",
++       "revision": 1,
++       "society": {
++         "acquisition": {
++           "departures": [],
++           "lots": [],
++           "stock": [],
++           "week": 0,
++         },
++         "classes": {
++           "bound": {
++             "free": 0,
++             "luminaries": 0,
++             "makers": 0,
++             "merchants": 0,
++           },
++           "free": 55,
++           "luminaries": {
++             "common": 12,
++             "elite": 0,
++           },
++           "makers": {
++             "common": 20,
++             "elite": 0,
++           },
++           "merchants": {
++             "common": 13,
++             "elite": 0,
++           },
++         },
++         "corruption": 0,
++         "crisis": {
++           "calmStreak": 0,
++           "fallCause": null,
++           "hungerStreak": 0,
++           "lastChoice": null,
++           "promise": null,
++           "stage": "none",
++           "weeksInStage": 0,
++         },
++         "debtPressure": {
++           "free": 0,
++           "luminaries": 0,
++           "makers": 0,
++           "merchants": 0,
++         },
++         "desperation": 0,
++         "difficulty": "normal",
++         "items": {
++           "consumables": [],
++           "equipped": {},
++           "goals": {
++             "authority": false,
++             "authorityStreak": 0,
++             "calm": false,
++             "rebellionSeen": false,
++             "research": false,
++             "week52": false,
++           },
++           "inventory": [],
++           "market": [
++             {
++               "defId": "common-hand",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-bottom",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-shoes-npc",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-earrings",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "rare-weapon",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "rare-earrings",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "epic-bottom-npc",
++               "priceMilli": 40000,
++             },
++             {
++               "defId": "epic-hand-player",
++               "priceMilli": 40000,
++             },
++           ],
++           "materials": {},
++           "nextItemId": 1,
++           "storage": [],
++         },
++         "laws": {
++           "active": [],
++           "promise": null,
++           "repealedUntil": {},
++           "votedWeek": null,
++         },
++         "luxuryStockMilli": 0,
++         "mansion": {
++           "nextRoomSeq": 4,
++           "rooms": [
++             {
++               "furniture": [],
++               "id": "room-1",
++               "level": 1,
++               "typeId": "master-suite",
++             },
++             {
++               "furniture": [],
++               "id": "room-2",
++               "level": 1,
++               "typeId": "throne-room",
++             },
++             {
++               "furniture": [],
++               "id": "room-3",
++               "level": 1,
++               "typeId": "maids-quarters",
++             },
++           ],
++         },
++         "order": {
++           "authority": 50,
++           "crime": 10,
++           "security": 30,
++         },
++         "outside": {
++           "field-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "forest-1": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-2": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-3": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-4": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-5": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "meadow-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "ore-1": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-2": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-3": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "ore-4": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "pasture-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-6": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-7": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "rock-1": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-2": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-3": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++         },
++         "pendingCard": null,
++         "research": {
++           "completed": [],
++           "paid": [],
++           "progressMilli": {
++             "barracks-drill": 0,
++             "deep-mining": 0,
++             "watch-patrols": 0,
++           },
++           "topic": null,
++         },
++         "rulesetId": "tile-society-18",
++         "satisfaction": {
++           "bound": 80,
++           "free": 80,
++           "luminaries": 80,
++           "makers": 80,
++           "merchants": 80,
++         },
++         "standing": 50,
++         "stocksMilli": {
++           "cloth": 1000000,
++           "herbs": 1000000,
++           "stone": 1000000,
++           "wool": 1000000,
++         },
++         "tension": 0,
++         "training": {
++           "progressMilli": 0,
++           "target": null,
++         },
++         "wallRing": 2,
++       },
++       "tiles": [
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "farm",
++             "workers": 2,
++           },
++           "id": "field-1",
++           "terrain": "fertile",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "processor",
++             "workers": 2,
++           },
++           "id": "plain-1",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-1",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-1",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "plain-2",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-3",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-2",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-2",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "field-2",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "plain-4",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-3",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "field-4",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-1",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "pasture-2",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-1",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "meadow-2",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-3",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "rock-1",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "rock-2",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-5",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-5",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-3",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-3",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-4",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "forest-5",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-3",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "ore-4",
++           "terrain": "ore",
+          },
+-   "success": false,
++         {
++           "building": null,
++           "id": "rock-3",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-6",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-7",
++           "terrain": "plain",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "common-housing",
++             "workers": 0,
++           },
++           "id": "house-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "makers-rowhouses",
++             "workers": 0,
++           },
++           "id": "house-2",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "scholars-quarters",
++             "workers": 0,
++           },
++           "id": "house-3",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "merchant-townhouses",
++             "workers": 0,
++           },
++           "id": "house-4",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "house-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-6",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "town-market",
++             "workers": 0,
++           },
++           "id": "spec-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-13",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-14",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-9",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "mansion",
++             "workers": 0,
++           },
++           "id": "estate-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "estate-2",
++           "terrain": "town",
++         },
++       ],
++       "world": {
++         "activeSettlementId": "settlement_haven_01",
++         "settlements": {
++           "settlement_haven_01": {
++             "cohorts": [
++               {
++                 "averageHealth": 80,
++                 "count": 100,
++                 "id": "weekly_middle",
++                 "legalStatus": "citizen",
++                 "livingStandard": "decent",
++                 "loyalty": 80,
++                 "morale": 80,
++                 "occupation": "worker",
++                 "productivity": 80,
++                 "resentment": 0,
++                 "socialClass": "common",
++               },
++             ],
++             "foodProcessorOperational": true,
++             "id": "settlement_haven_01",
++             "inventory": {
++               "food": 1000000000,
++               "gold": 1000000000,
++               "iron": 1000000000,
++               "wheat": 1000000000,
++               "wood": 1000000000,
++             },
++             "name": "Haven",
++             "status": "active",
++           },
++         },
++         "week": 30,
++         "worldMetadata": {
++           "gameVersion": "0.1.0",
++           "worldSeed": 42,
++         },
++       },
++     },
++     "npcs": [
++       {
++         "arc": {
++           "road": null,
++           "stage": 0,
++           "stageWeek": 1,
++         },
++         "body": {
++           "hand": {
++             "acts": {
++               "earlier": {
++                 "player": 9007199254740991,
++               },
++             },
++             "how": {
++               "cheating": 0,
++               "shared": 0,
++               "together": 9007199254740991,
++             },
++           },
++           "mouth": {
++             "acts": {
++               "earlier": {
++                 "strangers": 3,
++               },
++             },
++             "how": {
++               "cheating": 3,
++               "shared": 0,
++               "together": 0,
++             },
++           },
++         },
++         "character": {
++           "age": 34,
++           "emotions": {
++             "anger": 0,
++             "fear": 10,
++             "hope": 70,
++             "jealousy": 0,
++             "joy": 0,
++             "sadness": 0,
++             "shame": 0,
++             "stress": 20,
++           },
++           "gender": "female",
++           "health": 100,
++           "id": "npc_w1_guild_0",
++           "legalStatus": "contract_bound",
++           "memories": [],
++           "name": "Ardis Frostmere",
++           "needs": {
++             "autonomy": 60,
++             "intimacy": 100,
++             "nutrition": 80,
++             "purpose": 50,
++             "recognition": 100,
++             "safety": 70,
++           },
++           "occupation": "worker",
++           "relationshipToPlayer": {
++             "affection": 40,
++             "attraction": 40,
++             "dependency": 20,
++             "familiarity": 100,
++             "fear": 0,
++             "resentment": 0,
++             "respect": 30,
++             "trust": 80,
++           },
++           "skills": {
++             "combat": 22,
++             "management": 36,
++             "medical": 39,
++             "negotiation": 26,
++             "technical": 35,
++           },
++           "socialClass": "common",
++         },
++         "household": {
++           "boughtWeek": 1,
++           "contract": {
++             "stressHits": 0,
++             "unpaidWeeks": 0,
++             "wageMilli": 2000,
++             "weeksLeft": 1000,
++           },
++           "home": "estate-2",
++           "lifelongAskWeek": null,
++           "notice": null,
++           "obedience": 0,
++           "role": null,
++           "room": null,
++           "source": "guild",
++           "status": "servant",
++           "training": null,
++           "will": {
++             "flaw": {
++               "id": "impatient",
++               "strength": 0,
++             },
++             "preference": {
++               "id": "privacy",
++               "strength": 0,
++             },
++           },
++         },
++         "intent": null,
++         "interaction": {
++           "consentLocked": false,
++           "forcedThisTerm": 0,
++           "lastActionWeek": {
++             "intimacy": 30,
++           },
++           "lastRefusedWeek": null,
++           "orderedRest": false,
++           "weeksNeglected": 0,
++         },
++         "life": {
++           "arousal": 0,
++           "beauty": 62,
++           "birthWeek": -1359,
++           "history": {
++             "counters": {
++               "player.intimacy": 1,
++               "withPlayer.hand": 1,
++             },
++             "recent": [
++               {
++                 "kind": "You shared a private moment.",
++                 "week": 30,
++               },
++             ],
++           },
++           "hobbies": [
++             "reading",
++             "cooking",
++           ],
++           "lust": 2,
++           "lustBase": 23,
++           "mind": 40,
++           "origin": "frontier",
++           "sexExp": {
++             "ass": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "breast": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "hand": {
++               "exp": 5,
++               "level": "novice",
++             },
++             "mouth": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "vagina": {
++               "exp": 0,
++               "level": "novice",
++             },
++           },
++           "stress": 20,
++           "working": true,
++         },
++         "ntr": {
++           "boundaries": {},
++           "caught": 0,
++           "choice": null,
++           "confrontations": [],
++           "discovered": [],
++           "lanes": [
++             {
++               "core": 0,
++               "id": "strangers",
++               "live": 0,
++             },
++           ],
++           "lastTier": "pure",
++           "lastView": null,
++           "letGo": false,
++           "planned": null,
++           "pleas": 0,
++           "regulars": [],
++           "sharing": {
++             "core": 0,
++             "live": 0,
++           },
++         },
++         "postTileId": null,
++         "secret": null,
++         "traits": [
++           "steady_hands",
++         ],
++       },
++     ],
++     "outside": {
++       "actors": [
++         "player",
++         "ai-1",
++         "ai-2",
++       ],
++       "generator": "outside-gen-01",
++       "scenarioId": "outside-trial-01",
++       "seed": 42,
++       "tiles": [
++         {
++           "feature": null,
++           "id": "o01",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o02",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o03",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o04",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o05",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o06",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o07",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o08",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o09",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o10",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o11",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o12",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o13",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o14",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o15",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o16",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o17",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o18",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o19",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o20",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o21",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o22",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "iron",
++           },
++           "id": "o23",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o24",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o25",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o26",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o27",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o28",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o29",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o30",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o31",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o32",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o33",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o34",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o35",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o36",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o37",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o38",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o39",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o40",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o41",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o42",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o43",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o44",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o45",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o46",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o47",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o48",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o49",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o50",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o51",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o52",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o53",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o54",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o55",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o56",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o57",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o58",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o59",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o60",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o61",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o62",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o63",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o64",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o65",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o66",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o67",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o68",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o69",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o70",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o71",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o72",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o73",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o74",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o75",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o76",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o77",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o78",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o79",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o80",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o81",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o82",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o83",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o84",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o85",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o86",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o87",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o88",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o89",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o90",
++           "knownBy": [],
++           "owner": null,
++         },
++       ],
++     },
++     "player": {
++       "actions": {
++         "entries": [
++           {
++             "action": "intimacy",
++             "npcId": "npc_w1_guild_0",
++             "outcome": "done",
++             "seq": 0,
++           },
++         ],
++         "pending": null,
++         "week": 30,
++       },
++       "character": {
++         "age": 25,
++         "emotions": {
++           "anger": 0,
++           "fear": 10,
++           "hope": 70,
++           "jealousy": 0,
++           "joy": 50,
++           "sadness": 10,
++           "shame": 0,
++           "stress": 20,
++         },
++         "gender": "other",
++         "health": 100,
++         "id": "player",
++         "legalStatus": "citizen",
++         "memories": [],
++         "name": "Market Keeper",
++         "needs": {
++           "autonomy": 60,
++           "intimacy": 40,
++           "nutrition": 80,
++           "purpose": 50,
++           "recognition": 50,
++           "safety": 70,
++         },
++         "occupation": "worker",
++         "relationshipToPlayer": {
++           "affection": 20,
++           "attraction": 10,
++           "dependency": 20,
++           "familiarity": 10,
++           "fear": 10,
++           "resentment": 0,
++           "respect": 30,
++           "trust": 30,
++         },
++         "skills": {
++           "combat": 20,
++           "management": 30,
++           "medical": 20,
++           "negotiation": 30,
++           "technical": 30,
++         },
++         "socialClass": "common",
++       },
++       "needs": {
++         "arousal": 45,
++         "graceEndsWeek": 9,
++         "lust": 0,
++         "trainingSkill": null,
++       },
++       "profile": {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "brown",
++           "face": {
++             "features": [],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "dark_brown",
++             "length": "short",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 170,
++           "outfit": "role_default",
++           "presentation": "androgynous",
++           "skinTone": "olive",
++           "weightKg": 68,
++         },
++         "id": "player",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "they",
++         },
++         "traits": {
++           "attractiveness": 50,
++           "learningAptitude": 50,
++           "warmth": 50,
++         },
++       },
++       "purse": {
++         "donatedThisWeekMilli": 0,
++         "levyPercent": 0,
++         "moneyMilli": 1000000000,
++         "robbery": null,
++       },
++       "road": {
++         "dark": 0,
++         "light": 0,
++         "trait": null,
++       },
++     },
++     "profiles": [
++       {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "green",
++           "face": {
++             "features": [
++               "high_cheekbones",
++             ],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "brown",
++             "length": "shoulder_length",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 168,
++           "measurements": {
++             "chestCm": 88,
++             "disclosure": "unknown",
++             "hipsCm": 96,
++             "waistCm": 67,
++           },
++           "outfit": "role_default",
++           "presentation": "feminine",
++           "skinTone": "light_olive",
++           "weightKg": 55,
++         },
++         "id": "npc_w1_guild_0",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "she",
++         },
++         "traits": {
++           "attractiveness": 62,
++           "learningAptitude": 33,
++           "warmth": 61,
++         },
++       },
++     ],
++   },
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:307:6
+    305|   e3bRoll({ extra: [0.999999, 0] });
+    306|   expect(e3bRun(s, 'NPC_ACTION', { npcId: npc(s).character.id, action:…
+    307|     .toStrictEqual({ success: false, error: { code: 'EXECUTION_ERROR',…
+       |      ^
+    308| });
+    309| it.each(['voluntary', 'force', 'request'] as const)('E3B_R038 %s detac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_BODY overflow in extra rolls back all effects
+AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-     "message": "The action failed validation; the original session was preserved.",
++   "next": {
++     "bonds": [],
++     "city": {
++       "goodsStock": {
++         "amountMilli": 1000000,
++         "rulesetId": "tile-population-goods-01",
++       },
++       "happiness": 80,
++       "phase": "planning",
++       "revision": 1,
++       "society": {
++         "acquisition": {
++           "departures": [],
++           "lots": [],
++           "stock": [],
++           "week": 0,
++         },
++         "classes": {
++           "bound": {
++             "free": 0,
++             "luminaries": 0,
++             "makers": 0,
++             "merchants": 0,
++           },
++           "free": 55,
++           "luminaries": {
++             "common": 12,
++             "elite": 0,
++           },
++           "makers": {
++             "common": 20,
++             "elite": 0,
++           },
++           "merchants": {
++             "common": 13,
++             "elite": 0,
++           },
++         },
++         "corruption": 0,
++         "crisis": {
++           "calmStreak": 0,
++           "fallCause": null,
++           "hungerStreak": 0,
++           "lastChoice": null,
++           "promise": null,
++           "stage": "none",
++           "weeksInStage": 0,
++         },
++         "debtPressure": {
++           "free": 0,
++           "luminaries": 0,
++           "makers": 0,
++           "merchants": 0,
++         },
++         "desperation": 0,
++         "difficulty": "normal",
++         "items": {
++           "consumables": [],
++           "equipped": {},
++           "goals": {
++             "authority": false,
++             "authorityStreak": 0,
++             "calm": false,
++             "rebellionSeen": false,
++             "research": false,
++             "week52": false,
++           },
++           "inventory": [],
++           "market": [
++             {
++               "defId": "common-hand",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-bottom",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-shoes-npc",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-earrings",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "rare-weapon",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "rare-earrings",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "epic-bottom-npc",
++               "priceMilli": 40000,
++             },
++             {
++               "defId": "epic-hand-player",
++               "priceMilli": 40000,
++             },
++           ],
++           "materials": {},
++           "nextItemId": 1,
++           "storage": [],
++         },
++         "laws": {
++           "active": [],
++           "promise": null,
++           "repealedUntil": {},
++           "votedWeek": null,
++         },
++         "luxuryStockMilli": 0,
++         "mansion": {
++           "nextRoomSeq": 4,
++           "rooms": [
++             {
++               "furniture": [],
++               "id": "room-1",
++               "level": 1,
++               "typeId": "master-suite",
++             },
++             {
++               "furniture": [],
++               "id": "room-2",
++               "level": 1,
++               "typeId": "throne-room",
++             },
++             {
++               "furniture": [],
++               "id": "room-3",
++               "level": 1,
++               "typeId": "maids-quarters",
++             },
++           ],
++         },
++         "order": {
++           "authority": 50,
++           "crime": 10,
++           "security": 30,
++         },
++         "outside": {
++           "field-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "forest-1": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-2": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-3": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-4": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-5": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "meadow-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "ore-1": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-2": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-3": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "ore-4": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "pasture-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-6": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-7": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "rock-1": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-2": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-3": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++         },
++         "pendingCard": null,
++         "research": {
++           "completed": [],
++           "paid": [],
++           "progressMilli": {
++             "barracks-drill": 0,
++             "deep-mining": 0,
++             "watch-patrols": 0,
++           },
++           "topic": null,
++         },
++         "rulesetId": "tile-society-18",
++         "satisfaction": {
++           "bound": 80,
++           "free": 80,
++           "luminaries": 80,
++           "makers": 80,
++           "merchants": 80,
++         },
++         "standing": 50,
++         "stocksMilli": {
++           "cloth": 1000000,
++           "herbs": 1000000,
++           "stone": 1000000,
++           "wool": 1000000,
++         },
++         "tension": 0,
++         "training": {
++           "progressMilli": 0,
++           "target": null,
++         },
++         "wallRing": 2,
++       },
++       "tiles": [
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "farm",
++             "workers": 2,
++           },
++           "id": "field-1",
++           "terrain": "fertile",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "processor",
++             "workers": 2,
++           },
++           "id": "plain-1",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-1",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-1",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "plain-2",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-3",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-2",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-2",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "field-2",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "plain-4",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-3",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "field-4",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-1",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "pasture-2",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-1",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "meadow-2",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-3",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "rock-1",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "rock-2",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-5",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-5",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-3",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-3",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-4",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "forest-5",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-3",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "ore-4",
++           "terrain": "ore",
+          },
+-   "success": false,
++         {
++           "building": null,
++           "id": "rock-3",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-6",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-7",
++           "terrain": "plain",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "common-housing",
++             "workers": 0,
++           },
++           "id": "house-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "makers-rowhouses",
++             "workers": 0,
++           },
++           "id": "house-2",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "scholars-quarters",
++             "workers": 0,
++           },
++           "id": "house-3",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "merchant-townhouses",
++             "workers": 0,
++           },
++           "id": "house-4",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "house-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-6",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "town-market",
++             "workers": 0,
++           },
++           "id": "spec-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-13",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-14",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-9",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "mansion",
++             "workers": 0,
++           },
++           "id": "estate-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "estate-2",
++           "terrain": "town",
++         },
++       ],
++       "world": {
++         "activeSettlementId": "settlement_haven_01",
++         "settlements": {
++           "settlement_haven_01": {
++             "cohorts": [
++               {
++                 "averageHealth": 80,
++                 "count": 100,
++                 "id": "weekly_middle",
++                 "legalStatus": "citizen",
++                 "livingStandard": "decent",
++                 "loyalty": 80,
++                 "morale": 80,
++                 "occupation": "worker",
++                 "productivity": 80,
++                 "resentment": 0,
++                 "socialClass": "common",
++               },
++             ],
++             "foodProcessorOperational": true,
++             "id": "settlement_haven_01",
++             "inventory": {
++               "food": 1000000000,
++               "gold": 1000000000,
++               "iron": 1000000000,
++               "wheat": 1000000000,
++               "wood": 1000000000,
++             },
++             "name": "Haven",
++             "status": "active",
++           },
++         },
++         "week": 30,
++         "worldMetadata": {
++           "gameVersion": "0.1.0",
++           "worldSeed": 42,
++         },
++       },
++     },
++     "npcs": [
++       {
++         "arc": {
++           "road": null,
++           "stage": 0,
++           "stageWeek": 1,
++         },
++         "body": {
++           "hand": {
++             "acts": {
++               "earlier": {
++                 "player": 2,
++               },
++             },
++             "how": {
++               "cheating": 0,
++               "shared": 0,
++               "together": 2,
++             },
++           },
++           "mouth": {
++             "acts": {
++               "earlier": {
++                 "player": 9007199254740990,
++               },
++             },
++             "how": {
++               "cheating": 0,
++               "shared": 0,
++               "together": 9007199254740990,
++             },
++           },
++         },
++         "character": {
++           "age": 34,
++           "emotions": {
++             "anger": 0,
++             "fear": 10,
++             "hope": 70,
++             "jealousy": 0,
++             "joy": 0,
++             "sadness": 0,
++             "shame": 0,
++             "stress": 20,
++           },
++           "gender": "female",
++           "health": 100,
++           "id": "npc_w1_guild_0",
++           "legalStatus": "contract_bound",
++           "memories": [],
++           "name": "Ardis Frostmere",
++           "needs": {
++             "autonomy": 60,
++             "intimacy": 100,
++             "nutrition": 80,
++             "purpose": 50,
++             "recognition": 100,
++             "safety": 70,
++           },
++           "occupation": "worker",
++           "relationshipToPlayer": {
++             "affection": 40,
++             "attraction": 40,
++             "dependency": 20,
++             "familiarity": 100,
++             "fear": 0,
++             "resentment": 0,
++             "respect": 30,
++             "trust": 80,
++           },
++           "skills": {
++             "combat": 22,
++             "management": 36,
++             "medical": 39,
++             "negotiation": 26,
++             "technical": 35,
++           },
++           "socialClass": "common",
++         },
++         "household": {
++           "boughtWeek": 1,
++           "contract": {
++             "stressHits": 0,
++             "unpaidWeeks": 0,
++             "wageMilli": 2000,
++             "weeksLeft": 1000,
++           },
++           "home": "estate-2",
++           "lifelongAskWeek": null,
++           "notice": null,
++           "obedience": 0,
++           "role": null,
++           "room": null,
++           "source": "guild",
++           "status": "servant",
++           "training": null,
++           "will": {
++             "flaw": {
++               "id": "impatient",
++               "strength": 0,
++             },
++             "preference": {
++               "id": "privacy",
++               "strength": 0,
++             },
++           },
++         },
++         "intent": null,
++         "interaction": {
++           "consentLocked": false,
++           "forcedThisTerm": 0,
++           "lastActionWeek": {
++             "intimacy": 30,
++           },
++           "lastRefusedWeek": null,
++           "orderedRest": false,
++           "weeksNeglected": 0,
++         },
++         "life": {
++           "arousal": 0,
++           "beauty": 62,
++           "birthWeek": -1359,
++           "history": {
++             "counters": {
++               "player.intimacy": 1,
++               "withPlayer.mouth": 1,
++             },
++             "recent": [
++               {
++                 "kind": "You shared a private moment.",
++                 "week": 30,
++               },
++             ],
++           },
++           "hobbies": [
++             "reading",
++             "cooking",
++           ],
++           "lust": 2,
++           "lustBase": 23,
++           "mind": 40,
++           "origin": "frontier",
++           "sexExp": {
++             "ass": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "breast": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "hand": {
++               "exp": 0,
++               "level": "novice",
++             },
++             "mouth": {
++               "exp": 5,
++               "level": "novice",
++             },
++             "vagina": {
++               "exp": 0,
++               "level": "novice",
++             },
++           },
++           "stress": 20,
++           "working": true,
++         },
++         "ntr": {
++           "boundaries": {},
++           "caught": 0,
++           "choice": null,
++           "confrontations": [],
++           "discovered": [],
++           "lanes": [
++             {
++               "core": 0,
++               "id": "strangers",
++               "live": 0,
++             },
++           ],
++           "lastTier": "pure",
++           "lastView": null,
++           "letGo": false,
++           "planned": null,
++           "pleas": 0,
++           "regulars": [],
++           "sharing": {
++             "core": 0,
++             "live": 0,
++           },
++         },
++         "postTileId": null,
++         "secret": null,
++         "traits": [
++           "steady_hands",
++         ],
++       },
++     ],
++     "outside": {
++       "actors": [
++         "player",
++         "ai-1",
++         "ai-2",
++       ],
++       "generator": "outside-gen-01",
++       "scenarioId": "outside-trial-01",
++       "seed": 42,
++       "tiles": [
++         {
++           "feature": null,
++           "id": "o01",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o02",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o03",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o04",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o05",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o06",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o07",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o08",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o09",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o10",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o11",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o12",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o13",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o14",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o15",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o16",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o17",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o18",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o19",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o20",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o21",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o22",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "iron",
++           },
++           "id": "o23",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o24",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o25",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o26",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o27",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o28",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o29",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o30",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o31",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o32",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o33",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o34",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o35",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o36",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o37",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o38",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o39",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o40",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o41",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o42",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o43",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o44",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o45",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o46",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o47",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o48",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o49",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o50",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o51",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o52",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o53",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o54",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o55",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o56",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o57",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o58",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o59",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o60",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o61",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o62",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o63",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o64",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o65",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o66",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o67",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o68",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o69",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o70",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o71",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o72",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o73",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o74",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o75",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o76",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o77",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o78",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o79",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o80",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o81",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o82",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o83",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o84",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o85",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o86",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o87",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o88",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o89",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o90",
++           "knownBy": [],
++           "owner": null,
++         },
++       ],
++     },
++     "player": {
++       "actions": {
++         "entries": [
++           {
++             "action": "intimacy",
++             "npcId": "npc_w1_guild_0",
++             "outcome": "done",
++             "seq": 0,
++           },
++         ],
++         "pending": null,
++         "week": 30,
++       },
++       "character": {
++         "age": 25,
++         "emotions": {
++           "anger": 0,
++           "fear": 10,
++           "hope": 70,
++           "jealousy": 0,
++           "joy": 50,
++           "sadness": 10,
++           "shame": 0,
++           "stress": 20,
++         },
++         "gender": "other",
++         "health": 100,
++         "id": "player",
++         "legalStatus": "citizen",
++         "memories": [],
++         "name": "Market Keeper",
++         "needs": {
++           "autonomy": 60,
++           "intimacy": 40,
++           "nutrition": 80,
++           "purpose": 50,
++           "recognition": 50,
++           "safety": 70,
++         },
++         "occupation": "worker",
++         "relationshipToPlayer": {
++           "affection": 20,
++           "attraction": 10,
++           "dependency": 20,
++           "familiarity": 10,
++           "fear": 10,
++           "resentment": 0,
++           "respect": 30,
++           "trust": 30,
++         },
++         "skills": {
++           "combat": 20,
++           "management": 30,
++           "medical": 20,
++           "negotiation": 30,
++           "technical": 30,
++         },
++         "socialClass": "common",
++       },
++       "needs": {
++         "arousal": 45,
++         "graceEndsWeek": 9,
++         "lust": 0,
++         "trainingSkill": null,
++       },
++       "profile": {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "brown",
++           "face": {
++             "features": [],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "dark_brown",
++             "length": "short",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 170,
++           "outfit": "role_default",
++           "presentation": "androgynous",
++           "skinTone": "olive",
++           "weightKg": 68,
++         },
++         "id": "player",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "they",
++         },
++         "traits": {
++           "attractiveness": 50,
++           "learningAptitude": 50,
++           "warmth": 50,
++         },
++       },
++       "purse": {
++         "donatedThisWeekMilli": 0,
++         "levyPercent": 0,
++         "moneyMilli": 1000000000,
++         "robbery": null,
++       },
++       "road": {
++         "dark": 0,
++         "light": 0,
++         "trait": null,
++       },
++     },
++     "profiles": [
++       {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "green",
++           "face": {
++             "features": [
++               "high_cheekbones",
++             ],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "brown",
++             "length": "shoulder_length",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 168,
++           "measurements": {
++             "chestCm": 88,
++             "disclosure": "unknown",
++             "hipsCm": 96,
++             "waistCm": 67,
++           },
++           "outfit": "role_default",
++           "presentation": "feminine",
++           "skinTone": "light_olive",
++           "weightKg": 55,
++         },
++         "id": "npc_w1_guild_0",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "she",
++         },
++         "traits": {
++           "attractiveness": 62,
++           "learningAptitude": 33,
++           "warmth": 61,
++         },
++       },
++     ],
++   },
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:307:6
+    305|   e3bRoll({ extra: [0.999999, 0] });
+    306|   expect(e3bRun(s, 'NPC_ACTION', { npcId: npc(s).character.id, action:…
+    307|     .toStrictEqual({ success: false, error: { code: 'EXECUTION_ERROR',…
+       |      ^
+    308| });
+    309| it.each(['voluntary', 'force', 'request'] as const)('E3B_R038 %s detac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_R038 voluntary detaches every aliased NPC body
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_R038 force detaches every aliased NPC body
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_R038 request detaches every aliased NPC body
+AssertionError: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }
+
+- Expected
++ Received
+
+@@ -2,18 +2,15 @@
+    "hand": {
+      "acts": {
+        "earlier": {
+          "player": 2,
+        },
+-       "handjob": {
+-         "player": 1,
+      },
+-     },
+      "how": {
+        "cheating": 0,
+        "shared": 0,
+-       "together": 3,
++       "together": 2,
+      },
+    },
+    "mouth": {
+      "acts": {
+        "earlier": {
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:312:26
+    310|   const s = e3bState(2); npc(s, 1).body = npc(s).body; const originalB…
+    311|   const { next } = e3bComplete(s, route, 'hand');
+    312|   expect(npc(next).body).toStrictEqual(e3bBody(originalBody, 'hand'));…
+       |                          ^
+    313|   expect(npc(next).body === npc(next, 1).body).toBe(false);
+    314| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE missing built Brothel returns NO_VENUE atomically
+AssertionError: expected 'INVALID_COMMAND' to be 'NO_VENUE' // Object.is equality
+
+Expected: "NO_VENUE"
+Received: "INVALID_COMMAND"
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:326:110
+    324| it('E3B_VENUE missing built Brothel returns NO_VENUE atomically', () =…
+    325|   const s = e3bState(), out = e3bRun(s, 'NPC_ACTION', { npcId: npc(s).…
+    326|   expect(out.success).toBe(false); if (out.success) throw Error('Expec…
+       |                                                                                                              ^
+    327| });
+    328| it.each([[true, 0], [false, 0]] as const)('E3B_VENUE built Brothel ena…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE built Brothel enabled=true workers=0 needs no Tavern
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE built Brothel enabled=false workers=0 needs no Tavern
+AssertionError: E3B target: built Brothel date: NPC_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ e3bOk packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81
+    177| }
+    178| function e3bOk(s: S, type: string, fields: Record<string, unknown> = {…
+    179|   const out = e3bRun(s, type, fields); expect(out.success, label + ': …
+       |                                                                                 ^
+    180|   if (!out.success) throw Error(out.error.code + ': ' + out.error.mess…
+    181|   expect(core.isLiveCharacterLifeSessionState(out.next)).toBe(true); r…
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:330:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE roleplay0 musicfalse keeps Brothel affection45
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE roleplay0 musictrue keeps Brothel affection45
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE roleplay100 musicfalse keeps Brothel affection47
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE roleplay100 musictrue keeps Brothel affection47
+AssertionError: E3B target: Brothel no hobby bonus: NPC_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ e3bOk packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81
+    177| }
+    178| function e3bOk(s: S, type: string, fields: Record<string, unknown> = {…
+    179|   const out = e3bRun(s, type, fields); expect(out.success, label + ': …
+       |                                                                                 ^
+    180|   if (!out.success) throw Error(out.error.code + ': ' + out.error.mess…
+    181|   expect(core.isLiveCharacterLifeSessionState(out.next)).toBe(true); r…
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:336:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE explicit tavern selection is supported
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_VENUE explicit brothel selection is supported
+AssertionError: E3B target: date venue field: NPC_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ e3bOk packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81
+    177| }
+    178| function e3bOk(s: S, type: string, fields: Record<string, unknown> = {…
+    179|   const out = e3bRun(s, type, fields); expect(out.success, label + ': …
+       |                                                                                 ^
+    180|   if (!out.success) throw Error(out.error.code + ': ' + out.error.mess…
+    181|   expect(core.isLiveCharacterLifeSessionState(out.next)).toBe(true); r…
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:342:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/58]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_R05 Brothel pending portable reload and Force keep venue after building replacement
+ FAIL  packages/simulation/src/__tests__/npc-ntr-hooks.test.ts > E3B_R05 Brothel pending store reload and Force keep venue after building replacement
+AssertionError: E3B target: Brothel paid refusal: NPC_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ e3bOk packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81
+    177| }
+    178| function e3bOk(s: S, type: string, fields: Record<string, unknown> = {…
+    179|   const out = e3bRun(s, type, fields); expect(out.success, label + ': …
+       |                                                                                 ^
+    180|   if (!out.success) throw Error(out.error.code + ': ' + out.error.mess…
+    181|   expect(core.isLiveCharacterLifeSessionState(out.next)).toBe(true); r…
+ ❯ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:347:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/58]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > pins every shipped NPC_INTERACTION value and freezes nested data
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -92,11 +92,11 @@
+        "servantAffection": -5,
+        "trust": -5,
+      },
+    },
+    "history": {
+-     "date": "You spent time together at the {venue}.",
++     "date": "You spent time together at the Tavern.",
+      "discipline": "You disciplined her.",
+      "gift": "You gave her a gift.",
+      "intimacy": "You shared a private moment.",
+      "orderRest": "You ordered her to rest.",
+      "praise": "You praised her.",
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:69:18
+     67| it('pins every shipped NPC_INTERACTION value and freezes nested data',…
+     68|   const actual = shipped();
+     69|   expect(actual).toStrictEqual(EXPECTED);
+       |                  ^
+     70|   const file = new URL('../../data/npc-interaction.json', import.meta.…
+     71|   expect(existsSync(file), 'Shipped npc-interaction.json exists').toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/58]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > reports exact diagnostics for malformed interaction catalog fields
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -92,11 +92,11 @@
+        "servantAffection": -5,
+        "trust": -5,
+      },
+    },
+    "history": {
+-     "date": "You spent time together at the {venue}.",
++     "date": "You spent time together at the Tavern.",
+      "discipline": "You disciplined her.",
+      "gift": "You gave her a gift.",
+      "intimacy": "You shared a private moment.",
+      "orderRest": "You ordered her to rest.",
+      "praise": "You praised her.",
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:82:28
+     80| it('reports exact diagnostics for malformed interaction catalog fields…
+     81|   const validate = required<Validate>('validateNpcInteraction'), actua…
+     82|   expect(validate(actual)).toStrictEqual(EXPECTED);
+       |                            ^
+     83|   const rows: [string, unknown, string][] = [
+     84|     ['marker', 'LIVE', 'expected TRIAL'], ['actionPointsPerWeek', 0, '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/58]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > mutation probe catches a wrong diagnostic path and a changed shipped numeric value
+AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }
+
+- Expected
++ Received
+
+@@ -92,11 +92,11 @@
+        "servantAffection": -5,
+        "trust": -5,
+      },
+    },
+    "history": {
+-     "date": "You spent time together at the {venue}.",
++     "date": "You spent time together at the Tavern.",
+      "discipline": "You disciplined her.",
+      "gift": "You gave her a gift.",
+      "intimacy": "You shared a private moment.",
+      "orderRest": "You ordered her to rest.",
+      "praise": "You praised her.",
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:146:18
+    144|   const numericMutation = structuredClone(actual); numericMutation.act…
+    145|   expect(() => expect(numericMutation).toStrictEqual(EXPECTED)).toThro…
+    146|   expect(actual).toStrictEqual(EXPECTED);
+       |                  ^
+    147| });
+    148|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/58]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > E3B_CATALOG date history requires the exact venue token
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ exactError packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:56:17
+     54|   let error: unknown;
+     55|   try { run(); } catch (caught) { error = caught; }
+     56|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+     57|   expect((error as Error).name).toBe('CatalogError');
+     58|   expect((error as Error).message).toBe(message);
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:232:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/58]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > E3B_PENDING accepts date-only optional tavern without changing its bytes
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > E3B_PENDING accepts date-only optional brothel without changing its bytes
+AssertionError: E3B target: optional date venue: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:237:97
+    235|   const check = required<Check>('isPlayerActionLog'), npcId = 'npc_w1_…
+    236|   const value = { week: 2, entries: [{ seq: 0, action: 'date', npcId, …
+    237|   const before = JSON.stringify(value); expect(check(value), 'E3B targ…
+       |                                                                                                 ^
+    238| });
+    239| it('E3B_CONTROL pending venue rejects invalid action values and extra …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/58]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-21T05:43:35.450Z
+PASS: RED: command exits non-zero
+
+Phase completed: e3b-red
+UTC end: 2026-12-21T05:43:35.452Z

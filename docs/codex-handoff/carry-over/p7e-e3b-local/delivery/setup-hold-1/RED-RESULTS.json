@@ -1,0 +1,51 @@
+{
+  "status": "HOLD",
+  "phase": "setup-oracle-eol",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "base": "2fdff2207835a671d79148fab1f1e50530054825",
+  "tree": "94f8968bf71bfd3d7ce5ca95e748078d98d964fa",
+  "branch": "feat/p7e-e3b-ntr-consent-body",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b",
+  "step0": {
+    "complete": true,
+    "allowlistPaths": 15,
+    "ownerDecisionRequired": false,
+    "estimatedChangedLines": 650
+  },
+  "oracle": {
+    "path": "packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json",
+    "indexEol": "lf",
+    "workingEol": "crlf",
+    "expectedSha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834",
+    "actualSha256": "bf2daf7d31c9e200a8246ef64a2b126263db19c26b11288c4618255d034eb67a",
+    "repairCommand": "git -c core.autocrlf=false checkout -- packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json",
+    "repairGitExit": 0,
+    "verificationExit": 1
+  },
+  "install": {
+    "exit": 0,
+    "packagesAdded": 181,
+    "audited": 187,
+    "vulnerabilities": 0,
+    "ranAfterOracleFailure": true
+  },
+  "baseline": {
+    "status": "not-run"
+  },
+  "red": {
+    "status": "not-run"
+  },
+  "typecheck": {
+    "status": "not-run"
+  },
+  "lint": {
+    "status": "not-run"
+  },
+  "productEdits": 0,
+  "redTestEdits": 0,
+  "commits": 0,
+  "pushes": 0,
+  "deletions": 0,
+  "storageReclaimedBytes": 0
+}

@@ -1,12 +1,13 @@
-# E3b delivery — setup HOLD
+# E3b RED — requested HOLD
 
 Model: gpt-6.1-sol / xhigh.
 
-1. Read RED-REPORT.md for the failed oracle EOL/hash check and sequencing mistake.
-2. Read STEP0-CHECK.md and allowlist.json for the completed source preflight.
-3. RED-RESULTS.json records that baseline/RED/typecheck/lint were not run.
-4. RED.patch is empty; RED-EDIT.json has no test or product edits.
-5. Relay p7e-e3b/ add/overwrite only to carry-over/p7e-e3b-local/ for the Orchestrator.
-
 Base 2fdff2207835a671d79148fab1f1e50530054825; tree 94f8968bf71bfd3d7ce5ca95e748078d98d964fa.
-The assigned worktree and npm ci installation are retained. No commit, push or deletion occurred.
+
+1. Read RED-REPORT.md and STEP0-CHECK.md.
+2. Baseline 236/236; typecheck/lint exit 0. RED 306: 58 intended AssertionErrors, 248 protected passes, zero unexpected/setup failures.
+3. Apply RED.patch only on the pinned base; compare RED-EDIT.json LF-normalized hashes.
+4. Read red-vitest.json, RED-RESULTS.json and runner logs for exact assertions and exits.
+5. Relay p7e-e3b/ add/overwrite only to carry-over/p7e-e3b-local/.
+
+No product change, commit or push. Await the next release.

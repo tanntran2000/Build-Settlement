@@ -1,0 +1,65 @@
+E3b r1 oracle repair (direct PowerShell commands, sequential; stop on failure)
+
+Command: git rev-parse HEAD
+Output:
+2fdff2207835a671d79148fab1f1e50530054825
+
+Exit code: 0
+
+Command: git rev-parse 'HEAD^{tree}'
+Output:
+94f8968bf71bfd3d7ce5ca95e748078d98d964fa
+
+Exit code: 0
+
+Command: git branch --show-current
+Output:
+feat/p7e-e3b-ntr-consent-body
+
+Exit code: 0
+
+Command: git status --porcelain
+Output:
+
+Exit code: 0
+
+Command: git ls-files --eol -- packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+Output:
+i/lf    w/crlf  attr/                 	packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+
+Exit code: 0
+
+Command: $worktreePath = [IO.Path]::GetFullPath('C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b'); $oracleRelative = 'packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json'; $oracleTarget = [IO.Path]::GetFullPath((Join-Path $worktreePath $oracleRelative)); if (!$oracleTarget.StartsWith($worktreePath + [IO.Path]::DirectorySeparatorChar)) { throw 'Oracle path escaped worktree' }; Remove-Item -LiteralPath $oracleTarget -ErrorAction Stop
+Output:
+
+Exit code: 0
+
+Command: git -c core.autocrlf=false checkout -- packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+Output:
+
+Exit code: 0
+
+Command: git ls-files --eol -- packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+Output:
+i/lf    w/lf    attr/                 	packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json
+
+Exit code: 0
+
+Command: (Get-FileHash -LiteralPath 'packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json' -Algorithm SHA256).Hash
+Output:
+010BB061277F8E605B58BE59C5A67B2F909A307BBE10A7A092E4956382070834
+
+Exit code: 0
+
+Command: git status --porcelain
+Output:
+
+Exit code: 0
+
+Command: git rev-parse HEAD
+Output:
+2fdff2207835a671d79148fab1f1e50530054825
+
+Exit code: 0
+
+Result: PASS

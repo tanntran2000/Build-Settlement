@@ -1,51 +1,811 @@
 {
-  "status": "HOLD",
-  "phase": "setup-oracle-eol",
+  "status": "RED verified; requested HOLD",
   "model": "gpt-6.1-sol",
   "effort": "xhigh",
   "base": "2fdff2207835a671d79148fab1f1e50530054825",
   "tree": "94f8968bf71bfd3d7ce5ca95e748078d98d964fa",
   "branch": "feat/p7e-e3b-ntr-consent-body",
   "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b",
-  "step0": {
-    "complete": true,
-    "allowlistPaths": 15,
-    "ownerDecisionRequired": false,
-    "estimatedChangedLines": 650
-  },
-  "oracle": {
-    "path": "packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json",
-    "indexEol": "lf",
-    "workingEol": "crlf",
-    "expectedSha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834",
-    "actualSha256": "bf2daf7d31c9e200a8246ef64a2b126263db19c26b11288c4618255d034eb67a",
-    "repairCommand": "git -c core.autocrlf=false checkout -- packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json",
-    "repairGitExit": 0,
-    "verificationExit": 1
-  },
-  "install": {
-    "exit": 0,
-    "packagesAdded": 181,
-    "audited": 187,
-    "vulnerabilities": 0,
-    "ranAfterOracleFailure": true
-  },
   "baseline": {
-    "status": "not-run"
+    "passed": 236,
+    "failed": 0,
+    "files": 7,
+    "exit": 0
   },
+  "typecheckExit": 0,
+  "lintExit": 0,
   "red": {
-    "status": "not-run"
+    "total": 306,
+    "failed": 58,
+    "passed": 248,
+    "childExit": 1,
+    "runnerExit": 0,
+    "newFeatureFailures": 51,
+    "approvedOldPinFailures": 7,
+    "unchangedBaselineControls": 229,
+    "newProtectedControls": 19,
+    "unexpectedPasses": 0,
+    "unexpectedFailures": 0,
+    "setupFailures": 0,
+    "nonAssertionFailures": 0,
+    "byFile": [
+      {
+        "file": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+        "total": 36,
+        "failed": 1,
+        "passed": 35
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+        "total": 46,
+        "failed": 2,
+        "passed": 44
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-interaction-week.test.ts",
+        "total": 33,
+        "failed": 1,
+        "passed": 32
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-c14.test.ts",
+        "total": 28,
+        "failed": 1,
+        "passed": 27
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-command.test.ts",
+        "total": 71,
+        "failed": 0,
+        "passed": 71
+      },
+      {
+        "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+        "total": 80,
+        "failed": 47,
+        "passed": 33
+      },
+      {
+        "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+        "total": 12,
+        "failed": 6,
+        "passed": 6
+      }
+    ]
   },
-  "typecheck": {
-    "status": "not-run"
+  "diff": {
+    "files": 8,
+    "insertions": 314,
+    "deletions": 5,
+    "changedLines": 319,
+    "stat": " .../__tests__/npc-interaction-data.test.ts         |  21 +-\n .../src/__tests__/fixtures/p7e-e2-path-diff.ts     |   4 +-\n .../src/__tests__/guard-bot-self.test.ts           |  15 ++\n .../src/__tests__/npc-interaction-consent.test.ts  |  12 +\n .../src/__tests__/npc-interaction-week.test.ts     |   2 +-\n .../simulation/src/__tests__/npc-ntr-c14.test.ts   |   1 +\n .../src/__tests__/npc-ntr-command.test.ts          |  12 +\n .../simulation/src/__tests__/npc-ntr-hooks.test.ts | 252 ++++++++++++++++++++-\n 8 files changed, 314 insertions(+), 5 deletions(-)\n"
   },
-  "lint": {
-    "status": "not-run"
+  "patch": {
+    "file": "RED.patch",
+    "bytes": 35191,
+    "sha256": "a18235426415f1f143f712296433b07e6a25c2a4ee705dac85889e8e5d2db5ab"
   },
-  "productEdits": 0,
-  "redTestEdits": 0,
+  "oracleSha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834",
+  "productsChanged": 0,
   "commits": 0,
   "pushes": 0,
-  "deletions": 0,
-  "storageReclaimedBytes": 0
+  "storageReclaimedBytes": 0,
+  "failures": [
+    {
+      "file": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+      "title": "E3B_GUARD generates an applicable Brothel Date without a Tavern",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: guard generates the Brothel field: expected undefined to strictly equal { type: 'NPC_ACTION', …(4) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/guard-bot-self.test.ts:628:66"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+      "title": "every selected part gains seeded experience and correct Mind",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { …(6) } to strictly equal { …(6) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts:151:482"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+      "title": "forced Intimacy applies every cost and scaled resentment",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { …(6) } to strictly equal { …(6) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts:280:317"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-week.test.ts",
+      "title": "request acceptance is no-roll Intimacy with one point",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { …(6) } to strictly equal { …(6) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-interaction-week.test.ts:44:1134"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-c14.test.ts",
+      "title": "C15_F1 successful force closes the Hall servant route before validation without changing the input",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { …(6) } to strictly equal { …(6) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-c14.test.ts:95:23"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER exact terms at Live25 on both actions",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 60, 45 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER exact terms at Live49 on both actions",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 60, 45 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER exact terms at Live50 on both actions",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 55, 40 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER exact terms at Live74 on both actions",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 55, 40 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER exact terms at Live75 on both actions",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 45, 30 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER exact terms at Live100 on both actions",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 45, 30 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:214:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER highest regular controls the tier and factor order",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { Object (percent, band, ...) } to strictly equal { percent: 30, band: 'Unlikely', …(1) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:220:53"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_TIER fractional terms retain final-only truncation",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [ 65, 50 ] to strictly equal [ 60, 45 ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:226:110"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_REFUSAL strict 25 percent boundary at 0.249999",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: outright refusal uses paid P7-C outcome: expected 'done' to be 'refused' // Object.is equality",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:246:102"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_REFUSAL strict 25 percent boundary at 0.25",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected [] to strictly equal [ [ 42, …(1) ] ]",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:248:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_REFUSAL seq follows paid log and replays across JSON and store",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: saved seq is reused: expected null to strictly equal { seq: 1, …(3) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:262:80"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY voluntary appends exactly one hand record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY voluntary appends exactly one mouth record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY voluntary appends exactly one breast record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY voluntary appends exactly one vagina record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY voluntary appends exactly one ass record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY force appends exactly one hand record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY force appends exactly one mouth record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY force appends exactly one breast record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY force appends exactly one vagina record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY force appends exactly one ass record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY request appends exactly one hand record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY request appends exactly one mouth record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY request appends exactly one breast record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY request appends exactly one vagina record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY request appends exactly one ass record",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: common completion body append: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:279:71"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_EXTRA mouth reserves first 0.999999 and uses second 0.299999",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_EXTRA mouth reserves first 0 and uses second 0.3",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_EXTRA vagina reserves first 0.999999 and uses second 0.299999",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_EXTRA vagina reserves first 0 and uses second 0.3",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: extra uses strict draw2: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth, ...) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:289:62"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_EXTRA repeated same-week completions reuse the unsuffixed draw2",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:297:28"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY overflow in base rolls back all effects",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: false, error: { …(2) } }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:307:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_BODY overflow in extra rolls back all effects",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: false, error: { …(2) } }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:307:6"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_R038 voluntary detaches every aliased NPC body",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:312:26"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_R038 force detaches every aliased NPC body",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:312:26"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_R038 request detaches every aliased NPC body",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { Object (hand, mouth) } to strictly equal { Object (hand, mouth) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:312:26"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE missing built Brothel returns NO_VENUE atomically",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected 'INVALID_COMMAND' to be 'NO_VENUE' // Object.is equality",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:326:110"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE built Brothel enabled=true workers=0 needs no Tavern",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: built Brothel date: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE built Brothel enabled=false workers=0 needs no Tavern",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: built Brothel date: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE roleplay0 musicfalse keeps Brothel affection45",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: Brothel no hobby bonus: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE roleplay0 musictrue keeps Brothel affection45",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: Brothel no hobby bonus: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE roleplay100 musicfalse keeps Brothel affection47",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: Brothel no hobby bonus: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE roleplay100 musictrue keeps Brothel affection47",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: Brothel no hobby bonus: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE explicit tavern selection is supported",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: date venue field: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_VENUE explicit brothel selection is supported",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: date venue field: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_R05 Brothel pending portable reload and Force keep venue after building replacement",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: Brothel paid refusal: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-ntr-hooks.test.ts",
+      "title": "E3B_R05 Brothel pending store reload and Force keep venue after building replacement",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: Brothel paid refusal: NPC_ACTION: expected false to be true // Object.is equality",
+      "location": "at e3bOk (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:179:81)"
+    },
+    {
+      "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "title": "pins every shipped NPC_INTERACTION value and freezes nested data",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:69:18"
+    },
+    {
+      "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "title": "reports exact diagnostics for malformed interaction catalog fields",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:82:28"
+    },
+    {
+      "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "title": "mutation probe catches a wrong diagnostic path and a changed shipped numeric value",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "approved old pin",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected { marker: 'TRIAL', …(9) } to strictly equal { marker: 'TRIAL', …(9) }",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:146:18"
+    },
+    {
+      "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "title": "E3B_CATALOG date history requires the exact venue token",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: expected undefined to be an instance of CatalogError",
+      "location": "at exactError (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:56:17)"
+    },
+    {
+      "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "title": "E3B_PENDING accepts date-only optional tavern without changing its bytes",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: optional date venue: expected false to be true // Object.is equality",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:237:97"
+    },
+    {
+      "file": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "title": "E3B_PENDING accepts date-only optional brothel without changing its bytes",
+      "status": "failed",
+      "expected": "failed",
+      "classification": "new feature target",
+      "assertion": true,
+      "setupFailure": false,
+      "message": "AssertionError: E3B target: optional date venue: expected false to be true // Object.is equality",
+      "location": "at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b/packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:237:97"
+    }
+  ],
+  "protectedControls": [
+    {
+      "title": "E3B_RELOAD_PLEAS preserves a nonzero plea across JSON/store and next resolution",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL tier applies before the existing upper clamp",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL tier exclusion pure preserves old chance and force",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL tier exclusion closed preserves old chance and force",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL tier exclusion letGo preserves old chance and force",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for lower",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for closed",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for letGo",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for stale",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for full",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for pending",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refusal stream absent for shape",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL refused accepted and failed-force paths never append body",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL old four-key pending remains Tavern through JSON/store and Force",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL unknown or inapplicable venues reject atomically",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL Corrupted date bypasses the direct refusal stream",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL Corrupted force bypasses the direct refusal stream",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL Corrupted request bypasses the direct refusal stream",
+      "status": "passed"
+    },
+    {
+      "title": "E3B_CONTROL pending venue rejects invalid action values and extra fields, keeping old records",
+      "status": "passed"
+    }
+  ]
 }
