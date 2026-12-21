@@ -1,0 +1,76 @@
+import {
+  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, TRIAL_BUILDINGS,
+  type CharacterLifeSessionState, type LaneId, type TileTrialReport, type WorldNpc,
+} from '@haven/core';
+
+export type NtrUiContext = Readonly<Pick<TileTrialReport, 'week' | 'interactions'>> | null;
+export interface NtrControl { enabled: boolean; reason: string | null }
+const control = (reason: string | null): NtrControl => ({ enabled: reason === null, reason });
+const title = (text: string) => text[0].toUpperCase() + text.slice(1);
+const pendingReason = 'Answer the pending refusal or notice first.';
+
+function laneName(npc: WorldNpc, id: LaneId): string {
+  if (id === 'strangers') return 'Strangers';
+  return npc.ntr.discovered.includes(id)
+    ? npc.ntr.regulars.find(man => man.id === id)?.name ?? NPC_NTR.text.unidentifiedMan
+    : NPC_NTR.text.unidentifiedMan;
+}
+
+function currentWarning(session: CharacterLifeSessionState, npc: WorldNpc): string | null {
+  const event = npc.ntr.planned;
+  if (!event || event.week !== session.player.actions.week) return null;
+  const post = session.city.tiles.find(tile => tile.id === npc.postTileId)?.building;
+  const venue = event.venue === 'post' ? TRIAL_BUILDINGS[post?.typeId ?? 'retainers-hall'].name
+    : event.venue === 'slum' ? 'Slum' : TRIAL_BUILDINGS[event.venue].name;
+  return NPC_NTR.text.warning[event.kind].replaceAll('{name}', npc.character.name).replaceAll('{venue}', venue);
+}
+
+export function npcNtrView(session: CharacterLifeSessionState, npcId: string, context: NtrUiContext = null) {
+  const npc = session.npcs.find(row => row.character.id === npcId);
+  if (!npc) return null;
+  const ntr = npc.ntr;
+  const phaseReason = session.city.phase !== 'planning' ? 'Read the report, then choose Plan next week.' : null;
+  const baseReason = phaseReason ?? (ntr.letGo ? 'She is no longer your partner.' : null);
+  const boundaryReason = baseReason ?? (session.player.actions.pending || npc.household.notice !== null ? pendingReason : null);
+  const choiceReason = baseReason ?? (session.player.actions.pending ? 'Answer the pending refusal first.'
+    : !ntr.planned || ntr.planned.week !== session.player.actions.week ? 'There is no warned event.'
+    : ntr.choice !== null ? 'This event already has a choice.'
+    : actionPointsLeft(session) === 0 ? 'No action points remain this week.' : null);
+  const letGoReason = phaseReason ?? (ntr.letGo ? 'She has already been let go.'
+    : session.player.actions.pending?.npcId === npcId ? pendingReason
+    : npcLevel(ntr).tier !== 'corrupted' ? 'Let her go is available only at Corrupted.' : null);
+  const lanes = ntr.lanes.filter(lane => ntr.discovered.includes(lane.id))
+    .map(lane => ({ id: lane.id, name: laneName(npc, lane.id), live: lane.live, core: lane.core, tier: title(ntrTier(lane.live)) }));
+  const lead = lanes.reduce<typeof lanes[number] | null>((best, lane) => !best || lane.live > best.live ? lane : best, null);
+  const rows = context && context.week + 1 === session.city.world.week
+    ? (context.interactions?.ntr ?? []).filter(row => row.npcId === npcId) : [];
+  const lastWarning = rows.filter(row => row.line === 'warning' || row.line === 'excuse').at(-1)?.text ?? null;
+  const peeked = rows.filter(row => row.line === 'peeked'), scenes = rows.filter(row => row.line === 'event');
+  const spots = Object.values(NPC_NTR.peek.spots).filter(spot =>
+    peeked.length === 1 && NPC_NTR.text.peeked.replaceAll('{spot}', spot) === peeked[0].text);
+  const peek = ntr.lastView !== null && Object.hasOwn(NPC_NTR.peek.views, ntr.lastView) && spots.length === 1 && scenes.length === 1
+    ? { spot: spots[0], view: ntr.lastView, line: scenes[0].text } : null;
+  const sharingTier = { pure: 'Loyal', curious: 'Intrigued', willing: 'Open', corrupted: 'Shared' }[ntrTier(ntr.sharing.live)];
+  return {
+    level: lead?.tier ?? null, lead: lead?.name ?? null,
+    bond: { live: Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2), tier: arcStageName(npc) },
+    style: isPublic(npc) ? 'public' as const : 'hidden' as const,
+    lanes, sharing: { live: ntr.sharing.live, core: ntr.sharing.core, tier: sharingTier },
+    warning: currentWarning(session, npc) ?? lastWarning,
+    choices: (['intervene', 'peek'] as const).map(choice => ({ choice, ...control(choiceReason) })),
+    peek,
+    confrontations: ntr.confrontations.map(card => ({
+      id: card.id, text: `${laneName(npc, card.laneId)} · ${title(card.kind)} · Week ${card.week}`,
+      choices: (['plead', 'allow'] as const).map(answer => ({ answer, ...control(answer === 'allow' ? boundaryReason : baseReason) })),
+    })),
+    boundaries: ntr.lanes.map(lane => ({
+      laneId: lane.id, name: laneName(npc, lane.id),
+      harassment: { allowed: ntr.boundaries[lane.id]?.harassment ?? false, ...control(boundaryReason) },
+      encounter: { allowed: ntr.boundaries[lane.id]?.encounter ?? false, ...control(boundaryReason) },
+    })),
+    letGo: { offered: !ntr.letGo && npcLevel(ntr).tier === 'corrupted', done: ntr.letGo },
+    controls: { boundaries: control(boundaryReason), letGo: control(letGoReason) },
+  };
+}
+
+export type NpcNtrView = NonNullable<ReturnType<typeof npcNtrView>>;

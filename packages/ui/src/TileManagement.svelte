@@ -336,7 +336,7 @@
     {#snippet characters()}
       {#if outside && npcs && player && profiles}
         {#key uiEpoch}
-        <CharacterLifeCharacters bind:this={lifeCharacters} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
+        <CharacterLifeCharacters bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
           onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles } = next); saveNotice = ''; error = ''; }} />
         {/key}
       {/if}
