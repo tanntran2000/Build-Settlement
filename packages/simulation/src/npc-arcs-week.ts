@@ -14,6 +14,7 @@ export function runArcStep(session: CharacterLifeSessionState, input: WeekInput)
   const arcs: NonNullable<InteractionReport['arcs']> = [], road = session.player.road;
   const beforeRoad = road.trait?.road, beforeTier = road.trait?.tier;
   for (const npc of [...session.npcs].sort(byId)) {
+    if (npc.ntr.letGo) continue;
     const gate = nextGate(npc, input.week);
     if (!gate || gate.weeksLeft > 0 || !gate.any.some(([key, minimum]) =>
       (key === 'obedience' ? npc.household.obedience : npc.character.relationshipToPlayer[key as keyof typeof npc.character.relationshipToPlayer]) >= minimum)) continue;

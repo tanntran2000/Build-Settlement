@@ -41,7 +41,7 @@ export function runIntentStep(session: CharacterLifeSessionState, input: { week:
         npc.character.needs.intimacy = clamp(npc.character.needs.intimacy + outcomes.partnerIntimacy);
         break;
       case 'seekPlayer':
-        if (npc.household.notice === null) candidates.push({ npc, score: chosen.score });
+        if (!npc.ntr.letGo && npc.household.notice === null) candidates.push({ npc, score: chosen.score });
         break;
     }
   }
@@ -98,7 +98,7 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
     const a = npcs.get(bond.a)!, b = npcs.get(bond.b)!;
     const shared = a.life.hobbies.some(hobby => b.life.hobbies.includes(hobby));
     bond.closeness = clamp(bond.closeness + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
-    const jealous = [a, b].every(npc => npc.character.emotions.jealousy >= rules.rivalJealousy.jealousyMin &&
+    const jealous = [a, b].every(npc => !npc.ntr.letGo && npc.character.emotions.jealousy >= rules.rivalJealousy.jealousyMin &&
       npc.character.relationshipToPlayer.affection >= rules.rivalJealousy.affectionMin);
     const gap = Math.abs(minds.get(bond.a)! - minds.get(bond.b)!) >= rules.rivalMind.gap;
     const rise = (jealous ? rules.rivalJealousy.add : 0) + (gap ? rules.rivalMind.add : 0);

@@ -92,6 +92,7 @@ export function refusalAnswerAvailability(state: CharacterLifeSessionState, choi
   const source = state.npcs.find(npc => npc.character.id === pending.npcId);
   if (choice === 'force') {
     if (!source) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
+    if (source.ntr.letGo) return unavailable('LET_GO', 'She is no longer your partner.');
     if (source.interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
     if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
     if (!canForce(source)) return unavailable('CANNOT_FORCE', 'Only a Slave or Servant can be forced.');
@@ -105,6 +106,8 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
   if (index < 0) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
   const source = state.npcs[index];
+  if ((action === 'date' || action === 'intimacy') && source.ntr.letGo)
+    return unavailable('LET_GO', 'She is no longer your partner.');
   if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
     return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
   if (actionPointsLeft(state) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');

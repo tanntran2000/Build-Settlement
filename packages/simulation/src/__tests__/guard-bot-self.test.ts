@@ -9,6 +9,7 @@ import * as execution from '../character-life-command.js';
 import type { CharacterLifeCommandResult } from '../character-life-command.js';
 import * as observation from '../character-life-observation.js';
 import { crisisFixture, fixtureStep } from './crisis-fixture-helper.js';
+import { mainFixture } from './fixtures/p7e-e2-path-diff.js';
 
 type S = CharacterLifeSessionState;
 type PropertyId = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
@@ -485,6 +486,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () => 
   for (const command of out.commands) expect(command).toEqual(JSON.parse(snapshot(command)));
   expect(out.hashes).toHaveLength(out.commands.length);
   const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET',
+    'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
     'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
     'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
     'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
@@ -494,7 +496,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () => 
     'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
     'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
   expect(commands.ALL_COMMAND_TYPES).toEqual(all);
-  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(48);
+  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(52);
   expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
   for (const count of Object.values(out.coverage)) {
     expect(Number.isSafeInteger(count.tried)).toBe(true);
@@ -578,4 +580,37 @@ it('E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without m
   tracker.observe(later, 40); tracker.observe(s.npcs, 41); tracker.observe(later, 40);
   expect(tracker.snapshot()).toStrictEqual({ targetWeek: 40, observedThroughWeek: 40, reached: { curious: 4, willing: 3, corrupted: 2 } });
   expect(snapshot(s)).toBe(source);
+});
+
+it('E3A_GUARD generates all four valid NTR commands and checks each successful state independently', () => {
+  const { commands, properties } = bot(), state = mainFixture('hall-39', 1), n = state.npcs[0];
+  Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80 });
+  n.ntr.lanes = [{ id: 'strangers', live: 75, core: 0 }]; n.ntr.lastTier = 'corrupted';
+  n.ntr.planned = { week: state.city.world.week, kind: 'harassment', laneId: 'strangers', venue: 'post', part: 'mouth', absent: false };
+  n.ntr.confrontations = [{ id: 'guard-card', laneId: 'strangers', kind: 'harassment', week: state.city.world.week }];
+  expect(isLiveCharacterLifeSessionState(state), 'E3A guard setup').toBe(true);
+  const before = snapshot(state), found = new Map<string, unknown>();
+  const types = ['NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO'];
+  for (let ticket = 0; ticket < 512; ticket++) {
+    let calls = 0;
+    const raw: unknown = commands.drawCommand(state, () => calls++ === 0 ? 0 : calls === 2 ? (ticket + 0.5) / 512 : 0);
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      const type: unknown = Reflect.get(raw, 'type');
+      if (typeof type === 'string' && types.includes(type) && !found.has(type)) found.set(type, raw);
+    }
+  }
+  const expectedRevision = state.city.revision, npcId = n.character.id;
+  expect(types.map(type => found.get(type))).toStrictEqual([
+    { type: 'NTR_CHOOSE', expectedRevision, npcId, choice: 'intervene' },
+    { type: 'NTR_CONFRONT', expectedRevision, npcId, confrontationId: 'guard-card', answer: 'plead' },
+    { type: 'NTR_BOUNDARY', expectedRevision, npcId, laneId: 'strangers', kind: 'harassment', allowed: true },
+    { type: 'NTR_LET_GO', expectedRevision, npcId },
+  ]);
+  for (const type of types) {
+    const result = realExecute(deepFreeze(structuredClone(state)), found.get(type));
+    expect(result.success, type + ' generated command is applicable').toBe(true);
+    expect(properties.checkStep(state, before, result, true)).toBe(null);
+    if (result.success) expect(ntrChecker()(result.next)).toBe(null);
+  }
+  expect(snapshot(state)).toBe(before);
 });

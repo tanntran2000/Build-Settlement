@@ -33,7 +33,7 @@ export function intentFactors(session: CharacterLifeSessionState, npc: WorldNpc)
 export function intentScores(session: CharacterLifeSessionState, npc: WorldNpc): { id: IntentId; score: number; top: [string, string, string] }[] {
   const factors = intentFactors(session, npc);
   return (Object.entries(NPC_BONDS.intents) as [IntentId, typeof NPC_BONDS.intents[IntentId]][]).flatMap(([id, rule]) => {
-    if (!rule.enabled || (id === 'seekPlayer' && npc.interaction.consentLocked) || (id === 'seekNpcPartner' && factors.loverLonely === 0)) return [];
+    if (!rule.enabled || (id === 'seekPlayer' && (npc.interaction.consentLocked || npc.ntr.letGo)) || (id === 'seekNpcPartner' && factors.loverLonely === 0)) return [];
     const terms = Object.entries(rule.weights).map(([factor, weight], order) => ({
       contribution: Math.trunc(weight * factors[factor] / 100), label: NPC_BONDS.factorLabels[factor], order,
     }));
