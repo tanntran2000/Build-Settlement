@@ -1949,3 +1949,37 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Evidence.** [`docs/verification/p7e-e3b-pr149/`](https://github.com/tanntran2000/Build-Settlement/tree/35cee258ec89092834bf9ab50789ecfb2c4ffddf/docs/verification/p7e-e3b-pr149) on `docs/p7-npc-design` (`35cee25`).
 - **Owner instructions** (verbatim): "Duyệt theo A"; "tiếp tục làm và xây đi"; standing approval "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy".
 - **Disclosed.** One setup HOLD (the oracle EOL repair was missing its first command; released by r1); no test edit after RED. This entry lives on this branch until the next roadmap PR brings it to `main`.
+
+## P7-E E4a NTR Relationship tab and Boundaries grid (UI) — PR #150 G6 (2026-12-21 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `a098d4d`.
+
+- **What changed.** E4a, per plan at `865ae9a1` (Correction 19). UI only:
+  - a Relationship tab: bond, lane, Sharing and style cards, with text tiers and Core marks;
+  - disclosure-gated labels ("a man" until discovered);
+  - Intervene/Peek with disabled reasons, and the Peek scene from valid report context;
+  - confrontation Plead/Allow;
+  - a Boundaries grid;
+  - Let her go behind a focus-trapped confirm, after which Date and Intimacy are hidden and the actions panel resets.
+- **Merge.** PR #150 (`feat/p7e-e4a-ntr-relationship`) merged under G5 at 2026-12-21T11:24:23Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `a098d4d962e27c52c590fdae30a208ff6441e96b`, with parents `f2f0227` and `23e22cd`.
+  - Accepted head: `23e22cd02dc0015c4944e10e80686a2933f8fd60`.
+- **Trees.** The merge tree `919ead50e5ced1819d3164f688499e1176b1efc4` is identical to the accepted head tree.
+- **Main CI.** Quality Gate run [50789961021](https://github.com/tanntran2000/Build-Settlement/actions/runs/50789961021) (push, at the merge SHA). SUCCESS:
+  - unit: 4,826/4,826 tests;
+  - smoke: 576/576 (20.5 min).
+- **Pre-merge.**
+  - Tester (cloud) at `23e22cd0`: gates 1–7 exit 0, unit 4,826, architecture 154; full `CI=1` smoke 576/576.
+  - Builder (TUF): focused unit 39/39, browser 110/110; gates 7/7; smoke 576; first download 209,716 B gzip.
+  - PR CI: run 50782820799 success; claude-review success.
+  - Review: Codex Cloud TASK-16 **FAIL** at `f10b82d5` with 3 P2 and 1 P3, all confirmed (obscured card label, open Intimacy form after Let go, vacuous E06 checks, E09 coverage). Fix-1 `23e22cd0`. TASK-17 **PASS** (report `3065f9f`, Claude reviews `84966f7`), in thread `6b28f5cf-aa84-83ec-aa01-6c4331973091`.
+- **Evidence.** [`docs/verification/p7e-e4a-pr150/`](https://github.com/tanntran2000/Build-Settlement/tree/9c7241841c628db8d74f0c344c64a94354e367e5/docs/verification/p7e-e4a-pr150) on `docs/p7-npc-design` (`9c72418`), with 1280 screenshots.
+- **Owner instructions** (verbatim):
+  - "Duyệt và dọn";
+  - "tiếp tục làm và xây đi";
+  - standing approval: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy".
+- **Disclosed.**
+  - GREEN r1 fixed a test precondition (`ntrReturn()` after `exportLife()`) and added the dialog focus trap.
+  - Fix-1 added regression tests first.
+  - No assertion was weakened.
+  - This entry lives on this branch until the next roadmap PR brings it to `main`.
