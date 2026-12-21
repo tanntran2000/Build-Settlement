@@ -1,0 +1,23 @@
+HEAD: cba2b674e709cfb26cd7ca76d80d25b40fe41375
+Tree: a1132ace5cf36de7ed63fcad214ec5ec3c6b8628
+Base: 000cf9744f44da28df01acddae0e29151889d37e
+Branch: feat/p7e-e2b2-ntr-behaviour
+Phase: e2b2-fix1-quiet
+UTC start: 2026-12-20T23:49:17.175Z
+PASS: Quiet thresholds in (0, 100]: 30, 50
+
+UTC start: 2026-12-20T23:49:17.177Z
+Command: powershell.exe -NoProfile -Command $s=@();for($i=0;$i -lt 5;$i++){Start-Sleep -Seconds 1;$c=Get-CimInstance Win32_PerfFormattedData_PerfOS_Processor -Filter "Name='_Total'";$s+=[double]$c.PercentProcessorTime};$l=@([System.Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()|?{$_.Port -eq 4173 -or $_.Port -eq 4174}|%{$_.ToString()});[pscustomobject]@{samples=$s;listeners=$l}|ConvertTo-Json -Compress
+STDOUT:
+{"samples":[12,0,1,7,7],"listeners":[]}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-20T23:49:24.705Z
+PASS: Five valid CPU samples: 12, 0, 1, 7, 7
+Round 1/12: quiet=true; mean 5.4 % (<= 30), max 12 % (<= 50), ports 4173/4174 listeners 0
+PASS: Machine quiet within 12 round(s)
+
+Phase completed: e2b2-fix1-quiet
+UTC end: 2026-12-20T23:49:24.706Z
