@@ -1,0 +1,257 @@
+{
+  "utc": "2026-12-21T02:30:11.238Z",
+  "stage": "Step 0 artifacts only",
+  "result": "verified",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "base": "618a0e9372e9496bcb6b5d7858adf40031d12794",
+  "proposedPaths": 24,
+  "runnerInvoked": false,
+  "productTestsRun": false,
+  "worktreeCreated": false,
+  "deletionPerformed": false,
+  "reclaimedBytes": 0,
+  "bindings": {
+    "plan": {
+      "ref": "origin/docs/p7-npc-design:docs/superpowers/plans/2026-12-17-p7e-ntr-route.md",
+      "blob": "0239e78b5a3db1268b4e355924bc60a2d9c23118",
+      "bytes": 58497,
+      "sha256": "54483fd853530257baa9a81db390b9607c70fc086044699ea23cdf90bcfd35bb"
+    },
+    "spec": {
+      "ref": "origin/docs/p7-npc-design:docs/superpowers/specs/2026-12-17-p7e-ntr-route-design.md",
+      "blob": "b176fd1d21abcc8dcbbef8cb02850f52f4037e39",
+      "bytes": 30129,
+      "sha256": "bdfe6811b8f5900fc67a8381b3f8a70b37983ac81ba23ebf018f6df5f6c2afc1"
+    },
+    "oracle": {
+      "ref": "origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json",
+      "blob": "ae891b43371614e912e3f4bac7454bff5266feb3",
+      "bytes": 1642610,
+      "sha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834"
+    }
+  },
+  "commands": [
+    {
+      "utc": "2026-12-21T02:30:10.696Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main"
+      ],
+      "exit": 0,
+      "output": "618a0e9372e9496bcb6b5d7858adf40031d12794\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.732Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "output": "663446807cbae2acd9fcf41391b8e694f3754beb\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.768Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "branch",
+        "--show-current"
+      ],
+      "exit": 0,
+      "output": "docs/worktree-storage-rules\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.808Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "output": "",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.843Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "output": "cba2b674e709cfb26cd7ca76d80d25b40fe41375\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.885Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "output": "",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.923Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "HEAD",
+        "origin/main"
+      ],
+      "exit": 0,
+      "output": "",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:10.961Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "worktree",
+        "list",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "output": "worktree D:/Thong_Tin/Build-Settlement\nHEAD 663446807cbae2acd9fcf41391b8e694f3754beb\nbranch refs/heads/docs/worktree-storage-rules\n\nworktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows\nHEAD 0558a3b17d0e356990093b3d279aa795656b9804\nbranch refs/heads/feat/goods-stock-buffer\n\nworktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2\nHEAD cba2b674e709cfb26cd7ca76d80d25b40fe41375\nbranch refs/heads/feat/p7e-e2b2-ntr-behaviour\n\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:11.042Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/docs/p7-npc-design:docs/superpowers/plans/2026-12-17-p7e-ntr-route.md"
+      ],
+      "exit": 0,
+      "output": "0239e78b5a3db1268b4e355924bc60a2d9c23118\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:11.128Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/docs/p7-npc-design:docs/superpowers/specs/2026-12-17-p7e-ntr-route-design.md"
+      ],
+      "exit": 0,
+      "output": "b176fd1d21abcc8dcbbef8cb02850f52f4037e39\n",
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:30:11.216Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json"
+      ],
+      "exit": 0,
+      "output": "ae891b43371614e912e3f4bac7454bff5266feb3\n",
+      "stderr": ""
+    }
+  ],
+  "textChecks": [
+    {
+      "name": "allowlist.json",
+      "bytes": 1301,
+      "sha256": "0ad705d1ce5310f3f6f81f6d3804000f938983dbf05dd4457076c87ea48757d8"
+    },
+    {
+      "name": "BEFORE-AFTER.md",
+      "bytes": 32446,
+      "sha256": "d7d15c94577612040b8ad4ac48b0e1ca37f2a956a69d12f8ff1964be5e71a05f"
+    },
+    {
+      "name": "DETERMINISM.md",
+      "bytes": 8895,
+      "sha256": "b76b63fc288a2380292fe1b4aef5a83c7b343b154a6e958229f8c7e38657b16b"
+    },
+    {
+      "name": "finalize-step0.cjs",
+      "bytes": 4980,
+      "sha256": "fb56f7af54054630061ff159343b346164cce63301d601fd18e8f559deec7ae5"
+    },
+    {
+      "name": "HOUSEKEEPING-FOLLOWUP.json",
+      "bytes": 1377323,
+      "sha256": "7f2ead39644502bae4ee32b3bfebfc8f8ac4b61b24c14b5e8dd0d321009e270d"
+    },
+    {
+      "name": "housekeeping-precheck.cjs",
+      "bytes": 10222,
+      "sha256": "b4074b6c9b6f04932d4c1bb9b1c227dfdd7f74150e2ebbe317bca77d6c5f13f6"
+    },
+    {
+      "name": "HOUSEKEEPING.json",
+      "bytes": 3582,
+      "sha256": "a604592bef7a462de5db50e4fd15194450962ff24321ef0f7ae5529ec715141b"
+    },
+    {
+      "name": "inspect-step0.cjs",
+      "bytes": 7207,
+      "sha256": "cc589682feebb9d1e1686006c0ca26a6e4aa12b981df6c00647389761f9ecc38"
+    },
+    {
+      "name": "INSPECTION-LOG.json",
+      "bytes": 27698,
+      "sha256": "19dadbe110d17332b94502243dc3deea95bd984e03ea65ed9cd73aa83d453e89"
+    },
+    {
+      "name": "LINE-ESTIMATE.md",
+      "bytes": 2617,
+      "sha256": "48a8a5eb65bf394f76efa636dc2a051217c902b1321a5e46681b4d7e44fc4947"
+    },
+    {
+      "name": "p7e-e3-run.json",
+      "bytes": 1698,
+      "sha256": "f6beb63fe03e3dac6e93b5824a6df7673fb445b4fe86167e5deccccf4f32efc2"
+    },
+    {
+      "name": "PROCESS-CHECK.json",
+      "bytes": 447,
+      "sha256": "ca3f8900a770003bd99f97c7be03a63345834d3e705a285b680b464605274047"
+    },
+    {
+      "name": "README.md",
+      "bytes": 5699,
+      "sha256": "6f102d534d4554aa5193ef50462f3bcdbe95e706082d862a40cfd0b4f9356076"
+    },
+    {
+      "name": "SEARCH-all-repo.txt",
+      "bytes": 8878,
+      "sha256": "d92d3cbe6e8e70669fd2f4468cbbb26716a0bd697a4602fe94bd9665c9181824"
+    },
+    {
+      "name": "SEARCH-packages-and-e2e.txt",
+      "bytes": 1770486,
+      "sha256": "fa0a1b6e4d3c48e49cd3d57c5b3d108fe3ec3e2c0df9e49987377f703981f6e1"
+    },
+    {
+      "name": "SEARCH-routes.txt",
+      "bytes": 4411197,
+      "sha256": "2431bd6c8cceb433aa07a5b47337af4b1c049bfd15316d91628176719fd3d69e"
+    },
+    {
+      "name": "source-index.json",
+      "bytes": 1105789,
+      "sha256": "5a5fa744751aca1c528ed02c334c675ad0971d75460dc8765e8f13754c09ccaa"
+    },
+    {
+      "name": "SOURCE-PINS.md",
+      "bytes": 1152582,
+      "sha256": "aed7427a8631d6674b1edfe08f0896a9d953fa337ca72b2fa8c8b90470f3bf9e"
+    },
+    {
+      "name": "STEP0-HOLD.md",
+      "bytes": 12418,
+      "sha256": "56da81de1d58fff98b3c0be26752e6e62f17080cbdde2bd1aed3b7728eb1aef5"
+    }
+  ]
+}

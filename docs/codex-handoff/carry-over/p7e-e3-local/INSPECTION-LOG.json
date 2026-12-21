@@ -1,0 +1,970 @@
+{
+  "base": "618a0e9372e9496bcb6b5d7858adf40031d12794",
+  "tree": "a1132ace5cf36de7ed63fcad214ec5ec3c6b8628",
+  "counts": {
+    "all-repo": {
+      "matches": 42,
+      "paths": 20
+    },
+    "packages-and-e2e": {
+      "matches": 754,
+      "paths": 107
+    },
+    "routes": {
+      "matches": 548,
+      "paths": 227
+    }
+  },
+  "selectedPaths": [
+    "packages/core/src/interaction/rules.ts",
+    "packages/core/src/interaction/types.ts",
+    "packages/core/src/interaction/invariants.ts",
+    "packages/core/src/character/types.ts",
+    "packages/core/src/character/validate.ts",
+    "packages/core/src/character/session.ts",
+    "packages/core/src/bonds/rules.ts",
+    "packages/core/src/world/random.ts",
+    "packages/core/src/data/npc-interaction.json",
+    "packages/core/src/data/npc-ntr.json",
+    "packages/core/src/data/validate.ts",
+    "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+    "packages/core/src/ntr/rules.ts",
+    "packages/core/src/ntr/body.ts",
+    "packages/core/src/ntr/invariants.ts",
+    "packages/core/src/ntr/types.ts",
+    "packages/core/src/ntr/catalog.ts",
+    "packages/core/src/world/npc-life.ts",
+    "packages/core/src/world/npc.ts",
+    "packages/simulation/src/npc-interaction-command.ts",
+    "packages/simulation/src/npc-interaction-week.ts",
+    "packages/simulation/src/npc-bonds-week.ts",
+    "packages/simulation/src/npc-arcs-week.ts",
+    "packages/simulation/src/npc-ntr-week.ts",
+    "packages/simulation/src/character-life-command.ts",
+    "packages/simulation/src/household-week.ts",
+    "packages/simulation/src/npc-acquisition.ts",
+    "packages/simulation/src/npc-auction.ts",
+    "packages/simulation/src/npc-secret-command.ts",
+    "packages/persistence/src/character-life-save.ts",
+    "packages/persistence/src/session-records.ts",
+    "packages/persistence/src/world-session-save.ts",
+    "packages/ui/src/character-life-session.ts",
+    "packages/ui/src/world-npc-session.ts",
+    "packages/ui/src/world-session.ts",
+    "packages/ui/src/npc-actions-view.ts",
+    "packages/ui/src/report-labels.ts",
+    "packages/ui/src/report-letters.ts",
+    "packages/simulation/src/__tests__/guard-bot/commands.ts",
+    "packages/simulation/src/__tests__/guard-bot/properties.ts",
+    "packages/simulation/src/__tests__/guard-bot/types.ts",
+    "packages/simulation/src/__tests__/guard-bot/run.ts",
+    "packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts",
+    "packages/core/src/bonds/__tests__/npc-bonds-data.test.ts",
+    "packages/core/src/bonds/__tests__/npc-bonds-state.test.ts",
+    "packages/core/src/ntr/__tests__/npc-ntr-data.test.ts",
+    "packages/core/src/ntr/__tests__/npc-ntr-state.test.ts",
+    "packages/simulation/src/__tests__/character-life-command.test.ts",
+    "packages/simulation/src/__tests__/guard-bot-fixes.test.ts",
+    "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+    "packages/simulation/src/__tests__/guard-bot.test.ts",
+    "packages/simulation/src/__tests__/npc-acquisition.test.ts",
+    "packages/simulation/src/__tests__/npc-arcs.test.ts",
+    "packages/simulation/src/__tests__/npc-auction.test.ts",
+    "packages/simulation/src/__tests__/npc-bonds-imports.test.ts",
+    "packages/simulation/src/__tests__/npc-bonds-week.test.ts",
+    "packages/simulation/src/__tests__/npc-intents.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-imports.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-simple.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-week.test.ts",
+    "packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts",
+    "packages/simulation/src/__tests__/npc-ntr-c14.test.ts",
+    "packages/simulation/src/__tests__/npc-ntr-imports.test.ts",
+    "packages/simulation/src/__tests__/npc-ntr-week.test.ts",
+    "packages/simulation/src/__tests__/npc-record-isolation.test.ts",
+    "packages/ui/src/__tests__/npc-actions-view.test.ts",
+    "packages/ui/src/__tests__/npc-bonds-view.test.ts",
+    "packages/ui/src/__tests__/npc-interaction-forecast.test.ts",
+    "packages/ui/src/npc-bonds-view.ts",
+    "tests/e2e/npc-actions.spec.ts",
+    "tests/e2e/npc-bonds.spec.ts"
+  ],
+  "commands": [
+    {
+      "utc": "2026-12-21T02:19:47.889Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:47.925Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main^{tree}"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:47.964Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "ls-tree",
+        "-r",
+        "--name-only",
+        "origin/main"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.037Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/interaction/rules.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.117Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/interaction/types.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.192Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/interaction/invariants.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.268Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/character/types.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.341Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/character/validate.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.416Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/character/session.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.497Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/bonds/rules.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.568Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/world/random.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.641Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/data/npc-interaction.json"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.713Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/data/npc-ntr.json"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.786Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/data/validate.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.860Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/interaction/__tests__/npc-interaction-data.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:48.934Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/rules.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.010Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/body.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.089Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/invariants.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.164Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/types.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.237Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/catalog.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.308Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/world/npc-life.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.381Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/world/npc.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.454Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-interaction-command.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.527Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-interaction-week.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.598Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-bonds-week.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.671Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-arcs-week.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.744Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-ntr-week.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.818Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/character-life-command.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.892Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/household-week.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:49.966Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-acquisition.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.047Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-auction.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.129Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/npc-secret-command.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.201Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/persistence/src/character-life-save.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.279Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/persistence/src/session-records.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.352Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/persistence/src/world-session-save.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.427Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/character-life-session.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.500Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/world-npc-session.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.576Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/world-session.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.649Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/npc-actions-view.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.724Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/report-labels.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.798Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/report-letters.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.869Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot/commands.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:50.943Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot/properties.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.016Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot/types.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.089Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot/run.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.163Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.234Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/bonds/__tests__/npc-bonds-data.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.309Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.383Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/__tests__/npc-ntr-data.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.454Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.527Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/character-life-command.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.601Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot-fixes.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.686Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot-self.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.769Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/guard-bot.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.856Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-acquisition.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:51.929Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-arcs.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.004Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-auction.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.076Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-bonds-imports.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.152Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-bonds-week.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.228Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-intents.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.302Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-interaction-consent.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.374Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-interaction-imports.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.445Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-interaction-simple.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.517Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-interaction-week.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.589Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.662Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-ntr-c14.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.738Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-ntr-imports.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.811Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-ntr-week.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.887Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/simulation/src/__tests__/npc-record-isolation.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:52.963Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/__tests__/npc-actions-view.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.039Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/__tests__/npc-bonds-view.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.118Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/__tests__/npc-interaction-forecast.test.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.198Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:packages/ui/src/npc-bonds-view.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.283Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:tests/e2e/npc-actions.spec.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.358Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "rev-parse",
+        "origin/main:tests/e2e/npc-bonds.spec.ts"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.424Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "grep",
+        "-n",
+        "-I",
+        "-E",
+        "consentChance|NO_TAVERN|NO_VENUE|NTR_CHOOSE|NTR_CONFRONT|NTR_BOUNDARY|NTR_LET_GO|CharacterLifeActionType|LogAction|ntr-refuse|ntr-intervene|ntr-extra",
+        "origin/main",
+        "--",
+        "."
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.500Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "grep",
+        "-n",
+        "-I",
+        "-E",
+        "weeksNeglected|letGo|withPlayer\\.|actions\\.entries|interactions|COMMAND_TYPES|BASELINE|baseline|across60|body\\.|sharing|pleas|boundaries",
+        "origin/main",
+        "--",
+        "packages",
+        "tests/e2e"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.592Z",
+      "cwd": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+      "args": [
+        "grep",
+        "-n",
+        "-I",
+        "-E",
+        "isWorldNpcList|isLiveCharacterLifeSessionState|recover.*Ntr|recover.*Plan|recoverCharacterLife|decodeCharacterLife|recordsToSession|completeConsentAction|npcActionAvailability|pending.*action|player.actions.pending",
+        "origin/main",
+        "--",
+        "packages"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.634Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.677Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "status",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.715Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "merge-base",
+        "--is-ancestor",
+        "HEAD",
+        "origin/main"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.824Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "status",
+        "--ignored",
+        "--porcelain"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:53.863Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "log",
+        "--oneline",
+        "origin/main..HEAD"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:54.374Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "submodule",
+        "status"
+      ],
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "utc": "2026-12-21T02:19:54.415Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+      "args": [
+        "ls-files",
+        "--others",
+        "--exclude-standard"
+      ],
+      "exit": 0,
+      "stderr": ""
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-21",
+  "ownerApproval": "Tân: ok, relayed by T3 Claude on TUF",
+  "shimFinding": "Resolved by T3 Claude: standard npm-generated 395-byte shell shim for direct devDependency @playwright/test.",
+  "newCheckerWritten": false,
+  "target": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+  "headBeforeRemoval": "cba2b674e709cfb26cd7ca76d80d25b40fe41375",
+  "checks": [
+    {
+      "command": "git -C C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2 status --porcelain",
+      "exitCode": 0,
+      "output": "",
+      "runsThisRetry": 1
+    },
+    {
+      "command": "git -C C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2 merge-base --is-ancestor HEAD origin/main",
+      "exitCode": 0,
+      "output": "",
+      "runsThisRetry": 1
+    }
+  ],
+  "before": {
+    "utc": "2026-12-21T02:31:36.6678678Z",
+    "logicalRegularFileBytes": 118105540,
+    "regularFiles": 6684,
+    "resolvedTargetChecked": true,
+    "rootReparsePoint": false
+  },
+  "worktreeRemoval": {
+    "command": "git worktree remove C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e2b2",
+    "exitCode": 0,
+    "output": ""
+  },
+  "branchRemoval": {
+    "command": "git branch -d feat/p7e-e2b2-ntr-behaviour",
+    "exitCode": 1,
+    "output": "error: the branch 'feat/p7e-e2b2-ntr-behaviour' is not fully merged\nhint: If you are sure you want to delete it, run 'git branch -D feat/p7e-e2b2-ntr-behaviour'\nhint: Disable this message with \"git config set advice.forceDeleteBranch false\"\n",
+    "retained": true,
+    "forceAttempted": false,
+    "retried": false
+  },
+  "after": {
+    "utc": "2026-12-21T02:31:57.2242589Z",
+    "registeredWorktree": false,
+    "logicalRegularFileBytes": 0,
+    "regularFiles": 0,
+    "directoryRemains": true,
+    "danglingWorkspaceJunctions": [
+      "node_modules/@haven/content",
+      "node_modules/@haven/core",
+      "node_modules/@haven/persistence",
+      "node_modules/@haven/simulation",
+      "node_modules/@haven/ui"
+    ]
+  },
+  "reclaimedBytes": 118105540,
+  "measurement": "Removed logical regular-file content before minus after, excluding junction targets; not an inferred physical-cluster or disk-free delta.",
+  "result": "Worktree removal succeeded; stopped on branch -d refusal. Branch and dangling junctions retained.",
+  "otherCheckoutsTouched": false,
+  "e2b2LocalDraftsTouched": false
+}
