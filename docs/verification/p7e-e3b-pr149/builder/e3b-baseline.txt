@@ -1,0 +1,38 @@
+HEAD: 2fdff2207835a671d79148fab1f1e50530054825
+Tree: 94f8968bf71bfd3d7ce5ca95e748078d98d964fa
+Base: 2fdff2207835a671d79148fab1f1e50530054825
+Branch: feat/p7e-e3b-ntr-consent-body
+Phase: e3b-baseline
+UTC start: 2026-12-21T05:37:31.248Z
+
+UTC start: 2026-12-21T05:37:31.250Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/simulation/src/__tests__/npc-interaction-week.test.ts packages/simulation/src/__tests__/npc-ntr-c14.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts --reporter=default --reporter=json --outputFile.json=C:/Users/ADMIN/.t3/local-drafts/p7e-e3b/delivery/baseline-vitest.json
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3b
+
+ ✓ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (8 tests) 132ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-c14.test.ts (28 tests) 397ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts (16 tests) 397ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-command.test.ts (70 tests) 1475ms
+ ✓ packages/simulation/src/__tests__/guard-bot-self.test.ts (35 tests) 1856ms
+   ✓ real executor seed 1 normal survives four weeks and replays exactly  668ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests) 2180ms
+   ✓ complete C2 command replays preserve bytes and reports  350ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-consent.test.ts (46 tests) 2565ms
+   ✓ every selected part gains seeded experience and correct Mind  331ms
+
+ Test Files  7 passed (7)
+      Tests  236 passed (236)
+   Start at  12:37:32
+   Duration  4.08s (transform 5.85s, setup 0ms, import 8.60s, tests 9.00s, environment 1ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7e-e3b/delivery/baseline-vitest.json
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-21T05:37:36.634Z
+
+Phase completed: e3b-baseline
+UTC end: 2026-12-21T05:37:36.635Z
