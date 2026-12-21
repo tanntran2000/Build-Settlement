@@ -1,0 +1,102 @@
+diff --git a/packages/ui/src/__tests__/npc-ntr-view.test.ts b/packages/ui/src/__tests__/npc-ntr-view.test.ts
+index fbd6f1bb..26cd6f4c 100644
+--- a/packages/ui/src/__tests__/npc-ntr-view.test.ts
++++ b/packages/ui/src/__tests__/npc-ntr-view.test.ts
+@@ -167,6 +167,16 @@ describe('E4a NTR projection', () => {
+       { laneId: 'r2', name: 'a man', harassment: { allowed: false, ...yes }, encounter: { allowed: false, ...yes } },
+     ]);
+   });
++  it('E4A_FIX1_CARD masks an undiscovered Strangers card while keeping its permission row', () => {
++    const s = fixture(), ntr = s.npcs[0].ntr;
++    ntr.discovered = [];
++    ntr.confrontations = [{ id: 'obscured-card', laneId: 'strangers', kind: 'encounter', week: 1 }];
++    const hidden = project(checked(s))!;
++    expect(hidden.boundaries.find(row => row.laneId === 'strangers')!.name).toBe('Strangers');
++    expect(hidden.confrontations[0].text, 'E4A_FIX1_CARD: an unidentified card must not reveal its lane').toBe('a man · Encounter · Week 1');
++    ntr.discovered = ['strangers'];
++    expect(project(checked(s))!.confrontations[0].text).toBe('Strangers · Encounter · Week 1');
++  });
+   it.each(['refusal', 'notice'] as const)('E4A_V12 %s blocks Allow and boundaries, never free Plead', kind => {
+     const s = fixture(); if (kind === 'refusal') pending(s); else s.npcs[0].household.notice = 'request';
+     const no = { enabled: false, reason: 'Answer the pending refusal or notice first.' }, v = project(checked(s))!;
+diff --git a/tests/e2e/npc-ntr.helpers.ts b/tests/e2e/npc-ntr.helpers.ts
+index d5c088a9..1251956d 100644
+--- a/tests/e2e/npc-ntr.helpers.ts
++++ b/tests/e2e/npc-ntr.helpers.ts
+@@ -78,13 +78,17 @@ export async function ntrScreenshot(page: Page, info: TestInfo, width: number, n
+ }
+ export async function auditNtrControls(page: Page, inspect: (root: Locator) => Promise<void>) {
+   const s = await openNtr(page); await openRelationship(page);
++  await expect(ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true })).toBeFocused();
++  await inspect(ntrSheet(page));
+   for (const name of ['Intervene (1 action)', 'Peek (1 action)', 'Plead', 'Allow from now', 'Boundaries', 'Let her go']) {
+     await tabTo(page, relationship(page).getByRole('button', { name, exact: true })); await inspect(ntrSheet(page));
+   }
+   await keyActivate(page, relationship(page).getByRole('button', { name: 'Boundaries', exact: true }));
+   const table = boundaryTable(page); await expect(table.getByRole('button')).toHaveCount(8);
+   for (const button of await table.getByRole('button').all()) { await tabTo(page, button); await inspect(ntrSheet(page)); }
+-  await keyActivate(page, relationship(page).getByRole('button', { name: 'Back to Relationship', exact: true }));
++  const back = relationship(page).getByRole('button', { name: 'Back to Relationship', exact: true });
++  await tabTo(page, back); await expect(back).toBeFocused(); await inspect(ntrSheet(page));
++  await keyActivate(page, back);
+   const opener = relationship(page).getByRole('button', { name: 'Let her go', exact: true });
+   await keyActivate(page, opener);
+   const dialog = page.getByRole('dialog', { name: 'Let her go?', exact: true });
+@@ -92,6 +96,26 @@ export async function auditNtrControls(page: Page, inspect: (root: Locator) => P
+   for (const name of ['Cancel', 'Confirm let go']) { await tabTo(page, dialog.getByRole('button', { name, exact: true })); await inspect(dialog); }
+   await page.keyboard.press('Escape'); await expect(dialog).toBeHidden(); await expect(opener).toBeFocused();
+   expect(await exportLife(page)).toStrictEqual(s);
++  const input = ntrFixture();
++  input.player.actions.entries = Array.from({ length: 5 }, (_, seq) => ({ seq, npcId: input.npcs[0].character.id, action: 'talk' as const, outcome: 'done' as const }));
++  input.npcs[0].household.notice = 'request';
++  const blocked = ntrCodec(input);
++  await openNtr(page, blocked); await openRelationship(page);
++  await expect(ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true })).toBeFocused();
++  await inspect(ntrSheet(page));
++  const blockedReasons: Record<string, string> = {
++    'Intervene (1 action)': 'No action points remain this week.',
++    'Peek (1 action)': 'No action points remain this week.',
++    'Allow from now': 'Answer the pending refusal or notice first.',
++    'Boundaries': 'Answer the pending refusal or notice first.',
++  };
++  for (const name of ['Intervene (1 action)', 'Peek (1 action)', 'Plead', 'Allow from now', 'Boundaries', 'Let her go']) {
++    const button = relationship(page).getByRole('button', { name, exact: true });
++    await expect(button).toHaveAttribute('aria-disabled', blockedReasons[name] ? 'true' : 'false');
++    if (blockedReasons[name]) await expect(button).toHaveAccessibleDescription(blockedReasons[name]);
++    await tabTo(page, button); await inspect(ntrSheet(page));
++  }
++  expect(await exportLife(page)).toStrictEqual(blocked);
+ }
+ export async function ntrMetrics(page: Page, root: Locator, info: TestInfo) {
+   const value = await root.evaluate(element => {
+diff --git a/tests/e2e/npc-ntr.spec.ts b/tests/e2e/npc-ntr.spec.ts
+index 05d7b6bd..4d4c1bed 100644
+--- a/tests/e2e/npc-ntr.spec.ts
++++ b/tests/e2e/npc-ntr.spec.ts
+@@ -103,11 +103,24 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
+     expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
+     await keyActivate(page, opener); await keyActivate(page, dialog.getByRole('button', { name: 'Cancel', exact: true }));
+     expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
++    await test.step('E4A_FIX1_FORM precondition: open Intimacy before Let go', async () => {
++      await keyActivate(page, ntrSheet(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
++      await expect(ntrSheet(page).getByLabel('Intimacy part', { exact: true })).toBeVisible();
++    });
+     await keyActivate(page, opener); await keyActivate(page, dialog.getByRole('button', { name: 'Confirm let go', exact: true }));
+     await expect(dialog).toBeHidden(); await expect(relationship(page).getByText('Let go', { exact: true })).toBeVisible();
++    await test.step('E4A_FIX1_MOVED_ACTIONS: verify retained and removed buttons on the visible sheet', async () => {
++      await expect(ntrSheet(page)).toBeVisible();
++      await expect(ntrSheet(page).getByRole('button', { name: 'Talk (1 action)', exact: true })).toBeVisible();
++      await expect(ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveCount(0);
++      await expect(ntrSheet(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })).toHaveCount(0);
++    });
++    await test.step('E4A_FIX1_FORM: Let go removes every open Intimacy control', async () => {
++      await expect(ntrSheet(page).getByLabel('Intimacy part', { exact: true }), 'E4A_FIX1_FORM: selector must be removed').toHaveCount(0);
++      await expect(ntrSheet(page).getByRole('button', { name: 'Continue (1 action)', exact: true })).toHaveCount(0);
++      await expect(ntrSheet(page).getByRole('button', { name: 'Cancel intimacy', exact: true })).toHaveCount(0);
++    });
+     expect(await exportLife(page)).toStrictEqual(expected);
+-    await expect(ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })).toHaveCount(0);
+-    await expect(ntrSheet(page).getByRole('button', { name: 'Intimacy (1 action)', exact: true })).toHaveCount(0);
+   });
+   for (const [mode, reason] of [
+     ['points', 'No action points remain this week.'], ['chosen', 'This event already has a choice.'],

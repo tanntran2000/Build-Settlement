@@ -1,0 +1,4150 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/npc-ntr.spec.ts",
+      "tests/e2e/npc-sheet.spec.ts",
+      "tests/e2e/npc-actions.spec.ts",
+      "tests/e2e/npc-bonds.spec.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\playwright.config.ts",
+    "rootDir": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e",
+        "snapshotDir": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "retain-on-failure",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "npc-actions.spec.ts",
+      "file": "npc-actions.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "NPC actions at 1280px",
+          "file": "npc-actions.spec.ts",
+          "line": 48,
+          "column": 8,
+          "specs": [
+            {
+              "title": "shows the Planning action counter and keyboard week tooltip at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1897,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:29.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-40a350147bab397aae8a",
+              "file": "npc-actions.spec.ts",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "exposes seven action controls with exact disabled descriptions at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13470,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:31.705Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-e3b7040fe2eca38725de",
+              "file": "npc-actions.spec.ts",
+              "line": 56,
+              "column": 5
+            },
+            {
+              "title": "selects one stored Gift by instance and dispatches once at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2221,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:45.183Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-59a17a0f59e8adb3bf9e",
+              "file": "npc-actions.spec.ts",
+              "line": 67,
+              "column": 5
+            },
+            {
+              "title": "lists all Intimacy parts and dispatches the selected part at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1355,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:47.412Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-023aea82b17f43824f98",
+              "file": "npc-actions.spec.ts",
+              "line": 74,
+              "column": 5
+            },
+            {
+              "title": "accepts a saved refusal without refunding its point at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:48.774Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-2978d7daf99e305fb8a1",
+              "file": "npc-actions.spec.ts",
+              "line": 82,
+              "column": 5
+            },
+            {
+              "title": "keeps the same Force result after a checkpoint reload at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:49.988Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-56ba5460b830a1185425",
+              "file": "npc-actions.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "answers request cards in roster sheet and Homes at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3456,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:52.991Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-9161a6a86d02ed51361d",
+              "file": "npc-actions.spec.ts",
+              "line": 98,
+              "column": 5
+            },
+            {
+              "title": "refuses a request for free and explains every blocked Accept at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6284,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:06:56.455Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-9710f64ffeb17c312798",
+              "file": "npc-actions.spec.ts",
+              "line": 108,
+              "column": 5
+            },
+            {
+              "title": "shows jealousy bands and exact weeks without attention at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1412,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:02.746Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-5623a612d7488e807c17",
+              "file": "npc-actions.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "does not steal focus when a held NPC sheet load finishes at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:04.166Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-d1e6737b1b5fcf30c9ae",
+              "file": "npc-actions.spec.ts",
+              "line": 121,
+              "column": 5
+            },
+            {
+              "title": "renders household interactions grouped with opening NPC names at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1919,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:05.516Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-74ad8aaa1ab17c0a542b",
+              "file": "npc-actions.spec.ts",
+              "line": 128,
+              "column": 5
+            },
+            {
+              "title": "keeps keyboard focus visible and captures the three action surfaces at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6995,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:07.444Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "panel",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\\attachments\\panel-a629eab88e85a3008c4800a186210f4c02c24bbf.png"
+                        },
+                        {
+                          "name": "refusal",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\\attachments\\refusal-4e25427b000a4933a4c07bf77c42aac8838537e8.png"
+                        },
+                        {
+                          "name": "request",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\\attachments\\request-e58c7a8ea5182a3045ee69188d87d19ba7279ba6.png"
+                        },
+                        {
+                          "name": "npc-actions-accessibility",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-actions-NPC-actions-at-4f2c3-e-action-surfaces-at-1280px-chromium\\attachments\\npc-actions-accessibility-fd7ec1b28453e8fe73fb938565b061431c2b49bc.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-4e167068e210e73ce104",
+              "file": "npc-actions.spec.ts",
+              "line": 136,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "NPC actions at 1600px",
+          "file": "npc-actions.spec.ts",
+          "line": 48,
+          "column": 8,
+          "specs": [
+            {
+              "title": "shows the Planning action counter and keyboard week tooltip at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1815,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:14.447Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-1a6e94921c6e2e6568e2",
+              "file": "npc-actions.spec.ts",
+              "line": 50,
+              "column": 5
+            },
+            {
+              "title": "exposes seven action controls with exact disabled descriptions at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 13338,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:16.269Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-3d828a5567d77455db22",
+              "file": "npc-actions.spec.ts",
+              "line": 56,
+              "column": 5
+            },
+            {
+              "title": "selects one stored Gift by instance and dispatches once at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2201,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:29.616Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-3ecdbb30ca3eaa6744b9",
+              "file": "npc-actions.spec.ts",
+              "line": 67,
+              "column": 5
+            },
+            {
+              "title": "lists all Intimacy parts and dispatches the selected part at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:31.827Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-22430c62fa81913a6ea9",
+              "file": "npc-actions.spec.ts",
+              "line": 74,
+              "column": 5
+            },
+            {
+              "title": "accepts a saved refusal without refunding its point at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1255,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:33.227Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-4004566fb0eb63f1f6fd",
+              "file": "npc-actions.spec.ts",
+              "line": 82,
+              "column": 5
+            },
+            {
+              "title": "keeps the same Force result after a checkpoint reload at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3106,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:34.490Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-0ac315062a2fd4f9de2b",
+              "file": "npc-actions.spec.ts",
+              "line": 87,
+              "column": 5
+            },
+            {
+              "title": "answers request cards in roster sheet and Homes at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3335,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:37.604Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-429cec6b8c161923ad83",
+              "file": "npc-actions.spec.ts",
+              "line": 98,
+              "column": 5
+            },
+            {
+              "title": "refuses a request for free and explains every blocked Accept at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6272,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:40.946Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-fe973b72b0c9ce229126",
+              "file": "npc-actions.spec.ts",
+              "line": 108,
+              "column": 5
+            },
+            {
+              "title": "shows jealousy bands and exact weeks without attention at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1311,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:47.225Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-a16e3f368922b194e6b2",
+              "file": "npc-actions.spec.ts",
+              "line": 118,
+              "column": 5
+            },
+            {
+              "title": "does not steal focus when a held NPC sheet load finishes at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1337,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:48.544Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-121b0ddc130222e33bd1",
+              "file": "npc-actions.spec.ts",
+              "line": 121,
+              "column": 5
+            },
+            {
+              "title": "renders household interactions grouped with opening NPC names at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1913,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:49.888Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-c9807300ed97a6c6f7de",
+              "file": "npc-actions.spec.ts",
+              "line": 128,
+              "column": 5
+            },
+            {
+              "title": "keeps keyboard focus visible and captures the three action surfaces at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6875,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:51.809Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "npc-actions-accessibility",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-actions-NPC-actions-at-35cc6-e-action-surfaces-at-1600px-chromium\\attachments\\npc-actions-accessibility-2e0eceb6b6804cb8a002ae1225905a7130e96dec.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "e9882b02efae5b2a8107-f99d40550aebaa8637ec",
+              "file": "npc-actions.spec.ts",
+              "line": 136,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "npc-bonds.spec.ts",
+      "file": "npc-bonds.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reflows bonds secret and lord trait at 320px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1544,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:09:24.178Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reflow",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-bonds-reflows-bonds-secret-and-lord-trait-at-320px-chromium\\attachments\\reflow-38f7479c5100ca029d4104edbdd3a741f80ae544.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcc4b33148ab0019c8b5-41ab787a24bbdacbc92e",
+          "file": "npc-bonds.spec.ts",
+          "line": 276,
+          "column": 33
+        },
+        {
+          "title": "reflows bonds secret and lord trait at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1558,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T10:09:25.732Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reflow",
+                      "contentType": "application/json",
+                      "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-bonds-reflows-bonds-secret-and-lord-trait-at-375px-chromium\\attachments\\reflow-9048e5a08cc8f7bae77281c8bf0130dfbdebbdcd.json"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bcc4b33148ab0019c8b5-edb432be41fa6758e0fd",
+          "file": "npc-bonds.spec.ts",
+          "line": 276,
+          "column": 33
+        }
+      ],
+      "suites": [
+        {
+          "title": "NPC bonds at 1280px",
+          "file": "npc-bonds.spec.ts",
+          "line": 123,
+          "column": 40,
+          "specs": [
+            {
+              "title": "shows the stored intent and next arc gate without changing the sheet tabs at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1049,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:58.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-508d11bb434bf8b44a55",
+              "file": "npc-bonds.spec.ts",
+              "line": 125,
+              "column": 3
+            },
+            {
+              "title": "shows all five bond bands with exact numbers and id order at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1008,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:07:59.769Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-92c5fccee53583889516",
+              "file": "npc-bonds.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "keeps an unrevealed secret absent from sheet and Homes at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4325,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:00.784Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-83eba943e0d849711b4f",
+              "file": "npc-bonds.spec.ts",
+              "line": 137,
+              "column": 3
+            },
+            {
+              "title": "answers spy with accept once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1259,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:05.117Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-d9b33df515d9f9d38e04",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers spy with punish once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:06.383Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-57478c9fc3454f5ef3e7",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers spy with use once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1258,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:07.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-2b31c222f8a90938788f",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers debtor with accept once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1136,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:08.902Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-e44bc9b0a7f2778441da",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers debtor with punish once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1167,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:10.046Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-024b2adb8d670588423a",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers debtor with use once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1207,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:11.220Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-4b393307f6a9cf0713fc",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers noble with accept once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1217,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:12.435Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-89d1f33d6054bc0ee52c",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers noble with punish once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1208,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:13.659Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-393c3765336078dbd37a",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers noble with use once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1289,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:14.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-310fa37b5b7fbfb1140d",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers thief with accept once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1229,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:16.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-564e32b6693c5fb3d810",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers thief with punish once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1203,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:17.411Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-836f7611ad4a6a888bb1",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers thief with use once through the command boundary at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1208,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:18.625Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-3ff5c4f23c113c888218",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "keeps debtor Accept discoverable while Money cannot pay at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2747,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:19.842Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-3e0fee2068a5d39eedb3",
+              "file": "npc-bonds.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "marks only a revealed unanswered secret in Homes and refreshes after answering at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1977,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:22.597Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-0be8b7db43482449d6d2",
+              "file": "npc-bonds.spec.ts",
+              "line": 173,
+              "column": 3
+            },
+            {
+              "title": "shows the stored lord trait tier benefits downsides and road counts at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:24.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-cc7faab090b44854cb27",
+              "file": "npc-bonds.spec.ts",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "groups new arc band and secret events with the closing intents at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1581,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:28.181Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-01aa76acca2438d2c805",
+              "file": "npc-bonds.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "distinguishes requests from the NPC who wanted you but did not ask at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1359,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:29.771Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-77063a31b2c357e7023f",
+              "file": "npc-bonds.spec.ts",
+              "line": 213,
+              "column": 3
+            },
+            {
+              "title": "keeps departed NPC names and action order after Release and Sell at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1375,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:31.138Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-3fe84504758515cd6346",
+              "file": "npc-bonds.spec.ts",
+              "line": 223,
+              "column": 3
+            },
+            {
+              "title": "keeps every secret choice visible with measured keyboard contrast at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7495,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:32.520Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "accessibility",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\\attachments\\accessibility-d18d592f715dc95320c5abefaec14ff54433f8aa.json"
+                        },
+                        {
+                          "name": "sheet",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\\attachments\\sheet-e7a4ab00ce31afe510bb0cbccffae1d60a98bd7c.png"
+                        },
+                        {
+                          "name": "secret",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\\attachments\\secret-6f52bc3d35c1e95aa4115dd834b06ffca81dd066.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-929ef9639e8da62c90e9",
+              "file": "npc-bonds.spec.ts",
+              "line": 250,
+              "column": 3
+            },
+            {
+              "title": "keeps focus where the player moved it while the NPC sheet loads at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1285,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:40.023Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-47f25e014858a52f61c2",
+              "file": "npc-bonds.spec.ts",
+              "line": 266,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NPC bonds at 1600px",
+          "file": "npc-bonds.spec.ts",
+          "line": 123,
+          "column": 40,
+          "specs": [
+            {
+              "title": "shows the stored intent and next arc gate without changing the sheet tabs at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1078,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:41.316Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-37ff577267dcb0de8883",
+              "file": "npc-bonds.spec.ts",
+              "line": 125,
+              "column": 3
+            },
+            {
+              "title": "shows all five bond bands with exact numbers and id order at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1021,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:42.401Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-ae6d7fd5648d6ded4c67",
+              "file": "npc-bonds.spec.ts",
+              "line": 133,
+              "column": 3
+            },
+            {
+              "title": "keeps an unrevealed secret absent from sheet and Homes at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4310,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:43.431Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-d16cbe1aa71ebf7481b3",
+              "file": "npc-bonds.spec.ts",
+              "line": 137,
+              "column": 3
+            },
+            {
+              "title": "answers spy with accept once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1243,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:47.748Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-fa17e73ab2c7b9ff6e3e",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers spy with punish once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1216,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:48.999Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-0ae7363477dc66686501",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers spy with use once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1206,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:50.223Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-5bcd10feeb46267715ba",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers debtor with accept once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1211,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:51.438Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-0e02f5849ef98eaeb4a4",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers debtor with punish once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1222,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:52.656Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-b7d3f226bd93e252849c",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers debtor with use once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1230,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:53.885Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-aeef29b19e4a3328f661",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers noble with accept once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1153,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:55.123Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-a8b6a1d1eaa555a5518c",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers noble with punish once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1179,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:56.283Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-381ed2567406c381f939",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers noble with use once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1215,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:57.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-13c02d1d078bf3a6505f",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers thief with accept once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1229,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:58.692Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-56dc63e0d5ed89516da6",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers thief with punish once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1281,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:08:59.929Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-06fc33f88bce3539e27c",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "answers thief with use once through the command boundary at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1592,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:01.219Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-0d3eae0b05a4f39e3782",
+              "file": "npc-bonds.spec.ts",
+              "line": 145,
+              "column": 59
+            },
+            {
+              "title": "keeps debtor Accept discoverable while Money cannot pay at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2856,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:02.819Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-7ede03b2b64f141dcdfc",
+              "file": "npc-bonds.spec.ts",
+              "line": 159,
+              "column": 3
+            },
+            {
+              "title": "marks only a revealed unanswered secret in Homes and refreshes after answering at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1994,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:05.683Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-800ce445082f594368f1",
+              "file": "npc-bonds.spec.ts",
+              "line": 173,
+              "column": 3
+            },
+            {
+              "title": "shows the stored lord trait tier benefits downsides and road counts at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3459,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:07.684Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-0b7d8aca189bfd02a394",
+              "file": "npc-bonds.spec.ts",
+              "line": 182,
+              "column": 3
+            },
+            {
+              "title": "groups new arc band and secret events with the closing intents at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1465,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:11.151Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-292bd1057e812712b036",
+              "file": "npc-bonds.spec.ts",
+              "line": 200,
+              "column": 3
+            },
+            {
+              "title": "distinguishes requests from the NPC who wanted you but did not ask at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1467,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:12.625Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-d2a61272786cff9a6912",
+              "file": "npc-bonds.spec.ts",
+              "line": 213,
+              "column": 3
+            },
+            {
+              "title": "keeps departed NPC names and action order after Release and Sell at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1393,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:14.100Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-3904af7681c85c6e411e",
+              "file": "npc-bonds.spec.ts",
+              "line": 223,
+              "column": 3
+            },
+            {
+              "title": "keeps every secret choice visible with measured keyboard contrast at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7358,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:15.501Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "accessibility",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium\\attachments\\accessibility-79575aeddcdffb8735ec72c1e97dcdb6858f9190.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-f73122f6db344522ff34",
+              "file": "npc-bonds.spec.ts",
+              "line": 250,
+              "column": 3
+            },
+            {
+              "title": "keeps focus where the player moved it while the NPC sheet loads at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1301,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:22.868Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "bcc4b33148ab0019c8b5-a99de9a9f0adfb8888f5",
+              "file": "npc-bonds.spec.ts",
+              "line": 266,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "npc-ntr.spec.ts",
+      "file": "npc-ntr.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "E4a NTR at 1280px",
+          "file": "npc-ntr.spec.ts",
+          "line": 6,
+          "column": 40,
+          "specs": [
+            {
+              "title": "E4A_E01 cards have labels, Core marks and a complete keyboard path",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1507,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:27.316Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "focus",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-ntr-E4a-NTR-at-1280px--489b8-nd-a-complete-keyboard-path-chromium\\attachments\\focus-bfbeafd22b5d70f52f90e5e400d822ecfe6982cb.json"
+                        },
+                        {
+                          "name": "relationship",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-ntr-E4a-NTR-at-1280px--489b8-nd-a-complete-keyboard-path-chromium\\attachments\\relationship-27d51263f5fd1bc8457009b1a524b7e03d79fce0.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-618f80487ab57faa2aae",
+              "file": "npc-ntr.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "E4A_E02 Intervene dispatches exactly once and spends exactly one point",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1858,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:28.830Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-acd5619522f9932bf394",
+              "file": "npc-ntr.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "E4A_E03 real Peek then End Week supplies the scene and import clears its context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5142,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:30.696Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-daff41549b65551a9980",
+              "file": "npc-ntr.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "E4A_E04 Plead and Allow use the stored card and preserve free action points",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2097,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:35.845Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-e0ab3d23c660c2ff4fe0",
+              "file": "npc-ntr.spec.ts",
+              "line": 59,
+              "column": 3
+            },
+            {
+              "title": "E4A_E05 every boundary cell is keyboard reachable and changes only its own kind",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2968,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:37.950Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "boundaries",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-ntr-E4a-NTR-at-1280px--c2706-d-changes-only-its-own-kind-chromium\\attachments\\boundaries-2af05358ef649189f2dcb843814ccec9e721dfcc.png"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-93879dbd173064135402",
+              "file": "npc-ntr.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "E4A_E06 Let go requires confirmation, traps focus and retains the paid choice",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3527,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "E4A_FIX1_FORM precondition: open Intimacy before Let go",
+                          "duration": 272
+                        },
+                        {
+                          "title": "E4A_FIX1_MOVED_ACTIONS: verify retained and removed buttons on the visible sheet",
+                          "duration": 26
+                        },
+                        {
+                          "title": "E4A_FIX1_FORM: Let go removes every open Intimacy control",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-12-21T10:09:40.925Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-10f767ab9c189b922458",
+              "file": "npc-ntr.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "E4A_E07 points disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2228,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:44.459Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-1ac8f08f7c8783a5fb5f",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E07 chosen disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1941,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:46.696Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-ee2dbe941886d69b7021",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E07 event disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1909,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:48.644Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-fbaade6950e5b162e963",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E07 refusal disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1925,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:50.561Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-6a5ee2c969a43dca8a8f",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E08 pending notice blocks boundaries and Allow while Plead remains free",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1979,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:52.493Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-7b90f86c4659fb8c71d7",
+              "file": "npc-ntr.spec.ts",
+              "line": 140,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "E4a NTR at 1600px",
+          "file": "npc-ntr.spec.ts",
+          "line": 6,
+          "column": 40,
+          "specs": [
+            {
+              "title": "E4A_E01 cards have labels, Core marks and a complete keyboard path",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1423,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:54.479Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "focus",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-ntr-E4a-NTR-at-1600px--227eb-nd-a-complete-keyboard-path-chromium\\attachments\\focus-1c73610cd7c229256bdc7beb566aec2683fb601c.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-64629f818554d640daf2",
+              "file": "npc-ntr.spec.ts",
+              "line": 8,
+              "column": 3
+            },
+            {
+              "title": "E4A_E02 Intervene dispatches exactly once and spends exactly one point",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1658,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:55.910Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-88d2f26d8d884f8e93dc",
+              "file": "npc-ntr.spec.ts",
+              "line": 23,
+              "column": 3
+            },
+            {
+              "title": "E4A_E03 real Peek then End Week supplies the scene and import clears its context",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4812,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:09:57.575Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-9e101bd139eb3d9955fe",
+              "file": "npc-ntr.spec.ts",
+              "line": 35,
+              "column": 3
+            },
+            {
+              "title": "E4A_E04 Plead and Allow use the stored card and preserve free action points",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2083,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:02.395Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-04d7cf7feddd455df509",
+              "file": "npc-ntr.spec.ts",
+              "line": 59,
+              "column": 3
+            },
+            {
+              "title": "E4A_E05 every boundary cell is keyboard reachable and changes only its own kind",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2807,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:04.486Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-a11790265675c515ac99",
+              "file": "npc-ntr.spec.ts",
+              "line": 73,
+              "column": 3
+            },
+            {
+              "title": "E4A_E06 Let go requires confirmation, traps focus and retains the paid choice",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3561,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "steps": [
+                        {
+                          "title": "E4A_FIX1_FORM precondition: open Intimacy before Let go",
+                          "duration": 281
+                        },
+                        {
+                          "title": "E4A_FIX1_MOVED_ACTIONS: verify retained and removed buttons on the visible sheet",
+                          "duration": 25
+                        },
+                        {
+                          "title": "E4A_FIX1_FORM: Let go removes every open Intimacy control",
+                          "duration": 17
+                        }
+                      ],
+                      "startTime": "2026-12-21T10:10:07.300Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-2a034162ddf51a9614f1",
+              "file": "npc-ntr.spec.ts",
+              "line": 90,
+              "column": 3
+            },
+            {
+              "title": "E4A_E07 points disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1961,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:10.868Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-9e9ce11f34c41c44898d",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E07 chosen disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1982,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:12.836Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-fbedf210984ce3e9ff4a",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E07 event disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1878,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:14.826Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-d69a20175e43c0a18fff",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E07 refusal disables choices without dispatch",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1975,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:16.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-f4a8127f2542706359a8",
+              "file": "npc-ntr.spec.ts",
+              "line": 128,
+              "column": 15
+            },
+            {
+              "title": "E4A_E08 pending notice blocks boundaries and Allow while Plead remains free",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2346,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:18.696Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "708904c88b2400fe0ecf-14aaab712bc60f750bd1",
+              "file": "npc-ntr.spec.ts",
+              "line": 140,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "npc-sheet.spec.ts",
+      "file": "npc-sheet.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "NPC sheet at 1280px",
+          "file": "npc-sheet.spec.ts",
+          "line": 85,
+          "column": 39,
+          "specs": [
+            {
+              "title": "Profile shows life origin, ageing, hobbies, traits and affection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1591,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:21.071Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-b8ee5feb5b19401570a4",
+              "file": "npc-sheet.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "Skills shows the five scores and independent Not working status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1156,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:22.670Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-c97571f8aa82a4ddde79",
+              "file": "npc-sheet.spec.ts",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "18+ shows the Mind marker and approved numeric rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 949,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:23.833Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-b02293041f8466c6151b",
+              "file": "npc-sheet.spec.ts",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "History shows grouped counters and all twenty recent events",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1021,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:24.789Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-7b4f3e2cde3f641623c9",
+              "file": "npc-sheet.spec.ts",
+              "line": 184,
+              "column": 3
+            },
+            {
+              "title": "NPC sheet has one tab stop and linked keyboard panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1414,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:25.817Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-130418647fbf7f58f502",
+              "file": "npc-sheet.spec.ts",
+              "line": 207,
+              "column": 3
+            },
+            {
+              "title": "Weekly report renders the three NPC life outcomes and keeps full parity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2997,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:27.239Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-f41939ec477652b91a50",
+              "file": "npc-sheet.spec.ts",
+              "line": 245,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NPC sheet at 1600px",
+          "file": "npc-sheet.spec.ts",
+          "line": 85,
+          "column": 39,
+          "specs": [
+            {
+              "title": "Profile shows life origin, ageing, hobbies, traits and affection",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1581,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:30.244Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-836237e60d7d1a04bfd4",
+              "file": "npc-sheet.spec.ts",
+              "line": 88,
+              "column": 3
+            },
+            {
+              "title": "Skills shows the five scores and independent Not working status",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1227,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:31.832Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-03a765c2590272f4711a",
+              "file": "npc-sheet.spec.ts",
+              "line": 118,
+              "column": 3
+            },
+            {
+              "title": "18+ shows the Mind marker and approved numeric rows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 956,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:33.067Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-63f5eb25bfbeca81f341",
+              "file": "npc-sheet.spec.ts",
+              "line": 147,
+              "column": 3
+            },
+            {
+              "title": "History shows grouped counters and all twenty recent events",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 965,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:34.030Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-fb6b458db55c9e5bfef7",
+              "file": "npc-sheet.spec.ts",
+              "line": 184,
+              "column": 3
+            },
+            {
+              "title": "NPC sheet has one tab stop and linked keyboard panels",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1461,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:35.002Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-d3757e41aadb83064b8b",
+              "file": "npc-sheet.spec.ts",
+              "line": 207,
+              "column": 3
+            },
+            {
+              "title": "Weekly report renders the three NPC life outcomes and keeps full parity",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3149,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:36.470Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-4cc0d6ee91f7a9c02e05",
+              "file": "npc-sheet.spec.ts",
+              "line": 245,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NPC sheet accessibility at 1280px",
+          "file": "npc-sheet.spec.ts",
+          "line": 332,
+          "column": 39,
+          "specs": [
+            {
+              "title": "NPC sheet measured accessibility at 1280px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1245,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:39.627Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "profile",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\\attachments\\profile-703c1e16446777b902d8a02c62be097c26103e25.png"
+                        },
+                        {
+                          "name": "skills",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\\attachments\\skills-4e3252d27a28c430e71d1551c6c2868c5db571a2.png"
+                        },
+                        {
+                          "name": "18plus",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\\attachments\\18plus-139a9fb971d7624e8cbf210bdc2e26329853dfe7.png"
+                        },
+                        {
+                          "name": "relationship",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\\attachments\\relationship-aac675e938b958f35f374af3afa97ff30f4148e6.png"
+                        },
+                        {
+                          "name": "history",
+                          "contentType": "image/png",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\\attachments\\history-72fc40b7c0695fc225af51c9b535274d7f320227.png"
+                        },
+                        {
+                          "name": "npc-sheet-accessibility-1280.json",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\\attachments\\npc-sheet-accessibility-1280-json-40c6aa018c8751e55fd2a553e5fb0f26bba68235.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-30b923fb26f65902e8f2",
+              "file": "npc-sheet.spec.ts",
+              "line": 334,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NPC sheet accessibility at 1600px",
+          "file": "npc-sheet.spec.ts",
+          "line": 332,
+          "column": 39,
+          "specs": [
+            {
+              "title": "NPC sheet measured accessibility at 1600px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1038,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:40.880Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "npc-sheet-accessibility-1600.json",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-access-97b0d-red-accessibility-at-1600px-chromium\\attachments\\npc-sheet-accessibility-1600-json-3ef375e4a9189b3da1ccfed7a4a4b9ad1af03c47.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-86e423b83a25c8902aa9",
+              "file": "npc-sheet.spec.ts",
+              "line": 334,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NPC sheet reflow at 320px",
+          "file": "npc-sheet.spec.ts",
+          "line": 375,
+          "column": 37,
+          "specs": [
+            {
+              "title": "NPC sheet and NPC life report reflow at 320px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1194,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:41.926Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "npc-sheet-reflow-320.json",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-reflow-e2345-life-report-reflow-at-320px-chromium\\attachments\\npc-sheet-reflow-320-json-a174647ea2cde4b4e1afe4376de9a63dd212df3c.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-321c3ecabb48241a09ec",
+              "file": "npc-sheet.spec.ts",
+              "line": 377,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "NPC sheet reflow at 375px",
+          "file": "npc-sheet.spec.ts",
+          "line": 375,
+          "column": 37,
+          "specs": [
+            {
+              "title": "NPC sheet and NPC life report reflow at 375px",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1200,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T10:10:43.128Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "npc-sheet-reflow-375.json",
+                          "contentType": "application/json",
+                          "path": "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\test-results\\npc-sheet-NPC-sheet-reflow-c2e06-life-report-reflow-at-375px-chromium\\attachments\\npc-sheet-reflow-375-json-2469dfd47c7296410c9ad38e5149954672416ab8.json"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "aad0375e64d0b9b76761-f609b9db3c204e31ea22",
+              "file": "npc-sheet.spec.ts",
+              "line": 377,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T10:06:25.026Z",
+    "duration": 260711.903,
+    "expected": 110,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

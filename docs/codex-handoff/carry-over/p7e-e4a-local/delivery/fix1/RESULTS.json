@@ -1,0 +1,212 @@
+{
+    "status":  "FIX1_COMPLETE_PUSHED",
+    "model":  "gpt-6.1-sol",
+    "effort":  "xhigh",
+    "utc":  "2026-12-21T10:43:52.3797267Z",
+    "release":  "fd68499134665b4b169b35c7f0b6b739680902ab",
+    "pr":  "https://github.com/tanntran2000/Build-Settlement/pull/150",
+    "head":  "23e22cd02dc0015c4944e10e80686a2933f8fd60",
+    "tree":  "919ead50e5ced1819d3164f688499e1176b1efc4",
+    "fixBase":  "f10b82d57c34663c4caa4abffed76b2290cded10",
+    "prBase":  "f2f0227d15939bf5ff252e469b48282f17339d89",
+    "branch":  "feat/p7e-e4a-ntr-relationship",
+    "remoteRef":  "refs/heads/feat/p7e-e4a-ntr-relationship",
+    "remoteSha":  "23e22cd02dc0015c4944e10e80686a2933f8fd60",
+    "fastForward":  true,
+    "redUnit":  {
+                    "total":  31,
+                    "passed":  30,
+                    "failed":  1,
+                    "target":  "E4a NTR projection E4A_FIX1_CARD masks an undiscovered Strangers card while keeping its permission row",
+                    "underlyingExit":  1,
+                    "runnerExit":  0
+                },
+    "redBrowser":  {
+                       "total":  110,
+                       "passed":  108,
+                       "failed":  2,
+                       "skipped":  0,
+                       "flaky":  0,
+                       "target":  "E4A_FIX1_FORM selector removal at 1280 and 1600",
+                       "underlyingExit":  1,
+                       "runnerExit":  0
+                   },
+    "alreadyPassedInRed":  {
+                               "movedE06Steps":  2,
+                               "formPreconditions":  2,
+                               "e09Cases":  2,
+                               "e09Metrics":  [
+                                                  {
+                                                      "file":  "npc-bonds-accessibility-1280.json",
+                                                      "samples":  28,
+                                                      "relationshipSamples":  2,
+                                                      "backSamples":  1
+                                                  },
+                                                  {
+                                                      "file":  "npc-bonds-accessibility-1600.json",
+                                                      "samples":  28,
+                                                      "relationshipSamples":  2,
+                                                      "backSamples":  1
+                                                  }
+                                              ],
+                               "note":  "The discovered-Strangers check and Continue/Cancel absence checks followed the target failures and were not reached in RED; they pass in GREEN"
+                           },
+    "typecheckExit":  0,
+    "svelteErrors":  0,
+    "svelteWarnings":  0,
+    "lintExit":  0,
+    "greenUnit":  {
+                      "total":  39,
+                      "passed":  39,
+                      "failed":  0,
+                      "skipped":  0,
+                      "exit":  0
+                  },
+    "greenBrowser":  {
+                         "total":  110,
+                         "stats":  {
+                                       "startTime":  "2026-12-21T10:06:25.026Z",
+                                       "duration":  260711.903,
+                                       "expected":  110,
+                                       "skipped":  0,
+                                       "unexpected":  0,
+                                       "flaky":  0
+                                   },
+                         "globalErrors":  0,
+                         "exit":  0
+                     },
+    "gates":  {
+                  "head":  "23e22cd02dc0015c4944e10e80686a2933f8fd60",
+                  "tree":  "919ead50e5ced1819d3164f688499e1176b1efc4",
+                  "commands":  [
+                                   {
+                                       "command":  "git diff --check origin/main...HEAD",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run lint",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run typecheck",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run check:architecture",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run test:architecture",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm test",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run build",
+                                       "exit":  0
+                                   }
+                               ],
+                  "commandCount":  7,
+                  "unitTests":  4826,
+                  "unitFiles":  213,
+                  "architectureTests":  154,
+                  "completed":  true
+              },
+    "fullSmoke":  {
+                      "head":  "23e22cd02dc0015c4944e10e80686a2933f8fd60",
+                      "tree":  "919ead50e5ced1819d3164f688499e1176b1efc4",
+                      "command":  "CI=1 npm run test:smoke",
+                      "exit":  0,
+                      "passed":  576,
+                      "duration":  "26.8m",
+                      "completed":  true,
+                      "evidence":  "runner/e4a-fix1-smoke.txt"
+                  },
+    "firstDownload":  {
+                          "head":  "23e22cd02dc0015c4944e10e80686a2933f8fd60",
+                          "tree":  "919ead50e5ced1819d3164f688499e1176b1efc4",
+                          "gzipBytes":  209716,
+                          "capStrictlyBelow":  250000,
+                          "annotation":  "209716 B gzip: assets/index-BSjbNbTN.js, assets/index-DoJjWli4.css",
+                          "stats":  {
+                                        "startTime":  "2026-12-21T10:41:30.116Z",
+                                        "duration":  22985.521,
+                                        "expected":  11,
+                                        "skipped":  0,
+                                        "unexpected":  0,
+                                        "flaky":  0
+                                    },
+                          "errors":  [
+
+                                     ],
+                          "evidence":  "fix1/first-download.json"
+                      },
+    "pushExit":  0,
+    "fixDiff":  {
+                    "files":  5,
+                    "additions":  57,
+                    "deletions":  5,
+                    "changedLines":  62,
+                    "paths":  [
+                                  "packages/ui/src/NpcSheet.svelte",
+                                  "packages/ui/src/__tests__/npc-ntr-view.test.ts",
+                                  "packages/ui/src/npc-ntr-view.ts",
+                                  "tests/e2e/npc-ntr.helpers.ts",
+                                  "tests/e2e/npc-ntr.spec.ts"
+                              ]
+                },
+    "prDiff":  {
+                   "files":  16,
+                   "additions":  856,
+                   "deletions":  14,
+                   "changedLines":  870
+               },
+    "productPaths":  [
+                         "packages/ui/src/npc-ntr-view.ts",
+                         "packages/ui/src/NpcSheet.svelte"
+                     ],
+    "npcActionsPanelChanged":  false,
+    "assertionsWeakened":  false,
+    "thresholdsChanged":  false,
+    "timeoutsChanged":  false,
+    "screenshots":  [
+                        {
+                            "name":  "npc-ntr-relationship-1280.png",
+                            "path":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/fix1/npc-ntr-relationship-1280.png",
+                            "sha256":  "e2af106e744c158ccb042780f899ca075745603ed2eb42faa7274051e6c74101",
+                            "viewportWidth":  1280,
+                            "captured":  true
+                        },
+                        {
+                            "name":  "npc-ntr-boundaries-1280.png",
+                            "path":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/fix1/npc-ntr-boundaries-1280.png",
+                            "sha256":  "0a6fe4571e3a736a51041ed726e2fe5244baf6ba9e7c2f6fab92ad2a49e90b01",
+                            "viewportWidth":  1280,
+                            "captured":  true
+                        }
+                    ],
+    "worktree":  "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+    "retainedFor":  "Orchestrator re-review and handoff",
+    "timingRun":  false,
+    "forceUsed":  false,
+    "newPullRequestOpened":  false,
+    "stashResetCleanUsed":  false,
+    "pathsRelativeTo":  "delivery/",
+    "evidence":  [
+                     "fix1/RED.patch",
+                     "fix1/RED-UNIT-AUDIT.json",
+                     "fix1/RED-BROWSER-AUDIT.json",
+                     "fix1/green-unit.json",
+                     "fix1/green-browser.json",
+                     "fix1/FIX.patch",
+                     "fix1/PR.patch",
+                     "runner/e4a-fix1-commit.txt",
+                     "runner/e4a-fix1-gates.txt",
+                     "runner/e4a-fix1-smoke.txt",
+                     "runner/e4a-fix1-size.txt",
+                     "runner/e4a-fix1-push.txt"
+                 ],
+    "historical":  "before-fix1/ retains the prior f10b82d5 reports and patches; earlier accepted RED and released holds remain preserved"
+}

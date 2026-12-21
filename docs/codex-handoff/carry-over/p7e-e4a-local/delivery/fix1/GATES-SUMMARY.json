@@ -1,0 +1,39 @@
+{
+    "head":  "23e22cd02dc0015c4944e10e80686a2933f8fd60",
+    "tree":  "919ead50e5ced1819d3164f688499e1176b1efc4",
+    "commands":  [
+                     {
+                         "command":  "git diff --check origin/main...HEAD",
+                         "exit":  0
+                     },
+                     {
+                         "command":  "npm run lint",
+                         "exit":  0
+                     },
+                     {
+                         "command":  "npm run typecheck",
+                         "exit":  0
+                     },
+                     {
+                         "command":  "npm run check:architecture",
+                         "exit":  0
+                     },
+                     {
+                         "command":  "npm run test:architecture",
+                         "exit":  0
+                     },
+                     {
+                         "command":  "npm test",
+                         "exit":  0
+                     },
+                     {
+                         "command":  "npm run build",
+                         "exit":  0
+                     }
+                 ],
+    "commandCount":  7,
+    "unitTests":  4826,
+    "unitFiles":  213,
+    "architectureTests":  154,
+    "completed":  true
+}

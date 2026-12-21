@@ -1,0 +1,179 @@
+{
+    "status":  "GREEN_COMPLETE_PUSHED",
+    "model":  "gpt-6.1-sol",
+    "effort":  "xhigh",
+    "utc":  "2026-12-21T09:26:38.2740957Z",
+    "release":  "56fa05245ca19aa2152aade4e35d59173fbdfbf5",
+    "originalRelease":  "f8bb8b4e313d3f39a186fdaf5adbfb68fdfe4057",
+    "head":  "f10b82d57c34663c4caa4abffed76b2290cded10",
+    "tree":  "bb9e0ca51b4228ddc101ff1cfbcc9a18c0ec34c3",
+    "base":  "f2f0227d15939bf5ff252e469b48282f17339d89",
+    "branch":  "feat/p7e-e4a-ntr-relationship",
+    "remoteSha":  "f10b82d57c34663c4caa4abffed76b2290cded10",
+    "remoteRef":  "refs/heads/feat/p7e-e4a-ntr-relationship",
+    "typecheckExit":  0,
+    "svelteErrors":  0,
+    "svelteWarnings":  0,
+    "lintExit":  0,
+    "focusedUnit":  {
+                        "total":  38,
+                        "passed":  38,
+                        "failed":  0,
+                        "skipped":  0,
+                        "exit":  0
+                    },
+    "focusedBrowser":  {
+                           "total":  110,
+                           "stats":  {
+                                         "startTime":  "2026-12-21T08:48:57.126Z",
+                                         "duration":  259516.68,
+                                         "expected":  110,
+                                         "skipped":  0,
+                                         "unexpected":  0,
+                                         "flaky":  0
+                                     },
+                           "globalErrors":  0,
+                           "exit":  0
+                       },
+    "gates":  {
+                  "head":  "f10b82d57c34663c4caa4abffed76b2290cded10",
+                  "tree":  "bb9e0ca51b4228ddc101ff1cfbcc9a18c0ec34c3",
+                  "commands":  [
+                                   {
+                                       "command":  "git diff --check origin/main...HEAD",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run lint",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run typecheck",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run check:architecture",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run test:architecture",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm test",
+                                       "exit":  0
+                                   },
+                                   {
+                                       "command":  "npm run build",
+                                       "exit":  0
+                                   }
+                               ],
+                  "commandCount":  7,
+                  "unitTests":  4825,
+                  "unitFiles":  213,
+                  "architectureTests":  154,
+                  "completed":  true
+              },
+    "fullSmoke":  {
+                      "head":  "f10b82d57c34663c4caa4abffed76b2290cded10",
+                      "tree":  "bb9e0ca51b4228ddc101ff1cfbcc9a18c0ec34c3",
+                      "command":  "CI=1 npm run test:smoke",
+                      "exit":  0,
+                      "passed":  576,
+                      "duration":  "26.8m",
+                      "completed":  true,
+                      "evidence":  "runner/e4a-smoke.txt"
+                  },
+    "firstDownload":  {
+                          "head":  "f10b82d57c34663c4caa4abffed76b2290cded10",
+                          "tree":  "bb9e0ca51b4228ddc101ff1cfbcc9a18c0ec34c3",
+                          "gzipBytes":  209716,
+                          "capStrictlyBelow":  250000,
+                          "annotation":  "209716 B gzip: assets/index-DR9PUBFp.js, assets/index-DoJjWli4.css",
+                          "stats":  {
+                                        "startTime":  "2026-12-21T09:24:21.121Z",
+                                        "duration":  22871.074,
+                                        "expected":  11,
+                                        "skipped":  0,
+                                        "unexpected":  0,
+                                        "flaky":  0
+                                    },
+                          "errors":  [
+
+                                     ],
+                          "evidence":  "first-download.json"
+                      },
+    "pushExit":  0,
+    "diff":  {
+                 "files":  16,
+                 "additions":  803,
+                 "deletions":  13,
+                 "changedLines":  816,
+                 "newFiles":  [
+                                  {
+                                      "path":  "packages/ui/src/NpcBoundariesGrid.svelte",
+                                      "lines":  45
+                                  },
+                                  {
+                                      "path":  "packages/ui/src/NpcRelationshipTab.svelte",
+                                      "lines":  175
+                                  },
+                                  {
+                                      "path":  "packages/ui/src/__tests__/npc-ntr-view.test.ts",
+                                      "lines":  208
+                                  },
+                                  {
+                                      "path":  "packages/ui/src/npc-ntr-view.ts",
+                                      "lines":  76
+                                  },
+                                  {
+                                      "path":  "tests/e2e/npc-ntr.helpers.ts",
+                                      "lines":  118
+                                  },
+                                  {
+                                      "path":  "tests/e2e/npc-ntr.spec.ts",
+                                      "lines":  140
+                                  }
+                              ],
+                 "stat":  "FINAL-DIFF-STAT.txt",
+                 "patch":  "GREEN.patch"
+             },
+    "screenshots":  [
+                        {
+                            "file":  "npc-ntr-relationship-1280.png",
+                            "path":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/npc-ntr-relationship-1280.png",
+                            "sha256":  "e2af106e744c158ccb042780f899ca075745603ed2eb42faa7274051e6c74101",
+                            "viewportWidth":  1280,
+                            "visuallyInspected":  true
+                        },
+                        {
+                            "file":  "npc-ntr-boundaries-1280.png",
+                            "path":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/npc-ntr-boundaries-1280.png",
+                            "sha256":  "0a6fe4571e3a736a51041ed726e2fe5244baf6ba9e7c2f6fab92ad2a49e90b01",
+                            "viewportWidth":  1280,
+                            "visuallyInspected":  true
+                        }
+                    ],
+    "worktree":  "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+    "retainedFor":  "Orchestrator review and handoff",
+    "scope":  "E4a Relationship and Boundaries; E4b body/report/date work excluded",
+    "timingRun":  false,
+    "pullRequestOpened":  false,
+    "forceUsed":  false,
+    "stashResetCleanUsed":  false,
+    "r1Changes":  "Only the supplied byte-exact scripts changed the two new test files and the dialog; assertions and expected values unchanged",
+    "focusedRunPhase":  "Before commit; the same cases are covered again by committed gates and full smoke",
+    "evidence":  [
+                     "runner/e4a-commit.txt",
+                     "runner/e4a-gates.txt",
+                     "runner/e4a-smoke.txt",
+                     "runner/e4a-size.txt",
+                     "runner/e4a-push.txt",
+                     "green-r1-vitest.json",
+                     "green-r1-playwright.json",
+                     "first-download.json",
+                     "GREEN-R1-SCRIPT-HASHES.json",
+                     "GREEN-R1-PREFLIGHT.json"
+                 ],
+    "historical":  "red-accepted/ and green-hold-1/ retain accepted RED and the released first GREEN HOLD"
+}
