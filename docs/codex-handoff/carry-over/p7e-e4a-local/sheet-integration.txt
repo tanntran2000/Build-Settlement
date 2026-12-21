@@ -1,0 +1,15 @@
+
+describe('E4a sheet integration', () => {
+  it('E4A_SHEET preserves existing Profile Skills adult and History data through a Relationship read', () => {
+    const created = createCharacterLifeSession(12345, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
+    if (!created.success) throw Error(created.error.message);
+    const session = withNpcs(created.value, [{ week: 1, source: 'guild', slot: 0 }]);
+    const npc = session.npcs[0], before = JSON.stringify(session), sheet = project()(npc);
+    const ntrModules = import.meta.glob<Record<string, unknown>>('../npc-ntr-view.ts', { eager: true });
+    const fn: unknown = ntrModules['../npc-ntr-view.ts']?.npcNtrView;
+    expect(typeof fn, 'E4A_TARGET: Relationship projection is required').toBe('function');
+    const ntr = (fn as (s: typeof session, id: string) => { bond: { live: number } } | null)(session, npc.character.id);
+    expect(ntr).not.toBeNull(); ntr!.bond.live = 0;
+    expect(project()(npc)).toStrictEqual(sheet); expect(JSON.stringify(session)).toBe(before);
+  });
+});

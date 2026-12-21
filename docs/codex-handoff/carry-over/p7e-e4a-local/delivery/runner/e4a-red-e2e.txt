@@ -1,0 +1,1616 @@
+HEAD: f2f0227d15939bf5ff252e469b48282f17339d89
+Tree: df062e6d5118213d96fb3c999c4e23c7f9d64862
+Base: f2f0227d15939bf5ff252e469b48282f17339d89
+Branch: feat/p7e-e4a-ntr-relationship
+Phase: e4a-red-e2e
+UTC start: 2026-12-21T07:51:12.622Z
+
+UTC start: 2026-12-21T07:51:12.623Z
+Command: npm run test:smoke -- tests/e2e/npc-ntr.spec.ts tests/e2e/npc-sheet.spec.ts tests/e2e/npc-actions.spec.ts tests/e2e/npc-bonds.spec.ts --reporter=list,json
+STDOUT:
+
+> build-settlement@0.1.0 pretest:smoke
+> npm run build:regression --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 build:regression
+> vite build regression --config vite.config.ts --outDir dist
+
+vite v6.4.6 building for production...
+transforming...
+✓ 349 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.45 kB │ gzip:   0.31 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/NpcSheet-CHmUqYCi.css                 3.09 kB │ gzip:   0.96 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-CwX3ZYjp.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-CInArT02.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-BMCLsVxX.js                  4.78 kB │ gzip:   1.80 kB
+dist/assets/WorkshopPanel-_RfTqo2A.js             8.01 kB │ gzip:   3.28 kB
+dist/assets/AcquisitionPanel-B6mvlSPh.js          9.33 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-Ci15b0SK.js            10.36 kB │ gzip:   4.52 kB
+dist/assets/MansionPanel-kKSNY-oY.js             15.44 kB │ gzip:   5.04 kB
+dist/assets/NpcSheet-C9jFtTFV.js                 23.96 kB │ gzip:   8.45 kB
+dist/assets/SoloWeekReport-DPcfPPys.js           39.78 kB │ gzip:  12.19 kB
+dist/assets/index-DZN3_z0F.js                   630.50 kB │ gzip: 203.75 kB
+✓ built in 2.90s
+
+> build-settlement@0.1.0 test:smoke
+> playwright test tests/e2e/npc-ntr.spec.ts tests/e2e/npc-sheet.spec.ts tests/e2e/npc-actions.spec.ts tests/e2e/npc-bonds.spec.ts --reporter=list,json
+
+
+Running 110 tests using 1 worker
+
+  ok   1 [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1280px › shows the Planning action counter and keyboard week tooltip at 1280px (10.6s)
+  ok   2 [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1280px › exposes seven action controls with exact disabled descriptions at 1280px (13.6s)
+  ok   3 [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1280px › selects one stored Gift by instance and dispatches once at 1280px (2.1s)
+  ok   4 [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1280px › lists all Intimacy parts and dispatches the selected part at 1280px (1.3s)
+  ok   5 [chromium] › tests\e2e\npc-actions.spec.ts:82:5 › NPC actions at 1280px › accepts a saved refusal without refunding its point at 1280px (1.2s)
+  ok   6 [chromium] › tests\e2e\npc-actions.spec.ts:87:5 › NPC actions at 1280px › keeps the same Force result after a checkpoint reload at 1280px (3.4s)
+  ok   7 [chromium] › tests\e2e\npc-actions.spec.ts:98:5 › NPC actions at 1280px › answers request cards in roster sheet and Homes at 1280px (3.4s)
+  ok   8 [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1280px › refuses a request for free and explains every blocked Accept at 1280px (6.3s)
+  x    9 [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px (5.8s)
+  ok  10 [chromium] › tests\e2e\npc-actions.spec.ts:121:5 › NPC actions at 1280px › does not steal focus when a held NPC sheet load finishes at 1280px (1.4s)
+  ok  11 [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1280px › renders household interactions grouped with opening NPC names at 1280px (1.9s)
+  ok  12 [chromium] › tests\e2e\npc-actions.spec.ts:136:5 › NPC actions at 1280px › keeps keyboard focus visible and captures the three action surfaces at 1280px (7.1s)
+  ok  13 [chromium] › tests\e2e\npc-actions.spec.ts:50:5 › NPC actions at 1600px › shows the Planning action counter and keyboard week tooltip at 1600px (1.7s)
+  ok  14 [chromium] › tests\e2e\npc-actions.spec.ts:56:5 › NPC actions at 1600px › exposes seven action controls with exact disabled descriptions at 1600px (13.5s)
+  ok  15 [chromium] › tests\e2e\npc-actions.spec.ts:67:5 › NPC actions at 1600px › selects one stored Gift by instance and dispatches once at 1600px (2.2s)
+  ok  16 [chromium] › tests\e2e\npc-actions.spec.ts:74:5 › NPC actions at 1600px › lists all Intimacy parts and dispatches the selected part at 1600px (1.3s)
+  ok  17 [chromium] › tests\e2e\npc-actions.spec.ts:82:5 › NPC actions at 1600px › accepts a saved refusal without refunding its point at 1600px (1.4s)
+  ok  18 [chromium] › tests\e2e\npc-actions.spec.ts:87:5 › NPC actions at 1600px › keeps the same Force result after a checkpoint reload at 1600px (3.2s)
+  ok  19 [chromium] › tests\e2e\npc-actions.spec.ts:98:5 › NPC actions at 1600px › answers request cards in roster sheet and Homes at 1600px (3.6s)
+  ok  20 [chromium] › tests\e2e\npc-actions.spec.ts:108:5 › NPC actions at 1600px › refuses a request for free and explains every blocked Accept at 1600px (6.7s)
+  x   21 [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px (5.8s)
+  ok  22 [chromium] › tests\e2e\npc-actions.spec.ts:121:5 › NPC actions at 1600px › does not steal focus when a held NPC sheet load finishes at 1600px (1.4s)
+  ok  23 [chromium] › tests\e2e\npc-actions.spec.ts:128:5 › NPC actions at 1600px › renders household interactions grouped with opening NPC names at 1600px (2.3s)
+  ok  24 [chromium] › tests\e2e\npc-actions.spec.ts:136:5 › NPC actions at 1600px › keeps keyboard focus visible and captures the three action surfaces at 1600px (8.3s)
+  x   25 [chromium] › tests\e2e\npc-bonds.spec.ts:125:3 › NPC bonds at 1280px › shows the stored intent and next arc gate without changing the sheet tabs at 1280px (6.0s)
+  ok  26 [chromium] › tests\e2e\npc-bonds.spec.ts:133:3 › NPC bonds at 1280px › shows all five bond bands with exact numbers and id order at 1280px (1.3s)
+  ok  27 [chromium] › tests\e2e\npc-bonds.spec.ts:137:3 › NPC bonds at 1280px › keeps an unrevealed secret absent from sheet and Homes at 1280px (4.3s)
+  ok  28 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers spy with accept once through the command boundary at 1280px (1.1s)
+  ok  29 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers spy with punish once through the command boundary at 1280px (1.2s)
+  ok  30 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers spy with use once through the command boundary at 1280px (1.2s)
+  ok  31 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers debtor with accept once through the command boundary at 1280px (1.2s)
+  ok  32 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers debtor with punish once through the command boundary at 1280px (1.2s)
+  ok  33 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers debtor with use once through the command boundary at 1280px (1.1s)
+  ok  34 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers noble with accept once through the command boundary at 1280px (1.1s)
+  ok  35 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers noble with punish once through the command boundary at 1280px (1.2s)
+  ok  36 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers noble with use once through the command boundary at 1280px (1.2s)
+  ok  37 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers thief with accept once through the command boundary at 1280px (1.2s)
+  ok  38 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers thief with punish once through the command boundary at 1280px (1.2s)
+  ok  39 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1280px › answers thief with use once through the command boundary at 1280px (1.3s)
+  ok  40 [chromium] › tests\e2e\npc-bonds.spec.ts:159:3 › NPC bonds at 1280px › keeps debtor Accept discoverable while Money cannot pay at 1280px (2.7s)
+  ok  41 [chromium] › tests\e2e\npc-bonds.spec.ts:173:3 › NPC bonds at 1280px › marks only a revealed unanswered secret in Homes and refreshes after answering at 1280px (1.9s)
+  ok  42 [chromium] › tests\e2e\npc-bonds.spec.ts:182:3 › NPC bonds at 1280px › shows the stored lord trait tier benefits downsides and road counts at 1280px (3.5s)
+  ok  43 [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1280px › groups new arc band and secret events with the closing intents at 1280px (1.5s)
+  ok  44 [chromium] › tests\e2e\npc-bonds.spec.ts:213:3 › NPC bonds at 1280px › distinguishes requests from the NPC who wanted you but did not ask at 1280px (1.5s)
+  ok  45 [chromium] › tests\e2e\npc-bonds.spec.ts:223:3 › NPC bonds at 1280px › keeps departed NPC names and action order after Release and Sell at 1280px (1.4s)
+  x   46 [chromium] › tests\e2e\npc-bonds.spec.ts:250:3 › NPC bonds at 1280px › keeps every secret choice visible with measured keyboard contrast at 1280px (6.8s)
+  ok  47 [chromium] › tests\e2e\npc-bonds.spec.ts:266:3 › NPC bonds at 1280px › keeps focus where the player moved it while the NPC sheet loads at 1280px (1.5s)
+  x   48 [chromium] › tests\e2e\npc-bonds.spec.ts:125:3 › NPC bonds at 1600px › shows the stored intent and next arc gate without changing the sheet tabs at 1600px (5.9s)
+  ok  49 [chromium] › tests\e2e\npc-bonds.spec.ts:133:3 › NPC bonds at 1600px › shows all five bond bands with exact numbers and id order at 1600px (1.2s)
+  ok  50 [chromium] › tests\e2e\npc-bonds.spec.ts:137:3 › NPC bonds at 1600px › keeps an unrevealed secret absent from sheet and Homes at 1600px (4.5s)
+  ok  51 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers spy with accept once through the command boundary at 1600px (1.2s)
+  ok  52 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers spy with punish once through the command boundary at 1600px (1.2s)
+  ok  53 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers spy with use once through the command boundary at 1600px (1.2s)
+  ok  54 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers debtor with accept once through the command boundary at 1600px (1.1s)
+  ok  55 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers debtor with punish once through the command boundary at 1600px (1.2s)
+  ok  56 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers debtor with use once through the command boundary at 1600px (1.2s)
+  ok  57 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers noble with accept once through the command boundary at 1600px (1.1s)
+  ok  58 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers noble with punish once through the command boundary at 1600px (1.3s)
+  ok  59 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers noble with use once through the command boundary at 1600px (1.2s)
+  ok  60 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers thief with accept once through the command boundary at 1600px (1.2s)
+  ok  61 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers thief with punish once through the command boundary at 1600px (1.2s)
+  ok  62 [chromium] › tests\e2e\npc-bonds.spec.ts:145:59 › NPC bonds at 1600px › answers thief with use once through the command boundary at 1600px (1.2s)
+  ok  63 [chromium] › tests\e2e\npc-bonds.spec.ts:159:3 › NPC bonds at 1600px › keeps debtor Accept discoverable while Money cannot pay at 1600px (2.7s)
+  ok  64 [chromium] › tests\e2e\npc-bonds.spec.ts:173:3 › NPC bonds at 1600px › marks only a revealed unanswered secret in Homes and refreshes after answering at 1600px (1.9s)
+  ok  65 [chromium] › tests\e2e\npc-bonds.spec.ts:182:3 › NPC bonds at 1600px › shows the stored lord trait tier benefits downsides and road counts at 1600px (3.6s)
+  ok  66 [chromium] › tests\e2e\npc-bonds.spec.ts:200:3 › NPC bonds at 1600px › groups new arc band and secret events with the closing intents at 1600px (1.5s)
+  ok  67 [chromium] › tests\e2e\npc-bonds.spec.ts:213:3 › NPC bonds at 1600px › distinguishes requests from the NPC who wanted you but did not ask at 1600px (1.4s)
+  ok  68 [chromium] › tests\e2e\npc-bonds.spec.ts:223:3 › NPC bonds at 1600px › keeps departed NPC names and action order after Release and Sell at 1600px (1.4s)
+  x   69 [chromium] › tests\e2e\npc-bonds.spec.ts:250:3 › NPC bonds at 1600px › keeps every secret choice visible with measured keyboard contrast at 1600px (6.7s)
+  ok  70 [chromium] › tests\e2e\npc-bonds.spec.ts:266:3 › NPC bonds at 1600px › keeps focus where the player moved it while the NPC sheet loads at 1600px (1.6s)
+  ok  71 [chromium] › tests\e2e\npc-bonds.spec.ts:276:33 › reflows bonds secret and lord trait at 320px (1.6s)
+  ok  72 [chromium] › tests\e2e\npc-bonds.spec.ts:276:33 › reflows bonds secret and lord trait at 375px (1.5s)
+  x   73 [chromium] › tests\e2e\npc-ntr.spec.ts:8:3 › E4a NTR at 1280px › E4A_E01 cards have labels, Core marks and a complete keyboard path (5.9s)
+  x   74 [chromium] › tests\e2e\npc-ntr.spec.ts:23:3 › E4a NTR at 1280px › E4A_E02 Intervene dispatches exactly once and spends exactly one point (6.1s)
+  x   75 [chromium] › tests\e2e\npc-ntr.spec.ts:35:3 › E4a NTR at 1280px › E4A_E03 real Peek then End Week supplies the scene and import clears its context (6.1s)
+  x   76 [chromium] › tests\e2e\npc-ntr.spec.ts:59:3 › E4a NTR at 1280px › E4A_E04 Plead and Allow use the stored card and preserve free action points (6.1s)
+  x   77 [chromium] › tests\e2e\npc-ntr.spec.ts:73:3 › E4a NTR at 1280px › E4A_E05 every boundary cell is keyboard reachable and changes only its own kind (6.1s)
+  x   78 [chromium] › tests\e2e\npc-ntr.spec.ts:89:3 › E4a NTR at 1280px › E4A_E06 Let go requires confirmation, traps focus and retains the paid choice (6.1s)
+  x   79 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 points disables choices without dispatch (6.1s)
+  x   80 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 chosen disables choices without dispatch (6.1s)
+  x   81 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 event disables choices without dispatch (6.1s)
+  x   82 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 refusal disables choices without dispatch (6.1s)
+  x   83 [chromium] › tests\e2e\npc-ntr.spec.ts:126:3 › E4a NTR at 1280px › E4A_E08 pending notice blocks boundaries and Allow while Plead remains free (6.1s)
+  x   84 [chromium] › tests\e2e\npc-ntr.spec.ts:8:3 › E4a NTR at 1600px › E4A_E01 cards have labels, Core marks and a complete keyboard path (6.1s)
+  x   85 [chromium] › tests\e2e\npc-ntr.spec.ts:23:3 › E4a NTR at 1600px › E4A_E02 Intervene dispatches exactly once and spends exactly one point (6.2s)
+  x   86 [chromium] › tests\e2e\npc-ntr.spec.ts:35:3 › E4a NTR at 1600px › E4A_E03 real Peek then End Week supplies the scene and import clears its context (6.7s)
+  x   87 [chromium] › tests\e2e\npc-ntr.spec.ts:59:3 › E4a NTR at 1600px › E4A_E04 Plead and Allow use the stored card and preserve free action points (6.1s)
+  x   88 [chromium] › tests\e2e\npc-ntr.spec.ts:73:3 › E4a NTR at 1600px › E4A_E05 every boundary cell is keyboard reachable and changes only its own kind (6.1s)
+  x   89 [chromium] › tests\e2e\npc-ntr.spec.ts:89:3 › E4a NTR at 1600px › E4A_E06 Let go requires confirmation, traps focus and retains the paid choice (6.1s)
+  x   90 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 points disables choices without dispatch (6.1s)
+  x   91 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 chosen disables choices without dispatch (6.1s)
+  x   92 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 event disables choices without dispatch (6.2s)
+  x   93 [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 refusal disables choices without dispatch (6.1s)
+  x   94 [chromium] › tests\e2e\npc-ntr.spec.ts:126:3 › E4a NTR at 1600px › E4A_E08 pending notice blocks boundaries and Allow while Plead remains free (6.1s)
+  ok  95 [chromium] › tests\e2e\npc-sheet.spec.ts:88:3 › NPC sheet at 1280px › Profile shows life origin, ageing, hobbies, traits and affection (1.8s)
+  ok  96 [chromium] › tests\e2e\npc-sheet.spec.ts:118:3 › NPC sheet at 1280px › Skills shows the five scores and independent Not working status (1.2s)
+  ok  97 [chromium] › tests\e2e\npc-sheet.spec.ts:147:3 › NPC sheet at 1280px › 18+ shows the Mind marker and approved numeric rows (908ms)
+  ok  98 [chromium] › tests\e2e\npc-sheet.spec.ts:184:3 › NPC sheet at 1280px › History shows grouped counters and all twenty recent events (960ms)
+  x   99 [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1280px › NPC sheet has one tab stop and linked keyboard panels (5.8s)
+  ok 100 [chromium] › tests\e2e\npc-sheet.spec.ts:245:3 › NPC sheet at 1280px › Weekly report renders the three NPC life outcomes and keeps full parity (3.3s)
+  ok 101 [chromium] › tests\e2e\npc-sheet.spec.ts:88:3 › NPC sheet at 1600px › Profile shows life origin, ageing, hobbies, traits and affection (1.5s)
+  ok 102 [chromium] › tests\e2e\npc-sheet.spec.ts:118:3 › NPC sheet at 1600px › Skills shows the five scores and independent Not working status (1.2s)
+  ok 103 [chromium] › tests\e2e\npc-sheet.spec.ts:147:3 › NPC sheet at 1600px › 18+ shows the Mind marker and approved numeric rows (977ms)
+  ok 104 [chromium] › tests\e2e\npc-sheet.spec.ts:184:3 › NPC sheet at 1600px › History shows grouped counters and all twenty recent events (906ms)
+  x  105 [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1600px › NPC sheet has one tab stop and linked keyboard panels (5.8s)
+  ok 106 [chromium] › tests\e2e\npc-sheet.spec.ts:245:3 › NPC sheet at 1600px › Weekly report renders the three NPC life outcomes and keeps full parity (3.2s)
+  x  107 [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px (6.0s)
+  x  108 [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px (6.1s)
+  x  109 [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px (6.2s)
+  x  110 [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px (6.2s)
+
+
+  1) [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Profile",
+        "Skills",
+        "18+",
+    -   "Relationship",
+        "History",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+        14 × locator resolved to 4 elements
+
+
+      117 |     });
+      118 |     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
+    > 119 |       for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+      120 |     });
+      121 |     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
+      122 |       for (const result of ['success', 'failure'] as const) {
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-actions.spec.ts:119:688
+
+    Error Context: test-results\npc-actions-NPC-actions-at-49614-without-attention-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-49614-without-attention-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-49614-without-attention-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Profile",
+        "Skills",
+        "18+",
+    -   "Relationship",
+        "History",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+        14 × locator resolved to 4 elements
+
+
+      117 |     });
+      118 |     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
+    > 119 |       for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }
+          |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^
+      120 |     });
+      121 |     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
+      122 |       for (const result of ['success', 'failure'] as const) {
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-actions.spec.ts:119:688
+
+    Error Context: test-results\npc-actions-NPC-actions-at-b5d09-without-attention-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-actions-NPC-actions-at-b5d09-without-attention-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-actions-NPC-actions-at-b5d09-without-attention-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) [chromium] › tests\e2e\npc-bonds.spec.ts:125:3 › NPC bonds at 1280px › shows the stored intent and next arc gate without changing the sheet tabs at 1280px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Profile",
+        "Skills",
+        "18+",
+    -   "Relationship",
+        "History",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+        14 × locator resolved to 4 elements
+
+
+      129 |     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();
+      130 |     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();
+    > 131 |     await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);
+          |                                                                                                         ^
+      132 |   });
+      133 |   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02
+      134 |     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-bonds.spec.ts:131:105
+
+    Error Context: test-results\npc-bonds-NPC-bonds-at-128-61f40-ng-the-sheet-tabs-at-1280px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-128-61f40-ng-the-sheet-tabs-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-bonds-NPC-bonds-at-128-61f40-ng-the-sheet-tabs-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) [chromium] › tests\e2e\npc-bonds.spec.ts:250:3 › NPC bonds at 1280px › keeps every secret choice visible with measured keyboard contrast at 1280px 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at auditNtrControls (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:80:40)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-bonds.spec.ts:257:7
+
+    attachment #1: accessibility (application/json) ────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\attachments\accessibility-d18d592f715dc95320c5abefaec14ff54433f8aa.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-bonds-NPC-bonds-at-128-5ff8e-keyboard-contrast-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) [chromium] › tests\e2e\npc-bonds.spec.ts:125:3 › NPC bonds at 1600px › shows the stored intent and next arc gate without changing the sheet tabs at 1600px 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Profile",
+        "Skills",
+        "18+",
+    -   "Relationship",
+        "History",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+        14 × locator resolved to 4 elements
+
+
+      129 |     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();
+      130 |     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();
+    > 131 |     await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);
+          |                                                                                                         ^
+      132 |   });
+      133 |   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02
+      134 |     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-bonds.spec.ts:131:105
+
+    Error Context: test-results\npc-bonds-NPC-bonds-at-160-b8d10-ng-the-sheet-tabs-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-160-b8d10-ng-the-sheet-tabs-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-bonds-NPC-bonds-at-160-b8d10-ng-the-sheet-tabs-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) [chromium] › tests\e2e\npc-bonds.spec.ts:250:3 › NPC bonds at 1600px › keeps every secret choice visible with measured keyboard contrast at 1600px 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at auditNtrControls (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:80:40)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-bonds.spec.ts:257:7
+
+    attachment #1: accessibility (application/json) ────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium\attachments\accessibility-79575aeddcdffb8735ec72c1e97dcdb6858f9190.json
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium\error-context.md
+
+    attachment #3: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-bonds-NPC-bonds-at-160-a165f-keyboard-contrast-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) [chromium] › tests\e2e\npc-ntr.spec.ts:8:3 › E4a NTR at 1280px › E4A_E01 cards have labels, Core marks and a complete keyboard path 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:9:56
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--489b8-nd-a-complete-keyboard-path-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--489b8-nd-a-complete-keyboard-path-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--489b8-nd-a-complete-keyboard-path-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) [chromium] › tests\e2e\npc-ntr.spec.ts:23:3 › E4a NTR at 1280px › E4A_E02 Intervene dispatches exactly once and spends exactly one point 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:28:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--2b825-nd-spends-exactly-one-point-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--2b825-nd-spends-exactly-one-point-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--2b825-nd-spends-exactly-one-point-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) [chromium] › tests\e2e\npc-ntr.spec.ts:35:3 › E4a NTR at 1280px › E4A_E03 real Peek then End Week supplies the scene and import clears its context 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:45:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--5514d-d-import-clears-its-context-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--5514d-d-import-clears-its-context-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--5514d-d-import-clears-its-context-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) [chromium] › tests\e2e\npc-ntr.spec.ts:59:3 › E4a NTR at 1280px › E4A_E04 Plead and Allow use the stored card and preserve free action points 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:66:37
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--1ef0b-preserve-free-action-points-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--1ef0b-preserve-free-action-points-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--1ef0b-preserve-free-action-points-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) [chromium] › tests\e2e\npc-ntr.spec.ts:73:3 › E4a NTR at 1280px › E4A_E05 every boundary cell is keyboard reachable and changes only its own kind 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:74:42
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--c2706-d-changes-only-its-own-kind-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--c2706-d-changes-only-its-own-kind-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--c2706-d-changes-only-its-own-kind-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) [chromium] › tests\e2e\npc-ntr.spec.ts:89:3 › E4a NTR at 1280px › E4A_E06 Let go requires confirmation, traps focus and retains the paid choice 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:95:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--880fb-and-retains-the-paid-choice-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--880fb-and-retains-the-paid-choice-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--880fb-and-retains-the-paid-choice-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 points disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--a8a9a-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--a8a9a-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--a8a9a-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 chosen disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--c0d00-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--c0d00-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--c0d00-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 event disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--d88be-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--d88be-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--d88be-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 refusal disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--08cb1-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--08cb1-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--08cb1-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) [chromium] › tests\e2e\npc-ntr.spec.ts:126:3 › E4a NTR at 1280px › E4A_E08 pending notice blocks boundaries and Allow while Plead remains free 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:128:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1280px--9ca30-ow-while-Plead-remains-free-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1280px--9ca30-ow-while-Plead-remains-free-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1280px--9ca30-ow-while-Plead-remains-free-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) [chromium] › tests\e2e\npc-ntr.spec.ts:8:3 › E4a NTR at 1600px › E4A_E01 cards have labels, Core marks and a complete keyboard path 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:9:56
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--227eb-nd-a-complete-keyboard-path-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--227eb-nd-a-complete-keyboard-path-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--227eb-nd-a-complete-keyboard-path-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) [chromium] › tests\e2e\npc-ntr.spec.ts:23:3 › E4a NTR at 1600px › E4A_E02 Intervene dispatches exactly once and spends exactly one point 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:28:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--67ab0-nd-spends-exactly-one-point-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--67ab0-nd-spends-exactly-one-point-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--67ab0-nd-spends-exactly-one-point-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) [chromium] › tests\e2e\npc-ntr.spec.ts:35:3 › E4a NTR at 1600px › E4A_E03 real Peek then End Week supplies the scene and import clears its context 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:45:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--1a011-d-import-clears-its-context-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--1a011-d-import-clears-its-context-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--1a011-d-import-clears-its-context-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) [chromium] › tests\e2e\npc-ntr.spec.ts:59:3 › E4a NTR at 1600px › E4A_E04 Plead and Allow use the stored card and preserve free action points 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:66:37
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--64088-preserve-free-action-points-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--64088-preserve-free-action-points-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--64088-preserve-free-action-points-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) [chromium] › tests\e2e\npc-ntr.spec.ts:73:3 › E4a NTR at 1600px › E4A_E05 every boundary cell is keyboard reachable and changes only its own kind 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:74:42
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--1a568-d-changes-only-its-own-kind-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--1a568-d-changes-only-its-own-kind-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--1a568-d-changes-only-its-own-kind-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) [chromium] › tests\e2e\npc-ntr.spec.ts:89:3 › E4a NTR at 1600px › E4A_E06 Let go requires confirmation, traps focus and retains the paid choice 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:95:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--f9424-and-retains-the-paid-choice-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--f9424-and-retains-the-paid-choice-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--f9424-and-retains-the-paid-choice-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 points disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--06452-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--06452-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--06452-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 chosen disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--3f884-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--3f884-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--3f884-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 event disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--52011-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--52011-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--52011-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 refusal disables choices without dispatch 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:120:52
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--a7233-es-choices-without-dispatch-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--a7233-es-choices-without-dispatch-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--a7233-es-choices-without-dispatch-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) [chromium] › tests\e2e\npc-ntr.spec.ts:126:3 › E4a NTR at 1600px › E4A_E08 pending notice blocks boundaries and Allow while Plead remains free 
+
+    Error: E4A_TARGET: Relationship tab is available
+
+    expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - E4A_TARGET: Relationship tab is available locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })
+
+
+       at npc-ntr.helpers.ts:65
+
+      63 | export async function openRelationship(page: Page) {
+      64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });
+    > 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();
+         |                                                                  ^
+      66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));
+      67 |   await page.keyboard.press('Home');
+      68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');
+        at openRelationship (C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.helpers.ts:65:66)
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-ntr.spec.ts:128:35
+
+    Error Context: test-results\npc-ntr-E4a-NTR-at-1600px--1f552-ow-while-Plead-remains-free-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-ntr-E4a-NTR-at-1600px--1f552-ow-while-Plead-remains-free-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-ntr-E4a-NTR-at-1600px--1f552-ow-while-Plead-remains-free-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  29) [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1280px › NPC sheet has one tab stop and linked keyboard panels 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Profile",
+        "Skills",
+        "18+",
+    -   "Relationship",
+        "History",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+        14 × locator resolved to 4 elements
+
+
+      217 |     await page.keyboard.press('Shift+Tab');
+      218 |     await expect(tab(page, 'Profile')).toBeFocused();
+    > 219 |     await expect(tablist(page).getByRole('tab')).toHaveText([...names]);
+          |                                                  ^
+      220 |     for (const name of names) {
+      221 |       const current = tab(page, name), currentPanel = panel(page, name);
+      222 |       await expect(current).toBeFocused();
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-sheet.spec.ts:219:50
+
+    Error Context: test-results\npc-sheet-NPC-sheet-at-128-3f576--and-linked-keyboard-panels-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-at-128-3f576--and-linked-keyboard-panels-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-at-128-3f576--and-linked-keyboard-panels-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  30) [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1600px › NPC sheet has one tab stop and linked keyboard panels 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+    Timeout: 5000ms
+    - Expected  - 1
+    + Received  + 0
+
+      Array [
+        "Profile",
+        "Skills",
+        "18+",
+    -   "Relationship",
+        "History",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')
+        14 × locator resolved to 4 elements
+
+
+      217 |     await page.keyboard.press('Shift+Tab');
+      218 |     await expect(tab(page, 'Profile')).toBeFocused();
+    > 219 |     await expect(tablist(page).getByRole('tab')).toHaveText([...names]);
+          |                                                  ^
+      220 |     for (const name of names) {
+      221 |       const current = tab(page, name), currentPanel = panel(page, name);
+      222 |       await expect(current).toBeFocused();
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-sheet.spec.ts:219:50
+
+    Error Context: test-results\npc-sheet-NPC-sheet-at-160-60d72--and-linked-keyboard-panels-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-at-160-60d72--and-linked-keyboard-panels-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-at-160-60d72--and-linked-keyboard-panels-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  31) [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+
+
+      343 |     const measured = [];
+      344 |     for (const [i, name] of names.entries()) {
+    > 345 |       await expect(tab(page, name)).toBeFocused();
+          |                                     ^
+      346 |       await expect(panel(page, name)).toBeVisible();
+      347 |       const sample = await measureSheet(sheet(page));
+      348 |       measured.push({ name, ...sample });
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-sheet.spec.ts:345:37
+
+    attachment #1: profile (image/png) ─────────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\attachments\profile-703c1e16446777b902d8a02c62be097c26103e25.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #2: skills (image/png) ──────────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\attachments\skills-4e3252d27a28c430e71d1551c6c2868c5db571a2.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    attachment #3: 18plus (image/png) ──────────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\attachments\18plus-139a9fb971d7624e8cbf210bdc2e26329853dfe7.png
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+    Error Context: test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\error-context.md
+
+    attachment #5: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-access-57ae5-red-accessibility-at-1280px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  32) [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+
+
+      343 |     const measured = [];
+      344 |     for (const [i, name] of names.entries()) {
+    > 345 |       await expect(tab(page, name)).toBeFocused();
+          |                                     ^
+      346 |       await expect(panel(page, name)).toBeVisible();
+      347 |       const sample = await measureSheet(sheet(page));
+      348 |       measured.push({ name, ...sample });
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-sheet.spec.ts:345:37
+
+    Error Context: test-results\npc-sheet-NPC-sheet-access-97b0d-red-accessibility-at-1600px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-access-97b0d-red-accessibility-at-1600px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-access-97b0d-red-accessibility-at-1600px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  33) [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+
+
+      388 |     const measured = [];
+      389 |     for (const name of names) {
+    > 390 |       await expect(tab(page, name)).toBeFocused();
+          |                                     ^
+      391 |       await expect(panel(page, name)).toBeVisible();
+      392 |       const sample = await measureSheet(sheet(page));
+      393 |       expect(sample.documentScrollWidth).toBeLessThanOrEqual(viewport.width);
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-sheet.spec.ts:390:37
+
+    Error Context: test-results\npc-sheet-NPC-sheet-reflow-e2345-life-report-reflow-at-320px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-reflow-e2345-life-report-reflow-at-320px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-reflow-e2345-life-report-reflow-at-320px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34) [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+    Expected: focused
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeFocused" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })
+
+
+      388 |     const measured = [];
+      389 |     for (const name of names) {
+    > 390 |       await expect(tab(page, name)).toBeFocused();
+          |                                     ^
+      391 |       await expect(panel(page, name)).toBeVisible();
+      392 |       const sample = await measureSheet(sheet(page));
+      393 |       expect(sample.documentScrollWidth).toBeLessThanOrEqual(viewport.width);
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4a\tests\e2e\npc-sheet.spec.ts:390:37
+
+    Error Context: test-results\npc-sheet-NPC-sheet-reflow-c2e06-life-report-reflow-at-375px-chromium\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\npc-sheet-NPC-sheet-reflow-c2e06-life-report-reflow-at-375px-chromium\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\npc-sheet-NPC-sheet-reflow-c2e06-life-report-reflow-at-375px-chromium\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34 failed
+    [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1280px › shows jealousy bands and exact weeks without attention at 1280px 
+    [chromium] › tests\e2e\npc-actions.spec.ts:118:5 › NPC actions at 1600px › shows jealousy bands and exact weeks without attention at 1600px 
+    [chromium] › tests\e2e\npc-bonds.spec.ts:125:3 › NPC bonds at 1280px › shows the stored intent and next arc gate without changing the sheet tabs at 1280px 
+    [chromium] › tests\e2e\npc-bonds.spec.ts:250:3 › NPC bonds at 1280px › keeps every secret choice visible with measured keyboard contrast at 1280px 
+    [chromium] › tests\e2e\npc-bonds.spec.ts:125:3 › NPC bonds at 1600px › shows the stored intent and next arc gate without changing the sheet tabs at 1600px 
+    [chromium] › tests\e2e\npc-bonds.spec.ts:250:3 › NPC bonds at 1600px › keeps every secret choice visible with measured keyboard contrast at 1600px 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:8:3 › E4a NTR at 1280px › E4A_E01 cards have labels, Core marks and a complete keyboard path 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:23:3 › E4a NTR at 1280px › E4A_E02 Intervene dispatches exactly once and spends exactly one point 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:35:3 › E4a NTR at 1280px › E4A_E03 real Peek then End Week supplies the scene and import clears its context 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:59:3 › E4a NTR at 1280px › E4A_E04 Plead and Allow use the stored card and preserve free action points 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:73:3 › E4a NTR at 1280px › E4A_E05 every boundary cell is keyboard reachable and changes only its own kind 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:89:3 › E4a NTR at 1280px › E4A_E06 Let go requires confirmation, traps focus and retains the paid choice 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 points disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 chosen disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 event disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1280px › E4A_E07 refusal disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:126:3 › E4a NTR at 1280px › E4A_E08 pending notice blocks boundaries and Allow while Plead remains free 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:8:3 › E4a NTR at 1600px › E4A_E01 cards have labels, Core marks and a complete keyboard path 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:23:3 › E4a NTR at 1600px › E4A_E02 Intervene dispatches exactly once and spends exactly one point 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:35:3 › E4a NTR at 1600px › E4A_E03 real Peek then End Week supplies the scene and import clears its context 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:59:3 › E4a NTR at 1600px › E4A_E04 Plead and Allow use the stored card and preserve free action points 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:73:3 › E4a NTR at 1600px › E4A_E05 every boundary cell is keyboard reachable and changes only its own kind 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:89:3 › E4a NTR at 1600px › E4A_E06 Let go requires confirmation, traps focus and retains the paid choice 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 points disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 chosen disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 event disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:114:15 › E4a NTR at 1600px › E4A_E07 refusal disables choices without dispatch 
+    [chromium] › tests\e2e\npc-ntr.spec.ts:126:3 › E4a NTR at 1600px › E4A_E08 pending notice blocks boundaries and Allow while Plead remains free 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1280px › NPC sheet has one tab stop and linked keyboard panels 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1600px › NPC sheet has one tab stop and linked keyboard panels 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px 
+    [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px 
+  76 passed (7.4m)
+
+STDERR:
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:2160) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:30564) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22912) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25280) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28536) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19116) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26352) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:24324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32508) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2468) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27976) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9456) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9792) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19480) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22848) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:34864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25364) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:36152) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:31248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:32064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7648) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit code: 1
+UTC end: 2026-12-21T07:58:42.343Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run test:smoke -- tests/e2e/npc-ntr.spec.ts tests/e2e/npc-sheet.spec.ts tests/e2e/npc-actions.spec.ts tests/e2e/npc-bonds.spec.ts --reporter=list,json
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-21T07:58:42.346Z
