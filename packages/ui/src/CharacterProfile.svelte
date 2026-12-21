@@ -3,6 +3,7 @@
   import { NpcSheet } from './lazy-panel.js';
   import { lordTraitView } from './lord-trait-view.js';
   import type { Snippet } from 'svelte';
+  import type { NtrUiContext } from './npc-ntr-view.js';
   import type { CharacterArea } from './character-life-navigation.js';
   import {
     describeLong, describeShort, npcAgeTitle, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS, REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, WORLD_TRAITS,
@@ -10,6 +11,7 @@
   } from '@haven/core';
 
   export let session: CharacterLifeSessionState | undefined = undefined;
+  export let ntrContext: NtrUiContext = null;
   export let oncommand: ((type: string, fields?: Record<string, unknown>) => boolean) | undefined = undefined;
   export let view: CharacterView;
   export let npc: WorldNpc | undefined = undefined;
@@ -90,7 +92,7 @@
           </details>
         {/if}
       {/snippet}
-      {#if npc}<LazyPanel panel={NpcSheet} {npc} {session} {oncommand} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
+      {#if npc}<LazyPanel panel={NpcSheet} {npc} {session} {ntrContext} {oncommand} age={c.age} {description} {notice} />{:else}{@render description()}{/if}
     {:else if area === 'inventory'}
       {#if inventory}{@render inventory()}{/if}
     {:else if area === 'work'}

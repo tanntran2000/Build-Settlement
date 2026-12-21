@@ -8,9 +8,11 @@
     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
+  import type { NtrUiContext } from './npc-ntr-view.js';
   import type { CharacterArea, PostDraftEntry } from './character-life-navigation.js';
 
   export let session: CharacterLifeSessionState;
+  export let ntrContext: NtrUiContext = null;
   export let locked: boolean;
   export let onapply: (next: CharacterLifeSessionState) => void;
   export let onpostdrafts: (entries: PostDraftEntry[]) => void;
@@ -130,7 +132,7 @@
   </header>
   {#if interactionError?.npcId === selectedCharacterId}<p role="alert">{interactionError.message}</p>{/if}
   {#key selectedCharacterId}
-    <CharacterProfile {session} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
+    <CharacterProfile {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
       area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>
       {#snippet notice()}
         {#if npc?.household.home === MANSION_TILE_ID}

@@ -6,19 +6,22 @@
   import { buildNpcSheetView } from './npc-sheet-view.js';
   import NpcActionsPanel from './NpcActionsPanel.svelte';
   import NpcBondsPanel from './NpcBondsPanel.svelte';
+  import NpcRelationshipTab from './NpcRelationshipTab.svelte';
+  import type { NtrUiContext } from './npc-ntr-view.js';
 
   interface Props {
     npc: WorldNpc;
     session?: CharacterLifeSessionState;
+    ntrContext?: NtrUiContext;
     oncommand?: (type: string, fields?: Record<string, unknown>) => boolean;
     age: number;
     description: Snippet;
     notice?: Snippet;
   }
 
-  let { npc, session, oncommand, description, notice }: Props = $props();
+  let { npc, session, ntrContext = null, oncommand, description, notice }: Props = $props();
   const id = $props.id();
-  const tabs = ['Profile', 'Skills', '18+', 'History'] as const;
+  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
   const buttons: HTMLButtonElement[] = [];
   let selected = $state(0);
   const sheet = $derived(buildNpcSheetView(npc));
@@ -139,6 +142,9 @@
               ></progress>
             </div>
           {/each}
+        {:else if name === 'Relationship'}
+          {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
+          {:else}<p>Relationship data unavailable.</p>{/if}
         {:else}
           <div class="history-groups">
             {#each sheet.history.groups as group}
@@ -166,7 +172,11 @@
       {/if}
     </div>
   {/each}
-  {#if session && oncommand}<NpcActionsPanel {session} {npc} {oncommand} />{/if}
+  {#if session && oncommand}
+    {#key npc.ntr.letGo}
+      <NpcActionsPanel {session} {npc} {oncommand} />
+    {/key}
+  {/if}
 </div>
 
 <style>

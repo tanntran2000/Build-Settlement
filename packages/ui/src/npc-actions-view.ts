@@ -7,7 +7,7 @@ export function npcActionsView(session: CharacterLifeSessionState, npcId: string
   const target = pending ? session.npcs.find(row => row.character.id === pending.npcId) : undefined;
   return {
     left: actionPointsLeft(session), budget: NPC_INTERACTION.actionPointsPerWeek,
-    buttons: INTERACTION_ACTIONS.map((action: InteractionAction) => {
+    buttons: INTERACTION_ACTIONS.filter(action => !npc?.ntr.letGo || (action !== 'date' && action !== 'intimacy')).map((action: InteractionAction) => {
       const reason = npcActionAvailability(session, npcId, action, session.city.society!.items.storage[0]?.item.id);
       const chance = npc && (action === 'date' || action === 'intimacy') ? consentChance(session, npc, action) : null;
       return { action, enabled: reason === null, reason: reason?.message ?? null,

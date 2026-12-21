@@ -6,7 +6,7 @@ import {
   characterWindow, expectReport, exportLife, go, importLife, makeLifeWithNpcs, reportRegion, selectArea, selectPerson, tabTo,
 } from './character-life-navigation.helpers.ts';
 
-const names = ['Profile', 'Skills', '18+', 'History'] as const;
+const names = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
 type SheetTab = typeof names[number];
 const desktops = [{ width: 1280, height: 900 }, { width: 1600, height: 1000 }];
 const narrow = [{ width: 320, height: 812 }, { width: 375, height: 812 }];
@@ -226,7 +226,7 @@ for (const viewport of desktops) test.describe('NPC sheet at ' + viewport.width 
       expect(await currentPanel.getAttribute('aria-labelledby')).toBe(await current.getAttribute('id'));
       await expect(sheet(page).locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
       await expect(sheet(page).getByRole('tabpanel')).toHaveCount(1);
-      await expect(sheet(page).locator('[role="tabpanel"][hidden]')).toHaveCount(3);
+      await expect(sheet(page).locator('[role="tabpanel"][hidden]')).toHaveCount(4);
       expect(await currentPanel.getAttribute('tabindex')).toBeNull();
       await page.keyboard.press('ArrowRight');
     }
@@ -327,7 +327,7 @@ async function writeMetrics(info: TestInfo, name: string, value: unknown) {
   await info.attach(name, { path, contentType: 'application/json' });
 }
 
-const captureNames = ['profile', 'skills', '18plus', 'history'];
+const captureNames = ['profile', 'skills', '18plus', 'relationship', 'history'];
 
 for (const viewport of desktops) test.describe('NPC sheet accessibility at ' + viewport.width + 'px', () => {
   test.use({ viewport });
