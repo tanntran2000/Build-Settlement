@@ -1,0 +1,165 @@
+HEAD: cba2b674e709cfb26cd7ca76d80d25b40fe41375
+Tree: a1132ace5cf36de7ed63fcad214ec5ec3c6b8628
+Base: 000cf9744f44da28df01acddae0e29151889d37e
+Branch: feat/p7e-e2b2-ntr-behaviour
+Phase: e2b2-fix1-evidence
+UTC start: 2026-12-21T00:18:14.714Z
+
+UTC start: 2026-12-21T00:18:14.715Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7e-e2b2/write-fix1-delivery.cjs
+STDOUT:
+{
+  "head": "cba2b674e709cfb26cd7ca76d80d25b40fe41375",
+  "tree": "a1132ace5cf36de7ed63fcad214ec5ec3c6b8628",
+  "focused": 342,
+  "gates": {
+    "passed": 7,
+    "total": 7,
+    "unit": "4635",
+    "unitFiles": "210",
+    "architecture": "154"
+  },
+  "smoke": {
+    "passed": "554",
+    "summary": [
+      "554 passed (24.5m)"
+    ]
+  },
+  "firstDownload": {
+    "gzipBytes": 208218,
+    "annotation": "208218 B gzip: assets/index-DoJjWli4.css, assets/index-pXNQL1Y9.js",
+    "stats": {
+      "startTime": "2026-12-21T00:17:27.876Z",
+      "duration": 21725.718,
+      "expected": 11,
+      "skipped": 0,
+      "unexpected": 0,
+      "flaky": 0
+    }
+  },
+  "timingMedians": [
+    {
+      "label": "S1",
+      "median": 20.116200000000163
+    },
+    {
+      "label": "S12",
+      "median": 26.04255000000012
+    },
+    {
+      "label": "B",
+      "median": 24.843549999999595
+    }
+  ],
+  "remote": "cba2b674e709cfb26cd7ca76d80d25b40fe41375\trefs/heads/feat/p7e-e2b2-ntr-behaviour",
+  "files": [
+    "FIX1-FILES.txt",
+    "FIX1-REPORT.md",
+    "FIX1-RESULTS.json",
+    "FIX1.patch",
+    "GREEN-REPORT.md",
+    "GREEN-RESULTS.json",
+    "GREEN.patch",
+    "LOCAL-ONLY-ARTIFACTS.txt",
+    "README.md",
+    "SHA256SUMS.txt",
+    "e2b2-fix1-timing.json",
+    "e2b2-fix1-timing.json.B-input.json",
+    "e2b2-fix1-timing.json.S1-input.json",
+    "e2b2-fix1-timing.json.S12-input.json",
+    "e2b2-timing-base.json",
+    "e2b2-timing-base.json.B-input.json",
+    "e2b2-timing-base.json.S1-input.json",
+    "e2b2-timing-base.json.S12-input.json",
+    "e2b2-timing.json",
+    "e2b2-timing.json.B-input.json",
+    "e2b2-timing.json.S1-input.json",
+    "e2b2-timing.json.S12-input.json",
+    "first-download.json",
+    "fix1-first-download.json",
+    "fix1-vitest.json",
+    "green-hold-1/GREEN-HOLD.md",
+    "green-hold-1/GREEN-RESULTS.json",
+    "green-vitest-r1.json",
+    "prepare-red.cjs",
+    "r1-hold/README.md",
+    "r1-hold/RED-REPORT.md",
+    "r1-hold/RED-RESULTS.json",
+    "r1-hold/RED.patch",
+    "r1-hold/SHA256SUMS.txt",
+    "r2-hold/README.md",
+    "r2-hold/RED-REPORT.md",
+    "r2-hold/RED-RESULTS.json",
+    "r2-hold/RED.patch",
+    "r2-hold/SHA256SUMS.txt",
+    "r2-hold/red-vitest-r2.json",
+    "r3-hold/README.md",
+    "r3-hold/RED-REPORT.md",
+    "r3-hold/RED-RESULTS.json",
+    "r3-hold/SHA256SUMS.txt",
+    "r3-hold/e2b2-redfix-r3-before-r4.txt",
+    "r3-hold/e2b2-redfix-r3.txt",
+    "red-accepted/README.md",
+    "red-accepted/RED-REPORT.md",
+    "red-accepted/RED-RESULTS.json",
+    "red-accepted/RED.patch",
+    "red-accepted/SHA256SUMS.txt",
+    "red-accepted/red-vitest-r3.json",
+    "runner/e2b2-baseline.txt",
+    "runner/e2b2-commit.txt",
+    "runner/e2b2-evidence.txt",
+    "runner/e2b2-fix1-apply.txt",
+    "runner/e2b2-fix1-commit.txt",
+    "runner/e2b2-fix1-evidence.txt",
+    "runner/e2b2-fix1-focused.txt",
+    "runner/e2b2-fix1-gates.txt",
+    "runner/e2b2-fix1-lint.txt",
+    "runner/e2b2-fix1-push.txt",
+    "runner/e2b2-fix1-quiet.txt",
+    "runner/e2b2-fix1-size.txt",
+    "runner/e2b2-fix1-smoke.txt",
+    "runner/e2b2-fix1-timing.txt",
+    "runner/e2b2-fix1-typecheck.txt",
+    "runner/e2b2-gates.txt",
+    "runner/e2b2-green-lint.txt",
+    "runner/e2b2-green-testfix-r1.txt",
+    "runner/e2b2-green-typecheck.txt",
+    "runner/e2b2-green.txt",
+    "runner/e2b2-implement-green-r1.txt",
+    "runner/e2b2-implement-green.txt",
+    "runner/e2b2-install.txt",
+    "runner/e2b2-push.txt",
+    "runner/e2b2-quiet.txt",
+    "runner/e2b2-red-lint-r2.txt",
+    "runner/e2b2-red-lint-r3.txt",
+    "runner/e2b2-red-r2.txt",
+    "runner/e2b2-red-r3.txt",
+    "runner/e2b2-red-typecheck-r2.txt",
+    "runner/e2b2-red-typecheck-r3.txt",
+    "runner/e2b2-red-typecheck.txt",
+    "runner/e2b2-redfix-r2.txt",
+    "runner/e2b2-redfix-r3.txt",
+    "runner/e2b2-size.txt",
+    "runner/e2b2-smoke.txt",
+    "runner/e2b2-timing-base-prepare.txt",
+    "runner/e2b2-timing-base.txt",
+    "runner/e2b2-timing-candidate-restore.txt",
+    "runner/e2b2-timing.txt",
+    "runner/e2b2-write-red.txt",
+    "runner/released/HOLD-e2b2-green-helper.txt",
+    "runner/released/HOLD-e2b2-red-accepted-r4.txt",
+    "runner/released/HOLD-e2b2-red-controls-r2.txt",
+    "runner/released/HOLD-e2b2-red-copy-r3.txt",
+    "runner/released/HOLD-e2b2-red-typecheck-r1.txt",
+    "runner/tested-head.json",
+    "timing-worktree-context.json"
+  ]
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-21T00:18:14.966Z
+
+Phase completed: e2b2-fix1-evidence
+UTC end: 2026-12-21T00:18:14.967Z

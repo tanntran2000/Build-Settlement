@@ -1,3 +1,15 @@
+# E2b.2 fix-1 delivery
+
+Current entry: [FIX1-REPORT.md](FIX1-REPORT.md). Commit `cba2b674e709cfb26cd7ca76d80d25b40fe41375`; tree `a1132ace5cf36de7ed63fcad214ec5ec3c6b8628`.
+
+Steps 1-10 completed. Focused 342/342; typecheck/lint exit 0; gates 7/7; unit 4635/4635; smoke 554/554; first-download 208218 B gzip.
+
+Raw results: `FIX1-RESULTS.json`, `fix1-vitest.json`, `fix1-first-download.json`, `e2b2-fix1-timing.json` plus inputs, `FIX1.patch`, and `runner/e2b2-fix1-*.txt`. See `FIX1-FILES.txt` for the full retained inventory and `SHA256SUMS.txt` for hashes.
+
+T3 Claude on TUF relays add/overwrite only and handles the review launch separately. W is retained for review. This Builder stopped after step 10.
+
+## Preserved prior GREEN handback
+
 # E2b.2 GREEN r1 — pushed; ready for Tester
 
 Open [GREEN-REPORT.md](C:\Users\ADMIN\.t3\local-drafts\p7e-e2b2\delivery/GREEN-REPORT.md). Builder gpt-6.1-sol / xhigh.
