@@ -1,9 +1,16 @@
+ packages/ui/src/NpcActionsPanel.svelte           |  27 +++-
+ packages/ui/src/NpcBodyHistory.svelte            |  99 +++++++++++++++
+ packages/ui/src/NpcSheet.svelte                  |   6 +-
  packages/ui/src/__tests__/npc-ntr-view.test.ts   | 134 ++++++++++++++++++++
  packages/ui/src/__tests__/npc-sheet-view.test.ts |  15 ++-
+ packages/ui/src/npc-actions-view.ts              |   4 +-
+ packages/ui/src/npc-ntr-view.ts                  |  28 ++++-
+ packages/ui/src/npc-sheet-view.ts                |   6 +-
+ packages/ui/src/report-letters.ts                |   1 +
  tests/e2e/character-life-navigation.helpers.ts   |   4 +-
  tests/e2e/npc-actions.spec.ts                    |   2 +-
  tests/e2e/npc-bonds.spec.ts                      |  10 +-
  tests/e2e/npc-ntr.helpers.ts                     | 107 ++++++++++++++++
  tests/e2e/npc-ntr.spec.ts                        | 150 ++++++++++++++++++++++-
  tests/e2e/npc-sheet.spec.ts                      |   6 +-
- 8 files changed, 413 insertions(+), 15 deletions(-)
+ 15 files changed, 574 insertions(+), 25 deletions(-)

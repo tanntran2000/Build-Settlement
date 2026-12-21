@@ -1,9 +1,9 @@
-# E4b r1 — RED HOLD
+# E4b GREEN HOLD — household History selector
 
-Read RED-REPORT.md, then r1/FAILURES.md for all54 individual classifications. RED-RESULTS.json records actual exits/totals. Typecheck0,lint0,build0; unit56=14 intended failures+42 passes; browser138=40 intended failures+98 passes. Zero unexpected failures/passes, skipped/flaky/global errors.
+Read HOLD.md and MISSED-PIN.md first, then GREEN-REPORT.md/GREEN-RESULTS.json. Local commit842508078ba206e87de5aec9be54e92ac123bb75,treec606efe23869160dcf1daeeda490708337382f0e;worktree clean. Typecheck/lint0,focused unit56/56,browser138/138,gates7/7 (full unit4843/4843,architecture154/154).
 
-Base/HEAD a098d4d962e27c52c590fdae30a208ff6441e96b, tree919ead50e5ced1819d3164f688499e1176b1efc4. RED.patch is the final eight-file test-only diff (+413/-15), with RED-EDIT.json and RED-REPAIR-r1.json byte/EOL records. Nothing staged. No product edit, commit or push.
+Full smoke found two strict-mode failures at household.spec.ts:37:63: History also matches Body history. This is a missed Step0 pin outside the allowlist. No test or product repair applied. The run was stopped after observing the failures:604registered,276completed rows (274pass,2fail),328without completed results. No final full-smoke PASS. Exact diagnostics/traces are in smoke-hold/; raw output and active marker in runner/. No retry, first-download size, push or PR.
 
-The old compilation HOLD handoff is preserved in hold-red-typecheck/. The released runner marker is runner/released/HOLD-e4b-red-typecheck.txt. New repair-red-r1.cjs ran once; author-red.cjs and its historical templates must never be rerun. Final transferable source is RED.patch. Raw reports, every case and109 artifact files are preserved in r1/. SHA256SUMS.txt covers the delivery except itself.
+Both1280 Body screenshots remain at delivery/npc-ntr-body-history-1280.png and delivery/npc-ntr-body-details-1280.png. All files must stay below5MB; two oversized accepted-RED failure traces are external, recorded in ACCEPTED-RED.json. No passing traces copied or repository files deleted. Both E4a/E4b environments are retained.
 
-Both E4a and E4b worktrees/branches remain. Stop at RED HOLD for Orchestrator acceptance; do not begin GREEN. Next action under two minutes: relay parent p7e-e4b/ add/overwrite-only to carry-over/p7e-e4b-local/.
+Next action under two minutes: relay p7e-e4b/ add/overwrite-only for the owner release of the extra household.spec.ts path and exact locator. Do not remove HOLD.txt or rerun one-time helpers without release.

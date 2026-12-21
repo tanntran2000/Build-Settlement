@@ -1,0 +1,29 @@
+Viewport: 1280
+Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m([22m[2m)[22m failed
+
+Locator: getByTestId('npc-sheet').getByRole('tab', { name: 'History' })
+Expected: focused
+Error: strict mode violation: getByTestId('npc-sheet').getByRole('tab', { name: 'History' }) resolved to 2 elements:
+    1) <button role="tab" type="button" id="c1-tab-4" tabindex="-1" class="svelte-g8hst5" aria-selected="false" aria-controls="c1-panel-4">Body history</button> aka getByRole('tab', { name: 'Body history' })
+    2) <button role="tab" tabindex="0" type="button" id="c1-tab-5" aria-selected="true" class="svelte-g8hst5" aria-controls="c1-panel-5">History</button> aka getByRole('tab', { name: 'History', exact: true })
+
+Call log:
+[2m  - Expect "toBeFocused" getByTestId('npc-sheet').getByRole('tab', { name: 'History' }) with timeout 5000ms[22m
+[2m  - waiting for getByTestId('npc-sheet').getByRole('tab', { name: 'History' })[22m
+
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\household.spec.ts:37:63
+
+Viewport: 1600
+Error: [2mexpect([22m[31mlocator[39m[2m).[22mtoBeFocused[2m([22m[2m)[22m failed
+
+Locator: getByTestId('npc-sheet').getByRole('tab', { name: 'History' })
+Expected: focused
+Error: strict mode violation: getByTestId('npc-sheet').getByRole('tab', { name: 'History' }) resolved to 2 elements:
+    1) <button role="tab" type="button" id="c1-tab-4" tabindex="-1" class="svelte-g8hst5" aria-selected="false" aria-controls="c1-panel-4">Body history</button> aka getByRole('tab', { name: 'Body history' })
+    2) <button role="tab" tabindex="0" type="button" id="c1-tab-5" aria-selected="true" class="svelte-g8hst5" aria-controls="c1-panel-5">History</button> aka getByRole('tab', { name: 'History', exact: true })
+
+Call log:
+[2m  - Expect "toBeFocused" getByTestId('npc-sheet').getByRole('tab', { name: 'History' }) with timeout 5000ms[22m
+[2m  - waiting for getByTestId('npc-sheet').getByRole('tab', { name: 'History' })[22m
+
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\household.spec.ts:37:63
