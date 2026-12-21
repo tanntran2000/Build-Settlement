@@ -34,7 +34,7 @@ for (const width of [1280, 1600]) {
     const profile = sheet.getByRole('tab', { name: 'Profile' });
     await profile.focus();
     await profile.press('End');
-    await expect(sheet.getByRole('tab', { name: 'History' })).toBeFocused();
+    await expect(sheet.getByRole('tab', { name: 'History', exact: true })).toBeFocused();
     const past = sheet.getByRole('region', { name: 'Starting past', exact: true });
     const outsiderPartners = past.getByText('Outsider partners', { exact: true });
     await expect(outsiderPartners.locator('xpath=following-sibling::dd')).toHaveText('2');
