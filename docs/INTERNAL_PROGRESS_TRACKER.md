@@ -1891,3 +1891,31 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.**
   - This entry lives on this branch until the next roadmap PR brings it to `main`.
   - The TUF launcher session was replaced by "T3 Claude trên TUF (2)" after the PC lost its connection.
+
+## P7-E E3a NTR player commands and let go — PR #148 G6 (2026-12-21 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `2fdff22`.
+
+- **What changed.** E3a, per plan `2026-12-17-p7e-ntr-route.md` at `50ff8de5` (Decision 8, Correction 1, Correction 18):
+  - the four NTR commands: Intervene or Peek (one action point, recorded as `ntrChoose`), Plead or Allow on confrontation cards, the boundaries grid, and Let her go (at Corrupted only);
+  - the complete let-go behaviour: weekly attention, request, neglect, jealousy and arc filters, plus the imported Force and request guards;
+  - routes R01–R04, R07 and R08;
+  - guard-bot command generation (48 → 52 types).
+- **Merge.** PR #148 (`feat/p7e-e3a-ntr-commands`) was merged under G5 at 2026-12-21T05:27:38Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `2fdff2207835a671d79148fab1f1e50530054825`, with parents `618a0e9` and `3294697`.
+  - Accepted head: `32946978d08775abaab7c7f78ecbf21d258c4e71` (0 behind `main`).
+- **Trees.** The merge tree `94f8968bf71bfd3d7ce5ca95e748078d98d964fa` is identical to the accepted head tree. Claude checked this locally.
+- **Main CI.** Quality Gate run [50735377976](https://github.com/tanntran2000/Build-Settlement/actions/runs/50735377976) (push, at the merge SHA). SUCCESS:
+  - unit: 212/212 files, 4,724/4,724 tests;
+  - smoke: 554/554 (21.1 min).
+- **Pre-merge.**
+  - Tester (cloud) at `32946978`: gates 1–7 exit 0, unit 4,724, architecture 154; full `CI=1` smoke 554/554.
+  - Builder (TUF): focused 137/137; gates 7/7; smoke 554; first download 209,134 B gzip; timing warmed medians S1 20.231, S12 26.197, B 24.460 ms (cap 50, base `618a0e93`).
+  - PR CI: Quality Gate run 50731955344 success; claude-review success.
+  - Review: Codex Cloud TASK-14, new PR #148 thread `6b28b285-c568-83ec-987a-79e3f56ee0b2`, **VERDICT: PASS**, 0 P1/P2 (report `aebe38d`, Claude review `b0beeed`). One P3 (reload test leaves `pleas` at 0) is carried to E3b, where its RED adds `E3B_RELOAD_PLEAS`.
+- **Evidence.** [`docs/verification/p7e-e3a-pr148/`](https://github.com/tanntran2000/Build-Settlement/tree/54a192fb85e48d8ec70a188929e162564d86a508/docs/verification/p7e-e3a-pr148) on `docs/p7-npc-design` (`54a192f`).
+- **Owner instructions** (verbatim): "tiếp tục làm và xây đi"; "Duyệt theo A"; "Duyệt gửi r3"; standing approval "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy".
+- **Disclosed.**
+  - One RED test input fix (SELL fixture needed a Slave Market), with no assertion change.
+  - Two tooling HOLDs (EOL-only status, then a non-idempotent transition re-run asked for by the Orchestrator's r2 brief). The second was an AGENTS §4 HOLD, released by the owner.
+  - This entry lives on this branch until the next roadmap PR brings it to `main`.
