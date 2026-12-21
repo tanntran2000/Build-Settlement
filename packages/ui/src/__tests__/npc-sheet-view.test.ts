@@ -61,7 +61,7 @@ describe('NPC sheet projection', () => {
     const npc = generated();
     npc.life.history.counters = { 'partners.outsider': 2, 'sex.hand.outsider': 4, 'act.withNpc': 1 };
     expect(project()(npc).history.groups.at(-1)).toStrictEqual({ label: 'Starting past', counters: [
-      { label: 'Hand · Outsider encounters', count: 4 }, { label: 'Outsider partners', count: 2 },
+      { label: 'Outsider partners', count: 2 },
       { label: 'With another NPC', count: 1 },
     ] });
   });
@@ -135,5 +135,18 @@ describe('E4a sheet integration', () => {
     const ntr = (fn as (s: typeof session, id: string) => { bond: { live: number } } | null)(session, npc.character.id);
     expect(ntr).not.toBeNull(); ntr!.bond.live = 0;
     expect(project()(npc)).toStrictEqual(sheet); expect(JSON.stringify(session)).toBe(before);
+  });
+});
+
+describe('E4b History counter filtering', () => {
+  it('E4B_HISTORY removes every catalog part counter without dropping unrelated history or mutating storage', () => {
+    const npc = generated(); npc.life.history = { counters: { 'partners.outsider': 2, 'brothel.customers': 3, 'act.threesome': 4, 'act.withNpc': 5,
+      'player.talk': 6, 'sex.future.outsider': 7 }, recent: [{ week: 1, kind: 'birthday' }] };
+    for (const part of ['hand', 'mouth', 'breast', 'vagina', 'ass']) for (const key of [`sex.${part}.outsider`, `sex.${part}.player`, `withPlayer.${part}`]) npc.life.history.counters[key] = 8;
+    const before = JSON.stringify(npc), view = project()(npc).history;
+    expect(view.groups.slice(3)).toStrictEqual([{ label: 'Starting past', counters: [
+      { label: 'Outsider partners', count: 2 }, { label: 'Brothel customers', count: 3 }, { label: 'Threesome', count: 4 }, { label: 'With another NPC', count: 5 },
+    ] }, { label: 'Other', counters: [{ label: 'Player.talk', count: 6 }, { label: 'Sex.future.outsider', count: 7 }] }]);
+    expect(view.recent).toStrictEqual([{ week: 1, label: 'Birthday' }]); expect(JSON.stringify(npc)).toBe(before);
   });
 });

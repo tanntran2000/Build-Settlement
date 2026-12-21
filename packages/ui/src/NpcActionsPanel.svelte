@@ -10,7 +10,16 @@
   let mode: 'gift' | 'intimacy' | null = null;
   let itemId = '';
   let part: SexPart = 'hand';
-  $: view = npcActionsView(session, npc.character.id);
+  let dateVenue: 'tavern' | 'brothel' = 'tavern';
+  let seenNpc: WorldNpc | undefined;
+  let seenRevision = -1;
+  $: if (seenNpc !== npc || seenRevision !== session.city.revision) {
+    seenNpc = npc; seenRevision = session.city.revision;
+    dateVenue = 'tavern'; mode = null;
+  }
+  $: hasBrothel = session.city.tiles.some(tile => tile.building?.typeId === 'brothel');
+  $: if (!hasBrothel && dateVenue === 'brothel') dateVenue = 'tavern';
+  $: view = npcActionsView(session, npc.character.id, dateVenue);
   $: storage = session.city.society!.items.storage;
   $: if (!storage.some(row => String(row.item.id) === itemId)) itemId = storage[0] ? String(storage[0].item.id) : '';
   $: target = session.npcs.find(row => row.character.id === session.player.actions.pending?.npcId);
@@ -19,7 +28,7 @@
   function start(action: InteractionAction) {
     if (!view.buttons.find(row => row.action === action)?.enabled) return;
     if (action === 'gift' || action === 'intimacy') mode = action;
-    else oncommand('NPC_ACTION', { npcId: npc.character.id, action });
+    else oncommand('NPC_ACTION', { npcId: npc.character.id, action, ...(action === 'date' ? { venue: dateVenue } : {}) });
   }
   function confirm() {
     if (!mode || !view.buttons.find(row => row.action === mode)?.enabled) return;
@@ -30,13 +39,24 @@
 <section class="actions" aria-label={'Actions for ' + npc.character.name}>
   <h4>Actions</h4>
   <p>Actions {view.left}/{view.budget}</p>
+  {#if view.buttons.some(button => button.action === 'date')}
+    <div class="date-venue">
+      <label for={'date-venue-' + npc.character.id}>Date venue</label>
+      <select id={'date-venue-' + npc.character.id} bind:value={dateVenue}
+        aria-describedby={!hasBrothel ? 'brothel-reason-' + npc.character.id : undefined}>
+        <option value="tavern">Tavern</option>
+        {#if hasBrothel}<option value="brothel">Brothel</option>{/if}
+      </select>
+      {#if !hasBrothel}<p id={'brothel-reason-' + npc.character.id}>A built Brothel is required for a Date.</p>{/if}
+    </div>
+  {/if}
   <div class="action-list">
     {#each view.buttons as button}
       <div data-consent-action={button.band ? button.action : undefined}>
         <button type="button" data-npc-action={button.action} aria-disabled={!button.enabled}
           aria-describedby={button.reason ? 'action-' + npc.character.id + '-' + button.action : undefined}
           onclick={() => start(button.action)}>{INTERACTION_LABELS[button.action]} (1 action)</button>
-        {#if button.action === 'date' && button.enabled}<p>Tavern</p>{/if}
+        {#if button.action === 'date' && button.enabled}<p>{dateVenue === 'brothel' ? 'Brothel' : 'Tavern'}</p>{/if}
         {#if button.reason}<p id={'action-' + npc.character.id + '-' + button.action}>{button.reason}</p>{/if}
         {#if button.band}<p data-consent-band>{button.band}</p><ul data-consent-factors>{#each button.factors ?? [] as factor}<li>{factor}</li>{/each}</ul>{/if}
       </div>
@@ -72,6 +92,7 @@
   .actions { margin-top: 16px; min-width: 0; overflow-wrap: anywhere; }
   .action-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
   .action-list > div, .refusal { min-width: 0; }
+  .date-venue { max-width: 22rem; padding: 6px; margin-block: 8px; }
   button, select { font: inherit; min-height: 44px; min-width: 44px; max-width: 100%; margin-block: 4px; }
   select { display: block; width: 100%; color: var(--text-main); background: var(--bg-tertiary); }
   p, ul { margin-block: 6px; } label { display: block; }

@@ -7,6 +7,7 @@
   import NpcActionsPanel from './NpcActionsPanel.svelte';
   import NpcBondsPanel from './NpcBondsPanel.svelte';
   import NpcRelationshipTab from './NpcRelationshipTab.svelte';
+  import NpcBodyHistory from './NpcBodyHistory.svelte';
   import type { NtrUiContext } from './npc-ntr-view.js';
 
   interface Props {
@@ -21,10 +22,11 @@
 
   let { npc, session, ntrContext = null, oncommand, description, notice }: Props = $props();
   const id = $props.id();
-  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
+  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History'] as const;
   const buttons: HTMLButtonElement[] = [];
   let selected = $state(0);
   const sheet = $derived(buildNpcSheetView(npc));
+  const bodyKey = $derived(JSON.stringify([npc.character.id, npc.character.name, npc.body, npc.life.sexExp, npc.ntr.discovered, npc.ntr.regulars]));
 
   function onTabKey(event: KeyboardEvent, index: number) {
     let next: number;
@@ -145,6 +147,8 @@
         {:else if name === 'Relationship'}
           {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
           {:else}<p>Relationship data unavailable.</p>{/if}
+        {:else if name === 'Body history'}
+          {#key bodyKey}<NpcBodyHistory {npc} />{/key}
         {:else}
           <div class="history-groups">
             {#each sheet.history.groups as group}

@@ -1,5 +1,5 @@
 import { writeFile } from 'node:fs/promises';
-import { auditNtrControls } from './npc-ntr.helpers.js';
+import { auditBodyDateControls, auditNtrControls } from './npc-ntr.helpers.js';
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import * as core from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
@@ -86,7 +86,7 @@ async function measure(root: Locator) {
       const parent = node.parentElement, label = node.textContent?.trim(); if (!parent || !label || parent.closest('[hidden],[aria-hidden="true"]')) continue;
       const range = document.createRange(); range.selectNodeContents(node); const rect = range.getBoundingClientRect(); if (rect.width && rect.height) texts.push({ label, ratio: contrast(getComputedStyle(parent).color, bg(parent)) });
     }
-    const controls = [...element.querySelectorAll('button')].filter(n => n.getClientRects().length > 0).map(n => { const rect = n.getBoundingClientRect(), css = getComputedStyle(n); return { label: n.textContent, width: rect.width, height: rect.height, borderWidth: parseFloat(css.borderTopWidth), boundary: contrast(css.borderTopColor, bg(n.parentElement)) }; });
+    const controls = [...element.querySelectorAll('button,select')].filter(n => n.getClientRects().length > 0).map(n => { const rect = n.getBoundingClientRect(), css = getComputedStyle(n); return { label: n.textContent, width: rect.width, height: rect.height, borderWidth: parseFloat(css.borderTopWidth), boundary: contrast(css.borderTopColor, bg(n.parentElement)) }; });
     const focused = document.activeElement!, css = getComputedStyle(focused), rect = focused.getBoundingClientRect();
     const outlineWidth = parseFloat(css.outlineWidth), outlineOffset = parseFloat(css.outlineOffset), grow = outlineWidth + outlineOffset;
     const button = { left: rect.left, right: rect.right, top: rect.top, bottom: rect.bottom };
@@ -128,7 +128,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px', 
     await expect(bonds(page).locator('[data-intent-factors] li')).toHaveText(['low Stress', 'a venue is open', 'high Arousal']);
     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();
     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();
-    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);
+    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']); expect(await exportLife(page)).toStrictEqual(s);
   });
   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02
     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);
@@ -205,7 +205,8 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px', 
     await keyActivate(page, page.getByTestId('life-end-week')); const reportRegion = page.getByRole('region', { name: 'Weekly city report', exact: true }); await expect(reportRegion.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
     const section = reportRegion.getByRole('region', { name: 'With your household', exact: true }), rows = section.locator('[data-npc-id]'); expect(await rows.count()).toBe(8);
     await expect(section.getByRole('heading', { level: 4 })).toHaveText(names); expect(await rows.evaluateAll(nodes => nodes.map(node => node.getAttribute('data-npc-id')))).toStrictEqual(s.npcs.map(n => n.character.id).sort());
-    const prefixes = [['Retainer — now Sworn.', 'was a spy for a rival house.'], ['Retainer — now Stranger.'], ['Nora — now Friend.'], ['Tamar — now Friend.'], [], [], [], []];
+    expect(interactions.ntr!.filter(row => row.npcId === npc(s, 4).character.id)).toStrictEqual([{ npcId: npc(s, 4).character.id, line: 'warning', text: "Someone keeps lingering near Una at the Retainers' Hall." }]);
+    const prefixes = [['Retainer — now Sworn.', 'was a spy for a rival house.'], ['Retainer — now Stranger.'], ['Nora — now Friend.'], ['Tamar — now Friend.'], ["Someone keeps lingering near Una at the Retainers' Hall."], [], [], []];
     for (let i = 0; i < 8; i++) { const closing = ended.next.npcs.find(n => n.character.id === npc(s, i).character.id)!; expect(closing.intent!.week).toBe(ended.report!.week + 1); await expect(rows.nth(i).getByRole('listitem')).toHaveText([...prefixes[i], intentLine(closing)]); }
     await expect(section.getByText('Lord trait: Beloved Lord — Tier 1.', { exact: true })).toBeVisible(); await expect(rows.getByText('Lord trait: Beloved Lord — Tier 1.', { exact: true })).toHaveCount(0);
     const planned = act(ended.next, 'NEXT_WEEK').next; await keyActivate(page, page.getByRole('button', { name: 'Plan next week', exact: true })); expect(await exportLife(page)).toStrictEqual(planned);
@@ -255,6 +256,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px', 
     try {
       for (const name of ['Accept', 'Punish', 'Use']) { await tabTo(page, card.getByRole('button', { name, exact: true })); await audit(page, sheet(page), metrics); }
       await auditNtrControls(page, async root => { await audit(page, root, metrics); });
+      await auditBodyDateControls(page, async root => { await audit(page, root, metrics); });
       await boot(page, s); await show(page, npc(s).character.id);
     } finally {
       const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });
