@@ -31,7 +31,7 @@ export interface NpcNtrCatalog {
     extras: Record<string, [string, number]>; labels: Record<string, string> };
   text: { warning: Record<'harassment' | 'encounter', string>; excuse: string[];
     event: Record<'harassment' | 'encounter', string>; tierUp: Record<'curious' | 'willing' | 'corrupted', string>;
-    stranger: string; letGo: string; peeked: string; caught: string; view: Record<string, string> };
+    stranger: string; unidentifiedMan: string; confrontation: string; letGo: string; peeked: string; caught: string; view: Record<string, string> };
   peek: { caughtPercent: number; caughtMax: number; coverPerCatchPercent: number; stylePerCatch: number;
     spots: Record<'post' | 'tavern' | 'brothel' | 'slum', string>; clearPercent: number;
     views: Record<string, { clear: boolean; identifies: boolean; playerArousal: number }>;

@@ -149,7 +149,10 @@ it('E2A_PLAN preserves a future event and choice without early resolution or dup
 });
 it('E2A_WARNING uses the actual post name, never a selected regular name', () => {
   const s = fixture(); npc(s).postTileId = 'field-1'; regulars(npc(s), [[50, 50]]); rolls({ plan: [0, 0.999999, 0.999999, 0, 0] });
-  const r = step(s); expect(r.lines).toStrictEqual([{ npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` }]);
+  const r = step(s); expect(r.lines).toStrictEqual([
+    { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': "I don\'t need you to wait up for me."' },
+    { npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` },
+  ]);
 });
 it('E2B1_REGULAR unposted Live 0 uses the paired 0.099999/0.1 edge with exact history', () => {
   const actual = [0.099999, 0.1].map(draw => {
@@ -275,7 +278,10 @@ it.each([[false, 0, 'tavern'], [false, 0.499999, 'tavern'], [false, 0.5, 'slum']
     rolls({ plan: [0, 0, 0, draw, 0] }); const r = step(s);
     expect(npc(r.session).ntr.planned).toStrictEqual({ week: s.city.world.week + 1, kind: 'encounter', laneId: 'strangers', venue, part: 'hand', absent: true });
     const label = venue === 'tavern' ? 'Tavern' : venue === 'brothel' ? 'Brothel' : 'Slum';
-    expect(r.lines).toStrictEqual([{ npcId: npc(s).character.id, line: 'warning', text: `${npc(s).character.name} seems restless about the ${label}.` }]);
+    expect(r.lines).toStrictEqual([
+      { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': "Some of the men here look at me differently now."' },
+      { npcId: npc(s).character.id, line: 'warning', text: `${npc(s).character.name} seems restless about the ${label}.` },
+    ]);
   });
 it('E2A_RELOAD a real seeded next-week plan repeats after a codec reload', () => {
   const s = fixture(); npc(s).interaction.weeksNeglected = 20;

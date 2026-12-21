@@ -110,17 +110,17 @@ function onRouteCount(state: S) { return state.npcs.filter(npc => npc.household.
   Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2) >= 40).length; }
 interface TimingRow {
   label: string; npcs: number; onRoute: number; bonds: number; week: number;
-  cold: number | null; warmups: number[]; samples: number[];
+  cold: number | null; warmups: number[]; samples: number[]; inputSha256: string;
   median: number | null; p95: number | null; max: number | null; resultSha256: string | null;
 }
-export function measurePinnedMain(output: string, expectedHead = MAIN) {
+export function measurePinnedMain(output: string, expectedHead = E2B2_BASE, inputPrefix?: string) {
   assert.equal(existsSync(output), false, 'Do not overwrite a main measurement.');
   const oracleHash = () => createHash('sha256').update(readFileSync(ORACLE)).digest('hex');
   const oracleSha256 = '010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834';
-  const report = { sourceCommit: git('rev-parse', 'HEAD'), sourceTree: git('rev-parse', 'HEAD^{tree}'), baseCommit: MAIN, baseTree: TREE,
-    mode: expectedHead === MAIN ? 'main' : 'candidate', node: process.version, utcStart: new Date().toISOString(), utcEnd: null as string | null,
+  const report = { sourceCommit: git('rev-parse', 'HEAD'), sourceTree: git('rev-parse', 'HEAD^{tree}'), baseCommit: E2B2_BASE, baseTree: E2B2_TREE,
+    mode: expectedHead === E2B2_BASE ? 'base' : 'candidate', node: process.version, utcStart: new Date().toISOString(), utcEnd: null as string | null,
     method: 'Full END_WEEK dispatch; pending prompts answered through real commands before each Planning checkpoint; clone, validation, logging and output hashing outside timer; 32 warm-ups and 200 measured samples per checkpoint; S1 cold precedes every advance.',
-    fixture: 'Two Hall homes of 50, all affection/attraction 80 at S1; zero-valued NTR lanes on pinned main.',
+    fixture: 'Identical S1/S12 and bounded B inputs: 100 eligible NPCs, lanes/cards/high tiers/Peek/letGo and valid unique posts; candidate reuses base input bytes.',
     status: 'running', capMedianMs: 50, met: false, oracleSha256Before: null as string | null, oracleSha256After: null as string | null,
     rows: [] as TimingRow[], preparation: [] as { checkpoint: string; stage: string; week: number; command: Command; milliseconds: number }[],
     diagnostic: null as Record<string, unknown> | null };
@@ -158,26 +158,36 @@ export function measurePinnedMain(output: string, expectedHead = MAIN) {
     return state;
   };
   try {
-    if (expectedHead === MAIN) assertPinnedMain();
-    else {
+    assert.equal(git('rev-parse', 'HEAD'), expectedHead);
+    if (expectedHead === E2B2_BASE) {
+      assert.equal(git('rev-parse', 'HEAD^{tree}'), E2B2_TREE);
+      const status = execFileSync('git', ['status', '--porcelain=v1', '-z', '--untracked-files=all'], { encoding: 'utf8', windowsHide: true });
+      assert(status.split('\0').filter(Boolean).every(row => row.slice(3).includes('/__tests__/')),
+        'Only approved test-support edits may precede base measurement.');
+    } else {
+      assert(inputPrefix, 'Candidate timing must reuse the pinned base input files.');
       assert.equal(git('rev-parse', 'HEAD'), expectedHead, 'Measure the exact committed candidate.');
       assert.equal(git('status', '--porcelain=v1', '--untracked-files=all'), '', 'Candidate measurement requires a clean worktree.');
     }
     report.oracleSha256Before = oracleHash(); assert.equal(report.oracleSha256Before, oracleSha256);
     let state = mainFixture('hall-39', 100);
     for (const npc of state.npcs) Object.assign(npc.character.relationshipToPlayer, { affection: 80, attraction: 80 });
-    for (const label of ['S1', 'S12']) {
+    for (const label of ['S1', 'S12', 'B']) {
       context = { checkpoint: label, stage: 'checkpoint', index: null, week: state.city.world.week };
-      if (label === 'S12') for (let index = 0; index < 12; index++) {
+      if (!inputPrefix && label === 'S12') for (let index = 0; index < 12; index++) {
         state = ready(state);
         state = dispatch(state, { type: 'END_WEEK' }, 'advance-end-week', index).result.next;
         state = dispatch(state, { type: 'NEXT_WEEK' }, 'advance-next-week', index).result.next;
       }
+      if (inputPrefix) state = JSON.parse(readFileSync(inputPrefix + '.' + label + '-input.json', 'utf8')) as S;
+      else if (label === 'B') state = behaviourCheckpoint();
       state = ready(state);
       const snapshot = structuredClone(state), snapshotPath = output + '.' + label + '-input.json';
-      writeFileSync(snapshotPath, JSON.stringify(snapshot, null, 2) + '\n', { encoding: 'utf8', flag: 'wx' });
+      const inputText = JSON.stringify(snapshot, null, 2) + '\n';
+      if (inputPrefix) assert.equal(inputText, readFileSync(inputPrefix + '.' + label + '-input.json', 'utf8'), 'Identical checkpoint input bytes.');
+      writeFileSync(snapshotPath, inputText, { encoding: 'utf8', flag: 'wx' });
       const row: TimingRow = { label, npcs: snapshot.npcs.length, onRoute: onRouteCount(snapshot), bonds: snapshot.bonds.length,
-        week: snapshot.city.world.week, cold: null, warmups: [], samples: [], median: null, p95: null, max: null, resultSha256: null };
+        week: snapshot.city.world.week, cold: null, warmups: [], samples: [], inputSha256: createHash('sha256').update(inputText).digest('hex'), median: null, p95: null, max: null, resultSha256: null };
       report.rows.push(row); persist();
       const sample = (stage: string, index: number | null) => {
         const source = structuredClone(snapshot), { result, milliseconds } = dispatch(source, { type: 'END_WEEK' }, stage, index);
@@ -201,4 +211,37 @@ export function measurePinnedMain(output: string, expectedHead = MAIN) {
     report.diagnostic ??= { ...context, utc: report.utcEnd, errorCode: null, error: error instanceof Error ? { name: error.name, message: error.message, stack: error.stack } : String(error) };
     persist(); process.stdout.write('E2A_MAIN_DIAGNOSTIC ' + JSON.stringify(report.diagnostic) + '\n'); throw error;
   }
+}
+
+export const E2B2_BASE = '000cf9744f44da28df01acddae0e29151889d37e';
+export const E2B2_TREE = '3874891e8cffe9586fbbb1c42a69490280edc64f';
+// Detached v18 input, identical at the comparison base and candidate. No E3 command is fabricated.
+export function behaviourCheckpoint(): S {
+  const s = mainFixture('hall-39', 100), week = s.city.world.week;
+  const posts = [['field-1', 'farm'], ['plain-2', 'workshop'], ['service-1', 'town-hall'], ['slum-1', 'drug-store']] as const;
+  for (const [tileId, typeId] of posts) s.city.tiles.find(t => t.id === tileId)!.building = { typeId, level: 1, workers: 0, enabled: true };
+  for (const [i, n] of s.npcs.entries()) {
+    Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80 });
+    Object.assign(n.life, { mind: i % 2 ? 100 : 0, stress: 20, working: true });
+    n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
+    n.interaction = core.createNpcInteraction();
+    const letGo = i % 5 === 4, lead = letGo ? 75 : [25, 50, 75][i % 3];
+    n.ntr = { ...core.emptyNtr(), regulars: [
+      { id: 'r1', name: 'Aldric', socialClass: 'makers' }, { id: 'r2', name: 'Bram', socialClass: 'free' },
+      { id: 'r3', name: 'Corwin', socialClass: 'merchants' }],
+    lanes: [{ id: 'strangers', live: 25, core: 20 }, { id: 'r1', live: lead, core: lead },
+      { id: 'r2', live: 10, core: 5 }, { id: 'r3', live: 0, core: 0 }],
+    lastTier: lead === 75 ? 'corrupted' : lead === 50 ? 'willing' : 'curious', letGo,
+    choice: letGo ? null : 'peek', discovered: [], confrontations: letGo ? [] : Array.from({ length: 5 }, (_, j) => ({
+      id: 'prior-' + i + '-' + j, laneId: 'r1' as const, kind: 'encounter' as const, week: week - 5 + j })) };
+    const encounter = i % 2 === 1;
+    n.ntr.planned = { week, kind: encounter ? 'encounter' : 'harassment', laneId: 'r1',
+      venue: encounter ? 'slum' : 'post', part: 'mouth', absent: encounter };
+    n.postTileId = null;
+  }
+  for (const [i, npcIndex] of [0, 1, 4, 5].entries()) s.npcs[npcIndex].postTileId = posts[i][0];
+  assert.equal(core.isLiveCharacterLifeSessionState(s), true, 'E2B2 bounded behaviour input is a complete valid checkpoint.');
+  assert.equal(onRouteCount(s), 100);
+  assert.equal(new Set(s.npcs.map(n => n.postTileId).filter(id => id !== null)).size, 4);
+  return s;
 }

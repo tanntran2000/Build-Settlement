@@ -1,5 +1,5 @@
 import {
-  addBody, chooseNtrRegular, isNtrEventPart, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type WorldNpc,
 } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
@@ -60,7 +60,7 @@ function stopped(npc: WorldNpc, event: NtrPlanned, seed: number): boolean {
   lane.live = Math.max(lane.core, clamp(lane.live + rules.successLive));
   return true;
 }
-function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, cityGain: number): { laneId: LaneId; cityGain: number } {
+function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, cityGain: number): { laneId: LaneId; cityGain: number; approved: boolean } {
   const tier = npcLevel(npc.ntr).tier;
   const laneId = regularLane(session, npc, event, seed), lane = npc.ntr.lanes.find(row => row.id === laneId)!;
   const approved = !npc.ntr.letGo && npc.ntr.boundaries[event.laneId]?.[event.kind] === true;
@@ -90,7 +90,75 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
       session.city.society!.corruption = clamp(session.city.society!.corruption + amount); cityGain += amount;
     }
   }
-  return { laneId, cityGain };
+  return { laneId, cityGain, approved };
+}
+
+type Lines = NonNullable<InteractionReport['ntr']>;
+const tiers: NtrTier[] = ['pure', 'curious', 'willing', 'corrupted'];
+function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId: LaneId,
+  approved: boolean, seed: number, hasFriend: boolean, lines: Lines): void {
+  const ntr = npc.ntr, publicEvent = isPublic(npc), peek = ntr.choice === 'peek';
+  const row = (line: Lines[number]['line'], text: string) => lines.push({ npcId: npc.character.id, line, text });
+  const fill = (text: string, identified: boolean) => text.replaceAll('{name}', npc.character.name)
+    .replaceAll('{venue}', venueName(session, npc, event.venue)).replaceAll('{spot}', NPC_NTR.peek.spots[event.venue])
+    .replaceAll('{man}', identified ? ntr.regulars.find(man => man.id === laneId)?.name ?? NPC_NTR.text.stranger : NPC_NTR.text.unidentifiedMan);
+  let discovered = approved || ntr.letGo || publicEvent, identified = discovered, covered = false, caught = false;
+  ntr.lastView = null;
+  if (peek) {
+    if (!approved && !ntr.letGo && !publicEvent) {
+      const percent = NPC_NTR.style.coverPercent + (npc.life.mind < NPC_NTR.style.publicMin ? ntr.caught * NPC_NTR.peek.coverPerCatchPercent : 0);
+      covered = npcLifeRandom(seed, "ntr-cover:" + event.week + ":" + npc.character.id)() < percent / 100;
+      caught = npcLifeRandom(seed, "ntr-caught:" + event.week + ":" + npc.character.id)() < NPC_NTR.peek.caughtPercent / 100;
+      if (caught) ntr.caught = Math.min(NPC_NTR.peek.caughtMax, ntr.caught + 1);
+    }
+    if (!covered) {
+      const draw = npcLifeRandom(seed, "ntr-view:" + event.week + ":" + npc.character.id), clearDraw = draw(), partDraw = draw();
+      const clear = Object.keys(NPC_NTR.peek.views).filter(id => NPC_NTR.peek.views[id].clear);
+      ntr.lastView = publicEvent || clearDraw < NPC_NTR.peek.clearPercent / 100
+        ? clear[Math.floor(partDraw * clear.length)] : NPC_NTR.peek.spotCover[event.venue];
+      const view = NPC_NTR.peek.views[ntr.lastView];
+      discovered = true; identified = view.identifies;
+      session.player.needs.arousal = clamp(session.player.needs.arousal + view.playerArousal);
+      if (publicEvent) {
+        npc.character.emotions.joy = clamp(npc.character.emotions.joy + NPC_NTR.style.showOff.joy);
+        npc.life.stress = clamp(npc.life.stress + NPC_NTR.style.showOff.stress);
+      }
+    }
+  }
+  if (!discovered && !approved && !ntr.letGo && hasFriend &&
+      npcLifeRandom(seed, "ntr-gossip:" + event.week + ":" + npc.character.id)() < NPC_NTR.gossip.percent / 100) {
+    discovered = true; identified = true;
+  }
+  if (ntr.lastView !== null) {
+    row('peeked', fill(NPC_NTR.text.peeked, identified));
+    row('event', fill(NPC_NTR.text.view[ntr.lastView], identified));
+  } else if (discovered) row('event', fill(NPC_NTR.text.event[event.kind], true));
+  else {
+    const draw = npcLifeRandom(seed, "ntr-excuse:" + event.week + ":" + npc.character.id)();
+    row('excuse', fill(NPC_NTR.text.excuse[Math.floor(draw * NPC_NTR.text.excuse.length)], false));
+  }
+  if (caught) row('caught', fill(NPC_NTR.text.caught, identified));
+  if (!discovered || approved || ntr.letGo) return;
+  if (identified && !ntr.discovered.includes(laneId)) ntr.discovered = [...ntr.discovered, laneId];
+  if (ntr.confrontations.some(card => card.week === event.week)) return;
+  const used = new Set(ntr.confrontations.map(card => card.id));
+  let id = 'ntr-' + event.week;
+  for (let n = 2; used.has(id); n++) id = 'ntr-' + event.week + '-' + n;
+  const cards = [...ntr.confrontations, { id, laneId, kind: event.kind, week: event.week }];
+  if (cards.length > NPC_NTR.confrontationsMax) {
+    const oldest = cards.reduce((index, card, i) => card.week < cards[index].week ? i : index, 0);
+    cards.splice(oldest, 1);
+  }
+  ntr.confrontations = cards;
+  row('confrontation', fill(NPC_NTR.text.confrontation, identified));
+}
+function tierBehaviour(npc: WorldNpc): void {
+  const tier = npcLevel(npc.ntr).tier;
+  if (tier === 'pure' || npc.ntr.letGo) return;
+  const rules = NPC_NTR.tierBehaviour[tier], bond = npc.character.relationshipToPlayer;
+  const floor = Math.max(0, Math.ceil(2 * NPC_NTR.gate.bondMin - bond.attraction));
+  bond.affection = Math.max(floor, clamp(bond.affection + rules.affectionPerWeek));
+  bond.respect = clamp(bond.respect + rules.respectPerWeek);
 }
 
 // Like the other interaction steps, this mutates the caller's detached closing
@@ -98,6 +166,10 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
 export function runNtrStep(session: Session, input: { week: number; seed: number }): InteractionReport['ntr'] {
   const lines: NonNullable<InteractionReport['ntr']> = [], eventWeek = input.week - 1;
   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+  const residents = new Set(session.npcs.map(npc => npc.character.id)), friends = new Set<string>();
+  for (const bond of session.bonds) if (bond.closeness >= NPC_NTR.gossip.closenessMin && residents.has(bond.a) && residents.has(bond.b)) {
+    friends.add(bond.a); friends.add(bond.b);
+  }
   let cityGain = 0;
   for (const npc of ordered) {
     const ntr = npc.ntr, eligible = onRoute(session, npc);
@@ -106,10 +178,20 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
     else if (ntr.planned?.week === eventWeek) {
       const event = ntr.planned;
       if (stopped(npc, event, input.seed)) eventLane = event.laneId;
-      else { const resolved = outcome(session, npc, event, input.seed, cityGain); eventLane = resolved.laneId; cityGain = resolved.cityGain; }
+      else {
+        const resolved = outcome(session, npc, event, input.seed, cityGain); eventLane = resolved.laneId; cityGain = resolved.cityGain;
+        reportEvent(session, npc, event, eventLane, resolved.approved, input.seed, friends.has(npc.character.id), lines);
+      }
       ntr.planned = null; ntr.choice = null;
     }
+    if (eligible) tierBehaviour(npc);
     for (const lane of ntr.lanes) if (lane.id !== eventLane) lane.live = Math.max(lane.core, lane.live - NPC_NTR.settlePerWeek);
+    if (eligible) {
+      const tier = npcLevel(ntr).tier;
+      if (tier !== 'pure' && tiers.indexOf(tier) > tiers.indexOf(ntr.lastTier))
+        lines.push({ npcId: npc.character.id, line: 'tierUp', text: NPC_NTR.text.tierUp[tier].replaceAll('{name}', npc.character.name) });
+      ntr.lastTier = tier;
+    }
   }
   // Every outcome (including city Corruption) is final before any next-week roll.
   for (const npc of ordered) {

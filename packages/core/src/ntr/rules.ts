@@ -1,5 +1,7 @@
 import type { CharacterLifeSessionState } from '../character/types.js';
 import type { WorldNpc } from '../world/npc.js';
+import type { Skills } from '../trial/items.js';
+import type { TileTrialState } from '../trial/types.js';
 import { npcLifeRandom, type SexPart } from '../world/npc-life.js';
 import { NPC_NTR } from './catalog.js';
 import type { LaneId, NpcNtr, NtrPlanned, NtrRegular, NtrTier, NtrVenue } from './types.js';
@@ -13,7 +15,7 @@ export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
   for (const lane of ntr.lanes) if (lane.live > lead.live) lead = lane;
   return { tier: ntrTier(lead.live), laneId: lead.id };
 }
-export function onRoute(session: CharacterLifeSessionState, npc: WorldNpc): boolean {
+export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
   return home?.building?.typeId === 'retainers-hall' && bond >= NPC_NTR.gate.bondMin;
@@ -24,7 +26,7 @@ export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc
   npc.ntr.planned = null;
   npc.ntr.choice = null;
 }
-export function ntrPostAbsent(session: CharacterLifeSessionState, npc: WorldNpc, workWeek: number, seed: number): boolean {
+export function ntrPostAbsent(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, workWeek: number, seed: number): boolean {
   if (!onRoute(session, npc)) return false;
   if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;
   const percent = npc.ntr.letGo ? NPC_NTR.letGo.skipPercent
@@ -70,4 +72,22 @@ export function chooseNtrRegular(session: CharacterLifeSessionState, npc: WorldN
   const names = NPC_NTR.regulars.names.filter(name => !ntr.regulars.some(man => man.name === name));
   if (!socialClass || !names.length) return undefined;
   return { id, name: names[Math.floor(nameDraw * names.length)], socialClass };
+}
+
+export function styleScore(npc: WorldNpc): number {
+  const rules = NPC_NTR.style;
+  const preferences: Readonly<Partial<Record<string, number>>> = rules.preference;
+  const flaws: Readonly<Partial<Record<string, number>>> = rules.flaw;
+  return npc.life.mind + (preferences[npc.household.will.preference.id] ?? 0) + (flaws[npc.household.will.flaw.id] ?? 0) +
+    (npc.life.mind >= rules.publicMin ? NPC_NTR.peek.stylePerCatch * npc.ntr.caught : 0);
+}
+export function isPublic(npc: WorldNpc): boolean { return styleScore(npc) >= NPC_NTR.style.publicMin; }
+
+// Both post readers pass opening city/week/seed and already-equipped skills.
+// Prepared ItemWeekContext maps pass through their consumer unchanged.
+export function ntrPostSkills(city: TileTrialState, npc: WorldNpc, skills: Skills): Skills | undefined {
+  if (ntrPostAbsent({ city }, npc, city.world.week, city.world.worldMetadata.worldSeed)) return undefined;
+  if (!npc.ntr.letGo || !onRoute({ city }, npc)) return skills;
+  return Object.fromEntries(Object.entries(skills).map(([key, value]) =>
+    [key, Math.floor(value * NPC_NTR.letGo.distractedBonusPercent / 100)])) as Skills;
 }

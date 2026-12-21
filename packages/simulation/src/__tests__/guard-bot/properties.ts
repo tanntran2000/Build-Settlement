@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
+import { NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import type { CharacterLifeCommandResult } from '../../character-life-command.js';
 import * as observation from '../../character-life-observation.js';
@@ -58,6 +58,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
   if (!('thrown' in result) && result.success) {
     if (!isLiveCharacterLifeSessionState(result.next))
       return failure('P1', 'Successful command returned an invalid live session.');
+    const ntrFailure = checkNtrInvariants(result.next);
+    if (ntrFailure) return ntrFailure;
     if (result.next.city.phase === 'planning') {
       try {
         const decoded = deserializeCharacterLifeSave(saveText(result.next));
@@ -83,4 +85,61 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
     catch (error) { return failure('P6', 'Observation threw: ' + String(error)); }
   }
   return null;
+}
+
+// Independent oracle: no call to the production NTR/body validators or tier helper.
+export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailure | null {
+  const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
+  const stat = (value: unknown): value is number => count(value) && value <= 100;
+  const meter = (value: { live: number; core: number }) => stat(value.live) && stat(value.core) && value.live >= value.core;
+  const invalid = () => failure('P1', 'NTR invariant failed.');
+  try {
+    for (const npc of state.npcs) {
+      const ntr = npc.ntr, week = state.city.world.week;
+      const regularIds = ntr.regulars.map(man => man.id), laneIds = ntr.lanes.map(lane => lane.id);
+      const expected = ['strangers', 'r1', 'r2', 'r3'].filter(id => id === 'strangers' || regularIds.includes(id as typeof regularIds[number]));
+      if (ntr.regulars.length > NPC_NTR.regulars.max || new Set(regularIds).size !== regularIds.length ||
+          new Set(ntr.regulars.map(man => man.name)).size !== ntr.regulars.length ||
+          ntr.regulars.some(man => !['r1', 'r2', 'r3'].includes(man.id) || !man.name.trim() || man.name.length > 64 ||
+            !['free', 'makers', 'luminaries', 'merchants', 'bound'].includes(man.socialClass)) ||
+          laneIds.join(',') !== expected.join(',') || ntr.lanes.some(lane => !meter(lane)) || !meter(ntr.sharing) ||
+          !count(ntr.pleas) || !count(ntr.caught) || ntr.caught > NPC_NTR.peek.caughtMax ||
+          ntr.lastView !== null && !Object.hasOwn(NPC_NTR.peek.views, ntr.lastView) ||
+          !['pure', 'curious', 'willing', 'corrupted'].includes(ntr.lastTier) || typeof ntr.letGo !== 'boolean') return invalid();
+      const planned = ntr.planned;
+      if (planned) {
+        const home = state.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;
+        const relation = npc.character.relationshipToPlayer;
+        const parts = planned.kind === 'harassment' ? NPC_NTR.body.harassmentParts : NPC_NTR.body.intimacyAct;
+        if (home !== 'retainers-hall' || Math.floor((relation.affection + relation.attraction) / 2) < NPC_NTR.gate.bondMin ||
+            planned.week !== week && planned.week !== week + 1 || !['harassment', 'encounter'].includes(planned.kind) ||
+            !laneIds.includes(planned.laneId) || !['post', ...NPC_NTR.venues].includes(planned.venue) ||
+            !Object.hasOwn(parts, planned.part) || typeof planned.absent !== 'boolean') return invalid();
+      }
+      if (ntr.choice !== null && (!planned || !['intervene', 'peek'].includes(ntr.choice)) ||
+          new Set(ntr.discovered).size !== ntr.discovered.length || ntr.discovered.some(id => !laneIds.includes(id)) ||
+          ntr.confrontations.length > NPC_NTR.confrontationsMax || ntr.letGo && (ntr.choice !== null || ntr.confrontations.length > 0) ||
+          new Set(ntr.confrontations.map(card => card.id)).size !== ntr.confrontations.length ||
+          ntr.confrontations.some(card => !card.id.trim() || card.id.length > 64 || !laneIds.includes(card.laneId) ||
+            !['harassment', 'encounter'].includes(card.kind) || !count(card.week) || card.week < 1 || card.week > week) ||
+          Object.entries(ntr.boundaries).some(([id, value]) => !laneIds.includes(id as typeof laneIds[number]) ||
+            !value || typeof value.harassment !== 'boolean' || typeof value.encounter !== 'boolean')) return invalid();
+      for (const [part, record] of Object.entries(npc.body)) {
+        const bodyFailure = () => failure('P1', 'NTR body invariant failed.');
+        if (!Object.hasOwn(NPC_NTR.body.parts, part) || !record || !record.acts || !record.how ||
+            !['together', 'cheating', 'shared'].every(key => count(record.how[key as keyof typeof record.how]))) return bodyFailure();
+        let sum = 0n;
+        for (const [act, partners] of Object.entries(record.acts)) {
+          if (act !== 'earlier' && !NPC_NTR.body.parts[part].includes(act) || !partners || !Object.keys(partners).length) return bodyFailure();
+          for (const [partner, value] of Object.entries(partners)) {
+            if (!count(value) || value === 0) return bodyFailure();
+            if (partner !== 'player' && !laneIds.includes(partner as typeof laneIds[number])) return failure('P1', 'NTR body partner has no lane.');
+            sum += BigInt(value);
+          }
+        }
+        if (sum === 0n || sum !== BigInt(record.how.together) + BigInt(record.how.cheating) + BigInt(record.how.shared)) return bodyFailure();
+      }
+    }
+    return null;
+  } catch { return invalid(); }
 }
