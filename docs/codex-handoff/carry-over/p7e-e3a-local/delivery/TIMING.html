@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3a timing</title>
+<style>
+html,body{margin:0;font-family:var(--font-sans);color:var(--foreground)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;margin-bottom:14px}.key{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px}.base{background:var(--chart-1)}.candidate{background:var(--chart-2)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;margin-bottom:12px;align-items:center}.name{font-size:13px;font-weight:600}.plot{height:44px;position:relative;border-left:1px solid var(--border);border-right:1px dashed var(--warning)}.bar{height:18px;position:relative;margin-bottom:6px;border-radius:0 3px 3px 0}.value{position:absolute;left:calc(100% + 7px);top:1px;white-space:nowrap;font:12px var(--font-mono);color:var(--foreground)}
+.axis{margin-left:48px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground)}.note{font-size:12px;color:var(--muted-foreground);margin:12px 0 0;line-height:1.45}
+</style>
+</head>
+<body>
+<div class="legend"><span><i class="key base"></i>Base 618a0e93</span><span><i class="key candidate"></i>Candidate 32946978</span></div>
+<div role="img" aria-label="Median full dispatch times: base S1 20.736 ms, S12 25.996 ms, B 25.016 ms. Candidate S1 20.231 ms, S12 26.197 ms, B 24.460 ms. All medians below 50 ms.">
+<div class="row"><span class="name">S1</span><div class="plot"><div class="bar base" style="width:41.4721%"><span class="value">20.736</span></div><div class="bar candidate" style="width:40.4627%"><span class="value">20.231</span></div></div></div>
+<div class="row"><span class="name">S12</span><div class="plot"><div class="bar base" style="width:51.9916%"><span class="value">25.996</span></div><div class="bar candidate" style="width:52.3945%"><span class="value">26.197</span></div></div></div>
+<div class="row"><span class="name">B</span><div class="plot"><div class="bar base" style="width:50.0316%"><span class="value">25.016</span></div><div class="bar candidate" style="width:48.9198%"><span class="value">24.460</span></div></div></div>
+<div class="axis"><span>0 ms</span><span>25 ms</span><span>50 ms cap</span></div>
+</div>
+<p class="note">100 eligible NPCs · identical inputs · 32 warmups + 200 samples per checkpoint · full END_WEEK dispatch</p>
+</body>
+</html>
