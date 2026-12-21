@@ -1,0 +1,86 @@
+export const bodyPanel = (page: Page) => ntrSheet(page).getByRole('tabpanel', { name: 'Body history', exact: true });
+export const bodyPartNames = ['Hand', 'Mouth', 'Breast', 'Vagina', 'Ass'] as const;
+export function ntrBodyFixture(): NtrSession {
+  const s = ntrFixture(), n = s.npcs[0];
+  n.body = {
+    hand: { acts: { handjob: { player: 2 } }, how: { together: 2, cheating: 0, shared: 0 } },
+    mouth: { acts: { earlier: { player: 2, strangers: 1 }, kissing: { strangers: 1 },
+      oral: { strangers: 1, r3: 1, r2: 1, r1: 3, player: 1 } }, how: { together: 3, cheating: 5, shared: 3 } },
+    breast: { acts: { groped: { r2: 2 } }, how: { together: 0, cheating: 2, shared: 0 } },
+    vagina: { acts: { earlier: { strangers: 4 } }, how: { together: 0, cheating: 4, shared: 0 } },
+  };
+  n.life.sexExp = { hand: { level: 'novice', exp: 17 }, mouth: { level: 'professional', exp: 110 },
+    breast: { level: 'expert', exp: 300 }, vagina: { level: 'novice', exp: 0 }, ass: { level: 'professional', exp: 0 } };
+  n.life.history = { counters: { 'partners.outsider': 2, 'brothel.customers': 3, 'act.threesome': 4, 'act.withNpc': 5, 'travel-note': 6 },
+    recent: Array.from({ length: 20 }, (_, i) => ({ week: 1, kind: i % 2 ? 'birthday' : 'post-assigned' })) };
+  for (const part of Object.keys(core.NPC_NTR.body.parts)) for (const key of [`sex.${part}.outsider`, `sex.${part}.player`, `withPlayer.${part}`]) n.life.history.counters[key] = 80;
+  expect(n.body.mouth!.how).toStrictEqual({ together: 3, cheating: 5, shared: 3 });
+  expect(n.ntr.discovered).toStrictEqual(['strangers', 'r1']);
+  return ntrCodec(s);
+}
+export async function openBody(page: Page) {
+  const tab = ntrSheet(page).getByRole('tab', { name: 'Body history', exact: true });
+  await expect(tab, 'E4B_TARGET: Body history tab is available').toBeVisible();
+  await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('Home');
+  for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  await expect(tab).toBeFocused(); await expect(bodyPanel(page)).toBeVisible(); return bodyPanel(page);
+}
+export async function bodyDetails(page: Page, name: string) {
+  const button = bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true });
+  await keyActivate(page, button); const details = bodyPanel(page).getByRole('region', { name: name + ' details', exact: true });
+  await expect(details).toBeVisible(); return details;
+}
+export async function bodyScreenshot(page: Page, info: TestInfo, width: number, name: string) {
+  if (width !== 1280) return;
+  const path = info.outputPath('npc-ntr-body-' + name + '-1280.png');
+  await bodyPanel(page).screenshot({ path, animations: 'disabled' }); await info.attach(name, { path, contentType: 'image/png' });
+}
+export function ntrDateFixture(brothel = false, tavern = true): NtrSession {
+  let s = ntrFixture(); s.npcs[0].ntr = core.emptyNtr(); s.npcs[0].body = {};
+  expect(core.NPC_INTERACTION.actions.date.hobbyMatch.tavern).toBe('music'); s.npcs[0].life.hobbies = ['music'];
+  s.npcs[0].life.mind = 50; s.npcs[0].household.obedience = 100;
+  if (tavern) {
+    s = ntrAct(s, 'BUILD', { tileId: 'service-1', typeId: 'tavern' }).next;
+    s = ntrAct(s, 'SET_WORKERS', { tileId: 'service-1', workers: core.buildingWorkerCap('tavern', 1) }).next;
+  }
+  if (brothel) s = ntrAct(s, 'BUILD', { tileId: 'slum-1', typeId: 'brothel' }).next;
+  expect(core.actionPointsLeft(s)).toBe(5); expect(s.player.actions.pending).toBeNull();
+  expect(s.city.tiles.some(t => t.building?.typeId === 'brothel')).toBe(brothel);
+  if (brothel) expect(s.city.tiles.find(t => t.id === 'slum-1')!.building!.workers).toBe(0);
+  return ntrCodec(s);
+}
+export async function chooseDateVenue(page: Page, value: 'tavern' | 'brothel') {
+  const select = ntrSheet(page).getByLabel('Date venue', { exact: true });
+  await expect(select, 'E4B_TARGET: Date venue picker is available').toBeVisible();
+  await tabTo(page, select); await page.keyboard.press('Home'); if (value === 'brothel') await page.keyboard.press('ArrowDown');
+  await page.keyboard.press('Tab'); await expect(select).toHaveValue(value); return select;
+}
+export async function auditBodyDateControls(page: Page, inspect: (root: Locator) => Promise<void>) {
+  const s = await openNtr(page, ntrBodyFixture()); await openBody(page); await inspect(ntrSheet(page));
+  for (const name of bodyPartNames) { await tabTo(page, bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true })); await inspect(ntrSheet(page)); }
+  for (const [index, name] of bodyPartNames.entries()) {
+    const details = await bodyDetails(page, name);
+    for (const control of ['Back to grid', 'Previous part', 'Next part']) {
+      const button = details.getByRole('button', { name: control, exact: true }); await tabTo(page, button); await expect(button).toBeFocused();
+      const edge = control === 'Previous part' && index === 0 ? 'This is the first part.' : control === 'Next part' && index === 4 ? 'This is the last part.' : null;
+      if (control !== 'Back to grid') await expect(button).toHaveAttribute('aria-disabled', edge ? 'true' : 'false');
+      if (edge) { await expect(button).toHaveAccessibleDescription(edge); await page.keyboard.press('Enter'); await expect(details).toBeVisible(); }
+      await inspect(ntrSheet(page));
+    }
+    await keyActivate(page, details.getByRole('button', { name: 'Back to grid', exact: true }));
+    await expect(bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true })).toBeFocused();
+  }
+  expect(await exportLife(page)).toStrictEqual(s);
+  const date = await openNtr(page, ntrDateFixture(true)); await chooseDateVenue(page, 'brothel');
+  await tabTo(page, ntrSheet(page).getByLabel('Date venue', { exact: true })); await inspect(ntrSheet(page));
+  await tabTo(page, ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })); await inspect(ntrSheet(page));
+  expect(await exportLife(page)).toStrictEqual(date);
+  const input = ntrDateFixture(); input.player.actions.entries = Array.from({ length: 5 }, (_, seq) => ({ seq, npcId: input.npcs[0].character.id, action: 'talk' as const, outcome: 'done' as const }));
+  const blocked = await openNtr(page, ntrCodec(input)); const picker = ntrSheet(page).getByLabel('Date venue', { exact: true });
+  await expect(picker).toBeVisible(); await expect(picker.locator('option')).toHaveText(['Tavern']);
+  await expect(ntrSheet(page).getByText('A built Brothel is required for a Date.', { exact: true })).toBeVisible();
+  for (const button of [picker, ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })]) { await tabTo(page, button); await inspect(ntrSheet(page)); }
+  const submit = ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true });
+  await expect(submit).toHaveAttribute('aria-disabled', 'true'); await expect(submit).toHaveAccessibleDescription('No action points remain this week.');
+  await keyActivate(page, submit); expect(await exportLife(page)).toStrictEqual(blocked);
+}
