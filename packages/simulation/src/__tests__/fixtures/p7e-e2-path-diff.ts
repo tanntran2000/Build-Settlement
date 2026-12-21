@@ -213,8 +213,8 @@ export function measurePinnedMain(output: string, expectedHead = E2B2_BASE, inpu
   }
 }
 
-export const E2B2_BASE = '000cf9744f44da28df01acddae0e29151889d37e';
-export const E2B2_TREE = '3874891e8cffe9586fbbb1c42a69490280edc64f';
+export const E2B2_BASE = '618a0e9372e9496bcb6b5d7858adf40031d12794';
+export const E2B2_TREE = 'a1132ace5cf36de7ed63fcad214ec5ec3c6b8628';
 // Detached v18 input, identical at the comparison base and candidate. No E3 command is fabricated.
 export function behaviourCheckpoint(): S {
   const s = mainFixture('hall-39', 100), week = s.city.world.week;

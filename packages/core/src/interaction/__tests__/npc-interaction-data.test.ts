@@ -210,3 +210,18 @@ it('rejects removed request thresholds with exact diagnostic paths', () => { // 
     expect(() => expect(removedAccepted).toStrictEqual(EXPECTED.requests)).toThrowError();
   }
 });
+
+it.each([false, true])('E3A_LOG accepts a paid ntrChoose and preserves a later pending refusal %s', pendingDate => {
+  const check = required<Check>('isPlayerActionLog');
+  const entry = { seq: 0, action: 'ntrChoose', npcId: 'npc_w1_guild_0', outcome: 'done' };
+  const entries = pendingDate ? [entry, { seq: 1, action: 'date', npcId: entry.npcId, outcome: 'refused' }] : [entry];
+  const pending = pendingDate ? { seq: 1, action: 'date', npcId: entry.npcId, part: null } : null;
+  const log = { week: 2, entries, pending };
+  expect(check(log), 'E3A target: paid choice is a genuine saved action').toBe(true);
+  for (const outcome of ['refused', 'forced', 'forceFailed', 'refusalAccepted'])
+    expect(check({ week: 2, entries: [{ ...entry, outcome }], pending: null })).toBe(false);
+  expect(check({ week: 2, entries: [{ ...entry, npcId: null }], pending: null })).toBe(false);
+  expect(check({ week: 2, entries: [{ ...entry, seq: 1 }], pending: null })).toBe(false);
+  expect(check({ week: 2, entries: [{ ...entry, choice: 'peek' }], pending: null })).toBe(false);
+  expect(required<Check>('isNpcInteraction')({ ...EMPTY_INTERACTION, lastActionWeek: { ntrChoose: 2 } })).toBe(false);
+});

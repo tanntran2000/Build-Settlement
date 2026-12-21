@@ -2,13 +2,14 @@ import {
   TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
   crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
-  previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL,
+  actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL,
   type CharacterLifeSessionState, type MansionRole,
 } from '@haven/core';
 import type { CharacterLifeActionType } from '../../character-life-command.js';
 
 export const ALL_COMMAND_TYPES = [
   'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET',
+  'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
   'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
   'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
@@ -356,6 +357,24 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       const target = pick(s.npcs.filter(n => n.secret?.revealed && n.secret.answer === null), random, anyNpc);
       return { npcId: target?.character.id ?? npcId, answer: pick(['accept', 'punish', 'use'], random, 'accept') };
     }
+    case 'NTR_CHOOSE': {
+      const target = pick(s.npcs.filter(n => !n.ntr.letGo && n.ntr.planned && n.ntr.choice === null), random, anyNpc);
+      return { npcId: target?.character.id ?? npcId, choice: pick(['intervene', 'peek'], random, 'intervene') };
+    }
+    case 'NTR_CONFRONT': {
+      const target = pick(s.npcs.filter(n => !n.ntr.letGo && n.ntr.confrontations.length), random, anyNpc);
+      const card = pick(target?.ntr.confrontations ?? [], random, target?.ntr.confrontations[0]);
+      return { npcId: target?.character.id ?? npcId, confrontationId: card?.id ?? 'missing-card', answer: pick(['plead', 'allow'], random, 'plead') };
+    }
+    case 'NTR_BOUNDARY': {
+      const target = pick(s.npcs.filter(n => !n.ntr.letGo && n.household.notice === null), random, anyNpc);
+      const lane = pick(target?.ntr.lanes ?? [], random, target?.ntr.lanes[0]);
+      return { npcId: target?.character.id ?? npcId, laneId: lane?.id ?? 'strangers', kind: pick(['harassment', 'encounter'], random, 'harassment'), allowed: random() < 0.5 };
+    }
+    case 'NTR_LET_GO': {
+      const target = pick(s.npcs.filter(n => !n.ntr.letGo && npcLevel(n.ntr).tier === 'corrupted' && s.player.actions.pending?.npcId !== n.character.id), random, anyNpc);
+      return { npcId: target?.character.id ?? npcId };
+    }
     case 'ANSWER_NOTICE': {
       const target = pick(s.npcs.filter(n => n.household.notice !== null), random, anyNpc);
       const notice = target?.household.notice;
@@ -411,6 +430,10 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'ANSWER_ROBBERY': return s.player.purse.robbery !== null && !c.society.pendingCard;
     case 'ANSWER_REFUSAL': return s.player.actions.pending !== null;
     case 'ANSWER_SECRET': return s.npcs.some(n => n.secret?.revealed && n.secret.answer === null);
+    case 'NTR_CHOOSE': return !s.player.actions.pending && actionPointsLeft(s) > 0 && s.npcs.some(n => !n.ntr.letGo && n.ntr.planned && n.ntr.choice === null);
+    case 'NTR_CONFRONT': return s.npcs.some(n => !n.ntr.letGo && n.ntr.confrontations.length > 0);
+    case 'NTR_BOUNDARY': return !s.player.actions.pending && s.npcs.some(n => !n.ntr.letGo && n.household.notice === null);
+    case 'NTR_LET_GO': return s.npcs.some(n => !n.ntr.letGo && npcLevel(n.ntr).tier === 'corrupted' && s.player.actions.pending?.npcId !== n.character.id);
     case 'ANSWER_NOTICE': return s.npcs.some(n => n.household.notice !== null);
     case 'ASSIGN_NPC': return c.slots.length > 0 && s.npcs.some(n => n.household.home !== 'estate-1' && n.postTileId === null);
     case 'NPC_ACTION': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;

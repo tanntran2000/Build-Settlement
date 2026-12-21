@@ -17,12 +17,13 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   const recovered: string[] = [], expired: string[] = [];
   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
   const attention = new Map<string, number>();
+  const letGo = new Set(ordered.filter(npc => npc.ntr.letGo).map(npc => npc.character.id));
   for (const { npcId, action, outcome } of session.player.actions.entries) {
-    if (npcId !== null && (outcome === 'done' || outcome === 'forced') && ['talk', 'gift', 'date', 'intimacy', 'praise', 'request'].includes(action))
+    if (npcId !== null && !letGo.has(npcId) && (outcome === 'done' || outcome === 'forced') && ['talk', 'gift', 'date', 'intimacy', 'praise', 'request'].includes(action))
       attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
   }
   for (const { npcId, action, outcome } of session.player.actions.entries) {
-    if (npcId !== null && action !== 'training') actions.push({ npcId, action, outcome });
+    if (npcId !== null && action !== 'training' && action !== 'ntrChoose') actions.push({ npcId, action, outcome });
   }
   if (darkTier > 0) for (const npc of ordered) {
     if (npc.household.status === 'slave') npc.household.obedience = Math.min(100, Math.max(0,
@@ -41,7 +42,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   }
   const attentionTotal = [...attention.values()].reduce((sum, count) => sum + count, 0);
   for (const npc of ordered) {
-    if (npc.character.relationshipToPlayer.affection < NPC_INTERACTION.jealousy.affectionMin) continue;
+    if (npc.ntr.letGo || npc.character.relationshipToPlayer.affection < NPC_INTERACTION.jealousy.affectionMin) continue;
     const own = attention.get(npc.character.id) ?? 0, others = attentionTotal - own;
     const rivalAttention = session.bonds.some(bond => bond.rivalry >= NPC_BONDS.bonds.jealousyRival.rivalryMin &&
       ((bond.a === npc.character.id && attention.has(bond.b)) || (bond.b === npc.character.id && attention.has(bond.a))));
@@ -57,11 +58,13 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       ? current + Math.trunc((next - current) * NPC_NTR.tierBehaviour.willing.jealousyPercent / 100) : next;
   }
   for (const npc of ordered) {
+    if (npc.ntr.letGo) continue;
     npc.interaction.weeksNeglected = attention.has(npc.character.id) ? 0
       : lightTier >= NPC_BONDS.lordTraits.light.slowNeglectAtTier && input.week % 2 !== 0 ? npc.interaction.weeksNeglected : trialSafe(npc.interaction.weeksNeglected + 1);
   }
   for (const npc of ordered) {
     if (npc.household.notice !== 'request') continue;
+    if (npc.ntr.letGo) { npc.household.notice = null; continue; }
     const delta = interactionDelta(npc, NPC_INTERACTION.requests.expireAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
     npc.character.relationshipToPlayer.affection = Math.min(100, Math.max(0, Math.trunc(npc.character.relationshipToPlayer.affection + delta)));
     npc.character.emotions.sadness = Math.min(100, Math.max(0, Math.trunc(npc.character.emotions.sadness + NPC_BONDS.drives.sadnessOnRefusal)));
