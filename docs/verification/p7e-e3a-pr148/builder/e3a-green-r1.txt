@@ -1,0 +1,94 @@
+HEAD: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Tree: a1132ace5cf36de7ed63fcad214ec5ec3c6b8628
+Base: 618a0e9372e9496bcb6b5d7858adf40031d12794
+Branch: feat/p7e-e3a-ntr-commands
+Phase: e3a-green-r1
+UTC start: 2026-12-21T03:58:20.483Z
+
+UTC start: 2026-12-21T03:58:20.485Z
+Command: npx vitest run packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts --reporter=default --reporter=json --outputFile.json=C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/delivery/green-vitest-r1.json
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e3a
+
+ ✓ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (8 tests) 138ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts (16 tests) 318ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-command.test.ts (70 tests) 1292ms
+ ✓ packages/simulation/src/__tests__/guard-bot-self.test.ts (35 tests) 1665ms
+   ✓ real executor seed 1 normal survives four weeks and replays exactly  626ms
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":10112.6866,"baselineRuns":4,"testTimes":[{"name":"fixed-1-normal","milliseconds":2441.8013},{"name":"fixed-1-easy","milliseconds":3041.174},{"name":"fixed-2-normal","milliseconds":1795.4899999999998},{"name":"fixed-2-easy","milliseconds":1823.3058},{"name":"determinism-1","milliseconds":998.1185000000005},{"name":"coverage","milliseconds":1.8215000000000146},{"name":"committed-replays","milliseconds":0.037299999999959255}],"coverage":{"BUILD":{"tried":37,"accepted":19},"REPLACE":{"tried":18,"accepted":15},"UPGRADE":{"tried":24,"accepted":8},"NPC_ACTION":{"tried":8,"accepted":5},"ANSWER_REFUSAL":{"tried":5,"accepted":2},"ANSWER_SECRET":{"tried":8,"accepted":0},"NTR_CHOOSE":{"tried":2,"accepted":0},"NTR_CONFRONT":{"tried":5,"accepted":0},"NTR_BOUNDARY":{"tried":4,"accepted":0},"NTR_LET_GO":{"tried":3,"accepted":0},"SET_WORKERS":{"tried":16,"accepted":15},"SET_ENABLED":{"tried":14,"accepted":11},"END_WEEK":{"tried":53,"accepted":48},"NEXT_WEEK":{"tried":48,"accepted":44},"ENACT_LAW":{"tried":2,"accepted":0},"REPEAL_LAW":{"tried":4,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":3,"accepted":0},"ASSIGN_NPC":{"tried":4,"accepted":0},"UNASSIGN_NPC":{"tried":6,"accepted":3},"MOVE_NPC_HOME":{"tried":4,"accepted":2},"ANSWER_NOTICE":{"tried":7,"accepted":0},"EXTEND_WALL":{"tried":5,"accepted":0},"SET_TRAINING":{"tried":15,"accepted":9},"CLEAR":{"tried":6,"accepted":0},"SET_RESEARCH":{"tried":11,"accepted":10},"BUILD_DEEP_SHAFT":{"tried":5,"accepted":0},"BUY_ITEM":{"tried":7,"accepted":4},"SELL_ITEM":{"tried":8,"accepted":5},"SELL_MATERIAL":{"tried":6,"accepted":0},"DESTROY_ITEM":{"tried":10,"accepted":6},"EQUIP_ITEM":{"tried":5,"accepted":1},"UNEQUIP_ITEM":{"tried":1,"accepted":0},"USE_CONSUMABLE":{"tried":3,"accepted":1},"BUY_POTION":{"tried":5,"accepted":1},"CLAIM_STORED_ITEM":{"tried":7,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":12,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":6,"accepted":0},"BUY_NPC":{"tried":26,"accepted":19},"BID_NPC":{"tried":5,"accepted":4},"WITHDRAW_BID":{"tried":5,"accepted":3},"SELL_NPC":{"tried":12,"accepted":2},"RELEASE_NPC":{"tried":11,"accepted":9},"SET_LEVY":{"tried":6,"accepted":6},"DONATE_MONEY":{"tried":13,"accepted":7},"ANSWER_ROBBERY":{"tried":4,"accepted":1},"BUILD_ROOM":{"tried":10,"accepted":3},"UPGRADE_ROOM":{"tried":12,"accepted":1},"MOVE_TO_ROOM":{"tried":1,"accepted":0},"SET_ROLE":{"tried":7,"accepted":1},"BUY_FURNITURE":{"tried":10,"accepted":2},"MOVE_FURNITURE":{"tried":10,"accepted":4},"SELL_FURNITURE":{"tried":6,"accepted":0},"MALFORMED":{"tried":12,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":1358.0833000000002,"steps":143,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":1082.1679,"steps":143,"weeksPlayed":12,"fallen":false,"reloadAt":81,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":1059.9961999999996,"steps":136,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":980.3484999999991,"steps":136,"weeksPlayed":12,"fallen":false,"reloadAt":76,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-open-robbery","milliseconds":1000.2537999999995,"steps":136,"weeksPlayed":12,"fallen":false,"reloadAt":104,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":926.9309000000003,"steps":129,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":868.2217,"steps":129,"weeksPlayed":12,"fallen":false,"reloadAt":23,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":956.6412999999993,"steps":129,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":866.0259999999998,"steps":129,"weeksPlayed":12,"fallen":false,"reloadAt":23,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":997.6436000000012,"steps":143,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":4,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":58,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":3,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":76,"message":"This law is not in force."}},"STALE_COMMAND":{"count":7,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":105,"message":"The plan changed. Refresh the action before retrying."}}},"EXTEND_WALL":{"STALE_COMMAND":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":3,"message":"The plan changed. Refresh the action before retrying."}},"PREREQUISITE_MISSING":{"count":7,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":93,"message":"An operating prerequisite building is required."}}},"CLEAR":{"LOCKED_PLOT":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":61,"message":"Extend the wall first."}}},"BUILD_DEEP_SHAFT":{"RESEARCH_REQUIRED":{"count":11,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":122,"message":"Complete Deep Mining first."}}},"PLACE_CRAFT_ORDER":{"FORBIDDEN":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":12,"message":"FORBIDDEN"}},"STALE_COMMAND":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":68,"message":"STALE_COMMAND"}},"RECIPE_UNKNOWN":{"count":19,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":79,"message":"RECIPE_UNKNOWN"}}},"CANCEL_CRAFT_ORDER":{"FORBIDDEN":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":16,"message":"FORBIDDEN"}},"ORDER_UNKNOWN":{"count":10,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":124,"message":"ORDER_UNKNOWN"}}},"MOVE_TO_ROOM":{"STALE_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":124,"message":"The plan changed. Refresh the action before retrying."}}},"SET_ROLE":{"UNKNOWN_NPC":{"count":13,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":55,"message":"Select a known NPC."}},"STALE_COMMAND":{"count":3,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":119,"message":"The plan changed. Refresh the action before retrying."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	37	19
+REPLACE	18	15
+UPGRADE	24	8
+NPC_ACTION	8	5
+ANSWER_REFUSAL	5	2
+ANSWER_SECRET	8	0
+NTR_CHOOSE	2	0
+NTR_CONFRONT	5	0
+NTR_BOUNDARY	4	0
+NTR_LET_GO	3	0
+SET_WORKERS	16	15
+SET_ENABLED	14	11
+END_WEEK	53	48
+NEXT_WEEK	48	44
+ENACT_LAW	2	0
+REPEAL_LAW	4	0
+CHOOSE_CARD_OPTION	3	0
+ASSIGN_NPC	4	0
+UNASSIGN_NPC	6	3
+MOVE_NPC_HOME	4	2
+ANSWER_NOTICE	7	0
+EXTEND_WALL	5	0
+SET_TRAINING	15	9
+CLEAR	6	0
+SET_RESEARCH	11	10
+BUILD_DEEP_SHAFT	5	0
+BUY_ITEM	7	4
+SELL_ITEM	8	5
+SELL_MATERIAL	6	0
+DESTROY_ITEM	10	6
+EQUIP_ITEM	5	1
+UNEQUIP_ITEM	1	0
+USE_CONSUMABLE	3	1
+BUY_POTION	5	1
+CLAIM_STORED_ITEM	7	0
+PLACE_CRAFT_ORDER	12	0
+CANCEL_CRAFT_ORDER	6	0
+BUY_NPC	26	19
+BID_NPC	5	4
+WITHDRAW_BID	5	3
+SELL_NPC	12	2
+RELEASE_NPC	11	9
+SET_LEVY	6	6
+DONATE_MONEY	13	7
+ANSWER_ROBBERY	4	1
+BUILD_ROOM	10	3
+UPGRADE_ROOM	12	1
+MOVE_TO_ROOM	1	0
+SET_ROLE	7	1
+BUY_FURNITURE	10	2
+MOVE_FURNITURE	10	4
+SELL_FURNITURE	6	0
+MALFORMED	12	0
+ ✓ packages/simulation/src/__tests__/guard-bot.test.ts (8 tests) 10118ms
+     ✓ seed 1 normal completes without a guard failure and reloads in Planning  2443ms
+     ✓ seed 1 easy completes without a guard failure and reloads in Planning  3041ms
+     ✓ seed 2 normal completes without a guard failure and reloads in Planning  1796ms
+     ✓ seed 2 easy completes without a guard failure and reloads in Planning  1824ms
+     ✓ seed 1 normal has the same commands and step hashes in a second generated run  999ms
+
+ Test Files  5 passed (5)
+      Tests  137 passed (137)
+   Start at  10:58:21
+   Duration  11.46s (transform 3.73s, setup 0ms, import 5.28s, tests 13.53s, environment 1ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7e-e3a/delivery/green-vitest-r1.json
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-21T03:58:33.259Z
+
+Phase completed: e3a-green-r1
+UTC end: 2026-12-21T03:58:33.259Z

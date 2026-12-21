@@ -1,0 +1,39 @@
+E3a GREEN r2: EOL-only status clear
+
+Command: git update-index --refresh
+Output:
+packages/simulation/src/__tests__/npc-ntr-command.test.ts: needs update
+packages/simulation/src/__tests__/npc-ntr-hooks.test.ts: needs update
+packages/simulation/src/npc-ntr-command.ts: needs update
+
+Exit code: 1
+
+Command: git status --porcelain
+Output:
+ M packages/simulation/src/__tests__/npc-ntr-command.test.ts
+ M packages/simulation/src/__tests__/npc-ntr-hooks.test.ts
+ M packages/simulation/src/npc-ntr-command.ts
+
+Exit code: 0
+
+Command: git checkout -- packages/simulation/src/__tests__/npc-ntr-command.test.ts packages/simulation/src/__tests__/npc-ntr-hooks.test.ts packages/simulation/src/npc-ntr-command.ts
+Output:
+
+Exit code: 0
+
+Command: git status --porcelain
+Output:
+
+Exit code: 0
+
+Command: git rev-parse HEAD
+Output:
+32946978d08775abaab7c7f78ecbf21d258c4e71
+
+Exit code: 0
+
+Command: git rev-parse 'HEAD^{tree}'
+Output:
+94f8968bf71bfd3d7ce5ca95e748078d98d964fa
+
+Exit code: 0
