@@ -1,9 +1,7 @@
-# E4b — HOLD at RED typecheck
+# E4b r1 — RED HOLD ready for acceptance
 
-Release a6a18cd1, base a098d4d962e27c52c590fdae30a208ff6441e96b, branch feat/p7e-e4b-ntr-body-history. See delivery/RED-REPORT.md for the exact compilation failure, actual baseline39/39 and unrun RED status.
+Release87bba491 on basea098d4d962e27c52c590fdae30a208ff6441e96b. See delivery/RED-REPORT.md and delivery/r1/FAILURES.md for all54 individual failure classifications. Typecheck0,lint0,build0; unit56=14 intended failures+42 passes; browser138=40 intended failures+98 passes; zero unexpected failures/passes or skipped/flaky/global errors.
 
-Step0 continued with15 approved paths and estimate1,160 lines. The new E4b worktree retains eight test-file edits (+387/-15), no product changes. E4a remains intact. Oracle is w/lf with the approved010BB061… hash. npm ci passed; the first failed step was e4b-red-typecheck (one-string fixture factors versus a three-string tuple). No repair or retry attempted.
+The named tuple, import, two-hobby live BUILD fixture and E05 roving-tab authoring fixes ran once with repair-red-r1.cjs. Do not rerun it or author-red.cjs. The original author templates and compilation-HOLD handoff are preserved historical inputs. Use delivery/RED.patch as the current source transfer; delivery/RED-EDIT.json pins final hashes/EOL. Eight test files +413/-15; no product edit, commit or push.
 
-One-time author-red.cjs has run: never rerun it. The four additions.txt files are its input templates, not fixes. Runner HOLD.txt is active. Do not treat intended test coverage as executed results; lint, RED unit/browser and screenshots were not reached.
-
-Next action under two minutes: relay this entire p7e-e4b/ folder add/overwrite-only for a compilation-HOLD release.
+Both E4a and E4b environments remain. RED is not yet accepted. Next action under two minutes: relay this p7e-e4b/ folder add/overwrite-only for the Orchestrator's acceptance; wait for a separate GREEN release.

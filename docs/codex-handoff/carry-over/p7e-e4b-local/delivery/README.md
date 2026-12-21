@@ -1,7 +1,9 @@
-# E4b delivery — compilation HOLD
+# E4b r1 — RED HOLD
 
-Read RED-REPORT.md, then runner/e4b-red-typecheck.txt for the exact first failure. Base a098d4d962e27c52c590fdae30a208ff6441e96b. The pre-edit baseline passed39/39; the prepared RED has not run because typecheck exited1.
+Read RED-REPORT.md, then r1/FAILURES.md for all54 individual classifications. RED-RESULTS.json records actual exits/totals. Typecheck0,lint0,build0; unit56=14 intended failures+42 passes; browser138=40 intended failures+98 passes. Zero unexpected failures/passes, skipped/flaky/global errors.
 
-STEP0-CHECK.md and allowlist.json pin the approved15-path subset. RED.patch is the eight-file test-only diff; RED-EDIT.json retains original/current hashes and EOL/BOM. ORACLE.json proves the single approved r4 restore. RED-RESULTS.json is the machine-readable handoff. SHA256SUMS.txt covers every delivery file except itself.
+Base/HEAD a098d4d962e27c52c590fdae30a208ff6441e96b, tree919ead50e5ced1819d3164f688499e1176b1efc4. RED.patch is the final eight-file test-only diff (+413/-15), with RED-EDIT.json and RED-REPAIR-r1.json byte/EOL records. Nothing staged. No product edit, commit or push.
 
-Retain both E4a and E4b environments. No product edits, commit or push. Do not re-run the one-time author-red.cjs. Runner HOLD.txt remains active. Relay the parent p7e-e4b/ folder add/overwrite-only for the owner/Orchestrator release before further runner work.
+The old compilation HOLD handoff is preserved in hold-red-typecheck/. The released runner marker is runner/released/HOLD-e4b-red-typecheck.txt. New repair-red-r1.cjs ran once; author-red.cjs and its historical templates must never be rerun. Final transferable source is RED.patch. Raw reports, every case and109 artifact files are preserved in r1/. SHA256SUMS.txt covers the delivery except itself.
+
+Both E4a and E4b worktrees/branches remain. Stop at RED HOLD for Orchestrator acceptance; do not begin GREEN. Next action under two minutes: relay parent p7e-e4b/ add/overwrite-only to carry-over/p7e-e4b-local/.

@@ -1,0 +1,39 @@
+{
+  "status": "HOLD_RED_TYPECHECK",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "release": "a6a18cd1dde6fb783967db202aaa1cdc3cd85c1f",
+  "base": "a098d4d962e27c52c590fdae30a208ff6441e96b",
+  "head": "a098d4d962e27c52c590fdae30a208ff6441e96b",
+  "tree": "919ead50e5ced1819d3164f688499e1176b1efc4",
+  "branch": "feat/p7e-e4b-ntr-body-history",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b",
+  "delivery": "C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery",
+  "step0": { "result": "CONTINUE", "allowlistPaths": 15, "approvedUnionPaths": 21, "ownerDecisions": [], "estimatedChangedLines": 1160, "range": [1000, 1400], "evidence": "STEP0-CHECK.md" },
+  "oracle": { "repairAppliedOnce": true, "eol": "i/lf w/lf", "sha256": "010BB061277F8E605B58BE59C5A67B2F909A307BBE10A7A092E4956382070834", "evidence": "ORACLE.json" },
+  "install": { "exitCode": 0, "newDependencies": false, "evidence": "runner/e4b-install.txt" },
+  "baseline": { "exitCode": 0, "unitPassed": 39, "unitFailed": 0, "unitTotal": 39, "filesPassed": 2, "evidence": "runner/e4b-baseline.txt" },
+  "red": {
+    "typecheck": { "exitCode": 1, "errors": 1, "warnings": 0, "evidence": "runner/e4b-red-typecheck.txt" },
+    "lint": { "status": "NOT_RUN_STOP_RULE" },
+    "unit": { "status": "NOT_RUN_STOP_RULE", "total": null, "passed": null, "failed": null, "intendedFailures": [], "controlsPassed": [] },
+    "e2e": { "status": "NOT_RUN_STOP_RULE", "total": null, "passed": null, "failed": null, "intendedFailures": [], "controlsPassed": [] },
+    "screenshots": { "status": "NOT_REACHED", "paths": [] }
+  },
+  "hold": {
+    "phase": "e4b-red-typecheck",
+    "location": "packages/ui/src/__tests__/npc-ntr-view.test.ts:322:52",
+    "cause": "New E4B_R02 fixture has one intent factor; the existing contract requires a three-string tuple.",
+    "exactDiagnostic": "Type '[string]' is not assignable to type '[string, string, string]'. Source has 1 element(s) but target requires 3.",
+    "utcEnd": "2026-12-21T11:42:32.030Z",
+    "attempts": 1,
+    "fixApplied": false,
+    "retried": false,
+    "evidence": "runner/HOLD.txt"
+  },
+  "diff": { "files": 8, "insertions": 387, "deletions": 15, "changedLines": 402, "productFiles": 0, "allWithinAllowlist": true, "evidence": "RED.patch" },
+  "commit": null,
+  "push": null,
+  "retained": ["p7e-e4a worktree and branch: cleanup needs a separate owner decision", "p7e-e4b worktree and branch: reviewable RED preparation and HOLD"],
+  "next": "Relay p7e-e4b add/overwrite-only for the Orchestrator's compilation-HOLD release; do not re-run author-red.cjs."
+}

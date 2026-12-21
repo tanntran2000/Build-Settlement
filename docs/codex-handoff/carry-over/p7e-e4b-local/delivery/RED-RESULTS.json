@@ -1,39 +1,148 @@
 {
-  "status": "HOLD_RED_TYPECHECK",
-  "model": "gpt-6.1-sol",
-  "effort": "xhigh",
-  "release": "a6a18cd1dde6fb783967db202aaa1cdc3cd85c1f",
-  "base": "a098d4d962e27c52c590fdae30a208ff6441e96b",
-  "head": "a098d4d962e27c52c590fdae30a208ff6441e96b",
-  "tree": "919ead50e5ced1819d3164f688499e1176b1efc4",
-  "branch": "feat/p7e-e4b-ntr-body-history",
-  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b",
-  "delivery": "C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery",
-  "step0": { "result": "CONTINUE", "allowlistPaths": 15, "approvedUnionPaths": 21, "ownerDecisions": [], "estimatedChangedLines": 1160, "range": [1000, 1400], "evidence": "STEP0-CHECK.md" },
-  "oracle": { "repairAppliedOnce": true, "eol": "i/lf w/lf", "sha256": "010BB061277F8E605B58BE59C5A67B2F909A307BBE10A7A092E4956382070834", "evidence": "ORACLE.json" },
-  "install": { "exitCode": 0, "newDependencies": false, "evidence": "runner/e4b-install.txt" },
-  "baseline": { "exitCode": 0, "unitPassed": 39, "unitFailed": 0, "unitTotal": 39, "filesPassed": 2, "evidence": "runner/e4b-baseline.txt" },
-  "red": {
-    "typecheck": { "exitCode": 1, "errors": 1, "warnings": 0, "evidence": "runner/e4b-red-typecheck.txt" },
-    "lint": { "status": "NOT_RUN_STOP_RULE" },
-    "unit": { "status": "NOT_RUN_STOP_RULE", "total": null, "passed": null, "failed": null, "intendedFailures": [], "controlsPassed": [] },
-    "e2e": { "status": "NOT_RUN_STOP_RULE", "total": null, "passed": null, "failed": null, "intendedFailures": [], "controlsPassed": [] },
-    "screenshots": { "status": "NOT_REACHED", "paths": [] }
-  },
-  "hold": {
-    "phase": "e4b-red-typecheck",
-    "location": "packages/ui/src/__tests__/npc-ntr-view.test.ts:322:52",
-    "cause": "New E4B_R02 fixture has one intent factor; the existing contract requires a three-string tuple.",
-    "exactDiagnostic": "Type '[string]' is not assignable to type '[string, string, string]'. Source has 1 element(s) but target requires 3.",
-    "utcEnd": "2026-12-21T11:42:32.030Z",
-    "attempts": 1,
-    "fixApplied": false,
-    "retried": false,
-    "evidence": "runner/HOLD.txt"
-  },
-  "diff": { "files": 8, "insertions": 387, "deletions": 15, "changedLines": 402, "productFiles": 0, "allWithinAllowlist": true, "evidence": "RED.patch" },
-  "commit": null,
-  "push": null,
-  "retained": ["p7e-e4a worktree and branch: cleanup needs a separate owner decision", "p7e-e4b worktree and branch: reviewable RED preparation and HOLD"],
-  "next": "Relay p7e-e4b add/overwrite-only for the Orchestrator's compilation-HOLD release; do not re-run author-red.cjs."
+    "status":  "RED_COMPLETE_HOLD",
+    "acceptance":  "PENDING_ORCHESTRATOR",
+    "model":  "gpt-6.1-sol",
+    "effort":  "xhigh",
+    "release":  "87bba49131d93efa11b16beddf3431690b2ee9e6",
+    "originalRelease":  "a6a18cd1dde6fb783967db202aaa1cdc3cd85c1f",
+    "base":  "a098d4d962e27c52c590fdae30a208ff6441e96b",
+    "head":  "a098d4d962e27c52c590fdae30a208ff6441e96b",
+    "tree":  "919ead50e5ced1819d3164f688499e1176b1efc4",
+    "branch":  "feat/p7e-e4b-ntr-body-history",
+    "worktree":  "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b",
+    "delivery":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery",
+    "step0":  {
+                  "result":  "CONTINUE_ACCEPTED",
+                  "allowlistPaths":  15,
+                  "approvedUnionPaths":  21,
+                  "estimatedChangedLines":  1160,
+                  "ownerDecisions":  [
+
+                                     ],
+                  "evidence":  "STEP0-CHECK.md"
+              },
+    "oracle":  {
+                   "eol":  "i/lf w/lf",
+                   "sha256":  "010BB061277F8E605B58BE59C5A67B2F909A307BBE10A7A092E4956382070834",
+                   "r1Change":  false,
+                   "evidence":  "ORACLE.json"
+               },
+    "baseline":  {
+                     "exitCode":  0,
+                     "unitTotal":  39,
+                     "passed":  39,
+                     "failed":  0,
+                     "files":  2,
+                     "evidence":  "runner/e4b-baseline.txt"
+                 },
+    "authoringRepair":  {
+                            "oneTimeHelper":  "repair-red-r1.cjs",
+                            "originalAuthorReRun":  false,
+                            "testFiles":  3,
+                            "productFiles":  0,
+                            "rootCause":  "One hobby violates the exactly-two-distinct-known-hobbies live-state contract before BUILD.",
+                            "evidence":  "RED-REPAIR-r1.json",
+                            "priorHold":  "runner/released/HOLD-e4b-red-typecheck.txt",
+                            "priorHandoff":  "hold-red-typecheck/"
+                        },
+    "typecheck":  {
+                      "exitCode":  0,
+                      "errors":  0,
+                      "warnings":  0,
+                      "evidence":  "runner/e4b-red-typecheck-r1.txt"
+                  },
+    "lint":  {
+                 "exitCode":  0,
+                 "evidence":  "runner/e4b-red-lint-r1.txt"
+             },
+    "build":  {
+                  "exitCode":  0,
+                  "evidence":  "runner/e4b-red-build-r1.txt"
+              },
+    "red":  {
+                "unit":  {
+                             "childExitCode":  1,
+                             "runnerExitCode":  0,
+                             "total":  56,
+                             "passed":  42,
+                             "failed":  14,
+                             "targetFailures":  13,
+                             "changedPinFailures":  1,
+                             "unexpected":  [
+
+                                            ],
+                             "pending":  0,
+                             "evidence":  "r1/unit.json",
+                             "classification":  "r1/UNIT-CLASSIFICATION.json"
+                         },
+                "e2e":  {
+                            "childExitCode":  1,
+                            "runnerExitCode":  0,
+                            "total":  138,
+                            "passed":  98,
+                            "failed":  40,
+                            "targetFailures":  26,
+                            "changedPinFailures":  14,
+                            "unexpected":  [
+
+                                           ],
+                            "skipped":  0,
+                            "flaky":  0,
+                            "globalErrors":  [
+
+                                             ],
+                            "durationMs":  579980.141,
+                            "evidence":  "r1/browser.json",
+                            "classification":  "r1/BROWSER-CLASSIFICATION.json"
+                        },
+                "everyFailure":  "r1/FAILURES.md",
+                "bodyScreenshots":  {
+                                        "status":  "NOT_REACHED_AT_MISSING_BODY_TAB",
+                                        "paths":  [
+
+                                                  ]
+                                    },
+                "e09":  {
+                            "status":  "E4B_TARGET_AFTER_PASSED_EXISTING_AUDIT",
+                            "samplesPerDesktopWidth":  28,
+                            "newBodyDateVisits":  "NOT_REACHED",
+                            "thresholdChanges":  false
+                        },
+                "newBrowserControls":  {
+                                           "total":  4,
+                                           "passed":  4,
+                                           "cases":  [
+                                                         "Real Slum Brothel menu BUILD at1280/1600",
+                                                         "Stored Brothel refusal import/Force at1280/1600"
+                                                     ]
+                                       }
+            },
+    "diff":  {
+                 "files":  8,
+                 "insertions":  413,
+                 "deletions":  15,
+                 "changedLines":  428,
+                 "productFiles":  0,
+                 "stagedFiles":  [
+
+                                 ],
+                 "allWithinAllowlist":  true,
+                 "patch":  "RED.patch",
+                 "patchSha256":  "507c452bf97bd5f367f02f774aba3e2c2c903d4bc8c9252754b98ee530b1c5a5",
+                 "editRecord":  "RED-EDIT.json",
+                 "stat":  "DIFF-STAT.txt"
+             },
+    "artifacts":  {
+                      "browserFiles":  109,
+                      "path":  "r1/browser-artifacts",
+                      "mapping":  "r1/ATTACHMENT-MAP.json"
+                  },
+    "commit":  null,
+    "push":  null,
+    "pr":  null,
+    "retained":  [
+                     "p7e-e4a worktree and branch: separate owner cleanup decision",
+                     "p7e-e4b worktree and branch: RED HOLD evidence and pending acceptance"
+                 ],
+    "next":  "Relay p7e-e4b add/overwrite-only for Orchestrator RED acceptance. Await a separate GREEN release."
 }

@@ -1,5 +1,5 @@
 diff --git a/packages/ui/src/__tests__/npc-ntr-view.test.ts b/packages/ui/src/__tests__/npc-ntr-view.test.ts
-index 26cd6f4c..29a0864d 100644
+index 26cd6f4c..eb57fccf 100644
 --- a/packages/ui/src/__tests__/npc-ntr-view.test.ts
 +++ b/packages/ui/src/__tests__/npc-ntr-view.test.ts
 @@ -1,3 +1,5 @@
@@ -113,10 +113,10 @@ index 26cd6f4c..29a0864d 100644
 +  });
 +  it('E4B_R02 NTR follows the existing categories and precedes the closing intent', () => {
 +    const s = fixture(), n = s.npcs[0], id = n.character.id;
-+    n.intent = { id: 'rest', week: 2, hobby: null, factors: ['high Stress'] };
++    n.intent = { id: 'rest', week: 2, hobby: null, factors: ['high Stress', 'sad', 'high Arousal'] };
 +    const report = { week: 1, interactions: { actions: [{ npcId: id, action: 'talk' as const, outcome: 'done' as const }],
 +      requests: [id], expired: [], ntr: [{ npcId: id, line: 'warning' as const, text: 'Exact emitted warning.' }] } };
-+    expect(reportGroups(report, s.npcs)).toStrictEqual([{ npcId: id, name: 'Rhea', lines: ['Talk · Done', 'Request made', 'Exact emitted warning.', 'Rested: high Stress.'] }]);
++    expect(reportGroups(report, s.npcs)).toStrictEqual([{ npcId: id, name: 'Rhea', lines: ['Talk · Done', 'Request made', 'Exact emitted warning.', 'Rested: high Stress, sad, high Arousal.'] }]);
 +  });
 +  it('E4B_CONTROL report without NTR preserves existing groups exactly', () => {
 +    const s = fixture(), id = s.npcs[0].character.id;
@@ -250,10 +250,10 @@ index d0efbf12..e9c58403 100644
      } finally {
        const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });
 diff --git a/tests/e2e/npc-ntr.helpers.ts b/tests/e2e/npc-ntr.helpers.ts
-index 1251956d..ec5b97f2 100644
+index 1251956d..a5f1a78a 100644
 --- a/tests/e2e/npc-ntr.helpers.ts
 +++ b/tests/e2e/npc-ntr.helpers.ts
-@@ -140,3 +140,90 @@ export async function endNtrWeek(page: Page) {
+@@ -140,3 +140,110 @@ export async function endNtrWeek(page: Page) {
    await go(page, 'city'); await keyActivate(page, page.getByTestId('life-end-week'));
    await expect(page.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
  }
@@ -297,13 +297,33 @@ index 1251956d..ec5b97f2 100644
 +}
 +export function ntrDateFixture(brothel = false, tavern = true): NtrSession {
 +  let s = ntrFixture(); s.npcs[0].ntr = core.emptyNtr(); s.npcs[0].body = {};
-+  expect(core.NPC_INTERACTION.actions.date.hobbyMatch.tavern).toBe('music'); s.npcs[0].life.hobbies = ['music'];
++  expect(core.NPC_INTERACTION.actions.date.hobbyMatch.tavern).toBe('music'); s.npcs[0].life.hobbies = ['music', 'reading'];
 +  s.npcs[0].life.mind = 50; s.npcs[0].household.obedience = 100;
++  function build(tileId: string, typeId: 'tavern' | 'brothel') {
++    expect(s.city.phase, 'E4B BUILD starts in planning').toBe('planning');
++    expect(Number.isSafeInteger(s.city.revision), 'E4B BUILD uses the current revision').toBe(true);
++    expect(s.player.actions.week).toBe(s.city.world.week);
++    expect(s.city.society!.wallRing).toBeGreaterThanOrEqual(2);
++    expect(s.city.society!.pendingCard).toBeNull(); expect(s.player.purse.robbery).toBeNull();
++    expect(s.player.actions.pending).toBeNull();
++    expect(s.npcs[0].life.hobbies).toStrictEqual(['music', 'reading']);
++    expect(core.isLiveCharacterLifeSessionState(s), 'E4B BUILD input is a complete live state').toBe(true);
++    s = ntrCodec(s);
++    const tile = s.city.tiles.find(row => row.id === tileId)!; expect(tile, 'E4B BUILD target tile exists').toBeDefined();
++    expect(tile.building, 'E4B BUILD target is empty').toBeNull();
++    expect(core.TRIAL_BUILDINGS[typeId].terrain).toContain(tile.terrain);
++    for (const resource of ['gold', 'wood', 'iron'] as const) expect(stock(s)[resource], 'E4B BUILD has ' + resource).toBeGreaterThanOrEqual(core.TRIAL_BUILDINGS[typeId].cost[resource]);
++    const revision = s.city.revision;
++    s = ntrAct(s, 'BUILD', { tileId, typeId }).next;
++    expect(s.city.revision).toBe(revision + 1);
++    expect(s.city.tiles.find(row => row.id === tileId)!.building).toMatchObject({ typeId, level: 1, workers: 0, enabled: true });
++    s = ntrCodec(s);
++  }
 +  if (tavern) {
-+    s = ntrAct(s, 'BUILD', { tileId: 'service-1', typeId: 'tavern' }).next;
++    build('service-1', 'tavern');
 +    s = ntrAct(s, 'SET_WORKERS', { tileId: 'service-1', workers: core.buildingWorkerCap('tavern', 1) }).next;
 +  }
-+  if (brothel) s = ntrAct(s, 'BUILD', { tileId: 'slum-1', typeId: 'brothel' }).next;
++  if (brothel) build('slum-1', 'brothel');
 +  expect(core.actionPointsLeft(s)).toBe(5); expect(s.player.actions.pending).toBeNull();
 +  expect(s.city.tiles.some(t => t.building?.typeId === 'brothel')).toBe(brothel);
 +  if (brothel) expect(s.city.tiles.find(t => t.id === 'slum-1')!.building!.workers).toBe(0);
@@ -345,7 +365,7 @@ index 1251956d..ec5b97f2 100644
 +  await keyActivate(page, submit); expect(await exportLife(page)).toStrictEqual(blocked);
 +}
 diff --git a/tests/e2e/npc-ntr.spec.ts b/tests/e2e/npc-ntr.spec.ts
-index 4d4c1bed..b560de32 100644
+index 4d4c1bed..0927c5e9 100644
 --- a/tests/e2e/npc-ntr.spec.ts
 +++ b/tests/e2e/npc-ntr.spec.ts
 @@ -1,13 +1,13 @@
@@ -354,7 +374,7 @@ index 4d4c1bed..b560de32 100644
 -import { exportLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
 -import { boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
 +import { exportLife, go, keyActivate, keyPost, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
-+import { bodyDetails, bodyPanel, bodyPartNames, bodyScreenshot, chooseDateVenue, ntrBodyFixture, ntrDateFixture, boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
++import { bodyDetails, bodyPanel, bodyPartNames, bodyScreenshot, chooseDateVenue, ntrBodyFixture, ntrDateFixture, boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openBody, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
  
  for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', () => {
    test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
@@ -375,7 +395,7 @@ index 4d4c1bed..b560de32 100644
        await expect(relationship(page).getByRole('button', { name: 'Plead', exact: true })).toHaveCount(0);
      }
    });
-@@ -151,3 +152,138 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
+@@ -151,3 +152,144 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
      expect(await exportLife(page)).toStrictEqual(s);
    });
  });
@@ -432,13 +452,19 @@ index 4d4c1bed..b560de32 100644
 +    await expect(detail.getByRole('table', { name: 'Mouth acts', exact: true }).getByRole('row')).toHaveCount(4); expect(await exportLife(page)).toStrictEqual(s);
 +  });
 +  test('E4B_E05 History removes per-part counters while preserving general past and recent20', async ({ page }) => {
-+    const s = await openNtr(page, ntrBodyFixture()); await keyActivate(page, ntrSheet(page).getByRole('tab', { name: 'History', exact: true }));
++    const s = await openNtr(page, ntrBodyFixture());
++    await expect(ntrSheet(page).getByRole('tab', { name: 'Body history', exact: true }), 'E4B_TARGET: Body history tab is available').toBeVisible();
++    await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('End');
++    await expect(ntrSheet(page).getByRole('tab', { name: 'History', exact: true })).toBeFocused();
 +    const history = ntrSheet(page).getByRole('tabpanel', { name: 'History', exact: true }); await expect(history).toBeVisible();
 +    await expect(history.getByRole('region', { name: 'Starting past', exact: true }).locator('dt'), 'E4B_TARGET: only general past remains').toHaveText(['Outsider partners', 'Brothel customers', 'Threesome', 'With another NPC']);
 +    await expect(history.getByRole('region', { name: 'Starting past', exact: true }).locator('dd')).toHaveText(['2', '3', '4', '5']);
 +    await expect(history.getByRole('region', { name: 'Other', exact: true }).locator('dt')).toHaveText(['Travel note']);
 +    await expect(history.getByRole('list', { name: 'Recent events', exact: true }).getByRole('listitem')).toHaveText(Array.from({ length: 20 }, (_, i) => 'Week 1 · Year 1 · ' + (i % 2 ? 'Post assigned' : 'Birthday')));
-+    await keyActivate(page, ntrSheet(page).getByRole('tab', { name: '18+', exact: true })); await expect(ntrSheet(page).getByRole('tabpanel', { name: '18+', exact: true }).getByRole('progressbar')).toHaveCount(5);
++    await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('Home');
++    await page.keyboard.press('ArrowRight'); await page.keyboard.press('ArrowRight');
++    await expect(ntrSheet(page).getByRole('tab', { name: '18+', exact: true })).toBeFocused();
++    await expect(ntrSheet(page).getByRole('tabpanel', { name: '18+', exact: true }).getByRole('progressbar')).toHaveCount(5);
 +    expect(await exportLife(page)).toStrictEqual(s);
 +  });
 +  test('E4B_E06 missing Brothel is explained and selection stays presentation-only', async ({ page }) => {
