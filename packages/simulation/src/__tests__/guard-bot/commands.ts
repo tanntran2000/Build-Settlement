@@ -344,13 +344,18 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       return { npcId, homeTileId: target, ...(target === 'estate-1' ? { roomId } : {}) };
     }
     case 'NPC_ACTION': {
+      const venues = [
+        ...(c.buildings.some(t => t.building?.typeId === 'tavern' && t.building.enabled && t.building.workers === buildingWorkerCap('tavern', t.building.level)) ? ['tavern'] : []),
+        ...(c.buildings.some(t => t.building?.typeId === 'brothel') ? ['brothel'] : []),
+      ];
       const actions = ['talk', 'praise', 'discipline', 'intimacy',
         ...(c.items.storage.length ? ['gift'] : []),
         ...(anyNpc?.postTileId !== null && anyNpc ? ['orderRest'] : []),
-        ...(c.buildings.some(t => t.building?.typeId === 'tavern' && t.building.enabled) ? ['date'] : [])];
+        ...(venues.length ? ['date'] : [])];
       const action = pick(actions, random, 'talk');
       return { npcId, action, ...(action === 'gift' ? { itemId: pick(c.items.storage, random, c.items.storage[0])?.item.id ?? 0 } : {}),
-        ...(action === 'intimacy' ? { part: pick(parts, random, 'hand') } : {}) };
+        ...(action === 'intimacy' ? { part: pick(parts, random, 'hand') } : {}),
+        ...(action === 'date' ? { venue: pick(venues, random, 'tavern') } : {}) };
     }
     case 'ANSWER_REFUSAL': return { choice: random() < 0.8 ? 'accept' : 'force' };
     case 'ANSWER_SECRET': {

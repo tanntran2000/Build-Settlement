@@ -1285,6 +1285,10 @@ const interactionText: InteractionRule = (value, path) => {
     if (typeof value !== 'string' || !value.length || value.length > 64 || value.trim() !== value)
         interactionBad(path, 'expected nonempty trimmed text of at most 64 characters');
 };
+const interactionDateText: InteractionRule = (value, path) => {
+    interactionText(value, path);
+    if (!(value as string).includes('{venue}')) interactionBad(path, 'expected {venue}');
+};
 const interactionBounds = (percent: boolean): InteractionRule => (value, path) => {
     const entries = readDenseArray(value);
     if (!entries || entries.length !== 2 || entries.some(n => !Number.isSafeInteger(n) || (n as number) < 0 || percent && (n as number) > 100) ||
@@ -1321,7 +1325,7 @@ export function validateNpcInteraction(value: unknown): NpcInteractionCatalog {
             lazy: { restMultiplier: m, workStressMultiplier: m }, greedy: { giftMultiplier: m, talkMultiplier: m },
             impatient: { requestMultiplier: m }, proud: { praiseMultiplier: m, disciplineResentmentMultiplier: m },
         },
-        history: { talk: interactionText, gift: interactionText, date: interactionText, intimacy: interactionText,
+        history: { talk: interactionText, gift: interactionText, date: interactionDateText, intimacy: interactionText,
             praise: interactionText, discipline: interactionText, orderRest: interactionText },
     });
     const data = value as NpcInteractionCatalog;

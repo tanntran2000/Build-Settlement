@@ -5,6 +5,8 @@ import { MANSION_TILE_ID } from '../mansion/rules.js';
 import { NPC_BONDS } from '../bonds/catalog.js';
 import { lordTraitTier } from '../bonds/rules.js';
 import { NPC_INTERACTION } from './catalog.js';
+import { NPC_NTR } from '../ntr/catalog.js';
+import { npcLevel, onRoute } from '../ntr/rules.js';
 import type { NpcInteraction, PlayerActionLog } from './types.js';
 
 export function createNpcInteraction(): NpcInteraction {
@@ -67,12 +69,14 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
     if (trait.id === 'novelty' && npc.interaction.lastActionWeek[action] === session.player.actions.week - 1)
       novelty += Math.trunc(rules.traits.novelty.repeatPenalty * trait.strength / 100);
   }
+  const tier = npcLevel(npc.ntr).tier;
+  const outside = !npc.ntr.letGo && onRoute(session, npc) && tier !== 'pure' ? NPC_NTR.tierBehaviour[tier].consent : 0;
   return chance([
     ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
     ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
-    ['privacy', privacy], ['repeat action', novelty],
+    ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
   ], rules.consent.clamp);
 }
 

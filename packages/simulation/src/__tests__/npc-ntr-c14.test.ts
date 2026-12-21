@@ -89,6 +89,7 @@ it('C15_F1 successful force closes the Hall servant route before validation with
   next.character.needs.intimacy = 100; next.interaction.lastActionWeek.intimacy = week; next.interaction.forcedThisTerm = 1;
   next.life.history = { counters: { 'withPlayer.hand': 1, forcedByPlayer: 1, 'player.intimacy': 1 },
     recent: [{ week, kind: 'You shared a private moment.' }] };
+  next.body.hand = { acts: { handjob: { player: 1 } }, how: { together: 1, cheating: 0, shared: 0 } };
   next.ntr.planned = null; next.ntr.choice = null; expected.player.needs.arousal = 25;
   expected.player.actions.entries[0].outcome = 'forced'; expected.player.actions.pending = null; expected.city.revision++;
   expect(result.next).toStrictEqual(expected); expect(result.next.npcs[0].ntr === npc.ntr).toBe(false);
