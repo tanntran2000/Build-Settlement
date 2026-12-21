@@ -52,181 +52,6 @@ index 54a162b7..0dda0163 100644
      {:else if area === 'inventory'}
        {#if inventory}{@render inventory()}{/if}
      {:else if area === 'work'}
-diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
-index 1defeb83..6b2f28c1 100644
---- a/packages/ui/src/NpcSheet.svelte
-+++ b/packages/ui/src/NpcSheet.svelte
-@@ -6,19 +6,22 @@
-   import { buildNpcSheetView } from './npc-sheet-view.js';
-   import NpcActionsPanel from './NpcActionsPanel.svelte';
-   import NpcBondsPanel from './NpcBondsPanel.svelte';
-+  import NpcRelationshipTab from './NpcRelationshipTab.svelte';
-+  import type { NtrUiContext } from './npc-ntr-view.js';
- 
-   interface Props {
-     npc: WorldNpc;
-     session?: CharacterLifeSessionState;
-+    ntrContext?: NtrUiContext;
-     oncommand?: (type: string, fields?: Record<string, unknown>) => boolean;
-     age: number;
-     description: Snippet;
-     notice?: Snippet;
-   }
- 
--  let { npc, session, oncommand, description, notice }: Props = $props();
-+  let { npc, session, ntrContext = null, oncommand, description, notice }: Props = $props();
-   const id = $props.id();
--  const tabs = ['Profile', 'Skills', '18+', 'History'] as const;
-+  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
-   const buttons: HTMLButtonElement[] = [];
-   let selected = $state(0);
-   const sheet = $derived(buildNpcSheetView(npc));
-@@ -139,6 +142,9 @@
-               ></progress>
-             </div>
-           {/each}
-+        {:else if name === 'Relationship'}
-+          {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
-+          {:else}<p>Relationship data unavailable.</p>{/if}
-         {:else}
-           <div class="history-groups">
-             {#each sheet.history.groups as group}
-diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
-index c8fc8d5b..68fbc819 100644
---- a/packages/ui/src/TileManagement.svelte
-+++ b/packages/ui/src/TileManagement.svelte
-@@ -336,7 +336,7 @@
-     {#snippet characters()}
-       {#if outside && npcs && player && profiles}
-         {#key uiEpoch}
--        <CharacterLifeCharacters bind:this={lifeCharacters} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
-+        <CharacterLifeCharacters bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
-           onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles } = next); saveNotice = ''; error = ''; }} />
-         {/key}
-       {/if}
-diff --git a/packages/ui/src/__tests__/npc-sheet-view.test.ts b/packages/ui/src/__tests__/npc-sheet-view.test.ts
-index 787c53e9..4942ef18 100644
---- a/packages/ui/src/__tests__/npc-sheet-view.test.ts
-+++ b/packages/ui/src/__tests__/npc-sheet-view.test.ts
-@@ -122,3 +122,18 @@ describe('NPC sheet projection', () => {
-     expect(JSON.stringify(npc.life.history)).toBe(before);
-   });
- });
-+
-+describe('E4a sheet integration', () => {
-+  it('E4A_SHEET preserves existing Profile Skills adult and History data through a Relationship read', () => {
-+    const created = createCharacterLifeSession(12345, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
-+    if (!created.success) throw Error(created.error.message);
-+    const session = withNpcs(created.value, [{ week: 1, source: 'guild', slot: 0 }]);
-+    const npc = session.npcs[0], before = JSON.stringify(session), sheet = project()(npc);
-+    const ntrModules = import.meta.glob<Record<string, unknown>>('../npc-ntr-view.ts', { eager: true });
-+    const fn: unknown = ntrModules['../npc-ntr-view.ts']?.npcNtrView;
-+    expect(typeof fn, 'E4A_TARGET: Relationship projection is required').toBe('function');
-+    const ntr = (fn as (s: typeof session, id: string) => { bond: { live: number } } | null)(session, npc.character.id);
-+    expect(ntr).not.toBeNull(); ntr!.bond.live = 0;
-+    expect(project()(npc)).toStrictEqual(sheet); expect(JSON.stringify(session)).toBe(before);
-+  });
-+});
-diff --git a/packages/ui/src/npc-actions-view.ts b/packages/ui/src/npc-actions-view.ts
-index fabf384c..88f00c03 100644
---- a/packages/ui/src/npc-actions-view.ts
-+++ b/packages/ui/src/npc-actions-view.ts
-@@ -7,7 +7,7 @@ export function npcActionsView(session: CharacterLifeSessionState, npcId: string
-   const target = pending ? session.npcs.find(row => row.character.id === pending.npcId) : undefined;
-   return {
-     left: actionPointsLeft(session), budget: NPC_INTERACTION.actionPointsPerWeek,
--    buttons: INTERACTION_ACTIONS.map((action: InteractionAction) => {
-+    buttons: INTERACTION_ACTIONS.filter(action => !npc?.ntr.letGo || (action !== 'date' && action !== 'intimacy')).map((action: InteractionAction) => {
-       const reason = npcActionAvailability(session, npcId, action, session.city.society!.items.storage[0]?.item.id);
-       const chance = npc && (action === 'date' || action === 'intimacy') ? consentChance(session, npc, action) : null;
-       return { action, enabled: reason === null, reason: reason?.message ?? null,
-diff --git a/tests/e2e/character-life-navigation.helpers.ts b/tests/e2e/character-life-navigation.helpers.ts
-index b062c85e..5c8bc147 100644
---- a/tests/e2e/character-life-navigation.helpers.ts
-+++ b/tests/e2e/character-life-navigation.helpers.ts
-@@ -133,8 +133,8 @@ export async function expectOneCharacterWindow(page: Page) {
-     await tabs.getByRole('tab', { name: 'Description', exact: true, selected: true }).count() === 1;
-   await expect(characters.getByRole('tablist')).toHaveCount(hasSheet ? 2 : 1);
-   await expect(characters.getByRole('tabpanel')).toHaveCount(hasSheet ? 2 : 1);
--  expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 5 : 1);
--  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']);
-+  expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 6 : 1);
-+  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']);
- }
- 
- export async function go(page: Page, destination: LifeDestination): Promise<void> {
-diff --git a/tests/e2e/npc-actions.spec.ts b/tests/e2e/npc-actions.spec.ts
-index 08a04dd0..1899dcd5 100644
---- a/tests/e2e/npc-actions.spec.ts
-+++ b/tests/e2e/npc-actions.spec.ts
-@@ -116,7 +116,7 @@ for (const width of [1280, 1600]) {
-       const reportPart = notice(page, opening).getByLabel('Part', { exact: true }); await expect(reportPart).toHaveAttribute('aria-disabled', 'true'); expect(await reportPart.evaluate(n => (n as HTMLSelectElement).disabled)).toBe(false); await expect(reportPart).toHaveAccessibleDescription('Plan next week to answer notices.'); await tabTo(page, reportPart); await expect(reportPart).toBeFocused();
-     });
-     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
--      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); }
-+      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }
-     });
-     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
-       for (const result of ['success', 'failure'] as const) {
-diff --git a/tests/e2e/npc-bonds.spec.ts b/tests/e2e/npc-bonds.spec.ts
-index 2ee64951..d0efbf12 100644
---- a/tests/e2e/npc-bonds.spec.ts
-+++ b/tests/e2e/npc-bonds.spec.ts
-@@ -1,4 +1,5 @@
- import { writeFile } from 'node:fs/promises';
-+import { auditNtrControls } from './npc-ntr.helpers.js';
- import { expect, test, type Locator, type Page } from '@playwright/test';
- import * as core from '@haven/core';
- import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
-@@ -127,7 +128,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',
-     await expect(bonds(page).locator('[data-intent-factors] li')).toHaveText(['low Stress', 'a venue is open', 'high Arousal']);
-     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();
-     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();
--    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); expect(await exportLife(page)).toStrictEqual(s);
-+    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);
-   });
-   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02
-     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);
-@@ -253,6 +254,8 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',
-     const metrics: Awaited<ReturnType<typeof measure>>[] = [];
-     try {
-       for (const name of ['Accept', 'Punish', 'Use']) { await tabTo(page, card.getByRole('button', { name, exact: true })); await audit(page, sheet(page), metrics); }
-+      await auditNtrControls(page, async root => { await audit(page, root, metrics); });
-+      await boot(page, s); await show(page, npc(s).character.id);
-     } finally {
-       const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });
-     }
-diff --git a/tests/e2e/npc-sheet.spec.ts b/tests/e2e/npc-sheet.spec.ts
-index 82aa03b0..40dad183 100644
---- a/tests/e2e/npc-sheet.spec.ts
-+++ b/tests/e2e/npc-sheet.spec.ts
-@@ -6,7 +6,7 @@ import {
-   characterWindow, expectReport, exportLife, go, importLife, makeLifeWithNpcs, reportRegion, selectArea, selectPerson, tabTo,
- } from './character-life-navigation.helpers.ts';
- 
--const names = ['Profile', 'Skills', '18+', 'History'] as const;
-+const names = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
- type SheetTab = typeof names[number];
- const desktops = [{ width: 1280, height: 900 }, { width: 1600, height: 1000 }];
- const narrow = [{ width: 320, height: 812 }, { width: 375, height: 812 }];
-@@ -226,7 +226,7 @@ for (const viewport of desktops) test.describe('NPC sheet at ' + viewport.width
-       expect(await currentPanel.getAttribute('aria-labelledby')).toBe(await current.getAttribute('id'));
-       await expect(sheet(page).locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
-       await expect(sheet(page).getByRole('tabpanel')).toHaveCount(1);
--      await expect(sheet(page).locator('[role="tabpanel"][hidden]')).toHaveCount(3);
-+      await expect(sheet(page).locator('[role="tabpanel"][hidden]')).toHaveCount(4);
-       expect(await currentPanel.getAttribute('tabindex')).toBeNull();
-       await page.keyboard.press('ArrowRight');
-     }
-@@ -327,7 +327,7 @@ async function writeMetrics(info: TestInfo, name: string, value: unknown) {
-   await info.attach(name, { path, contentType: 'application/json' });
- }
- 
--const captureNames = ['profile', 'skills', '18plus', 'history'];
-+const captureNames = ['profile', 'skills', '18plus', 'relationship', 'history'];
- 
- for (const viewport of desktops) test.describe('NPC sheet accessibility at ' + viewport.width + 'px', () => {
-   test.use({ viewport });
 diff --git a/packages/ui/src/NpcBoundariesGrid.svelte b/packages/ui/src/NpcBoundariesGrid.svelte
 new file mode 100644
 index 00000000..47340260
@@ -280,10 +105,10 @@ index 00000000..47340260
 +</style>
 diff --git a/packages/ui/src/NpcRelationshipTab.svelte b/packages/ui/src/NpcRelationshipTab.svelte
 new file mode 100644
-index 00000000..efea1169
+index 00000000..607f8419
 --- /dev/null
 +++ b/packages/ui/src/NpcRelationshipTab.svelte
-@@ -0,0 +1,167 @@
+@@ -0,0 +1,175 @@
 +<script lang="ts">
 +  import { tick } from 'svelte';
 +  import type { CharacterLifeSessionState } from '@haven/core';
@@ -326,6 +151,14 @@ index 00000000..efea1169
 +  async function closeLetGo(done = false) {
 +    dialog.close(); await tick();
 +    (done ? status : letGoButton)?.focus();
++  }
++  function trapFocus(event: KeyboardEvent) {
++    if (event.key !== 'Tab') return;
++    const items = [...dialog.querySelectorAll<HTMLElement>('button')];
++    const first = items[0], last = items[items.length - 1];
++    if (!first || !last) return;
++    if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
++    else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
 +  }
 +  function confirmLetGo() {
 +    if (view?.controls.letGo.enabled && oncommand?.('NTR_LET_GO', { npcId })) void closeLetGo(true);
@@ -420,7 +253,7 @@ index 00000000..efea1169
 +      </section>
 +    {/if}
 +    <dialog class="ledger-parchment" bind:this={dialog} aria-labelledby={`ntr-dialog-${npcId}`}
-+      oncancel={event => { event.preventDefault(); void closeLetGo(); }}>
++      oncancel={event => { event.preventDefault(); void closeLetGo(); }} onkeydown={trapFocus}>
 +      <h4 id={`ntr-dialog-${npcId}`}>Let her go?</h4>
 +      <p>This is lasting. Date and Intimacy end. She stays in the household.</p>
 +      <div class="choices">
@@ -451,6 +284,58 @@ index 00000000..efea1169
 +  dialog::backdrop { background: rgb(58 36 20 / .8); }
 +  :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
 +</style>
+diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
+index 1defeb83..6b2f28c1 100644
+--- a/packages/ui/src/NpcSheet.svelte
++++ b/packages/ui/src/NpcSheet.svelte
+@@ -6,19 +6,22 @@
+   import { buildNpcSheetView } from './npc-sheet-view.js';
+   import NpcActionsPanel from './NpcActionsPanel.svelte';
+   import NpcBondsPanel from './NpcBondsPanel.svelte';
++  import NpcRelationshipTab from './NpcRelationshipTab.svelte';
++  import type { NtrUiContext } from './npc-ntr-view.js';
+ 
+   interface Props {
+     npc: WorldNpc;
+     session?: CharacterLifeSessionState;
++    ntrContext?: NtrUiContext;
+     oncommand?: (type: string, fields?: Record<string, unknown>) => boolean;
+     age: number;
+     description: Snippet;
+     notice?: Snippet;
+   }
+ 
+-  let { npc, session, oncommand, description, notice }: Props = $props();
++  let { npc, session, ntrContext = null, oncommand, description, notice }: Props = $props();
+   const id = $props.id();
+-  const tabs = ['Profile', 'Skills', '18+', 'History'] as const;
++  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
+   const buttons: HTMLButtonElement[] = [];
+   let selected = $state(0);
+   const sheet = $derived(buildNpcSheetView(npc));
+@@ -139,6 +142,9 @@
+               ></progress>
+             </div>
+           {/each}
++        {:else if name === 'Relationship'}
++          {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
++          {:else}<p>Relationship data unavailable.</p>{/if}
+         {:else}
+           <div class="history-groups">
+             {#each sheet.history.groups as group}
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index c8fc8d5b..68fbc819 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -336,7 +336,7 @@
+     {#snippet characters()}
+       {#if outside && npcs && player && profiles}
+         {#key uiEpoch}
+-        <CharacterLifeCharacters bind:this={lifeCharacters} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
++        <CharacterLifeCharacters bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
+           onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles } = next); saveNotice = ''; error = ''; }} />
+         {/key}
+       {/if}
 diff --git a/packages/ui/src/__tests__/npc-ntr-view.test.ts b/packages/ui/src/__tests__/npc-ntr-view.test.ts
 new file mode 100644
 index 00000000..fbd6f1bb
@@ -665,6 +550,42 @@ index 00000000..fbd6f1bb
 +    expect(project(s, 'missing')).toBeNull(); expect(JSON.stringify(s)).toBe(before);
 +  });
 +});
+diff --git a/packages/ui/src/__tests__/npc-sheet-view.test.ts b/packages/ui/src/__tests__/npc-sheet-view.test.ts
+index 787c53e9..4942ef18 100644
+--- a/packages/ui/src/__tests__/npc-sheet-view.test.ts
++++ b/packages/ui/src/__tests__/npc-sheet-view.test.ts
+@@ -122,3 +122,18 @@ describe('NPC sheet projection', () => {
+     expect(JSON.stringify(npc.life.history)).toBe(before);
+   });
+ });
++
++describe('E4a sheet integration', () => {
++  it('E4A_SHEET preserves existing Profile Skills adult and History data through a Relationship read', () => {
++    const created = createCharacterLifeSession(12345, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });
++    if (!created.success) throw Error(created.error.message);
++    const session = withNpcs(created.value, [{ week: 1, source: 'guild', slot: 0 }]);
++    const npc = session.npcs[0], before = JSON.stringify(session), sheet = project()(npc);
++    const ntrModules = import.meta.glob<Record<string, unknown>>('../npc-ntr-view.ts', { eager: true });
++    const fn: unknown = ntrModules['../npc-ntr-view.ts']?.npcNtrView;
++    expect(typeof fn, 'E4A_TARGET: Relationship projection is required').toBe('function');
++    const ntr = (fn as (s: typeof session, id: string) => { bond: { live: number } } | null)(session, npc.character.id);
++    expect(ntr).not.toBeNull(); ntr!.bond.live = 0;
++    expect(project()(npc)).toStrictEqual(sheet); expect(JSON.stringify(session)).toBe(before);
++  });
++});
+diff --git a/packages/ui/src/npc-actions-view.ts b/packages/ui/src/npc-actions-view.ts
+index fabf384c..88f00c03 100644
+--- a/packages/ui/src/npc-actions-view.ts
++++ b/packages/ui/src/npc-actions-view.ts
+@@ -7,7 +7,7 @@ export function npcActionsView(session: CharacterLifeSessionState, npcId: string
+   const target = pending ? session.npcs.find(row => row.character.id === pending.npcId) : undefined;
+   return {
+     left: actionPointsLeft(session), budget: NPC_INTERACTION.actionPointsPerWeek,
+-    buttons: INTERACTION_ACTIONS.map((action: InteractionAction) => {
++    buttons: INTERACTION_ACTIONS.filter(action => !npc?.ntr.letGo || (action !== 'date' && action !== 'intimacy')).map((action: InteractionAction) => {
+       const reason = npcActionAvailability(session, npcId, action, session.city.society!.items.storage[0]?.item.id);
+       const chance = npc && (action === 'date' || action === 'intimacy') ? consentChance(session, npc, action) : null;
+       return { action, enabled: reason === null, reason: reason?.message ?? null,
 diff --git a/packages/ui/src/npc-ntr-view.ts b/packages/ui/src/npc-ntr-view.ts
 new file mode 100644
 index 00000000..848689d0
@@ -747,12 +668,68 @@ index 00000000..848689d0
 +}
 +
 +export type NpcNtrView = NonNullable<ReturnType<typeof npcNtrView>>;
+diff --git a/tests/e2e/character-life-navigation.helpers.ts b/tests/e2e/character-life-navigation.helpers.ts
+index b062c85e..5c8bc147 100644
+--- a/tests/e2e/character-life-navigation.helpers.ts
++++ b/tests/e2e/character-life-navigation.helpers.ts
+@@ -133,8 +133,8 @@ export async function expectOneCharacterWindow(page: Page) {
+     await tabs.getByRole('tab', { name: 'Description', exact: true, selected: true }).count() === 1;
+   await expect(characters.getByRole('tablist')).toHaveCount(hasSheet ? 2 : 1);
+   await expect(characters.getByRole('tabpanel')).toHaveCount(hasSheet ? 2 : 1);
+-  expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 5 : 1);
+-  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']);
++  expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 6 : 1);
++  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']);
+ }
+ 
+ export async function go(page: Page, destination: LifeDestination): Promise<void> {
+diff --git a/tests/e2e/npc-actions.spec.ts b/tests/e2e/npc-actions.spec.ts
+index 08a04dd0..1899dcd5 100644
+--- a/tests/e2e/npc-actions.spec.ts
++++ b/tests/e2e/npc-actions.spec.ts
+@@ -116,7 +116,7 @@ for (const width of [1280, 1600]) {
+       const reportPart = notice(page, opening).getByLabel('Part', { exact: true }); await expect(reportPart).toHaveAttribute('aria-disabled', 'true'); expect(await reportPart.evaluate(n => (n as HTMLSelectElement).disabled)).toBe(false); await expect(reportPart).toHaveAccessibleDescription('Plan next week to answer notices.'); await tabTo(page, reportPart); await expect(reportPart).toBeFocused();
+     });
+     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
+-      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); }
++      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }
+     });
+     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
+       for (const result of ['success', 'failure'] as const) {
+diff --git a/tests/e2e/npc-bonds.spec.ts b/tests/e2e/npc-bonds.spec.ts
+index 2ee64951..d0efbf12 100644
+--- a/tests/e2e/npc-bonds.spec.ts
++++ b/tests/e2e/npc-bonds.spec.ts
+@@ -1,4 +1,5 @@
+ import { writeFile } from 'node:fs/promises';
++import { auditNtrControls } from './npc-ntr.helpers.js';
+ import { expect, test, type Locator, type Page } from '@playwright/test';
+ import * as core from '@haven/core';
+ import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+@@ -127,7 +128,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',
+     await expect(bonds(page).locator('[data-intent-factors] li')).toHaveText(['low Stress', 'a venue is open', 'high Arousal']);
+     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();
+     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();
+-    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); expect(await exportLife(page)).toStrictEqual(s);
++    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);
+   });
+   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02
+     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);
+@@ -253,6 +254,8 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',
+     const metrics: Awaited<ReturnType<typeof measure>>[] = [];
+     try {
+       for (const name of ['Accept', 'Punish', 'Use']) { await tabTo(page, card.getByRole('button', { name, exact: true })); await audit(page, sheet(page), metrics); }
++      await auditNtrControls(page, async root => { await audit(page, root, metrics); });
++      await boot(page, s); await show(page, npc(s).character.id);
+     } finally {
+       const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });
+     }
 diff --git a/tests/e2e/npc-ntr.helpers.ts b/tests/e2e/npc-ntr.helpers.ts
 new file mode 100644
-index 00000000..0f1c8a3f
+index 00000000..d5c088a9
 --- /dev/null
 +++ b/tests/e2e/npc-ntr.helpers.ts
-@@ -0,0 +1,114 @@
+@@ -0,0 +1,118 @@
 +import { expect, type Locator, type Page, type TestInfo } from '@playwright/test';
 +import * as core from '@haven/core';
 +import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
@@ -863,20 +840,24 @@ index 00000000..0f1c8a3f
 +  const file = info.outputPath('npc-ntr-focus.json'); await writeFile(file, JSON.stringify(value, null, 2));
 +  await info.attach('focus', { path: file, contentType: 'application/json' });
 +}
++// GREEN r1 test precondition: exportLife() leaves the Session view open, so steps after an export return to her Relationship tab.
++export async function ntrReturn(page: Page, id: string) {
++  await selectPerson(page, id); await selectArea(page, 'Description'); return openRelationship(page);
++}
 +export async function endNtrWeek(page: Page) {
 +  await go(page, 'city'); await keyActivate(page, page.getByTestId('life-end-week'));
 +  await expect(page.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
 +}
 diff --git a/tests/e2e/npc-ntr.spec.ts b/tests/e2e/npc-ntr.spec.ts
 new file mode 100644
-index 00000000..63577d83
+index 00000000..05d7b6bd
 --- /dev/null
 +++ b/tests/e2e/npc-ntr.spec.ts
-@@ -0,0 +1,139 @@
+@@ -0,0 +1,140 @@
 +import { expect, test } from '@playwright/test';
 +import * as core from '@haven/core';
 +import { exportLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
-+import { boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrScreenshot, ntrSheet, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
++import { boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
 +
 +for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', () => {
 +  test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
@@ -902,10 +883,10 @@ index 00000000..63577d83
 +    expect(core.actionPointsLeft(expected)).toBe(4);
 +    await openNtr(page, s); await openRelationship(page);
 +    const button = relationship(page).getByRole('button', { name: 'Intervene (1 action)', exact: true });
-+    await tabTo(page, button); await page.keyboard.press('Space'); expect(await exportLife(page)).toStrictEqual(expected);
++    await tabTo(page, button); await page.keyboard.press('Space'); expect(await exportLife(page)).toStrictEqual(expected); await ntrReturn(page, id);
 +    await expect(button).toHaveAttribute('aria-disabled', 'true');
 +    await expect(button).toHaveAccessibleDescription('This event already has a choice.');
-+    await page.keyboard.press('Enter'); expect(await exportLife(page)).toStrictEqual(expected);
++    await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(expected);
 +  });
 +  test('E4A_E03 real Peek then End Week supplies the scene and import clears its context', async ({ page }) => {
 +    const s = ntrFixture(), id = s.npcs[0].character.id;
@@ -956,7 +937,8 @@ index 00000000..63577d83
 +    const button = table.getByRole('row').nth(2).getByRole('button').nth(1);
 +    await tabTo(page, button); await page.keyboard.press('Space');
 +    const expected = ntrAct(s, 'NTR_BOUNDARY', { npcId: s.npcs[0].character.id, laneId: 'r1', kind: 'encounter', allowed: true }).next;
-+    expect(await exportLife(page)).toStrictEqual(expected); await expect(button).toHaveAttribute('aria-pressed', 'true');
++    expect(await exportLife(page)).toStrictEqual(expected); await ntrReturn(page, s.npcs[0].character.id); await keyActivate(page, opener);
++    await expect(button).toHaveAttribute('aria-pressed', 'true');
 +    await expect(button).toHaveText('Allowed'); await ntrScreenshot(page, info, width, 'boundaries');
 +    await keyActivate(page, relationship(page).getByRole('button', { name: 'Back to Relationship', exact: true }));
 +    await expect(opener).toBeFocused();
@@ -974,9 +956,9 @@ index 00000000..63577d83
 +    for (let i = 0; i < 4; i++) { await page.keyboard.press('Tab'); expect(await dialog.evaluate(node => node.contains(document.activeElement))).toBe(true); }
 +    await page.keyboard.press('Shift+Tab'); expect(await dialog.evaluate(node => node.contains(document.activeElement))).toBe(true);
 +    await page.keyboard.press('Escape'); await expect(dialog).toBeHidden(); await expect(opener).toBeFocused();
-+    expect(await exportLife(page)).toStrictEqual(s);
++    expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
 +    await keyActivate(page, opener); await keyActivate(page, dialog.getByRole('button', { name: 'Cancel', exact: true }));
-+    expect(await exportLife(page)).toStrictEqual(s);
++    expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
 +    await keyActivate(page, opener); await keyActivate(page, dialog.getByRole('button', { name: 'Confirm let go', exact: true }));
 +    await expect(dialog).toBeHidden(); await expect(relationship(page).getByText('Let go', { exact: true })).toBeVisible();
 +    expect(await exportLife(page)).toStrictEqual(expected);
@@ -995,7 +977,7 @@ index 00000000..63577d83
 +    s = ntrCodec(s); await openNtr(page, s); await openRelationship(page);
 +    for (const name of ['Intervene (1 action)', 'Peek (1 action)']) {
 +      const button = relationship(page).getByRole('button', { name, exact: true }); await expect(button).toHaveAttribute('aria-disabled', 'true');
-+      await expect(button).toHaveAccessibleDescription(reason); await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(s);
++      await expect(button).toHaveAccessibleDescription(reason); await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, id);
 +    }
 +  });
 +  test('E4A_E08 pending notice blocks boundaries and Allow while Plead remains free', async ({ page }) => {
@@ -1003,7 +985,7 @@ index 00000000..63577d83
 +    await openNtr(page, s); await openRelationship(page);
 +    const allow = relationship(page).getByRole('button', { name: 'Allow from now', exact: true });
 +    await expect(allow).toHaveAttribute('aria-disabled', 'true'); await expect(allow).toHaveAccessibleDescription('Answer the pending refusal or notice first.');
-+    await keyActivate(page, allow); expect(await exportLife(page)).toStrictEqual(s);
++    await keyActivate(page, allow); expect(await exportLife(page)).toStrictEqual(s); await ntrReturn(page, s.npcs[0].character.id);
 +    await expect(relationship(page).getByRole('button', { name: 'Plead', exact: true })).toHaveAttribute('aria-disabled', 'false');
 +    const boundaries = relationship(page).getByRole('button', { name: 'Boundaries', exact: true });
 +    await expect(boundaries).toHaveAttribute('aria-disabled', 'true');
@@ -1012,3 +994,34 @@ index 00000000..63577d83
 +    expect(await exportLife(page)).toStrictEqual(s);
 +  });
 +});
+diff --git a/tests/e2e/npc-sheet.spec.ts b/tests/e2e/npc-sheet.spec.ts
+index 82aa03b0..40dad183 100644
+--- a/tests/e2e/npc-sheet.spec.ts
++++ b/tests/e2e/npc-sheet.spec.ts
+@@ -6,7 +6,7 @@ import {
+   characterWindow, expectReport, exportLife, go, importLife, makeLifeWithNpcs, reportRegion, selectArea, selectPerson, tabTo,
+ } from './character-life-navigation.helpers.ts';
+ 
+-const names = ['Profile', 'Skills', '18+', 'History'] as const;
++const names = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;
+ type SheetTab = typeof names[number];
+ const desktops = [{ width: 1280, height: 900 }, { width: 1600, height: 1000 }];
+ const narrow = [{ width: 320, height: 812 }, { width: 375, height: 812 }];
+@@ -226,7 +226,7 @@ for (const viewport of desktops) test.describe('NPC sheet at ' + viewport.width
+       expect(await currentPanel.getAttribute('aria-labelledby')).toBe(await current.getAttribute('id'));
+       await expect(sheet(page).locator('[role="tab"][tabindex="0"]')).toHaveCount(1);
+       await expect(sheet(page).getByRole('tabpanel')).toHaveCount(1);
+-      await expect(sheet(page).locator('[role="tabpanel"][hidden]')).toHaveCount(3);
++      await expect(sheet(page).locator('[role="tabpanel"][hidden]')).toHaveCount(4);
+       expect(await currentPanel.getAttribute('tabindex')).toBeNull();
+       await page.keyboard.press('ArrowRight');
+     }
+@@ -327,7 +327,7 @@ async function writeMetrics(info: TestInfo, name: string, value: unknown) {
+   await info.attach(name, { path, contentType: 'application/json' });
+ }
+ 
+-const captureNames = ['profile', 'skills', '18plus', 'history'];
++const captureNames = ['profile', 'skills', '18plus', 'relationship', 'history'];
+ 
+ for (const viewport of desktops) test.describe('NPC sheet accessibility at ' + viewport.width + 'px', () => {
+   test.use({ viewport });

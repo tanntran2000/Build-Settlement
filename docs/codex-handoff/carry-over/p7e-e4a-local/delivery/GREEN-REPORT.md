@@ -1,66 +1,60 @@
-# E4a GREEN delivery
+# E4a GREEN r1: complete and pushed
 
-Status: **HOLD at the focused browser step**. The runner exited 1. No fix, rerun, commit or push followed.
+Commit: `f10b82d57c34663c4caa4abffed76b2290cded10`.
+Tree: `bb9e0ca51b4228ddc101ff1cfbcc9a18c0ec34c3`.
+Base: `f2f0227d15939bf5ff252e469b48282f17339d89`.
+Message: `feat(ui): ntr relationship tab and boundaries grid (E4a)`.
+Remote: `refs/heads/feat/p7e-e4a-ntr-relationship`, verified at the commit above.
 
-Release: f8bb8b4e313d3f39a186fdaf5adbfb68fdfe4057, with the relay's corrections: GREEN uses the runner's run kind, and commit reads commit-message.txt. The later relay clarifies that exploratory read/search errors do not trigger release HOLD.
+Release: f8bb8b4e plus GREEN r1 56fa05245ca19aa2152aade4e35d59173fbdfbf5 and the two runner-syntax corrections. Model: gpt-6.1-sol; effort: xhigh.
 
-Base HEAD: f2f0227d15939bf5ff252e469b48282f17339d89.
-Base tree: df062e6d5118213d96fb3c999c4e23c7f9d64862.
-Branch: feat/p7e-e4a-ntr-relationship.
-Model: gpt-6.1-sol; effort: xhigh.
-
-## Change
-
-Adds the read-only NTR view, Relationship tab, Live/Core cards, warning choices, retained Peek scene, confrontation answers, Boundaries grid and Let her go confirmation. The existing command callback supplies expectedRevision. Report context travels through the three parents using type-only imports; product UI remains inside the lazy NPC sheet. Date and Intimacy are omitted after Let go. Frozen RED assertions are unchanged.
+Adds the read-only NTR projection, Relationship tab, Live/Core cards, warned choices, retained Peek scene, confrontation answers, Boundaries grid and Let her go confirmation/status. The existing command callback supplies expectedRevision. Report context is forwarded through the three parents with type-only imports; UI remains inside the lazy NPC sheet. Date and Intimacy disappear after Let go. E4b body history, report grouping and Brothel date selection are excluded.
 
 ## Verification
 
-| Phase | Result | Evidence |
+| Phase | Actual result | Evidence |
 |---|---|---|
-| Release pins and frozen RED | Passed; eight hashes match, nothing staged | GREEN-PREFLIGHT.json |
-| Typecheck | Exit 0; Svelte 0 errors, 0 warnings | runner/e4a-green-typecheck.txt |
-| Lint | Exit 0 | runner/e4a-green-lint.txt |
-| Focused unit | 38/38 passed; 0 failed/skipped | green-vitest.json; runner/e4a-green-unit.txt |
-| Browser prerequisite build | Exit 0 | runner/e4a-green-build.txt |
-| Focused browser | Exit 1; 110 total, 94 passed, 16 failed, 0 skipped/flaky | green-playwright.json; runner/e4a-green-e2e.txt |
+| r1 typecheck | Exit 0; Svelte 0 errors / 0 warnings | runner/e4a-green-r1-typecheck.txt |
+| r1 lint | Exit 0 | runner/e4a-green-r1-lint.txt |
+| Focused unit | 38/38; 0 failed/skipped; exit 0 | green-r1-vitest.json; runner/e4a-green-r1-unit.txt |
+| Focused browser | 110/110; 0 failed/skipped/flaky/global errors; exit 0 | green-r1-playwright.json; runner/e4a-green-r1-e2e.txt |
+| Commit | Exactly 16 allowlisted paths; clean after commit; exit 0 | runner/e4a-commit.txt; runner/tested-head.json |
+| Gates | All 7 commands exit 0 | runner/e4a-gates.txt; GATES-SUMMARY.json |
+| Gate unit suite | 4,825/4,825 in 213 files, including across60 | runner/e4a-gates.txt |
+| Architecture tests | 154/154 | runner/e4a-gates.txt |
+| Full CI smoke | 576/576; exit 0; 26.8 minutes | runner/e4a-smoke.txt; SMOKE-SUMMARY.json |
+| First-download spec | 11/11; exit 0; no skipped/flaky/global errors | first-download.json; runner/e4a-size.txt |
+| Regular push | Exit 0; remote ref equals tested HEAD | runner/e4a-push.txt |
 
-Browser duration: 345,779.227 ms (5.76 minutes), started 2026-12-21T08:25:47.784Z. Runner stopped at 2026-12-21T08:31:33.608Z and wrote runner/HOLD.txt. All 88 existing browser cases passed. The 22 new NTR cases gave 6 passes and 16 failures. There were no global browser errors.
+Focused GREEN ran before commit. Gates, full smoke, size and push ran at the committed HEAD/tree. The runner confirmed a clean worktree before and after gates/smoke and before push. The focused cases are also included in the full committed runs. No separate timing run, force operation, stash, reset, clean or PR occurred.
 
-## Failures and required release
+First-download JS/CSS gzip: **209,716 B**, strictly below 250,000 B. Measured files: assets/index-DR9PUBFp.js and assets/index-DoJjWli4.css. The exact first-download annotation is retained in FIRST-DOWNLOAD-SUMMARY.json and first-download.json.
 
-Fourteen failures are UI assertions after the frozen helper exportLife() switches destination to Session. Its source at tests/e2e/character-life-navigation.helpers.ts begins with `await go(page, 'session')` and returns without restoring Characters. The new cases then query controls in the hidden Relationship tab: E02, E05, four E07 variants and E08, at both sizes. The real export state comparisons before those missing-control assertions pass. A missing navigation precondition is implicated; no test assertion or helper has been edited to resolve it.
+## Diff
 
-Two failures are E06 at tests/e2e/npc-ntr.spec.ts:99:146, during the dialog's forward Tab loop: containment expected true, received false. The component currently relies on native dialog focus handling. Explicit Tab/Shift+Tab containment needs a product fix and re-verification on release.
-
-Exact unabridged command stdout, stderr, failure excerpts, call logs and exit code are in runner/e4a-green-e2e.txt. All 16 error objects and locations are in GREEN-BROWSER-AUDIT.json; the raw browser report is green-playwright.json. Error contexts and traces are preserved under browser-artifacts/test-results/.
-
-Requested release: repair the dialog focus handling in the approved product path, and resolve the missing post-export navigation preconditions under the frozen-test policy. Then use new runner labels. No such repair or test edit has been attempted after this HOLD.
-
-## Diff and unpublished state
-
-HEAD remains f2f0227d15939bf5ff252e469b48282f17339d89; tree remains df062e6d5118213d96fb3c999c4e23c7f9d64862. There is no E4a commit.
-
-Sixteen allowlisted files are changed: 790 additions and 13 deletions, including new files; 803 changed lines. Ordinary tracked-only git diff --stat reports 10 files, 41 insertions and 13 deletions. The six new files have 749 lines total:
+**16 files changed, 803 insertions, 13 deletions; 816 changed lines.** The complete committed stat is FINAL-DIFF-STAT.txt (also GREEN-DIFF-STAT.txt); GREEN.patch and FINAL.patch contain the complete committed patch.
 
 | New path | Lines |
 |---|---:|
 | packages/ui/src/NpcBoundariesGrid.svelte | 45 |
-| packages/ui/src/NpcRelationshipTab.svelte | 167 |
+| packages/ui/src/NpcRelationshipTab.svelte | 175 |
 | packages/ui/src/npc-ntr-view.ts | 76 |
 | packages/ui/src/__tests__/npc-ntr-view.test.ts | 208 |
-| tests/e2e/npc-ntr.helpers.ts | 114 |
-| tests/e2e/npc-ntr.spec.ts | 139 |
+| tests/e2e/npc-ntr.helpers.ts | 118 |
+| tests/e2e/npc-ntr.spec.ts | 140 |
 
-GREEN-DIFF-STAT.txt contains the exact tracked stat and new-file counts. GREEN.patch contains all tracked changes and the six new files, for reproduction at the base. Existing product BOM/line-ending metadata and base blobs are in ../GREEN-EDITS-WRITTEN.json. Frozen RED files were not touched by implementation.
+Existing product BOM/line-ending metadata and original blobs are in ../GREEN-EDITS-WRITTEN.json. The only post-HOLD code edits came from the two supplied scripts. Both script SHA-256 values matched the release, both parsed, and both applied once with the exact source pre/post hashes. GREEN-R1-SCRIPT-HASHES.json and the script apply logs retain that evidence. No assertion, expected value, timeout or threshold was changed.
 
-## Remaining release steps
+## Screenshots and delivery
 
-Commit, gates, full smoke, first-download size and push were not run. First-download bytes are therefore unmeasured. No remote ref was pushed; the intended branch remains refs/heads/feat/p7e-e4a-ntr-relationship. No timing run, force operation, stash, reset, clean, PR or further cleanup occurred.
+Both dedicated captures were produced at viewport width 1280, copied into the delivery and visually inspected. Text, Core marks and focus rings are readable; the grid masks unidentified names as a man. The captured panels show no overflow.
 
-The captured 1280 Relationship screenshot is delivery/npc-ntr-relationship-1280.png (absolute path C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/npc-ntr-relationship-1280.png). It was visually inspected: text, Live/Core cards and controls are visible, with no overflow in the captured panel. The Boundaries screenshot was not reached because E05 failed before its capture; no substitute was fabricated.
+- Relationship: `C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/npc-ntr-relationship-1280.png`
+- Boundaries: `C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/npc-ntr-boundaries-1280.png`
 
-## Evidence retention
+Delivery: `C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/`.
+The 51 focused browser artifacts are retained in green-r1-browser-artifacts/. GREEN-RESULTS.json is the machine-readable final record; SHA256SUMS.txt covers the delivery. The parent SHA256SUMS.txt covers the complete p7e-e4a draft folder.
 
-Accepted RED evidence is in red-accepted/. The old runner HOLD and both released pre-implementation holds are retained in runner/released/. The completed RED archival moves and author-green.cjs transition must not be repeated. Earlier E3 cleanup results remain in red-accepted/RED-REPORT.md: 236,612,743 logical file bytes reclaimed; dangling junctions left alone.
+Accepted RED remains in red-accepted/. The released 94/110 HOLD, original patch and results are retained in green-hold-1/, with raw reports and error traces also retained. GREEN-HOLD.md is a historical release marker; there is no active runner HOLD. Earlier E3 cleanup remains recorded: 236,612,743 logical file bytes reclaimed; dangling junctions left alone.
 
-Structural inspection used codebase-memory Tier 2 on the haven-e4a index (generation 2026-12-21T08:17:48Z), with exact-path coverage checks. Tests are excluded from the graph, so their current sources were read directly. No completeness claim rests on graph coverage alone.
+The assigned E4a worktree and branch are retained for Orchestrator review and handoff. The main checkout and unrelated worktree were not changed by this release. T3 Claude can relay p7e-e4a/ add/overwrite only, including both screenshots. No PR was opened.
