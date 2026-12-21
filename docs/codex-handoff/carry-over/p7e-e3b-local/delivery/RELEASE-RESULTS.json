@@ -1,0 +1,100 @@
+{
+  "status": "complete",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "head": "349a776e90b6136dc47260a60622b38cb4d74518",
+  "tree": "df062e6d5118213d96fb3c999c4e23c7f9d64862",
+  "base": "2fdff2207835a671d79148fab1f1e50530054825",
+  "baseTree": "94f8968bf71bfd3d7ce5ca95e748078d98d964fa",
+  "branch": "feat/p7e-e3b-ntr-consent-body",
+  "remoteRef": "refs/heads/feat/p7e-e3b-ntr-consent-body",
+  "remoteHead": "349a776e90b6136dc47260a60622b38cb4d74518",
+  "typecheckExit": 0,
+  "lintExit": 0,
+  "focused": {
+    "passed": 306,
+    "failed": 0,
+    "files": 7,
+    "exit": 0
+  },
+  "diff": {
+    "files": 15,
+    "insertions": 365,
+    "deletions": 27,
+    "newFiles": 0,
+    "changedLines": 392,
+    "stat": " packages/core/src/data/npc-interaction.json        |   2 +-\n packages/core/src/data/validate.ts                 |   6 +-\n .../__tests__/npc-interaction-data.test.ts         |  21 +-\n packages/core/src/interaction/invariants.ts        |   4 +-\n packages/core/src/interaction/rules.ts             |   6 +-\n packages/core/src/interaction/types.ts             |   2 +-\n .../src/__tests__/fixtures/p7e-e2-path-diff.ts     |   4 +-\n .../src/__tests__/guard-bot-self.test.ts           |  15 ++\n .../simulation/src/__tests__/guard-bot/commands.ts |   9 +-\n .../src/__tests__/npc-interaction-consent.test.ts  |  12 +\n .../src/__tests__/npc-interaction-week.test.ts     |   2 +-\n .../simulation/src/__tests__/npc-ntr-c14.test.ts   |   1 +\n .../src/__tests__/npc-ntr-command.test.ts          |  12 +\n .../simulation/src/__tests__/npc-ntr-hooks.test.ts | 252 ++++++++++++++++++++-\n packages/simulation/src/npc-interaction-command.ts |  44 ++--\n 15 files changed, 365 insertions(+), 27 deletions(-)"
+  },
+  "quiet": {
+    "base": {
+      "round": 1,
+      "samples": [
+        19,
+        1,
+        0,
+        0,
+        15
+      ],
+      "mean": 7,
+      "peak": 19,
+      "listeners": 0
+    },
+    "candidate": {
+      "round": 1,
+      "samples": [
+        15,
+        10,
+        2,
+        3,
+        0
+      ],
+      "mean": 6,
+      "peak": 15,
+      "listeners": 0
+    }
+  },
+  "timing": {
+    "base": "e3b-timing-base.json",
+    "candidate": "e3b-timing.json",
+    "allMediansUnder50": true,
+    "identicalInputBytes": true,
+    "identicalResultHashes": true,
+    "reruns": 0,
+    "transitions": {
+      "base": 1,
+      "candidate": 1
+    }
+  },
+  "gates": {
+    "passed": 7,
+    "total": 7,
+    "architectureTests": 154,
+    "fullTests": 4794,
+    "fullTestFiles": 212,
+    "exit": 0
+  },
+  "smoke": {
+    "passed": 554,
+    "failed": 0,
+    "minutes": 25.3,
+    "workers": 1,
+    "retries": 0,
+    "exit": 0
+  },
+  "firstDownload": {
+    "bytesGzip": 209620,
+    "cap": 250000,
+    "headroom": 40380,
+    "baselineE3a": 209134,
+    "increase": 486,
+    "testsPassed": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0,
+    "exit": 0
+  },
+  "pushExit": 0,
+  "prOpened": false,
+  "storageReclaimedBytes": 0,
+  "delivery": "C:/Users/ADMIN/.t3/local-drafts/p7e-e3b/delivery"
+}

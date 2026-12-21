@@ -1,13 +1,15 @@
-# E3b RED — requested HOLD
+# E3b GREEN delivery — complete
 
-Model: gpt-6.1-sol / xhigh.
+Commit: 349a776e90b6136dc47260a60622b38cb4d74518  
+Tree: df062e6d5118213d96fb3c999c4e23c7f9d64862  
+Remote: refs/heads/feat/p7e-e3b-ntr-consent-body, verified at the same commit.
 
-Base 2fdff2207835a671d79148fab1f1e50530054825; tree 94f8968bf71bfd3d7ce5ca95e748078d98d964fa.
+1. Read GREEN-REPORT.md for the complete release result and exact runner evidence.
+2. Read TIMING.md for full base/candidate timings, quiet samples and input/result hashes.
+3. Use RELEASE-RESULTS.json for machine-readable totals and SHA256SUMS.txt for current file hashes.
+4. Treat red-accepted/, setup-hold-1/ and runner/released/ as preserved historical evidence.
+5. Relay p7e-e3b/ add/overwrite only to carry-over/p7e-e3b-local/ for the Orchestrator.
 
-1. Read RED-REPORT.md and STEP0-CHECK.md.
-2. Baseline 236/236; typecheck/lint exit 0. RED 306: 58 intended AssertionErrors, 248 protected passes, zero unexpected/setup failures.
-3. Apply RED.patch only on the pinned base; compare RED-EDIT.json LF-normalized hashes.
-4. Read red-vitest.json, RED-RESULTS.json and runner logs for exact assertions and exits.
-5. Relay p7e-e3b/ add/overwrite only to carry-over/p7e-e3b-local/.
+Typecheck/lint exit 0; focused 306/306; gates 7/7; full tests 4,794/4,794; architecture 154/154; smoke 554/554; size 11/11. First download: 209,620 B gzip. Regular push completed; no PR opened.
 
-No product change, commit or push. Await the next release.
+Both one-time timing transitions are complete. Do not run timing-worktree.cjs again. The committed worktree is retained for review.

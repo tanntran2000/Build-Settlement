@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>E3b timing</title>
+<style>
+html,body{margin:0;font-family:var(--font-sans);color:var(--foreground)}
+.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px;margin-bottom:14px}.key{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:2px}.base{background:var(--chart-1)}.candidate{background:var(--chart-2)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;margin-bottom:12px;align-items:center}.name{font-size:13px;font-weight:600}.plot{height:44px;position:relative;border-left:1px solid var(--border);border-right:1px dashed var(--warning)}.bar{height:18px;position:relative;margin-bottom:6px;border-radius:0 3px 3px 0}.value{position:absolute;left:calc(100% + 7px);top:1px;white-space:nowrap;font:12px var(--font-mono);color:var(--foreground)}
+.axis{margin-left:48px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted-foreground)}.note{font-size:12px;color:var(--muted-foreground);margin:12px 0 0;line-height:1.45}.metrics{overflow-x:auto;margin-top:18px}.metrics table{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}.metrics th,.metrics td{padding:7px 8px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums}.metrics th:first-child,.metrics td:first-child,.metrics th:nth-child(2),.metrics td:nth-child(2){text-align:left}.metrics th{font-weight:600;color:var(--muted-foreground)}
+</style></head><body>
+<div class="legend"><span><i class="key base"></i>Base 2fdff220</span><span><i class="key candidate"></i>Candidate 349a776e</span></div>
+<div role="img" aria-label="Median full dispatch times. All three base and candidate warmed medians are below 50 ms.">
+<div class="row"><span class="name">S1</span><div class="plot"><div class="bar base" style="width:41.98080000000027%"><span class="value">20.990</span></div><div class="bar candidate" style="width:43.090799999999035%"><span class="value">21.545</span></div></div></div>
+<div class="row"><span class="name">S12</span><div class="plot"><div class="bar base" style="width:54.09899999999834%"><span class="value">27.049</span></div><div class="bar candidate" style="width:57.72470000000067%"><span class="value">28.862</span></div></div></div>
+<div class="row"><span class="name">B</span><div class="plot"><div class="bar base" style="width:51.41870000000199%"><span class="value">25.709</span></div><div class="bar candidate" style="width:51.480500000001484%"><span class="value">25.740</span></div></div></div>
+<div class="axis"><span>0 ms</span><span>25 ms</span><span>50 ms cap</span></div></div>
+<p class="note">100 eligible NPCs · identical inputs · 32 warmups + 200 samples per checkpoint · full END_WEEK dispatch</p>
+<div class="metrics"><table aria-label="Full base and candidate timing table in milliseconds"><thead><tr><th>Run</th><th>Input</th><th>Median ms</th><th>p95 ms</th><th>Max ms</th><th>Cold ms</th></tr></thead><tbody>
+<tr><td>Base</td><td>S1</td><td>20.990</td><td>23.568</td><td>26.226</td><td>51.981</td></tr>
+<tr><td>Base</td><td>S12</td><td>27.049</td><td>30.882</td><td>32.786</td><td>28.956</td></tr>
+<tr><td>Base</td><td>B</td><td>25.709</td><td>28.955</td><td>32.233</td><td>25.628</td></tr>
+<tr><td>Candidate</td><td>S1</td><td>21.545</td><td>24.033</td><td>27.283</td><td>45.745</td></tr>
+<tr><td>Candidate</td><td>S12</td><td>28.862</td><td>34.993</td><td>39.488</td><td>39.130</td></tr>
+<tr><td>Candidate</td><td>B</td><td>25.740</td><td>28.555</td><td>29.660</td><td>31.555</td></tr>
+</tbody></table></div>
+</body></html>
