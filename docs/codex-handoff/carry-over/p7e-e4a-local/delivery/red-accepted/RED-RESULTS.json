@@ -1,0 +1,1688 @@
+{
+  "utc": "2026-12-21T07:59:00.385Z",
+  "status": "RED_COMPLETE_HOLD",
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "base": "f2f0227d15939bf5ff252e469b48282f17339d89",
+  "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+  "tree": "df062e6d5118213d96fb3c999c4e23c7f9d64862",
+  "branch": "feat/p7e-e4a-ntr-relationship",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+  "allowlistCount": 16,
+  "oracleRepair": {
+    "attempts": 1,
+    "commandExits": [
+      0,
+      0
+    ],
+    "eol": "i/lf w/lf",
+    "sha256": "010bb061277f8e605b58be59c5a67b2f909a307bbe10a7a092e4956382070834"
+  },
+  "unit": {
+    "total": 38,
+    "passedControls": 7,
+    "intendedFailures": 31,
+    "unexpected": [],
+    "cases": [
+      {
+        "name": "E4a NTR projection E4A_V01 hides undiscovered lanes and lead while keeping the current warning",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:80:30\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V02 reveals only identified lanes with numeric Core and text tiers",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:89:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V03 never exposes an undiscovered higher lane through the visible level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:98:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 0 displays Loyal independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 24 displays Loyal independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 25 displays Intrigued independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 49 displays Intrigued independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 50 displays Open independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 74 displays Open independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 75 displays Shared independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V04 Sharing 100 displays Shared independently of lane level",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:106:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V05 returns both paid choices without spending an action on read",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:110:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V06 points has its exact disabled reason",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:127:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V06 chosen has its exact disabled reason",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:127:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V06 event has its exact disabled reason",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:127:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V06 letGo has its exact disabled reason",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:127:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V06 report has its exact disabled reason",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:127:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V06 refusal has its exact disabled reason",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:127:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V07 reads an actual excuse only when no current warning exists",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:132:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V08 a valid Peek context keeps its old spot rather than the next plan venue",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:143:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V09 stale, mismatched and ambiguous context cannot fabricate a scene",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:152:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V10 cards disclose a man until its lane is identified",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:156:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V11 grid preserves each kind and masks unidentified names",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:164:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V12 refusal blocks Allow and boundaries, never free Plead",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:172:95\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V12 notice blocks Allow and boundaries, never free Plead",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:172:95\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V13 only an actual Corrupted lane offers Let go, never Sharing alone",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:178:33\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V14 target refusal blocks Let go but another NPC refusal does not",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:185:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V15 a lasting let-go state has no cards and blocked relationship controls",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:191:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V16 frozen aliased NPC inputs and context remain independent from output writes",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:200:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "E4a NTR projection E4A_V17 an empty roster and unknown id return null without a fabricated card",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: npcNtrView export is required: expected 'undefined' to be 'function' // Object.is equality\n    at project (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:25:66)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-ntr-view.test.ts:206:12\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+        ]
+      },
+      {
+        "name": "NPC sheet projection projects the NPC profile and five skills from life and character data",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "NPC sheet projection projects contract, home and will and classifies the two split boundaries",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "NPC sheet projection projects actual starting past as names and counts in approved order",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "NPC sheet projection assigns the exact Stress bands and reads working independently",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "NPC sheet projection assigns the exact Mind bands and meter value",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "NPC sheet projection keeps the approved Sex-exp part order, labels and level caps",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "NPC sheet projection groups History counters and keeps the newest twenty in display order",
+        "status": "passed",
+        "errors": []
+      },
+      {
+        "name": "E4a sheet integration E4A_SHEET preserves existing Profile Skills adult and History data through a Relationship read",
+        "status": "failed",
+        "errors": [
+          "AssertionError: E4A_TARGET: Relationship projection is required: expected 'undefined' to be 'function' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/packages/ui/src/__tests__/npc-sheet-view.test.ts:134:74\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+        ]
+      }
+    ]
+  },
+  "browser": {
+    "stats": {
+      "startTime": "2026-12-21T07:51:17.860Z",
+      "duration": 444435.676,
+      "expected": 76,
+      "skipped": 0,
+      "unexpected": 34,
+      "flaky": 0
+    },
+    "total": 110,
+    "passedControls": 76,
+    "featureFailures": 34,
+    "unexpected": [],
+    "globalErrors": [],
+    "cases": [
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "shows the Planning action counter and keyboard week tooltip at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 10619
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "exposes seven action controls with exact disabled descriptions at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 13628
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "selects one stored Gift by instance and dispatches once at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 2097
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "lists all Intimacy parts and dispatches the selected part at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1308
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "accepts a saved refusal without refunding its point at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1172
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "keeps the same Force result after a checkpoint reload at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3408
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "answers request cards in roster sheet and Homes at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3440
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "refuses a request for free and explains every blocked Accept at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 6260
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "shows jealousy bands and exact weeks without attention at 1280px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\nTimeout: 5000ms\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"Profile\",\u001b[22m\n\u001b[2m    \"Skills\",\u001b[22m\n\u001b[2m    \"18+\",\u001b[22m\n\u001b[32m-   \"Relationship\",\u001b[39m\n\u001b[2m    \"History\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\u001b[22m\n\u001b[2m    14 × locator resolved to 4 elements\u001b[22m\n\n\n  117 |     });\n  118 |     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09\n> 119 |       for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  120 |     });\n  121 |     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10\n  122 |       for (const result of ['success', 'failure'] as const) {\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-actions.spec.ts:119:688"
+        ],
+        "durationMs": 5782
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "does not steal focus when a held NPC sheet load finishes at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1437
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "renders household interactions grouped with opening NPC names at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1883
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "keeps keyboard focus visible and captures the three action surfaces at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 7069
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "shows the Planning action counter and keyboard week tooltip at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1665
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "exposes seven action controls with exact disabled descriptions at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 13472
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "selects one stored Gift by instance and dispatches once at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 2215
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "lists all Intimacy parts and dispatches the selected part at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1347
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "accepts a saved refusal without refunding its point at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1384
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "keeps the same Force result after a checkpoint reload at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3158
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "answers request cards in roster sheet and Homes at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3574
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "refuses a request for free and explains every blocked Accept at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 6682
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "shows jealousy bands and exact weeks without attention at 1600px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\nTimeout: 5000ms\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"Profile\",\u001b[22m\n\u001b[2m    \"Skills\",\u001b[22m\n\u001b[2m    \"18+\",\u001b[22m\n\u001b[32m-   \"Relationship\",\u001b[39m\n\u001b[2m    \"History\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\u001b[22m\n\u001b[2m    14 × locator resolved to 4 elements\u001b[22m\n\n\n  117 |     });\n  118 |     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09\n> 119 |       for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }\n      |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ^\n  120 |     });\n  121 |     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10\n  122 |       for (const result of ['success', 'failure'] as const) {\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-actions.spec.ts:119:688"
+        ],
+        "durationMs": 5772
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "does not steal focus when a held NPC sheet load finishes at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1392
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "renders household interactions grouped with opening NPC names at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 2294
+      },
+      {
+        "file": "npc-actions.spec.ts",
+        "name": "keeps keyboard focus visible and captures the three action surfaces at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 8337
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "reflows bonds secret and lord trait at 320px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1579
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "reflows bonds secret and lord trait at 375px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1491
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "shows the stored intent and next arc gate without changing the sheet tabs at 1280px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\nTimeout: 5000ms\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"Profile\",\u001b[22m\n\u001b[2m    \"Skills\",\u001b[22m\n\u001b[2m    \"18+\",\u001b[22m\n\u001b[32m-   \"Relationship\",\u001b[39m\n\u001b[2m    \"History\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\u001b[22m\n\u001b[2m    14 × locator resolved to 4 elements\u001b[22m\n\n\n  129 |     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();\n  130 |     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();\n> 131 |     await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);\n      |                                                                                                         ^\n  132 |   });\n  133 |   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02\n  134 |     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-bonds.spec.ts:131:105"
+        ],
+        "durationMs": 5961
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "shows all five bond bands with exact numbers and id order at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1270
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps an unrevealed secret absent from sheet and Homes at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 4281
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers spy with accept once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1123
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers spy with punish once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1162
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers spy with use once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1192
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers debtor with accept once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1195
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers debtor with punish once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1198
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers debtor with use once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1143
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers noble with accept once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1133
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers noble with punish once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1165
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers noble with use once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1160
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers thief with accept once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1175
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers thief with punish once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1168
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers thief with use once through the command boundary at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1257
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps debtor Accept discoverable while Money cannot pay at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 2693
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "marks only a revealed unanswered secret in Homes and refreshes after answering at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1861
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "shows the stored lord trait tier benefits downsides and road counts at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3527
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "groups new arc band and secret events with the closing intents at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1481
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "distinguishes requests from the NPC who wanted you but did not ask at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1474
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps departed NPC names and action order after Release and Sell at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1352
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps every secret choice visible with measured keyboard contrast at 1280px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at auditNtrControls (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:80:40)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-bonds.spec.ts:257:7"
+        ],
+        "durationMs": 6773
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps focus where the player moved it while the NPC sheet loads at 1280px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1529
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "shows the stored intent and next arc gate without changing the sheet tabs at 1600px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\nTimeout: 5000ms\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"Profile\",\u001b[22m\n\u001b[2m    \"Skills\",\u001b[22m\n\u001b[2m    \"18+\",\u001b[22m\n\u001b[32m-   \"Relationship\",\u001b[39m\n\u001b[2m    \"History\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\u001b[22m\n\u001b[2m    14 × locator resolved to 4 elements\u001b[22m\n\n\n  129 |     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();\n  130 |     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();\n> 131 |     await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);\n      |                                                                                                         ^\n  132 |   });\n  133 |   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02\n  134 |     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-bonds.spec.ts:131:105"
+        ],
+        "durationMs": 5940
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "shows all five bond bands with exact numbers and id order at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1223
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps an unrevealed secret absent from sheet and Homes at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 4455
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers spy with accept once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1153
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers spy with punish once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1153
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers spy with use once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1227
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers debtor with accept once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1140
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers debtor with punish once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1212
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers debtor with use once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1221
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers noble with accept once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1108
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers noble with punish once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1264
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers noble with use once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1204
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers thief with accept once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1174
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers thief with punish once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1218
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "answers thief with use once through the command boundary at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1228
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps debtor Accept discoverable while Money cannot pay at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 2673
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "marks only a revealed unanswered secret in Homes and refreshes after answering at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1911
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "shows the stored lord trait tier benefits downsides and road counts at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3588
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "groups new arc band and secret events with the closing intents at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1499
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "distinguishes requests from the NPC who wanted you but did not ask at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1411
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps departed NPC names and action order after Release and Sell at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1355
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps every secret choice visible with measured keyboard contrast at 1600px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at auditNtrControls (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:80:40)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-bonds.spec.ts:257:7"
+        ],
+        "durationMs": 6697
+      },
+      {
+        "file": "npc-bonds.spec.ts",
+        "name": "keeps focus where the player moved it while the NPC sheet loads at 1600px",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1566
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E01 cards have labels, Core marks and a complete keyboard path",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:9:56"
+        ],
+        "durationMs": 5924
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E02 Intervene dispatches exactly once and spends exactly one point",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:28:35"
+        ],
+        "durationMs": 6131
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E03 real Peek then End Week supplies the scene and import clears its context",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:45:35"
+        ],
+        "durationMs": 6128
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E04 Plead and Allow use the stored card and preserve free action points",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:66:37"
+        ],
+        "durationMs": 6091
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E05 every boundary cell is keyboard reachable and changes only its own kind",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:74:42"
+        ],
+        "durationMs": 6101
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E06 Let go requires confirmation, traps focus and retains the paid choice",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:95:35"
+        ],
+        "durationMs": 6146
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 points disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6133
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 chosen disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6090
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 event disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6094
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 refusal disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6132
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E08 pending notice blocks boundaries and Allow while Plead remains free",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:128:35"
+        ],
+        "durationMs": 6128
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E01 cards have labels, Core marks and a complete keyboard path",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:9:56"
+        ],
+        "durationMs": 6109
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E02 Intervene dispatches exactly once and spends exactly one point",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:28:35"
+        ],
+        "durationMs": 6168
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E03 real Peek then End Week supplies the scene and import clears its context",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:45:35"
+        ],
+        "durationMs": 6689
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E04 Plead and Allow use the stored card and preserve free action points",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:66:37"
+        ],
+        "durationMs": 6123
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E05 every boundary cell is keyboard reachable and changes only its own kind",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:74:42"
+        ],
+        "durationMs": 6133
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E06 Let go requires confirmation, traps focus and retains the paid choice",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:95:35"
+        ],
+        "durationMs": 6134
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 points disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6112
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 chosen disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6089
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 event disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6180
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E07 refusal disables choices without dispatch",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:120:52"
+        ],
+        "durationMs": 6115
+      },
+      {
+        "file": "npc-ntr.spec.ts",
+        "name": "E4A_E08 pending notice blocks boundaries and Allow while Plead remains free",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: E4A_TARGET: Relationship tab is available\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - E4A_TARGET: Relationship tab is available locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n   at npc-ntr.helpers.ts:65\n\n  63 | export async function openRelationship(page: Page) {\n  64 |   const tab = ntrSheet(page).getByRole('tab', { name: 'Relationship', exact: true });\n> 65 |   await expect(tab, 'E4A_TARGET: Relationship tab is available').toBeVisible();\n     |                                                                  ^\n  66 |   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true }));\n  67 |   await page.keyboard.press('Home');\n  68 |   for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowRight');\n    at openRelationship (C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.helpers.ts:65:66)\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-ntr.spec.ts:128:35"
+        ],
+        "durationMs": 6119
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "Profile shows life origin, ageing, hobbies, traits and affection",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1772
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "Skills shows the five scores and independent Not working status",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1162
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "18+ shows the Mind marker and approved numeric rows",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 908
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "History shows grouped counters and all twenty recent events",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 960
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "NPC sheet has one tab stop and linked keyboard panels",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\nTimeout: 5000ms\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"Profile\",\u001b[22m\n\u001b[2m    \"Skills\",\u001b[22m\n\u001b[2m    \"18+\",\u001b[22m\n\u001b[32m-   \"Relationship\",\u001b[39m\n\u001b[2m    \"History\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\u001b[22m\n\u001b[2m    14 × locator resolved to 4 elements\u001b[22m\n\n\n  217 |     await page.keyboard.press('Shift+Tab');\n  218 |     await expect(tab(page, 'Profile')).toBeFocused();\n> 219 |     await expect(tablist(page).getByRole('tab')).toHaveText([...names]);\n      |                                                  ^\n  220 |     for (const name of names) {\n  221 |       const current = tab(page, name), currentPanel = panel(page, name);\n  222 |       await expect(current).toBeFocused();\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-sheet.spec.ts:219:50"
+        ],
+        "durationMs": 5790
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "Weekly report renders the three NPC life outcomes and keeps full parity",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3280
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "Profile shows life origin, ageing, hobbies, traits and affection",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1502
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "Skills shows the five scores and independent Not working status",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 1187
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "18+ shows the Mind marker and approved numeric rows",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 977
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "History shows grouped counters and all twenty recent events",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 906
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "NPC sheet has one tab stop and linked keyboard panels",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\nTimeout: 5000ms\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"Profile\",\u001b[22m\n\u001b[2m    \"Skills\",\u001b[22m\n\u001b[2m    \"18+\",\u001b[22m\n\u001b[32m-   \"Relationship\",\u001b[39m\n\u001b[2m    \"History\",\u001b[22m\n\u001b[2m  ]\u001b[22m\n\nCall log:\n\u001b[2m  - Expect \"toHaveText\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab') with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')\u001b[22m\n\u001b[2m    14 × locator resolved to 4 elements\u001b[22m\n\n\n  217 |     await page.keyboard.press('Shift+Tab');\n  218 |     await expect(tab(page, 'Profile')).toBeFocused();\n> 219 |     await expect(tablist(page).getByRole('tab')).toHaveText([...names]);\n      |                                                  ^\n  220 |     for (const name of names) {\n  221 |       const current = tab(page, name), currentPanel = panel(page, name);\n  222 |       await expect(current).toBeFocused();\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-sheet.spec.ts:219:50"
+        ],
+        "durationMs": 5814
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "Weekly report renders the three NPC life outcomes and keeps full parity",
+        "status": "passed",
+        "expectedFeatureFailure": false,
+        "reachedFeatureTarget": false,
+        "errors": [],
+        "durationMs": 3246
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "NPC sheet measured accessibility at 1280px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n  343 |     const measured = [];\n  344 |     for (const [i, name] of names.entries()) {\n> 345 |       await expect(tab(page, name)).toBeFocused();\n      |                                     ^\n  346 |       await expect(panel(page, name)).toBeVisible();\n  347 |       const sample = await measureSheet(sheet(page));\n  348 |       measured.push({ name, ...sample });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-sheet.spec.ts:345:37"
+        ],
+        "durationMs": 6030
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "NPC sheet measured accessibility at 1600px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n  343 |     const measured = [];\n  344 |     for (const [i, name] of names.entries()) {\n> 345 |       await expect(tab(page, name)).toBeFocused();\n      |                                     ^\n  346 |       await expect(panel(page, name)).toBeVisible();\n  347 |       const sample = await measureSheet(sheet(page));\n  348 |       measured.push({ name, ...sample });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-sheet.spec.ts:345:37"
+        ],
+        "durationMs": 6126
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "NPC sheet and NPC life report reflow at 320px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n  388 |     const measured = [];\n  389 |     for (const name of names) {\n> 390 |       await expect(tab(page, name)).toBeFocused();\n      |                                     ^\n  391 |       await expect(panel(page, name)).toBeVisible();\n  392 |       const sample = await measureSheet(sheet(page));\n  393 |       expect(sample.documentScrollWidth).toBeLessThanOrEqual(viewport.width);\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-sheet.spec.ts:390:37"
+        ],
+        "durationMs": 6165
+      },
+      {
+        "file": "npc-sheet.spec.ts",
+        "name": "NPC sheet and NPC life report reflow at 375px",
+        "status": "failed",
+        "expectedFeatureFailure": true,
+        "reachedFeatureTarget": true,
+        "errors": [
+          "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeFocused\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\nExpected: focused\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeFocused\" locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('[data-life-view=\"characters\"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab', { name: 'Relationship', exact: true })\u001b[22m\n\n\n  388 |     const measured = [];\n  389 |     for (const name of names) {\n> 390 |       await expect(tab(page, name)).toBeFocused();\n      |                                     ^\n  391 |       await expect(panel(page, name)).toBeVisible();\n  392 |       const sample = await measureSheet(sheet(page));\n  393 |       expect(sample.documentScrollWidth).toBeLessThanOrEqual(viewport.width);\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4a\\tests\\e2e\\npc-sheet.spec.ts:390:37"
+        ],
+        "durationMs": 6152
+      }
+    ],
+    "rawRunnerExitCode": 1,
+    "rawPlaywrightUnexpectedCount": 34,
+    "newScreenshotStatus": "NOT_REACHED_IN_RED: missing Relationship tab; test capture steps await GREEN"
+  },
+  "edits": [
+    {
+      "path": "packages/ui/src/__tests__/npc-sheet-view.test.ts",
+      "status": " M",
+      "newFile": false,
+      "lines": 139,
+      "bytes": 7362,
+      "sha256": "7263430abf79d9a6873a1e75ac703eb2c9a2f068d1edfc33653350d75f899647",
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "path": "tests/e2e/character-life-navigation.helpers.ts",
+      "status": " M",
+      "newFile": false,
+      "lines": 762,
+      "bytes": 53255,
+      "sha256": "cceafdfa9019d25bced4efa7c435c214a393e8086f571d77b427faa78d404793",
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "path": "tests/e2e/npc-actions.spec.ts",
+      "status": " M",
+      "newFile": false,
+      "lines": 151,
+      "bytes": 32122,
+      "sha256": "68b9613de9d926e51b428ce0cd6fa4fc634c6cb1ecd3309eed10f3ecbc8c88c4",
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "path": "tests/e2e/npc-bonds.spec.ts",
+      "status": " M",
+      "newFile": false,
+      "lines": 284,
+      "bytes": 36207,
+      "sha256": "5f46762e65d6750c22576e88ce9a03ed6b3805b516f0eede0a35ca737d84fc63",
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "path": "tests/e2e/npc-sheet.spec.ts",
+      "status": " M",
+      "newFile": false,
+      "lines": 420,
+      "bytes": 23123,
+      "sha256": "09d37e85a66556c8074f0fe27e7948d0b846d0489c56650eefbf6ba51f3de113",
+      "bom": false,
+      "eol": "CRLF"
+    },
+    {
+      "path": "packages/ui/src/__tests__/npc-ntr-view.test.ts",
+      "status": "??",
+      "newFile": true,
+      "lines": 208,
+      "bytes": 13554,
+      "sha256": "ad4b051f948f579b334d6f1593f95e7fe9277f13bd51a0bc88464023a1a182cd",
+      "bom": false,
+      "eol": "LF"
+    },
+    {
+      "path": "tests/e2e/npc-ntr.helpers.ts",
+      "status": "??",
+      "newFile": true,
+      "lines": 114,
+      "bytes": 8942,
+      "sha256": "862df385ff10322cc570164fca8991791ca44c5a14aa0eaf3abe68cf7086a776",
+      "bom": false,
+      "eol": "LF"
+    },
+    {
+      "path": "tests/e2e/npc-ntr.spec.ts",
+      "status": "??",
+      "newFile": true,
+      "lines": 139,
+      "bytes": 11845,
+      "sha256": "a00b197439a6a8568ac545a4645cd81265c7e2413c3bbf6d995b9d7e51ca328a",
+      "bom": false,
+      "eol": "LF"
+    }
+  ],
+  "outside": [],
+  "productEdits": [],
+  "gitDiffStat": " packages/ui/src/__tests__/npc-sheet-view.test.ts | 15 +++++++++++++++\n tests/e2e/character-life-navigation.helpers.ts   |  4 ++--\n tests/e2e/npc-actions.spec.ts                    |  2 +-\n tests/e2e/npc-bonds.spec.ts                      |  5 ++++-\n tests/e2e/npc-sheet.spec.ts                      |  6 +++---\n 5 files changed, 25 insertions(+), 7 deletions(-)\n",
+  "gitDiffNumstat": "15\t0\tpackages/ui/src/__tests__/npc-sheet-view.test.ts\n2\t2\ttests/e2e/character-life-navigation.helpers.ts\n1\t1\ttests/e2e/npc-actions.spec.ts\n4\t1\ttests/e2e/npc-bonds.spec.ts\n3\t3\ttests/e2e/npc-sheet.spec.ts\n",
+  "newFileLineCounts": {
+    "packages/ui/src/__tests__/npc-ntr-view.test.ts": 208,
+    "tests/e2e/npc-ntr.helpers.ts": 114,
+    "tests/e2e/npc-ntr.spec.ts": 139
+  },
+  "phases": [
+    {
+      "file": "runner/e4a-baseline.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npx vitest run packages/ui/src/__tests__/npc-sheet-view.test.ts"
+      ],
+      "exits": [
+        "0"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/e4a-install.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npm ci"
+      ],
+      "exits": [
+        "0"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/e4a-red-browser-build.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npm run build"
+      ],
+      "exits": [
+        "0"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/e4a-red-e2e.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npm run test:smoke -- tests/e2e/npc-ntr.spec.ts tests/e2e/npc-sheet.spec.ts tests/e2e/npc-actions.spec.ts tests/e2e/npc-bonds.spec.ts --reporter=list,json"
+      ],
+      "exits": [
+        "1"
+      ],
+      "completed": false,
+      "hold": true
+    },
+    {
+      "file": "runner/e4a-red-lint.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npm run lint"
+      ],
+      "exits": [
+        "0"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/e4a-red-typecheck.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npm run typecheck"
+      ],
+      "exits": [
+        "0"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/e4a-red-unit.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "npx vitest run packages/ui/src/__tests__/npc-ntr-view.test.ts packages/ui/src/__tests__/npc-sheet-view.test.ts --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/delivery/red-vitest.json"
+      ],
+      "exits": [
+        "1"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/e4a-write-red.txt",
+      "head": "f2f0227d15939bf5ff252e469b48282f17339d89",
+      "commands": [
+        "node C:/Users/ADMIN/.t3/local-drafts/p7e-e4a/author-red.cjs"
+      ],
+      "exits": [
+        "0"
+      ],
+      "completed": true,
+      "hold": false
+    },
+    {
+      "file": "runner/HOLD.txt",
+      "head": null,
+      "commands": [],
+      "exits": [],
+      "completed": false,
+      "hold": false
+    }
+  ],
+  "commands": [
+    {
+      "utc": "2026-12-21T07:58:59.959Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "stdout": "f2f0227d15939bf5ff252e469b48282f17339d89\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:58:59.997Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "stdout": "df062e6d5118213d96fb3c999c4e23c7f9d64862\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.067Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "diff",
+        "--stat"
+      ],
+      "stdout": " packages/ui/src/__tests__/npc-sheet-view.test.ts | 15 +++++++++++++++\n tests/e2e/character-life-navigation.helpers.ts   |  4 ++--\n tests/e2e/npc-actions.spec.ts                    |  2 +-\n tests/e2e/npc-bonds.spec.ts                      |  5 ++++-\n tests/e2e/npc-sheet.spec.ts                      |  6 +++---\n 5 files changed, 25 insertions(+), 7 deletions(-)\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.136Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "diff",
+        "--numstat"
+      ],
+      "stdout": "15\t0\tpackages/ui/src/__tests__/npc-sheet-view.test.ts\n2\t2\ttests/e2e/character-life-navigation.helpers.ts\n1\t1\ttests/e2e/npc-actions.spec.ts\n4\t1\ttests/e2e/npc-bonds.spec.ts\n3\t3\ttests/e2e/npc-sheet.spec.ts\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.211Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "diff",
+        "--binary",
+        "--full-index"
+      ],
+      "stdout": "diff --git a/packages/ui/src/__tests__/npc-sheet-view.test.ts b/packages/ui/src/__tests__/npc-sheet-view.test.ts\nindex 787c53e9897141e21d20b8a74fd289e7021e5d53..4942ef18794f9fc03c04094199f2c911f4702b99 100644\n--- a/packages/ui/src/__tests__/npc-sheet-view.test.ts\n+++ b/packages/ui/src/__tests__/npc-sheet-view.test.ts\n@@ -122,3 +122,18 @@ describe('NPC sheet projection', () => {\n     expect(JSON.stringify(npc.life.history)).toBe(before);\n   });\n });\n+\n+describe('E4a sheet integration', () => {\n+  it('E4A_SHEET preserves existing Profile Skills adult and History data through a Relationship read', () => {\n+    const created = createCharacterLifeSession(12345, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' });\n+    if (!created.success) throw Error(created.error.message);\n+    const session = withNpcs(created.value, [{ week: 1, source: 'guild', slot: 0 }]);\n+    const npc = session.npcs[0], before = JSON.stringify(session), sheet = project()(npc);\n+    const ntrModules = import.meta.glob<Record<string, unknown>>('../npc-ntr-view.ts', { eager: true });\n+    const fn: unknown = ntrModules['../npc-ntr-view.ts']?.npcNtrView;\n+    expect(typeof fn, 'E4A_TARGET: Relationship projection is required').toBe('function');\n+    const ntr = (fn as (s: typeof session, id: string) => { bond: { live: number } } | null)(session, npc.character.id);\n+    expect(ntr).not.toBeNull(); ntr!.bond.live = 0;\n+    expect(project()(npc)).toStrictEqual(sheet); expect(JSON.stringify(session)).toBe(before);\n+  });\n+});\ndiff --git a/tests/e2e/character-life-navigation.helpers.ts b/tests/e2e/character-life-navigation.helpers.ts\nindex b062c85e0a52ea9173a4614759de595d10fcd856..5c8bc1475d7f0ca50e76ed9415f2d6f79753d3c4 100644\n--- a/tests/e2e/character-life-navigation.helpers.ts\n+++ b/tests/e2e/character-life-navigation.helpers.ts\n@@ -133,8 +133,8 @@ export async function expectOneCharacterWindow(page: Page) {\n     await tabs.getByRole('tab', { name: 'Description', exact: true, selected: true }).count() === 1;\n   await expect(characters.getByRole('tablist')).toHaveCount(hasSheet ? 2 : 1);\n   await expect(characters.getByRole('tabpanel')).toHaveCount(hasSheet ? 2 : 1);\n-  expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 5 : 1);\n-  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']);\n+  expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 6 : 1);\n+  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']);\n }\n \n export async function go(page: Page, destination: LifeDestination): Promise<void> {\ndiff --git a/tests/e2e/npc-actions.spec.ts b/tests/e2e/npc-actions.spec.ts\nindex 08a04dd09660eb70094202f0c0fbdd9d9d752c22..1899dcd5e284869799f739406edc828b415b882a 100644\n--- a/tests/e2e/npc-actions.spec.ts\n+++ b/tests/e2e/npc-actions.spec.ts\n@@ -116,7 +116,7 @@ for (const width of [1280, 1600]) {\n       const reportPart = notice(page, opening).getByLabel('Part', { exact: true }); await expect(reportPart).toHaveAttribute('aria-disabled', 'true'); expect(await reportPart.evaluate(n => (n as HTMLSelectElement).disabled)).toBe(false); await expect(reportPart).toHaveAccessibleDescription('Plan next week to answer notices.'); await tabTo(page, reportPart); await expect(reportPart).toBeFocused();\n     });\n     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09\n-      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); }\n+      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); }\n     });\n     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10\n       for (const result of ['success', 'failure'] as const) {\ndiff --git a/tests/e2e/npc-bonds.spec.ts b/tests/e2e/npc-bonds.spec.ts\nindex 2ee649517d50943924cfa3420a205df3a9ae82cf..d0efbf1284047c537bdea7525eb36e6dac50ae7e 100644\n--- a/tests/e2e/npc-bonds.spec.ts\n+++ b/tests/e2e/npc-bonds.spec.ts\n@@ -1,4 +1,5 @@\n import { writeFile } from 'node:fs/promises';\n+import { auditNtrControls } from './npc-ntr.helpers.js';\n import { expect, test, type Locator, type Page } from '@playwright/test';\n import * as core from '@haven/core';\n import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';\n@@ -127,7 +128,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',\n     await expect(bonds(page).locator('[data-intent-factors] li')).toHaveText(['low Stress', 'a venue is open', 'high Arousal']);\n     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();\n     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();\n-    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'History']); expect(await exportLife(page)).toStrictEqual(s);\n+    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'History']); expect(await exportLife(page)).toStrictEqual(s);\n   });\n   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02\n     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);\n@@ -253,6 +254,8 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',\n     const metrics: Awaited<ReturnType<typeof measure>>[] = [];\n     try {\n       for (const name of ['Accept', 'Punish', 'Use']) { await tabTo(page, card.getByRole('button', { name, exact: true })); await audit(page, sheet(page), metrics); }\n+      await auditNtrControls(page, async root => { await audit(page, root, metrics); });\n+      await boot(page, s); await show(page, npc(s).character.id);\n     } finally {\n       const metricsPath = info.outputPath('npc-bonds-accessibility-' + width + '.json'); await writeFile(metricsPath, JSON.stringify(metrics, null, 2) + '\\n'); await info.attach('accessibility', { path: metricsPath, contentType: 'application/json' });\n     }\ndiff --git a/tests/e2e/npc-sheet.spec.ts b/tests/e2e/npc-sheet.spec.ts\nindex 82aa03b06a4659ad27ba3870078f2751fa8ec29a..40dad183e90cd42adfecb095f57110fc4a480bb8 100644\n--- a/tests/e2e/npc-sheet.spec.ts\n+++ b/tests/e2e/npc-sheet.spec.ts\n@@ -6,7 +6,7 @@ import {\n   characterWindow, expectReport, exportLife, go, importLife, makeLifeWithNpcs, reportRegion, selectArea, selectPerson, tabTo,\n } from './character-life-navigation.helpers.ts';\n \n-const names = ['Profile', 'Skills', '18+', 'History'] as const;\n+const names = ['Profile', 'Skills', '18+', 'Relationship', 'History'] as const;\n type SheetTab = typeof names[number];\n const desktops = [{ width: 1280, height: 900 }, { width: 1600, height: 1000 }];\n const narrow = [{ width: 320, height: 812 }, { width: 375, height: 812 }];\n@@ -226,7 +226,7 @@ for (const viewport of desktops) test.describe('NPC sheet at ' + viewport.width\n       expect(await currentPanel.getAttribute('aria-labelledby')).toBe(await current.getAttribute('id'));\n       await expect(sheet(page).locator('[role=\"tab\"][tabindex=\"0\"]')).toHaveCount(1);\n       await expect(sheet(page).getByRole('tabpanel')).toHaveCount(1);\n-      await expect(sheet(page).locator('[role=\"tabpanel\"][hidden]')).toHaveCount(3);\n+      await expect(sheet(page).locator('[role=\"tabpanel\"][hidden]')).toHaveCount(4);\n       expect(await currentPanel.getAttribute('tabindex')).toBeNull();\n       await page.keyboard.press('ArrowRight');\n     }\n@@ -327,7 +327,7 @@ async function writeMetrics(info: TestInfo, name: string, value: unknown) {\n   await info.attach(name, { path, contentType: 'application/json' });\n }\n \n-const captureNames = ['profile', 'skills', '18plus', 'history'];\n+const captureNames = ['profile', 'skills', '18plus', 'relationship', 'history'];\n \n for (const viewport of desktops) test.describe('NPC sheet accessibility at ' + viewport.width + 'px', () => {\n   test.use({ viewport });\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.270Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "stdout": " M packages/ui/src/__tests__/npc-sheet-view.test.ts\u0000 M tests/e2e/character-life-navigation.helpers.ts\u0000 M tests/e2e/npc-actions.spec.ts\u0000 M tests/e2e/npc-bonds.spec.ts\u0000 M tests/e2e/npc-sheet.spec.ts\u0000?? packages/ui/src/__tests__/npc-ntr-view.test.ts\u0000?? tests/e2e/npc-ntr.helpers.ts\u0000?? tests/e2e/npc-ntr.spec.ts\u0000",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.310Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "hash-object",
+        "--stdin"
+      ],
+      "stdout": "fbd6f1bb5bd47548c35cdd77b9d1fb4e459469b2\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.345Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "hash-object",
+        "--stdin"
+      ],
+      "stdout": "0f1c8a3fef0a6343df6e42056240c4adf37bc58a\n",
+      "stderr": "",
+      "exitCode": 0
+    },
+    {
+      "utc": "2026-12-21T07:59:00.379Z",
+      "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4a",
+      "command": [
+        "git",
+        "hash-object",
+        "--stdin"
+      ],
+      "stdout": "63577d836bd4e730f86cc738a4551e66b4776484\n",
+      "stderr": "",
+      "exitCode": 0
+    }
+  ],
+  "housekeeping": "CHECK-ONLY unchanged; see ../HOUSEKEEPING.txt; E3a/E3b and local branches retained; reclaimed 0 B",
+  "commit": false,
+  "push": false,
+  "bytesReclaimed": 0,
+  "runnerInvoked": true,
+  "baseline": {
+    "passed": 7,
+    "failed": 0,
+    "exitCode": 0
+  },
+  "typecheck": {
+    "exitCode": 0,
+    "svelteErrors": 0,
+    "svelteWarnings": 0
+  },
+  "lint": {
+    "exitCode": 0
+  },
+  "totalChangedLines": 493
+}
