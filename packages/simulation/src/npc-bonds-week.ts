@@ -1,5 +1,5 @@
 import {
-  buildingWorkerCap, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
+  buildingWorkerCap, hornyBand, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
   type CharacterLifeSessionState, type InteractionReport, type NpcBond, type NpcWorldSessionState, type WorldNpc,
 } from '@haven/core';
 
@@ -17,9 +17,11 @@ export function runNpcDrives(session: CharacterLifeSessionState): void {
 }
 
 export function runIntentStep(session: CharacterLifeSessionState, input: { week: number; seed: number }): { requests: string[]; unasked: string[] } {
-  const candidates: { npc: WorldNpc; score: number }[] = [];
+  const candidates: { npc: WorldNpc; rank: number; score: number }[] = [];
   for (const npc of [...session.npcs].sort(byId)) {
     const scores = intentScores(session, npc);
+    // Read before her own week changes it. The horny rule stops at the Mansion door.
+    const band = npc.household.home === 'estate-1' ? null : hornyBand(npc), rank = band === 'loyal' ? 2 : band === 'asks' ? 1 : 0;
     const highest = Math.max(...scores.map(row => row.score));
     const tied = scores.filter(row => row.score === highest);
     const chosen = !npc.life.working ? scores.find(row => row.id === 'rest')! : tied.length === 1 ? tied[0]
@@ -40,12 +42,12 @@ export function runIntentStep(session: CharacterLifeSessionState, input: { week:
         npc.life.arousal = clamp(npc.life.arousal / outcomes.partnerArousalDivisor);
         npc.character.needs.intimacy = clamp(npc.character.needs.intimacy + outcomes.partnerIntimacy);
         break;
-      case 'seekPlayer':
-        if (!npc.ntr.letGo && npc.household.notice === null) candidates.push({ npc, score: chosen.score });
-        break;
     }
+    // No row means that she cannot ask at all: locked this week, or let go.
+    const seek = scores.find(row => row.id === 'seekPlayer');
+    if (seek && (rank > 0 || chosen === seek) && npc.household.notice === null) candidates.push({ npc, rank, score: seek.score });
   }
-  candidates.sort((a, b) => b.score - a.score || byId(a.npc, b.npc));
+  candidates.sort((a, b) => b.rank - a.rank || b.score - a.score || byId(a.npc, b.npc));
   const requests = candidates.slice(0, NPC_INTERACTION.requests.perWeek).map(({ npc }) => {
     npc.household.notice = 'request';
     return npc.character.id;

@@ -1,4 +1,4 @@
-import { createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
+import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
 import { recordNpcLifeEvent } from './npc-life-week.js';
 import { acceptPendingRefusal } from './npc-interaction-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -86,7 +86,8 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   const secrets = runSecretStep(session, input);
   const tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() };
   const ntr = runNtrStep(session, input, tally);
-  const body = runBodyStep(session, input, tally);
+  const body = runBodyStep(session, { ...input, attended: new Set(attention.keys()) }, tally);
+  for (const npc of ordered) clearNtrPlanOutsideRoute(session, npc);
   for (const npc of ordered) npc.interaction.consentLocked = false;
   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
   if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };

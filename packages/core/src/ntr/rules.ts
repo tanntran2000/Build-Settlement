@@ -15,10 +15,11 @@ export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
   for (const lane of ntr.lanes) if (lane.live > lead.live) lead = lane;
   return { tier: ntrTier(lead.live), laneId: lead.id };
 }
+// Her bond opens the route; so does having strayed, at any bond.
 export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
-  return home?.building?.typeId === 'retainers-hall' && bond >= NPC_NTR.gate.bondMin;
+  return home?.building?.typeId === 'retainers-hall' && (npc.ntr.strayed || bond >= NPC_NTR.gate.bondMin);
 }
 // Callers own this NPC before changing its pending state.
 export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {
@@ -45,13 +46,17 @@ function weighted<T>(rows: { value: T; weight: number }[], draw: number): T | un
   for (const row of rows) { point -= row.weight; if (point < 0) return row.value; }
   return rows.at(-1)?.value;
 }
+export function ntrVenues(session: Pick<CharacterLifeSessionState, 'city'>) {
+  return NPC_NTR.venues.filter(venue => venue === 'slum' || session.city.tiles.some(tile => tile.building?.typeId === venue));
+}
 export function planNtrEvent(session: CharacterLifeSessionState, npc: WorldNpc, week: number,
-  draws: readonly [number, number, number, number, number]): NtrPlanned | null {
+  draws: readonly [number, number, number, number, number], loyal = false): NtrPlanned | null {
   if (draws[0] >= planChancePercent(session, npc) / 100) return null;
   const tier = npcLevel(npc.ntr).tier;
-  const kind = draws[1] < NPC_NTR.plan.encounterPercent[tier] / 100 ? 'encounter' : 'harassment';
   const lane = weighted(npc.ntr.lanes.map(value => ({ value, weight: value.live + NPC_NTR.plan.laneWeightBonus })), draws[2])!;
-  const venues = NPC_NTR.venues.filter(venue => venue === 'slum' || session.city.tiles.some(tile => tile.building?.typeId === venue));
+  // A loyal NPC only meets a man in private when the Player allowed that lane.
+  const kind = draws[1] < NPC_NTR.plan.encounterPercent[tier] / 100 && (!loyal || npc.ntr.boundaries[lane.id]?.encounter === true) ? 'encounter' : 'harassment';
+  const venues = ntrVenues(session);
   const venue = kind === 'harassment' ? 'post' : venues[Math.floor(draws[3] * venues.length)];
   const parts = Object.keys(kind === 'harassment' ? NPC_NTR.body.harassmentParts : NPC_NTR.body.intimacyAct) as SexPart[];
   return { week, kind, laneId: lane.id, venue, part: parts[Math.floor(draws[4] * parts.length)], absent: kind === 'encounter' };

@@ -4,7 +4,8 @@ import {
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
-import { addPartLoad, markForcedAction } from './npc-body-week.js';
+import { markForcedAction } from './npc-body-week.js';
+import { addPartLoad } from './npc-ntr-week.js';
 import { trialSafe } from './tile-trial-week.js';
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });

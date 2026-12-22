@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
+import { isNpcCondition, NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import type { CharacterLifeCommandResult } from '../../character-life-command.js';
 import * as observation from '../../character-life-observation.js';
@@ -141,7 +141,7 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
         const home = state.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;
         const relation = npc.character.relationshipToPlayer;
         const parts = planned.kind === 'harassment' ? NPC_NTR.body.harassmentParts : NPC_NTR.body.intimacyAct;
-        if (home !== 'retainers-hall' || Math.floor((relation.affection + relation.attraction) / 2) < NPC_NTR.gate.bondMin ||
+        if (home !== 'retainers-hall' || !ntr.strayed && Math.floor((relation.affection + relation.attraction) / 2) < NPC_NTR.gate.bondMin ||
             planned.week !== week && planned.week !== week + 1 || !['harassment', 'encounter'].includes(planned.kind) ||
             !laneIds.includes(planned.laneId) || !['post', ...NPC_NTR.venues].includes(planned.venue) ||
             !Object.hasOwn(parts, planned.part) || typeof planned.absent !== 'boolean') return invalid();
@@ -154,7 +154,7 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
             !['harassment', 'encounter'].includes(card.kind) || !count(card.week) || card.week < 1 || card.week > week) ||
           Object.entries(ntr.boundaries).some(([id, value]) => !laneIds.includes(id as typeof laneIds[number]) ||
             !value || typeof value.harassment !== 'boolean' || typeof value.encounter !== 'boolean')) return invalid();
-      if (!validCondition(npc.condition, week)) return failure('P1', 'NPC condition invariant failed.');
+      if (!validCondition(npc.condition, week) || !isNpcCondition(npc.condition, week)) return failure('P1', 'NPC condition invariant failed.');
       for (const [part, record] of Object.entries(npc.body)) {
         const bodyFailure = () => failure('P1', 'NTR body invariant failed.');
         if (!Object.hasOwn(NPC_NTR.body.parts, part) || !record || !record.acts || !record.how ||

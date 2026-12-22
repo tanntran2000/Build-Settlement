@@ -388,3 +388,12 @@ it.each(['collide', 'other'] as const)('E2B2_CARD_ID an older card id (%s) never
   expect(n.ntr.confrontations).toStrictEqual([old, { ...card(s), id: mode === 'collide' ? 'ntr-' + week + '-2' : 'ntr-' + week }]);
   expect(lines.filter(l => l.npcId === n.character.id && l.line === 'confrontation')).toHaveLength(1);
 });
+
+it('D2_Y11 affection81 protection is captured before the same-step tier loss to80', () => {
+  const s = fixture(); level(npc(s), 25, 'curious'); npc(s).character.relationshipToPlayer.affection = 81;
+  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  const trace = rolls({ plan: [0, 0, 0, 0, 0] }), r = step(s);
+  expect(npc(r.next).character.relationshipToPlayer.affection).toBe(80);
+  expect(npc(r.next).ntr.planned).toMatchObject({ kind: 'harassment', laneId: 'strangers', part: 'mouth', venue: 'post', absent: false });
+  expect(trace.filter(row => row.salt.startsWith('ntr-plan:')).map(row => row.position)).toStrictEqual([1, 2, 3, 4, 5]);
+});

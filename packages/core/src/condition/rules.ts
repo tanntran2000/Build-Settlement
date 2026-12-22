@@ -46,3 +46,8 @@ export function harassmentPercent(session: CharacterLifeSessionState, _npc: Worl
   const rules = NPC_CONDITION.harassment;
   return Math.min(rules.capPercent, rules.basePercent + session.city.society!.corruption / rules.corruptionDivisor);
 }
+export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
+  const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;
+  if (npc.life.arousal < rules.arousalMin) return null;
+  return affection > rules.loyalAbove ? 'loyal' : affection >= rules.requestMin ? 'asks' : 'drifts';
+}

@@ -68,9 +68,9 @@ it('restores integer factor reads from a valid fractional import without rewriti
   const s=fixture();s.npcs[0].character.emotions.sadness=20.9;Object.assign(s.npcs[0].character.relationshipToPlayer,{fear:10.9,attraction:40.9});Object.assign(s.npcs[0].character.needs,{intimacy:30.9,recognition:20.9});const input=imported(s),before=bytes(input),f=factors(input);
   expect([f.sadness,f.fear,f.attraction,f.intimacyUnmet,f.recognitionUnmet]).toStrictEqual([20,10,40,70,80]);expect(bytes(input)).toBe(before);
 });
-it('forces Rest for a not working NPC even when Seek Player scores higher',()=>{ // N005
+it('keeps Rest and adds a horny request for a not working NPC even when Seek Player scores higher',()=>{ // N005
   const s=fixture(),n=s.npcs[0];Object.assign(n.life,{stress:100,working:false,arousal:100});Object.assign(n.character.relationshipToPlayer,{affection:100,attraction:100});n.character.needs.intimacy=0;const r=run(s);
-  expect(r.next.npcs[0].intent).toStrictEqual({id:'rest',week:r.next.city.world.week,hobby:null,factors:['high Stress','high Arousal','sad']});expect(r.next.npcs[0].life.stress).toBe(92);expect(r.result).toStrictEqual({requests:[],unasked:[]});
+  expect(r.next.npcs[0].intent).toStrictEqual({id:'rest',week:r.next.city.world.week,hobby:null,factors:['high Stress','high Arousal','sad']});expect(r.next.npcs[0].life.stress).toBe(92);expect(r.result).toStrictEqual({requests:[n.character.id],unasked:[]});
 });
 it('keeps a consent locked NPC out of Seek Player and never selects Seek man',()=>{ // N006
   for(let seed=0;seed<16;seed++){const s=fixture(1,seed),n=s.npcs[0];Object.assign(n.life,{arousal:100,lust:100,mind:100});Object.assign(n.character.relationshipToPlayer,{affection:100,attraction:100});n.character.needs.intimacy=0;n.character.needs.recognition=0;n.interaction.consentLocked=true;const r=run(s);
@@ -121,8 +121,8 @@ it('ranks Seek Player requests by score then id with an exact unasked remainder'
 it('keeps renewal and lifelong notices out of requests and unasked',()=>{ // N018
   for(const notice of ['renewal','lifelong'] as const){const s=fixture(),n=s.npcs[0];n.household.notice=notice;if(notice==='renewal')n.household.contract!.weeksLeft=0;Object.assign(n.life,{arousal:100});Object.assign(n.character.relationshipToPlayer,{affection:100,attraction:100});n.character.needs.intimacy=0;const r=run(s);expect(r.next.npcs[0].household.notice).toBe(notice);expect(r.result).toStrictEqual({requests:[],unasked:[]});n.household.notice=null;n.household.contract!.weeksLeft=1000;expect(run(s).result).toStrictEqual({requests:[n.character.id],unasked:[]});}
 });
-it('does not create a request from the old thresholds alone',()=>{ // N019
-  const s=fixture();Object.assign(s.npcs[0].life,{stress:100,working:false,arousal:80});s.npcs[0].character.relationshipToPlayer.affection=40;const r=interaction(s);expect(r.session.npcs[0].household.notice).toBe(null);expect(r.session.npcs[0].intent!.id).toBe('rest');expect(r.report?.requests??[]).toStrictEqual([]);
+it('creates a horny request at arousal80 while preserving Rest',()=>{ // N019
+  const s=fixture();Object.assign(s.npcs[0].life,{stress:100,working:false,arousal:80});s.npcs[0].character.relationshipToPlayer.affection=40;const r=interaction(s);expect(r.session.npcs[0].household.notice).toBe('request');expect(r.session.npcs[0].intent!.id).toBe('rest');expect(r.report?.requests??[]).toStrictEqual([s.npcs[0].character.id]);
 });
 it('resumes work after intent relief and merges one recovered event',()=>{ // N020
   const s=fixture();Object.assign(s.npcs[0].life,{stress:80,working:false});s.npcs[0].postTileId='field-1';const input=imported(s),before=bytes(input),r=ok(input,'END_WEEK',{expectedWeek:input.city.world.week}),a=r.next.npcs[0],id=a.character.id;

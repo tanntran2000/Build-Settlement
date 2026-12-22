@@ -146,6 +146,7 @@ it('D2_W06 resolved NTR harassment adds wear, no act load; stopped and cancelled
     runNtrStep(next, { week: next.city.world.week, seed: 42 }, facts);
     expect(facts.harassed.size).toBe(outcome === 'resolved' && kind === 'harassment' ? 1 : 0);
     expect(facts.encounters.size).toBe(outcome === 'resolved' && kind === 'encounter' ? 1 : 0);
+    expect(parts.map(part => next.npcs[0].condition.parts[part].load)).toStrictEqual(outcome === 'resolved' && kind === 'encounter' ? [2, 0, 0, 0, 0] : [0, 0, 0, 0, 0]);
     const { runBodyStep } = await import('../npc-body-week.js'); runBodyStep(next, { week: next.city.world.week, seed: 42 }, facts);
     expect(next.npcs[0].condition.parts.vagina.wear).toBe(outcome === 'resolved' && kind === 'harassment' ? 10 : 0);
     expect(parts.every(part => next.npcs[0].condition.parts[part].load === 0)).toBe(true);
