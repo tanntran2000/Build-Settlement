@@ -1,0 +1,18 @@
+diff --git a/packages/simulation/src/__tests__/npc-horny-week.test.ts b/packages/simulation/src/__tests__/npc-horny-week.test.ts
+index cce42ca5..e7765cad 100644
+--- a/packages/simulation/src/__tests__/npc-horny-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-horny-week.test.ts
+@@ -220,9 +220,12 @@ it('D2_Y10 clears only below25 in every lane plus completed attention, then clea
+ it('D2_Y11 500 fixed seeds forbid unapproved Encounter from affection81 at NTR entry', () => {
+   const template = fixture(); template.npcs[0].life.arousal = 0; Object.assign(template.npcs[0].character.relationshipToPlayer, { affection: 81, attraction: 80 });
+   template.npcs[0].ntr.lanes[0] = { id: 'strangers', live: 25, core: 25 }; template.npcs[0].ntr.lastTier = 'curious';
++  const open = structuredClone(template); open.npcs[0].ntr.boundaries.strangers = { harassment: false, encounter: true };
++  // Every seed starts from the same two sessions, so each is validated once.
++  valid(template); valid(open);
+   const trace = rolls(); let allowedEncounters = 0;
+   for (let seed = 0; seed < 500; seed++) for (const allowed of [false, true]) {
+-    const s = structuredClone(template), n = s.npcs[0]; if (allowed) n.ntr.boundaries.strangers = { harassment: false, encounter: true }; valid(s);
++    const s = structuredClone(allowed ? open : template), n = s.npcs[0];
+     ntrWeek.runNtrStep(s, { ...input(s), seed }); expect(n.character.relationshipToPlayer.affection).toBe(80);
+     if (!allowed) expect(n.ntr.planned?.kind).not.toBe('encounter'); else if (n.ntr.planned?.kind === 'encounter') allowedEncounters++;
+   }
