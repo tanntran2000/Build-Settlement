@@ -20,3 +20,5 @@ Tân 2026-12-17, verbatim: "nên nhớ kỹ các thứ tự và xác định s�
 **How to apply:** put this exact list in the next roadmap docs PR; any further new idea goes after 3f unless Tân places it; ask Tân before reordering.
 
 Update 2026-12-17, Tân verbatim: "phần Voice nếu ko quan trọng thì ko cần thêm vào thay vô đó nên tập trung vào phần art", then "Art thay chỗ Voice, Journal giữ (Recommended)". NPC-VOICE dropped from the queue.
+
+Update 2026-12-22: P7-E is COMPLETE (#151). With the P7-DESC frame ("Duyệt khung P7-DESC") Tân moved P6-C forward. Order now: P7-DESC → P6-C → P7-H → P7-F → P7-G → list 3 above, unchanged. The roadmap docs PR on `main` still has to record this.

@@ -1,6 +1,6 @@
 ---
 name: p7-desc-g0
-description: P7-DESC (NPC descriptions, outfits, body condition) G0 brainstorm with Tân, started 2026-12-22; frame first, no spec or code yet
+description: P7-DESC (NPC descriptions, outfits, body condition) G0 brainstorm with Tân, 2026-12-22; frame APPROVED, spec v0.1 waiting for G1, no code yet
 metadata:
   type: project
 ---
@@ -71,3 +71,7 @@ What this changes on `main`:
 - The request notice exists (P7-C: Arousal >= 80, affection >= 40; ignored or refused = affection -3). So ignoring a woman above 80 lowers her affection until the protection ends. No extra rule is needed.
 
 Claude's proposals, not yet confirmed: Horny = Arousal >= 80; "too long" = 6 weeks without attention; self-relief halves Arousal and causes no wear; harassment can still happen above 80; Mansion stays exempt; five PRs because the scope grew.
+
+**G0 APPROVED 2026-12-22**, Tân verbatim: "Duyệt khung P7-DESC". The proposals above were approved with the frame, and P6-C moves to right after P7-DESC.
+
+Spec v0.1: `docs/superpowers/specs/2026-12-22-p7desc-body-outfits-design.md` on `docs/p7-npc-design`, waiting for his G1 approval. Then the plan, his approval, and only then the Builder. Five PRs. Everyday harassment adds 10 wear and blocks rest that week, because one a week would otherwise never wear a part.
