@@ -1,0 +1,55 @@
+HEAD: c0b555a01ad77221df47ece14d504819c9c5d43a
+Tree: 8591598f1e0116bef6e6b9044606ae4a49e39c64
+Base: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Branch: feat/p7desc-d2b-horny-rule
+Phase: d2b-r1-timing-inputs
+UTC start: 2026-12-22T13:15:36.732Z
+
+UTC start: 2026-12-22T13:15:36.734Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/r1-timing-inputs.mjs
+STDOUT:
+
+STDERR:
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/data/validate.ts:465
+export class CatalogError extends Error {
+    constructor(public readonly ref: string, field: string, rule: string) {
+                                ^^^^^^^^^^^
+        super(`${ref}.${field}: ${rule}`);
+
+SyntaxError [ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX]: TypeScript parameter property is not supported in strip-only mode
+    at parseTypeScript (node:internal/modules/typescript:68:40)
+    at processTypeScriptCode (node:internal/modules/typescript:146:42)
+    at stripTypeScriptModuleTypes (node:internal/modules/typescript:215:22)
+    at ModuleLoader.<anonymous> (node:internal/modules/esm/translators:680:29)
+    at #translate (node:internal/modules/esm/loader:438:20)
+    at afterLoad (node:internal/modules/esm/loader:506:29)
+    at ModuleLoader.loadAndTranslate (node:internal/modules/esm/loader:511:12)
+    at #getOrCreateModuleJobAfterResolve (node:internal/modules/esm/loader:564:36)
+    at afterResolve (node:internal/modules/esm/loader:611:52)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:617:12) {
+  code: 'ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX'
+}
+
+Node.js v24.22.1
+
+Exit code: 1
+UTC end: 2026-12-22T13:15:36.884Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/r1-timing-inputs.mjs
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-22T13:15:36.886Z

@@ -1,0 +1,57 @@
+HEAD: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Tree: e5a63e957b246ab799d275efb9ba880e2c94ac76
+Base: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Branch: feat/p7desc-d2b-horny-rule
+Phase: d2b-r1-prepare
+UTC start: 2026-12-22T13:11:02.885Z
+
+UTC start: 2026-12-22T13:11:02.886Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/r1-prepare.cjs
+STDOUT:
+
+STDERR:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Reverse matched our complete saved RED patch; worktree clean
++ actual - expected
+
++ ' M packages/simulation/src/__tests__/npc-body-week.test.ts\n'
+- ''
+
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7desc-d2b\r1-prepare.cjs:20:8)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: ' M packages/simulation/src/__tests__/npc-body-week.test.ts\n',
+  expected: '',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit code: 1
+UTC end: 2026-12-22T13:11:03.235Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/r1-prepare.cjs
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-22T13:11:03.236Z

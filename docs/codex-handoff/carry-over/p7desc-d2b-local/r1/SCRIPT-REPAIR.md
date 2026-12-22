@@ -1,0 +1,3 @@
+# Sole preparation-script repair
+
+The first preparation run reversed the old RED patch successfully, then failed an overly strict porcelain-clean assertion. git diff --exit-code HEAD returned0 with empty output; only npc-body-week.test.ts retained a stat/line-ending metadata row. The resumed preparation checks actual content and absence of untracked files, then applies the unchanged released r1 test patch. No fixture, assertion, product rule, timeout or cap was modified. Original failure and HOLD marker are retained. This consumes the one evidence/packaging-script repair allowed by release r1.
