@@ -191,6 +191,6 @@ describe('createCharacterLifeSession', () => {
     expect(s.profiles.map(p => p.id)).toEqual(s.npcs.map(n => n.character.id));
     expect(s.npcs[0].character.id).toBe('npc_w1_guild_0');
     expect(describeShort({ character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: null }))
-      .toBe('Idrel Emberloom · 47 · Technician from Ashfield · average height, slim · deep brown skin · shoulder-length wavy black hair · green eyes · steady learner');
+      .toBe('Idrel Emberloom · 47 · Technician from Ashfield · average height, average build · olive skin · cropped curly red hair · amber eyes · steady learner');
   });
 });

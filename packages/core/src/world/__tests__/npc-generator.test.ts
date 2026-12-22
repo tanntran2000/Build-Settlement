@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import * as core from '../../index.js';
@@ -20,6 +21,7 @@ function generator() {
   return api.generateNpc;
 }
 
+const basePins = JSON.parse(readFileSync(new URL('../../condition/__tests__/fixtures/generator-v18.json', import.meta.url), 'utf8')).samplePins as { seed: number; week: number; source: string; slot: number | 'lot'; result: { profile: core.CharacterProfile } }[];
 const samplePins = [
   [0, 1, 'guild', 0, 'npc_w1_guild_0', 'Adrel Brassmark', 40, 'workshop_district', 8000, '62ef6ef9bdffe9bb28e7b6b3b127837eac0fb1e1e641f9451f72e5749592bd19'],
   [42, 3, 'auction-house', 2, 'npc_w3_auction-house_2', 'Neraya Dustlark', 19, 'caravan', 15000, '7def8e1daa7a494016aefaa7ebbda1a8678407290b68cde3de727ae61c306bd9'],
@@ -58,8 +60,10 @@ describe('seeded NPC generation', () => {
     expect([generated.npc.character.id, generated.npc.character.name, generated.npc.character.age, generated.npc.life.origin])
       .toStrictEqual([id, name, age, origin]);
     expect(generated.npc.interaction).toStrictEqual({ weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null });
-    const { interaction, intent, arc, secret, ntr, body, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
-    expect(sha({ ...generated, npc })).toBe(hash);
+    const { interaction, intent, arc, secret, ntr, body, condition, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
+    const witness = basePins.find(row => row.seed === seed && row.week === week && row.source === source && row.slot === slot);
+    expect(witness).toBeDefined(); expect(condition).toBeDefined();
+    expect(sha({ ...generated, npc, profile: { ...generated.profile, appearance: witness!.result.profile.appearance } })).toBe(hash);
     expect(api.npcValueMilli(generated.npc, source, slot === 'lot')).toBe(price);
   });
 
@@ -210,7 +214,11 @@ describe('NPC generator catalog', () => {
     expect(api.validateNpcGenerator).toBeTypeOf('function');
     const data = api.NPC_GENERATOR_CATALOG;
     expect(api.validateNpcGenerator(structuredClone(data))).toStrictEqual(data);
-    expect(sha(data)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
+    const before = { ...data, appearance: { ...data.appearance, skinTone: ['light_olive', 'deep_brown', 'fair'], eyeColor: ['grey', 'brown', 'green'],
+      hair: { ...data.appearance.hair, color: ['brown', 'black', 'red'], length: ['shoulder_length', 'short', 'long'], texture: ['straight', 'wavy'], style: ['tied_back', 'loose', 'braided'] },
+      face: { ...data.appearance.face, shape: ['oval', 'heart_shaped', 'round'], features: [['freckles'], ['glasses'], ['high_cheekbones']] }, build: ['slim', 'average'] } };
+    expect(sha(before)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
+    expect(sha(data)).toBe('ffd3d216d249816c552bf9418caa1a1d310f88a5afc9f48859a00d60c4cbc361');
     expect(Object.isFrozen(data.cultures.saltmere.given)).toBe(true);
     const cultures = Object.values(data.cultures);
     expect(cultures.map(c => [c.given.length, c.epithets.length])).toStrictEqual(Array.from({ length: 5 }, () => [16, 8]));

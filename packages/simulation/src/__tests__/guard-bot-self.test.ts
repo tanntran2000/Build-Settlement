@@ -629,3 +629,12 @@ it('E3B_GUARD generates an applicable Brothel Date without a Tavern', () => {
   const result = realExecute(deepFreeze(s), found); expect(result.success).toBe(true);
   expect(properties.checkStep(s, before, result, true)).toBe(null); expect(snapshot(s)).toBe(before);
 });
+
+it('D208 independent guard rejects condition wear101 and nonboolean strayed', () => {
+  const create: unknown = Reflect.get(core, 'freshCondition'); expect(create, 'Missing freshCondition').toBeTypeOf('function');
+  const state = mainFixture('hall-39', 1), check = ntrChecker(); expect(check(state)).toBeNull();
+  state.npcs[0].condition.parts.hand.wear = 101;
+  expect(check(state)).toStrictEqual({ property: 'P1', step: 0, message: 'NPC condition invariant failed.' });
+  state.npcs[0].condition = (create as () => core.NpcCondition)(); Reflect.set(state.npcs[0].ntr, 'strayed', 0);
+  expect(check(state)).toStrictEqual({ property: 'P1', step: 0, message: 'NTR invariant failed.' });
+});

@@ -115,7 +115,7 @@ describe('NPC homes and v16 saves', () => {
     }
     expect([homeBeds(session.city, 'estate-1'), homeBeds(session.city, 'estate-2')]).toStrictEqual([10, 25]);
     const loaded = roundTrip(session);
-    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-18', 'tile-society-18']);
+    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-19', 'tile-society-19']);
   });
 
   it('rejects 45000 in generator data once the live tuning is 120000', () => {

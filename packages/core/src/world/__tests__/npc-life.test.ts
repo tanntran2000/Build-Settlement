@@ -91,7 +91,7 @@ describe('seeded life and ages', () => {
     expect(first.npcs).toEqual(before);
     expect(first.npcs.map(n => api.npcAge(n.life, 1))).toEqual(first.npcs.map(n => n.character.age));
     for (const npc of first.npcs) {
-      expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']);
+      expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']);
       expect(api.isNpcLife(npc.life)).toBe(true);
       expect(api.isNpcHousehold(npc.household)).toBe(true);
     }

@@ -14,7 +14,7 @@ export interface NpcNtr {
   lanes: NtrLane[]; regulars: NtrRegular[]; sharing: { live: number; core: number }; pleas: number;
   caught: number; lastView: string | null; planned: NtrPlanned | null; choice: 'intervene' | 'peek' | null;
   discovered: LaneId[]; confrontations: NtrConfrontation[]; letGo: boolean;
-  boundaries: Partial<Record<LaneId, { harassment: boolean; encounter: boolean }>>; lastTier: NtrTier;
+  boundaries: Partial<Record<LaneId, { harassment: boolean; encounter: boolean }>>; lastTier: NtrTier; strayed: boolean;
 }
 export type BodyHow = 'together' | 'cheating' | 'shared';
 export type NpcBody = Partial<Record<string, {

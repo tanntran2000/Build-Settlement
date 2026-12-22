@@ -18,14 +18,14 @@ interface Ntr {
   planned: { week: number; kind: string; laneId: string; venue: string; part: string; absent: boolean } | null;
   choice: string | null; discovered: string[];
   confrontations: { id: string; laneId: string; kind: string; week: number }[];
-  letGo: boolean; boundaries: Record<string, { harassment: boolean; encounter: boolean }>; lastTier: string;
+  letGo: boolean; boundaries: Record<string, { harassment: boolean; encounter: boolean }>; lastTier: string; strayed: boolean;
 }
 const ZERO: Ntr = {
   lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [],
-  confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure',
+  confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure', strayed: false,
 };
-const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body'];
+const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition'];
 function required<T>(name: string): T {
   const value: unknown = Reflect.get(core, name);
   expect(typeof value, 'Missing core export ' + name).toBe('function');
@@ -65,9 +65,10 @@ it('S002 preserves all main generator fields for fifty seeds and three sources',
       if (count > 0) expectedBody[part] = { acts: { earlier: { strangers: count } }, how: { together: 0, cheating: count, shared: 0 } };
     }
     expect(augmented.body).toStrictEqual(expectedBody);
-    const { ntr, body, ...oldNpc } = augmented;
+    const { ntr, body, condition, ...oldNpc } = augmented;
     expect([ntr, body]).toStrictEqual([ZERO, expectedBody]);
-    expect(JSON.stringify({ npc: oldNpc, profile: made.profile })).toBe(JSON.stringify(row.result));
+    expect(condition).toBeDefined();
+    expect(JSON.stringify({ npc: oldNpc, profile: { ...made.profile, appearance: row.result.profile.appearance } })).toBe(JSON.stringify(row.result));
     const again = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt).npc as typeof augmented;
     augmented.ntr.lanes[0].live = 1;
     expect(again.ntr).toStrictEqual(ZERO);

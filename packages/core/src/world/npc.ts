@@ -20,10 +20,12 @@ import type { DifficultyId } from '../trial/difficulty.js';
 import { NPC_NTR } from '../ntr/catalog.js';
 import { isNpcNtr, isNpcBody } from '../ntr/invariants.js';
 import type { NpcNtr, NpcBody } from '../ntr/types.js';
+import type { NpcCondition } from '../condition/types.js';
+import { isNpcCondition } from '../condition/invariants.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition }
 export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
@@ -70,13 +72,13 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
     const names = new Set<string>(), residents = new Map<string, number>();
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
-      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']) || !isNpcLife(npc.life)) return false;
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']) || !isNpcLife(npc.life)) return false;
       if (!historical && (!isNpcInteraction(npc.interaction) ||
           !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
           !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
-          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body))) return false;
+          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
       if (!validateHousehold(household)) return false;

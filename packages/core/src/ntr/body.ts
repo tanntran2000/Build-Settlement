@@ -5,7 +5,7 @@ import type { BodyHow, NpcBody, NpcNtr } from './types.js';
 export function emptyNtr(): NpcNtr {
   return { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
     pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [],
-    confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure' };
+    confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure', strayed: false };
 }
 
 export function bodyFromCounters(counters: Record<string, number>): NpcBody {

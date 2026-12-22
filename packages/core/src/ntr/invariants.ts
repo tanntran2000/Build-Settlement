@@ -22,10 +22,10 @@ export function isNtrEventPart(kind: unknown, part: unknown): part is SexPart {
 export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
   try {
     if (!count(week) || week < 1 || !hasWeeklyKeys(raw, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView',
-      'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier']) ||
+      'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier', 'strayed']) ||
       !meter(raw.sharing) || !count(raw.pleas) || !count(raw.caught) || raw.caught > NPC_NTR.peek.caughtMax ||
       !(raw.lastView === null || typeof raw.lastView === 'string' && Object.hasOwn(NPC_NTR.peek.views, raw.lastView)) ||
-      typeof raw.letGo !== 'boolean' || !known(raw.lastTier, ['pure', 'curious', 'willing', 'corrupted'])) return false;
+      typeof raw.letGo !== 'boolean' || typeof raw.strayed !== 'boolean' || !known(raw.lastTier, ['pure', 'curious', 'willing', 'corrupted'])) return false;
     const regulars = readDenseArray(raw.regulars), lanes = readDenseArray(raw.lanes);
     if (!regulars || regulars.length > NPC_NTR.regulars.max || !lanes) return false;
     const ids = new Set<string>(), names = new Set<string>();
