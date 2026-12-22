@@ -1,0 +1,32 @@
+diff --git a/packages/core/src/condition/__tests__/capture-generator-v18.test.ts b/packages/core/src/condition/__tests__/capture-generator-v18.test.ts
+index 2ce6d798..012482e6 100644
+--- a/packages/core/src/condition/__tests__/capture-generator-v18.test.ts
++++ b/packages/core/src/condition/__tests__/capture-generator-v18.test.ts
+@@ -11,6 +11,9 @@ const fixture = new URL('./fixtures/generator-v18.json', import.meta.url);
+ const manifest = new URL('./fixtures/generator-v18.manifest.json', import.meta.url);
+ const sha = (data: string | Buffer) => createHash('sha256').update(data).digest('hex');
+ const git = (...args: string[]) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trimEnd();
++// One git call for all source blobs: a call per blob is too slow on Windows.
++const baseBlobs = () => git('ls-tree', '-r', BASE, '--', 'packages/core/src').split('\n').filter(line => !line.includes('/__tests__/'))
++  .map(line => { const [meta, file] = line.split('\t'); return { path: file, blob: meta.split(' ')[2] }; });
+ const sampleKeys = [[0, 1, 'guild', 0], [42, 3, 'auction-house', 2],
+   [2026, 4, 'slave-market', 'lot'], [2026, 1, 'auction-house', 'lot']] as const;
+ type Key = { seed: number; week: number; source: core.AcquisitionSource; slot: number | 'lot'; nameSalt: number };
+@@ -93,8 +96,7 @@ it('captures the immutable base generator and occupied v18 witnesses, then verif
+     const occupiedV18 = { owned: owned(42), midweek: midweek() };
+     const text = JSON.stringify({ rows, samplePins, occupiedV18 });
+     expect(Buffer.byteLength(text)).toBeLessThan(5000000);
+-    const blobs = git('ls-tree', '-r', BASE, '--', 'packages/core/src').split('\n').filter(line => !line.includes('/__tests__/'))
+-      .map(line => { const [meta, file] = line.split('\t'); return { path: file, blob: meta.split(' ')[2] }; });
++    const blobs = baseBlobs();
+     const proof = { sourceCommit: BASE, sourceTree: TREE, sourceBlobs: blobs, rowCount: 700, samplePinCount: 4,
+       rowOrder: 'seed 0..49; week7; guild/auction-house/slave-market slots0..3; auction-house/slave-market lot; nameSalt0',
+       bytes: Buffer.byteLength(text), sha256: sha(text), occupiedSha256: sha(JSON.stringify(occupiedV18)), utc: new Date().toISOString(),
+@@ -110,6 +112,6 @@ it('captures the immutable base generator and occupied v18 witnesses, then verif
+     const data = JSON.parse(text.toString('utf8'));
+     expect(data.rows).toHaveLength(700); expect(data.samplePins).toHaveLength(4);
+     expect(proof.occupiedSha256).toBe(sha(JSON.stringify(data.occupiedV18)));
+-    for (const { path, blob } of proof.sourceBlobs) expect(git('rev-parse', BASE + ':' + path)).toBe(blob);
++    expect(baseBlobs()).toStrictEqual(proof.sourceBlobs);
+   }
+ });
