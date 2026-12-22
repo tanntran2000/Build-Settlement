@@ -418,3 +418,34 @@ for (const viewport of narrow) test.describe('NPC sheet reflow at ' + viewport.w
     await writeMetrics(info, 'npc-sheet-reflow-' + viewport.width + '.json', { measured, report });
   });
 });
+
+for (const viewport of desktops) test.describe('D2a Letters at ' + viewport.width + 'px', () => {
+  test.use({ viewport });
+  test('real End Week shows the exact Household harassment sentence without horizontal overflow', async ({ page }, info) => {
+    const core = await import('../../packages/core/src/index.ts');
+    const state = makeLifeWithNpcs(4), npc = state.npcs[0];
+    const inventory = state.city.world.settlements[state.city.world.activeSettlementId!].inventory;
+    Object.assign(inventory, { gold: 1_000_000, food: 1_000_000, wheat: 1_000_000, wood: 1_000_000, iron: 1_000_000 });
+    for (const n of state.npcs) {
+      n.condition = core.freshCondition(); n.postTileId = null; n.ntr = core.emptyNtr();
+      n.character.relationshipToPlayer.affection = 39; n.character.relationshipToPlayer.attraction = 39;
+      n.life.stress = 0; n.life.working = true;
+      if (n.household.contract) n.household.contract.weeksLeft = 100;
+    }
+    npc.postTileId = 'field-1'; state.city.society!.corruption = 0;
+    expect(core.npcLifeRandom(4, 'harass:1:' + npc.character.id)()).toBeLessThan(0.1);
+    const sentence = 'Men bothered ' + npc.character.name + ' at work this week.';
+    await boot(page, state); await go(page, 'city'); await page.getByTestId('life-end-week').click();
+    await go(page, 'reports');
+    const notes = reportRegion(page).getByRole('region', { name: 'With your household', exact: true });
+    await expect(notes.getByRole('heading', { name: 'Household', exact: true })).toBeVisible();
+    await expect(notes.getByText(sentence, { exact: true })).toBeVisible();
+    const metrics = await notes.evaluate(node => ({
+      headings: [...node.querySelectorAll('h4')].map(row => row.textContent),
+      viewport: innerWidth, document: document.documentElement.scrollWidth, client: node.clientWidth, scroll: node.scrollWidth,
+    }));
+    expect(metrics.headings[0]).toBe('Household'); expect(metrics.document).toBeLessThanOrEqual(metrics.viewport);
+    expect(metrics.scroll).toBeLessThanOrEqual(metrics.client);
+    await writeMetrics(info, 'd2a-letters-' + viewport.width + '.json', { sentence, ...metrics });
+  });
+});

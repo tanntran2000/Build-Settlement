@@ -1,9 +1,10 @@
 import {
   actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL,
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
+import { addPartLoad, markForcedAction } from './npc-body-week.js';
 import { trialSafe } from './tile-trial-week.js';
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
@@ -68,16 +69,24 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     session.player.needs.arousal = clamp(session.player.needs.arousal + intimacy.playerArousal);
     incrementHistory(npc, 'withPlayer.' + part);
     addBody(npc.body, part, NPC_NTR.body.intimacyAct[part], 'player', 'together');
-    const extra = NPC_NTR.body.extras[part];
+    const extra = NPC_NTR.body.extras[part], wear = NPC_CONDITION.wear;
+    let load = wear.actLoad;
     if (extra) {
       const random = npcLifeRandom(session.city.world.worldMetadata.worldSeed, 'ntr-extra:' + week + ':' + npc.character.id);
       random(); // Position 1 stays reserved; Player extras use the established position 2.
-      if (random() < extra[1] / 100) addBody(npc.body, part, extra[0], 'player', 'together');
+      if (random() < extra[1] / 100) {
+        addBody(npc.body, part, extra[0], 'player', 'together');
+        load += wear.extraLoad;
+      }
     }
+    addPartLoad(npc, part, load);
   }
   npc.character.needs.intimacy = 100;
   npc.interaction.lastActionWeek[action] = week;
-  if (forced) incrementHistory(npc, 'forcedByPlayer');
+  if (forced) {
+    incrementHistory(npc, 'forcedByPlayer');
+    markForcedAction(npc, week, seq, session.city.world.worldMetadata.worldSeed);
+  }
   history(npc, action, week, venue);
 }
 

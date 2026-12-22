@@ -24,6 +24,7 @@ export interface InteractionReport {
   trait?: LordRoad['trait'];
   secrets?: string[];
   ntr?: { npcId: string; line: 'warning' | 'excuse' | 'event' | 'tierUp' | 'confrontation' | 'letGo' | 'peeked' | 'caught'; text: string }[];
+  body?: { npcId: string | null; line: 'harassment' | 'warn' | 'permanent' | 'exposed'; text: string }[];
 }
 export interface NpcInteractionCatalog {
   marker: 'TRIAL'; actionPointsPerWeek: number; actionPointsMax: number;

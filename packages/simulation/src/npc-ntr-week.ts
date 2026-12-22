@@ -1,10 +1,13 @@
 import {
-  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
-  type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type WorldNpc,
+  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+  type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
 } from '@haven/core';
+import { addPartLoad } from './npc-body-week.js';
 import { trialSafe } from './tile-trial-week.js';
 
 type Session = CharacterLifeSessionState;
+// What this End Week's resolved events did, for the body step that follows.
+export interface NtrWeekTally { cityGain: number; harassed: Map<string, SexPart>; encounters: Set<string> }
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
 const laneOrder: LaneId[] = ['strangers', 'r1', 'r2', 'r3'];
 function gain(meter: { live: number; core: number }, amount: number): void {
@@ -60,7 +63,7 @@ function stopped(npc: WorldNpc, event: NtrPlanned, seed: number): boolean {
   lane.live = Math.max(lane.core, clamp(lane.live + rules.successLive));
   return true;
 }
-function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, cityGain: number): { laneId: LaneId; cityGain: number; approved: boolean } {
+function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, tally: NtrWeekTally): { laneId: LaneId; approved: boolean } {
   const tier = npcLevel(npc.ntr).tier;
   const laneId = regularLane(session, npc, event, seed), lane = npc.ntr.lanes.find(row => row.id === laneId)!;
   const approved = !npc.ntr.letGo && npc.ntr.boundaries[event.laneId]?.[event.kind] === true;
@@ -74,6 +77,7 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
     if (tier === 'pure') npc.life.stress = clamp(npc.life.stress + rules.pureStress);
     npc.life.arousal = clamp(npc.life.arousal + rules.arousal);
     addBody(npc.body, event.part, NPC_NTR.body.harassmentParts[event.part], laneId, how);
+    tally.harassed.set(npc.character.id, event.part);
   } else {
     const rules = NPC_NTR.outcomes.encounter, draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`);
     const xp = draw(), extraDraw = draw(), [min, max] = rules.sexExp;
@@ -83,14 +87,17 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
     npc.life.history.counters = { ...counters, [key]: trialSafe((counters[key] ?? 0) + 1) };
     addBody(npc.body, event.part, NPC_NTR.body.intimacyAct[event.part], laneId, how);
     const extra = NPC_NTR.body.extras[event.part];
-    if (extra && extraDraw < extra[1] / 100) addBody(npc.body, event.part, extra[0], laneId, how);
+    const both = extra !== undefined && extraDraw < extra[1] / 100, wear = NPC_CONDITION.wear;
+    if (both) addBody(npc.body, event.part, extra[0], laneId, how);
+    addPartLoad(npc, event.part, wear.actLoad + (both ? wear.extraLoad : 0));
+    tally.encounters.add(npc.character.id);
     if (npc.life.mind < NPC_NTR.style.publicMin) npc.character.emotions.shame = clamp(npc.character.emotions.shame + rules.lightShame);
     else {
-      const amount = Math.min(rules.darkCorruption, rules.cityCorruptionCapPerWeek - cityGain);
-      session.city.society!.corruption = clamp(session.city.society!.corruption + amount); cityGain += amount;
+      const amount = Math.min(rules.darkCorruption, rules.cityCorruptionCapPerWeek - tally.cityGain);
+      session.city.society!.corruption = clamp(session.city.society!.corruption + amount); tally.cityGain += amount;
     }
   }
-  return { laneId, cityGain, approved };
+  return { laneId, approved };
 }
 
 type Lines = NonNullable<InteractionReport['ntr']>;
@@ -163,14 +170,14 @@ function tierBehaviour(npc: WorldNpc): void {
 
 // Like the other interaction steps, this mutates the caller's detached closing
 // session. The dispatcher and standalone callers own each NPC before any write.
-export function runNtrStep(session: Session, input: { week: number; seed: number }): InteractionReport['ntr'] {
+export function runNtrStep(session: Session, input: { week: number; seed: number },
+  tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() }): InteractionReport['ntr'] {
   const lines: NonNullable<InteractionReport['ntr']> = [], eventWeek = input.week - 1;
   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
   const residents = new Set(session.npcs.map(npc => npc.character.id)), friends = new Set<string>();
   for (const bond of session.bonds) if (bond.closeness >= NPC_NTR.gossip.closenessMin && residents.has(bond.a) && residents.has(bond.b)) {
     friends.add(bond.a); friends.add(bond.b);
   }
-  let cityGain = 0;
   for (const npc of ordered) {
     const ntr = npc.ntr, eligible = onRoute(session, npc);
     let eventLane: LaneId | undefined;
@@ -179,7 +186,7 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
       const event = ntr.planned;
       if (stopped(npc, event, input.seed)) eventLane = event.laneId;
       else {
-        const resolved = outcome(session, npc, event, input.seed, cityGain); eventLane = resolved.laneId; cityGain = resolved.cityGain;
+        const resolved = outcome(session, npc, event, input.seed, tally); eventLane = resolved.laneId;
         reportEvent(session, npc, event, eventLane, resolved.approved, input.seed, friends.has(npc.character.id), lines);
       }
       ntr.planned = null; ntr.choice = null;

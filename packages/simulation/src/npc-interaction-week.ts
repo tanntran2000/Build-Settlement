@@ -4,11 +4,12 @@ import { acceptPendingRefusal } from './npc-interaction-command.js';
 import { trialSafe } from './tile-trial-week.js';
 import { runBondStep, runIntentStep, runNpcDrives } from './npc-bonds-week.js';
 import { runArcStep, runSecretStep } from './npc-arcs-week.js';
-import { runNtrStep } from './npc-ntr-week.js';
+import { runBodyStep } from './npc-body-week.js';
+import { runNtrStep, type NtrWeekTally } from './npc-ntr-week.js';
 
 // The dispatcher owns this detached closing session, just as runMansionWeek
 // owns its Player/NPC inputs. No extra full-session clone is needed here.
-export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number }): {
+export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> }): {
   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
 } {
   const darkTier = lordTraitTier(session, 'dark'), lightTier = lordTraitTier(session, 'light');
@@ -83,12 +84,14 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   const bonds = runBondStep(session, input);
   const { arcs, trait } = runArcStep(session, input);
   const secrets = runSecretStep(session, input);
-  const ntr = runNtrStep(session, input);
+  const tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() };
+  const ntr = runNtrStep(session, input, tally);
+  const body = runBodyStep(session, input, tally);
   for (const npc of ordered) npc.interaction.consentLocked = false;
   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
-  if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length) return { session, report: undefined, recovered };
+  if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };
   const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}),
-    ...(arcs.length ? { arcs } : {}), ...(trait ? { trait } : {}), ...(secrets.length ? { secrets } : {}), ...(ntr?.length ? { ntr } : {}) };
+    ...(arcs.length ? { arcs } : {}), ...(trait ? { trait } : {}), ...(secrets.length ? { secrets } : {}), ...(ntr?.length ? { ntr } : {}), ...(body.length ? { body } : {}) };
   for (const row of actions) Object.freeze(row);
   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired);
   if (report.unasked) Object.freeze(report.unasked);
@@ -97,6 +100,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   if (report.trait) Object.freeze(report.trait);
   if (report.secrets) Object.freeze(report.secrets);
   if (report.ntr) { for (const row of report.ntr) Object.freeze(row); Object.freeze(report.ntr); }
+  if (report.body) { for (const row of report.body) Object.freeze(row); Object.freeze(report.body); }
   Object.freeze(report);
   return { session, report, recovered };
 }

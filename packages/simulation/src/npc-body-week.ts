@@ -1,0 +1,63 @@
+import {
+  addMark, applyWearWeek, harassmentPercent, NPC_BONDS, NPC_CONDITION, npcLifeRandom,
+  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type SexPart, type WorldNpc,
+} from '@haven/core';
+import type { NtrWeekTally } from './npc-ntr-week.js';
+import { trialSafe } from './tile-trial-week.js';
+
+const PARTS: readonly SexPart[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
+const HARASSED: readonly SexPart[] = ['mouth', 'breast', 'vagina', 'ass'];
+const pick = <T>(rows: readonly T[], draw: number): T => rows[Math.floor(draw * rows.length)];
+const markRegion = (part: SexPart): BodyRegion => part === 'vagina' ? 'leg' : part;
+const joinNames = (names: readonly string[]) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+
+export function addPartLoad(npc: WorldNpc, part: SexPart, amount: number): void {
+  const { parts } = npc.condition;
+  npc.condition = { ...npc.condition, parts: { ...parts, [part]: { ...parts[part], load: trialSafe(parts[part].load + amount) } } };
+}
+function markNpc(npc: WorldNpc, region: BodyRegion, week: number, kindDraw: number, weeksDraw: number): void {
+  const { kinds, weeks: [min, max] } = NPC_CONDITION.marks;
+  npc.condition = { ...npc.condition };
+  addMark(npc.condition, { region, kind: pick(kinds, kindDraw), untilWeek: week + min + Math.floor(weeksDraw * (max - min + 1)) - 1 });
+}
+export function markForcedAction(npc: WorldNpc, week: number, seq: number, seed: number): void {
+  const draw = npcLifeRandom(seed, `mark-forced:${week}:${seq}`);
+  markNpc(npc, pick(NPC_CONDITION.marks.regions, draw()), week, draw(), draw());
+}
+
+// input.week is the week that opens; every roll here belongs to the closed week.
+export function runBodyStep(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> },
+  tally: NtrWeekTally): NonNullable<InteractionReport['body']> {
+  const week = input.week - 1, chance = NPC_CONDITION.marks.harassmentPercent / 100;
+  const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+  const bothered: string[] = [], rows: NonNullable<InteractionReport['body']> = [];
+  for (const npc of ordered) {
+    const { id, name } = npc.character;
+    let harassed = tally.harassed.get(id);
+    if (harassed) {
+      const draw = npcLifeRandom(input.seed, `mark:${week}:${id}`), marked = draw() < chance, kind = draw(), weeks = draw();
+      if (marked) markNpc(npc, markRegion(harassed), week, kind, weeks);
+    } else if (input.worked?.has(id) && npc.household.home !== 'estate-1') {
+      const draw = npcLifeRandom(input.seed, `harass:${week}:${id}`);
+      const happens = draw(), part = draw(), mark = draw(), _region = draw(), kind = draw(), weeks = draw();
+      if (happens < harassmentPercent(session, npc) / 100) {
+        harassed = pick(HARASSED, part);
+        const { stress, darkStress } = NPC_CONDITION.harassment, key = 'harassed-' + harassed, { counters } = npc.life.history;
+        npc.life.stress = Math.min(100, npc.life.stress + (npc.life.mind >= NPC_BONDS.arcs.road.darkMin ? darkStress : stress));
+        npc.life.history.counters = { ...counters, [key]: trialSafe((counters[key] ?? 0) + 1) };
+        if (mark < chance) markNpc(npc, markRegion(harassed), week, kind, weeks);
+        bothered.push(name);
+      }
+    }
+    const parts = { ...npc.condition.parts };
+    for (const key of PARTS) {
+      const before = parts[key], after = parts[key] = applyWearWeek(before, key === harassed ? 1 : 0, harassed === undefined);
+      const line = after.permanent && !before.permanent ? 'permanent' : after.worn === NPC_CONDITION.wear.warnAt ? 'warn' : null;
+      if (line) rows.push({ npcId: id, line, text: NPC_CONDITION.text[line].replaceAll('{name}', name).replaceAll('{part}', key) });
+    }
+    const { perfume, marks } = npc.condition;
+    npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
+      perfume: perfume && perfume.untilWeek >= input.week ? perfume : null };
+  }
+  return bothered.length ? [{ npcId: null, line: 'harassment', text: NPC_CONDITION.text.harassment.replaceAll('{names}', joinNames(bothered)) }, ...rows] : rows;
+}

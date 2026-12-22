@@ -90,6 +90,13 @@ it('C15_F1 successful force closes the Hall servant route before validation with
   next.life.history = { counters: { 'withPlayer.hand': 1, forcedByPlayer: 1, 'player.intimacy': 1 },
     recent: [{ week, kind: 'You shared a private moment.' }] };
   next.body.hand = { acts: { handjob: { player: 1 } }, how: { together: 1, cheating: 0, shared: 0 } };
+  next.condition.parts.hand.load += 2;
+  const draw = original.random!(s.city.world.worldMetadata.worldSeed, `mark-forced:${week}:0`);
+  const { regions, kinds, weeks: [min, max] } = core.NPC_CONDITION.marks;
+  next.condition.marks = [...next.condition.marks, {
+    region: regions[Math.floor(draw() * regions.length)], kind: kinds[Math.floor(draw() * kinds.length)],
+    untilWeek: week + min + Math.floor(draw() * (max - min + 1)) - 1,
+  }].slice(-core.NPC_CONDITION.marks.max);
   next.ntr.planned = null; next.ntr.choice = null; expected.player.needs.arousal = 25;
   expected.player.actions.entries[0].outcome = 'forced'; expected.player.actions.pending = null; expected.city.revision++;
   expect(result.next).toStrictEqual(expected); expect(result.next.npcs[0].ntr === npc.ntr).toBe(false);
