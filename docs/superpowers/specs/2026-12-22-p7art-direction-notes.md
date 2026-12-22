@@ -1,0 +1,35 @@
+# P7-ART: direction notes for body pictures
+
+**Status:** G0 notes, 2026-12-22. Not a spec and not approved work. P7-ART comes after marriage and mood on the roadmap. The rules under "Owner direction" bind the later spec; everything under "Proposal" still needs the owner.
+
+## Owner direction (Tân, 2026-12-22, verbatim)
+
+"nên nhớ là lúc tạo art nên chú trọng độ tương thích từ ô hiển thị bộ phận với người thật. Tránh tình trạng 1 NPC da nâu tóc vàng ngực lớn mông to đến lúc biểu thị status thì là da trắng tóc đen,.... Ngoài ra hình dáng các bộ phận khi thay đổi cũng nên chú trọng chỉnh sửa cho đúng. Chúng ta có thể vẽ 1 form sẵn và chỉ việc chỉnh đổi màu sắc sao cho phù hợp với NPC"
+
+This means:
+
+1. Every body picture matches the NPC it belongs to: skin tone, hair colour, bust and hips. A close-up never disagrees with the full figure.
+2. When a part's condition changes, its shape changes correctly too, not only its colour.
+3. Pictures come from prepared base forms that are recoloured per NPC, not one drawing per NPC.
+
+## Proposal
+
+- **One source.** The full figure and every close-up read the same look record of the NPC. No picture stores its own colour.
+- **Base form.** Each form is drawn once in neutral grey, with separate layers: skin, hair, line and shadow. The game colours the skin and hair layers from two palettes: 7 skin tones and 8 hair colours, matching the character catalog.
+- **Shape is a form, not a colour.** Recolouring cannot turn a small bust into a large one. Bust and hips need their own forms, for example small, medium and large.
+- **Condition.** Each of the 4 levels gets its own form or shape layer. Marks (bruise, hickey) are a separate layer on top, so they work on every skin tone.
+- **Count.** A part with 3 sizes and 4 levels needs 12 forms. Drawing every skin tone as well would need 84.
+- **Checks.** A test sheet shows every skin tone and size next to the matching full figure. A missing form falls back to the empty frame, never to another NPC's look.
+
+## Gap found in today's data
+
+Measured on 1,200 generated guild NPCs with the D1b draft:
+
+- `build`, height and weight are rolled independently, so any build can come with any weight: "heavy set" at 174 cm and 55 kg, "very slim" at 162 cm and 70 kg.
+- Bust, waist and hips have only two sets of numbers (88/67/96 and 92/72/99), and one third of NPCs have none.
+
+So the game cannot yet say reliably which NPC has a large bust or wide hips. The generator should roll build first and take height, weight, bust, waist and hips from ranges that fit it. The size for a picture then comes from those numbers. The save format already holds all of them, so no new key is needed. NPCs already owned keep their looks; one without measurements uses the form for her build. This is not in the approved D1b scope and is not added to it.
+
+## Limits that stay
+
+All NPCs are adult women (18+). Frames ship empty and must read well empty. Claude builds the palettes, layers, placement and checks, and does not draw nude or sexual images or write prompts for them (P7-DESC spec, "Not in this feature").
