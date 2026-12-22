@@ -2016,3 +2016,25 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - Correction 20 made one selector exact in `household.spec.ts`. No assertion was weakened.
   - This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** P7-DESC, at G0: the owner wants to brainstorm the frame before any spec or code (verbatim: "về tính năng tiếp theo cần brainstorming với tôi để lên khung ý tưởng trước rồi mới bắt đầu triển khai").
+
+## P7-DESC D1a NPC condition data and validator — PR #152 G6 (2026-12-22 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `118ab4f`. First P7-DESC PR.
+
+- **What changed.** D1a, per plan Task D1.1 and Correction 1 (`17de581a`). 6 paths in `packages/core/src`: `npc-condition.json`, its closed validator, the frozen `NPC_CONDITION` catalog, the condition types and tests D101–D111. No saved state, ruleset, generator, simulation or UI change.
+- **Merge.** PR #152 (`feat/p7desc-d1a-condition-data`) merged under G5 at 2026-12-22T06:32:52Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `118ab4ff6ac91b7fc6c10ddea3069debed41632e`, with parents `2d9baa3` and `f2d7ef3`.
+  - Accepted head: `f2d7ef36a29942bbd0e8bc7ee30486216addb443`.
+- **Trees.** The merge tree `20de3b763215721c27fd126a8cc599f8f7492331` is identical to the accepted head tree `20de3b763215721c27fd126a8cc599f8f7492331`.
+- **Main CI.** Quality Gate run [50991288966](https://github.com/tanntran2000/Build-Settlement/actions/runs/50991288966) (push, at the merge SHA). SUCCESS:
+  - unit: 4,891/4,891 tests;
+  - smoke: 610/610 (29.1 min).
+- **Pre-merge.**
+  - Tester (cloud) at `f2d7ef36`: gates 1–7 exit 0, unit 4,891, architecture 154; full `CI=1` smoke 610/610 (Chromium override, 3 workers).
+  - Builder (TUF): focused 48/48; gates 7/7; smoke 610; first download 211,874 B gzip.
+  - PR CI: run 50987068512 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2a0925-4f14-83ec-86e7-03a43385711c`. TASK-21 **FAIL** at `59f64f51` (two P2 in the validator) → fix-1 `f2d7ef36`. TASK-22 **PASS** (report `fec06273`, Claude review `d43f22d8`).
+- **Evidence.** [`docs/verification/p7desc-d1a-pr152/`](https://github.com/tanntran2000/Build-Settlement/tree/76a509019724e0b2f8c1d1c36d1903121221bbcc/docs/verification/p7desc-d1a-pr152) on `docs/p7-npc-design` (`76a5090`).
+- **Owner instructions** (verbatim): "Duyệt khung P7-DESC"; "Duyệt spec v0.2"; "Duyệt plan, giao D1"; "Duyệt cả 4 theo A" (Correction 1); and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** No assertion was weakened. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** D1b (condition state, wider looks, ruleset 19 and the v18 upgrade) is with the Builder.
