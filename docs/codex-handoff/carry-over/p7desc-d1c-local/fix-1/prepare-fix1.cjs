@@ -1,0 +1,17 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const kind = process.argv[2];
+assert(['tests', 'product'].includes(kind));
+const delivery = path.join(__dirname, 'delivery-fix1');
+const log = fs.readFileSync(path.join(delivery, 'runner/d1c-fix1-fetch-' + kind + '.txt'), 'utf8');
+const start = log.indexOf('STDOUT:\n') + 'STDOUT:\n'.length;
+const end = log.indexOf('\nSTDERR:\n', start);
+assert(start >= 8 && end > start);
+const patch = log.slice(start, end);
+assert(patch.startsWith('diff --git '));
+fs.writeFileSync(path.join(__dirname, 'fix1-' + kind + '.patch'), patch, 'utf8');
+if (kind === 'tests') fs.writeFileSync(path.join(delivery, 'RED.patch'), patch, 'utf8');
+fs.writeFileSync(path.join(__dirname, 'commit-message-fix1.txt'), 'fix(core): figure catalog accepts plain data only\n', 'utf8');
+console.log('Extracted released ' + kind + ' patch: ' + Buffer.byteLength(patch) + ' bytes');
