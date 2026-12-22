@@ -1,0 +1,35 @@
+npc-ntr.spec.ts > E4b Body history and Date at 1280px > E4B_FIX2_COUNT a long recorded count stays inside its own cell
+Error: E4B_FIX2_COUNT: the count fits its cell at 1280
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+Expected: <= [32m64[39m
+Received:    [31m99[39m
+
+  285 |       const number = await count.evaluate(text), name = await partner.evaluate(text);
+  286 |       await info.attach('long-count-' + width + '-' + viewport, { body: JSON.stringify({ number, name }), contentType: 'application/json' });
+> 287 |       expect(number.scrollWidth, 'E4B_FIX2_COUNT: the count fits its cell at ' + viewport).toBeLessThanOrEqual(number.clientWidth);
+      |                                                                                            ^
+  288 |       expect(number.right, 'E4B_FIX2_COUNT: the count ends before the partner starts at ' + viewport).toBeLessThanOrEqual(name.left);
+  289 |     }
+  290 |     await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:287:92
+
+
+npc-ntr.spec.ts > E4b Body history and Date at 1600px > E4B_FIX2_COUNT a long recorded count stays inside its own cell
+Error: E4B_FIX2_COUNT: the count fits its cell at 1600
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+Expected: <= [32m73[39m
+Received:    [31m116[39m
+
+  285 |       const number = await count.evaluate(text), name = await partner.evaluate(text);
+  286 |       await info.attach('long-count-' + width + '-' + viewport, { body: JSON.stringify({ number, name }), contentType: 'application/json' });
+> 287 |       expect(number.scrollWidth, 'E4B_FIX2_COUNT: the count fits its cell at ' + viewport).toBeLessThanOrEqual(number.clientWidth);
+      |                                                                                            ^
+  288 |       expect(number.right, 'E4B_FIX2_COUNT: the count ends before the partner starts at ' + viewport).toBeLessThanOrEqual(name.left);
+  289 |     }
+  290 |     await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:287:92
+

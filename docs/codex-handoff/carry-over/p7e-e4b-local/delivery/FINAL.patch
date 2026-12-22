@@ -66,10 +66,10 @@ index a9b13cf0..a9edec87 100644
    p, ul { margin-block: 6px; } label { display: block; }
 diff --git a/packages/ui/src/NpcBodyHistory.svelte b/packages/ui/src/NpcBodyHistory.svelte
 new file mode 100644
-index 00000000..b2be7100
+index 00000000..c70832ed
 --- /dev/null
 +++ b/packages/ui/src/NpcBodyHistory.svelte
-@@ -0,0 +1,99 @@
+@@ -0,0 +1,100 @@
 +<script lang="ts">
 +  import { tick } from 'svelte';
 +  import type { WorldNpc } from '@haven/core';
@@ -166,7 +166,8 @@ index 00000000..b2be7100
 +  .together { background: var(--ink-gain); } .cheating { background: var(--ink-loss); } .shared { background: var(--ink); }
 +  table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 +  th, td { padding: 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ink-muted); overflow-wrap: anywhere; }
-+  th:nth-child(2), td:nth-child(2) { width: calc(5ch + 16px); white-space: nowrap; }
++  th:nth-child(2), td:nth-child(2) { width: calc(5ch + 16px); }
++  thead th:nth-child(2) { white-space: nowrap; }
 +  :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
 +</style>
 diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
@@ -692,7 +693,7 @@ index 1251956d..a5f1a78a 100644
 +  await keyActivate(page, submit); expect(await exportLife(page)).toStrictEqual(blocked);
 +}
 diff --git a/tests/e2e/npc-ntr.spec.ts b/tests/e2e/npc-ntr.spec.ts
-index 4d4c1bed..921992e7 100644
+index 4d4c1bed..ffe139c4 100644
 --- a/tests/e2e/npc-ntr.spec.ts
 +++ b/tests/e2e/npc-ntr.spec.ts
 @@ -1,13 +1,13 @@
@@ -722,7 +723,7 @@ index 4d4c1bed..921992e7 100644
        await expect(relationship(page).getByRole('button', { name: 'Plead', exact: true })).toHaveCount(0);
      }
    });
-@@ -151,3 +152,209 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
+@@ -151,3 +152,230 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
      expect(await exportLife(page)).toStrictEqual(s);
    });
  });
@@ -841,6 +842,27 @@ index 4d4c1bed..921992e7 100644
 +    await info.attach('count-header-' + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: 'application/json' });
 +    expect(metrics.textHeight, 'E4B_FIX1_HEADER: Count text stays on one line like Act').toBeLessThanOrEqual(actHeight);
 +    expect(metrics.scrollWidth, 'E4B_FIX1_HEADER: Count fits its column').toBeLessThanOrEqual(metrics.clientWidth);
++    expect(await exportLife(page)).toStrictEqual(s);
++  });
++  test('E4B_FIX2_COUNT a long recorded count stays inside its own cell', async ({ page }, info) => {
++    const input = ntrBodyFixture();
++    input.npcs[0].body.mouth = { acts: { earlier: { player: 1_000_000_000 } }, how: { together: 1_000_000_000, cheating: 0, shared: 0 } };
++    const s = await openNtr(page, ntrCodec(input)); await openBody(page); const detail = await bodyDetails(page, 'Mouth');
++    const row = detail.getByRole('table', { name: 'Mouth acts', exact: true }).getByRole('row').nth(1);
++    const count = row.getByRole('cell', { name: '1000000000', exact: true }), partner = row.getByRole('cell', { name: 'You', exact: true });
++    for (const viewport of [width, 375, 320]) {
++      await page.setViewportSize({ width: viewport, height: 900 });
++      await expect(count).toBeVisible(); await expect(partner).toBeVisible();
++      const text = (element: Element) => {
++        const range = document.createRange(); range.selectNodeContents(element); const box = range.getBoundingClientRect();
++        return { left: box.left, right: box.right, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
++      };
++      const number = await count.evaluate(text), name = await partner.evaluate(text);
++      await info.attach('long-count-' + width + '-' + viewport, { body: JSON.stringify({ number, name }), contentType: 'application/json' });
++      expect(number.scrollWidth, 'E4B_FIX2_COUNT: the count fits its cell at ' + viewport).toBeLessThanOrEqual(number.clientWidth);
++      expect(number.right, 'E4B_FIX2_COUNT: the count ends before the partner starts at ' + viewport).toBeLessThanOrEqual(name.left);
++    }
++    await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });
 +    expect(await exportLife(page)).toStrictEqual(s);
 +  });
 +  test('E4B_E05 History removes per-part counters while preserving general past and recent20', async ({ page }) => {

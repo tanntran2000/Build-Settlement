@@ -1,0 +1,323 @@
+{
+    "status":  "PASS_FIX1_PUSHED",
+    "release":  "214c24408e2a48abdb5319bd2073e5104f7792af",
+    "model":  "gpt-6.1-sol",
+    "effort":  "xhigh",
+    "commit":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+    "tree":  "9ec781f99f85c5a2285fad27e0edabee6a35af90",
+    "parent":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+    "base":  "a098d4d962e27c52c590fdae30a208ff6441e96b",
+    "branch":  "feat/p7e-e4b-ntr-body-history",
+    "red":  {
+                "total":  142,
+                "failed":  4,
+                "passed":  138,
+                "unexpectedFindings":  0,
+                "targetAssertionFailures":  6,
+                "newCaseFailures":  [
+                                        {
+                                            "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX1_RESET action selections reset after revisions in the same sheet",
+                                            "kind":  "reset",
+                                            "width":  1280,
+                                            "intended":  true
+                                        },
+                                        {
+                                            "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX1_HEADER Count header fits on one line",
+                                            "kind":  "header",
+                                            "width":  1280,
+                                            "intended":  true
+                                        },
+                                        {
+                                            "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX1_RESET action selections reset after revisions in the same sheet",
+                                            "kind":  "reset",
+                                            "width":  1600,
+                                            "intended":  true
+                                        },
+                                        {
+                                            "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX1_HEADER Count header fits on one line",
+                                            "kind":  "header",
+                                            "width":  1600,
+                                            "intended":  true
+                                        }
+                                    ],
+                "e04AlreadyPassed":  [
+                                         {
+                                             "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_E04 empty body has finite zero bars and no recorded partners",
+                                             "status":  "expected",
+                                             "result":  "passed"
+                                         },
+                                         {
+                                             "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_E04 empty body has finite zero bars and no recorded partners",
+                                             "status":  "expected",
+                                             "result":  "passed"
+                                         }
+                                     ],
+                "childExitCode":  1,
+                "runnerExitCode":  0,
+                "evidence":  [
+                                 "fix1/RED-REPORT.md",
+                                 "fix1/RED-RESULTS.json",
+                                 "runner/e4b-fix1-red-e2e.txt"
+                             ]
+            },
+    "typecheckExitCode":  0,
+    "lintExitCode":  0,
+    "focusedUnit":  {
+                        "failed":  0,
+                        "total":  56,
+                        "passed":  56
+                    },
+    "focusedBrowser":  {
+                           "passed":  142,
+                           "durationMs":  330100.86100000003,
+                           "failed":  0,
+                           "total":  142,
+                           "flaky":  0,
+                           "skipped":  0
+                       },
+    "focusedEvidence":  "fix1/GREEN-RESULTS.json",
+    "focusedContentCommittedAs":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+    "regressionMetrics":  [
+                              {
+                                  "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX1_RESET action selections reset after revisions in the same sheet",
+                                  "attachment":  "reset-selections-1280",
+                                  "value":  {
+                                                "part":  "hand",
+                                                "itemId":  "1"
+                                            },
+                                  "status":  "expected"
+                              },
+                              {
+                                  "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX1_HEADER Count header fits on one line",
+                                  "attachment":  "count-header-1280",
+                                  "value":  {
+                                                "textHeight":  19,
+                                                "scrollWidth":  64,
+                                                "clientWidth":  64,
+                                                "actHeight":  19
+                                            },
+                                  "status":  "expected"
+                              },
+                              {
+                                  "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX1_RESET action selections reset after revisions in the same sheet",
+                                  "attachment":  "reset-selections-1600",
+                                  "value":  {
+                                                "part":  "hand",
+                                                "itemId":  "1"
+                                            },
+                                  "status":  "expected"
+                              },
+                              {
+                                  "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX1_HEADER Count header fits on one line",
+                                  "attachment":  "count-header-1600",
+                                  "value":  {
+                                                "textHeight":  22,
+                                                "scrollWidth":  73,
+                                                "clientWidth":  73,
+                                                "actHeight":  22
+                                            },
+                                  "status":  "expected"
+                              }
+                          ],
+    "gates":  {
+                  "status":  "PASS",
+                  "head":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+                  "tree":  "9ec781f99f85c5a2285fad27e0edabee6a35af90",
+                  "label":  "e4b-fix1-gates",
+                  "commands":  [
+                                   "git diff --check origin/main...HEAD",
+                                   "npm run lint",
+                                   "npm run typecheck",
+                                   "npm run check:architecture",
+                                   "npm run test:architecture",
+                                   "npm test",
+                                   "npm run build"
+                               ],
+                  "exitCodes":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                  "fullUnit":  {
+                                   "failed":  0,
+                                   "durationSeconds":  96.77,
+                                   "files":  213,
+                                   "total":  4843,
+                                   "passed":  4843
+                               },
+                  "architecture":  {
+                                       "cancelled":  0,
+                                       "failed":  0,
+                                       "skipped":  0,
+                                       "total":  154,
+                                       "passed":  154
+                                   },
+                  "typecheck":  {
+                                    "exitCode":  0,
+                                    "errors":  0,
+                                    "warnings":  0
+                                },
+                  "lintExitCode":  0,
+                  "cleanBeforeAndAfter":  true,
+                  "evidence":  "runner/e4b-fix1-gates.txt",
+                  "utcStart":  "2026-12-22T00:23:36.971Z",
+                  "utcEnd":  "2026-12-22T00:26:20.399Z"
+              },
+    "smoke":  {
+                  "status":  "PASS",
+                  "head":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+                  "tree":  "9ec781f99f85c5a2285fad27e0edabee6a35af90",
+                  "label":  "e4b-fix1-smoke",
+                  "total":  608,
+                  "passed":  608,
+                  "failed":  0,
+                  "skipped":  0,
+                  "flaky":  0,
+                  "completedRows":  608,
+                  "focusedBrowserPassed":  142,
+                  "newRegressionPassed":  4,
+                  "e04Passed":  2,
+                  "regressionRows":  [
+                                         "  ok 352 [chromium] › tests\\e2e\\npc-ntr.spec.ts:213:3 › E4b Body history and Date at 1280px › E4B_FIX1_RESET action selections reset after revisions in the same sheet (3.8s)",
+                                         "  ok 353 [chromium] › tests\\e2e\\npc-ntr.spec.ts:254:3 › E4b Body history and Date at 1280px › E4B_FIX1_HEADER Count header fits on one line (1.1s)",
+                                         "  ok 367 [chromium] › tests\\e2e\\npc-ntr.spec.ts:213:3 › E4b Body history and Date at 1600px › E4B_FIX1_RESET action selections reset after revisions in the same sheet (3.8s)",
+                                         "  ok 368 [chromium] › tests\\e2e\\npc-ntr.spec.ts:254:3 › E4b Body history and Date at 1600px › E4B_FIX1_HEADER Count header fits on one line (1.1s)"
+                                     ],
+                  "childExitCode":  0,
+                  "runnerExitCode":  0,
+                  "reportedDuration":  "26.3m",
+                  "cleanBeforeAndAfter":  true,
+                  "retries":  0,
+                  "CI":  "1",
+                  "evidence":  "runner/e4b-fix1-smoke.txt",
+                  "utcStart":  "2026-12-22T00:26:27.740Z",
+                  "utcEnd":  "2026-12-22T00:52:51.976Z"
+              },
+    "firstDownload":  {
+                          "status":  "PASS",
+                          "head":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+                          "tree":  "9ec781f99f85c5a2285fad27e0edabee6a35af90",
+                          "stats":  {
+                                        "startTime":  "2026-12-22T00:53:28.071Z",
+                                        "duration":  21436.479,
+                                        "expected":  11,
+                                        "skipped":  0,
+                                        "unexpected":  0,
+                                        "flaky":  0
+                                    },
+                          "annotations":  [
+                                              {
+                                                  "type":  "first-download",
+                                                  "description":  "209871 B gzip: assets/index-DoJjWli4.css, assets/index-cwEh2-QQ.js"
+                                              }
+                                          ],
+                          "capExclusiveBytes":  250000,
+                          "evidence":  [
+                                           "runner/e4b-fix1-size.txt",
+                                           "fix1/first-download.json"
+                                       ],
+                          "bytes":  209871,
+                          "assets":  [
+                                         "assets/index-DoJjWli4.css",
+                                         "assets/index-cwEh2-QQ.js"
+                                     ]
+                      },
+    "diff":  {
+                 "files":  16,
+                 "insertions":  641,
+                 "deletions":  26,
+                 "changedLines":  667,
+                 "newFiles":  [
+                                  {
+                                      "lines":  99,
+                                      "path":  "packages/ui/src/NpcBodyHistory.svelte"
+                                  }
+                              ],
+                 "fix1":  {
+                              "base":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                              "deletions":  3,
+                              "files":  3,
+                              "insertions":  69,
+                              "changedLines":  72
+                          },
+                 "allowlistPaths":  16,
+                 "aboveAbout1500":  false,
+                 "evidence":  [
+                                  "DIFF-STAT.txt",
+                                  "fix1/DIFF-STAT.txt"
+                              ]
+             },
+    "remoteRef":  {
+                      "ref":  "refs/heads/feat/p7e-e4b-ntr-body-history",
+                      "sha":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+                      "verified":  true,
+                      "fastForwardFrom":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                      "pushExitCode":  0,
+                      "lsRemoteExitCode":  0,
+                      "force":  false,
+                      "pullRequestOpened":  false,
+                      "pullRequest":  "https://github.com/tanntran2000/Build-Settlement/pull/151",
+                      "evidence":  "runner/e4b-fix1-push.txt"
+                  },
+    "cleanWorktree":  true,
+    "existingAssertionChange":  "Authorized E4B_E04 strengthening only",
+    "assertionsWeakened":  false,
+    "thresholdsChanged":  false,
+    "skippedTestsAdded":  false,
+    "allowlistCount":  16,
+    "changedPaths":  [
+                         "packages/ui/src/NpcActionsPanel.svelte",
+                         "packages/ui/src/NpcBodyHistory.svelte",
+                         "tests/e2e/npc-ntr.spec.ts"
+                     ],
+    "screenshots":  {
+                        "value":  [
+                                      {
+                                          "source":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\test-results\\npc-ntr-E4b-Body-history-a-b4c85-focus-to-their-grid-buttons-chromium\\npc-ntr-body-history-1280.png",
+                                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\npc-ntr-body-history-1280.png",
+                                          "bytes":  19985,
+                                          "sha256":  "7B2E44F6A246DD20BA01325733E92982CFDE59EE99FA18626E8161993C13284B",
+                                          "phase":  "e4b-fix1-smoke",
+                                          "head":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390"
+                                      },
+                                      {
+                                          "source":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\test-results\\npc-ntr-E4b-Body-history-a-bcbaf-acts-and-disclosed-partners-chromium\\npc-ntr-body-details-1280.png",
+                                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\npc-ntr-body-details-1280.png",
+                                          "bytes":  24707,
+                                          "sha256":  "0C67DDFC950FA4E59C39FA0C9BFED3A48FD46B811F03F6F486D6ED7CDDC54A11",
+                                          "phase":  "e4b-fix1-smoke",
+                                          "head":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390"
+                                      }
+                                  ],
+                        "Count":  2
+                    },
+    "passingTracesRetained":  0,
+    "newExternalFailureTraces":  [
+                                     {
+                                         "test":  "reset-1280",
+                                         "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b-large-traces\\fix1\\red\\reset-1280\\trace.zip",
+                                         "bytes":  6162434,
+                                         "sha256":  "0B7CE1BDF0443F7C63532E7666D9BF8C5F571F8D33EF3C1FFD1A4BBEC7C44335"
+                                     },
+                                     {
+                                         "test":  "reset-1600",
+                                         "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b-large-traces\\fix1\\red\\reset-1600\\trace.zip",
+                                         "bytes":  5718841,
+                                         "sha256":  "7B917C5269DC37D2470258CE993C3B4918CBBC628395BA1E76CBCC6B357799C5"
+                                     }
+                                 ],
+    "earlierExternalFailureTraces":  "ACCEPTED-RED.json",
+    "fileBudget":  {
+                       "evidence":  "FILE-BUDGET.json",
+                       "limitExclusiveBytes":  5000000
+                   },
+    "previousGreen":  "green-r1-accepted/GREEN-REPORT.md",
+    "report":  "fix1/FIX1-REPORT.md",
+    "delivery":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery",
+    "bytesReclaimed":  0,
+    "next":  "Relay p7e-e4b/ add/overwrite only."
+}

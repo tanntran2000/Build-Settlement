@@ -1,0 +1,48 @@
+{
+    "status":  "PASS",
+    "head":  "0121cd446496a01f951627108728a29890161e1d",
+    "tree":  "7c3e2345fe551ff73133d1595e79b4342507a4c8",
+    "label":  "e4b-fix2-gates",
+    "commands":  [
+                     "git diff --check origin/main...HEAD",
+                     "npm run lint",
+                     "npm run typecheck",
+                     "npm run check:architecture",
+                     "npm run test:architecture",
+                     "npm test",
+                     "npm run build"
+                 ],
+    "exitCodes":  [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                  ],
+    "fullUnit":  {
+                     "failed":  0,
+                     "durationSeconds":  97.89,
+                     "files":  213,
+                     "total":  4843,
+                     "passed":  4843
+                 },
+    "architecture":  {
+                         "cancelled":  0,
+                         "failed":  0,
+                         "skipped":  0,
+                         "total":  154,
+                         "passed":  154
+                     },
+    "typecheck":  {
+                      "exitCode":  0,
+                      "errors":  0,
+                      "warnings":  0
+                  },
+    "lintExitCode":  0,
+    "cleanBeforeAndAfter":  true,
+    "evidence":  "runner/e4b-fix2-gates.txt",
+    "utcStart":  "2026-12-22T01:22:14.601Z",
+    "utcEnd":  "2026-12-22T01:24:56.519Z"
+}

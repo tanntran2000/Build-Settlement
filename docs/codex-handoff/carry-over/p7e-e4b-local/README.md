@@ -1,11 +1,11 @@
-# E4b TASK-18 fix-1 — passed and pushed
+# E4b TASK-19 fix-2 — passed and pushed
 
-Read delivery/fix1/FIX1-REPORT.md and delivery/GREEN-RESULTS.json. Commit: cf39bd46bfe8eb26fa11356bffcd24ade3039390. Tree: 9ec781f99f85c5a2285fad27e0edabee6a35af90. Parent: fd2034bb. The feature worktree is clean.
+Read delivery/fix2/FIX2-REPORT.md and delivery/GREEN-RESULTS.json. Commit: 0121cd446496a01f951627108728a29890161e1d. Tree: 7c3e2345fe551ff73133d1595e79b4342507a4c8. Parent: cf39bd46. The feature worktree is clean.
 
-RED: 142 total, 4 intended failed, 138 passed. Only RESET and HEADER failed at 1280/1600; strengthened E04 already passed twice. GREEN: typecheck/lint 0, unit 56/56, browser 142/142. Gates: 7/7, including full unit 4,843/4,843 and architecture 154/154. Full smoke: 608/608. First-download: 11/11 at 209,871 B gzip.
+RED browser: 56 total, 2 intended failed, 54 passed; only E4B_FIX2_COUNT failed at 1280/1600. GREEN: typecheck/lint/build 0, unit 56/56, browser 144/144. Gates: 7/7, full unit 4,843/4,843, architecture 154/154. Full smoke: 610/610. First-download: 11/11 at 209,862 B gzip.
 
-Push and ls-remote verified refs/heads/feat/p7e-e4b-ntr-body-history at cf39bd46bfe8eb26fa11356bffcd24ade3039390. No force or new PR. Fix: 3 paths, +69/−3; complete PR: 16 paths, +641/−26. Updated grid/details screenshots are in delivery/fix1/ and delivery/. Earlier accepted GREEN r1 evidence is preserved in delivery/green-r1-accepted/.
+The fast-forward push and ls-remote verified refs/heads/feat/p7e-e4b-ntr-body-history at 0121cd446496a01f951627108728a29890161e1d. No force or new PR. Both supplied scripts were unchanged. Fix: 2 files, +23/−1; complete PR: 16 files, +663/−26. Updated details and grid screenshots are in delivery/fix2/ and delivery/.
 
-All draft files are below 5 MB, with no passing-run traces. Oversized failure traces remain external, recorded in delivery/fix1/RED-RESULTS.json and delivery/ACCEPTED-RED.json. Manifests cover the final inventory. No repository deletion or cleanup; E4a/E4b remain for their owner/review reasons. Storage reclaimed: 0 B.
+All draft files are below 5 MB; no passing-run traces are retained. Current manifests and delivery/FILE-BUDGET.json cover the final inventory. Earlier evidence remains in delivery/fix1/ and delivery/fix1-accepted/. No repository deletion or cleanup; E4a/E4b remain for their owner/review reasons. Storage reclaimed: 0 B.
 
-Next action under two minutes: relay p7e-e4b/ add/overwrite only.
+Another Count-column finding on re-review is a HOLD to the owner. T3 Claude handles mailbox relay; the Builder stops after push and report. Next action under two minutes: open delivery/fix2/FIX2-REPORT.md for the relay.

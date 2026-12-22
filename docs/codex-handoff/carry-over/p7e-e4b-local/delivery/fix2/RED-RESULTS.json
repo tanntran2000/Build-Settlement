@@ -1,0 +1,115 @@
+{
+    "status":  "EXPECTED_RED",
+    "head":  "cf39bd46bfe8eb26fa11356bffcd24ade3039390",
+    "total":  56,
+    "failed":  2,
+    "passed":  54,
+    "playwrightUnexpected":  2,
+    "unexpectedFindings":  [
+
+                           ],
+    "skipped":  0,
+    "flaky":  0,
+    "globalErrors":  [
+
+                     ],
+    "failures":  [
+                     {
+                         "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX2_COUNT a long recorded count stays inside its own cell",
+                         "width":  1280,
+                         "intended":  true,
+                         "errors":  [
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  92,
+                                                             "line":  287
+                                                         },
+                                            "message":  "Error: E4B_FIX2_COUNT: the count fits its cell at 1280\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: \u003c= \u001b[32m64\u001b[39m\nReceived:    \u001b[31m99\u001b[39m\n\n  285 |       const number = await count.evaluate(text), name = await partner.evaluate(text);\n  286 |       await info.attach(\u0027long-count-\u0027 + width + \u0027-\u0027 + viewport, { body: JSON.stringify({ number, name }), contentType: \u0027application/json\u0027 });\n\u003e 287 |       expect(number.scrollWidth, \u0027E4B_FIX2_COUNT: the count fits its cell at \u0027 + viewport).toBeLessThanOrEqual(number.clientWidth);\n      |                                                                                            ^\n  288 |       expect(number.right, \u0027E4B_FIX2_COUNT: the count ends before the partner starts at \u0027 + viewport).toBeLessThanOrEqual(name.left);\n  289 |     }\n  290 |     await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:287:92"
+                                        }
+                                    ]
+                     },
+                     {
+                         "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX2_COUNT a long recorded count stays inside its own cell",
+                         "width":  1600,
+                         "intended":  true,
+                         "errors":  [
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  92,
+                                                             "line":  287
+                                                         },
+                                            "message":  "Error: E4B_FIX2_COUNT: the count fits its cell at 1600\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: \u003c= \u001b[32m73\u001b[39m\nReceived:    \u001b[31m116\u001b[39m\n\n  285 |       const number = await count.evaluate(text), name = await partner.evaluate(text);\n  286 |       await info.attach(\u0027long-count-\u0027 + width + \u0027-\u0027 + viewport, { body: JSON.stringify({ number, name }), contentType: \u0027application/json\u0027 });\n\u003e 287 |       expect(number.scrollWidth, \u0027E4B_FIX2_COUNT: the count fits its cell at \u0027 + viewport).toBeLessThanOrEqual(number.clientWidth);\n      |                                                                                            ^\n  288 |       expect(number.right, \u0027E4B_FIX2_COUNT: the count ends before the partner starts at \u0027 + viewport).toBeLessThanOrEqual(name.left);\n  289 |     }\n  290 |     await page.setViewportSize({ width, height: width === 1600 ? 1000 : 900 });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:287:92"
+                                        }
+                                    ]
+                     }
+                 ],
+    "metrics":  [
+                    {
+                        "width":  1280,
+                        "name":  "long-count-1280-1280",
+                        "value":  {
+                                      "number":  {
+                                                     "left":  755.875,
+                                                     "right":  846.734375,
+                                                     "scrollWidth":  99,
+                                                     "clientWidth":  64
+                                                 },
+                                      "name":  {
+                                                   "left":  820.109375,
+                                                   "right":  847.125,
+                                                   "scrollWidth":  398,
+                                                   "clientWidth":  398
+                                               }
+                                  }
+                    },
+                    {
+                        "width":  1600,
+                        "name":  "long-count-1600-1600",
+                        "value":  {
+                                      "number":  {
+                                                     "left":  927.359375,
+                                                     "right":  1035.25,
+                                                     "scrollWidth":  116,
+                                                     "clientWidth":  73
+                                                 },
+                                      "name":  {
+                                                   "left":  1000.640625,
+                                                   "right":  1032.71875,
+                                                   "scrollWidth":  529,
+                                                   "clientWidth":  529
+                                               }
+                                  }
+                    }
+                ],
+    "artifacts":  [
+                      {
+                          "width":  1280,
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix2\\red\\count-1280\\error-context.md",
+                          "bytes":  28184,
+                          "sha256":  "4710D9FD118E6C120FAC971B53DB4B39414605675D6089F0824C7907D3D9EDE1"
+                      },
+                      {
+                          "width":  1280,
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix2\\red\\count-1280\\trace.zip",
+                          "bytes":  809022,
+                          "sha256":  "86CB431EF348AD390B039B46F44892FDF38B229B5B5E0D07FB0E161A745373D8"
+                      },
+                      {
+                          "width":  1600,
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix2\\red\\count-1600\\error-context.md",
+                          "bytes":  28185,
+                          "sha256":  "E3EFE31101AD5726AC2A158B92283C2EFA20FD955169041B0A47C185C8A25B4D"
+                      },
+                      {
+                          "width":  1600,
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix2\\red\\count-1600\\trace.zip",
+                          "bytes":  839115,
+                          "sha256":  "E8F0567361C1582242B0134DE16ABC808FCD7B98F5BEDBD0B6F1D3F6BEDD0E75"
+                      }
+                  ],
+    "childExitCode":  1,
+    "runnerExitCode":  0,
+    "evidence":  "runner/e4b-fix2-red-e2e.txt"
+}
