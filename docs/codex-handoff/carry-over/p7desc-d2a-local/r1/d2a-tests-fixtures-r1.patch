@@ -1,0 +1,48 @@
+diff --git a/packages/simulation/src/__tests__/npc-body-week.test.ts b/packages/simulation/src/__tests__/npc-body-week.test.ts
+--- a/packages/simulation/src/__tests__/npc-body-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-body-week.test.ts
+@@ -186,7 +186,9 @@
+   const acted = ok(s, 'NPC_ACTION', { npcId: id, action: 'intimacy', part: 'mouth' }).next;
+   acted.npcs[0].postTileId = 'field-1'; const before = saved(acted), a = end(acted), b = end(loaded(acted));
+   const c = end(recordsToSession(structuredClone(sessionToRecords('d2a', acted))));
+-  expect(b).toStrictEqual(a); expect(c).toStrictEqual(a); expect(saved(a.next)).toBe(saved(b.next)); expect(saved(acted)).toBe(before);
++  expect(b).toStrictEqual(a); expect(c).toStrictEqual(a); expect(saved(acted)).toBe(before);
++  const planning = (r: ReturnType<typeof end>) => saved(ok(r.next, 'NEXT_WEEK').next);
++  expect(planning(b)).toBe(planning(a)); expect(planning(c)).toBe(planning(a));
+   expect(parts.every(part => a.next.npcs[0].condition.parts[part].load === 0)).toBe(true);
+ });
+ it('D2_W09 frozen aliased conditions detach on action and weekly writes without reordering storage', async () => {
+@@ -215,7 +217,7 @@
+   const s = fixture(); s.npcs[0].household.home = 'estate-1'; s.npcs[0].household.room = 'room-3';
+   for (const part of parts) s.npcs[0].condition.parts[part].load = 2;
+   const r = end(s); expect(parts.map(part => r.next.npcs[0].condition.parts[part].load)).toStrictEqual([0, 0, 0, 0, 0]);
+-  expect(r.report?.interactions).not.toHaveProperty('body');
++  expect(Object.hasOwn(r.report?.interactions ?? {}, 'body')).toBe(false);
+ });
+ 
+ it('D2_H01 formula ignores clothes, perfume and scent; 60% cap uses clearly artificial Corruption 500', () => {
+@@ -275,11 +277,19 @@
+   'D2_H04 real END_WEEK captures opening worked for %s and reuses absence context', mode => {
+     let s = fixture(), n = s.npcs[0]; n.postTileId = 'field-1';
+     if (mode === 'training') { s = ok(s, 'BUILD_ROOM', { typeId: 'training-yard' }).next; s = ok(s, 'SET_TRAINING', { npcId: n.character.id, skill: 'technical' }).next; n = s.npcs[0]; }
+-    const building = s.city.tiles.find(t => t.id === 'field-1')!.building!;
+-    if (mode === 'staff-short') building.workers = 0;
+-    if (mode === 'materials-short') { building.typeId = 'processor'; stock(s).wheat = 0; }
+-    if (mode === 'paused') building.enabled = false;
+-    if (mode === 'demolished') s.city.tiles.find(t => t.id === 'field-1')!.building = null;
++    const tile = (id: string) => s.city.tiles.find(t => t.id === id)!;
++    if (mode === 'staff-short') tile('field-1').building!.workers = 0;
++    if (mode === 'materials-short') {
++      // A staffed processor with no wheat in stock and no farm to bring any this week.
++      s = ok(s, 'REPLACE', { tileId: 'plain-1', typeId: 'processor' }).next; n = s.npcs[0]; n.postTileId = 'plain-1';
++      for (const t of s.city.tiles) if (t.building?.typeId === 'farm') t.building = null;
++      Object.assign(tile('plain-1').building!, { workers: 1, enabled: true }); stock(s).wheat = 0;
++    }
++    if (mode === 'paused') { s = ok(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }).next; n = s.npcs[0]; expect(n.postTileId).toBe('field-1'); }
++    if (mode === 'demolished') {
++      s = ok(s, 'REPLACE', { tileId: 'field-1', typeId: 'farm' }).next; n = s.npcs[0]; expect(n.postTileId).toBeNull();
++    }
++    expect(core.isLiveCharacterLifeSessionState(s), mode + ' opening fixture').toBe(true);
+     if (mode === 'no-post') n.postTileId = null;
+     if (mode === 'not-working' || mode === 'recovers') { n.life.working = false; n.life.stress = mode === 'recovers' ? 0 : 100; }
+     if (mode === 'rest') n.interaction.orderedRest = true;
