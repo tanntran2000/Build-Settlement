@@ -1,0 +1,490 @@
+{
+  "literalChanges": [
+    {
+      "file": "packages/core/src/mansion/__tests__/shape.test.ts",
+      "line": 14,
+      "before": "  expect(state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/mansion/__tests__/shape.test.ts",
+      "line": 27,
+      "before": "  expect(state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/mansion/__tests__/shape.test.ts",
+      "line": 65,
+      "before": "  expect(state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/crime.test.ts",
+      "line": 7,
+      "before": "it('starts v6 with neutral standing and no fall cause',()=>{const s=createSocietyState().society!;expect([s.rulesetId,s.standing,s.crisis.fallCause]).toEqual(['tile-society-18',50,null]);});",
+      "after": "it('starts v6 with neutral standing and no fall cause',()=>{const s=createSocietyState().society!;expect([s.rulesetId,s.standing,s.crisis.fallCause]).toEqual(['tile-society-19',50,null]);});"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/crisis.test.ts",
+      "line": 6,
+      "before": " expect(s.rulesetId).toBe('tile-society-18');",
+      "after": " expect(s.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/items.test.ts",
+      "line": 9,
+      "before": " expect(createSocietyState().society!.rulesetId).toBe('tile-society-18');",
+      "after": " expect(createSocietyState().society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/law.test.ts",
+      "line": 12,
+      "before": "  expect(society.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(society.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/order.test.ts",
+      "line": 33,
+      "before": " expect(s.society!.rulesetId).toBe('tile-society-18');",
+      "after": " expect(s.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/outside.test.ts",
+      "line": 21,
+      "before": " expect(s.rulesetId).toBe('tile-society-18');",
+      "after": " expect(s.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/society-p7b.test.ts",
+      "line": 92,
+      "before": "  expect([envelope.cityRulesetId, envelope.state.city.society.rulesetId]).toStrictEqual(['tile-society-18', 'tile-society-18']);",
+      "after": "  expect([envelope.cityRulesetId, envelope.state.city.society.rulesetId]).toStrictEqual(['tile-society-19', 'tile-society-19']);"
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/society.test.ts",
+      "line": 8,
+      "before": "    rulesetId: 'tile-society-18', difficulty: 'normal', standing:50,",
+      "after": "    rulesetId: 'tile-society-19', difficulty: 'normal', standing:50,"
+    },
+    {
+      "file": "packages/core/src/world/__tests__/session.test.ts",
+      "line": 32,
+      "before": "  ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-18');",
+      "after": "  ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/character-life-save.test.ts",
+      "line": 20,
+      "before": "  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-18' });",
+      "after": "  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-19' });"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/character-life-save.test.ts",
+      "line": 94,
+      "before": " expect(value.cityRulesetId).toBe('tile-society-18');",
+      "after": " expect(value.cityRulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/items-rebuild-order.test.ts",
+      "line": 59,
+      "before": "  const checkpoint = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state: s });",
+      "after": "  const checkpoint = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state: s });"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/npc-life-records.test.ts",
+      "line": 70,
+      "before": "    expect(decoded.state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "    expect(decoded.state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/npc-life-records.test.ts",
+      "line": 81,
+      "before": "  expect(state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/society-new-game-fixture.test.ts",
+      "line": 8,
+      "before": " if(process.env.GENERATE_SOCIETY_FIXTURES==='1')writeFileSync(new URL('./fixtures/society-v18/new-game.json',import.meta.url),JSON.stringify({format:'haven.tile-trial.save',schemaVersion:1,rulesetId:'tile-society-18',state}),'utf8');",
+      "after": " if(process.env.GENERATE_SOCIETY_FIXTURES==='1')writeFileSync(new URL('./fixtures/society-v18/new-game.json',import.meta.url),JSON.stringify({format:'haven.tile-trial.save',schemaVersion:1,rulesetId:'tile-society-19',state}),'utf8');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/society-new-game-fixture.test.ts",
+      "line": 12,
+      "before": " const encoded = ({ success: true, text: JSON.stringify({ format: 'haven.tile-trial.save', schemaVersion: 1, rulesetId: 'tile-society-18', state }) });",
+      "after": " const encoded = ({ success: true, text: JSON.stringify({ format: 'haven.tile-trial.save', schemaVersion: 1, rulesetId: 'tile-society-19', state }) });"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/society-v9-fixture.test.ts",
+      "line": 7,
+      "before": "it('uses ruleset 17 for current factories', () => expect(SOCIETY_RULESET).toBe('tile-society-18'));",
+      "after": "it('uses ruleset 17 for current factories', () => expect(SOCIETY_RULESET).toBe('tile-society-19'));"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v14.test.ts",
+      "line": 18,
+      "before": "  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v14.test.ts",
+      "line": 29,
+      "before": "  expect(city?.society?.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(city?.society?.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v15.test.ts",
+      "line": 49,
+      "before": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v15.test.ts",
+      "line": 71,
+      "before": "    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-18');",
+      "after": "    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v15.test.ts",
+      "line": 75,
+      "before": "    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-18', state: expected });",
+      "after": "    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-19', state: expected });"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v15.test.ts",
+      "line": 89,
+      "before": "  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-18' } } });",
+      "after": "  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-19' } } });"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v16.test.ts",
+      "line": 71,
+      "before": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v16.test.ts",
+      "line": 113,
+      "before": "    expect(next?.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "    expect(next?.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v16.test.ts",
+      "line": 132,
+      "before": "  expect(decoded.state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(decoded.state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v17.test.ts",
+      "line": 42,
+      "before": "  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v17.test.ts",
+      "line": 98,
+      "before": "  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/craft-week.test.ts",
+      "line": 40,
+      "before": "  expect(city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/household-week.test.ts",
+      "line": 31,
+      "before": "  expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-18');",
+      "after": "  expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-bonds-imports.test.ts",
+      "line": 12,
+      "before": "  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-bonds-imports.test.ts",
+      "line": 24,
+      "before": "const envelope = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });",
+      "after": "const envelope = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state });"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-homes.test.ts",
+      "line": 118,
+      "before": "    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-18', 'tile-society-18']);",
+      "after": "    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-19', 'tile-society-19']);"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-imports.test.ts",
+      "line": 41,
+      "before": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-imports.test.ts",
+      "line": 120,
+      "before": "    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-18');",
+      "after": "    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-imports.test.ts",
+      "line": 131,
+      "before": "    expect(actual.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "    expect(actual.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-simple.test.ts",
+      "line": 74,
+      "before": "  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });",
+      "after": "  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state });"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-simple.test.ts",
+      "line": 83,
+      "before": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/simulation/src/__tests__/smithy-data.test.ts",
+      "line": 22,
+      "before": "  expect(createSocietyState().society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(createSocietyState().society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/npc-interaction-forecast.test.ts",
+      "line": 57,
+      "before": "  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });",
+      "after": "  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state });"
+    },
+    {
+      "file": "packages/ui/src/__tests__/npc-interaction-forecast.test.ts",
+      "line": 67,
+      "before": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v14-load.test.ts",
+      "line": 21,
+      "before": "  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-18');",
+      "after": "  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v14-load.test.ts",
+      "line": 65,
+      "before": "  expect(meta?.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(meta?.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v14-load.test.ts",
+      "line": 83,
+      "before": "  else envelope.cityRulesetId = 'tile-society-18';",
+      "after": "  else envelope.cityRulesetId = 'tile-society-19';"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v14-load.test.ts",
+      "line": 130,
+      "before": "      : incoming === 'v16 missing city' ? JSON.parse(readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8')).state : incoming === 'v17 missing city' ? (() => { const current = JSON.parse(backup).state; current.city.society.rulesetId = 'tile-society-18'; current.bonds = []; current.player.road = { light: 0, dark: 0, trait: null }; return current; })() : parsed().state;",
+      "after": "      : incoming === 'v16 missing city' ? JSON.parse(readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8')).state : incoming === 'v17 missing city' ? (() => { const current = JSON.parse(backup).state; current.city.society.rulesetId = 'tile-society-19'; current.bonds = []; current.player.road = { light: 0, dark: 0, trait: null }; return current; })() : parsed().state;"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v16-load.test.ts",
+      "line": 54,
+      "before": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v16-load.test.ts",
+      "line": 74,
+      "before": "    expect(result.next.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "    expect(result.next.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v16-load.test.ts",
+      "line": 87,
+      "before": "  expect(npc.next.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(npc.next.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v16-load.test.ts",
+      "line": 104,
+      "before": "    expect(result.state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "    expect(result.state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v17-load.test.ts",
+      "line": 29,
+      "before": "  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');",
+      "after": "  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v17-load.test.ts",
+      "line": 41,
+      "before": "  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(result.next.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v17-load.test.ts",
+      "line": 51,
+      "before": "  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(result.next.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v17-load.test.ts",
+      "line": 61,
+      "before": "  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(result.next.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/v17-load.test.ts",
+      "line": 73,
+      "before": "  expect(result.state.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(result.state.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "packages/ui/src/__tests__/world-session.test.ts",
+      "line": 95,
+      "before": "  const text = () => JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state: loaded });",
+      "after": "  const text = () => JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state: loaded });"
+    },
+    {
+      "file": "tests/e2e/mansion-rooms.spec.ts",
+      "line": 74,
+      "before": "  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-18');",
+      "after": "  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "tests/e2e/mansion-rooms.spec.ts",
+      "line": 170,
+      "before": "  expect(loaded.city.society?.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(loaded.city.society?.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "tests/e2e/mansion-rooms.spec.ts",
+      "line": 192,
+      "before": "  expect(loaded.city.society?.rulesetId).toBe('tile-society-18');",
+      "after": "  expect(loaded.city.society?.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "tests/e2e/mansion-rooms.spec.ts",
+      "line": 348,
+      "before": "      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-18');",
+      "after": "      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-19');"
+    },
+    {
+      "file": "tests/e2e/society.spec.ts",
+      "line": 17,
+      "before": "  const saved=await exportLife(page);expect(saved.city.society!.rulesetId).toBe('tile-society-18');",
+      "after": "  const saved=await exportLife(page);expect(saved.city.society!.rulesetId).toBe('tile-society-19');"
+    },
+    {
+      "file": "tests/e2e/tile-save.spec.ts",
+      "line": 12,
+      "before": " const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-18',phase:'planning',week:3});",
+      "after": " const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-19',phase:'planning',week:3});"
+    },
+    {
+      "file": "tests/e2e/world-session.spec.ts",
+      "line": 23,
+      "before": " await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{const draw=Number(sessionStorage.getItem('test-world-seed-draw')??'0');sessionStorage.setItem('test-world-seed-draw',String(draw+1));array[0]=draw===0?0:4294967295;return array;}});});await fresh(page);const region=page.getByRole('region',{name:'Outside world',exact:true});const disclosure=region.locator('summary');await disclosure.click();const summary=await region.innerText(),a=await exportLife(page);expect(summary).toContain('90');expect(summary).toContain('80');expect(summary).toContain('Exploration is not available yet.');expect(a.city.society!.rulesetId).toBe('tile-society-18');expect(a.city.goodsStock!.amountMilli).toBe(30000);expect(a.outside.tiles.filter(t=>t.owner!==null)).toHaveLength(10);await go(page,'city');const metadata=await region.evaluate(root=>[root,...root.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='title').map(a=>a.value)));expect(metadata.join(' ')).not.toMatch(/o\\d{2}|seed|loot|deposit|wheat|wood|iron/i);expect(metadata).not.toContain(String(a.outside.seed));expect(summary).not.toMatch(/o\\d{2}|seed|loot|deposit|wheat|wood|iron/i);await page.reload();await fresh(page);await page.getByRole('region',{name:'Outside world',exact:true}).locator('summary').click();expect(await region.innerText()).toBe(summary);const b=await exportLife(page);expect(b.outside.seed).not.toBe(a.outside.seed);",
+      "after": " await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{const draw=Number(sessionStorage.getItem('test-world-seed-draw')??'0');sessionStorage.setItem('test-world-seed-draw',String(draw+1));array[0]=draw===0?0:4294967295;return array;}});});await fresh(page);const region=page.getByRole('region',{name:'Outside world',exact:true});const disclosure=region.locator('summary');await disclosure.click();const summary=await region.innerText(),a=await exportLife(page);expect(summary).toContain('90');expect(summary).toContain('80');expect(summary).toContain('Exploration is not available yet.');expect(a.city.society!.rulesetId).toBe('tile-society-19');expect(a.city.goodsStock!.amountMilli).toBe(30000);expect(a.outside.tiles.filter(t=>t.owner!==null)).toHaveLength(10);await go(page,'city');const metadata=await region.evaluate(root=>[root,...root.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='title').map(a=>a.value)));expect(metadata.join(' ')).not.toMatch(/o\\d{2}|seed|loot|deposit|wheat|wood|iron/i);expect(metadata).not.toContain(String(a.outside.seed));expect(summary).not.toMatch(/o\\d{2}|seed|loot|deposit|wheat|wood|iron/i);await page.reload();await fresh(page);await page.getByRole('region',{name:'Outside world',exact:true}).locator('summary').click();expect(await region.innerText()).toBe(summary);const b=await exportLife(page);expect(b.outside.seed).not.toBe(a.outside.seed);"
+    }
+  ],
+  "correction1": {
+    "before": "Idrel Emberloom · 47 · Technician from Ashfield · average height, slim · deep brown skin · shoulder-length wavy black hair · green eyes · steady learner",
+    "after": "Idrel Emberloom · 47 · Technician from Ashfield · average height, average build · olive skin · cropped curly red hair · amber eyes · steady learner",
+    "oldLook": {
+      "presentation": "feminine",
+      "skinTone": "deep_brown",
+      "eyeColor": "green",
+      "hair": {
+        "color": "black",
+        "length": "shoulder_length",
+        "texture": "wavy",
+        "style": "tied_back"
+      },
+      "face": {
+        "shape": "heart_shaped",
+        "features": [
+          "glasses"
+        ]
+      },
+      "build": "slim",
+      "heightCm": 162,
+      "weightKg": 70,
+      "outfit": "role_default"
+    },
+    "newLook": {
+      "presentation": "feminine",
+      "skinTone": "olive",
+      "eyeColor": "amber",
+      "hair": {
+        "color": "red",
+        "length": "cropped",
+        "texture": "curly",
+        "style": "loose"
+      },
+      "face": {
+        "shape": "round",
+        "features": [
+          "glasses"
+        ]
+      },
+      "build": "average",
+      "heightCm": 162,
+      "weightKg": 70,
+      "outfit": "role_default"
+    }
+  },
+  "changed": [
+    "packages/core/src/mansion/__tests__/shape.test.ts",
+    "packages/core/src/trial/__tests__/crime.test.ts",
+    "packages/core/src/trial/__tests__/crisis.test.ts",
+    "packages/core/src/trial/__tests__/items.test.ts",
+    "packages/core/src/trial/__tests__/law.test.ts",
+    "packages/core/src/trial/__tests__/order.test.ts",
+    "packages/core/src/trial/__tests__/outside.test.ts",
+    "packages/core/src/trial/__tests__/society-p7b.test.ts",
+    "packages/core/src/trial/__tests__/society.test.ts",
+    "packages/core/src/world/__tests__/session.test.ts",
+    "packages/persistence/src/__tests__/character-life-save.test.ts",
+    "packages/persistence/src/__tests__/items-rebuild-order.test.ts",
+    "packages/persistence/src/__tests__/npc-life-records.test.ts",
+    "packages/persistence/src/__tests__/society-new-game-fixture.test.ts",
+    "packages/persistence/src/__tests__/society-v9-fixture.test.ts",
+    "packages/persistence/src/__tests__/upgrade-v14.test.ts",
+    "packages/persistence/src/__tests__/upgrade-v15.test.ts",
+    "packages/persistence/src/__tests__/upgrade-v16.test.ts",
+    "packages/persistence/src/__tests__/upgrade-v17.test.ts",
+    "packages/simulation/src/__tests__/craft-week.test.ts",
+    "packages/simulation/src/__tests__/household-week.test.ts",
+    "packages/simulation/src/__tests__/npc-bonds-imports.test.ts",
+    "packages/simulation/src/__tests__/npc-homes.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-imports.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-simple.test.ts",
+    "packages/simulation/src/__tests__/smithy-data.test.ts",
+    "packages/ui/src/__tests__/npc-interaction-forecast.test.ts",
+    "packages/ui/src/__tests__/v14-load.test.ts",
+    "packages/ui/src/__tests__/v16-load.test.ts",
+    "packages/ui/src/__tests__/v17-load.test.ts",
+    "packages/ui/src/__tests__/world-session.test.ts",
+    "tests/e2e/mansion-rooms.spec.ts",
+    "tests/e2e/society.spec.ts",
+    "tests/e2e/tile-save.spec.ts",
+    "tests/e2e/world-session.spec.ts",
+    "packages/persistence/src/__tests__/item-records.test.ts",
+    "packages/simulation/src/__tests__/crisis-fixtures.test.ts",
+    "packages/simulation/src/__tests__/law-fixture.test.ts",
+    "packages/core/src/__tests__/catalog-data.test.ts",
+    "packages/core/src/bonds/__tests__/npc-bonds-state.test.ts",
+    "packages/core/src/character/__tests__/session.test.ts",
+    "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+    "packages/core/src/ntr/__tests__/npc-ntr-state.test.ts",
+    "packages/core/src/world/__tests__/npc-generator.test.ts",
+    "packages/core/src/world/__tests__/npc-life.test.ts",
+    "packages/persistence/src/__tests__/session-records.test.ts",
+    "packages/simulation/src/__tests__/npc-ntr-imports.test.ts"
+  ],
+  "errors": []
+}

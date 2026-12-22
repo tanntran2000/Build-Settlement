@@ -1,0 +1,331 @@
+HEAD: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Tree: 20de3b763215721c27fd126a8cc599f8f7492331
+Base: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Branch: feat/p7desc-d1b-condition-state
+Phase: d1b-state-red
+UTC start: 2026-12-22T06:43:06.231Z
+
+UTC start: 2026-12-22T06:43:06.232Z
+Command: npx vitest run packages/core/src/condition/__tests__/npc-condition-state.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts (66 tests | 66 failed) 31ms
+   × D201 allocates the exact fresh condition independently 6ms
+   × D202 maps body total 0 to capped wear 0 without counting acts twice 1ms
+   × D202 maps body total 5 to capped wear 20 without counting acts twice 0ms
+   × D202 maps body total 12 to capped wear 48 without counting acts twice 0ms
+   × D202 maps body total 15 to capped wear 60 without counting acts twice 0ms
+   × D202 maps body total 20 to capped wear 60 without counting acts twice 0ms
+   × D202 maps body total 9007199254740991 to capped wear 60 without counting acts twice 0ms
+   × D203 wear 0 has level 1 0ms
+   × D203 wear 24 has level 1 0ms
+   × D203 wear 25 has level 2 0ms
+   × D203 wear 49 has level 2 0ms
+   × D203 wear 50 has level 3 0ms
+   × D203 wear 74 has level 3 0ms
+   × D203 wear 75 has level 4 0ms
+   × D203 wear 100 has level 4 0ms
+   × D204 mean is the five-part arithmetic mean 0ms
+   × D205 rejects wear -1 without changing descriptors 0ms
+   × D205 rejects wear 101 without changing descriptors 0ms
+   × D205 rejects wear 0.5 without changing descriptors 0ms
+   × D205 rejects wear NaN without changing descriptors 0ms
+   × D205 rejects wear Infinity without changing descriptors 0ms
+   × D205 rejects worn -1 without changing descriptors 0ms
+   × D205 rejects worn 4 without changing descriptors 0ms
+   × D205 rejects worn 0.5 without changing descriptors 0ms
+   × D205 rejects load -1 without changing descriptors 0ms
+   × D205 rejects load 0.5 without changing descriptors 0ms
+   × D205 rejects load 9007199254740992 without changing descriptors 0ms
+   × D205 rejects permanent below75 without changing descriptors 0ms
+   × D205 rejects permanent boolean without changing descriptors 0ms
+   × D205 rejects care zero without changing descriptors 0ms
+   × D205 rejects care future without changing descriptors 0ms
+   × D205 rejects care fraction without changing descriptors 0ms
+   × D205 rejects surgery zero without changing descriptors 0ms
+   × D205 rejects surgery future without changing descriptors 0ms
+   × D205 rejects surgery fraction without changing descriptors 0ms
+   × D205 rejects six marks without changing descriptors 0ms
+   × D205 rejects vagina mark without changing descriptors 0ms
+   × D205 rejects unknown region without changing descriptors 0ms
+   × D205 rejects unknown kind without changing descriptors 0ms
+   × D205 rejects expired mark without changing descriptors 0ms
+   × D205 rejects fraction mark without changing descriptors 0ms
+   × D205 rejects unsafe mark without changing descriptors 0ms
+   × D205 rejects extra mark key without changing descriptors 0ms
+   × D205 rejects missing mark key without changing descriptors 0ms
+   × D205 rejects sparse marks without changing descriptors 0ms
+   × D205 rejects extra marks key without changing descriptors 0ms
+   × D205 rejects missing part without changing descriptors 0ms
+   × D205 rejects extra part without changing descriptors 0ms
+   × D205 rejects missing nested key without changing descriptors 0ms
+   × D205 rejects extra nested key without changing descriptors 0ms
+   × D205 rejects missing outer key without changing descriptors 0ms
+   × D205 rejects extra outer key without changing descriptors 0ms
+   × D205 rejects symbol key without changing descriptors 0ms
+   × D205 rejects prototype without changing descriptors 0ms
+   × D205 rejects inherited wear without changing descriptors 0ms
+   × D205 rejects unknown perfume without changing descriptors 0ms
+   × D205 rejects expired perfume without changing descriptors 0ms
+   × D205 rejects fraction perfume without changing descriptors 0ms
+   × D205 rejects extra perfume without changing descriptors 0ms
+   × D205 rejects missing basic without changing descriptors 0ms
+   × D205 rejects extra basic without changing descriptors 0ms
+   × D205 rejects nonboolean basic without changing descriptors 0ms
+   × D205 never runs an own or inherited getter and never throws on hostile input 0ms
+   × D206 preserves main fields, wages, values and rivals for all 700 acquisition keys 4ms
+   × D207 reaches every catalog skin hair and build while keeping the default outfit 1ms
+   × D208 requires condition and strayed through complete sessions and record rebuilds 2ms
+
+ Test Files  1 failed (1)
+      Tests  66 failed (66)
+   Start at  13:43:07
+   Duration  1.13s (transform 513ms, setup 0ms, import 681ms, tests 31ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 66 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D201 allocates the exact fresh condition independently
+AssertionError: D1b missing feature: freshCondition: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/core/src/condition/__tests__/npc-condition-state.test.ts:18:91
+     16| };
+     17| function api<T>(name: string): T {
+     18|   const fn: unknown = Reflect.get(core, name); expect(fn, 'D1b missing…
+       |                                                                                           ^
+     19| }
+     20| const make = () => api<() => core.NpcCondition>('freshCondition')();
+ ❯ make packages/core/src/condition/__tests__/npc-condition-state.test.ts:20:20
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:23:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D202 maps body total 0 to capped wear 0 without counting acts twice
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D202 maps body total 5 to capped wear 20 without counting acts twice
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D202 maps body total 12 to capped wear 48 without counting acts twice
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D202 maps body total 15 to capped wear 60 without counting acts twice
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D202 maps body total 20 to capped wear 60 without counting acts twice
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D202 maps body total 9007199254740991 to capped wear 60 without counting acts twice
+AssertionError: D1b missing feature: conditionFromBody: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/core/src/condition/__tests__/npc-condition-state.test.ts:18:91
+     16| };
+     17| function api<T>(name: string): T {
+     18|   const fn: unknown = Reflect.get(core, name); expect(fn, 'D1b missing…
+       |                                                                                           ^
+     19| }
+     20| const make = () => api<() => core.NpcCondition>('freshCondition')();
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:30:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 0 has level 1
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 24 has level 1
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 25 has level 2
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 49 has level 2
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 50 has level 3
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 74 has level 3
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 75 has level 4
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D203 wear 100 has level 4
+AssertionError: D1b missing feature: wearLevel: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/core/src/condition/__tests__/npc-condition-state.test.ts:18:91
+     16| };
+     17| function api<T>(name: string): T {
+     18|   const fn: unknown = Reflect.get(core, name); expect(fn, 'D1b missing…
+       |                                                                                           ^
+     19| }
+     20| const make = () => api<() => core.NpcCondition>('freshCondition')();
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:42:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D204 mean is the five-part arithmetic mean
+AssertionError: D1b missing feature: meanWear: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/core/src/condition/__tests__/npc-condition-state.test.ts:18:91
+     16| };
+     17| function api<T>(name: string): T {
+     18|   const fn: unknown = Reflect.get(core, name); expect(fn, 'D1b missing…
+       |                                                                                           ^
+     19| }
+     20| const make = () => api<() => core.NpcCondition>('freshCondition')();
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:46:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects wear -1 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects wear 101 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects wear 0.5 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects wear NaN without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects wear Infinity without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects worn -1 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects worn 4 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects worn 0.5 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects load -1 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects load 0.5 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects load 9007199254740992 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects permanent below75 without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects permanent boolean without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects care zero without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects care future without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects care fraction without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects surgery zero without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects surgery future without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects surgery fraction without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects six marks without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects vagina mark without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects unknown region without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects unknown kind without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects expired mark without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects fraction mark without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects unsafe mark without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra mark key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects missing mark key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects sparse marks without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra marks key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects missing part without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra part without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects missing nested key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra nested key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects missing outer key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra outer key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects symbol key without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects prototype without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects inherited wear without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects unknown perfume without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects expired perfume without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects fraction perfume without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra perfume without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects missing basic without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects extra basic without changing descriptors
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 rejects nonboolean basic without changing descriptors
+AssertionError: D1b missing feature: isNpcCondition: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/core/src/condition/__tests__/npc-condition-state.test.ts:18:91
+     16| };
+     17| function api<T>(name: string): T {
+     18|   const fn: unknown = Reflect.get(core, name); expect(fn, 'D1b missing…
+       |                                                                                           ^
+     19| }
+     20| const make = () => api<() => core.NpcCondition>('freshCondition')();
+ ❯ valid packages/core/src/condition/__tests__/npc-condition-state.test.ts:21:43
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:84:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D205 never runs an own or inherited getter and never throws on hostile input
+AssertionError: D1b missing feature: isNpcCondition: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/core/src/condition/__tests__/npc-condition-state.test.ts:18:91
+     16| };
+     17| function api<T>(name: string): T {
+     18|   const fn: unknown = Reflect.get(core, name); expect(fn, 'D1b missing…
+       |                                                                                           ^
+     19| }
+     20| const make = () => api<() => core.NpcCondition>('freshCondition')();
+ ❯ valid packages/core/src/condition/__tests__/npc-condition-state.test.ts:21:43
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:95:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D206 preserves main fields, wages, values and rivals for all 700 acquisition keys
+AssertionError: expected [ 'character', 'traits', …(9) ] to strictly equal [ 'character', 'traits', …(10) ]
+
+- Expected
++ Received
+
+@@ -8,7 +8,6 @@
+    "intent",
+    "arc",
+    "secret",
+    "ntr",
+    "body",
+-   "condition",
+  ]
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:110:35
+    108|   for (const row of snapshot.rows) {
+    109|     const next = core.generateNpc(row.seed, row.week, row.source, row.…
+    110|     expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.re…
+       |                                   ^
+    111|     expect(Object.keys(next.npc.ntr)).toStrictEqual([...Object.keys(ro…
+    112|     expect(Reflect.get(next.npc.ntr, 'strayed')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D207 reaches every catalog skin hair and build while keeping the default outfit
+AssertionError: expected [ 'light_olive', 'deep_brown', 'fair' ] to strictly equal [ 'porcelain', 'fair', …(5) ]
+
+- Expected
++ Received
+
+  [
+-   "porcelain",
+-   "fair",
+    "light_olive",
+-   "olive",
+-   "tan",
+-   "brown",
+    "deep_brown",
++   "fair",
+  ]
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:130:25
+    128| it('D207 reaches every catalog skin hair and build while keeping the d…
+    129|   const list = core.NPC_GENERATOR_CATALOG.appearance, ids = (rows: rea…
+    130|   expect(list.skinTone).toStrictEqual(ids(core.SKIN_TONES)); expect(li…
+       |                         ^
+    131|   expect(list.hair).toStrictEqual({ color: ids(core.HAIR_COLORS), leng…
+    132|   expect(list.face).toStrictEqual({ shape: ids(core.FACE_SHAPES), feat…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/66]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D208 requires condition and strayed through complete sessions and record rebuilds
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-state.test.ts:144:51
+    142|   Reflect.set(state.city.society!, 'rulesetId', 'tile-society-19');
+    143|   for (const npc of state.npcs) Object.assign(npc, { ntr: { ...npc.ntr…
+    144|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+    145|   for (const key of ['condition', 'strayed', 'corrupt condition', 'ext…
+    146|     const bad = structuredClone(state);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/66]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T06:43:08.611Z
+PASS: RED: command exits non-zero
+
+Phase completed: d1b-state-red
+UTC end: 2026-12-22T06:43:08.612Z

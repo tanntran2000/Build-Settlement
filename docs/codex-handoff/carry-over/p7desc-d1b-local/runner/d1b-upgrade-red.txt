@@ -1,0 +1,244 @@
+HEAD: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Tree: 20de3b763215721c27fd126a8cc599f8f7492331
+Base: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Branch: feat/p7desc-d1b-condition-state
+Phase: d1b-upgrade-red
+UTC start: 2026-12-22T06:43:48.299Z
+
+UTC start: 2026-12-22T06:43:48.301Z
+Command: npx vitest run packages/persistence/src/__tests__/upgrade-v18.test.ts packages/ui/src/__tests__/v18-load.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/ui/src/__tests__/v18-load.test.ts (9 tests | 9 failed) 10ms
+   × D307 direct life loader accepts v18 and preserves ordered source 5ms
+   × D307 direct world loader accepts v18 and preserves ordered source 1ms
+   × D307 direct npc-world loader accepts v18 and preserves ordered source 0ms
+   × D308 reads detached v18 item and bonds rows without writing a slot or marker 1ms
+   × D309 preserves valid legacy v18 text and both version-list branches 0ms
+   × D309 preserves invalid legacy v18 text and both version-list branches 0ms
+   × D309 preserves current outer legacy v18 text and both version-list branches 0ms
+   × D309 preserves missing outer legacy v18 text and both version-list branches 0ms
+   × D310 revision conflict and corrupt current condition preserve live state and stored bytes 0ms
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts (9 tests | 9 failed) 15ms
+   × D301 upgrades all ten frozen v18 saves with exactly the two version paths 7ms
+   × D302 appends only fresh condition and false strayed to owned NPCs through every format 2ms
+   × D303 reaches v19 from all frozen and occupied v14 saves 1ms
+   × D303 reaches v19 from all frozen and occupied v15 saves 0ms
+   × D303 reaches v19 from all frozen and occupied v16 saves 0ms
+   × D303 reaches v19 from all frozen and occupied v17 saves 0ms
+   × D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows 1ms
+   × D305 preserves midweek refusal, planned encounter and raised auction, then replays real commands 2ms
+   × D306 round trips the exact U011 100-NPC workload with maximal condition below 1 MiB 1ms
+
+ Test Files  2 failed (2)
+      Tests  18 failed (18)
+   Start at  13:43:49
+   Duration  1.14s (transform 1.31s, setup 0ms, import 1.79s, tests 25ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D301 upgrades all ten frozen v18 saves with exactly the two version paths
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:38:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D302 appends only fresh condition and false strayed to owned NPCs through every format
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v18.test.ts:27:18
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:57:92
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v14 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v15 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v16 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v17 saves
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:78:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v18.test.ts:27:18
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:106:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D305 preserves midweek refusal, planned encounter and raised auction, then replays real commands
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v18.test.ts:27:18
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:128:115
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D306 round trips the exact U011 100-NPC workload with maximal condition below 1 MiB
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:156:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct life loader accepts v18 and preserves ordered source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct world loader accepts v18 and preserves ordered source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct npc-world loader accepts v18 and preserves ordered source
+AssertionError: expected undefined to be 'tile-society-18' // Object.is equality
+
+- Expected:
+"tile-society-18"
+
++ Received:
+undefined
+
+ ❯ feature packages/ui/src/__tests__/v18-load.test.ts:18:70
+     16| const marker = 'migration:legacy-local-checkpoint';
+     17| const oldMessage = 'Local checkpoint not loaded; it was left unchanged…
+     18| function feature() { expect(Reflect.get(persistence, 'V18_RULESET')).t…
+       |                                                                      ^
+     19| function live() {
+     20|   const made = core.createCharacterLifeSession(3, { ...core.DEFAULT_PL…
+ ❯ packages/ui/src/__tests__/v18-load.test.ts:24:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D308 reads detached v18 item and bonds rows without writing a slot or marker
+AssertionError: expected undefined to be 'tile-society-18' // Object.is equality
+
+- Expected:
+"tile-society-18"
+
++ Received:
+undefined
+
+ ❯ feature packages/ui/src/__tests__/v18-load.test.ts:18:70
+     16| const marker = 'migration:legacy-local-checkpoint';
+     17| const oldMessage = 'Local checkpoint not loaded; it was left unchanged…
+     18| function feature() { expect(Reflect.get(persistence, 'V18_RULESET')).t…
+       |                                                                      ^
+     19| function live() {
+     20|   const made = core.createCharacterLifeSession(3, { ...core.DEFAULT_PL…
+ ❯ packages/ui/src/__tests__/v18-load.test.ts:36:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves valid legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves invalid legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves current outer legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves missing outer legacy v18 text and both version-list branches
+AssertionError: expected undefined to be 'tile-society-18' // Object.is equality
+
+- Expected:
+"tile-society-18"
+
++ Received:
+undefined
+
+ ❯ feature packages/ui/src/__tests__/v18-load.test.ts:18:70
+     16| const marker = 'migration:legacy-local-checkpoint';
+     17| const oldMessage = 'Local checkpoint not loaded; it was left unchanged…
+     18| function feature() { expect(Reflect.get(persistence, 'V18_RULESET')).t…
+       |                                                                      ^
+     19| function live() {
+     20|   const made = core.createCharacterLifeSession(3, { ...core.DEFAULT_PL…
+ ❯ packages/ui/src/__tests__/v18-load.test.ts:52:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D310 revision conflict and corrupt current condition preserve live state and stored bytes
+AssertionError: expected undefined to be 'tile-society-18' // Object.is equality
+
+- Expected:
+"tile-society-18"
+
++ Received:
+undefined
+
+ ❯ feature packages/ui/src/__tests__/v18-load.test.ts:18:70
+     16| const marker = 'migration:legacy-local-checkpoint';
+     17| const oldMessage = 'Local checkpoint not loaded; it was left unchanged…
+     18| function feature() { expect(Reflect.get(persistence, 'V18_RULESET')).t…
+       |                                                                      ^
+     19| function live() {
+     20|   const made = core.createCharacterLifeSession(3, { ...core.DEFAULT_PL…
+ ❯ packages/ui/src/__tests__/v18-load.test.ts:61:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T06:43:50.698Z
+PASS: RED: command exits non-zero
+
+Phase completed: d1b-upgrade-red
+UTC end: 2026-12-22T06:43:50.699Z

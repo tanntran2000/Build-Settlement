@@ -1,0 +1,5083 @@
+HEAD: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Tree: 20de3b763215721c27fd126a8cc599f8f7492331
+Base: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Branch: feat/p7desc-d1b-condition-state
+Phase: d1b-pins-red
+UTC start: 2026-12-22T06:48:27.039Z
+
+UTC start: 2026-12-22T06:48:27.041Z
+Command: npx vitest run packages/core/src/mansion/__tests__/shape.test.ts packages/core/src/trial/__tests__/crime.test.ts packages/core/src/trial/__tests__/crisis.test.ts packages/core/src/trial/__tests__/items.test.ts packages/core/src/trial/__tests__/law.test.ts packages/core/src/trial/__tests__/order.test.ts packages/core/src/trial/__tests__/outside.test.ts packages/core/src/trial/__tests__/society-p7b.test.ts packages/core/src/trial/__tests__/society.test.ts packages/core/src/world/__tests__/session.test.ts packages/persistence/src/__tests__/character-life-save.test.ts packages/persistence/src/__tests__/items-rebuild-order.test.ts packages/persistence/src/__tests__/npc-life-records.test.ts packages/persistence/src/__tests__/society-new-game-fixture.test.ts packages/persistence/src/__tests__/society-v9-fixture.test.ts packages/persistence/src/__tests__/upgrade-v14.test.ts packages/persistence/src/__tests__/upgrade-v15.test.ts packages/persistence/src/__tests__/upgrade-v16.test.ts packages/persistence/src/__tests__/upgrade-v17.test.ts packages/simulation/src/__tests__/craft-week.test.ts packages/simulation/src/__tests__/household-week.test.ts packages/simulation/src/__tests__/npc-bonds-imports.test.ts packages/simulation/src/__tests__/npc-homes.test.ts packages/simulation/src/__tests__/npc-interaction-imports.test.ts packages/simulation/src/__tests__/npc-interaction-simple.test.ts packages/simulation/src/__tests__/smithy-data.test.ts packages/ui/src/__tests__/npc-interaction-forecast.test.ts packages/ui/src/__tests__/v14-load.test.ts packages/ui/src/__tests__/v16-load.test.ts packages/ui/src/__tests__/v17-load.test.ts packages/ui/src/__tests__/world-session.test.ts packages/persistence/src/__tests__/item-records.test.ts packages/simulation/src/__tests__/crisis-fixtures.test.ts packages/simulation/src/__tests__/law-fixture.test.ts packages/core/src/__tests__/catalog-data.test.ts packages/core/src/bonds/__tests__/npc-bonds-state.test.ts packages/core/src/character/__tests__/session.test.ts packages/core/src/interaction/__tests__/npc-interaction-data.test.ts packages/core/src/ntr/__tests__/npc-ntr-state.test.ts packages/core/src/world/__tests__/npc-generator.test.ts packages/core/src/world/__tests__/npc-life.test.ts packages/persistence/src/__tests__/session-records.test.ts packages/simulation/src/__tests__/npc-ntr-imports.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/persistence/src/__tests__/upgrade-v18.test.ts
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts (4 tests | 2 failed) 129ms
+   × upgrades each v15 fixture to v17 with only version and appended interaction fields 44ms
+   × preserves a trained Player and reserves exactly one point when upgrading v15 66ms
+ ❯ packages/persistence/src/__tests__/npc-life-records.test.ts (12 tests | 2 failed) 319ms
+   × matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically 4ms
+   × round-trips exhausted life, levels and full history without resetting state in the current checkpoint 8ms
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts (9 tests | 9 failed) 45ms
+   × D301 upgrades all ten frozen v18 saves with exactly the two version paths 22ms
+   × D302 appends only fresh condition and false strayed to owned NPCs through every format 5ms
+   × D303 reaches v19 from all frozen and occupied v14 saves 2ms
+   × D303 reaches v19 from all frozen and occupied v15 saves 1ms
+   × D303 reaches v19 from all frozen and occupied v16 saves 1ms
+   × D303 reaches v19 from all frozen and occupied v17 saves 1ms
+   × D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows 2ms
+   × D305 preserves midweek refusal, planned encounter and raised auction, then replays real commands 6ms
+   × D306 round trips the exact U011 100-NPC workload with maximal condition below 1 MiB 2ms
+ ❯ packages/ui/src/__tests__/v16-load.test.ts (4 tests | 4 failed) 232ms
+   × prepares occupied v14 v15 and v16 life loads at the saved week 116ms
+   × prepares occupied v16 NPC World and plain World with exact shapes 57ms
+   × reads supported historical local rows and backups without rewriting them 38ms
+   × rejects damaged v17 loads and preserves the previous checkpoint 18ms
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts (7 tests | 5 failed) 648ms
+   × upgrades a v16 life save with only the approved v17 paths 111ms
+   × upgrades v16 City World and NPC World without crossing formats 26ms
+   × carries v14 and v15 owned NPCs through the complete v17 chain 20ms
+   × accepts supported portable v16 and keeps v13 refused 13ms
+   × dates every migrated secret from the saved week rather than the live log 84ms
+ ❯ packages/simulation/src/__tests__/law-fixture.test.ts (33 tests | 33 failed) 286ms
+   × pins the production-command Week 4 laws checkpoint and round-trips it 266ms
+   × matches preview on life-laws for 'curfew' with Free undefined and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'curfew' with Free 'pay' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'curfew' with Free 'promise' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'curfew' with Free 'force' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'watch-levy' with Free undefined and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'watch-levy' with Free 'pay' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'watch-levy' with Free 'promise' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'watch-levy' with Free 'force' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'guild-charters' with Free undefined and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'guild-charters' with Free 'pay' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'guild-charters' with Free 'promise' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'guild-charters' with Free 'force' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'war-tithe' with Free undefined and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'war-tithe' with Free 'pay' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'war-tithe' with Free 'promise' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'war-tithe' with Free 'force' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'poor-relief' with Free undefined and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'poor-relief' with Free 'pay' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'poor-relief' with Free 'promise' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'poor-relief' with Free 'force' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'free-assembly' with Free undefined and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'free-assembly' with Free 'pay' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'free-assembly' with Free 'promise' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'free-assembly' with Free 'force' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'public-punishments' with Free undefined and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'public-punishments' with Free 'pay' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'public-punishments' with Free 'promise' and every remaining lobby combination 1ms
+   × matches preview on life-laws for 'public-punishments' with Free 'force' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'licensed-vice' with Free undefined and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'licensed-vice' with Free 'pay' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'licensed-vice' with Free 'promise' and every remaining lobby combination 0ms
+   × matches preview on life-laws for 'licensed-vice' with Free 'force' and every remaining lobby combination 0ms
+ ❯ packages/simulation/src/__tests__/crisis-fixtures.test.ts (4 tests | 3 failed) 490ms
+   × pins production-generated life-5-weeks bytes 227ms
+   × pins production-generated life-demand-card bytes 20ms
+   × pins production-generated life-rebellion-last-week bytes 125ms
+ ❯ packages/simulation/src/__tests__/craft-week.test.ts (82 tests | 3 failed) 610ms
+   × preserves all no-order reports and item states for sixty weeks at seed 0 208ms
+   × preserves all no-order reports and item states for sixty weeks at seed 42 138ms
+   × preserves all no-order reports and item states for sixty weeks at seed 20261028 98ms
+ ❯ packages/simulation/src/__tests__/household-week.test.ts (16 tests | 8 failed) 792ms
+   × at 1 → 0, unpaid 2 and stress hits 0 determine renewal 112ms
+   × at 1 → 0, unpaid 3 and stress hits 0 determine renewal 70ms
+   × at 1 → 0, unpaid 0 and stress hits 2 determine renewal 53ms
+   × at 1 → 0, unpaid 0 and stress hits 3 determine renewal 46ms
+   × renews 20 weeks at wage 1000 rounded up to 2000, clears notice and counters 42ms
+   × renews 20 weeks at wage 2000 rounded up to 3000, clears notice and counters 37ms
+   × accepts lifelong with no wage or term and declines with a current-week cooldown 44ms
+   × reports notice refusals atomically and uses B3 released for an explicit let-go 44ms
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts (38 tests | 13 failed) 1174ms
+   × U002 adds only ntr and body and the ruleset while preserving exact old bytes 98ms
+   × U003 upgrades City World and NPC World without crossing formats 24ms
+   × U004 chains occupied v14 input all the way to v18 25ms
+   × U004 chains occupied v15 input all the way to v18 16ms
+   × U004 chains occupied v16 input all the way to v18 22ms
+   × U005 loads portable v17 and detaches stored rows without rewriting historical input 46ms
+   × U009 keeps v13 refused and current missing body unrepairable 18ms
+   × U009 keeps v13 refused and current broken sum unrepairable 15ms
+   × U009 keeps v13 refused and current missing how unrepairable 19ms
+   × U010 owns new records independently even when old NPC counters share an object 13ms
+   × U011 round trips 100 full NPC records within the unchanged 1 MiB cap 115ms
+   × C9F3 rejects letGo with a pending choice through the save validator 26ms
+   × C9F3 rejects letGo with a pending confrontation through the save validator 29ms
+ ❯ packages/persistence/src/__tests__/upgrade-v14.test.ts (15 tests | 11 failed) 599ms
+   × loads life-5-weeks.json as v17 with grace from its saved week 64ms
+   × loads life-crime-death.json as v17 with grace from its saved week 31ms
+   × loads life-crime-raid.json as v17 with grace from its saved week 42ms
+   × loads life-crime-robbery.json as v17 with grace from its saved week 29ms
+   × loads life-crime-wound.json as v17 with grace from its saved week 24ms
+   × loads life-demand-card.json as v17 with grace from its saved week 23ms
+   × loads life-laws.json as v17 with grace from its saved week 23ms
+   × loads life-new-game.json as v17 with grace from its saved week 29ms
+   × loads life-rebellion-last-week.json as v17 with grace from its saved week 21ms
+   × converts the city-only fixture through its city reader 14ms
+   × keeps older and failed v14 files incompatible and categorizes damage in current files 13ms
+ ❯ packages/persistence/src/__tests__/character-life-save.test.ts (23 tests | 2 failed) 528ms
+   × round-trips a valid session as detached data in its own format 83ms
+   × keeps the generic incompatible message for a v3 envelope with the wrong format 21ms
+ ❯ packages/simulation/src/__tests__/npc-homes.test.ts (10 tests | 1 failed) 2088ms
+     × starts New Game with no NPCs or profiles, 120 Gold, and both fixed L1 homes 73ms
+ ❯ packages/persistence/src/__tests__/items-rebuild-order.test.ts (9 tests | 8 failed) 543ms
+   × refuses byte-changing equipment slot order while its canonical counterpart round-trips exactly 92ms
+   × refuses byte-changing equipment character order while its canonical counterpart round-trips exactly 57ms
+   × refuses byte-changing inventory instance key order while its canonical counterpart round-trips exactly 50ms
+   × refuses byte-changing consumable instance key order while its canonical counterpart round-trips exactly 54ms
+   × refuses byte-changing stored instance key order while its canonical counterpart round-trips exactly 31ms
+   × refuses byte-changing equipped instance key order while its canonical counterpart round-trips exactly 44ms
+   × refuses byte-changing storage wrapper key order while its canonical counterpart round-trips exactly 48ms
+   × refuses byte-changing item-state key order while its canonical counterpart round-trips exactly 40ms
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts (3 tests | 3 failed) 85ms
+   × imports a complete v17 bond session through the real codec 51ms
+   × preserves bonds through existing city and NPC commands 15ms
+   × preserves interaction report bytes while only adding state fields 16ms
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts (11 tests | 1 failed) 310ms
+   × preserves all v16 generator fields for fifty seeds and three sources 25ms
+ ❯ packages/core/src/world/__tests__/npc-life.test.ts (58 tests | 1 failed) 527ms
+     × initializes generated live NPC records with interaction last and isolates nested state 58ms
+ ❯ packages/ui/src/__tests__/v14-load.test.ts (15 tests | 11 failed) 311ms
+   × prepares decoded World and NPC World v14 states with their own shapes 102ms
+   × loads v14 legacy without writes until the next successful save 54ms
+   × loads v14 rows without writes until the next successful save 50ms
+   × loads v14 detached rows without writes until the next successful save 61ms
+   × preserves an unreadable current slot without treating it as empty 2ms
+   × preserves a damaged v14 slot installed after the preliminary read 4ms
+   × R3-01 preserves intact v14 with metadata inserted after the preliminary read in memory 1ms
+   × R3-01 preserves v14 missing city with metadata inserted after the preliminary read in memory 1ms
+   × R3-01 preserves v15 missing city with metadata inserted after the preliminary read in memory 1ms
+   × R3-01 preserves v16 missing city with metadata inserted after the preliminary read in memory 1ms
+   × R3-01 preserves v17 missing city with metadata inserted after the preliminary read in memory 1ms
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts (52 tests | 4 failed) 485ms
+     × pins seed 0 week 1 from guild slot 0 14ms
+     × pins seed 42 week 3 from auction-house slot 2 3ms
+     × pins seed 2026 week 4 from slave-market slot lot 2ms
+     × pins seed 2026 week 1 from auction-house slot lot 2ms
+ ❯ packages/persistence/src/__tests__/item-records.test.ts (6 tests | 1 failed) 226ms
+   × loads every v17 Character Life fixture as current and round-trips exact bytes 6ms
+ ❯ packages/ui/src/__tests__/npc-interaction-forecast.test.ts (1 test | 1 failed) 180ms
+   × ordered rest forecasts use the same paid-wage opening as End Week 177ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts (5 tests | 2 failed) 3507ms
+   × chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves 30ms
+   × refuses forged v15 fields and invalid current logs without repairing or refilling 10ms
+ ❯ packages/simulation/src/__tests__/npc-ntr-imports.test.ts (4 tests | 2 failed) 84ms
+   × I003 carries exact ntr and body through city commands, NPC commands and both persistence paths 41ms
+   × I004 retains independent NPC records when an input shares the new nested objects 15ms
+ ❯ packages/core/src/mansion/__tests__/shape.test.ts (21 tests | 11 failed) 251ms
+   × starts v16 with two empty rooms and eight weeks of grace 38ms
+   × keeps bed capacity independent of furnishing slots and round-trips exact bytes 18ms
+   × rejects hall-with-room in v16 10ms
+   × rejects estate-without-room in v16 13ms
+   × rejects unknown-room in v16 21ms
+   × rejects too-many-residents in v16 11ms
+   × rejects too-many-beds in v16 8ms
+   × rejects too-many-furnishings in v16 10ms
+   × rejects two-wives in v16 9ms
+   × rejects needs-out-of-range in v16 9ms
+   × rejects five Concubines in a valid Maids’ Quarters placement 4ms
+ ❯ packages/ui/src/__tests__/world-session.test.ts (18 tests | 1 failed) 255ms
+   × T-4: keeps preparing a valid decoded checkpoint at the byte cap even when canonical encoding expands 17ms
+ ❯ packages/ui/src/__tests__/v17-load.test.ts (6 tests | 5 failed) 216ms
+   × L001 prepares a v17 life load with complete values and exact ordered bytes 109ms
+   × L002 prepares a v17 NPC World load while preserving bonds and body counts 33ms
+   × L003 prepares v17 plain World without adding NPC or Player keys 20ms
+   × L004 upgrades v17 rows without rewriting either stored copy or migration marker 28ms
+   × L004 upgrades v17 legacy without rewriting either stored copy or migration marker 11ms
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts (92 tests | 42 failed) 139ms
+   × S001 allocates the exact v18 default with caught then lastView 20ms
+   × S002 preserves all main generator fields for fifty seeds and three sources 16ms
+   × S003 rejects missing strangers 3ms
+   × S003 rejects lane order 1ms
+   × S003 rejects lane without regular 1ms
+   × S003 rejects live below core 1ms
+   × S003 rejects live 101 1ms
+   × S003 rejects fractional live 1ms
+   × S003 rejects nonfinite live 1ms
+   × S003 rejects negative core 2ms
+   × S003 rejects sharing below core 1ms
+   × S003 rejects sharing 101 1ms
+   × S003 rejects duplicate lane 1ms
+   × S003 rejects unknown regular class 1ms
+   × S003 rejects choice without planned 1ms
+   × S003 rejects legacy watch 1ms
+   × S003 rejects caught 4 2ms
+   × S003 rejects caught negative 1ms
+   × S003 rejects caught fractional 1ms
+   × S003 rejects missing caught 1ms
+   × S003 rejects missing lastView 1ms
+   × S003 rejects unknown lastView 1ms
+   × S003 rejects unknown boundary lane 1ms
+   × S003 rejects unknown discovered lane 1ms
+   × S003 rejects duplicate discovered lane 2ms
+   × S003 rejects confrontation unknown lane 1ms
+   × S003 rejects unknown tier 1ms
+   × S003 rejects extra state key 1ms
+   × S003 rejects negative pleas 1ms
+   × S003 rejects fractional pleas 1ms
+   × S004 refuses a fourth regular and a sixth confrontation 1ms
+   × S005 accepts lastView null and caught endpoints 0ms
+   × S005 accepts lastView shadow and caught endpoints 0ms
+   × S005 accepts lastView blur and caught endpoints 1ms
+   × S005 accepts lastView both and caught endpoints 0ms
+   × S005 accepts lastView him and caught endpoints 1ms
+   × S005 accepts lastView her and caught endpoints 1ms
+   × S006 bounds planned week 7 to current or next 1ms
+   × S006 bounds planned week 8 to current or next 1ms
+   × S012 requires both fields on every NPC and rejects Mansion planned state 27ms
+   × S015 rejects a whole NPC session with body broken sum 11ms
+   × S015 rejects a whole NPC session with body missing how 11ms
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (12 tests | 1 failed) 281ms
+   × new game appends the Player road and generated NPC intent arc and secret 24ms
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts (37 tests | 5 failed) 3680ms
+   × E2B2_GUARD_BODY rejects a broken sum independently and accepts an unidentified historical card 15ms
+   × E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane through checkStep 11ms
+   × E3A_GUARD generates all four valid NTR commands and checks each successful state independently 111ms
+   × E3B_GUARD generates an applicable Brothel Date without a Tavern 187ms
+   × D208 independent guard rejects condition wear101 and nonboolean strayed 2ms
+ ❯ packages/persistence/src/__tests__/session-records.test.ts (155 tests | 9 failed) 3970ms
+   × round trips fixture society-v18/life-5-weeks.json 35ms
+   × round trips fixture society-v18/life-crime-death.json 32ms
+   × round trips fixture society-v18/life-crime-raid.json 24ms
+   × round trips fixture society-v18/life-crime-robbery.json 26ms
+   × round trips fixture society-v18/life-crime-wound.json 19ms
+   × round trips fixture society-v18/life-demand-card.json 23ms
+   × round trips fixture society-v18/life-laws.json 27ms
+   × round trips fixture society-v18/life-new-game.json 19ms
+   × round trips fixture society-v18/life-rebellion-last-week.json 16ms
+ ❯ packages/persistence/src/__tests__/society-new-game-fixture.test.ts (10 tests | 10 failed) 56ms
+   × pins the society new-game tile save bytes 10ms
+   × pins the society new-game Character Life save bytes 34ms
+   × round-trips the pinned v16 Character Life checkpoint 1ms
+   × refuses edited v16 high without changing the checkpoint 1ms
+   × refuses edited v16 negative without changing the checkpoint 1ms
+   × refuses edited v16 fractional without changing the checkpoint 1ms
+   × refuses edited v16 missing score without changing the checkpoint 2ms
+   × refuses edited v16 extra score without changing the checkpoint 1ms
+   × refuses edited v16 missing research without changing the checkpoint 2ms
+   × refuses edited v16 unknown completed without changing the checkpoint 1ms
+ ❯ packages/core/src/character/__tests__/session.test.ts (23 tests | 1 failed) 181ms
+     × keeps generated names, ids, stats and posts across world and life fixture hydration 35ms
+ ❯ packages/core/src/world/__tests__/session.test.ts (25 tests | 2 failed) 144ms
+   × matches all 90 scenario tiles for seed 0 27ms
+   × matches all 90 scenario tiles for seed 4294967295 6ms
+ ❯ packages/persistence/src/__tests__/society-v9-fixture.test.ts (11 tests | 1 failed) 208ms
+   × uses ruleset 17 for current factories 17ms
+ ❯ packages/core/src/__tests__/catalog-data.test.ts (52 tests | 1 failed) 243ms
+   × 'SOCIETY_TRIAL' keeps its approved canonical JSON hash 12ms
+ ❯ packages/core/src/trial/__tests__/outside.test.ts (32 tests | 1 failed) 107ms
+   × creates isolated society v3 outside state, full deposits and zero stocks 11ms
+ ❯ packages/core/src/trial/__tests__/law.test.ts (23 tests | 1 failed) 50ms
+   × initializes v6 laws and refuses v5 16ms
+ ❯ packages/core/src/trial/__tests__/crisis.test.ts (17 tests | 1 failed) 25ms
+   × starts v4 calm with no card 12ms
+ ❯ packages/core/src/trial/__tests__/crime.test.ts (26 tests | 1 failed) 32ms
+   × starts v6 with neutral standing and no fall cause 10ms
+ ❯ packages/core/src/trial/__tests__/order.test.ts (62 tests | 1 failed) 33ms
+   × creates isolated v3 order and three research topics 8ms
+ ❯ packages/core/src/trial/__tests__/items.test.ts (17 tests | 1 failed) 47ms
+   × starts society v9 with a deterministic 4/2/2 market and an empty inventory 10ms
+ ❯ packages/core/src/trial/__tests__/society.test.ts (19 tests | 1 failed) 60ms
+   × creates the spec section 3 new game 24ms
+ ❯ packages/simulation/src/__tests__/smithy-data.test.ts (7 tests | 1 failed) 54ms
+   × starts ruleset 09 with the exact active Specialist Smithy staffed by Makers 11ms
+ ❯ packages/core/src/trial/__tests__/society-p7b.test.ts (14 tests | 2 failed) 61ms
+   × uses the v16 ruleset and refuses the v10 checkpoint unchanged 29ms
+   × uses the v16 ruleset and refuses the v11 checkpoint unchanged 10ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 5 failed) 72450ms
+   × a valid imported full log cannot refill through clear rejoin or reload 27ms
+   × refuses stale revision and invalid payload atomically 241ms
+   × ANSWER_NOTICE on an imported request follows C2 choice rules atomically 4ms
+   × AstraP1: Order rest recovers an exhausted posted NPC exactly once 6ms
+   × AstraP2: Talk truncates imported fractional familiarity to an integer 2ms
+
+ Test Files  45 failed (45)
+      Tests  234 failed | 885 passed (1119)
+   Start at  13:48:28
+   Duration  74.29s (transform 11.76s, setup 0ms, import 42.01s, tests 96.74s, environment 8ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 234 ⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/__tests__/catalog-data.test.ts > 'SOCIETY_TRIAL' keeps its approved canonical JSON hash
+AssertionError: expected 'ffb8fb8c36a4de3ec4f4102bc400a38f1e1be…' to be 'ced0292a589fbec017737b8737f5afbb742ad…' // Object.is equality
+
+Expected: "ced0292a589fbec017737b8737f5afbb742ad6110af8461bfa9dce54ece9a857"
+Received: "ffb8fb8c36a4de3ec4f4102bc400a38f1e1be9bf46dd37f3c9f6b70339f522be"
+
+ ❯ packages/core/src/__tests__/catalog-data.test.ts:151:30
+    149|
+    150| it.each(pinnedCatalogs)('$name keeps its approved canonical JSON hash'…
+    151|   expect(catalogHash(value)).toBe(hash);
+       |                              ^
+    152| });
+    153|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/character-life-save.test.ts > round-trips a valid session as detached data in its own format
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+-   "cityRulesetId": "tile-society-19",
++   "cityRulesetId": "tile-society-18",
+    "format": "haven.character-life-session.save",
+    "schemaVersion": 1,
+  }
+
+ ❯ packages/persistence/src/__tests__/character-life-save.test.ts:20:52
+     18|   expect(CHARACTER_LIFE_SAVE_FORMAT).toBe('haven.character-life-sessio…
+     19|   const { format, schemaVersion, cityRulesetId } = JSON.parse(text);
+     20|   expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: C…
+       |                                                    ^
+     21|   expect(Object.keys(JSON.parse(text))).toEqual(['format', 'schemaVers…
+     22|   const loaded = deserializeCharacterLifeSave(text);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/character-life-save.test.ts > keeps the generic incompatible message for a v3 envelope with the wrong format
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/character-life-save.test.ts:94:30
+     92| it('keeps the generic incompatible message for a v3 envelope with the …
+     93|  const value=envelope();value.format='wrong.format';
+     94|  expect(value.cityRulesetId).toBe('tile-society-19');
+       |                              ^
+     95|  expect(deserializeCharacterLifeSave(JSON.stringify(value))).toEqual({…
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/item-records.test.ts > loads every v17 Character Life fixture as current and round-trips exact bytes
+Error: ENOENT: no such file or directory, scandir 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\'
+ ❯ packages/persistence/src/__tests__/item-records.test.ts:34:70
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing equipment slot order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing equipment character order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing inventory instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing consumable instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing stored instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing equipped instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing storage wrapper key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing item-state key order while its canonical counterpart round-trips exactly
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INVALID_SAVE_STATE",
++     "code": "INCOMPATIBLE_SAVE",
+    },
+    "success": false,
+  }
+
+ ❯ packages/persistence/src/__tests__/items-rebuild-order.test.ts:60:52
+     58|   expect(exported).toMatchObject({ success: false, error: { code: 'INV…
+     59|   const checkpoint = JSON.stringify({ format: 'haven.character-life-se…
+     60|   expect(deserializeCharacterLifeSave(checkpoint)).toMatchObject({ suc…
+       |                                                    ^
+     61|   expect(JSON.stringify(s)).toBe(unchanged);
+     62| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/npc-life-records.test.ts > matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically
+Error: ENOENT: no such file or directory, scandir 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\'
+ ❯ packages/persistence/src/__tests__/npc-life-records.test.ts:66:17
+     64| it('matches v16 and v17 checkpoint filenames and round-trips every cur…
+     65|   const current = new URL('./fixtures/society-v19/', import.meta.url),…
+     66|   const files = readdirSync(current).sort(); expect(files).toEqual(rea…
+       |                 ^
+     67|   for (const file of files.filter(name => name.startsWith('life-'))) {
+     68|     const bytes = readFileSync(new URL(file, current), 'utf8'), decode…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/npc-life-records.test.ts > round-trips exhausted life, levels and full history without resetting state in the current checkpoint
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/npc-life-records.test.ts:81:41
+     79| it('round-trips exhausted life, levels and full history without resett…
+     80|   const state = life(), npc = state.npcs[0];
+     81|   expect(state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                         ^
+     82|   npc.life.working = false; npc.life.stress = 95;
+     83|   npc.life.sexExp.hand = { level: 'professional', exp: 200 }; npc.life…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-5-weeks.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-crime-death.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-crime-raid.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-crime-robbery.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-crime-wound.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-demand-card.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-laws.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-new-game.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v18/life-rebellion-last-week.json
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/persistence/src/__tests__/session-records.test.ts:19:32
+     17|       if (version === 'society-v14' || version === 'society-v15' || ve…
+     18|         const upgraded = deserializeCharacterLifeSave(readFileSync(new…
+     19|         expect(before.success).toBe(false);
+       |                                ^
+     20|         expect(upgraded.success).toBe(true);
+     21|         if (!upgraded.success) throw Error(upgraded.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > pins the society new-game tile save bytes
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\new-game.json'
+ ❯ packages/persistence/src/__tests__/society-new-game-fixture.test.ts:9:16
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > pins the society new-game Character Life save bytes
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/persistence/src/__tests__/society-new-game-fixture.test.ts:26:16
+     24|  if (!encoded.success) throw Error('Export failed');
+     25|  if(process.env.GENERATE_SOCIETY_FIXTURES==='1')writeFileSync(new URL(…
+     26|  const bytes = readFileSync(new URL('./fixtures/society-v19/life-new-g…
+       |                ^
+     27|  expect(encoded.text).toBe(bytes);
+     28| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > round-trips the pinned v16 Character Life checkpoint
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/persistence/src/__tests__/society-new-game-fixture.test.ts:31:14
+     29|
+     30| it('round-trips the pinned v16 Character Life checkpoint',()=>{
+     31|  const bytes=readFileSync(new URL('./fixtures/society-v19/life-new-gam…
+       |              ^
+     32|  const decoded=deserializeCharacterLifeSave(bytes);expect(decoded.succ…
+     33|  if(!decoded.success)throw Error(decoded.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 high without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 negative without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 fractional without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 missing score without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 extra score without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 missing research without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 unknown completed without changing the checkpoint
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/persistence/src/__tests__/society-new-game-fixture.test.ts:38:16
+     36|
+     37| it.each(['high','negative','fractional','missing score','extra score',…
+     38|  const bytes = readFileSync(new URL('./fixtures/society-v19/life-new-g…
+       |                ^
+     39|  const envelope = JSON.parse(bytes), society = envelope.state.city.soc…
+     40|  if (kind === 'high') society.order.security = 101;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/society-v9-fixture.test.ts > uses ruleset 17 for current factories
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/society-v9-fixture.test.ts:7:75
+      5| import { recordsToSession, sessionToRecords } from '../session-records…
+      6|
+      7| it('uses ruleset 17 for current factories', () => expect(SOCIETY_RULES…
+       |                                                                           ^
+      8|
+      9| const older='This checkpoint is from an older version of Haven and can…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-5-weeks.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-death.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-raid.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-robbery.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-wound.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-demand-card.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-laws.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-new-game.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-rebellion-last-week.json as v17 with grace from its saved week
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v14.test.ts:18:48
+     16|   expect(loaded.success).toBe(true);
+     17|   if (!loaded.success) throw Error(loaded.error.message);
+     18|   expect(loaded.state.city.society?.rulesetId).toBe('tile-society-19');
+       |                                                ^
+     19|   expect(loaded.state.player.needs.graceEndsWeek).toBe(old.state.city.…
+     20|   expect(isCharacterLifeSessionState(loaded.state)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > converts the city-only fixture through its city reader
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v14.test.ts:29:36
+     27|   const before = JSON.stringify(old);
+     28|   const city = persistence.upgradeV14City(old);
+     29|   expect(city?.society?.rulesetId).toBe('tile-society-19');
+       |                                    ^
+     30|   expect(isTileTrialPlanningState(city)).toBe(true);
+     31|   expect(JSON.stringify(old)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > keeps older and failed v14 files incompatible and categorizes damage in current files
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/persistence/src/__tests__/upgrade-v14.test.ts:108:30
+    106|   };
+    107|   for (const text of [v13, encode(badOld)]) expect(failureCode(text)).…
+    108|   const current = JSON.parse(readFileSync(new URL('./fixtures/society-…
+       |                              ^
+    109|   current.state.city.society.rulesetId = 'tile-society-14';
+    110|   expect(failureCode(JSON.stringify(current))).toBe('INVALID_SAVE_STAT…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > upgrades each v15 fixture to v17 with only version and appended interaction fields
+AssertionError: life-5-weeks.json: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:72:57
+     70|     const decoded = persistence.deserializeCharacterLifeSave(bytes);
+     71|     expect(decoded.success, name).toBe(true); if (!decoded.success) th…
+     72|     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-soc…
+       |                                                         ^
+     73|     const expected = expectedV17(old.state);
+     74|     expect(decoded.state).toStrictEqual(expected);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > preserves a trained Player and reserves exactly one point when upgrading v15
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -425,11 +425,11 @@
+            "deep-mining": 0,
+            "watch-patrols": 0,
+          },
+          "topic": null,
+        },
+-       "rulesetId": "tile-society-19",
++       "rulesetId": "tile-society-18",
+        "satisfaction": {
+          "bound": 80,
+          "free": 90,
+          "luminaries": 90,
+          "makers": 90,
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:101:18
+     99|   old.city.society!.mansion.nextRoomSeq = 4; old.player.needs.training…
+    100|   const before = JSON.stringify(old), actual = upgrade(old, 6);
+    101|   expect(actual).toStrictEqual(expectedV17(old));
+       |                  ^
+    102|   expect(Reflect.get(actual!.player, 'actions')).toStrictEqual({ week:…
+    103|   const left: unknown = Reflect.get(core, 'actionPointsLeft');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades a v16 life save with only the approved v17 paths
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -419,11 +419,11 @@
+            "deep-mining": 0,
+            "watch-patrols": 0,
+          },
+          "topic": null,
+        },
+-       "rulesetId": "tile-society-19",
++       "rulesetId": "tile-society-18",
+        "satisfaction": {
+          "bound": 80,
+          "free": 90,
+          "luminaries": 90,
+          "makers": 90,
+@@ -1016,57 +1016,10 @@
+            "medical": 23,
+            "negotiation": 29,
+            "technical": 38,
+          },
+          "socialClass": "skilled",
+-       },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+        },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+@@ -1175,11 +1128,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "restless",
+@@ -1285,57 +1237,10 @@
+            "negotiation": 30,
+            "technical": 37,
+          },
+          "socialClass": "common",
+        },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+-       },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+            "unpaidWeeks": 0,
+@@ -1443,11 +1348,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "frugal",
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:93:49
+     91| it('upgrades a v16 life save with only the approved v17 paths', () => …
+     92|   const upgrade = required<Upgrade>('upgradeV16Session'), old = source…
+     93|   const next = full(upgrade, old); expect(next).toStrictEqual(expected…
+       |                                                 ^
+     94|   expect(Object.keys(next)).toStrictEqual(['city', 'outside', 'npcs', …
+     95|   expect(Object.keys(next.player)).toStrictEqual(['character', 'profil…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades v16 City World and NPC World without crossing formats
+AssertionError: expected { world: { week: 6, …(3) }, …(6) } to strictly equal { world: { week: 6, …(3) }, …(6) }
+
+- Expected
++ Received
+
+@@ -417,11 +417,11 @@
+          "deep-mining": 0,
+          "watch-patrols": 0,
+        },
+        "topic": null,
+      },
+-     "rulesetId": "tile-society-19",
++     "rulesetId": "tile-society-18",
+      "satisfaction": {
+        "bound": 80,
+        "free": 90,
+        "luminaries": 90,
+        "makers": 90,
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:105:33
+    103|   const npcUpgrade = required<(raw: unknown) => core.NpcWorldSessionSt…
+    104|   const old = source(), before = JSON.stringify(old), wanted = expecte…
+    105|   expect(cityUpgrade(old.city)).toStrictEqual(wanted.city);
+       |                                 ^
+    106|   expect(worldUpgrade({ city: old.city, outside: old.outside })).toStr…
+    107|   expect(npcUpgrade({ city: old.city, outside: old.outside, npcs: old.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > carries v14 and v15 owned NPCs through the complete v17 chain
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:114:43
+    112|     const old = source(version), before = JSON.stringify(old);
+    113|     const next = (version === 14 ? persistence.upgradeV14Session : per…
+    114|     expect(next?.city.society!.rulesetId).toBe('tile-society-19');
+       |                                           ^
+    115|     expect(next).not.toBeNull(); if (!next) throw Error('Supported occ…
+    116|     const intermediate = structuredClone(old);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > accepts supported portable v16 and keeps v13 refused
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:133:49
+    131|   const old = source(), before = envelope(old, 16), decoded = persiste…
+    132|   expect(decoded.success).toBe(true); if (!decoded.success) throw Erro…
+    133|   expect(decoded.state.city.society!.rulesetId).toBe('tile-society-19'…
+       |                                                 ^
+    134|   expect(decoded).toStrictEqual({ success: true, state: expected(old) …
+    135|   const world = persistence.deserializeWorldSessionSave(JSON.stringify…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > dates every migrated secret from the saved week rather than the live log
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -419,11 +419,11 @@
+            "deep-mining": 0,
+            "watch-patrols": 0,
+          },
+          "topic": null,
+        },
+-       "rulesetId": "tile-society-19",
++       "rulesetId": "tile-society-18",
+        "satisfaction": {
+          "bound": 80,
+          "free": 90,
+          "luminaries": 90,
+          "makers": 90,
+@@ -1016,57 +1016,10 @@
+            "medical": 12,
+            "negotiation": 16,
+            "technical": 9,
+          },
+          "socialClass": "lower",
+-       },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+        },
+        "household": {
+          "boughtWeek": 1,
+          "contract": null,
+          "home": "estate-2",
+@@ -1170,11 +1123,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": {
+          "answer": null,
+          "id": "debtor",
+@@ -1297,57 +1249,10 @@
+            "negotiation": 29,
+            "technical": 38,
+          },
+          "socialClass": "skilled",
+        },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+-       },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+            "unpaidWeeks": 0,
+@@ -1455,11 +1360,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "restless",
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:253:49
+    251|   const upgrade = required<Upgrade>('upgradeV16Session'), old = source…
+    252|   old.player.actions.week = 1; const before = JSON.stringify(old);
+    253|   const next = full(upgrade, old); expect(next).toStrictEqual(expected…
+       |                                                 ^
+    254|   const actual = Reflect.get(next.npcs[0], 'secret');
+    255|   const id = secret(old.city.world.worldMetadata.worldSeed, old.npcs[0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U002 adds only ntr and body and the ruleset while preserving exact old bytes
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -448,11 +448,11 @@
+            "deep-mining": 0,
+            "watch-patrols": 0,
+          },
+          "topic": null,
+        },
+-       "rulesetId": "tile-society-19",
++       "rulesetId": "tile-society-18",
+        "satisfaction": {
+          "bound": 80,
+          "free": 80,
+          "luminaries": 80,
+          "makers": 80,
+@@ -998,57 +998,10 @@
+            "medical": 39,
+            "negotiation": 26,
+            "technical": 35,
+          },
+          "socialClass": "common",
+-       },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+        },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+@@ -1151,11 +1104,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "steady_hands",
+@@ -1212,57 +1164,10 @@
+            "negotiation": 32,
+            "technical": 30,
+          },
+          "socialClass": "skilled",
+        },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+-       },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+            "unpaidWeeks": 0,
+@@ -1360,11 +1265,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "steady_hands",
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:64:16
+     62| it('U002 adds only ntr and body and the ruleset while preserving exact…
+     63|   const upgrade = required<Upgrade>('upgradeV17Session'), old = source…
+     64|   expect(next).toStrictEqual(expected(old));
+       |                ^
+     65|   expect(Object.keys(next.npcs[0])).toStrictEqual(['character', 'trait…
+     66|   expect(Object.keys(Reflect.get(next.npcs[0], 'ntr'))).toStrictEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U003 upgrades City World and NPC World without crossing formats
+AssertionError: expected { world: { week: 1, …(3) }, …(6) } to strictly equal { world: { week: 1, …(3) }, …(6) }
+
+- Expected
++ Received
+
+@@ -437,11 +437,11 @@
+          "deep-mining": 0,
+          "watch-patrols": 0,
+        },
+        "topic": null,
+      },
+-     "rulesetId": "tile-society-19",
++     "rulesetId": "tile-society-18",
+      "satisfaction": {
+        "bound": 80,
+        "free": 80,
+        "luminaries": 80,
+        "makers": 80,
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:74:26
+     72|   const npcs = required<(raw: unknown) => core.NpcWorldSessionState | …
+     73|   const old = source(), before = JSON.stringify(old), want = expected(…
+     74|   expect(city(old.city)).toStrictEqual(want.city);
+       |                          ^
+     75|   expect(world({ city: old.city, outside: old.outside })).toStrictEqua…
+     76|   expect(npcs({ city: old.city, outside: old.outside, npcs: old.npcs, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v14 input all the way to v18
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v15 input all the way to v18
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v16 input all the way to v18
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:99:48
+     97|   const before = JSON.stringify(old), bytes = encode(old, version), lo…
+     98|   expect(loaded.success).toBe(true); if (!loaded.success) throw Error(…
+     99|   expect(loaded.state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                                ^
+    100|   expect(loaded.state.npcs.map(npc => Reflect.get(npc, 'ntr'))).toStri…
+    101|   expect(loaded.state.npcs.map(npc => Reflect.get(npc, 'body'))).toStr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U005 loads portable v17 and detaches stored rows without rewriting historical input
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -448,11 +448,11 @@
+            "deep-mining": 0,
+            "watch-patrols": 0,
+          },
+          "topic": null,
+        },
+-       "rulesetId": "tile-society-19",
++       "rulesetId": "tile-society-18",
+        "satisfaction": {
+          "bound": 80,
+          "free": 80,
+          "luminaries": 80,
+          "makers": 80,
+@@ -998,57 +998,10 @@
+            "medical": 39,
+            "negotiation": 26,
+            "technical": 35,
+          },
+          "socialClass": "common",
+-       },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+        },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+@@ -1151,11 +1104,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "steady_hands",
+@@ -1212,57 +1164,10 @@
+            "negotiation": 32,
+            "technical": 30,
+          },
+          "socialClass": "skilled",
+        },
+-       "condition": {
+-         "basics": {
+-           "bra": true,
+-           "panties": true,
+-           "rags": true,
+-         },
+-         "marks": [],
+-         "parts": {
+-           "ass": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "breast": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "hand": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "mouth": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-           "vagina": {
+-             "careWeek": null,
+-             "load": 0,
+-             "permanent": false,
+-             "wear": 0,
+-             "worn": 0,
+-           },
+-         },
+-         "perfume": null,
+-         "surgeryWeek": null,
+-       },
+        "household": {
+          "boughtWeek": 1,
+          "contract": {
+            "stressHits": 0,
+            "unpaidWeeks": 0,
+@@ -1360,11 +1265,10 @@
+          "regulars": [],
+          "sharing": {
+            "core": 0,
+            "live": 0,
+          },
+-         "strayed": false,
+        },
+        "postTileId": null,
+        "secret": null,
+        "traits": [
+          "steady_hands",
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:108:29
+    106| it('U005 loads portable v17 and detaches stored rows without rewriting…
+    107|   const upgrade = required<Upgrade>('upgradeV17Session'), old = source…
+    108|   expect(get(upgrade, old)).toStrictEqual(want);
+       |                             ^
+    109|   expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqua…
+    110|   const rows = persistence.sessionToRecords('v17', old), before = JSON…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing body unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current broken sum unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing how unrepairable
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INVALID_SAVE_STATE",
+-     "message": "Checkpoint must contain a valid complete Character Life session in Planning.",
++     "code": "INCOMPATIBLE_SAVE",
++     "message": "This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:187:70
+    185|   });
+    186|   if (kind === 'missing how') Reflect.set(next.npcs[0], 'body', { hand…
+    187|   expect(persistence.deserializeCharacterLifeSave(encode(next, 19))).t…
+       |                                                                      ^
+    188| });
+    189| it('U010 owns new records independently even when old NPC counters sha…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U010 owns new records independently even when old NPC counters share an object
+AssertionError: expected { lanes: [ { …(3) } ], …(12) } to strictly equal { lanes: [ { …(3) } ], …(13) }
+
+- Expected
++ Received
+
+@@ -19,7 +19,6 @@
+    "regulars": [],
+    "sharing": {
+      "core": 0,
+      "live": 0,
+    },
+-   "strayed": false,
+  }
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:197:18
+    195|   const firstBody = Reflect.get(next.npcs[0], 'body') as Body;
+    196|   firstBody.hand.acts.earlier.player = 99; firstBody.hand.how.together…
+    197|   expect(second).toStrictEqual(ZERO);
+       |                  ^
+    198|   expect(Reflect.get(next.npcs[1], 'body')).toStrictEqual({ hand: {
+    199|     acts: { earlier: { strangers: 5, player: 3 } }, how: { together: 3…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U011 round trips 100 full NPC records within the unchanged 1 MiB cap
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:235:89
+    233|     Object.assign(npc, { ntr, body });
+    234|   }
+    235|   const encoded = persistence.serializeCharacterLifeSave(next); expect…
+       |                                                                                         ^
+    236|   if (!encoded.success) throw Error(encoded.error.message);
+    237|   expect(Buffer.byteLength(encoded.text, 'utf8') <= 1048576).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending choice through the save validator
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending confrontation through the save validator
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: true, state: { …(6) } }
+
+- Expected
++ Received
+
+  {
+-   "state": {
+-     "bonds": [
+-       {
+-         "a": "npc_w1_guild_0",
+-         "b": "npc_w1_guild_1",
+-         "closeness": 37,
+-         "lovers": false,
+-         "rivalry": 12,
+-         "since": 1,
+-       },
+-     ],
+-     "city": {
+-       "goodsStock": {
+-         "amountMilli": 30000,
+-         "rulesetId": "tile-population-goods-01",
+-       },
+-       "happiness": 80,
+-       "phase": "planning",
+-       "revision": 0,
+-       "society": {
+-         "acquisition": {
+-           "departures": [],
+-           "lots": [],
+-           "stock": [
+-             {
+-               "nameSalt": 0,
+-               "slot": 0,
+-               "source": "guild",
+-               "status": "bought",
+-             },
+-             {
+-               "nameSalt": 0,
+-               "slot": 1,
+-               "source": "guild",
+-               "status": "bought",
+-             },
+-             {
+-               "nameSalt": 0,
+-               "slot": 2,
+-               "source": "guild",
+-               "status": "open",
+-             },
+-             {
+-               "nameSalt": 0,
+-               "slot": 3,
+-               "source": "guild",
+-               "status": "open",
+-             },
+-           ],
+-           "week": 1,
+-         },
+-         "classes": {
+-           "bound": {
+-             "free": 0,
+-             "luminaries": 0,
+-             "makers": 0,
+-             "merchants": 0,
+-           },
+-           "free": 55,
+-           "luminaries": {
+-             "common": 12,
+-             "elite": 0,
+-           },
+-           "makers": {
+-             "common": 20,
+-             "elite": 0,
+-           },
+-           "merchants": {
+-             "common": 13,
+-             "elite": 0,
+-           },
+-         },
+-         "corruption": 50,
+-         "crisis": {
+-           "calmStreak": 0,
+-           "fallCause": null,
+-           "hungerStreak": 0,
+-           "lastChoice": null,
+-           "promise": null,
+-           "stage": "none",
+-           "weeksInStage": 0,
+-         },
+-         "debtPressure": {
+-           "free": 0,
+-           "luminaries": 0,
+-           "makers": 0,
+-           "merchants": 0,
+-         },
+-         "desperation": 0,
+-         "difficulty": "normal",
+-         "items": {
+-           "consumables": [],
+-           "equipped": {},
+-           "goals": {
+-             "authority": false,
+-             "authorityStreak": 0,
+-             "calm": false,
+-             "rebellionSeen": false,
+-             "research": false,
+-             "week52": false,
+-           },
+-           "inventory": [],
+-           "market": [
+-             {
+-               "defId": "common-hand",
+-               "priceMilli": 5000,
+-             },
+-             {
+-               "defId": "common-bottom",
+-               "priceMilli": 5000,
+-             },
+-             {
+-               "defId": "common-shoes-npc",
+-               "priceMilli": 5000,
+-             },
+-             {
+-               "defId": "common-earrings",
+-               "priceMilli": 5000,
+-             },
+-             {
+-               "defId": "rare-weapon",
+-               "priceMilli": 15000,
+-             },
+-             {
+-               "defId": "rare-earrings",
+-               "priceMilli": 15000,
+-             },
+-             {
+-               "defId": "epic-bottom-npc",
+-               "priceMilli": 40000,
+-             },
+-             {
+-               "defId": "epic-hand-player",
+-               "priceMilli": 40000,
+-             },
+-           ],
+-           "materials": {},
+-           "nextItemId": 1,
+-           "storage": [],
+-         },
+-         "laws": {
+-           "active": [],
+-           "promise": null,
+-           "repealedUntil": {},
+-           "votedWeek": null,
+-         },
+-         "luxuryStockMilli": 0,
+-         "mansion": {
+-           "nextRoomSeq": 3,
+-           "rooms": [
+-             {
+-               "furniture": [],
+-               "id": "room-1",
+-               "level": 1,
+-               "typeId": "master-suite",
+-             },
+-             {
+-               "furniture": [],
+-               "id": "room-2",
+-               "level": 1,
+-               "typeId": "throne-room",
+-             },
+-           ],
+-         },
+-         "order": {
+-           "authority": 50,
+-           "crime": 10,
+-           "security": 30,
+-         },
+-         "outside": {
+-           "field-1": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": false,
+-           },
+-           "field-2": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": false,
+-           },
+-           "field-3": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "field-4": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "field-5": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "forest-1": {
+-             "capMilli": 60000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 60000,
+-             "wild": false,
+-           },
+-           "forest-2": {
+-             "capMilli": 60000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 60000,
+-             "wild": false,
+-           },
+-           "forest-3": {
+-             "capMilli": 60000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 60000,
+-             "wild": true,
+-           },
+-           "forest-4": {
+-             "capMilli": 60000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 60000,
+-             "wild": true,
+-           },
+-           "forest-5": {
+-             "capMilli": 60000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 60000,
+-             "wild": true,
+-           },
+-           "meadow-1": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "meadow-2": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "meadow-3": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "ore-1": {
+-             "capMilli": 80000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 80000,
+-             "wild": false,
+-           },
+-           "ore-2": {
+-             "capMilli": 80000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 80000,
+-             "wild": false,
+-           },
+-           "ore-3": {
+-             "capMilli": 80000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 80000,
+-             "wild": true,
+-           },
+-           "ore-4": {
+-             "capMilli": 80000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 80000,
+-             "wild": true,
+-           },
+-           "pasture-1": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "pasture-2": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "pasture-3": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "plain-1": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": false,
+-           },
+-           "plain-2": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": false,
+-           },
+-           "plain-3": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": false,
+-           },
+-           "plain-4": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": false,
+-           },
+-           "plain-5": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "plain-6": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "plain-7": {
+-             "capMilli": null,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": null,
+-             "wild": true,
+-           },
+-           "rock-1": {
+-             "capMilli": 100000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 100000,
+-             "wild": true,
+-           },
+-           "rock-2": {
+-             "capMilli": 100000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 100000,
+-             "wild": true,
+-           },
+-           "rock-3": {
+-             "capMilli": 100000,
+-             "clearMilli": 0,
+-             "clearPaid": false,
+-             "clearWorkers": 0,
+-             "deepShaft": false,
+-             "depositMilli": 100000,
+-             "wild": true,
+-           },
+-         },
+-         "pendingCard": null,
+-         "research": {
+-           "completed": [],
+-           "paid": [],
+-           "progressMilli": {
+-             "barracks-drill": 0,
+-             "deep-mining": 0,
+-             "watch-patrols": 0,
+-           },
+-           "topic": null,
+-         },
+-         "rulesetId": "tile-society-18",
+-         "satisfaction": {
+-           "bound": 80,
+-           "free": 80,
+-           "luminaries": 80,
+-           "makers": 80,
+-           "merchants": 80,
+-         },
+-         "standing": 50,
+-         "stocksMilli": {
+-           "cloth": 0,
+-           "herbs": 0,
+-           "stone": 0,
+-           "wool": 0,
+-         },
+-         "tension": 0,
+-         "training": {
+-           "progressMilli": 0,
+-           "target": null,
+-         },
+-         "wallRing": 1,
+-       },
+-       "tiles": [
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 1,
+-             "typeId": "farm",
+-             "workers": 2,
+-           },
+-           "id": "field-1",
+-           "terrain": "fertile",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 1,
+-             "typeId": "processor",
+-             "workers": 2,
+-           },
+-           "id": "plain-1",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": null,
+-           "id": "forest-1",
+-           "terrain": "forest",
+-         },
+-         {
+-           "building": null,
+-           "id": "ore-1",
+-           "terrain": "ore",
+-         },
+-         {
+-           "building": null,
+-           "id": "plain-2",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": null,
+-           "id": "plain-3",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": null,
+-           "id": "forest-2",
+-           "terrain": "forest",
+-         },
+-         {
+-           "building": null,
+-           "id": "ore-2",
+-           "terrain": "ore",
+-         },
+-         {
+-           "building": null,
+-           "id": "field-2",
+-           "terrain": "fertile",
+-         },
+-         {
+-           "building": null,
+-           "id": "plain-4",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": null,
+-           "id": "field-3",
+-           "terrain": "fertile",
+-         },
+-         {
+-           "building": null,
+-           "id": "field-4",
+-           "terrain": "fertile",
+-         },
+-         {
+-           "building": null,
+-           "id": "pasture-1",
+-           "terrain": "pasture",
+-         },
+-         {
+-           "building": null,
+-           "id": "pasture-2",
+-           "terrain": "pasture",
+-         },
+-         {
+-           "building": null,
+-           "id": "meadow-1",
+-           "terrain": "meadow",
+-         },
+-         {
+-           "building": null,
+-           "id": "meadow-2",
+-           "terrain": "meadow",
+-         },
+-         {
+-           "building": null,
+-           "id": "forest-3",
+-           "terrain": "forest",
+-         },
+-         {
+-           "building": null,
+-           "id": "rock-1",
+-           "terrain": "rock",
+-         },
+-         {
+-           "building": null,
+-           "id": "rock-2",
+-           "terrain": "rock",
+-         },
+-         {
+-           "building": null,
+-           "id": "plain-5",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": null,
+-           "id": "field-5",
+-           "terrain": "fertile",
+-         },
+-         {
+-           "building": null,
+-           "id": "pasture-3",
+-           "terrain": "pasture",
+-         },
+-         {
+-           "building": null,
+-           "id": "meadow-3",
+-           "terrain": "meadow",
+-         },
+-         {
+-           "building": null,
+-           "id": "forest-4",
+-           "terrain": "forest",
+-         },
+-         {
+-           "building": null,
+-           "id": "forest-5",
+-           "terrain": "forest",
+-         },
+-         {
+-           "building": null,
+-           "id": "ore-3",
+-           "terrain": "ore",
+-         },
+-         {
+-           "building": null,
+-           "id": "ore-4",
+-           "terrain": "ore",
+-         },
+-         {
+-           "building": null,
+-           "id": "rock-3",
+-           "terrain": "rock",
+-         },
+-         {
+-           "building": null,
+-           "id": "plain-6",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": null,
+-           "id": "plain-7",
+-           "terrain": "plain",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 3,
+-             "typeId": "common-housing",
+-             "workers": 0,
+-           },
+-           "id": "house-1",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 2,
+-             "typeId": "makers-rowhouses",
+-             "workers": 0,
+-           },
+-           "id": "house-2",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 2,
+-             "typeId": "scholars-quarters",
+-             "workers": 0,
+-           },
+-           "id": "house-3",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 1,
+-             "typeId": "merchant-townhouses",
+-             "workers": 0,
+-           },
+-           "id": "house-4",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-5",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-6",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-7",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-8",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-9",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-10",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-11",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-1",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-2",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-3",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-4",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-5",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-6",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 1,
+-             "typeId": "town-market",
+-             "workers": 0,
+-           },
+-           "id": "spec-1",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-2",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-3",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-4",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-5",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-6",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-7",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-8",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-9",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-10",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-1",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-2",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-3",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-4",
+-           "terrain": "town",
++   "error": {
++     "code": "INCOMPATIBLE_SAVE",
++     "message": "This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.",
+    },
+-         {
+-           "building": null,
+-           "id": "slum-5",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-6",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-12",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-13",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "house-14",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-7",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "service-8",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-11",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "spec-12",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-7",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-8",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": null,
+-           "id": "slum-9",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 1,
+-             "typeId": "mansion",
+-             "workers": 0,
+-           },
+-           "id": "estate-1",
+-           "terrain": "town",
+-         },
+-         {
+-           "building": {
+-             "enabled": true,
+-             "level": 1,
+-             "typeId": "retainers-hall",
+-             "workers": 0,
+-           },
+-           "id": "estate-2",
+-           "terrain": "town",
+-         },
+-       ],
+-       "world": {
+-         "activeSettlementId": "settlement_haven_01",
+-         "settlements": {
+-           "settlement_haven_01": {
+-             "cohorts": [
+-               {
+-                 "averageHealth": 80,
+-                 "count": 100,
+-                 "id": "weekly_middle",
+-                 "legalStatus": "citizen",
+-                 "livingStandard": "decent",
+-                 "loyalty": 80,
+-                 "morale": 80,
+-                 "occupation": "worker",
+-                 "productivity": 80,
+-                 "resentment": 0,
+-                 "socialClass": "common",
+-               },
+-             ],
+-             "foodProcessorOperational": true,
+-             "id": "settlement_haven_01",
+-             "inventory": {
+-               "food": 40000,
+-               "gold": 120000,
+-               "iron": 4000,
+-               "wheat": 0,
+-               "wood": 8000,
+-             },
+-             "name": "Haven",
+-             "status": "active",
+-           },
+-         },
+-         "week": 1,
+-         "worldMetadata": {
+-           "gameVersion": "0.1.0",
+-           "worldSeed": 42,
+-         },
+-       },
+-     },
+-     "npcs": [
+-       {
+-         "arc": {
+-           "road": null,
+-           "stage": 0,
+-           "stageWeek": 1,
+-         },
+-         "body": {
+-           "hand": {
+-             "acts": {
+-               "earlier": {
+-                 "player": 3,
+-                 "strangers": 5,
+-               },
+-             },
+-             "how": {
+-               "cheating": 5,
+-               "shared": 0,
+-               "together": 3,
+-             },
+-           },
+-         },
+-         "character": {
+-           "age": 34,
+-           "emotions": {
+-             "anger": 0,
+-             "fear": 10,
+-             "hope": 70,
+-             "jealousy": 0,
+-             "joy": 50,
+-             "sadness": 10,
+-             "shame": 0,
+-             "stress": 20,
+-           },
+-           "gender": "female",
+-           "health": 100,
+-           "id": "npc_w1_guild_0",
+-           "legalStatus": "contract_bound",
+-           "memories": [],
+-           "name": "Ardis Frostmere",
+-           "needs": {
+-             "autonomy": 60,
+-             "intimacy": 40,
+-             "nutrition": 80,
+-             "purpose": 50,
+-             "recognition": 50,
+-             "safety": 70,
+-           },
+-           "occupation": "worker",
+-           "relationshipToPlayer": {
+-             "affection": 100,
+-             "attraction": 100,
+-             "dependency": 20,
+-             "familiarity": 10,
+-             "fear": 10,
+-             "resentment": 0,
+-             "respect": 30,
+-             "trust": 30,
+-           },
+-           "skills": {
+-             "combat": 22,
+-             "management": 36,
+-             "medical": 39,
+-             "negotiation": 26,
+-             "technical": 35,
+-           },
+-           "socialClass": "common",
+-         },
+-         "household": {
+-           "boughtWeek": 1,
+-           "contract": {
+-             "stressHits": 0,
+-             "unpaidWeeks": 0,
+-             "wageMilli": 2000,
+-             "weeksLeft": 20,
+-           },
+-           "home": "estate-2",
+-           "lifelongAskWeek": null,
+-           "notice": null,
+-           "obedience": 63,
+-           "role": null,
+-           "room": null,
+-           "source": "guild",
+-           "status": "servant",
+-           "training": null,
+-           "will": {
+-             "flaw": {
+-               "id": "greedy",
+-               "strength": 53,
+-             },
+-             "preference": {
+-               "id": "roleplay",
+-               "strength": 64,
+-             },
+-           },
+-         },
+-         "intent": null,
+-         "interaction": {
+-           "consentLocked": false,
+-           "forcedThisTerm": 0,
+-           "lastActionWeek": {},
+-           "lastRefusedWeek": null,
+-           "orderedRest": false,
+-           "weeksNeglected": 0,
+-         },
+-         "life": {
+-           "arousal": 0,
+-           "beauty": 62,
+-           "birthWeek": -1359,
+-           "history": {
+-             "counters": {
+-               "sex.hand.outsider": 5,
+-               "sex.hand.player": 7,
+-               "withPlayer.hand": 3,
+-             },
+-             "recent": [],
+-           },
+-           "hobbies": [
+-             "gardening",
+-             "board_games",
+-           ],
+-           "lust": 23,
+-           "lustBase": 23,
+-           "mind": 70,
+-           "origin": "frontier",
+-           "sexExp": {
+-             "ass": {
+-               "exp": 0,
+-               "level": "novice",
+-             },
+-             "breast": {
+-               "exp": 0,
+-               "level": "novice",
+-             },
+-             "hand": {
+-               "exp": 0,
+-               "level": "novice",
+-             },
+-             "mouth": {
+-               "exp": 2,
+-               "level": "novice",
+-             },
+-             "vagina": {
+-               "exp": 0,
+-               "level": "novice",
+-             },
+-           },
+-           "stress": 0,
+-           "working": true,
+-         },
+-         "ntr": {
+-           "boundaries": {},
+-           "caught": 0,
+-           "choice": null,
+-           "confrontations": [],
+-           "discovered": [],
+-           "lanes": [
+-             {
+-               "core": 0,
+-               "id": "strangers",
+-               "live": 0,
+-             },
+-           ],
+-           "lastTier": "pure",
+-           "lastView": null,
+-           "letGo": true,
+-           "planned": {
+-             "absent": false,
+-             "kind": "encounter",
+-             "laneId": "strangers",
+-             "part": "mouth",
+-             "venue": "slum",
+-             "week": 1,
+-           },
+-           "pleas": 0,
+-           "regulars": [],
+-           "sharing": {
+-             "core": 0,
+-             "live": 0,
+-           },
+-         },
+-         "postTileId": null,
+-         "secret": null,
+-         "traits": [
+-           "steady_hands",
+-         ],
+-       },
+-       {
+-         "arc": {
+-           "road": null,
+-           "stage": 0,
+-           "stageWeek": 1,
+-         },
+-         "body": {},
+-         "character": {
+-           "age": 26,
+-           "emotions": {
+-             "anger": 0,
+-             "fear": 10,
+-             "hope": 70,
+-             "jealousy": 0,
+-             "joy": 50,
+-             "sadness": 10,
+-             "shame": 0,
+-             "stress": 20,
+-           },
+-           "gender": "female",
+-           "health": 100,
+-           "id": "npc_w1_guild_1",
+-           "legalStatus": "contract_bound",
+-           "memories": [],
+-           "name": "Tesrin Emberloom",
+-           "needs": {
+-             "autonomy": 60,
+-             "intimacy": 40,
+-             "nutrition": 80,
+-             "purpose": 50,
+-             "recognition": 50,
+-             "safety": 70,
+-           },
+-           "occupation": "advisor",
+-           "relationshipToPlayer": {
+-             "affection": 29,
+-             "attraction": 10,
+-             "dependency": 20,
+-             "familiarity": 10,
+-             "fear": 10,
+-             "resentment": 0,
+-             "respect": 30,
+-             "trust": 30,
+-           },
+-           "skills": {
+-             "combat": 41,
+-             "management": 29,
+-             "medical": 28,
+-             "negotiation": 32,
+-             "technical": 30,
+-           },
+-           "socialClass": "skilled",
+-         },
+-         "household": {
+-           "boughtWeek": 1,
+-           "contract": {
+-             "stressHits": 0,
+-             "unpaidWeeks": 0,
+-             "wageMilli": 2000,
+-             "weeksLeft": 20,
+-           },
+-           "home": "estate-2",
+-           "lifelongAskWeek": null,
+-           "notice": null,
+-           "obedience": 59,
+-           "role": null,
+-           "room": null,
+-           "source": "guild",
+-           "status": "servant",
+-           "training": null,
+-           "will": {
+-             "flaw": {
+-               "id": "greedy",
+-               "strength": 89,
+-             },
+-             "preference": {
+-               "id": "novelty",
+-               "strength": 44,
+-             },
+-           },
+-         },
+-         "intent": null,
+-         "interaction": {
+-           "consentLocked": false,
+-           "forcedThisTerm": 0,
+-           "lastActionWeek": {},
+-           "lastRefusedWeek": null,
+-           "orderedRest": false,
+-           "weeksNeglected": 0,
+-         },
+-         "life": {
+-           "arousal": 0,
+-           "beauty": 65,
+-           "birthWeek": -1039,
+-           "history": {
+-             "counters": {},
+-             "recent": [],
+-           },
+-           "hobbies": [
+-             "cooking",
+-             "sewing",
+-           ],
+-           "lust": 21,
+-           "lustBase": 21,
+-           "mind": 47,
+-           "origin": "scholar_district",
+-           "sexExp": {
+-             "ass": {
+-               "exp": 3,
+-               "level": "novice",
+-             },
+-             "breast": {
+-               "exp": 3,
+-               "level": "novice",
+-             },
+-             "hand": {
+-               "exp": 0,
+-               "level": "novice",
+-             },
+-             "mouth": {
+-               "exp": 1,
+-               "level": "novice",
+-             },
+-             "vagina": {
+-               "exp": 2,
+-               "level": "novice",
+-             },
+-           },
+-           "stress": 0,
+-           "working": true,
+-         },
+-         "ntr": {
+-           "boundaries": {},
+-           "caught": 0,
+-           "choice": null,
+-           "confrontations": [],
+-           "discovered": [],
+-           "lanes": [
+-             {
+-               "core": 0,
+-               "id": "strangers",
+-               "live": 0,
+-             },
+-           ],
+-           "lastTier": "pure",
+-           "lastView": null,
+-           "letGo": false,
+-           "planned": null,
+-           "pleas": 0,
+-           "regulars": [],
+-           "sharing": {
+-             "core": 0,
+-             "live": 0,
+-           },
+-         },
+-         "postTileId": null,
+-         "secret": null,
+-         "traits": [
+-           "steady_hands",
+-           "restless",
+-         ],
+-       },
+-     ],
+-     "outside": {
+-       "actors": [
+-         "player",
+-         "ai-1",
+-         "ai-2",
+-       ],
+-       "generator": "outside-gen-01",
+-       "scenarioId": "outside-trial-01",
+-       "seed": 42,
+-       "tiles": [
+-         {
+-           "feature": null,
+-           "id": "o01",
+-           "knownBy": [
+-             "ai-1",
+-           ],
+-           "owner": "ai-1",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o02",
+-           "knownBy": [
+-             "ai-1",
+-           ],
+-           "owner": "ai-1",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o03",
+-           "knownBy": [
+-             "ai-1",
+-           ],
+-           "owner": "ai-1",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o04",
+-           "knownBy": [
+-             "ai-1",
+-           ],
+-           "owner": "ai-1",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o05",
+-           "knownBy": [
+-             "ai-1",
+-           ],
+-           "owner": "ai-1",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o06",
+-           "knownBy": [
+-             "ai-2",
+-           ],
+-           "owner": "ai-2",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o07",
+-           "knownBy": [
+-             "ai-2",
+-           ],
+-           "owner": "ai-2",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o08",
+-           "knownBy": [
+-             "ai-2",
+-           ],
+-           "owner": "ai-2",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o09",
+-           "knownBy": [
+-             "ai-2",
+-           ],
+-           "owner": "ai-2",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o10",
+-           "knownBy": [
+-             "ai-2",
+-           ],
+-           "owner": "ai-2",
+-         },
+-         {
+-           "feature": null,
+-           "id": "o11",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o12",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o13",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o14",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o15",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o16",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o17",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o18",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o19",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o20",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o21",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o22",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "kind": "deposit",
+-             "resource": "iron",
+-           },
+-           "id": "o23",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o24",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o25",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o26",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "kind": "deposit",
+-             "resource": "wood",
+-           },
+-           "id": "o27",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o28",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o29",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o30",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o31",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o32",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o33",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o34",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o35",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o36",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o37",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o38",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o39",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o40",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o41",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o42",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o43",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o44",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o45",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o46",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o47",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o48",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o49",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o50",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o51",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o52",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o53",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o54",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o55",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o56",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o57",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o58",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o59",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o60",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o61",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o62",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o63",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "kind": "deposit",
+-             "resource": "wood",
+-           },
+-           "id": "o64",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o65",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o66",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o67",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o68",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o69",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o70",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o71",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o72",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o73",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o74",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o75",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o76",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o77",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o78",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o79",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o80",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "kind": "deposit",
+-             "resource": "wood",
+-           },
+-           "id": "o81",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o82",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o83",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o84",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o85",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o86",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "kind": "deposit",
+-             "resource": "wheat",
+-           },
+-           "id": "o87",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": null,
+-           "id": "o88",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "kind": "deposit",
+-             "resource": "wheat",
+-           },
+-           "id": "o89",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-         {
+-           "feature": {
+-             "claimedBy": null,
+-             "kind": "loot",
+-           },
+-           "id": "o90",
+-           "knownBy": [],
+-           "owner": null,
+-         },
+-       ],
+-     },
+-     "player": {
+-       "actions": {
+-         "entries": [],
+-         "pending": null,
+-         "week": 1,
+-       },
+-       "character": {
+-         "age": 25,
+-         "emotions": {
+-           "anger": 0,
+-           "fear": 10,
+-           "hope": 70,
+-           "jealousy": 0,
+-           "joy": 50,
+-           "sadness": 10,
+-           "shame": 0,
+-           "stress": 20,
+-         },
+-         "gender": "other",
+-         "health": 100,
+-         "id": "player",
+-         "legalStatus": "citizen",
+-         "memories": [],
+-         "name": "Synthetic Keeper",
+-         "needs": {
+-           "autonomy": 60,
+-           "intimacy": 40,
+-           "nutrition": 80,
+-           "purpose": 50,
+-           "recognition": 50,
+-           "safety": 70,
+-         },
+-         "occupation": "worker",
+-         "relationshipToPlayer": {
+-           "affection": 20,
+-           "attraction": 10,
+-           "dependency": 20,
+-           "familiarity": 10,
+-           "fear": 10,
+-           "resentment": 0,
+-           "respect": 30,
+-           "trust": 30,
+-         },
+-         "skills": {
+-           "combat": 20,
+-           "management": 30,
+-           "medical": 20,
+-           "negotiation": 30,
+-           "technical": 30,
+-         },
+-         "socialClass": "common",
+-       },
+-       "needs": {
+-         "arousal": 0,
+-         "graceEndsWeek": 9,
+-         "lust": 0,
+-         "trainingSkill": null,
+-       },
+-       "profile": {
+-         "appearance": {
+-           "build": "average",
+-           "eyeColor": "brown",
+-           "face": {
+-             "features": [],
+-             "shape": "oval",
+-           },
+-           "hair": {
+-             "color": "dark_brown",
+-             "length": "short",
+-             "style": "loose",
+-             "texture": "straight",
+-           },
+-           "heightCm": 170,
+-           "outfit": "role_default",
+-           "presentation": "androgynous",
+-           "skinTone": "olive",
+-           "weightKg": 68,
+-         },
+-         "id": "player",
+-         "identity": {
+-           "biography": null,
+-           "birthName": null,
+-           "birthplaceId": "kestrel_ford",
+-           "currentLocationId": "haven",
+-           "label": null,
+-           "origin": {
+-             "regionId": "northreach",
+-             "upbringing": "frontier",
+-           },
+-           "pronouns": "they",
+-         },
+-         "traits": {
+-           "attractiveness": 50,
+-           "learningAptitude": 50,
+-           "warmth": 50,
+-         },
+-       },
+-       "purse": {
+-         "donatedThisWeekMilli": 0,
+-         "levyPercent": 0,
+-         "moneyMilli": 0,
+-         "robbery": null,
+-       },
+-       "road": {
+-         "dark": 0,
+-         "light": 1,
+-         "trait": {
+-           "road": "light",
+-           "tier": 1,
+-         },
+-       },
+-     },
+-     "profiles": [
+-       {
+-         "appearance": {
+-           "build": "average",
+-           "eyeColor": "green",
+-           "face": {
+-             "features": [
+-               "high_cheekbones",
+-             ],
+-             "shape": "oval",
+-           },
+-           "hair": {
+-             "color": "brown",
+-             "length": "shoulder_length",
+-             "style": "loose",
+-             "texture": "straight",
+-           },
+-           "heightCm": 168,
+-           "measurements": {
+-             "chestCm": 88,
+-             "disclosure": "unknown",
+-             "hipsCm": 96,
+-             "waistCm": 67,
+-           },
+-           "outfit": "role_default",
+-           "presentation": "feminine",
+-           "skinTone": "light_olive",
+-           "weightKg": 55,
+-         },
+-         "id": "npc_w1_guild_0",
+-         "identity": {
+-           "biography": null,
+-           "birthName": null,
+-           "birthplaceId": "kestrel_ford",
+-           "currentLocationId": "haven",
+-           "label": null,
+-           "origin": {
+-             "regionId": "northreach",
+-             "upbringing": "frontier",
+-           },
+-           "pronouns": "she",
+-         },
+-         "traits": {
+-           "attractiveness": 62,
+-           "learningAptitude": 33,
+-           "warmth": 61,
+-         },
+-       },
+-       {
+-         "appearance": {
+-           "build": "average",
+-           "eyeColor": "brown",
+-           "face": {
+-             "features": [
+-               "glasses",
+-             ],
+-             "shape": "oval",
+-           },
+-           "hair": {
+-             "color": "red",
+-             "length": "long",
+-             "style": "loose",
+-             "texture": "straight",
+-           },
+-           "heightCm": 162,
+-           "outfit": "role_default",
+-           "presentation": "feminine",
+-           "skinTone": "deep_brown",
+-           "weightKg": 70,
+-         },
+-         "id": "npc_w1_guild_1",
+-         "identity": {
+-           "biography": null,
+-           "birthName": null,
+-           "birthplaceId": "cinder_hollow",
+-           "currentLocationId": "haven",
+-           "label": null,
+-           "origin": {
+-             "regionId": "ashfield",
+-             "upbringing": "city",
+-           },
+-           "pronouns": "she",
+-         },
+-         "traits": {
+-           "attractiveness": 65,
+-           "learningAptitude": 31,
+-           "warmth": 67,
+-         },
+-       },
+-     ],
+-   },
+-   "success": true,
++   "success": false,
+  }
+
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:274:61
+    272|   ntr.planned = { week, kind: 'encounter', laneId: 'strangers', venue:…
+    273|   const control = encode(state, 19);
+    274|   expect(persistence.deserializeCharacterLifeSave(control)).toStrictEq…
+       |                                                             ^
+    275|   if (kind === 'choice') ntr.choice = 'peek';
+    276|   else ntr.confrontations.push({ id: 'c9-card', laneId: 'strangers', k…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D301 upgrades all ten frozen v18 saves with exactly the two version paths
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:38:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D302 appends only fresh condition and false strayed to owned NPCs through every format
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v18.test.ts:27:18
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:57:92
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[33/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v14 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v15 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v16 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v17 saves
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:78:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[34/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v18.test.ts:27:18
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:106:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[35/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D305 preserves midweek refusal, planned encounter and raised auction, then replays real commands
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v18.test.ts:27:18
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:128:115
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[36/234]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D306 round trips the exact U011 100-NPC workload with maximal condition below 1 MiB
+AssertionError: D1b missing feature: upgradeV18Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ required packages/persistence/src/__tests__/upgrade-v18.test.ts:24:98
+     22| const encode = (state: unknown, version = 18) => JSON.stringify({ form…
+     23| function required<T>(name: string): T {
+     24|   const fn: unknown = Reflect.get(persistence, name); expect(fn, 'D1b …
+       |                                                                                                  ^
+     25| }
+     26| function upgrade(source: Old): Session {
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:157:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[37/234]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-interaction-forecast.test.ts > ordered rest forecasts use the same paid-wage opening as End Week
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/ui/src/__tests__/npc-interaction-forecast.test.ts:59:97
+     57|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     58|   const decoded = deserializeCharacterLifeSave(text);
+     59|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     60|   if (!decoded.success) throw Error(decoded.error.message);
+     61|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/ui/src/__tests__/npc-interaction-forecast.test.ts:101:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[38/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > prepares decoded World and NPC World v14 states with their own shapes
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:21:75
+     19|   const before = JSON.stringify(world);
+     20|   const prepared = prepareWorldSessionLoad(live, world, live.city.revi…
+     21|   expect(prepared.success ? prepared.next.city.society?.rulesetId : nu…
+       |                                                                           ^
+     22|   const preparedNpc = prepareNpcWorldSessionLoad({ ...live, npcs: [], …
+     23|   expect(preparedNpc.success).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[39/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 legacy without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 rows without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 detached rows without writes until the next successful save
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:65:27
+     63|   expect(await saveLocalCharacterLife(loaded.state, deps)).toEqual({ s…
+     64|   const meta = (await store.read('main'))?.find(row => row.table === '…
+     65|   expect(meta?.rulesetId).toBe('tile-society-19');
+       |                           ^
+     66| });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[40/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > preserves an unreadable current slot without treating it as empty
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:93:16
+     91|
+     92| it('preserves an unreadable current slot without treating it as empty'…
+     93|   const text = readFileSync(new URL('society-v19/life-new-game.json', …
+       |                ^
+     94|   const rows = persistence.sessionToRecords('main', JSON.parse(text).s…
+     95|   const store = persistence.createMemoryGameStore();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[41/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > preserves a damaged v14 slot installed after the preliminary read
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:110:18
+    108|   const store = persistence.createMemoryGameStore();
+    109|   const rows = persistence.sessionToRecords('main', parsed().state).fi…
+    110|   const backup = readFileSync(new URL('society-v19/life-new-game.json'…
+       |                  ^
+    111|   const wrapped = { ...store, async read(slot: string) {
+    112|     const before = await store.read(slot);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[42/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > R3-01 preserves intact v14 with metadata inserted after the preliminary read in memory
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > R3-01 preserves v14 missing city with metadata inserted after the preliminary read in memory
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > R3-01 preserves v15 missing city with metadata inserted after the preliminary read in memory
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > R3-01 preserves v16 missing city with metadata inserted after the preliminary read in memory
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > R3-01 preserves v17 missing city with metadata inserted after the preliminary read in memory
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-new-game.json'
+ ❯ packages/ui/src/__tests__/v14-load.test.ts:127:20
+    125|   'R3-01 preserves %s with metadata inserted after the preliminary rea…
+    126|   async incoming => {
+    127|     const backup = readFileSync(new URL('society-v19/life-new-game.jso…
+       |                    ^
+    128|     const state = incoming === 'v15 missing city'
+    129|       ? JSON.parse(readFileSync(new URL('society-v15/life-new-game.jso…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[43/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v14 v15 and v16 life loads at the saved week
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:74:49
+     72|     const result = prepareCharacterLifeLoad(current, old, current.city…
+     73|     expect(result.success).toBe(true); if (!result.success) throw Erro…
+     74|     expect(result.next.city.society!.rulesetId).toBe('tile-society-19'…
+       |                                                 ^
+     75|     const wanted = expected(old, version); wanted.city.revision = Math…
+     76|     expect(result).toEqual({ success: true, next: wanted });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[44/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v16 NPC World and plain World with exact shapes
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:87:44
+     85|   const npc = prepareNpcWorldSessionLoad(current, input, current.city.…
+     86|   expect(npc.success).toBe(true); if (!npc.success) throw Error(npc.me…
+     87|   expect(npc.next.city.society!.rulesetId).toBe('tile-society-19');
+       |                                            ^
+     88|   const wanted = expected(old, 16); wanted.city.revision = Math.max(cu…
+     89|   expect(npc).toEqual({ success: true, next: { city: wanted.city, outs…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[45/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > reads supported historical local rows and backups without rewriting them
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:104:50
+    102|     const result = await readLocalCharacterLife({ store, legacy: { get…
+    103|     expect(result.success).toBe(true); if (!result.success) throw Erro…
+    104|     expect(result.state.city.society!.rulesetId).toBe('tile-society-19…
+       |                                                  ^
+    105|     expect(result).toStrictEqual({ success: true, state: expected(old,…
+    106|     expect(JSON.stringify(await store.read('main'))).toBe(stored); exp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[46/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > rejects damaged v17 loads and preserves the previous checkpoint
+AssertionError: Valid v17 load prepares before negative mutations: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/__tests__/v16-load.test.ts:116:81
+    114|   loaded.player.road = { light: 1, dark: 0, trait: { road: 'light', ti…
+    115|   const positive = prepareCharacterLifeLoad(current, loaded, current.c…
+    116|   expect(positive.success, 'Valid v17 load prepares before negative mu…
+       |                                                                                 ^
+    117|   const wanted = structuredClone(loaded); wanted.city.revision = Math.…
+    118|   expect(positive).toEqual({ success: true, next: wanted });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[47/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L001 prepares a v17 life load with complete values and exact ordered bytes
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v17-load.test.ts:42:47
+     40|   const result = prepareCharacterLifeLoad(current, old, current.city.r…
+     41|   expect(result.success).toBe(true); if (!result.success) throw Error(…
+     42|   expect(result.next.city.society!.rulesetId).toBe('tile-society-19');
+       |                                               ^
+     43|   expect(result).toEqual({ success: true, next: want });
+     44|   expect(JSON.stringify(result)).toBe(JSON.stringify({ success: true, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L002 prepares a v17 NPC World load while preserving bonds and body counts
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v17-load.test.ts:52:47
+     50|   const result = prepareNpcWorldSessionLoad(current, input, current.ci…
+     51|   expect(result.success).toBe(true); if (!result.success) throw Error(…
+     52|   expect(result.next.city.society!.rulesetId).toBe('tile-society-19');
+       |                                               ^
+     53|   want.city.revision = 1;
+     54|   const full = { success: true, next: { city: want.city, outside: want…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[49/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L003 prepares v17 plain World without adding NPC or Player keys
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v17-load.test.ts:62:47
+     60|   const result = prepareWorldSessionLoad(current, input, current.city.…
+     61|   expect(result.success).toBe(true); if (!result.success) throw Error(…
+     62|   expect(result.next.city.society!.rulesetId).toBe('tile-society-19');
+       |                                               ^
+     63|   const want = expected(old); want.city.revision = 1;
+     64|   expect(result).toEqual({ success: true, next: { city: want.city, out…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[50/234]⎯
+
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L004 upgrades v17 rows without rewriting either stored copy or migration marker
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L004 upgrades v17 legacy without rewriting either stored copy or migration marker
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/ui/src/__tests__/v17-load.test.ts:74:48
+     72|   const result = await readLocalCharacterLife({ store, legacy: { getIt…
+     73|   expect(result.success).toBe(true); if (!result.success) throw Error(…
+     74|   expect(result.state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                                ^
+     75|   expect(result).toStrictEqual({ success: true, state: want });
+     76|   expect(JSON.stringify(await store.read('main'))).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[51/234]⎯
+
+ FAIL  packages/ui/src/__tests__/world-session.test.ts > T-4: keeps preparing a valid decoded checkpoint at the byte cap even when canonical encoding expands
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/__tests__/world-session.test.ts:99:81
+     97|   const compact = text().replace('"gold":1000', '"gold":1e3');
+     98|   expect(new TextEncoder().encode(compact).length).toBe(TILE_SAVE_MAX_…
+     99|   const decoded = deserializeWorldSessionSave(compact); expect(decoded…
+       |                                                                                 ^
+    100|   expect(serializeWorldSessionSave(decoded.state)).toMatchObject({ suc…
+    101|   const live = session(1), before = structuredClone(live), prepared = …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[52/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/craft-week.test.ts > preserves all no-order reports and item states for sixty weeks at seed 0
+ FAIL  packages/simulation/src/__tests__/craft-week.test.ts > preserves all no-order reports and item states for sixty weeks at seed 42
+ FAIL  packages/simulation/src/__tests__/craft-week.test.ts > preserves all no-order reports and item states for sixty weeks at seed 20261028
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/simulation/src/__tests__/craft-week.test.ts:40:35
+     38|     city.phase = 'planning';
+     39|   }
+     40|   expect(city.society!.rulesetId).toBe('tile-society-19');
+       |                                   ^
+     41|   const { priorCity, ...expected } = noOrderBaseline[seed];
+     42|   expect({ reports:hash(reports),items:hash(itemStates),city:hash({ ..…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[53/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-5-weeks bytes
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-5-weeks.json'
+ ❯ packages/simulation/src/__tests__/crisis-fixtures.test.ts:10:9
+      8|  const bytes=crisisFixtureBytes(name);
+      9|  if(process.env.GENERATE_CRISIS_FIXTURES==='1')writeFileSync(url,bytes…
+     10|  expect(readFileSync(url,'utf8')).toBe(bytes);
+       |         ^
+     11|  expect(deserializeCharacterLifeSave(bytes)).toEqual({success:true,sta…
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[54/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-demand-card bytes
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-demand-card.json'
+ ❯ packages/simulation/src/__tests__/crisis-fixtures.test.ts:10:9
+      8|  const bytes=crisisFixtureBytes(name);
+      9|  if(process.env.GENERATE_CRISIS_FIXTURES==='1')writeFileSync(url,bytes…
+     10|  expect(readFileSync(url,'utf8')).toBe(bytes);
+       |         ^
+     11|  expect(deserializeCharacterLifeSave(bytes)).toEqual({success:true,sta…
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[55/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-rebellion-last-week bytes
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-rebellion-last-week.json'
+ ❯ packages/simulation/src/__tests__/crisis-fixtures.test.ts:10:9
+      8|  const bytes=crisisFixtureBytes(name);
+      9|  if(process.env.GENERATE_CRISIS_FIXTURES==='1')writeFileSync(url,bytes…
+     10|  expect(readFileSync(url,'utf8')).toBe(bytes);
+       |         ^
+     11|  expect(deserializeCharacterLifeSave(bytes)).toEqual({success:true,sta…
+     12| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[56/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > E2B2_GUARD_BODY rejects a broken sum independently and accepts an unidentified historical card
+AssertionError: expected [ …(2) ] to strictly equal [ null, …(1) ]
+
+- Expected
++ Received
+
+  [
+-   null,
+    {
+-     "message": "NTR body invariant failed.",
++     "message": "NTR invariant failed.",
++     "property": "P1",
++     "step": 0,
++   },
++   {
++     "message": "NTR invariant failed.",
+      "property": "P1",
+      "step": 0,
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:555:41
+    553|   broken.npcs[0].body.mouth!.how.cheating++;
+    554|   const check = ntrChecker();
+    555|   expect([check(valid), check(broken)]).toStrictEqual([null, { propert…
+       |                                         ^
+    556| });
+    557|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[57/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane through checkStep
+AssertionError: expected { property: 'P1', step: +0, …(1) } to strictly equal { property: 'P1', step: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "message": "NTR body partner has no lane.",
++   "message": "NTR invariant failed.",
+    "property": "P1",
+    "step": 0,
+  }
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:565:90
+    563|   expect(isLiveCharacterLifeSessionState(next), 'Existing validator pe…
+    564|   const { properties } = bot();
+    565|   expect(properties.checkStep(before, snapshot(before), { success: tru…
+       |                                                                                          ^
+    566|     property: 'P1', step: 0, message: 'NTR body partner has no lane.',
+    567|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[58/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > E3A_GUARD generates all four valid NTR commands and checks each successful state independently
+AssertionError: expected { property: 'P1', step: +0, …(1) } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "message": "NTR invariant failed.",
+  "property": "P1",
+  "step": 0,
+}
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:612:63
+    610|     const result = realExecute(deepFreeze(structuredClone(state)), fou…
+    611|     expect(result.success, type + ' generated command is applicable').…
+    612|     expect(properties.checkStep(state, before, result, true)).toBe(nul…
+       |                                                               ^
+    613|     if (result.success) expect(ntrChecker()(result.next)).toBe(null);
+    614|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[59/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > E3B_GUARD generates an applicable Brothel Date without a Tavern
+AssertionError: expected { property: 'P1', step: +0, …(1) } to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+{
+  "message": "NTR invariant failed.",
+  "property": "P1",
+  "step": 0,
+}
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:630:57
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[60/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > D208 independent guard rejects condition wear101 and nonboolean strayed
+AssertionError: Missing freshCondition: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:634:105
+    632|
+    633| it('D208 independent guard rejects condition wear101 and nonboolean st…
+    634|   const create: unknown = Reflect.get(core, 'freshCondition'); expect(…
+       |                                                                                                         ^
+    635|   const state = mainFixture('hall-39', 1), check = ntrChecker(); expec…
+    636|   state.npcs[0].condition.parts.hand.wear = 101;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[61/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 2 and stress hits 0 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 3 and stress hits 0 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 0 and stress hits 2 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 0 and stress hits 3 determine renewal
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-19…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:69:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[62/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > renews 20 weeks at wage 1000 rounded up to 2000, clears notice and counters
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > renews 20 weeks at wage 2000 rounded up to 3000, clears notice and counters
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-19…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:114:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[63/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > accepts lifelong with no wage or term and declines with a current-week cooldown
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-19…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:127:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[64/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > reports notice refusals atomically and uses B3 released for an explicit let-go
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ roundTrip packages/simulation/src/__tests__/household-week.test.ts:31:50
+     29|   if (!encoded.success) throw Error(encoded.error.message);
+     30|   expect(deserializeCharacterLifeSave(encoded.text)).toStrictEqual({ s…
+     31|   expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-19…
+       |                                                  ^
+     32| }
+     33|
+ ❯ packages/simulation/src/__tests__/household-week.test.ts:160:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[65/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > pins the production-command Week 4 laws checkpoint and round-trips it
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-laws.json'
+ ❯ packages/simulation/src/__tests__/law-fixture.test.ts:34:14
+     32|  const encoded=serializeCharacterLifeSave(s);if(!encoded.success)throw…
+     33|  if(process.env.GENERATE_LAW_FIXTURE==='1')writeFileSync(url,encoded.t…
+     34|  const bytes=readFileSync(url,'utf8');expect(bytes).toBe(encoded.text);
+       |              ^
+     35|  expect(deserializeCharacterLifeSave(bytes)).toEqual({success:true,sta…
+     36|  expect(fixture()).toEqual(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[66/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'curfew' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'curfew' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'curfew' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'curfew' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'watch-levy' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'watch-levy' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'watch-levy' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'watch-levy' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'guild-charters' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'guild-charters' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'guild-charters' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'guild-charters' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'war-tithe' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'war-tithe' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'war-tithe' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'war-tithe' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'poor-relief' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'poor-relief' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'poor-relief' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'poor-relief' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'free-assembly' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'free-assembly' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'free-assembly' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'free-assembly' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'public-punishments' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'public-punishments' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'public-punishments' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'public-punishments' with Free 'force' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'licensed-vice' with Free undefined and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'licensed-vice' with Free 'pay' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'licensed-vice' with Free 'promise' and every remaining lobby combination
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > matches preview on life-laws for 'licensed-vice' with Free 'force' and every remaining lobby combination
+Error: ENOENT: no such file or directory, open 'C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\persistence\src\__tests__\fixtures\society-v19\life-laws.json'
+ ❯ packages/simulation/src/__tests__/law-fixture.test.ts:40:45
+     38| const options=[undefined,'pay','promise','force'];
+     39| it.each(LAW_IDS.flatMap(lawId=>options.map(free=>({lawId,free}))))('ma…
+     40|  const decoded=deserializeCharacterLifeSave(readFileSync(url,'utf8'));…
+       |                                             ^
+     41|  const s=decoded.state;
+     42|  for(const makers of options)for(const luminaries of options)for(const…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[67/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > imports a complete v17 bond session through the real codec
+AssertionError: Valid v17 bond fixture imports through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-bonds-imports.test.ts:27:84
+     25| function imported(state: core.CharacterLifeSessionState) {
+     26|   const decoded = persistence.deserializeCharacterLifeSave(envelope(st…
+     27|   expect(decoded.success, 'Valid v17 bond fixture imports through the …
+       |                                                                                    ^
+     28|   if (!decoded.success) throw Error(decoded.error.message); return dec…
+     29| }
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:39:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[68/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves bonds through existing city and NPC commands
+AssertionError: Valid v17 bond fixture imports through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-bonds-imports.test.ts:27:84
+     25| function imported(state: core.CharacterLifeSessionState) {
+     26|   const decoded = persistence.deserializeCharacterLifeSave(envelope(st…
+     27|   expect(decoded.success, 'Valid v17 bond fixture imports through the …
+       |                                                                                    ^
+     28|   if (!decoded.success) throw Error(decoded.error.message); return dec…
+     29| }
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:60:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[69/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves interaction report bytes while only adding state fields
+AssertionError: Valid v17 bond fixture imports through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-bonds-imports.test.ts:27:84
+     25| function imported(state: core.CharacterLifeSessionState) {
+     26|   const decoded = persistence.deserializeCharacterLifeSave(envelope(st…
+     27|   expect(decoded.success, 'Valid v17 bond fixture imports through the …
+       |                                                                                    ^
+     28|   if (!decoded.success) throw Error(decoded.error.message); return dec…
+     29| }
+ ❯ packages/simulation/src/__tests__/npc-bonds-imports.test.ts:79:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[70/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-homes.test.ts > NPC homes and v16 saves > starts New Game with no NPCs or profiles, 120 Gold, and both fixed L1 homes
+AssertionError: expected [ Array(2) ] to strictly equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+-   "tile-society-19",
+-   "tile-society-19",
++   "tile-society-18",
++   "tile-society-18",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-homes.test.ts:118:91
+    116|     expect([homeBeds(session.city, 'estate-1'), homeBeds(session.city,…
+    117|     const loaded = roundTrip(session);
+    118|     expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.s…
+       |                                                                                           ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[71/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves
+AssertionError: life-5-weeks.json: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts:120:57
+    118|     const decoded = persistence.deserializeCharacterLifeSave(bytes);
+    119|     expect(decoded.success, name).toBe(true); if (!decoded.success) th…
+    120|     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-soc…
+       |                                                         ^
+    121|     expect(decoded.state.player.needs.graceEndsWeek).toBe(old.city.wor…
+    122|     expect(Reflect.get(decoded.state.player, 'actions')).toStrictEqual…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[72/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > refuses forged v15 fields and invalid current logs without repairing or refilling
+AssertionError: expected 'city:city' to be 'characters:player' // Object.is equality
+
+Expected: "characters:player"
+Received: "city:city"
+
+ ❯ packages/simulation/src/__tests__/npc-interaction-imports.test.ts:166:57
+    164|     let error: unknown; try { persistence.recordsToSession(rows); } ca…
+    165|     expect(error).toBeInstanceOf(persistence.StoreRecordError);
+    166|     expect((error as persistence.StoreRecordError).ref).toBe('characte…
+       |                                                         ^
+    167|     expect(JSON.stringify(rows)).toBe(rowBytes);
+    168|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[73/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a valid imported full log cannot refill through clear rejoin or reload
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:76:97
+     74|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     75|   const decoded = deserializeCharacterLifeSave(text);
+     76|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     77|   if (!decoded.success) throw Error(decoded.error.message);
+     78|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:320:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[74/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > refuses stale revision and invalid payload atomically
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:76:97
+     74|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     75|   const decoded = deserializeCharacterLifeSave(text);
+     76|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     77|   if (!decoded.success) throw Error(decoded.error.message);
+     78|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:385:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[75/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request follows C2 choice rules atomically
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:76:97
+     74|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     75|   const decoded = deserializeCharacterLifeSave(text);
+     76|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     77|   if (!decoded.success) throw Error(decoded.error.message);
+     78|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:485:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP1: Order rest recovers an exhausted posted NPC exactly once
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:76:97
+     74|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     75|   const decoded = deserializeCharacterLifeSave(text);
+     76|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     77|   if (!decoded.success) throw Error(decoded.error.message);
+     78|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:506:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP2: Talk truncates imported fractional familiarity to an integer
+AssertionError: Valid v17 hand-authored fixture must import through the real codec: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ imported packages/simulation/src/__tests__/npc-interaction-simple.test.ts:76:97
+     74|   const text = JSON.stringify({ format: 'haven.character-life-session.…
+     75|   const decoded = deserializeCharacterLifeSave(text);
+     76|   expect(decoded.success, 'Valid v17 hand-authored fixture must import…
+       |                                                                                                 ^
+     77|   if (!decoded.success) throw Error(decoded.error.message);
+     78|   expect(decoded.state).toStrictEqual(state);
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:525:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-imports.test.ts > I003 carries exact ntr and body through city commands, NPC commands and both persistence paths
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-imports.test.ts:46:51
+     44|     body: { hand: { acts: { earlier: { player: 1000001 } }, how: { tog…
+     45|   Object.assign(state.npcs[1], { ntr: structuredClone(ZERO), body: {} …
+     46|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+     47|   let next = state;
+     48|   for (const fields of [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-imports.test.ts > I004 retains independent NPC records when an input shares the new nested objects
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/npc-ntr-imports.test.ts:73:51
+     71|   } };
+     72|   Object.assign(first, { ntr: shared, body }); Object.assign(second, {…
+     73|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+     74|   const before = JSON.stringify(state), result = executeCharacterLifeC…
+     75|     { type: 'NPC_ACTION', expectedRevision: state.city.revision, npcId…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/234]⎯
+
+ FAIL  packages/simulation/src/__tests__/smithy-data.test.ts > starts ruleset 09 with the exact active Specialist Smithy staffed by Makers
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/simulation/src/__tests__/smithy-data.test.ts:22:51
+     20| // Catches reserved Smithy, wrong tier/cost, and caps that do not foll…
+     21| it('starts ruleset 09 with the exact active Specialist Smithy staffed …
+     22|   expect(createSocietyState().society!.rulesetId).toBe('tile-society-1…
+       |                                                   ^
+     23|   expect(TRIAL_BUILDINGS.smithy).toEqual({name:'Smithy',operation:'soc…
+     24|   expect(SOCIETY_BUILDINGS.smithy).toEqual({tier:'specialist',staff:'m…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/234]⎯
+
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > preserves all v16 generator fields for fifty seeds and three sources
+AssertionError: expected [ 'character', 'traits', …(9) ] to strictly equal [ 'character', 'traits', …(10) ]
+
+- Expected
++ Received
+
+@@ -8,7 +8,6 @@
+    "intent",
+    "arc",
+    "secret",
+    "ntr",
+    "body",
+-   "condition",
+  ]
+
+ ❯ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:66:35
+     64|     ]);
+     65|     const made = core.generateNpc(row.seed, row.week, row.source, row.…
+     66|     expect(Object.keys(made.npc)).toStrictEqual(NPC_KEYS);
+       |                                   ^
+     67|     const secretFor = required<SecretFor>('secretFor'), id = secretFor…
+     68|     expect(Reflect.get(made.npc, 'intent')).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/234]⎯
+
+ FAIL  packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > keeps generated names, ids, stats and posts across world and life fixture hydration
+AssertionError: expected 'Idrel Emberloom · 47 · Technician fro…' to be 'Idrel Emberloom · 47 · Technician fro…' // Object.is equality
+
+Expected: "Idrel Emberloom · 47 · Technician from Ashfield · average height, average build · olive skin · cropped curly red hair · amber eyes · steady learner"
+Received: "Idrel Emberloom · 47 · Technician from Ashfield · average height, slim · deep brown skin · shoulder-length wavy black hair · green eyes · steady learner"
+
+ ❯ packages/core/src/character/__tests__/session.test.ts:194:8
+    192|     expect(s.npcs[0].character.id).toBe('npc_w1_guild_0');
+    193|     expect(describeShort({ character: s.npcs[0].character, profile: s.…
+    194|       .toBe('Idrel Emberloom · 47 · Technician from Ashfield · average…
+       |        ^
+    195|   });
+    196| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/234]⎯
+
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > new game appends the Player road and generated NPC intent arc and secret
+AssertionError: expected [ 'character', 'traits', …(9) ] to strictly equal [ 'character', 'traits', …(10) ]
+
+- Expected
++ Received
+
+@@ -8,7 +8,6 @@
+    "intent",
+    "arc",
+    "secret",
+    "ntr",
+    "body",
+-   "condition",
+  ]
+
+ ❯ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:156:32
+    154|   for (const source of ['guild', 'auction-house', 'slave-market'] as c…
+    155|     const first = core.generateNpc(42, 1, source, 0).npc, second = cor…
+    156|     expect(Object.keys(first)).toStrictEqual(['character', 'traits', '…
+       |                                ^
+    157|     expect(Reflect.get(first, 'interaction')).toStrictEqual(EMPTY_INTE…
+    158|     const interaction = Reflect.get(first, 'interaction') as { weeksNe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[84/234]⎯
+
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > starts v16 with two empty rooms and eight weeks of grace
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/mansion/__tests__/shape.test.ts:14:41
+     12| it('starts v16 with two empty rooms and eight weeks of grace', () => {
+     13|   const state = newGame();
+     14|   expect(state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                         ^
+     15|   expect(state.city.society!.mansion).toEqual({
+     16|     rooms: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[85/234]⎯
+
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > keeps bed capacity independent of furnishing slots and round-trips exact bytes
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ bedroom packages/core/src/mansion/__tests__/shape.test.ts:27:41
+     25| function bedroom() {
+     26|   const state = withNpcs(newGame(), NPC_TEST_KEYS);
+     27|   expect(state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                         ^
+     28|   const room: core.MansionRoom = { id: 'room-3', typeId: 'bedroom', le…
+     29|   state.city.society!.mansion.rooms.push(room);
+ ❯ packages/core/src/mansion/__tests__/shape.test.ts:40:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[86/234]⎯
+
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects hall-with-room in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects estate-without-room in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects unknown-room in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects too-many-residents in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects too-many-beds in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects too-many-furnishings in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects two-wives in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects needs-out-of-range in v16
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ bedroom packages/core/src/mansion/__tests__/shape.test.ts:27:41
+     25| function bedroom() {
+     26|   const state = withNpcs(newGame(), NPC_TEST_KEYS);
+     27|   expect(state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                         ^
+     28|   const room: core.MansionRoom = { id: 'room-3', typeId: 'bedroom', le…
+     29|   state.city.society!.mansion.rooms.push(room);
+ ❯ packages/core/src/mansion/__tests__/shape.test.ts:50:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[87/234]⎯
+
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects five Concubines in a valid Maids’ Quarters placement
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/mansion/__tests__/shape.test.ts:65:41
+     63| it('rejects five Concubines in a valid Maids’ Quarters placement', () …
+     64|   const state = newGame();
+     65|   expect(state.city.society!.rulesetId).toBe('tile-society-19');
+       |                                         ^
+     66|   const history = Array.from({ length: 5 }, (_, i) => ({ week: i + 1, …
+     67|   state.city.world.week = 9;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[88/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S001 allocates the exact v18 default with caught then lastView
+AssertionError: expected { lanes: [ { …(3) } ], …(12) } to strictly equal { lanes: [ { …(3) } ], …(13) }
+
+- Expected
++ Received
+
+@@ -19,7 +19,6 @@
+    "regulars": [],
+    "sharing": {
+      "core": 0,
+      "live": 0,
+    },
+-   "strayed": false,
+  }
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:47:17
+     45| it('S001 allocates the exact v18 default with caught then lastView', (…
+     46|   const empty = required<() => Ntr>('emptyNtr'), first = empty(), seco…
+     47|   expect(first).toStrictEqual(ZERO);
+       |                 ^
+     48|   expect(Object.keys(first)).toStrictEqual(Object.keys(ZERO));
+     49|   first.lanes[0].live = 7; first.sharing.live = 8; first.boundaries.st…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[89/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S002 preserves all main generator fields for fifty seeds and three sources
+AssertionError: expected [ 'character', 'traits', …(9) ] to strictly equal [ 'character', 'traits', …(10) ]
+
+- Expected
++ Received
+
+@@ -8,7 +8,6 @@
+    "intent",
+    "arc",
+    "secret",
+    "ntr",
+    "body",
+-   "condition",
+  ]
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:59:35
+     57|   for (const row of rows) {
+     58|     const made = core.generateNpc(row.seed, row.week, row.source, row.…
+     59|     expect(Object.keys(made.npc)).toStrictEqual(NPC_KEYS);
+       |                                   ^
+     60|     const augmented = made.npc as core.WorldNpc & { ntr: Ntr; body: Bo…
+     61|     expect(augmented.ntr).toStrictEqual(ZERO);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[90/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects missing strangers
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects lane order
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects lane without regular
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects live below core
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects live 101
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects fractional live
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects nonfinite live
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects negative core
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects sharing below core
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects sharing 101
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects duplicate lane
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects unknown regular class
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects choice without planned
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects legacy watch
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects caught 4
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects caught negative
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects caught fractional
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects missing caught
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects missing lastView
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects unknown lastView
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects unknown boundary lane
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects unknown discovered lane
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects duplicate discovered lane
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects confrontation unknown lane
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects unknown tier
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects extra state key
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects negative pleas
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S003 rejects fractional pleas
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:99:26
+     97| it.each(badNtr)('S003 rejects %s', (_name, path, value, remove) => {
+     98|   const valid = required<(raw: unknown, week: number) => boolean>('isN…
+     99|   expect(valid(good, 7)).toBe(true);
+       |                          ^
+    100|   const bad = structuredClone(good); put(bad, path, value, remove);
+    101|   expect(valid(bad, 7)).toBe(false); expect(good).toStrictEqual(twoLan…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[91/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S004 refuses a fourth regular and a sixth confrontation
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:105:51
+    103| it('S004 refuses a fourth regular and a sixth confrontation', () => {
+    104|   const valid = required<(raw: unknown, week: number) => boolean>('isN…
+    105|   const good = twoLanes(); expect(valid(good, 7)).toBe(true);
+       |                                                   ^
+    106|   const many = structuredClone(good);
+    107|   for (const id of ['r2', 'r3', 'r4']) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[92/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S005 accepts lastView null and caught endpoints
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S005 accepts lastView shadow and caught endpoints
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S005 accepts lastView blur and caught endpoints
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S005 accepts lastView both and caught endpoints
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S005 accepts lastView him and caught endpoints
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S005 accepts lastView her and caught endpoints
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:117:97
+    115| it.each([null, 'shadow', 'blur', 'both', 'him', 'her'])('S005 accepts …
+    116|   const valid = required<(raw: unknown, week: number) => boolean>('isN…
+    117|   for (const caught of [0, 3]) expect(valid({ ...structuredClone(ZERO)…
+       |                                                                                                 ^
+    118| });
+    119| it.each([6, 7, 8, 9])('S006 bounds planned week %s to current or next'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[93/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S006 bounds planned week 7 to current or next
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S006 bounds planned week 8 to current or next
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:122:27
+    120|   const valid = required<(raw: unknown, week: number) => boolean>('isN…
+    121|   state.planned = { week, kind: 'encounter', laneId: 'r1', venue: 'bro…
+    122|   expect(valid(state, 7)).toBe(week === 7 || week === 8);
+       |                           ^
+    123| });
+    124| const counterCases: [string, Record<string, number>, Body][] = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[94/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S012 requires both fields on every NPC and rejects Mansion planned state
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:221:51
+    219|   const state = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1));
+    220|   Object.assign(state.npcs[0], { ntr: structuredClone(ZERO), body: {} …
+    221|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+    222|   for (const key of ['ntr', 'body']) {
+    223|     const bad = structuredClone(state); Reflect.deleteProperty(bad.npc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[95/234]⎯
+
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S015 rejects a whole NPC session with body broken sum
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S015 rejects a whole NPC session with body missing how
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:265:51
+    263|     hand: { acts: { handjob: { player: 1 } }, how: { together: 1, chea…
+    264|   } });
+    265|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+    266|   Reflect.set(state.npcs[0], 'body', body);
+    267|   expect(core.isCharacterLifeSessionState(state)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[96/234]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 0 week 1 from guild slot 0
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 42 week 3 from auction-house slot 2
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 4 from slave-market slot lot
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 1 from auction-house slot lot
+AssertionError: expected undefined to be defined
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts:65:54
+     63|     const { interaction, intent, arc, secret, ntr, body, condition, ..…
+     64|     const witness = basePins.find(row => row.seed === seed && row.week…
+     65|     expect(witness).toBeDefined(); expect(condition).toBeDefined();
+       |                                                      ^
+     66|     expect(sha({ ...generated, npc, profile: { ...generated.profile, a…
+     67|     expect(api.npcValueMilli(generated.npc, source, slot === 'lot')).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[97/234]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-life.test.ts > seeded life and ages > initializes generated live NPC records with interaction last and isolates nested state
+AssertionError: expected [ 'character', 'traits', …(9) ] to deeply equal [ 'character', 'traits', …(10) ]
+
+- Expected
++ Received
+
+@@ -8,7 +8,6 @@
+    "intent",
+    "arc",
+    "secret",
+    "ntr",
+    "body",
+-   "condition",
+  ]
+
+ ❯ packages/core/src/world/__tests__/npc-life.test.ts:94:32
+     92|     expect(first.npcs.map(n => api.npcAge(n.life, 1))).toEqual(first.n…
+     93|     for (const npc of first.npcs) {
+     94|       expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTi…
+       |                                ^
+     95|       expect(api.isNpcLife(npc.life)).toBe(true);
+     96|       expect(api.isNpcHousehold(npc.household)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[98/234]⎯
+
+ FAIL  packages/core/src/world/__tests__/session.test.ts > matches all 90 scenario tiles for seed 0
+ FAIL  packages/core/src/world/__tests__/session.test.ts > matches all 90 scenario tiles for seed 4294967295
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/world/__tests__/session.test.ts:32:48
+     30|     { defId: 'epic-ring-npc', priceMilli: 40000 },
+     31|     { defId: 'epic-shoes-npc', priceMilli: 40000 },
+     32|   ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-19');
+       |                                                ^
+     33|   expect(s.outside.actors).toEqual(['player', 'ai-1', 'ai-2']);
+     34|   const lootIds = loot.split(' ');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[99/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/crime.test.ts > starts v6 with neutral standing and no fall cause
+AssertionError: expected [ 'tile-society-18', 50, null ] to deeply equal [ 'tile-society-19', 50, null ]
+
+- Expected
++ Received
+
+  [
+-   "tile-society-19",
++   "tile-society-18",
+    50,
+    null,
+  ]
+
+ ❯ packages/core/src/trial/__tests__/crime.test.ts:7:151
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[100/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/crisis.test.ts > starts v4 calm with no card
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/trial/__tests__/crisis.test.ts:6:22
+      4| it('starts v4 calm with no card', () => {
+      5|  const s=createSocietyState().society!;
+      6|  expect(s.rulesetId).toBe('tile-society-19');
+       |                      ^
+      7|  expect(s.crisis).toEqual({fallCause:null,stage:'none',weeksInStage:0,…
+      8|  expect(s.pendingCard).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[101/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/items.test.ts > starts society v9 with a deterministic 4/2/2 market and an empty inventory
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/trial/__tests__/items.test.ts:9:50
+      7| const base={management:50,technical:50,medical:50,combat:50,negotiatio…
+      8| it('starts society v9 with a deterministic 4/2/2 market and an empty i…
+      9|  expect(createSocietyState().society!.rulesetId).toBe('tile-society-19…
+       |                                                  ^
+     10|  const s=api.createItemsState(42);expect(s).toEqual(api.createItemsSta…
+     11|  for(const [r,n] of Object.entries({common:4,rare:2,epic:2}))expect(s.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[102/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/law.test.ts > initializes v6 laws and refuses v5
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/trial/__tests__/law.test.ts:12:29
+     10| it('initializes v6 laws and refuses v5', () => {
+     11|   const society = createSocietyState().society!;
+     12|   expect(society.rulesetId).toBe('tile-society-19');
+       |                             ^
+     13|   expect(society.laws).toEqual({ active: [], votedWeek: null, repealed…
+     14|   expect(isSocietyState({ ...society, rulesetId: 'tile-society-05' }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[103/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/order.test.ts > creates isolated v3 order and three research topics
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/trial/__tests__/order.test.ts:33:31
+     31| it('creates isolated v3 order and three research topics', () => {
+     32|  const s = createSocietyState();
+     33|  expect(s.society!.rulesetId).toBe('tile-society-19');
+       |                               ^
+     34|  expect(s.society!.order).toEqual({ security: 30, crime: 10, authority…
+     35|  expect(RESEARCH_TOPICS).toEqual(['deep-mining','watch-patrols','barra…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[104/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/outside.test.ts > creates isolated society v3 outside state, full deposits and zero stocks
+AssertionError: expected 'tile-society-18' to be 'tile-society-19' // Object.is equality
+
+Expected: "tile-society-19"
+Received: "tile-society-18"
+
+ ❯ packages/core/src/trial/__tests__/outside.test.ts:21:22
+     19|  expect(city.tiles).toHaveLength(75);
+     20|  expect(city.tiles.slice(0,30).map(t=>t.id)).toEqual(OUTSIDE_PLOTS.map…
+     21|  expect(s.rulesetId).toBe('tile-society-19');
+       |                      ^
+     22|  expect(s.stocksMilli).toEqual({stone:0,wool:0,cloth:0,herbs:0});
+     23|  expect(s.research).toEqual({topic:null,progressMilli:{'deep-mining':0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[105/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/society-p7b.test.ts > uses the v16 ruleset and refuses the v10 checkpoint unchanged
+ FAIL  packages/core/src/trial/__tests__/society-p7b.test.ts > uses the v16 ruleset and refuses the v11 checkpoint unchanged
+AssertionError: expected [ Array(2) ] to strictly equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+-   "tile-society-19",
+-   "tile-society-19",
++   "tile-society-18",
++   "tile-society-18",
+  ]
+
+ ❯ packages/core/src/trial/__tests__/society-p7b.test.ts:92:75
+     90|   if (!encoded.success) throw Error(encoded.error.message);
+     91|   const envelope = JSON.parse(encoded.text);
+     92|   expect([envelope.cityRulesetId, envelope.state.city.society.rulesetI…
+       |                                                                           ^
+     93|   const source = readFileSync(oldSave(version), 'utf8');
+     94|   expect(deserializeCharacterLifeSave(source)).toStrictEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[106/234]⎯
+
+ FAIL  packages/core/src/trial/__tests__/society.test.ts > creates the spec section 3 new game
+AssertionError: expected { rulesetId: 'tile-society-18', …(21) } to deeply equal { rulesetId: 'tile-society-19', …(21) }
+
+- Expected
++ Received
+
+@@ -404,11 +404,11 @@
+        "deep-mining": 0,
+        "watch-patrols": 0,
+      },
+      "topic": null,
+    },
+-   "rulesetId": "tile-society-19",
++   "rulesetId": "tile-society-18",
+    "satisfaction": {
+      "bound": 80,
+      "free": 80,
+      "luminaries": 80,
+      "makers": 80,
+
+ ❯ packages/core/src/trial/__tests__/society.test.ts:7:21
+      5| it('creates the spec section 3 new game', () => {
+      6|   const s = createSocietyState();
+      7|   expect(s.society).toEqual({
+       |                     ^
+      8|     rulesetId: 'tile-society-19', difficulty: 'normal', standing:50,
+      9|     acquisition: { week: 0, stock: [], lots: [], departures: [] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[107/234]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T06:49:42.788Z
+PASS: RED: command exits non-zero
+
+Phase completed: d1b-pins-red
+UTC end: 2026-12-22T06:49:42.791Z
