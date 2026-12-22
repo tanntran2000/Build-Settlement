@@ -298,3 +298,20 @@ D3 and D4 also add their commands to guard-bot/commands.ts. Every PR also touche
 ## Order after P7-DESC
 
 P6-C is next, then P7-H, P7-F, P7-G. The roadmap PR on `main` records this.
+
+## Corrections
+
+### Correction 1 (2026-12-22): D1 after its Step 0
+
+The owner (Tân) approved these four items, verbatim: "Duyệt cả 4 theo A". Source: the Builder's Step 0 packet in `docs/codex-handoff/carry-over/p7desc-d1-local/` (mailbox `8643cb3b`), checked by the Orchestrator.
+
+1. **Allowlist.** D1 covers the 94 paths of `allowlist.json` plus `packages/core/src/character/__tests__/session.test.ts` (95 paths). The Orchestrator found that file with a trial run on `2d9baa37`: line 194 pins the look of a generated NPC, which changes with the wider lists. The trial changed the look lists, the ruleset id and the new keys; every other failing file was already covered by the list.
+2. **Split.** D1 becomes two PRs, each from the latest `main`:
+   - **D1a** `feat/p7desc-d1a-condition-data` = Task D1.1, plus `condition/types.ts` with the Decision 2 types, because the catalog type uses them.
+   - **D1b** `feat/p7desc-d1b-condition-state` = Tasks D1.2 and D1.3 together. State never merges without its upgrade.
+3. **Environment.** The Builder reuses the existing `p7e-e4b` worktree folder on TUF with a new branch. The branch `feat/p7e-e4b-ntr-body-history` stays. Nothing is deleted.
+4. **Contract details.**
+   - `careWeek` and `surgeryWeek` are null or safe integers from 1 to the saved week.
+   - `perfume.untilWeek` is a safe integer ≥ the saved week, like marks.
+   - `meanWear` keeps fractions.
+   - The skin, eye, hair, face, feature and build lists take every catalog id. **`appearance.outfit` stays `["role_default"]`**, and height, weight and measurements stay as they are: the spec (§12) does not ask for random clothes, and D3 and D5 own what an NPC wears.
