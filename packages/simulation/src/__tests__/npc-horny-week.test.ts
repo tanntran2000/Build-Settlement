@@ -213,9 +213,21 @@ it('D2_Y10 clears only below25 in every lane plus completed attention, then clea
     if (outcome) s.player.actions.entries = [{ seq: 0, action: outcome === 'refused' ? 'date' : 'talk', npcId: n.character.id, outcome }];
     rolls(salt => salt.startsWith('ntr-plan:') ? [0, 0.999999, 0, 0, 0] : undefined);
     const r = interaction(s), after = r.session.npcs[0]; expect(after.ntr.strayed).toBe(!clear);
-    if (clear) expect([after.ntr.planned, after.ntr.choice]).toStrictEqual([null, null]);
-    else expect(after.ntr.planned).not.toBeNull();
+    const warnings = (r.report?.ntr ?? []).filter(row => row.line === 'warning').map(row => row.npcId);
+    if (clear) expect([after.ntr.planned, after.ntr.choice, warnings]).toStrictEqual([null, null, []]);
+    else { expect(after.ntr.planned).not.toBeNull(); expect(warnings).toStrictEqual([n.character.id]); }
   }
+});
+it('D2_Y10 a cancelled plan takes only its own warning out of the report', () => {
+  const s = fixture(2), [cleared, other] = s.npcs, week = s.city.world.week;
+  for (const n of s.npcs) { n.life.arousal = 0; n.ntr.strayed = true; }
+  cleared.ntr.planned = { week, kind: 'harassment', part: 'mouth', laneId: 'strangers', venue: 'post', absent: false };
+  s.player.actions.entries = [{ seq: 0, action: 'talk', npcId: cleared.character.id, outcome: 'done' }];
+  rolls(salt => salt.startsWith('ntr-plan:') ? [0, 0.999999, 0, 0, 0] : undefined);
+  const r = interaction(s), rows = r.report!.ntr!;
+  expect(r.session.npcs.map(n => [n.ntr.strayed, n.ntr.planned === null])).toStrictEqual([[false, true], [true, false]]);
+  expect(rows.filter(row => row.line === 'warning').map(row => row.npcId)).toStrictEqual([other.character.id]);
+  expect(rows.some(row => row.npcId === cleared.character.id), 'the row of the resolved event stays').toBe(true);
 });
 it('D2_Y11 500 fixed seeds forbid unapproved Encounter from affection81 at NTR entry', () => {
   const template = fixture(); template.npcs[0].life.arousal = 0; Object.assign(template.npcs[0].character.relationshipToPlayer, { affection: 81, attraction: 80 });
