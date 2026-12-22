@@ -62,3 +62,12 @@ Tone, Tân 2026-12-22: "Gợi hình" (evocative, 1–2 sentences per section; re
 8. **Body history tab** (E4b) already has five part cards with image frames. The body map replaces its grid and keeps the details page.
 9. **Intimate slots** (nipple, vagina, anus; NPC only) were decided 2026-11-11 for accessories; bra and panties are new, separate slots.
 10. **Roadmap:** the fixed order of 2026-12-17 has P6-C after P7-G; moving it needs his explicit OK.
+
+Owner, Tân 2026-12-22, on conflict 1: he chose A, everyday harassment for every NPC who works outside the Mansion (chance from outfit and scent; it wears the body and adds Stress), and added, verbatim: "Nếu như NPC quá Horny và quá lâu ko quan hệ hoặc có sự quan tâm từ Player thì khả năng NPC sẽ tự kiếm đàn ông khác bên ngoài và tự từ từ đi vào NTR. Nhưng với độ thiện cảm cao >80% thì NPC chỉ làm masturbate chứ ko kiếm đàn ông ngoài. Lúc này event ham muốn Player sẽ xuất hiện".
+
+What this changes on `main`:
+- P7-E lets only NPCs with bond >= 40 onto the route. A very horny, long-neglected NPC with a lower bond may now enter it too.
+- P7-E lets very close NPCs (80+) count as neglected after only 4 weeks. Above 80 affection she now never seeks men; she relieves herself and asks for the Player.
+- The request notice exists (P7-C: Arousal >= 80, affection >= 40; ignored or refused = affection -3). So ignoring a woman above 80 lowers her affection until the protection ends. No extra rule is needed.
+
+Claude's proposals, not yet confirmed: Horny = Arousal >= 80; "too long" = 6 weeks without attention; self-relief halves Arousal and causes no wear; harassment can still happen above 80; Mansion stays exempt; five PRs because the scope grew.
