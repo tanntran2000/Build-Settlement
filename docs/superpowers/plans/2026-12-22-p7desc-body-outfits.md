@@ -316,9 +316,9 @@ The owner (Tân) approved these four items, verbatim: "Duyệt cả 4 theo A". S
    - `meanWear` keeps fractions.
    - The skin, eye, hair, face, feature and build lists take every catalog id. **`appearance.outfit` stays `["role_default"]`**, and height, weight and measurements stay as they are: the spec (§12) does not ask for random clothes, and D3 and D5 own what an NPC wears.
 
-### Correction 2 (2026-12-22, DRAFT): new PR D1c, an NPC's figure fits her build
+### Correction 2 (2026-12-22): new PR D1c, an NPC's figure fits her build
 
-The owner (Tân) asked for this PR, verbatim: "Thêm PR vóc dáng", after his art direction in `docs/superpowers/specs/2026-12-22-p7art-direction-notes.md`. **The numbers below wait for his approval; no code before that.**
+The owner (Tân) asked for this PR, verbatim: "Thêm PR vóc dáng", after his art direction in `docs/superpowers/specs/2026-12-22-p7art-direction-notes.md`. He approved the numbers below on 2026-12-22, verbatim: "Duyệt số vóc dáng".
 
 **Why.** Build, height, weight and measurements are rolled independently, so a heavy-set NPC can be 174 cm and 55 kg, and one NPC in three has no measurements. Descriptions (D5) and pictures (P7-ART) need a figure that agrees with itself.
 
