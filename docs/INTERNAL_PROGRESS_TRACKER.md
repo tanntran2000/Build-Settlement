@@ -2038,3 +2038,25 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt khung P7-DESC"; "Duyệt spec v0.2"; "Duyệt plan, giao D1"; "Duyệt cả 4 theo A" (Correction 1); and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** No assertion was weakened. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** D1b (condition state, wider looks, ruleset 19 and the v18 upgrade) is with the Builder.
+
+## P7-DESC D1b NPC condition state, wider looks and ruleset 19 — PR #153 G6 (2026-12-22 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `3bd5b84`.
+
+- **What changed.** D1b, per plan Tasks D1.2 and D1.3 and Correction 1 (`17de581a`). 91 paths, +1,560 / −201. Each NPC gets `condition` and `ntr.strayed`; new NPCs draw from every look in the catalog; saves move from ruleset 18 to 19, and v14 to v17 chain through. No weekly wear, command, price or screen yet.
+- **Merge.** PR #153 (`feat/p7desc-d1b-condition-state`) merged under G5 at 2026-12-22T08:40:47Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `3bd5b84cf37014a1f41f80f71c6d64d154655430`, with parents `118ab4f` and `3fe7ee8`.
+  - Accepted head: `3fe7ee8a1a94ecb0e46cdee592a14f91dd9d7691`.
+- **Trees.** The merge tree `455fef910370de68e9612f73026b12c4bc672b6a` is identical to the accepted head tree `455fef910370de68e9612f73026b12c4bc672b6a`.
+- **Main CI.** Quality Gate run [51013193534](https://github.com/tanntran2000/Build-Settlement/actions/runs/51013193534) (push, at the merge SHA). SUCCESS:
+  - unit: 4,986/4,986 tests;
+  - smoke: 610/610 (23.3 min).
+- **Pre-merge.**
+  - Tester (cloud) at `3fe7ee8a`: gates 1–7 exit 0, unit 4,986, architecture 154; full `CI=1` smoke 610/610 (Chromium override, 3 workers).
+  - Builder (TUF): gates 7/7; smoke 610; first download 212,760 B gzip; save with 100 NPCs 615,157 B.
+  - PR CI: run 51008325761 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2a317e-f70c-83ec-8ee0-2fb3aad1d028`. TASK-23 **PASS**, no findings (report `60ca5e55`, Claude review `df67829b`).
+- **Evidence.** [`docs/verification/p7desc-d1b-pr153/`](https://github.com/tanntran2000/Build-Settlement/tree/b2c998e3e6bd9b09b30ee115ba06431dda26de22/docs/verification/p7desc-d1b-pr153) on `docs/p7-npc-design` (`b2c998e`).
+- **Owner instructions** (verbatim): "Duyệt khung P7-DESC"; "Duyệt spec v0.2"; "Duyệt plan, giao D1"; "Duyệt cả 4 theo A" (Correction 1); and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Three Builder HOLDs (unlisted UI shape pins, evidence script buffer, slow provenance test), each released after a cloud trial. No threshold or time limit was loosened. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** D1c (figure follows build, plan Correction 2; "Thêm PR vóc dáng", "Duyệt số vóc dáng") is with the Builder. D2 follows.
