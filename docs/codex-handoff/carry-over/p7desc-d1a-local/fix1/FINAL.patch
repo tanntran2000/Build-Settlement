@@ -1,0 +1,60 @@
+diff --git a/packages/core/src/condition/__tests__/npc-condition-data.test.ts b/packages/core/src/condition/__tests__/npc-condition-data.test.ts
+index 814c85c46cca5de8ff326d0852bae071444f8eed..46d3d4523d669d8fd97de125cba292b996b597d0 100644
+--- a/packages/core/src/condition/__tests__/npc-condition-data.test.ts
++++ b/packages/core/src/condition/__tests__/npc-condition-data.test.ts
+@@ -106,6 +106,23 @@ it.each(templates)('D108 requires every documented placeholder in %s', (key, tok
+     rejects(changed('text.' + key, EXPECTED.text[key].replace(token, '')), 'text.' + key, 'missing placeholder ' + token);
+   rejects(changed('text.' + key, EXPECTED.text[key] + ' {unknown}'), 'text.' + key, 'unknown placeholder');
+ });
++it.each(['{pa{name}rt}', '{name} {pa{name}rt}'])('D110 does not join text fragments into a placeholder: %s', value => {
++  rejects(changed('text.warn', value), 'text.warn', 'missing placeholder {part}');
++});
++it('D110 rejects a broken fragment beside every required placeholder', () => {
++  rejects(changed('text.warn', '{name} {part} {pa{name}rt}'), 'text.warn', 'unknown placeholder');
++});
++it.each(['getter', 'value'])('D111 rejects a missing field that Object.prototype would supply: %s', kind => {
++  const raw = structuredClone(EXPECTED); Reflect.deleteProperty(raw.wear, 'rest');
++  let reads = 0, error: unknown;
++  Object.defineProperty(Object.prototype, 'rest', kind === 'getter'
++    ? { configurable: true, get() { reads++; return 2; } } : { configurable: true, value: 2 });
++  try { validateNpcCondition(raw); } catch (caught) { error = caught; }
++  finally { Reflect.deleteProperty(Object.prototype, 'rest'); }
++  expect(reads).toBe(0);
++  expect(error).toBeInstanceOf(CatalogError);
++  expect((error as Error).message).toBe('npc-condition.json#wear.rest: expected integer >= 0');
++});
+ it.each([
+   ['extra', 0, 'extra', 'unexpected field'],
+   ['wear.extra', 0, 'wear.extra', 'unexpected field'],
+diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+index 0bc9724202c034561be02d9222e20e343c548146..607d0413dfb98e22e834282eb1915b50f4bf501e 100644
+--- a/packages/core/src/data/validate.ts
++++ b/packages/core/src/data/validate.ts
+@@ -517,7 +517,7 @@ function object(shape: Record<string, Rule>): Rule {
+             if (!Object.hasOwn(shape, key))
+                 fail(ref, child(field, key), 'unexpected field');
+         for (const [key, rule] of Object.entries(shape))
+-            rule(fields[key], ref, child(field, key));
++            rule(Object.hasOwn(fields, key) ? fields[key] : undefined, ref, child(field, key));
+     };
+ }
+ function tuple(rules: Rule[]): Rule {
+@@ -1593,12 +1593,12 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
+     };
+     const template = (...tokens: string[]): Rule => (raw, file, field) => {
+         text(raw, file, field);
+-        let remaining = raw as string;
+-        for (const token of tokens) {
+-            if (!remaining.includes(token)) fail(file, field, 'missing placeholder ' + token);
+-            remaining = remaining.replaceAll(token, '');
+-        }
+-        if (/[{}]/.test(remaining)) fail(file, field, 'unknown placeholder');
++        const source = raw as string;
++        for (const token of tokens)
++            if (!source.includes(token)) fail(file, field, 'missing placeholder ' + token);
++        // A space keeps the text around a removed token from joining into a new one.
++        if (/[{}]/.test(tokens.reduce((rest, token) => rest.replaceAll(token, ' '), source)))
++            fail(file, field, 'unknown placeholder');
+     };
+     const group: Rule = (raw, file) => {
+         const entries = readDenseArray(raw);

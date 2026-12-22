@@ -1,0 +1,95 @@
+HEAD: 59f64f5109c278fb449e4daa5fbff26fa94323e9
+Tree: 97e08a18a2bde7805ef762856c5302e8bede3235
+Base: 59f64f5109c278fb449e4daa5fbff26fa94323e9
+Branch: feat/p7desc-d1a-condition-data
+Phase: d1a-fix1-red
+UTC start: 2026-12-22T05:33:33.296Z
+
+UTC start: 2026-12-22T05:33:33.298Z
+Command: npx vitest run packages/core/src/condition
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts (48 tests | 5 failed) 57ms
+   × D110 does not join text fragments into a placeholder: {pa{name}rt} 4ms
+   × D110 does not join text fragments into a placeholder: {name} {pa{name}rt} 1ms
+   × D110 rejects a broken fragment beside every required placeholder 1ms
+   × D111 rejects a missing field that Object.prototype would supply: getter 3ms
+   × D111 rejects a missing field that Object.prototype would supply: value 1ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 43 passed (48)
+   Start at  12:33:34
+   Duration  873ms (transform 484ms, setup 0ms, import 625ms, tests 57ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D110 does not join text fragments into a placeholder: {pa{name}rt}
+ FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D110 does not join text fragments into a placeholder: {name} {pa{name}rt}
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ rejects packages/core/src/condition/__tests__/npc-condition-data.test.ts:50:17
+     48|   let error: unknown;
+     49|   try { validateNpcCondition(raw); } catch (caught) { error = caught; }
+     50|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+     51|   expect((error as Error).message).toBe(`npc-condition.json#${path}: $…
+     52| }
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts:110:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D110 rejects a broken fragment beside every required placeholder
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ rejects packages/core/src/condition/__tests__/npc-condition-data.test.ts:50:17
+     48|   let error: unknown;
+     49|   try { validateNpcCondition(raw); } catch (caught) { error = caught; }
+     50|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+     51|   expect((error as Error).message).toBe(`npc-condition.json#${path}: $…
+     52| }
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts:113:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D111 rejects a missing field that Object.prototype would supply: getter
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts:122:17
+    120|   try { validateNpcCondition(raw); } catch (caught) { error = caught; }
+    121|   finally { Reflect.deleteProperty(Object.prototype, 'rest'); }
+    122|   expect(reads).toBe(0);
+       |                 ^
+    123|   expect(error).toBeInstanceOf(CatalogError);
+    124|   expect((error as Error).message).toBe('npc-condition.json#wear.rest:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D111 rejects a missing field that Object.prototype would supply: value
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts:123:17
+    121|   finally { Reflect.deleteProperty(Object.prototype, 'rest'); }
+    122|   expect(reads).toBe(0);
+    123|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+    124|   expect((error as Error).message).toBe('npc-condition.json#wear.rest:…
+    125| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T05:33:35.488Z
+PASS: RED: command exits non-zero
+
+Phase completed: d1a-fix1-red
+UTC end: 2026-12-22T05:33:35.489Z
