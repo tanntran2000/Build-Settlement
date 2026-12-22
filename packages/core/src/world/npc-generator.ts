@@ -51,9 +51,17 @@ function drawDistinct<T>(random: Random, values: readonly T[], count: number): T
   return Array.from({ length: count }, () => remaining.splice(Math.floor(random() * remaining.length), 1)[0]);
 }
 
-function drawAppearance(random: Random): CharacterProfile['appearance'] {
-  const a = NPC_GENERATOR_CATALOG.appearance;
-  const result: CharacterProfile['appearance'] = {
+function drawSize(random: Random, sizes: Readonly<Record<string, { share: number; overWaistCm: readonly [number, number] }>>): number {
+  const rows = Object.values(sizes);
+  let roll = random() * 100;
+  const row = rows.find(({ share }) => (roll -= share) < 0) ?? rows[rows.length - 1];
+  return drawRange(random, row.overWaistCm);
+}
+
+// Height, body mass and waist keep the three main-stream draws they had; bust and hips use their own stream.
+function drawAppearance(random: Random, seed: number, id: string): CharacterProfile['appearance'] {
+  const { appearance: a, figure } = NPC_GENERATOR_CATALOG;
+  const look = {
     presentation: drawOne(random, a.presentation),
     skinTone: drawOne(random, a.skinTone),
     eyeColor: drawOne(random, a.eyeColor),
@@ -61,12 +69,13 @@ function drawAppearance(random: Random): CharacterProfile['appearance'] {
       texture: drawOne(random, a.hair.texture), style: drawOne(random, a.hair.style) },
     face: { shape: drawOne(random, a.face.shape), features: [...drawOne(random, a.face.features)] },
     build: drawOne(random, a.build),
-    heightCm: drawOne(random, a.heightCm),
-    weightKg: drawOne(random, a.weightKg),
-    outfit: drawOne(random, a.outfit),
   };
-  const measurements = drawOne(random, a.measurements);
-  return measurements ? { ...result, measurements: { ...measurements } } : result;
+  const build = figure.builds[look.build], heightCm = drawRange(random, figure.heightCm);
+  const weightKg = Math.round(drawRange(random, build.bmi10) * heightCm ** 2 / 100_000);
+  const outfit = drawOne(random, a.outfit), waistCm = drawRange(random, build.waistCm);
+  const sizes = npcLifeRandom(seed, id + ':figure');
+  const chestCm = waistCm + drawSize(sizes, figure.bust), hipsCm = waistCm + drawSize(sizes, figure.hips);
+  return { ...look, heightCm, weightKg, outfit, measurements: { chestCm, waistCm, hipsCm, disclosure: 'unknown' } };
 }
 
 function rollPast(life: WorldNpc['life'], random: Random, range: readonly [number, number]): void {
@@ -119,7 +128,7 @@ export function generateNpc(seed: number, week: number, source: AcquisitionSourc
   const affection = drawRange(random, row.affection);
   const preference = { id: drawOne(random, catalog.preferences), strength: drawRange(random, P7B_TRIAL.statRange) };
   const flaw = { id: drawOne(random, catalog.flaws), strength: drawRange(random, P7B_TRIAL.statRange) };
-  const appearance = drawAppearance(random);
+  const appearance = drawAppearance(random, seed, id);
   rollPast(life, random, row.past);
   const [minimumWage, maximumWage] = P7B_TRIAL.wageMilli;
   const contract = row.status === 'servant' ? {
