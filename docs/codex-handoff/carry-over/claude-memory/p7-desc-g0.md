@@ -1,6 +1,6 @@
 ---
 name: p7-desc-g0
-description: P7-DESC (NPC descriptions, outfits, body condition) G0 brainstorm with Tân, 2026-12-22; frame APPROVED, spec v0.2 waiting for G1, no code yet
+description: P7-DESC (NPC descriptions, outfits, body condition) G0 brainstorm with Tân, 2026-12-22; frame APPROVED, spec v0.2 APPROVED, plan waiting for approval, no code yet
 metadata:
   type: project
 ---
@@ -77,3 +77,5 @@ Claude's proposals, not yet confirmed: Horny = Arousal >= 80; "too long" = 6 wee
 Spec v0.1: `docs/superpowers/specs/2026-12-22-p7desc-body-outfits-design.md` on `docs/p7-npc-design`, waiting for his G1 approval. Then the plan, his approval, and only then the Builder. Five PRs. Everyday harassment adds 10 wear and blocks rest that week, because one a week would otherwise never wear a part.
 
 Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông: Ko cần có cảnh báo nhưng sẽ biểu thị trên lịch sử". Spec v0.2: straying happens in the same End Week with no warning, report line or choice; it shows only in her History and Body details. P7-E events that follow keep their warnings. G1 still open.
+
+**G1 spec APPROVED 2026-12-22**, Tân verbatim: "Duyệt spec v0.2". Plan written: `docs/superpowers/plans/2026-12-22-p7desc-body-outfits.md` on `docs/p7-npc-design`, five PRs D1–D5, waiting for his approval. The plan lists 7 points where it differs from the spec (saved weekly load, one-ointment check, allowed Encounters above 80 affection, counter keys, sale scent, surgery timing, Casual notice). After approval: send D1 Step 0 to T3 on TUF.
