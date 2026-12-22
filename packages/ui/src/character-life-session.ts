@@ -1,5 +1,5 @@
 ﻿import { SOCIETY_RULESET, type CharacterLifeSessionState, isCharacterLifeSessionState } from '@haven/core';
-import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
+import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, upgradeV18Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
 import { createIndexedDbGameStore } from './indexeddb-store.js';
 import { prepareNpcWorldSessionLoad } from './world-npc-session.js';
 export const CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY = 'haven.character-life-session-society.checkpoint.v1';
@@ -47,7 +47,8 @@ export function prepareCharacterLifeLoad(live: CharacterLifeSessionState, loaded
     const captured = version === V14_RULESET ? upgradeV14Session(snapshot, savedSessionWeek(snapshot))
       : version === V15_RULESET ? upgradeV15Session(snapshot, savedSessionWeek(snapshot))
       : version === V16_RULESET ? upgradeV16Session(snapshot, savedSessionWeek(snapshot))
-      : version === V17_RULESET ? upgradeV17Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
+      : version === V17_RULESET ? upgradeV17Session(snapshot, savedSessionWeek(snapshot))
+      : version === V18_RULESET ? upgradeV18Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
     if (!isCharacterLifeSessionState(captured)) return fail('Checkpoint must contain a valid complete Character Life session in Planning.');
     const base = prepareNpcWorldSessionLoad(live, { city: captured.city,outside: captured.outside,npcs: captured.npcs,bonds: captured.bonds },expectedRevision);
     if (!base.success) return base;
@@ -95,7 +96,7 @@ export function readLocalCharacterLife(deps?: CheckpointDeps): Promise<{ success
     catch (error) { if (deps) throw error; d.store = createMemoryGameStore(); markVolatile(d); marker = null; }
     const records = await d.store.read('main');
     let loaded = records ? readStoredCheckpoint(records) : fail(NONE);
-    if (!marker && (!records || (loaded.success && !identifiesRuleset(records, V14_RULESET) && !identifiesRuleset(records, V15_RULESET) && !identifiesRuleset(records, V16_RULESET) && !identifiesRuleset(records, V17_RULESET)))) {
+    if (!marker && (!records || (loaded.success && !identifiesRuleset(records, V14_RULESET) && !identifiesRuleset(records, V15_RULESET) && !identifiesRuleset(records, V16_RULESET) && !identifiesRuleset(records, V17_RULESET) && !identifiesRuleset(records, V18_RULESET)))) {
       let candidate: StoredRecord[] | null = null;
       let invalid = false;
       // A save made while migration was blocked is newer than the legacy backup.
@@ -106,7 +107,7 @@ export function readLocalCharacterLife(deps?: CheckpointDeps): Promise<{ success
           let raw;
           try { raw = JSON.parse(text); } catch { /* The legacy reader handles invalid JSON. */ }
           const loaded = deserializeCharacterLifeSave(text);
-          if ([V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET].includes(raw?.cityRulesetId) || [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET].includes(savedCityRuleset(raw?.state) as string)) {
+          if ([V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET].includes(raw?.cityRulesetId) || [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET].includes(savedCityRuleset(raw?.state) as string)) {
             if (!loaded.success) return fail(OLD);
             return warnings.delete(d) ? { ...loaded, warning: BLOCKED } : loaded;
           }

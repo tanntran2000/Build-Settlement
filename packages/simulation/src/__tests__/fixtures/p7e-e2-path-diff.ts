@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import * as core from '@haven/core';
+import * as persistence from '@haven/persistence';
 import { executeCharacterLifeCommand } from '../../character-life-command.js';
 import { populate, stock, town } from '../acquisition-fixture.js';
 
@@ -94,14 +95,29 @@ export function captureMainBaseline(): { path: string; sha256: string; scenarios
     steps: baseline.scenarios.reduce((n, row) => n + row.steps.length, 0) };
 }
 export function readBaseline(): Baseline { return JSON.parse(readFileSync(ORACLE, 'utf8')) as Baseline; }
+function v18Projection<T>(input: T): T {
+  const result = structuredClone(input), wrapper = result as { next?: S }, state = wrapper.next ?? result as S;
+  assert(state.city?.society); Reflect.set(state.city.society, 'rulesetId', 'tile-society-18');
+  for (const npc of state.npcs) {
+    assert.equal(npc.ntr.strayed, false);
+    assert.deepEqual(npc.condition, { parts: Object.fromEntries(['hand', 'mouth', 'breast', 'vagina', 'ass'].map(part => [part,
+      { wear: 0, worn: 0, permanent: false, load: 0, careWeek: null }])), marks: [], perfume: null, surgeryWeek: null,
+      basics: { rags: true, bra: true, panties: true } });
+    Reflect.deleteProperty(npc.ntr, 'strayed'); Reflect.deleteProperty(npc, 'condition');
+  }
+  return result;
+}
 export function compareMainScenario(id: Kind): number {
   const baseline = readBaseline(); assert.equal(baseline.sourceCommit, MAIN); assert.equal(baseline.sourceTree, TREE);
   const scenario = baseline.scenarios.find(row => row.id === id); assert(scenario);
-  let state = JSON.parse(scenario.initial) as S;
+  const initial = JSON.parse(scenario.initial), upgrade = Reflect.get(persistence, 'upgradeV18Session');
+  assert.equal(typeof upgrade, 'function', 'Missing upgradeV18Session');
+  let state = (upgrade as (raw: unknown, week: number) => S | null)(initial, initial.city.world.week);
+  assert(state);
   for (const row of scenario.steps) {
-    assert.equal(JSON.stringify(state), row.input);
-    const input = JSON.stringify(state), actual = apply(state, row.command);
-    assert.equal(JSON.stringify(actual), row.result, id + ': full main dispatcher result bytes');
+    assert.equal(JSON.stringify(v18Projection(state)), row.input);
+    const input: string = JSON.stringify(state), actual = apply(state, row.command);
+    assert.equal(JSON.stringify(v18Projection(actual)), row.result, id + ': full main dispatcher result bytes');
     assert.equal(JSON.stringify(state), input); state = actual.next;
   }
   return scenario.steps.length;

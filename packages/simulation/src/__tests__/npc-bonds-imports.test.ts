@@ -9,7 +9,7 @@ const INVALID = { success: false, error: { code: 'INVALID_SAVE_STATE', message: 
 function raw(count = 2) {
   const state = town(); populate(state, Array<string>(count).fill('estate-2'));
   state.player.actions.week = state.city.world.week;
-  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-18');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-19');
   Reflect.set(state.player, 'road', { light: 0, dark: 0, trait: null });
   for (const npc of state.npcs) {
     Reflect.set(npc.interaction, 'lastRefusedWeek', null);
@@ -21,7 +21,7 @@ function raw(count = 2) {
   const bonds: Bond[] = [{ a: ids[0], b: ids[1], closeness: 10, rivalry: 0, lovers: false, since: 1 }];
   return { city: state.city, outside: state.outside, npcs: state.npcs, bonds, player: state.player, profiles: state.profiles };
 }
-const envelope = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });
+const envelope = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state });
 function imported(state: core.CharacterLifeSessionState) {
   const decoded = persistence.deserializeCharacterLifeSave(envelope(state));
   expect(decoded.success, 'Valid v17 bond fixture imports through the real codec').toBe(true);

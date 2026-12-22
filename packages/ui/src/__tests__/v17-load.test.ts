@@ -9,7 +9,7 @@ import { prepareWorldSessionLoad } from '../world-session.js';
 // Missing version routing, missing v17 bonds and a destructive local upgrade break these tests.
 const ZERO = { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [], confrontations: [],
-  letGo: false, boundaries: {}, lastTier: 'pure' };
+  letGo: false, boundaries: {}, lastTier: 'pure', strayed: false };
 function live() {
   const result = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Synthetic Keeper' });
   if (!result.success) throw Error(result.error.message); return result.value;
@@ -17,7 +17,7 @@ function live() {
 function source() {
   const state = withNpcs(live(), NPC_TEST_KEYS.slice(0, 2));
   Reflect.set(state.city.society!, 'rulesetId', 'tile-society-17');
-  state.npcs.forEach(npc => { Reflect.deleteProperty(npc, 'ntr'); Reflect.deleteProperty(npc, 'body'); });
+  state.npcs.forEach(npc => { Reflect.deleteProperty(npc, 'ntr'); Reflect.deleteProperty(npc, 'body'); Reflect.deleteProperty(npc, 'condition'); });
   state.npcs[0].life.history.counters = { 'withPlayer.hand': 3, 'sex.hand.player': 9 };
   state.npcs[1].life.history.counters = {};
   const ids = state.npcs.map(n => n.character.id).sort();
@@ -26,11 +26,12 @@ function source() {
   return state;
 }
 function expected(old: core.CharacterLifeSessionState) {
-  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');
   Object.assign(next.npcs[0], { ntr: structuredClone(ZERO), body: { hand: {
     acts: { earlier: { player: 3 } }, how: { together: 3, cheating: 0, shared: 0 },
   } } });
   Object.assign(next.npcs[1], { ntr: structuredClone(ZERO), body: {} });
+  for (const npc of next.npcs) Object.assign(npc, { condition: {"parts":{"hand":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"mouth":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"breast":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"vagina":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"ass":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null}},"marks":[],"perfume":null,"surgeryWeek":null,"basics":{"rags":true,"bra":true,"panties":true}} });
   return next;
 }
 it('L001 prepares a v17 life load with complete values and exact ordered bytes', () => {
@@ -38,7 +39,7 @@ it('L001 prepares a v17 life load with complete values and exact ordered bytes',
   want.city.revision = Math.max(current.city.revision, old.city.revision) + 1;
   const result = prepareCharacterLifeLoad(current, old, current.city.revision);
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+  expect(result.next.city.society!.rulesetId).toBe('tile-society-19');
   expect(result).toEqual({ success: true, next: want });
   expect(JSON.stringify(result)).toBe(JSON.stringify({ success: true, next: want }));
   expect(JSON.stringify([current, old])).toBe(before);
@@ -48,7 +49,7 @@ it('L002 prepares a v17 NPC World load while preserving bonds and body counts', 
   const input = { city: old.city, outside: old.outside, npcs: old.npcs, bonds: old.bonds }, before = JSON.stringify(input);
   const result = prepareNpcWorldSessionLoad(current, input, current.city.revision);
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+  expect(result.next.city.society!.rulesetId).toBe('tile-society-19');
   want.city.revision = 1;
   const full = { success: true, next: { city: want.city, outside: want.outside, npcs: want.npcs, bonds: want.bonds } };
   expect(result).toEqual(full); expect(JSON.stringify(result)).toBe(JSON.stringify(full));
@@ -58,7 +59,7 @@ it('L003 prepares v17 plain World without adding NPC or Player keys', () => {
   const current = live(), old = source(), input = { city: old.city, outside: old.outside }, before = JSON.stringify(input);
   const result = prepareWorldSessionLoad(current, input, current.city.revision);
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+  expect(result.next.city.society!.rulesetId).toBe('tile-society-19');
   const want = expected(old); want.city.revision = 1;
   expect(result).toEqual({ success: true, next: { city: want.city, outside: want.outside } });
   expect(Object.keys(result.next)).toStrictEqual(['city', 'outside']); expect(JSON.stringify(input)).toBe(before);
@@ -70,7 +71,7 @@ it.each(['rows', 'legacy'] as const)('L004 upgrades v17 %s without rewriting eit
   const before = JSON.stringify(await store.read('main')); let removals = 0;
   const result = await readLocalCharacterLife({ store, legacy: { getItem: () => medium === 'legacy' ? text : null, removeItem: () => { removals++; } } });
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.state.city.society!.rulesetId).toBe('tile-society-18');
+  expect(result.state.city.society!.rulesetId).toBe('tile-society-19');
   expect(result).toStrictEqual({ success: true, state: want });
   expect(JSON.stringify(await store.read('main'))).toBe(before);
   expect(await store.getSystem('migration:legacy-local-checkpoint')).toBeNull();

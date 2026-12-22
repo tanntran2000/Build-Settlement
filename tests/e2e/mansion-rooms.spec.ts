@@ -71,13 +71,13 @@ test('imports a real v14 file at the title and opens the existing Report from th
   await keyActivate(page, rooms.getByRole('button', { name: 'Open Report' }));
   await expect(page.locator('#life-nav-report')).toHaveAttribute('aria-current', 'page');
   await expect(page.locator('#life-reports-heading')).toBeFocused();
-  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-18');
+  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-19');
 });
 
 test('keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged', async ({ page }) => {
   const earlier = JSON.parse((await file('society-v14/life-new-game.json')).toString('utf8'));
   earlier.state.player.purse.moneyMilli = -1;
-  const current = JSON.parse((await file('society-v18/life-new-game.json')).toString('utf8'));
+  const current = JSON.parse((await file('society-v19/life-new-game.json')).toString('utf8'));
   current.state.player.needs.lust = 101;
   const invalid = [[earlier, oldMessage], [current, damagedMessage]] as const;
   await page.goto('/');
@@ -146,7 +146,7 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
       const value = row.value as { kind: 'player'; player: Record<string, unknown> } | { kind: 'npc'; npc: { household: Record<string, unknown>; interaction?: unknown } };
       if (value.kind === 'player') { delete value.player.needs; delete value.player.actions; delete value.player.road; }
       else {
-        delete value.npc.interaction; for (const key of ['intent', 'arc', 'secret', 'ntr', 'body']) Reflect.deleteProperty(value.npc, key);
+        delete value.npc.interaction; for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(value.npc, key);
         const { household } = value.npc;
         delete household.room;
         delete household.role;
@@ -167,9 +167,13 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
   await page.getByRole('button', { name: 'Continue', exact: true }).click();
   expect(await readStoredRecords(page)).toEqual(before);
   const loaded = await exportLife(page);
-  expect(loaded.city.society?.rulesetId).toBe('tile-society-18');
+  expect(loaded.city.society?.rulesetId).toBe('tile-society-19');
   expect(loaded.player.needs.graceEndsWeek).toBe(state.city.world.week + 8);
-  expect(loaded.npcs).toEqual(state.npcs);
+  // An owned NPC starts fresh after the upgrade; only a new acquisition takes wear from her past.
+  expect(state.npcs.some(npc => Object.values(npc.condition.parts).some(part => part.wear > 0))).toBe(true);
+  const part = { wear: 0, worn: 0, permanent: false, load: 0, careWeek: null };
+  expect(loaded.npcs).toEqual(state.npcs.map(npc => ({ ...npc, condition: { parts: { hand: part, mouth: part, breast: part, vagina: part, ass: part },
+    marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true } } })));
   expect(loaded.city.society?.items.workshops?.['spec-2']).toEqual(workshop);
   expect((await storeMarks(page)).filter(mark => mark === 'haven.store.write')).toEqual([]);
   expect(await readStoredRecords(page)).toEqual(before);
@@ -189,7 +193,7 @@ test('successfully imports a v14 checkpoint in game without writing the local sl
   const loaded = await exportLife(page);
   expect(loaded.outside.seed).toBe(saved.outside.seed);
   expect(loaded.city.world.week).toBe(saved.city.world.week);
-  expect(loaded.city.society?.rulesetId).toBe('tile-society-18');
+  expect(loaded.city.society?.rulesetId).toBe('tile-society-19');
   expect(loaded.player.needs.graceEndsWeek).toBe(saved.city.world.week + 8);
   expect(await activity()).toEqual({ readwrite: 0, writes: [] });
   expect(await readStoredRecords(page)).toEqual(before);
@@ -308,7 +312,7 @@ for (const incoming of ['intact v14', 'v14 missing city', 'v15 missing city', 'v
   test(`R3-01 preserves ${incoming} inserted between IndexedDB reads`, async ({ page }) => {
     const version = incoming === 'v15 missing city' ? 'v15' : incoming === 'v16 missing city' ? 'v16' : 'v14';
     const envelope = JSON.parse((await file(`society-${version}/life-new-game.json`)).toString('utf8'));
-    const backup = (await file('society-v18/life-new-game.json')).toString('utf8');
+    const backup = (await file('society-v19/life-new-game.json')).toString('utf8');
     const rows = sessionToRecords('main', envelope.state).filter(row => incoming === 'intact v14' || row.table !== 'city');
 
     await page.route('**/checkpoint-adapter-probe', route => route.fulfill({
@@ -345,7 +349,7 @@ for (const incoming of ['intact v14', 'v14 missing city', 'v15 missing city', 'v
     });
 
     if (incoming === 'intact v14') {
-      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-18');
+      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-19');
     } else {
       expect(result).toEqual({
         success: false,

@@ -87,6 +87,36 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
   return null;
 }
 
+// Independent condition oracle: deliberately does not call isNpcCondition.
+function validCondition(raw: unknown, week: number): boolean {
+  const keys = (v: unknown, names: string[]): v is Record<string, unknown> => {
+    if (!v || typeof v !== 'object' || Array.isArray(v) || ![Object.prototype, null].includes(Object.getPrototypeOf(v))) return false;
+    const fields = Object.getOwnPropertyDescriptors(v);
+    return Reflect.ownKeys(fields).length === names.length && names.every(k => Object.hasOwn(fields, k) && fields[k].enumerable && 'value' in fields[k]);
+  };
+  const integer = (v: unknown, min: number, max = Number.MAX_SAFE_INTEGER): v is number => Number.isSafeInteger(v) && (v as number) >= min && (v as number) <= max;
+  const previous = (v: unknown) => v === null || integer(v, 1, week);
+  try {
+    if (!integer(week, 1) || !keys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics']) ||
+        !keys(raw.parts, ['hand', 'mouth', 'breast', 'vagina', 'ass']) || !previous(raw.surgeryWeek) ||
+        !keys(raw.basics, ['rags', 'bra', 'panties']) || !Object.values(raw.basics).every(v => typeof v === 'boolean')) return false;
+    for (const part of Object.values(raw.parts)) if (!keys(part, ['wear', 'worn', 'permanent', 'load', 'careWeek']) ||
+        !integer(part.wear, 0, 100) || !integer(part.worn, 0, 3) || typeof part.permanent !== 'boolean' ||
+        part.permanent && part.wear < 75 || !integer(part.load, 0) || !previous(part.careWeek)) return false;
+    const marks = raw.marks;
+    if (!Array.isArray(marks) || Object.getPrototypeOf(marks) !== Array.prototype || marks.length > 5 ||
+        Reflect.ownKeys(marks).length !== marks.length + 1) return false;
+    for (let i = 0; i < marks.length; i++) {
+      const field = Object.getOwnPropertyDescriptor(marks, String(i)); if (!field?.enumerable || !('value' in field)) return false;
+      const mark: unknown = field.value;
+      if (!keys(mark, ['region', 'kind', 'untilWeek']) || !['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(mark.region as string) ||
+          !['bruise', 'scratch'].includes(mark.kind as string) || !integer(mark.untilWeek, week)) return false;
+    }
+    return raw.perfume === null || keys(raw.perfume, ['kind', 'untilWeek']) &&
+      ['fresh', 'rose'].includes(raw.perfume.kind as string) && integer(raw.perfume.untilWeek, week);
+  } catch { return false; }
+}
+
 // Independent oracle: no call to the production NTR/body validators or tier helper.
 export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailure | null {
   const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
@@ -105,7 +135,7 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
           laneIds.join(',') !== expected.join(',') || ntr.lanes.some(lane => !meter(lane)) || !meter(ntr.sharing) ||
           !count(ntr.pleas) || !count(ntr.caught) || ntr.caught > NPC_NTR.peek.caughtMax ||
           ntr.lastView !== null && !Object.hasOwn(NPC_NTR.peek.views, ntr.lastView) ||
-          !['pure', 'curious', 'willing', 'corrupted'].includes(ntr.lastTier) || typeof ntr.letGo !== 'boolean') return invalid();
+          !['pure', 'curious', 'willing', 'corrupted'].includes(ntr.lastTier) || typeof ntr.letGo !== 'boolean' || typeof ntr.strayed !== 'boolean') return invalid();
       const planned = ntr.planned;
       if (planned) {
         const home = state.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;
@@ -124,6 +154,7 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
             !['harassment', 'encounter'].includes(card.kind) || !count(card.week) || card.week < 1 || card.week > week) ||
           Object.entries(ntr.boundaries).some(([id, value]) => !laneIds.includes(id as typeof laneIds[number]) ||
             !value || typeof value.harassment !== 'boolean' || typeof value.encounter !== 'boolean')) return invalid();
+      if (!validCondition(npc.condition, week)) return failure('P1', 'NPC condition invariant failed.');
       for (const [part, record] of Object.entries(npc.body)) {
         const bodyFailure = () => failure('P1', 'NTR body invariant failed.');
         if (!Object.hasOwn(NPC_NTR.body.parts, part) || !record || !record.acts || !record.how ||
