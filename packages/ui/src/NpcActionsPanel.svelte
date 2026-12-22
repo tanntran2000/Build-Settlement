@@ -15,7 +15,8 @@
   let seenRevision = -1;
   $: if (seenNpc !== npc || seenRevision !== session.city.revision) {
     seenNpc = npc; seenRevision = session.city.revision;
-    dateVenue = 'tavern'; mode = null;
+    dateVenue = 'tavern'; mode = null; part = 'hand';
+    itemId = String(session.city.society!.items.storage[0]?.item.id ?? '');
   }
   $: hasBrothel = session.city.tiles.some(tile => tile.building?.typeId === 'brothel');
   $: if (!hasBrothel && dateVenue === 'brothel') dateVenue = 'tavern';
