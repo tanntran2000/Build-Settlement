@@ -41,3 +41,10 @@ More owner direction, Tân 2026-12-22:
 - **Accessories:** adult toys, necklace, ring, perfume and similar items support the NPC.
 
 Facts on `main`: necklace, ring and earrings already exist; clothing gives skill stats for any post, not for one profession; NPCs have no comfort stat (proposal: comfort lowers Stress). Underwear was placed in P6-C on 2026-11-11 ("P6-C with 18+ items (Recommended)").
+
+More owner direction, Tân 2026-12-22 (underwear):
+- Underwear has its own slot, apart from the outfit.
+- An NPC arrives with a basic set: rags, a plain bra and plain panties.
+- No outfit gives the state naked. No bra gives braless, which makes her look more lewd. No panties gives pantieless: uncomfortable, but arousing for an NPC with high Dark Mind.
+
+Claude's proposals, not yet confirmed: two underwear slots (bra, panties); the basic set cannot be sold and comes back by itself when better clothes come off; NPCs in older saves get the basic set on upgrade; basic underwear is part of P7-DESC, while special underwear and adult toys are P6-C, moved to right after P7-DESC.
