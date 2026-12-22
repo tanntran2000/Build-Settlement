@@ -1,6 +1,6 @@
 ---
 name: p7-desc-g0
-description: P7-DESC (NPC descriptions, outfits, body condition) G0 brainstorm with Tân, 2026-12-22; frame APPROVED, spec v0.2 APPROVED, plan waiting for approval, no code yet
+description: P7-DESC (NPC descriptions, outfits, body condition) G0 brainstorm with Tân, 2026-12-22; frame APPROVED, spec v0.2 and plan APPROVED, D1 Step 0 sent to the Builder
 metadata:
   type: project
 ---
@@ -79,3 +79,5 @@ Spec v0.1: `docs/superpowers/specs/2026-12-22-p7desc-body-outfits-design.md` on 
 Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông: Ko cần có cảnh báo nhưng sẽ biểu thị trên lịch sử". Spec v0.2: straying happens in the same End Week with no warning, report line or choice; it shows only in her History and Body details. P7-E events that follow keep their warnings. G1 still open.
 
 **G1 spec APPROVED 2026-12-22**, Tân verbatim: "Duyệt spec v0.2". Plan written: `docs/superpowers/plans/2026-12-22-p7desc-body-outfits.md` on `docs/p7-npc-design`, five PRs D1–D5, waiting for his approval. The plan lists 7 points where it differs from the spec (saved weekly load, one-ointment check, allowed Encounters above 80 affection, counter keys, sale scent, surgery timing, Casual notice). After approval: send D1 Step 0 to T3 on TUF.
+
+**Plan APPROVED 2026-12-22**, Tân verbatim: "Duyệt plan, giao D1" (includes the 7 differences). D1 Step 0 brief: `docs/codex-handoff/carry-over/briefs/p7desc-d1-step0-tuf.md`.
