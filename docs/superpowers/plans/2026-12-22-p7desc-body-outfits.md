@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-22-p7desc-body-outfits-design.md` v0.2 on `docs/p7-npc-design` at `47de2b0`. G1 approved by the owner (Tân) on 2026-12-22, verbatim: "Duyệt spec v0.2".
 
-**Plan approval:** waiting for the owner.
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-22, verbatim: "Duyệt plan, giao D1". This includes the 7 differences from the spec below.
 
 **Base:** `main` `2d9baa3`. **Branches:** `feat/p7desc-d1` … `feat/p7desc-d5`, each from the latest `main` after the previous PR merges.
 

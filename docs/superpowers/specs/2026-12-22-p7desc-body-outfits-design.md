@@ -1,6 +1,6 @@
 # P7-DESC: body status, scent, outfits and descriptions (design spec v0.2)
 
-**Status:** v0.2, G1 approved by the owner on 2026-12-22, verbatim: "Duyệt spec v0.2". v0.2 changes straying (§9) on the owner's comment to v0.1. The owner approved the frame on 2026-12-22, verbatim: "Duyệt khung P7-DESC". This spec does not authorise code, a push of code, or a PR. Base `main` `2d9baa3` (P7-E complete). Every number marked TRIAL lives in data and can change without a code change.
+**Status:** v0.2, G1 approved by the owner on 2026-12-22, verbatim: "Duyệt spec v0.2". The implementation plan (`docs/superpowers/plans/2026-12-22-p7desc-body-outfits.md`) lists 7 differences that he approved with it; where they differ from this text, the plan wins. v0.2 changes straying (§9) on the owner's comment to v0.1. The owner approved the frame on 2026-12-22, verbatim: "Duyệt khung P7-DESC". This spec does not authorise code, a push of code, or a PR. Base `main` `2d9baa3` (P7-E complete). Every number marked TRIAL lives in data and can change without a code change.
 
 All NPCs are adult women (18 or older). Text is evocative but never graphic, and nothing is youth-coded.
 
