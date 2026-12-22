@@ -1,0 +1,454 @@
+HEAD: 3bd5b84cf37014a1f41f80f71c6d64d154655430
+Tree: 455fef910370de68e9612f73026b12c4bc672b6a
+Base: 3bd5b84cf37014a1f41f80f71c6d64d154655430
+Branch: feat/p7desc-d1c-figure
+Phase: d1c-red
+UTC start: 2026-12-22T08:43:19.335Z
+
+UTC start: 2026-12-22T08:43:19.337Z
+Command: npm test -- packages/core/src/world/__tests__/npc-figure.test.ts packages/core/src/world/__tests__/npc-generator.test.ts packages/core/src/character/__tests__/session.test.ts --reporter=verbose --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery/red-results.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/world/__tests__/npc-figure.test.ts packages/core/src/world/__tests__/npc-generator.test.ts packages/core/src/character/__tests__/session.test.ts --reporter=verbose --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery/red-results.json
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > DEFAULT_PLAYER_DRAFT is invalid only on currentName 3ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > rejects blank, padded and over-long names before createNamedCharacter can trim them 2ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > birth name follows the name rule only when non-empty 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > draft age "17", "18.5", "abc", "91" gives the age message 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > draft height "139" gives the height message; weight and measurements use their ranges 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > axes must be finite numbers from 0 to 100, never a blank parsed as 0 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > label and biography limits 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > rejects unknown catalogue ids and options instead of building an invalid player 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > sparse face features get the faceFeatures field error, matching final creation 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > valid draft creates player with id "player", currentLocationId "haven", known disclosures 2ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > blank optional texts become null 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > intimacyKnowledge null omits the field; "40" stores 40 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > invalid draft returns INVALID_PLAYER with the field messages 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > the player shares no objects with the draft 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > player presets and generated profiles > pairs generated profiles with their characters and omits unset private identity fields 14ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > player presets and generated profiles > every preset is a valid draft appearance with its own id 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > player presets and generated profiles > default draft and presets are deep-frozen 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > createCharacterLifeSession(0, valid) equals createNpcWorldSession(0) plus player and empty profiles, passes isCharacterLifeSessionState 7ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > same seed and draft give deep-equal sessions 5ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > invalid draft returns INVALID_PLAYER and no session 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > invalid seed returns the world error 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > editing one session cannot leak into the next New Game or another generated fixture 14ms
+ × packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > keeps generated names, ids, stats and posts across world and life fixture hydration 16ms
+   → expected 'Idrel Emberloom · 47 · Technician fro…' to be 'Idrel Emberloom · 47 · Technician fro…' // Object.is equality
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates detached byte-identical records and separates seed, week, source and slot 6ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 0 week 1 from guild slot 0 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 42 week 3 from auction-house slot 2 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 4 from slave-market slot lot 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 1 from auction-house slot lot 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > changes only the epithet with salt and exhausts the eight candidates 4ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates deterministically at unsigned seed endpoint 0 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates deterministically at unsigned seed endpoint 4294967295 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed NaN 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed 4294967296 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed -1 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed 0.5 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed Infinity 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates fourteen distinct names across one week of basic and lot keys 1ms
+ × packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > keeps 500 draws adult and valid with titles and culture matching origin 6ms
+   → Cannot read properties of undefined (reading 'disclosure')
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved guild / 0 source bands and status 8ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved auction-house / 0 source bands and status 5ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved slave-market / 0 source bands and status 5ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved auction-house / lot source bands and status 6ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved slave-market / lot source bands and status 4ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > records only the approved starting-past keys and separates source averages over 200 draws 26ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > prices skills, Beauty and experience monotonically with whole-Gold rounding and 60 percent sale 1ms
+ × packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > pins the complete frozen data including all 80 globally distinct given names 6ms
+   → expected 'ffd3d216d249816c552bf9418caa1a1d310f8…' to be '3af3c659608cd51b0d2881fdc6a352aaf98db…' // Object.is equality
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > caps the generator trait range at the four available traits 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["sources","guild"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["sources","guild"] with value [] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["price"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["price"] with value false 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["originCulture"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["originProfile"] with value null 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["appearance"] with value [] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["P7B_TRIAL"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["cultures","northreach"] with value false 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["originCulture","frontier"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["originCulture","frontier"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["cultures","northreach","given"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["cultures","northreach","epithets"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["appearance","presentation"] 0ms
+ × packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["figure","builds","average","waistCm","0"] 1ms
+   → expected TypeError: Cannot read properties of unde… to be an instance of CatalogError
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","age","0"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","mind"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","mind"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","wageMilli"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","wageMilli"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","socialClass"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["price","skillPointBps"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["price","conditionFactor"] 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","npcCap"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","household","unpaidAffectionLoss"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","household","stressRefusalHits"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","household","renewalWageMultiplier"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","skills"] 0ms
+ × packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C01 holds exactly the approved numbers 7ms
+   → expected undefined to strictly equal { heightCm: [ 155, 180 ], …(3) }
+ × packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C02 fits height, weight and waist of 2,800 NPCs to their build 2ms
+   → expected [ 49, 49, 49, 49, 50, 50, 50, …(13) ] to include 55
+ × packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C03 rolls bust and hips in the approved shares, free of the build and of each other 2ms
+   → expected false to be true // Object.is equality
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for guild 15ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for auction-house 16ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for slave-market 17ms
+ × packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C05 repeats a figure for the same key and shares no object 1ms
+   → expected undefined not to be undefined // Object.is equality
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure set to undefined 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.extra set to 1 1ms
+   → Reflect.set called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [180,155] 0ms
+   → Reflect.set called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [1,180] 0ms
+   → Reflect.set called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim set to undefined 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.giant set to {"bmi10":[170,184],"waistCm":[56,60]} 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [204,185] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [185.5,204] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.very_slim.bmi10 set to [100,184] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.heavy_set.bmi10 set to [290,2000] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [65,60] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [1,65] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small set to undefined 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.huge set to {"share":5,"overWaistCm":[33,40]} 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 0 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 31 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [32,26] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [26,200] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.share set to 24 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.overWaistCm set to [33,200] 0ms
+   → Reflect.get called on non-object
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses appearance.heightCm set to [168,174,162] 1ms
+   → expected undefined to be an instance of CatalogError
+
+ Test Files  3 failed (3)
+      Tests  29 failed | 74 passed (103)
+   Start at  15:43:20
+   Duration  1.01s (transform 1.13s, setup 0ms, import 1.79s, tests 239ms, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery/red-results.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > keeps generated names, ids, stats and posts across world and life fixture hydration
+AssertionError: expected 'Idrel Emberloom · 47 · Technician fro…' to be 'Idrel Emberloom · 47 · Technician fro…' // Object.is equality
+
+Expected: "Idrel Emberloom · 47 · Technician from Ashfield · tall, average build · olive skin · cropped curly red hair · amber eyes · steady learner"
+Received: "Idrel Emberloom · 47 · Technician from Ashfield · average height, average build · olive skin · cropped curly red hair · amber eyes · steady learner"
+
+ ❯ packages/core/src/character/__tests__/session.test.ts:194:8
+    192|     expect(s.npcs[0].character.id).toBe('npc_w1_guild_0');
+    193|     expect(describeShort({ character: s.npcs[0].character, profile: s.…
+    194|       .toBe('Idrel Emberloom · 47 · Technician from Ashfield · tall, a…
+       |        ^
+    195|   });
+    196| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C01 holds exactly the approved numbers
+AssertionError: expected undefined to strictly equal { heightCm: [ 155, 180 ], …(3) }
+
+- Expected:
+{
+  "builds": {
+    "average": {
+      "bmi10": [
+        205,
+        234,
+      ],
+      "waistCm": [
+        66,
+        72,
+      ],
+    },
+    "broad": {
+      "bmi10": [
+        260,
+        289,
+      ],
+      "waistCm": [
+        78,
+        85,
+      ],
+    },
+    "heavy_set": {
+      "bmi10": [
+        290,
+        340,
+      ],
+      "waistCm": [
+        86,
+        98,
+      ],
+    },
+    "slim": {
+      "bmi10": [
+        185,
+        204,
+      ],
+      "waistCm": [
+        60,
+        65,
+      ],
+    },
+    "sturdy": {
+      "bmi10": [
+        235,
+        259,
+      ],
+      "waistCm": [
+        72,
+        78,
+      ],
+    },
+    "very_slim": {
+      "bmi10": [
+        170,
+        184,
+      ],
+      "waistCm": [
+        56,
+        60,
+      ],
+    },
+  },
+  "bust": {
+    "large": {
+      "overWaistCm": [
+        26,
+        32,
+      ],
+      "share": 25,
+    },
+    "medium": {
+      "overWaistCm": [
+        19,
+        23,
+      ],
+      "share": 45,
+    },
+    "small": {
+      "overWaistCm": [
+        14,
+        17,
+      ],
+      "share": 30,
+    },
+  },
+  "heightCm": [
+    155,
+    180,
+  ],
+  "hips": {
+    "medium": {
+      "overWaistCm": [
+        26,
+        30,
+      ],
+      "share": 45,
+    },
+    "narrow": {
+      "overWaistCm": [
+        22,
+        24,
+      ],
+      "share": 30,
+    },
+    "wide": {
+      "overWaistCm": [
+        33,
+        40,
+      ],
+      "share": 25,
+    },
+  },
+}
+
++ Received:
+undefined
+
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:28:63
+     26| describe('generated figures', () => {
+     27|   it('D1C01 holds exactly the approved numbers', () => {
+     28|     expect(Reflect.get(core.NPC_GENERATOR_CATALOG, 'figure')).toStrict…
+       |                                                               ^
+     29|     for (const key of ['heightCm', 'weightKg', 'measurements']) expect…
+     30|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C02 fits height, weight and waist of 2,800 NPCs to their build
+AssertionError: expected [ 49, 49, 49, 49, 50, 50, 50, …(13) ] to include 55
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:37:23
+     35|       expect(a.heightCm).toBeGreaterThanOrEqual(155); expect(a.heightC…
+     36|       const weights = Array.from({ length: bmi10[1] - bmi10[0] + 1 }, …
+     37|       expect(weights).toContain(a.weightKg);
+       |                       ^
+     38|       expect(m).toStrictEqual({ chestCm: expect.any(Number), waistCm: …
+     39|       expect(m!.waistCm).toBeGreaterThanOrEqual(waistCm[0]); expect(m!…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C03 rolls bust and hips in the approved shares, free of the build and of each other
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:44:50
+     42|   });
+     43|   it('D1C03 rolls bust and hips in the approved shares, free of the bu…
+     44|     expect(figures.every(f => f.bust && f.hips)).toBe(true);
+       |                                                  ^
+     45|     for (const [key, sizes] of [['bust', bust], ['hips', hips]] as con…
+     46|       const percent = 100 * figures.filter(f => f[key] === id).length …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C05 repeats a figure for the same key and shares no object
+AssertionError: expected undefined not to be undefined // Object.is equality
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:65:72
+     63|   it('D1C05 repeats a figure for the same key and shares no object', (…
+     64|     const [first, again] = [0, 1].map(() => core.generateNpc(2026, 4, …
+     65|     expect(again).toStrictEqual(first); expect(again.measurements).not…
+       |                                                                        ^
+     66|   });
+     67| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure set to undefined
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses appearance.heightCm set to [168,174,162]
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:101:19
+     99|     let error: unknown;
+    100|     try { core.validateNpcGenerator(data); } catch (caught) { error = …
+    101|     expect(error).toBeInstanceOf(CatalogError);
+       |                   ^
+    102|     expect((error as Error).message).toBe('npc-generator.json#' + mess…
+    103|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.extra set to 1
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [180,155]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [1,180]
+TypeError: Reflect.set called on non-object
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:98:84
+     96|     let row: object = data;
+     97|     for (const key of keys.slice(0, -1)) row = Reflect.get(row, key) a…
+     98|     if (value === missing) Reflect.deleteProperty(row, keys.at(-1)!); …
+       |                                                                                    ^
+     99|     let error: unknown;
+    100|     try { core.validateNpcGenerator(data); } catch (caught) { error = …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim set to undefined
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.giant set to {"bmi10":[170,184],"waistCm":[56,60]}
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [204,185]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [185.5,204]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.very_slim.bmi10 set to [100,184]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.heavy_set.bmi10 set to [290,2000]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [65,60]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [1,65]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small set to undefined
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.huge set to {"share":5,"overWaistCm":[33,40]}
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 0
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 31
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [32,26]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [26,200]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.share set to 24
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.overWaistCm set to [33,200]
+TypeError: Reflect.get called on non-object
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:97:56
+     95|     const data = structuredClone(core.NPC_GENERATOR_CATALOG), keys = p…
+     96|     let row: object = data;
+     97|     for (const key of keys.slice(0, -1)) row = Reflect.get(row, key) a…
+       |                                                        ^
+     98|     if (value === missing) Reflect.deleteProperty(row, keys.at(-1)!); …
+     99|     let error: unknown;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > keeps 500 draws adult and valid with titles and culture matching origin
+TypeError: Cannot read properties of undefined (reading 'disclosure')
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts:128:47
+    126|       expect(appearance.hair.color).toContain(profile.appearance.hair.…
+    127|       expect(inRange(profile.appearance.heightCm, [155, 180])).toBe(tr…
+    128|       expect(profile.appearance.measurements!.disclosure).toBe('unknow…
+       |                                               ^
+    129|     }
+    130|     expect([...seen].sort()).toStrictEqual(['ashfield', 'greywater', '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > pins the complete frozen data including all 80 globally distinct given names
+AssertionError: expected 'ffd3d216d249816c552bf9418caa1a1d310f8…' to be '3af3c659608cd51b0d2881fdc6a352aaf98db…' // Object.is equality
+
+Expected: "3af3c659608cd51b0d2881fdc6a352aaf98dbfe2a57c98c98ec03e1645bc1616"
+Received: "ffd3d216d249816c552bf9418caa1a1d310f88a5afc9f48859a00d60c4cbc361"
+
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts:218:23
+    216|         { chestCm: 92, waistCm: 72, hipsCm: 99, disclosure: 'unknown' …
+    217|     expect(sha(before)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c…
+    218|     expect(sha(data)).toBe('3af3c659608cd51b0d2881fdc6a352aaf98dbfe2a5…
+       |                       ^
+    219|     expect(Object.isFrozen(data.cultures.saltmere.given)).toBe(true);
+    220|     const cultures = Object.values(data.cultures);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["figure","builds","average","waistCm","0"]
+AssertionError: expected TypeError: Cannot read properties of unde… to be an instance of CatalogError
+ ❯ expectExactError packages/core/src/world/__tests__/npc-generator.test.ts:15:17
+     13|   let error: unknown;
+     14|   try { run(); } catch (caught) { error = caught; }
+     15|   expect(error).toBeInstanceOf(type);
+       |                 ^
+     16|   expect((error as Error).message).toBe(message);
+     17| }
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts:274:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T08:43:21.233Z
+PASS: RED: command exits non-zero
+
+Phase completed: d1c-red
+UTC end: 2026-12-22T08:43:21.234Z
