@@ -1983,3 +1983,36 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
   - Fix-1 added regression tests first.
   - No assertion was weakened.
   - This entry lives on this branch until the next roadmap PR brings it to `main`.
+
+## P7-E E4b NTR Body history, report lines, Brothel date (UI) — PR #151 G6 (2026-12-22 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `2d9baa3`. This was the last P7-E PR: **P7-E is complete** (#141, #142, #144, #146, #148, #149, #150, #151).
+
+- **What changed.** E4b, per plan Corrections 19 and 20 (`6c8a5be5`). UI and tests only:
+  - a Body history tab: five part cards, and a details page with how it happened, acts and partners ("a man" until discovered);
+  - the per-part counters leave the History tab;
+  - NTR report lines grouped under each NPC;
+  - a Date venue choice, Tavern or Brothel, with the reason shown when no Brothel is built.
+- **Merge.** PR #151 (`feat/p7e-e4b-ntr-body-history`) merged under G5 at 2026-12-22T02:24:19Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `2d9baa377966e9c58cd86803076b909b25f4686d`, with parents `a098d4d` and `0121cd4`.
+  - Accepted head: `0121cd446496a01f951627108728a29890161e1d`.
+- **Trees.** The merge tree `7c3e2345fe551ff73133d1595e79b4342507a4c8` is identical to the accepted head tree `7c3e2345fe551ff73133d1595e79b4342507a4c8`.
+- **Main CI.** Quality Gate run [50953616934](https://github.com/tanntran2000/Build-Settlement/actions/runs/50953616934) (push, at the merge SHA). SUCCESS:
+  - unit: 4,843/4,843 tests;
+  - smoke: 610/610 (21.3 min).
+- **Pre-merge.**
+  - Tester (cloud) at `0121cd44`: gates 1–7 exit 0, unit 4,843, architecture 154; full `CI=1` smoke 610/610 (Chromium override, 3 workers).
+  - Builder (TUF): focused unit 56/56, browser 144/144; gates 7/7; smoke 610; first download 209,862 B gzip.
+  - PR CI: run 50948844407 success; claude-review success.
+  - Review: Codex Cloud, thread `6b29bd5a-45bc-83ec-ad78-42aeb189a0a0`. TASK-18 **FAIL** at `fd2034bb` (P2 stale action selections, P3 vacuous empty-bar check) → fix-1 `cf39bd46`. TASK-19 **FAIL** (P3 long counts overlap the partner text) → fix-2 `0121cd44`. TASK-20 **PASS** (report `10915cb`, Claude review `7b4c13c`).
+- **Evidence.** [`docs/verification/p7e-e4b-pr151/`](https://github.com/tanntran2000/Build-Settlement/tree/22a61389dd62cd8c9203c34eb76b550ba39655b9/docs/verification/p7e-e4b-pr151) on `docs/p7-npc-design` (`22a6138`), with 1280 screenshots.
+- **Owner instructions** (verbatim):
+  - "Duyệt và dọn" (Correction 19);
+  - "Duyệt thêm file" (Correction 20);
+  - standing approval: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy";
+  - "CI xanh thì ghi G6 rồi qua P7-DESC luôn".
+- **Disclosed.**
+  - The TASK-19 finding came from the Orchestrator's fix-1 brief, which did not limit `nowrap` to the header.
+  - Correction 20 made one selector exact in `household.spec.ts`. No assertion was weakened.
+  - This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** P7-DESC, at G0: the owner wants to brainstorm the frame before any spec or code (verbatim: "về tính năng tiếp theo cần brainstorming với tôi để lên khung ý tưởng trước rồi mới bắt đầu triển khai").
