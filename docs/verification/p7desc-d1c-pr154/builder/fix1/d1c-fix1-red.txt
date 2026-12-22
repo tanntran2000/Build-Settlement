@@ -1,0 +1,226 @@
+HEAD: 3d6e032922eb8ea468fe1ad7c29f1b36b1f8a99c
+Tree: 962f514d7053b42a1df6272576f696ac79c6447b
+Base: 3d6e032922eb8ea468fe1ad7c29f1b36b1f8a99c
+Branch: feat/p7desc-d1c-figure
+Phase: d1c-fix1-red
+UTC start: 2026-12-22T09:35:58.773Z
+
+UTC start: 2026-12-22T09:35:58.775Z
+Command: npm test -- packages/core/src/world/__tests__/npc-figure.test.ts --reporter=verbose --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery-fix1/red-results.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/world/__tests__/npc-figure.test.ts --reporter=verbose --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery-fix1/red-results.json
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C01 holds exactly the approved numbers 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C02 fits height, weight and waist of 2,800 NPCs to their build 223ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C03 rolls bust and hips in the approved shares, free of the build and of each other 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for guild 12ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for auction-house 13ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for slave-market 14ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C05 repeats a figure for the same key and shares no object 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure set to undefined 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.extra set to 1 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [180,155] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [1,180] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim set to undefined 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.giant set to {"bmi10":[170,184],"waistCm":[56,60]} 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [204,185] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [185.5,204] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.very_slim.bmi10 set to [100,184] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.heavy_set.bmi10 set to [290,2000] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [65,60] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [1,65] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small set to undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.huge set to {"share":5,"overWaistCm":[33,40]} 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 0 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 31 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [32,26] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [26,200] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.share set to 24 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.overWaistCm set to [33,200] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses appearance.heightCm set to [168,174,162] 0ms
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure 4ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.very_slim 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.slim 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.average 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.sturdy 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.broad 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.heavy_set 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.small 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.medium 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.large 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.narrow 2ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.medium 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.wide 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.heightCm 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.very_slim.bmi10 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.very_slim.waistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.slim.bmi10 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.slim.waistCm 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.average.bmi10 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.average.waistCm 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.sturdy.bmi10 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.sturdy.waistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.broad.bmi10 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.broad.waistCm 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.heavy_set.bmi10 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.heavy_set.waistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.small.overWaistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.medium.overWaistCm 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.large.overWaistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.narrow.overWaistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.medium.overWaistCm 0ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.wide.overWaistCm 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C09 refuses a figure behind a getter without running it 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C10 refuses a hidden slim build with bmi10 [1,1] 1ms
+   → expected undefined to be an instance of CatalogError
+ × packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C10 refuses a hidden slim build with waistCm [150,150] 0ms
+   → expected undefined to be an instance of CatalogError
+
+ Test Files  1 failed (1)
+      Tests  38 failed | 28 passed (66)
+   Start at  16:35:59
+   Duration  1.36s (transform 485ms, setup 0ms, import 702ms, tests 304ms, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery-fix1/red-results.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 38 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.very_slim
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.slim
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.average
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.sturdy
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.broad
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.heavy_set
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.small
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.medium
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.large
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.narrow
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.medium
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.wide
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ refusal packages/core/src/world/__tests__/npc-figure.test.ts:114:17
+    112|   let error: unknown;
+    113|   try { core.validateNpcGenerator(data); } catch (caught) { error = ca…
+    114|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+    115|   return (error as Error).message;
+    116| }
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:131:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/38]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.heightCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.very_slim.bmi10
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.very_slim.waistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.slim.bmi10
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.slim.waistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.average.bmi10
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.average.waistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.sturdy.bmi10
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.sturdy.waistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.broad.bmi10
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.broad.waistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.heavy_set.bmi10
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.heavy_set.waistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.small.overWaistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.medium.overWaistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.large.overWaistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.narrow.overWaistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.medium.overWaistCm
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.wide.overWaistCm
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ refusal packages/core/src/world/__tests__/npc-figure.test.ts:114:17
+    112|   let error: unknown;
+    113|   try { core.validateNpcGenerator(data); } catch (caught) { error = ca…
+    114|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+    115|   return (error as Error).message;
+    116| }
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:145:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/38]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C09 refuses a figure behind a getter without running it
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ refusal packages/core/src/world/__tests__/npc-figure.test.ts:114:17
+    112|   let error: unknown;
+    113|   try { core.validateNpcGenerator(data); } catch (caught) { error = ca…
+    114|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+    115|   return (error as Error).message;
+    116| }
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:152:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/38]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C10 refuses a hidden slim build with bmi10 [1,1]
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C10 refuses a hidden slim build with waistCm [150,150]
+AssertionError: expected undefined to be an instance of CatalogError
+ ❯ refusal packages/core/src/world/__tests__/npc-figure.test.ts:114:17
+    112|   let error: unknown;
+    113|   try { core.validateNpcGenerator(data); } catch (caught) { error = ca…
+    114|   expect(error).toBeInstanceOf(CatalogError);
+       |                 ^
+    115|   return (error as Error).message;
+    116| }
+ ❯ packages/core/src/world/__tests__/npc-figure.test.ts:159:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/38]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T09:36:01.009Z
+PASS: RED: command exits non-zero
+
+Phase completed: d1c-fix1-red
+UTC end: 2026-12-22T09:36:01.010Z

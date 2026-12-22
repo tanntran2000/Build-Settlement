@@ -1,0 +1,173 @@
+HEAD: 3d6e032922eb8ea468fe1ad7c29f1b36b1f8a99c
+Tree: 962f514d7053b42a1df6272576f696ac79c6447b
+Base: 3d6e032922eb8ea468fe1ad7c29f1b36b1f8a99c
+Branch: feat/p7desc-d1c-figure
+Phase: d1c-fix1-green
+UTC start: 2026-12-22T09:36:28.976Z
+
+UTC start: 2026-12-22T09:36:28.978Z
+Command: npm test -- packages/core/src/world/__tests__/npc-figure.test.ts packages/core/src/world/__tests__/npc-generator.test.ts packages/core/src/character/__tests__/session.test.ts --reporter=verbose --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery-fix1/green-results.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/world/__tests__/npc-figure.test.ts packages/core/src/world/__tests__/npc-generator.test.ts packages/core/src/character/__tests__/session.test.ts --reporter=verbose --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery-fix1/green-results.json
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > DEFAULT_PLAYER_DRAFT is invalid only on currentName 2ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > rejects blank, padded and over-long names before createNamedCharacter can trim them 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > birth name follows the name rule only when non-empty 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > draft age "17", "18.5", "abc", "91" gives the age message 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > draft height "139" gives the height message; weight and measurements use their ranges 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > axes must be finite numbers from 0 to 100, never a blank parsed as 0 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > label and biography limits 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > rejects unknown catalogue ids and options instead of building an invalid player 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > validatePlayerDraft > sparse face features get the faceFeatures field error, matching final creation 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > valid draft creates player with id "player", currentLocationId "haven", known disclosures 2ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > blank optional texts become null 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > intimacyKnowledge null omits the field; "40" stores 40 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > invalid draft returns INVALID_PLAYER with the field messages 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createPlayerCharacter > the player shares no objects with the draft 0ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > player presets and generated profiles > pairs generated profiles with their characters and omits unset private identity fields 16ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > player presets and generated profiles > every preset is a valid draft appearance with its own id 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > player presets and generated profiles > default draft and presets are deep-frozen 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > createCharacterLifeSession(0, valid) equals createNpcWorldSession(0) plus player and empty profiles, passes isCharacterLifeSessionState 8ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > same seed and draft give deep-equal sessions 6ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > invalid draft returns INVALID_PLAYER and no session 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > invalid seed returns the world error 1ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > editing one session cannot leak into the next New Game or another generated fixture 13ms
+ ✓ packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > keeps generated names, ids, stats and posts across world and life fixture hydration 9ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates detached byte-identical records and separates seed, week, source and slot 6ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 0 week 1 from guild slot 0 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 42 week 3 from auction-house slot 2 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 4 from slave-market slot lot 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 1 from auction-house slot lot 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > changes only the epithet with salt and exhausts the eight candidates 4ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates deterministically at unsigned seed endpoint 0 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates deterministically at unsigned seed endpoint 4294967295 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed NaN 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed 4294967296 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed -1 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed 0.5 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > refuses invalid unsigned seed Infinity 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates fourteen distinct names across one week of basic and lot keys 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > keeps 500 draws adult and valid with titles and culture matching origin 108ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved guild / 0 source bands and status 6ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved auction-house / 0 source bands and status 4ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved slave-market / 0 source bands and status 4ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved auction-house / lot source bands and status 5ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > generates the approved slave-market / lot source bands and status 4ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > records only the approved starting-past keys and separates source averages over 200 draws 25ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > prices skills, Beauty and experience monotonically with whole-Gold rounding and 60 percent sale 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > pins the complete frozen data including all 80 globally distinct given names 3ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > caps the generator trait range at the four available traits 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["sources","guild"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["sources","guild"] with value [] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["price"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["price"] with value false 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["originCulture"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["originProfile"] with value null 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["appearance"] with value [] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["P7B_TRIAL"] with value undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > names the parent field for invalid generator row ["cultures","northreach"] with value false 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["originCulture","frontier"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["originCulture","frontier"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["cultures","northreach","given"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["cultures","northreach","epithets"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["appearance","presentation"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["figure","builds","average","waistCm","0"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","age","0"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","mind"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","mind"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","wageMilli"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","wageMilli"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","socialClass"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["price","skillPointBps"] 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["price","conditionFactor"] 1ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","npcCap"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","household","unpaidAffectionLoss"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","household","stressRefusalHits"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["P7B_TRIAL","household","renewalWageMultiplier"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > rejects malformed generator data at ["sources","guild","skills"] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C01 holds exactly the approved numbers 3ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C02 fits height, weight and waist of 2,800 NPCs to their build 247ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C03 rolls bust and hips in the approved shares, free of the build and of each other 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for guild 13ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for auction-house 13ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for slave-market 14ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C05 repeats a figure for the same key and shares no object 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure set to undefined 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.extra set to 1 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [180,155] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.heightCm set to [1,180] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim set to undefined 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.giant set to {"bmi10":[170,184],"waistCm":[56,60]} 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [204,185] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.bmi10 set to [185.5,204] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.very_slim.bmi10 set to [100,184] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.heavy_set.bmi10 set to [290,2000] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [65,60] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.builds.slim.waistCm set to [1,65] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small set to undefined 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.huge set to {"share":5,"overWaistCm":[33,40]} 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 0 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.small.share set to 31 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [32,26] 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.bust.large.overWaistCm set to [26,200] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.share set to 24 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses figure.hips.wide.overWaistCm set to [33,200] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog > D1C06 refuses appearance.heightCm set to [168,174,162] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.very_slim 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.slim 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.average 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.sturdy 3ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.broad 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.builds.heavy_set 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.small 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.medium 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.bust.large 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.narrow 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.medium 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C07 refuses a getter, a symbol and hidden fields at figure.hips.wide 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.heightCm 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.very_slim.bmi10 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.very_slim.waistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.slim.bmi10 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.slim.waistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.average.bmi10 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.average.waistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.sturdy.bmi10 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.sturdy.waistCm 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.broad.bmi10 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.broad.waistCm 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.heavy_set.bmi10 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.builds.heavy_set.waistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.small.overWaistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.medium.overWaistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.bust.large.overWaistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.narrow.overWaistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.medium.overWaistCm 2ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C08 refuses a getter, an inherited entry and extra fields at figure.hips.wide.overWaistCm 1ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C09 refuses a figure behind a getter without running it 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C10 refuses a hidden slim build with bmi10 [1,1] 0ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts > figure catalog as plain data > D1C10 refuses a hidden slim build with waistCm [150,150] 0ms
+
+ Test Files  3 passed (3)
+      Tests  141 passed (141)
+   Start at  16:36:29
+   Duration  1.22s (transform 1.13s, setup 0ms, import 1.81s, tests 614ms, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d1c/delivery-fix1/green-results.json
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T09:36:31.029Z
+
+Phase completed: d1c-fix1-green
+UTC end: 2026-12-22T09:36:31.030Z
