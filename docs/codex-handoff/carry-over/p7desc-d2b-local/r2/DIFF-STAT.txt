@@ -1,0 +1,18 @@
+ packages/core/src/condition/rules.ts               |   5 +
+ packages/core/src/ntr/rules.ts                     |  13 +-
+ packages/core/src/world/npc.ts                     |   2 +-
+ .../src/__tests__/guard-bot/properties.ts          |   6 +-
+ .../src/__tests__/npc-body-balance.test.ts         |  27 ++
+ .../simulation/src/__tests__/npc-body-week.test.ts |   1 +
+ .../src/__tests__/npc-bonds-week.test.ts           |   8 +
+ .../src/__tests__/npc-horny-week.test.ts           | 275 +++++++++++++++++++++
+ .../simulation/src/__tests__/npc-intents.test.ts   |   8 +-
+ .../src/__tests__/npc-ntr-behaviour.test.ts        |   9 +
+ packages/simulation/src/npc-body-week.ts           |  26 +-
+ packages/simulation/src/npc-bonds-week.ts          |  14 +-
+ packages/simulation/src/npc-interaction-command.ts |   3 +-
+ packages/simulation/src/npc-interaction-week.ts    |   5 +-
+ packages/simulation/src/npc-ntr-week.ts            |  63 +++--
+ tests/e2e/npc-ntr.helpers.ts                       |   9 +
+ tests/e2e/npc-ntr.spec.ts                          |  26 ++
+ 17 files changed, 452 insertions(+), 48 deletions(-)

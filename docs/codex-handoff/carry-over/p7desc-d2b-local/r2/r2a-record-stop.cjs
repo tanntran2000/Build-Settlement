@@ -1,0 +1,15 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const assert = require('node:assert/strict');
+const out = path.join(__dirname, 'delivery-r2');
+const release = 'f2f701ef94d6a411550443bce97df509e8c97b32';
+fs.writeFileSync(path.join(out, 'brief-r2a.md'), cp.execFileSync('git', ['show', release + ':docs/codex-handoff/carry-over/briefs/p7desc-d2b-r2a-tuf.md']));
+const raw = fs.readFileSync(path.join(out, 'runner/d2b-r2-guard.txt'), 'utf8');
+const replays = fs.readdirSync(path.join(out, 'guard-bot')).filter(name => /^[P][1-6]-seed-.*\.json$/.test(name));
+assert.equal(replays.length, 0, 'A property replay would remain a HOLD');
+assert(!raw.includes('GUARD_BOT_FAILURE'), 'A property failure would remain a HOLD');
+const record = { status: 'stopped, moved to the cloud', release, head: '0c57d0d6a260e349d98b7c181cab8458d9656001', workerPid: 2672, cliPid: 6400, runnerPid: 6744, stopUtc: '2026-12-22T14:16:08Z', requestedSeeds: [1000,1499], requestedWeeks: 104, requestedDifficulties: ['normal','easy'], localCampaignCompleted: false, localPassClaimed: false, propertyFailuresObserved: 0, replayFiles: [], childExit: 1, exitReason: 'Worker exited unexpectedly after its exact verified PID was intentionally stopped per r2a.', cloud: 'Orchestrator runs the campaign at the pushed tree in four125-seed parts; cloud result pending.', stopInvocationNotes: ['-File invocation was blocked by Windows PowerShell execution policy.', 'The sole retry via -Command was rejected by argument quoting before execution.', 'Neither failed launcher touched the worker. The original requested Stop-Process action was then executed directly against verified PID2672 only. The failed record-launcher scripts were not retried again; their logs are retained. No policy, product, test, timeout or assertion changed.'] };
+fs.writeFileSync(path.join(out, 'guard-bot/STOPPED.json'), JSON.stringify(record, null, 2) + '\n');
+console.log(JSON.stringify(record));

@@ -1,0 +1,101 @@
+HEAD: 0c57d0d6a260e349d98b7c181cab8458d9656001
+Tree: 25dd764686b98c92cd3a2d01c8c05d6de9868425
+Base: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Branch: feat/p7desc-d2b-horny-rule
+Phase: d2b-r2a-stop-guard-r1
+UTC start: 2026-12-22T14:15:34.930Z
+
+UTC start: 2026-12-22T14:15:34.932Z
+Command: powershell.exe -NoProfile -Command $ErrorActionPreference = 'Stop'
+$d2bWorker = Get-CimInstance Win32_Process -Filter 'ProcessId=2672'
+$d2bCli = Get-CimInstance Win32_Process -Filter 'ProcessId=6400'
+$d2bRunner = Get-CimInstance Win32_Process -Filter 'ProcessId=6744'
+if ($null -eq $d2bWorker -or $d2bWorker.ParentProcessId -ne 6400 -or $d2bWorker.CommandLine -notlike '*vitest*forks.js*') { throw 'The exact guard worker ownership no longer matches.' }
+if ($null -eq $d2bCli -or $d2bCli.CommandLine -notlike '*guard-bot.test.ts*') { throw 'The owning CLI is not this guard bot.' }
+if ($null -eq $d2bRunner -or $d2bRunner.CommandLine -notlike '*run:d2b-r2-guard*') { throw 'The owning shared runner does not match.' }
+$d2bReplays = @(Get-ChildItem -LiteralPath 'C:\Users\ADMIN\.t3\local-drafts\p7desc-d2b\delivery-r2\guard-bot' -File -Filter '*-seed-*.json' | Select-Object -ExpandProperty Name)
+Stop-Process -Id 2672
+$d2bRecord = [ordered]@{
+  status = 'stopped, moved to the cloud'
+  utc = [DateTime]::UtcNow.ToString('o')
+  release = 'f2f701ef94d6a411550443bce97df509e8c97b32'
+  head = '0c57d0d6a260e349d98b7c181cab8458d9656001'
+  stoppedWorkerId = 2672
+  owningCliId = 6400
+  owningRunnerId = 6744
+  replayFilesAtStop = $d2bReplays
+  scope = 'Only the verified guard-bot worker was stopped; no other process was targeted.'
+  cloudRun = 'Orchestrator runs four parts of125 seeds at the pushed tree; local campaign is not a PASS.'
+}
+$d2bJson = $d2bRecord | ConvertTo-Json -Depth 4
+[System.IO.File]::WriteAllText('C:\Users\ADMIN\.t3\local-drafts\p7desc-d2b\delivery-r2\guard-bot\STOPPED.json', $d2bJson + `n, [System.Text.UTF8Encoding]::new($false))
+Write-Output $d2bJson
+
+STDOUT:
+
+STDERR:
+At line:23 char:123
++ ... ts\p7desc-d2b\delivery-r2\guard-bot\STOPPED.json', $d2bJson + `n, [Sy ...
++                                                                  ~
+You must provide a value expression following the '+' operator.
+At line:23 char:123
++ ... ts\p7desc-d2b\delivery-r2\guard-bot\STOPPED.json', $d2bJson + `n, [Sy ...
++                                                                  ~
+Missing ')' in method call.
+At line:23 char:124
++ ... p7desc-d2b\delivery-r2\guard-bot\STOPPED.json', $d2bJson + `n, [Syste ...
++                                                                ~~
+Unexpected token '`n' in expression or statement.
+At line:23 char:126
++ ... 7desc-d2b\delivery-r2\guard-bot\STOPPED.json', $d2bJson + `n, [System ...
++                                                                 ~
+Missing argument in parameter list.
+At line:23 char:167
++ ... TOPPED.json', $d2bJson + `n, [System.Text.UTF8Encoding]::new($false))
++                                                                         ~
+Unexpected token ')' in expression or statement.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : ExpectedValueExpression
+ 
+
+Exit code: 1
+UTC end: 2026-12-22T14:15:35.203Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: powershell.exe -NoProfile -Command $ErrorActionPreference = 'Stop'
+$d2bWorker = Get-CimInstance Win32_Process -Filter 'ProcessId=2672'
+$d2bCli = Get-CimInstance Win32_Process -Filter 'ProcessId=6400'
+$d2bRunner = Get-CimInstance Win32_Process -Filter 'ProcessId=6744'
+if ($null -eq $d2bWorker -or $d2bWorker.ParentProcessId -ne 6400 -or $d2bWorker.CommandLine -notlike '*vitest*forks.js*') { throw 'The exact guard worker ownership no longer matches.' }
+if ($null -eq $d2bCli -or $d2bCli.CommandLine -notlike '*guard-bot.test.ts*') { throw 'The owning CLI is not this guard bot.' }
+if ($null -eq $d2bRunner -or $d2bRunner.CommandLine -notlike '*run:d2b-r2-guard*') { throw 'The owning shared runner does not match.' }
+$d2bReplays = @(Get-ChildItem -LiteralPath 'C:\Users\ADMIN\.t3\local-drafts\p7desc-d2b\delivery-r2\guard-bot' -File -Filter '*-seed-*.json' | Select-Object -ExpandProperty Name)
+Stop-Process -Id 2672
+$d2bRecord = [ordered]@{
+  status = 'stopped, moved to the cloud'
+  utc = [DateTime]::UtcNow.ToString('o')
+  release = 'f2f701ef94d6a411550443bce97df509e8c97b32'
+  head = '0c57d0d6a260e349d98b7c181cab8458d9656001'
+  stoppedWorkerId = 2672
+  owningCliId = 6400
+  owningRunnerId = 6744
+  replayFilesAtStop = $d2bReplays
+  scope = 'Only the verified guard-bot worker was stopped; no other process was targeted.'
+  cloudRun = 'Orchestrator runs four parts of125 seeds at the pushed tree; local campaign is not a PASS.'
+}
+$d2bJson = $d2bRecord | ConvertTo-Json -Depth 4
+[System.IO.File]::WriteAllText('C:\Users\ADMIN\.t3\local-drafts\p7desc-d2b\delivery-r2\guard-bot\STOPPED.json', $d2bJson + `n, [System.Text.UTF8Encoding]::new($false))
+Write-Output $d2bJson
+
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-22T14:15:35.205Z

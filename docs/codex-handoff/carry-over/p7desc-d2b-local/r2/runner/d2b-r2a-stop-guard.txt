@@ -1,0 +1,35 @@
+HEAD: 0c57d0d6a260e349d98b7c181cab8458d9656001
+Tree: 25dd764686b98c92cd3a2d01c8c05d6de9868425
+Base: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Branch: feat/p7desc-d2b-horny-rule
+Phase: d2b-r2a-stop-guard
+UTC start: 2026-12-22T14:15:04.100Z
+
+UTC start: 2026-12-22T14:15:04.102Z
+Command: powershell.exe -NoProfile -File C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/r2a-stop-guard.ps1
+STDOUT:
+
+STDERR:
+File C:\Users\ADMIN\.t3\local-drafts\p7desc-d2b\r2a-stop-guard.ps1 cannot be loaded because running scripts is 
+disabled on this system. For more information, see about_Execution_Policies at 
+https:/go.microsoft.com/fwlink/?LinkID=135170.
+    + CategoryInfo          : SecurityError: (:) [], ParentContainsErrorRecordException
+    + FullyQualifiedErrorId : UnauthorizedAccess
+
+Exit code: 1
+UTC end: 2026-12-22T14:15:04.451Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: powershell.exe -NoProfile -File C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/r2a-stop-guard.ps1
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-22T14:15:04.452Z

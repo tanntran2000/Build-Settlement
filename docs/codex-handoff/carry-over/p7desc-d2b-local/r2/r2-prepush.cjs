@@ -1,0 +1,48 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const assert = require('node:assert/strict');
+const root = __dirname, out = path.join(root, 'delivery-r2');
+const cfg = JSON.parse(fs.readFileSync(path.join(root, 'p7desc-d2b-r2-run.json'), 'utf8'));
+const git = (...args) => cp.execFileSync('git', args, { windowsHide: true });
+const text = (...args) => git(...args).toString('utf8').trim();
+const head = text('rev-parse', 'HEAD'), tree = text('rev-parse', 'HEAD^{tree}');
+assert.equal(head, '0c57d0d6a260e349d98b7c181cab8458d9656001'); assert.equal(tree, '25dd764686b98c92cd3a2d01c8c05d6de9868425');
+assert.equal(text('status', '--porcelain=v1'), '');
+function phase(name, exits) {
+  const raw = fs.readFileSync(path.join(out, 'runner', name + '.txt'), 'utf8');
+  assert(raw.startsWith('HEAD: ' + head + '\n') && raw.includes('Phase completed: ' + name));
+  assert.deepEqual([...raw.matchAll(/^Exit code: (.*)$/gm)].map(match => match[1].trim()), Array(exits).fill('0'));
+  return raw;
+}
+const gates = phase('d2b-r2-gates-inner', 7), smoke = phase('d2b-r2-smoke-inner', 1);
+assert(/5148 passed\s*\(5148\)/.test(gates)); assert(/\b613 passed\b/.test(smoke));
+const size = JSON.parse(fs.readFileSync(path.join(out, 'first-download.json'), 'utf8'));
+assert.equal(size.head, head); assert(size.met && size.gzipBytes < 250000);
+phase('d2b-r2-timing', 1);
+const timing = JSON.parse(fs.readFileSync(path.join(out, 'end-week-timing.json'), 'utf8'));
+assert.equal(timing.head, head); assert.equal(timing.tree, tree); assert.equal(timing.status, ''); assert(timing.met);
+assert.equal(timing.rows.length, 2); assert(timing.rows.every(row => row.npcs === 100 && row.count === 200 && row.warmups === 32 && row.samples.length === 200 && row.median < 50));
+const balanceRaw = phase('d2b-r2-balance', 1);
+const balance = [...balanceRaw.matchAll(/D2_BALANCE (\{[^\r\n]+\})/g)].map(match => JSON.parse(match[1]));
+assert.equal(balance.length, 2); assert(balance.find(row => row.rate === 10).mean < 10);
+assert(balance.find(row => row.rate === 50).mean >= 30 && balance.find(row => row.rate === 50).mean <= 55);
+const guard = JSON.parse(fs.readFileSync(path.join(out, 'guard-bot/STOPPED.json'), 'utf8'));
+assert.equal(guard.status, 'stopped, moved to the cloud'); assert.equal(guard.propertyFailuresObserved, 0); assert.equal(guard.localPassClaimed, false);
+const paths = text('diff', '--name-only', cfg.base, head).split('\n').filter(Boolean);
+assert.equal(paths.length, 17); assert(paths.every(file => cfg.allowlist.includes(file)));
+const formats = paths.map(file => {
+  const bytes = fs.readFileSync(file), content = bytes.toString('utf8'), bom = bytes.subarray(0, 3).equals(Buffer.from([239, 187, 191]));
+  assert(!/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i.test(content), file + ': email');
+  assert(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{30,}|sk-[A-Za-z0-9]{32,}/.test(content), file + ': secret');
+  assert(!/(?:\r?\n){2}$/.test(content), file + ': blank EOF');
+  const crlf = (content.match(/\r\n/g) || []).length, bareLf = (content.match(/(?<!\r)\n/g) || []).length;
+  assert(!(crlf && bareLf), file + ': mixed EOL');
+  if (!file.endsWith('npc-horny-week.test.ts') && !file.endsWith('npc-body-balance.test.ts')) assert.equal(bom, git('show', cfg.base + ':' + file).subarray(0, 3).equals(Buffer.from([239, 187, 191])));
+  return { file, blob: text('hash-object', '--path=' + file, file), bytes: bytes.length, bom, crlf, bareLf };
+});
+fs.writeFileSync(path.join(out, 'SOURCE-CHECKS.json'), JSON.stringify({ head, tree, base: cfg.base, paths, formats, sourceEmailAndSecretScan: 'clear', productDraftDifferences: [], r2Difference: 'Only the released one-hunk test preparation optimization; exact expected tree.' }, null, 2) + '\n');
+const summary = { head, tree, base: cfg.base, unit: { passed: 5148, total: 5148, files: 222, gatesExit: 0 }, smoke: { passed: 613, total: 613, ci: 1, workers: 1, exit: 0 }, size, timing, balance, guard };
+fs.writeFileSync(path.join(out, 'EVIDENCE-SUMMARY.json'), JSON.stringify(summary, null, 2) + '\n');
+console.log(JSON.stringify({ head, gates: '7/7 exit0', unit: '5148/5148', smoke: '613/613', sizeBytes: size.gzipBytes, mediansMs: timing.rows.map(row => row.median), balanceMeans: balance.map(row => row.mean), guard: guard.status, sourceScan: 'clear' }));
