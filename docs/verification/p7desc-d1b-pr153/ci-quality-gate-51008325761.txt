@@ -1,0 +1,17 @@
+Quality Gate CI run 51008325761, job quality-gate (157478000282), HEAD is now at 4d2f11b9 Merge 3fe7ee8a1a94ecb0e46cdee592a14f91dd9d7691 into 118ab4ff6ac91b7fc6c10ddea3069debed41632e. Excerpt of the job log; the full log is on GitHub Actions.
+35:2026-12-22T08:14:41.1360541Z ##[group]Run actions/checkout@v7
+174:2026-12-22T08:14:45.4494952Z HEAD is now at 4d2f11b9 Merge 3fe7ee8a1a94ecb0e46cdee592a14f91dd9d7691 into 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+178:2026-12-22T08:14:45.4774387Z ##[group]Run actions/setup-node@v7
+202:2026-12-22T08:14:50.3240826Z ##[group]Run node --input-type=module <<'NODE'
+237:2026-12-22T08:14:50.8902540Z ##[group]Run npm ci --no-audit
+250:2026-12-22T08:14:52.9642996Z ##[group]Run node --input-type=module <<'NODE'
+351:2026-12-22T08:14:53.2971145Z ##[group]Run npm run lint
+359:2026-12-22T08:15:00.1340807Z ##[group]Run npm run typecheck
+396:2026-12-22T08:15:15.3067621Z ##[group]Run npm test
+773:2026-12-22T08:16:35.5998407Z  Test Files  218 passed (218)
+774:2026-12-22T08:16:35.6025226Z       Tests  4986 passed (4986)
+778:2026-12-22T08:16:35.6527815Z ##[group]Run npm run build
+831:2026-12-22T08:16:46.2072316Z ##[group]Run npx playwright install --with-deps chromium
+1065:2026-12-22T08:17:19.5817441Z ##[group]Run npm run test:smoke
+1730:2026-12-22T08:38:57.9623450Z   610 passed (21.6m)
+1731:2026-12-22T08:38:58.0120808Z ##[group]Run actions/upload-artifact@v7
