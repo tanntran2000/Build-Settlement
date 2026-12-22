@@ -247,3 +247,12 @@ export async function auditBodyDateControls(page: Page, inspect: (root: Locator)
   await expect(submit).toHaveAttribute('aria-disabled', 'true'); await expect(submit).toHaveAccessibleDescription('No action points remain this week.');
   await keyActivate(page, submit); expect(await exportLife(page)).toStrictEqual(blocked);
 }
+
+export function ntrStrayFixture(): NtrSession {
+  const s = ntrFixture(), n = s.npcs[0]; n.ntr = core.emptyNtr(); n.body = {}; n.condition = core.freshCondition();
+  Object.assign(n.character.relationshipToPlayer, { affection: 20, attraction: 20 });
+  Object.assign(n.life, { arousal: 100, stress: 100, working: false, lust: 0 }); n.interaction.weeksNeglected = 20;
+  const draw = core.npcLifeRandom(s.city.world.worldMetadata.worldSeed, 'stray:' + s.city.world.week + ':' + n.character.id);
+  expect(draw(), 'fixed seed42 stray hit at the70% cap').toBeLessThan(0.7);
+  return ntrCodec(s);
+}

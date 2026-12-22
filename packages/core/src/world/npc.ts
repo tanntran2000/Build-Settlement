@@ -88,7 +88,7 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
           ids.has(c.id) || names.has(c.name)) return false;
       const ntr = npc.ntr as NpcNtr;
       if (!historical && ntr.planned !== null && (household.home === 'estate-1' ||
-          Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
+          !ntr.strayed && Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
       if (c.legalStatus !== (household.status === 'slave' ? 'enslaved' : 'contract_bound') || household.boughtWeek > city.world.week) return false;
       if (!traits || !traits.every(t => oneOf(t, traitIds)) || new Set(traits).size !== traits.length) return false;
       const capacity = homeBeds(city, household.home);

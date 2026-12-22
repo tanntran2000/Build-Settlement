@@ -315,3 +315,11 @@ it('AstraR2 End Week owns each NPC interaction before neglect and intents', () =
   expect(input).toStrictEqual(snapshot);
   expect(bytes(input)).toBe(before);
 });
+
+it('D2_Y10 Light parity keeping neglect0 is not completed attention and cannot clear strayed', () => {
+  const s = fixture(1), n = s.npcs[0]; n.ntr.strayed = true; n.condition = core.freshCondition();
+  s.player.road = { light: 3, dark: 0, trait: { road: 'light', tier: 3 } };
+  expect(s.city.world.week + 1).toBe(3); expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  const r = interaction(s); expect(r.session.npcs[0].interaction.weeksNeglected).toBe(0);
+  expect(r.session.npcs[0].ntr.strayed).toBe(true);
+});

@@ -1,8 +1,8 @@
 import {
-  addMark, applyWearWeek, harassmentPercent, NPC_BONDS, NPC_CONDITION, npcLifeRandom,
+  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom,
   type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type SexPart, type WorldNpc,
 } from '@haven/core';
-import type { NtrWeekTally } from './npc-ntr-week.js';
+import { runStray, type NtrWeekTally } from './npc-ntr-week.js';
 import { trialSafe } from './tile-trial-week.js';
 
 const PARTS: readonly SexPart[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
@@ -11,10 +11,6 @@ const pick = <T>(rows: readonly T[], draw: number): T => rows[Math.floor(draw * 
 const markRegion = (part: SexPart): BodyRegion => part === 'vagina' ? 'leg' : part;
 const joinNames = (names: readonly string[]) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
 
-export function addPartLoad(npc: WorldNpc, part: SexPart, amount: number): void {
-  const { parts } = npc.condition;
-  npc.condition = { ...npc.condition, parts: { ...parts, [part]: { ...parts[part], load: trialSafe(parts[part].load + amount) } } };
-}
 function markNpc(npc: WorldNpc, region: BodyRegion, week: number, kindDraw: number, weeksDraw: number): void {
   const { kinds, weeks: [min, max] } = NPC_CONDITION.marks;
   npc.condition = { ...npc.condition };
@@ -25,12 +21,28 @@ export function markForcedAction(npc: WorldNpc, week: number, seq: number, seed:
   markNpc(npc, pick(NPC_CONDITION.marks.regions, draw()), week, draw(), draw());
 }
 
+export interface BodyWeekInput { week: number; seed: number; worked?: ReadonlySet<string>; attended?: ReadonlySet<string> }
+// Settled for every NPC before any harassment, on the values the NTR step left.
+function runHornyRule(session: CharacterLifeSessionState, npc: WorldNpc, week: number, input: BodyWeekInput, tally: NtrWeekTally): void {
+  const { id } = npc.character, rules = NPC_CONDITION.horny, band = hornyBand(npc);
+  if (npc.ntr.strayed && input.attended?.has(id) && npcLevel(npc.ntr).tier === 'pure') npc.ntr.strayed = false;
+  if (band === null || npc.ntr.letGo || npc.household.home === 'estate-1') return;
+  if (band === 'loyal') {
+    const { counters } = npc.life.history;
+    npc.life.arousal = Math.floor(npc.life.arousal / rules.reliefDivisor);
+    npc.life.history.counters = { ...counters, 'self-relief': trialSafe((counters['self-relief'] ?? 0) + 1) };
+  } else if (npc.interaction.weeksNeglected >= rules.neglectWeeks && !tally.encounters.has(id)) {
+    const percent = Math.min(rules.strayCapPercent, rules.strayPercent + rules.perWeekPercent * (npc.interaction.weeksNeglected - rules.neglectWeeks));
+    runStray(session, npc, week, percent, input.seed, tally);
+  }
+}
 // input.week is the week that opens; every roll here belongs to the closed week.
-export function runBodyStep(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> },
+export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekInput,
   tally: NtrWeekTally): NonNullable<InteractionReport['body']> {
   const week = input.week - 1, chance = NPC_CONDITION.marks.harassmentPercent / 100;
   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
   const bothered: string[] = [], rows: NonNullable<InteractionReport['body']> = [];
+  for (const npc of ordered) runHornyRule(session, npc, week, input, tally);
   for (const npc of ordered) {
     const { id, name } = npc.character;
     let harassed = tally.harassed.get(id);

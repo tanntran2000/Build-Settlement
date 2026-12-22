@@ -379,3 +379,29 @@ for (const width of [320, 375]) test('E4B_REFLOW Body grid details and Date at '
   for (const control of [ntrSheet(page).getByLabel('Date venue', { exact: true }), ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })]) { await tabTo(page, control); await ntrMetrics(page, ntrSheet(page), info); }
   expect(await exportLife(page)).toStrictEqual(date);
 });
+
+test.describe('D2b silent straying at1280px', () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+  test('D2_E01 real End Week shows the exact stray History entry and no Letters row or overflow', async ({ page }, info) => {
+    const { ntrStrayFixture } = await import('./npc-ntr.helpers.js');
+    const { reportRegion } = await import('./character-life-navigation.helpers.js');
+    const s = ntrStrayFixture(), id = s.npcs[0].character.id;
+    const expected = ntrAct(s, 'END_WEEK', { expectedWeek: s.city.world.week });
+    expect(expected.next.npcs[0].ntr.strayed).toBe(true);
+    const sentence = 'Went looking for a man at the Slum';
+    expect(expected.next.npcs[0].life.history.recent).toContainEqual({ week: s.city.world.week, kind: sentence });
+    await openNtr(page, s); await endNtrWeek(page); await go(page, 'reports');
+    await expect(reportRegion(page)).not.toContainText(sentence); await expect(reportRegion(page)).not.toContainText(/Went looking|strayed|self-relief/i);
+    const letters = await reportRegion(page).evaluate(node => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, client: node.clientWidth, scroll: node.scrollWidth }));
+    expect(letters.document).toBeLessThanOrEqual(letters.viewport); expect(letters.scroll).toBeLessThanOrEqual(letters.client);
+    await keyActivate(page, page.getByRole('button', { name: 'Plan next week', exact: true }));
+    await selectPerson(page, id); await selectArea(page, 'Description');
+    await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('End');
+    const history = ntrSheet(page).getByRole('tabpanel', { name: 'History', exact: true }); await expect(history).toBeVisible();
+    await expect(history.getByRole('list', { name: 'Recent events', exact: true })).toContainText(sentence);
+    const metrics = await history.evaluate(node => ({ viewport: innerWidth, document: document.documentElement.scrollWidth, client: node.clientWidth, scroll: node.scrollWidth }));
+    expect(metrics.document).toBeLessThanOrEqual(metrics.viewport); expect(metrics.scroll).toBeLessThanOrEqual(metrics.client);
+    const file = info.outputPath('npc-ntr-silent-stray-1280.png'); await history.screenshot({ path: file, animations: 'disabled' });
+    await info.attach('silent-stray-history', { path: file, contentType: 'image/png' });
+  });
+});
