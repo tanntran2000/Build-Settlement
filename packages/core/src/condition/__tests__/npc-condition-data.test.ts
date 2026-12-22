@@ -106,6 +106,23 @@ it.each(templates)('D108 requires every documented placeholder in %s', (key, tok
     rejects(changed('text.' + key, EXPECTED.text[key].replace(token, '')), 'text.' + key, 'missing placeholder ' + token);
   rejects(changed('text.' + key, EXPECTED.text[key] + ' {unknown}'), 'text.' + key, 'unknown placeholder');
 });
+it.each(['{pa{name}rt}', '{name} {pa{name}rt}'])('D110 does not join text fragments into a placeholder: %s', value => {
+  rejects(changed('text.warn', value), 'text.warn', 'missing placeholder {part}');
+});
+it('D110 rejects a broken fragment beside every required placeholder', () => {
+  rejects(changed('text.warn', '{name} {part} {pa{name}rt}'), 'text.warn', 'unknown placeholder');
+});
+it.each(['getter', 'value'])('D111 rejects a missing field that Object.prototype would supply: %s', kind => {
+  const raw = structuredClone(EXPECTED); Reflect.deleteProperty(raw.wear, 'rest');
+  let reads = 0, error: unknown;
+  Object.defineProperty(Object.prototype, 'rest', kind === 'getter'
+    ? { configurable: true, get() { reads++; return 2; } } : { configurable: true, value: 2 });
+  try { validateNpcCondition(raw); } catch (caught) { error = caught; }
+  finally { Reflect.deleteProperty(Object.prototype, 'rest'); }
+  expect(reads).toBe(0);
+  expect(error).toBeInstanceOf(CatalogError);
+  expect((error as Error).message).toBe('npc-condition.json#wear.rest: expected integer >= 0');
+});
 it.each([
   ['extra', 0, 'extra', 'unexpected field'],
   ['wear.extra', 0, 'wear.extra', 'unexpected field'],

@@ -517,7 +517,7 @@ function object(shape: Record<string, Rule>): Rule {
             if (!Object.hasOwn(shape, key))
                 fail(ref, child(field, key), 'unexpected field');
         for (const [key, rule] of Object.entries(shape))
-            rule(fields[key], ref, child(field, key));
+            rule(Object.hasOwn(fields, key) ? fields[key] : undefined, ref, child(field, key));
     };
 }
 function tuple(rules: Rule[]): Rule {
@@ -1593,12 +1593,12 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
     };
     const template = (...tokens: string[]): Rule => (raw, file, field) => {
         text(raw, file, field);
-        let remaining = raw as string;
-        for (const token of tokens) {
-            if (!remaining.includes(token)) fail(file, field, 'missing placeholder ' + token);
-            remaining = remaining.replaceAll(token, '');
-        }
-        if (/[{}]/.test(remaining)) fail(file, field, 'unknown placeholder');
+        const source = raw as string;
+        for (const token of tokens)
+            if (!source.includes(token)) fail(file, field, 'missing placeholder ' + token);
+        // A space keeps the text around a removed token from joining into a new one.
+        if (/[{}]/.test(tokens.reduce((rest, token) => rest.replaceAll(token, ' '), source)))
+            fail(file, field, 'unknown placeholder');
     };
     const group: Rule = (raw, file) => {
         const entries = readDenseArray(raw);
