@@ -1075,11 +1075,11 @@ type NpcSourceProfile = Readonly<{
     socialClass: readonly ('lower' | 'common' | 'skilled')[];
 }>;
 type NpcChoices<T> = Readonly<{ [K in keyof T]-?: readonly T[K][] }>;
-type NpcAppearanceChoices = NpcChoices<Omit<CharacterAppearance, 'hair' | 'face' | 'measurements'>> & Readonly<{
+type NpcAppearanceChoices = NpcChoices<Omit<CharacterAppearance, 'hair' | 'face' | 'heightCm' | 'weightKg' | 'measurements'>> & Readonly<{
     hair: NpcChoices<CharacterAppearance['hair']>;
     face: NpcChoices<CharacterAppearance['face']>;
-    measurements: readonly (NonNullable<CharacterAppearance['measurements']> | null)[];
 }>;
+type NpcFigureSizes<K extends string> = Readonly<Record<K, Readonly<{ share: number; overWaistCm: NpcRange }>>>;
 export interface NpcGeneratorCatalog {
     cultures: Readonly<Record<string, Readonly<{ name: string; given: readonly string[]; epithets: readonly string[] }>>>;
     originCulture: Readonly<Record<string, string>>;
@@ -1088,6 +1088,10 @@ export interface NpcGeneratorCatalog {
     }>>>;
     sources: Readonly<Record<NpcSourceId, NpcSourceProfile>>;
     appearance: NpcAppearanceChoices;
+    figure: Readonly<{
+        heightCm: NpcRange; builds: Readonly<Record<string, Readonly<{ bmi10: NpcRange; waistCm: NpcRange }>>>;
+        bust: NpcFigureSizes<'small' | 'medium' | 'large'>; hips: NpcFigureSizes<'narrow' | 'medium' | 'wide'>;
+    }>;
     preferences: readonly string[];
     flaws: readonly string[];
     price: Readonly<{
@@ -1172,8 +1176,9 @@ export function validateNpcAcquisition(json: unknown): AcquisitionCatalog {
 export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
     const ref = `${npcGeneratorFile}#catalog`;
     const root = record(json, ref, 'entries');
+    if (!hasWeeklyKeys(root, Object.keys(root))) fail(ref, 'entries', 'expected plain data fields');
     object({ cultures: () => {}, originCulture: record, originProfile: record, sources: () => {},
-        appearance: record, preferences: denseChoices(npcDataKey), flaws: denseChoices(npcDataKey), price: record, P7B_TRIAL: record,
+        appearance: record, figure: ntrMap(() => {}), preferences: denseChoices(npcDataKey), flaws: denseChoices(npcDataKey), price: record, P7B_TRIAL: record,
     })(root, ref, '');
     const cultures = record(root.cultures, ref, 'cultures');
     const cultureIds = Object.keys(cultures);
@@ -1235,21 +1240,39 @@ export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
         if (guild && (!classes.includes('common') || !classes.includes('skilled')))
             fail(`${npcGeneratorFile}#${id}`, 'socialClass', 'expected common and skilled');
     }
-    const measurements: Rule = (value, rowRef, field) => {
-        if (value === null) return;
-        object({ chestCm: within(CHARACTER_LIMITS.chestCm), waistCm: within(CHARACTER_LIMITS.waistCm),
-            hipsCm: within(CHARACTER_LIMITS.hipsCm), disclosure: oneOf('known', 'unknown'),
-        })(value, rowRef, field);
-    };
     object({
         presentation: denseChoices(literal('feminine')), skinTone: denseChoices(npcWordIds(SKIN_TONES)), eyeColor: denseChoices(npcWordIds(EYE_COLORS)),
         hair: object({ color: denseChoices(npcWordIds(HAIR_COLORS)), length: denseChoices(npcWordIds(HAIR_LENGTHS)),
             texture: denseChoices(npcWordIds(HAIR_TEXTURES)), style: denseChoices(npcWordIds(HAIR_STYLES)) }),
         face: object({ shape: denseChoices(npcWordIds(FACE_SHAPES)), features: denseChoices(denseChoices(npcWordIds(FACE_FEATURES), true)) }),
-        build: denseChoices(npcWordIds(BUILDS)), heightCm: denseChoices(within(CHARACTER_LIMITS.heightCm)),
-        weightKg: denseChoices(within(CHARACTER_LIMITS.weightKg)), measurements: denseChoices(measurements),
+        build: denseChoices(npcWordIds(BUILDS)),
         outfit: denseChoices(oneOf('role_default', ...OUTFITS.map(outfit => outfit.id))),
     })(root.appearance, `${npcGeneratorFile}#appearance`, '');
+    const figureRef = `${npcGeneratorFile}#figure`;
+    const span = (item: Rule): Rule => (value, rowRef, field) => {
+        const entries = readDenseArray(value);
+        if (entries?.length !== 2) fail(rowRef, field, 'expected array of length 2');
+        ascending(item)(entries, rowRef, field);
+    };
+    const size = ntrObject({ share: positive, overWaistCm: span(positive) });
+    ntrObject({
+        heightCm: span(within(CHARACTER_LIMITS.heightCm)),
+        builds: ntrObject(Object.fromEntries(BUILDS.map(build => [build.id, ntrObject({ bmi10: span(positive), waistCm: span(within(CHARACTER_LIMITS.waistCm)) })]))),
+        bust: ntrObject({ small: size, medium: size, large: size }), hips: ntrObject({ narrow: size, medium: size, wide: size }),
+    })(root.figure, figureRef, '');
+    const figure = root.figure as NpcGeneratorCatalog['figure'], waists = Object.values(figure.builds).flatMap(build => [...build.waistCm]);
+    for (const [key, limit] of [['bust', CHARACTER_LIMITS.chestCm], ['hips', CHARACTER_LIMITS.hipsCm]] as const) {
+        const sizes: { share: number; overWaistCm: NpcRange }[] = Object.values(figure[key]);
+        if (sizes.reduce((sum, row) => sum + row.share, 0) !== 100) fail(figureRef, key, 'expected shares that total 100');
+        const over = sizes.flatMap(row => [...row.overWaistCm]);
+        if (Math.min(...waists) + Math.min(...over) < limit[0] || Math.max(...waists) + Math.max(...over) > limit[1])
+            fail(figureRef, key, `expected every total in [${limit[0]}, ${limit[1]}]`);
+    }
+    for (const [id, { bmi10 }] of Object.entries(figure.builds)) {
+        const [least, most] = bmi10.map((bmi, index) => Math.round(bmi * figure.heightCm[index] ** 2 / 100_000));
+        if (least < CHARACTER_LIMITS.weightKg[0] || most > CHARACTER_LIMITS.weightKg[1])
+            fail(figureRef, `builds.${id}.bmi10`, `expected every weight in [${CHARACTER_LIMITS.weightKg[0]}, ${CHARACTER_LIMITS.weightKg[1]}]`);
+    }
     object({
         baseMilli: object({ guild: positive, 'auction-house': positive, 'slave-market': positive, lot: positive }),
         skillPointBps: positive, beautyPointBps: positive, sexExpLevelBps: positive,

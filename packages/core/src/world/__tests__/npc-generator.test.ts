@@ -109,7 +109,6 @@ describe('seeded NPC generation', () => {
     const { cultures, originCulture, appearance } = api.NPC_GENERATOR_CATALOG;
     const seen = new Set<string>();
     let grannies = 0;
-    let measurementRows = 0;
     for (let week = 1; week <= 500; week += 1) {
       const { npc, profile } = generate(2026, week, 'guild', 0);
       expect(npc.character.gender).toBe('female');
@@ -125,16 +124,11 @@ describe('seeded NPC generation', () => {
       expect(cultures[culture].given).toContain(given);
       expect(cultures[culture].epithets).toContain(epithet);
       expect(appearance.hair.color).toContain(profile.appearance.hair.color);
-      expect(appearance.heightCm).toContain(profile.appearance.heightCm);
-      if (profile.appearance.measurements) {
-        expect(profile.appearance.measurements.disclosure).toBe('unknown');
-        measurementRows += 1;
-      }
+      expect(inRange(profile.appearance.heightCm, [155, 180])).toBe(true);
+      expect(profile.appearance.measurements!.disclosure).toBe('unknown');
     }
     expect([...seen].sort()).toStrictEqual(['ashfield', 'greywater', 'northreach', 'saltmere', 'sunroad']);
     expect(grannies).toBe(46);
-    expect(measurementRows).toBeGreaterThan(0);
-    expect(measurementRows).toBeLessThan(500);
   });
 
   it.each(sourceBands)('generates the approved %s / %s source bands and status', (source, slot, mind, skill, beauty, obedience, affection, past) => {
@@ -214,11 +208,14 @@ describe('NPC generator catalog', () => {
     expect(api.validateNpcGenerator).toBeTypeOf('function');
     const data = api.NPC_GENERATOR_CATALOG;
     expect(api.validateNpcGenerator(structuredClone(data))).toStrictEqual(data);
-    const before = { ...data, appearance: { ...data.appearance, skinTone: ['light_olive', 'deep_brown', 'fair'], eyeColor: ['grey', 'brown', 'green'],
+    const { figure: _figure, ...old } = data, { outfit, ...looks } = data.appearance;
+    const before = { ...old, appearance: { ...looks, skinTone: ['light_olive', 'deep_brown', 'fair'], eyeColor: ['grey', 'brown', 'green'],
       hair: { ...data.appearance.hair, color: ['brown', 'black', 'red'], length: ['shoulder_length', 'short', 'long'], texture: ['straight', 'wavy'], style: ['tied_back', 'loose', 'braided'] },
-      face: { ...data.appearance.face, shape: ['oval', 'heart_shaped', 'round'], features: [['freckles'], ['glasses'], ['high_cheekbones']] }, build: ['slim', 'average'] } };
+      face: { ...data.appearance.face, shape: ['oval', 'heart_shaped', 'round'], features: [['freckles'], ['glasses'], ['high_cheekbones']] }, build: ['slim', 'average'],
+      heightCm: [168, 174, 162], weightKg: [58, 70, 55], measurements: [null, { chestCm: 88, waistCm: 67, hipsCm: 96, disclosure: 'unknown' },
+        { chestCm: 92, waistCm: 72, hipsCm: 99, disclosure: 'unknown' }], outfit } };
     expect(sha(before)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
-    expect(sha(data)).toBe('ffd3d216d249816c552bf9418caa1a1d310f88a5afc9f48859a00d60c4cbc361');
+    expect(sha(data)).toBe('3af3c659608cd51b0d2881fdc6a352aaf98dbfe2a57c98c98ec03e1645bc1616');
     expect(Object.isFrozen(data.cultures.saltmere.given)).toBe(true);
     const cultures = Object.values(data.cultures);
     expect(cultures.map(c => [c.given.length, c.epithets.length])).toStrictEqual(Array.from({ length: 5 }, () => [16, 8]));
@@ -257,7 +254,7 @@ describe('NPC generator catalog', () => {
     [['cultures', 'northreach', 'given'], [], 'northreach.given: expected nonempty dense array'],
     [['cultures', 'northreach', 'epithets'], ['Alder', 'Alder'], 'northreach.epithets: expected unique entries'],
     [['appearance', 'presentation'], ['other'], 'appearance.presentation.0: expected feminine'],
-    [['appearance', 'measurements', '1', 'chestCm'], 0, 'appearance.measurements.1.chestCm: expected integer in [60, 160]'],
+    [['figure', 'builds', 'average', 'waistCm', '0'], 0, 'figure.builds.average.waistCm.0: expected integer in [45, 150]'],
     [['P7B_TRIAL', 'age', '0'], 17, 'P7B_TRIAL.age.0: expected integer in [18, 90]'],
     [['sources', 'guild', 'mind'], [70, 30], 'guild.mind: expected an ascending inclusive range'],
     [['sources', 'guild', 'mind'], [-1, 30], 'guild.mind.0: expected integer in [0, 100]'],
