@@ -16,4 +16,16 @@ What `main` 2d9baa37 already has:
 - Price: `conditionFactor` is reserved and fixed at 1.
 - Hospital: potions and Player regen; no surgery.
 
-Open, for part 4: higher Sex-exp raises the price while worse condition lowers it, and both come from acts. Options shown: A, wear from too much in one week, recovers with rest (Claude recommends); B, wear adds up and only surgery restores it. Not answered yet.
+Owner direction, Tân 2026-12-22 (all NPCs are adult women; text stays non-graphic):
+- **Purpose:** the Player sees at a glance what an NPC has been through. He sent a sample "body status" board: the NPC standing dressed in the middle, dots on body regions, a framed close-up per region. Sample regions: mouth, armpit, hand, leg, chest, belly, buttocks, and genitals shown as a locked book.
+- **Screen:** pointing at a region shows only that region's frame, verbatim: "nên trỏ con chuột đến bộ phận nào thì cơ thể đó mới hiện ra".
+- **Condition:** little harassment and little use keeps a part fresh; much of it wears the part down, and the picture changes.
+- **Recovery:** both ways, verbatim: "tôi nghĩ cả 2". Rest recovers a part slowly; ointments (Drug items) speed it up; heavy use with no rest makes the wear permanent, and then only medicine or surgery restores it.
+- **Scent:** fresh parts smell pleasant. High Dark Mind or special items give an arousing pheromone that attracts men. Very frequent use (many partners, much Brothel work) wears parts faster, recovers rarely, and gives a heavy scent. Scent can be improved, and clients differ in the scent they like.
+
+Claude's proposals, not yet confirmed:
+- 4 condition levels per part; the 5 recorded parts wear, while armpit, belly and leg only show wounds; bruises and scratches are a separate layer that fades.
+- Level 4 for 4 weeks without rest becomes permanent.
+- Ointment I/II/III made at the Hospital or Drug Store, like the Heal Potions.
+- P7-DESC stores scent and its effect on men already in the game; client tastes and Brothel work wait for P7-F, which adds Brothel posts.
+- Frames ship empty; art comes at P7-ART. Claude does not draw nude or sexual images or write prompts for them.
