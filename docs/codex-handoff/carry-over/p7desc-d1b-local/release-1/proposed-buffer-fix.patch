@@ -1,0 +1,11 @@
+diff --git a/packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.ts b/packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.ts
+--- a/packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.ts
++++ b/packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.ts
+@@ -14,6 +14,6 @@ const manifest = 'packages/simulation/src/__tests__/fixtures/p7desc-d1-manifest.json';
+ const lf = (text: string) => text.replace(/\r\n/g, '\n');
+ const sha = (text: string) => createHash('sha256').update(text, 'utf8').digest('hex');
+-const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', windowsHide: true });
++const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8', windowsHide: true, maxBuffer: 5_000_000 });
+ const original = (file: string) => lf(git('show', base + ':' + file));
+ const read = (file: string) => lf(readFileSync(file, 'utf8'));
+ const expectedFile = process.argv.find(arg => arg.startsWith('--expected='))?.slice(11);
