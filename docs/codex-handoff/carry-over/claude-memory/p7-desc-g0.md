@@ -83,3 +83,5 @@ Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông
 **Plan APPROVED 2026-12-22**, Tân verbatim: "Duyệt plan, giao D1" (includes the 7 differences). D1 Step 0 brief: `docs/codex-handoff/carry-over/briefs/p7desc-d1-step0-tuf.md`.
 
 **D1 Step 0 decisions APPROVED 2026-12-22**, Tân verbatim: "Duyệt cả 4 theo A" (plan Correction 1): 95 paths; split into D1a (data) and D1b (state + upgrade); reuse the `p7e-e4b` folder on TUF, delete nothing; contract details, `appearance.outfit` stays `role_default`. D1a brief: `briefs/p7desc-d1a-tuf.md` (RED, GREEN, gates, smoke and push in one turn).
+
+**D1a MERGED 2026-12-22**: PR #152 → `main` `118ab4ff` (TASK-21 FAIL 2 P2, fix-1, TASK-22 PASS; evidence `76a50901`). D1b brief: `briefs/p7desc-d1b-tuf.md` (91 paths, snapshot to push in one turn, branch `feat/p7desc-d1b-condition-state`).
