@@ -284,10 +284,12 @@ export interface WeekReportNpcContext {
 export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly WeekReportNpcContext[]) {
   const names = new Map(npcs.map(({ character }) => [character.id, character.name]));
   const contexts = new Map(npcs.map(npc => [npc.character.id, npc]));
-  const groups = new Map<string, { npcId: string; name: string; lines: string[] }>();
-  const add = (npcId: string, line: string) => {
-    let group = groups.get(npcId);
-    if (!group) { group = { npcId, name: names.get(npcId) ?? 'Unknown NPC', lines: [] }; groups.set(npcId, group); }
+  const groups = new Map<string, { npcId: string | null; name: string; lines: string[] }>();
+  // A row about the whole household has no NPC; its empty key sorts it first.
+  const add = (npcId: string | null, line: string) => {
+    const key = npcId ?? '';
+    let group = groups.get(key);
+    if (!group) { group = { npcId, name: npcId === null ? 'Household' : names.get(npcId) ?? 'Unknown NPC', lines: [] }; groups.set(key, group); }
     group.lines.push(line);
   };
   for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
@@ -311,6 +313,7 @@ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, '
     add(id, secret ? NPC_BONDS.secrets.reveal[secret.id] : 'Secret revealed.');
   }
   for (const row of report.interactions?.ntr ?? []) add(row.npcId, row.text);
+  for (const row of report.interactions?.body ?? []) add(row.npcId, row.text);
   const intentLines = { rest: 'Rested', hobby: 'Pursued a hobby', seekPlayer: 'Wanted you', socialise: 'Socialised', seekNpcPartner: 'Sought her NPC partner', seekMan: 'Sought a man in the city' };
   for (const npc of npcs) {
     const intent = npc.intent;

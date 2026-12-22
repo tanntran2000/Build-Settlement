@@ -131,6 +131,16 @@ function completed(s:S,action:ConsentAction,mutate:(e:S)=>void,part:Part|null=nu
     }
     for (const act of expectedActs) { row.acts[act] = { ...row.acts[act], player: (row.acts[act]?.player ?? 0) + 1 }; row.how.together++; }
     n.body[part] = row;
+    n.condition.parts[part].load += 2 + (expectedActs.length > 1 ? 1 : 0);
+  }
+  if (forced) {
+    const seq = e.player.actions.entries.at(-1)!.seq;
+    const draw = core.npcLifeRandom(e.city.world.worldMetadata.worldSeed, `mark-forced:${week}:${seq}`);
+    const { regions, kinds, weeks: [min, max] } = core.NPC_CONDITION.marks;
+    n.condition.marks = [...n.condition.marks, {
+      region: regions[Math.floor(draw() * regions.length)], kind: kinds[Math.floor(draw() * kinds.length)],
+      untilWeek: week + min + Math.floor(draw() * (max - min + 1)) - 1,
+    }].slice(-core.NPC_CONDITION.marks.max);
   }
   n.interaction.lastActionWeek[action]=week;
   for(const key of ['player.'+action,...(part?['withPlayer.'+part]:[]),...(forced?['forcedByPlayer']:[])]) n.life.history.counters[key]=(n.life.history.counters[key]??0)+1;

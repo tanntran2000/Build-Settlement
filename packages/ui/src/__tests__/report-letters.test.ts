@@ -562,3 +562,21 @@ it('renders one Household upkeep row with paid and optional unpaid amounts', () 
   expect(charges(0, 3000)).toStrictEqual([{ label: 'Household upkeep', value: '0 Gold paid · 3 Gold unpaid', tone: 'loss' }]);
   expect(rows(report(), 'steward').filter(row => row.label === 'Household upkeep')).toStrictEqual([]);
 });
+
+it('D2_UI01 body rows put Household first and keep named rows in id order, with empty and absent controls', async () => {
+  const { interactionReportGroups } = await import('../report-letters.js');
+  const npcs = [{ character: { id: 'b', name: 'B' } }, { character: { id: 'a', name: 'A' } }];
+  const interactions = { actions: [], requests: [], expired: [], body: [
+    { npcId: null, line: 'harassment' as const, text: 'Men bothered A and B at work this week.' },
+    { npcId: 'b', line: 'warn' as const, text: 'B: one more week without rest and her hand will not recover by itself.' },
+    { npcId: 'a', line: 'permanent' as const, text: 'A: her mouth will not recover without strong medicine or surgery.' },
+  ] };
+  const before = JSON.stringify(interactions);
+  expect(interactionReportGroups({ interactions }, npcs)).toStrictEqual([
+    { npcId: null, name: 'Household', lines: ['Men bothered A and B at work this week.'] },
+    { npcId: 'a', name: 'A', lines: ['A: her mouth will not recover without strong medicine or surgery.'] },
+    { npcId: 'b', name: 'B', lines: ['B: one more week without rest and her hand will not recover by itself.'] },
+  ]);
+  expect(interactionReportGroups({ interactions: { actions: [], requests: [], expired: [], body: [] } }, npcs)).toStrictEqual([]);
+  expect(interactionReportGroups({}, npcs)).toStrictEqual([]); expect(JSON.stringify(interactions)).toBe(before);
+});

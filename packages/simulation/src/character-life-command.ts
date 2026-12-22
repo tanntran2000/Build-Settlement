@@ -1,4 +1,4 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 import { executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
@@ -92,11 +92,16 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     const mansion: MansionWeekCharge | undefined = terms
       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
       : undefined;
+    const context = type === 'END_WEEK' ? buildItemWeekContext(opening) : undefined;
+    // Who worked is an opening fact: this End Week can exhaust, rest or unpost her later.
+    const worked = context && new Set(opening.npcs.filter(npc => npc.postTileId !== null && npcCityPostActive(npc) && npc.life.working &&
+      Object.hasOwn(context.postSkills, npc.postTileId) && opening.city.tiles.some(tile => tile.id === npc.postTileId && tile.building?.enabled))
+      .map(npc => npc.character.id));
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
       ? (session.player.actions.pending
         ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
         : executeWorldNpcCommand(world, raw))
-      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
+      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
         levySatisfactionCost(opening.player.purse.levyPercent,
           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
       : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
@@ -150,7 +155,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
         settleDepartingEquipment(next, householdWeek.leftIds);
       }
-      const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed });
+      const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked });
       if (interactionWeek.recovered.length) {
         const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
           recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
