@@ -1,0 +1,58 @@
+HEAD: 0f302a91df67a86387c4622d06b5c8dcf6055d7c
+Tree: a0bd194524911a4f59c968ebda958ca21c7bade8
+Base: 0f302a91df67a86387c4622d06b5c8dcf6055d7c
+Branch: feat/p7desc-d2a-body-week
+Phase: d2a-red-build
+UTC start: 2026-12-22T11:03:13.450Z
+
+UTC start: 2026-12-22T11:03:13.451Z
+Command: npm run build
+STDOUT:
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+src/__tests__/npc-body-week.test.ts(38,40): error TS2307: Cannot find module '../npc-body-week.js' or its corresponding type declarations.
+src/__tests__/npc-body-week.test.ts(132,62): error TS2554: Expected 2 arguments, but got 3.
+src/__tests__/npc-body-week.test.ts(134,40): error TS2307: Cannot find module '../npc-body-week.js' or its corresponding type declarations.
+src/__tests__/npc-body-week.test.ts(146,64): error TS2554: Expected 2 arguments, but got 3.
+src/__tests__/npc-body-week.test.ts(149,42): error TS2307: Cannot find module '../npc-body-week.js' or its corresponding type declarations.
+src/__tests__/npc-body-week.test.ts(303,78): error TS2353: Object literal may only specify known properties, and 'worked' does not exist in type '{ week: number; seed: number; }'.
+src/__tests__/npc-body-week.test.ts(305,20): error TS2339: Property 'body' does not exist on type 'InteractionReport'.
+src/__tests__/npc-body-week.test.ts(307,31): error TS2339: Property 'body' does not exist on type 'InteractionReport'.
+src/__tests__/npc-body-week.test.ts(307,50): error TS2339: Property 'body' does not exist on type 'InteractionReport'.
+
+STDERR:
+npm error Lifecycle script `build` failed with error:
+npm error code 2
+npm error path C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\simulation
+npm error workspace @haven/simulation@0.1.0
+npm error location C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\simulation
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c tsc
+
+Exit code: 2
+UTC end: 2026-12-22T11:03:22.848Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run build
+
+2 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-22T11:03:22.850Z

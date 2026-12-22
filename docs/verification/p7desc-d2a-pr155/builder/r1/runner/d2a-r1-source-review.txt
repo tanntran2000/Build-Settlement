@@ -1,0 +1,57 @@
+HEAD: 0f302a91df67a86387c4622d06b5c8dcf6055d7c
+Tree: a0bd194524911a4f59c968ebda958ca21c7bade8
+Base: 0f302a91df67a86387c4622d06b5c8dcf6055d7c
+Branch: feat/p7desc-d2a-body-week
+Phase: d2a-r1-source-review
+UTC start: 2026-12-22T11:12:50.207Z
+
+UTC start: 2026-12-22T11:12:50.209Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d2a/r1-artifacts.cjs review
+STDOUT:
+
+STDERR:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: packages/core/src/condition/rules.ts: EOL changed
+
+false !== true
+
+    at C:\Users\ADMIN\.t3\local-drafts\p7desc-d2a\r1-artifacts.cjs:72:14
+    at Array.map (<anonymous>)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7desc-d2a\r1-artifacts.cjs:62:23)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit code: 1
+UTC end: 2026-12-22T11:12:50.459Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d2a/r1-artifacts.cjs review
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-22T11:12:50.460Z
