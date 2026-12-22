@@ -94,6 +94,7 @@
   .together { background: var(--ink-gain); } .cheating { background: var(--ink-loss); } .shared { background: var(--ink); }
   table { width: 100%; table-layout: fixed; border-collapse: collapse; }
   th, td { padding: 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ink-muted); overflow-wrap: anywhere; }
-  th:nth-child(2), td:nth-child(2) { width: calc(5ch + 16px); white-space: nowrap; }
+  th:nth-child(2), td:nth-child(2) { width: calc(5ch + 16px); }
+  thead th:nth-child(2) { white-space: nowrap; }
   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
 </style>
