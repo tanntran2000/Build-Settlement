@@ -1,6 +1,6 @@
-# P7-DESC: body status, scent, outfits and descriptions (design spec v0.1)
+# P7-DESC: body status, scent, outfits and descriptions (design spec v0.2)
 
-**Status:** v0.1, waiting for G1. The owner approved the frame on 2026-12-22, verbatim: "Duyệt khung P7-DESC". This spec does not authorise code, a push of code, or a PR. Base `main` `2d9baa3` (P7-E complete). Every number marked TRIAL lives in data and can change without a code change.
+**Status:** v0.2, waiting for G1. v0.2 changes straying (§9) on the owner's comment to v0.1. The owner approved the frame on 2026-12-22, verbatim: "Duyệt khung P7-DESC". This spec does not authorise code, a push of code, or a PR. Base `main` `2d9baa3` (P7-E complete). Every number marked TRIAL lives in data and can change without a code change.
 
 All NPCs are adult women (18 or older). Text is evocative but never graphic, and nothing is youth-coded.
 
@@ -22,6 +22,7 @@ The Player opens an NPC's sheet and sees at a glance what she has been through: 
 10. Tone: "Gợi hình".
 11. Everyday harassment for every NPC who works outside the Mansion, and: "Nếu như NPC quá Horny và quá lâu ko quan hệ hoặc có sự quan tâm từ Player thì khả năng NPC sẽ tự kiếm đàn ông khác bên ngoài và tự từ từ đi vào NTR. Nhưng với độ thiện cảm cao >80% thì NPC chỉ làm masturbate chứ ko kiếm đàn ông ngoài. Lúc này event ham muốn Player sẽ xuất hiện".
 12. With the frame he approved: P6-C (special underwear and adult accessories) moves to right after P7-DESC, before P7-H; delivery in five PRs.
+13. On v0.1, about straying: "Tự đi tìm đàn ông: Ko cần có cảnh báo nhưng sẽ biểu thị trên lịch sử".
 
 Earlier decisions this spec must respect:
 - 2026-11-12: NPCs have no Health.
@@ -191,11 +192,15 @@ Naked replaces braless and pantieless. A lifelong servant in any of these three 
 
 - These requests are the existing request notice, with its cost, refusal and expiry. The limit of 3 a week stays, so a large household cannot lose affection over requests the Player never had a chance to see. An NPC with an open notice does not ask again.
 - "Attention" is the existing `weeksNeglected` counter: 6 or more means no attention.
-- **Chance to stray:** 30 % + 5 % per week beyond 6, capped at 70 % (TRIAL), rolled weekly, only when no event is planned for her yet.
+- **Chance to stray:** 30 % + 5 % per week beyond 6, capped at 70 % (TRIAL), rolled weekly, only when she had no P7-E Encounter in the closed week.
 
-**Straying** plans an Encounter with the Strangers lane for the next week, with the normal warning line and the normal Intervene, Peek and Leave choices. It sets `strayed`, which opens the NTR route for her even below bond 40. From there the P7-E lanes, tiers, discovery and report lines apply unchanged. `strayed` clears once every lane's Live is below 25 and the Player gave her attention that week.
+**Straying** is an Encounter with the Strangers lane that happens in that same End Week (owner decision 13):
+- **No warning.** There is no warning line, excuse, report line or Confrontation, and no Intervene or Peek.
+- **It shows in her history.** The History tab gains a dated entry, "Went looking for a man at the Tavern" (venue seeded, the man not named). The Body details count it as Strangers and "cheating", as they do for every Encounter today. History keeps only its most recent entries, so a counter keeps the total.
+- **Outcome:** the P7-E Encounter outcome (lane gain, Arousal to 0, Sex-exp, body record, shame or city Corruption) and load 2 on the part (§5.3). She misses no work, so nothing else gives her away.
+- **It opens the route.** It sets `strayed`, which lets the P7-E planner work on her from the next week even below bond 40. Those P7-E events keep their own warnings, choices and discovery, as already built. `strayed` clears once every lane's Live is below 25 and the Player gave her attention that week.
 
-**Above 80 affection no Encounter is ever planned**, whatever her bond or tier: the P7-E planner may only plan a harassment for her. An Encounter planned while her affection was lower still runs. A request that is refused or ignored still costs affection 3, so a woman who is ignored for long loses this protection by herself.
+**Above 80 affection no Encounter is ever planned**, whatever her bond or tier, and she never strays: the P7-E planner may only plan a harassment for her. An Encounter planned while her affection was lower still runs. A request that is refused or ignored still costs affection 3, so a woman who is ignored for long loses this protection by herself.
 
 **A trap for the plan:** the tier behaviour of P7-E keeps affection at or above a floor computed from the bond gate. For a strayed NPC below that gate the same formula would *raise* her affection. The weekly loss must never raise it.
 
@@ -266,10 +271,10 @@ The **Body history** tab becomes **Body**. The map replaces the five-card grid f
 ## 15. Order inside End Week
 
 After the P7-E NTR step, on final values:
-1. Everyday harassment (§8), then the weekly load from Player actions and NTR events.
-2. Wear, permanent count and marks (§5).
-3. Outfit, exposure and missing-piece effects (§7.4).
-4. The horny rule (§9): self-relief, or straying for the next week.
+1. The horny rule (§9): self-relief, or straying.
+2. Everyday harassment (§8), then the weekly load from Player actions, NTR events and straying.
+3. Wear, permanent count and marks (§5).
+4. Outfit, exposure and missing-piece effects (§7.4).
 5. Perfume and marks that end this week are removed.
 
 The requests of §9 are chosen earlier, in the P7-D intent step that already fills the 3 weekly places, from her Arousal at that point.
@@ -284,7 +289,7 @@ The requests of §9 are chosen earlier, in the P7-D intent step that already fil
 | **4** | Ointments, perfume, surgery, sale value |
 | **5** | Body map, descriptions, Inventory and shop card changes, badges, report lines |
 
-Until PR 5 the new rules run without their screen. PRs 2–4 therefore each add their plain report lines, so no effect is silent.
+Until PR 5 the new rules run without their screen. PRs 2–4 therefore each add their plain report lines, so no effect is silent. Straying is the exception: PR 2 adds its History entry instead.
 
 ## 17. Risks
 
@@ -301,7 +306,7 @@ Until PR 5 the new rules run without their screen. PRs 2–4 therefore each add 
 4. Heavy scent wins over Alluring: a very worn Dark NPC smells Heavy unless she wears perfume (§6).
 5. The Player's own use counts as wear, like anyone else's (§5.3).
 6. Six weeks without attention before she may stray (§9).
-7. Straying gives a warning first, so the Player can still step in; the limit of 3 requests a week also holds for the horny rule (§9).
+7. Straying itself is silent and shows only in her history, but the P7-E events that follow keep their warnings; the limit of 3 requests a week also holds for the horny rule (§9).
 8. Lifelong servants can be undressed, at a cost in trust and affection (§7.4).
 9. Surgery costs Money and one week of work (§10).
 
