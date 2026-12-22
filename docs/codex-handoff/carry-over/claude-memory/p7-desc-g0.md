@@ -48,3 +48,5 @@ More owner direction, Tân 2026-12-22 (underwear):
 - No outfit gives the state naked. No bra gives braless, which makes her look more lewd. No panties gives pantieless: uncomfortable, but arousing for an NPC with high Dark Mind.
 
 Claude's proposals, not yet confirmed: two underwear slots (bra, panties); the basic set cannot be sold and comes back by itself when better clothes come off; NPCs in older saves get the basic set on upgrade; basic underwear is part of P7-DESC, while special underwear and adult toys are P6-C, moved to right after P7-DESC.
+
+Owner, Tân 2026-12-22, verbatim: "bộ cơ bản đc quyền tháo ra / Player đc toàn quyền tháo outfit của NPC". So every worn item, the basic set included, can be taken off; she cannot refuse, and only the state effects follow. This replaces Claude's idea that the basic set comes back by itself. The basic set stays with her, so the Player can put it back on at any time. The split between P7-DESC and P6-C was asked twice and not answered; put it in the frame for his approval instead of asking again.
