@@ -1,0 +1,17 @@
+Quality Gate CI run 51092820521, job quality-gate (157767055937), merge ref 62164221 (e9be2678 into 3e628b3e). Excerpt of the job log; the full log is on GitHub Actions.
+35:2026-12-22T15:14:39.6344497Z ##[group]Run actions/checkout@v7
+169:2026-12-22T15:14:41.8448141Z HEAD is now at 62164221 Merge e9be2678ff0b19583b7d41624100e419aa991ba5 into 3e628b3e88464cf55ec9478abfb1e091379ca79b
+173:2026-12-22T15:14:41.8756062Z ##[group]Run actions/setup-node@v7
+196:2026-12-22T15:14:44.6478799Z ##[group]Run node --input-type=module <<'NODE'
+231:2026-12-22T15:14:44.7054835Z ##[group]Run npm ci --no-audit
+244:2026-12-22T15:14:46.5108089Z ##[group]Run node --input-type=module <<'NODE'
+345:2026-12-22T15:14:46.8962053Z ##[group]Run npm run lint
+353:2026-12-22T15:14:52.3408797Z ##[group]Run npm run typecheck
+390:2026-12-22T15:15:04.8370318Z ##[group]Run npm test
+773:2026-12-22T15:16:15.1806368Z  Test Files  222 passed (222)
+774:2026-12-22T15:16:15.1820045Z       Tests  5149 passed (5149)
+778:2026-12-22T15:16:15.2644818Z ##[group]Run npm run build
+831:2026-12-22T15:16:24.2619612Z ##[group]Run npx playwright install --with-deps chromium
+1065:2026-12-22T15:16:38.0966601Z ##[group]Run npm run test:smoke
+1733:2026-12-22T15:36:36.1132855Z   613 passed (19.9m)
+1734:2026-12-22T15:36:36.1808665Z ##[group]Run actions/upload-artifact@v7

@@ -1,0 +1,3 @@
+# Read-only launcher correction
+
+Location: the initial PowerShell inspection command, before runner preparation. Cause: unquoted HEAD^{tree} was parsed as a script block; git rejected the generated argument dAByAGUAZQA=. Fix: one repeat with a quoted literal returned 25dd764686b98c92cd3a2d01c8c05d6de9868425. This did not change source or run any test/build. Counted as the sole allowed evidence correction; later Node git calls pass argument arrays. There were no subsequent script failures or retries. All runner phases succeeded; the RED test command intentionally exited 1 with exactly the released 2 failures.

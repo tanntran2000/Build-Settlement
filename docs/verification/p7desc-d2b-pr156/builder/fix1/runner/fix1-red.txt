@@ -1,0 +1,114 @@
+HEAD: 0c57d0d6a260e349d98b7c181cab8458d9656001
+Tree: 25dd764686b98c92cd3a2d01c8c05d6de9868425
+Base: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Branch: feat/p7desc-d2b-horny-rule
+Phase: fix1-red
+UTC start: 2026-12-22T14:39:30.811Z
+
+UTC start: 2026-12-22T14:39:30.813Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-horny-week.test.ts --reporter=verbose --reporter=json --outputFile.json=C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/delivery-fix1/RED-results.json
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y01 classifies the exact arousal and affection edges 14ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y02 loyal arousal 90 halves once and changes no act, wear, body or report 11ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y02 loyal arousal 91 halves once and changes no act, wear, body or report 8ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y03 one remaining place goes to loyal before asks and normal, then old score and id 12ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y04 skips notices, consent lock and let-go; drifts keeps only an ordinary candidate 37ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y04 reads the request band before a lover intent halves her arousal 5ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 5 draw 0 stray=false with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 6 draw 0.299999 stray=true with exactly four draws 5ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 6 draw 0.3 stray=false with exactly four draws 5ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 7 draw 0.349999 stray=true with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 7 draw 0.35 stray=false with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 14 draw 0.699999 stray=true with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 14 draw 0.7 stray=false with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 20 draw 0.699999 stray=true with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y05 neglect 20 draw 0.7 stray=false with exactly four draws 4ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y06 excludes Mansion, let-go and a resolved Encounter from stray draws 13ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y06 updated neglect five becomes six; a stopped Encounter still permits a stray 11ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y07 one silent Tavern act uses Strangers and no extra, even with all regulars occupied 6ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y07 Dark stray shares the already used weekly Corruption cap 12ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y07 a stray settles before harassment, so its Corruption raises that same week's chance 9ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y08 preserves the same-End-Week next plan and warning after a stray 5ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y08 stray leaves full production and absence reports byte-identical 27ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y09 strayed opens bond 20 and 39 through both save codecs; bond40 already opens 50ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y10 below-gate tier loss never raises affection 4ms
+ × packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y10 clears only below25 in every lane plus completed attention, then clears stale plan 11ms
+   → expected [ null, null, [ 'npc_w1_guild_0' ] ] to strictly equal [ null, null, [] ]
+ × packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y10 a cancelled plan takes only its own warning out of the report 7ms
+   → expected [ 'npc_w1_guild_0', 'npc_w2_guild_0' ] to strictly equal [ 'npc_w2_guild_0' ]
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y11 500 fixed seeds forbid unapproved Encounter from affection81 at NTR entry 318ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y11 protected Encounter draw becomes harassment by the same selected lane and five draws 5ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y12 an earlier Encounter at80 still resolves at81 with the unchanged two extra draws 5ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y13 real Mansion moves cancel due events; moving out resumes the rule without a cooldown 47ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y09 replay, codecs and frozen ownership are deterministic at seed0 40ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y09 replay, codecs and frozen ownership are deterministic at seed1 29ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y09 replay, codecs and frozen ownership are deterministic at seed42 28ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y09 replay, codecs and frozen ownership are deterministic at seed2026 26ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  21:39:32
+   Duration  1.91s (transform 760ms, setup 0ms, import 980ms, tests 779ms, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d2b/delivery-fix1/RED-results.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y10 clears only below25 in every lane plus completed attention, then clears stale plan
+AssertionError: expected [ null, null, [ 'npc_w1_guild_0' ] ] to strictly equal [ null, null, [] ]
+
+- Expected
++ Received
+
+  [
+    null,
+    null,
+-   [],
++   [
++     "npc_w1_guild_0",
++   ],
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-horny-week.test.ts:217:72
+    215|     const r = interaction(s), after = r.session.npcs[0]; expect(after.…
+    216|     const warnings = (r.report?.ntr ?? []).filter(row => row.line === …
+    217|     if (clear) expect([after.ntr.planned, after.ntr.choice, warnings])…
+       |                                                                        ^
+    218|     else { expect(after.ntr.planned).not.toBeNull(); expect(warnings).…
+    219|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-horny-week.test.ts > D2_Y10 a cancelled plan takes only its own warning out of the report
+AssertionError: expected [ 'npc_w1_guild_0', 'npc_w2_guild_0' ] to strictly equal [ 'npc_w2_guild_0' ]
+
+- Expected
++ Received
+
+  [
++   "npc_w1_guild_0",
+    "npc_w2_guild_0",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-horny-week.test.ts:229:76
+    227|   const r = interaction(s), rows = r.report!.ntr!;
+    228|   expect(r.session.npcs.map(n => [n.ntr.strayed, n.ntr.planned === nul…
+    229|   expect(rows.filter(row => row.line === 'warning').map(row => row.npc…
+       |                                                                            ^
+    230|   expect(rows.some(row => row.npcId === cleared.character.id), 'the ro…
+    231| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-22T14:39:34.056Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix1-red
+UTC end: 2026-12-22T14:39:34.057Z

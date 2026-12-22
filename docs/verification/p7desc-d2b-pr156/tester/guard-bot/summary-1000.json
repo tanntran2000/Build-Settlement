@@ -1,0 +1,4283 @@
+{
+  "mode": "deep",
+  "firstSeed": 1000,
+  "seedCount": 125,
+  "weeks": 104,
+  "runs": 250,
+  "steps": 277719,
+  "failuresByProperty": {
+    "P1": 0,
+    "P2": 0,
+    "P3": 0,
+    "P4": 0,
+    "P5": 0,
+    "P6": 0
+  },
+  "coverage": {
+    "BUILD": {
+      "tried": 13922,
+      "accepted": 1717
+    },
+    "REPLACE": {
+      "tried": 7106,
+      "accepted": 1844
+    },
+    "UPGRADE": {
+      "tried": 7093,
+      "accepted": 739
+    },
+    "NPC_ACTION": {
+      "tried": 3109,
+      "accepted": 829
+    },
+    "ANSWER_REFUSAL": {
+      "tried": 2453,
+      "accepted": 109
+    },
+    "ANSWER_SECRET": {
+      "tried": 2448,
+      "accepted": 26
+    },
+    "NTR_CHOOSE": {
+      "tried": 2474,
+      "accepted": 2
+    },
+    "NTR_CONFRONT": {
+      "tried": 2477,
+      "accepted": 0
+    },
+    "NTR_BOUNDARY": {
+      "tried": 3009,
+      "accepted": 817
+    },
+    "NTR_LET_GO": {
+      "tried": 2408,
+      "accepted": 0
+    },
+    "SET_WORKERS": {
+      "tried": 7068,
+      "accepted": 6068
+    },
+    "SET_ENABLED": {
+      "tried": 7252,
+      "accepted": 6189
+    },
+    "END_WEEK": {
+      "tried": 23402,
+      "accepted": 22321
+    },
+    "NEXT_WEEK": {
+      "tried": 24608,
+      "accepted": 22071
+    },
+    "ENACT_LAW": {
+      "tried": 2616,
+      "accepted": 194
+    },
+    "REPEAL_LAW": {
+      "tried": 2589,
+      "accepted": 178
+    },
+    "CHOOSE_CARD_OPTION": {
+      "tried": 2995,
+      "accepted": 442
+    },
+    "ASSIGN_NPC": {
+      "tried": 2787,
+      "accepted": 418
+    },
+    "UNASSIGN_NPC": {
+      "tried": 3099,
+      "accepted": 830
+    },
+    "MOVE_NPC_HOME": {
+      "tried": 2818,
+      "accepted": 571
+    },
+    "ANSWER_NOTICE": {
+      "tried": 2467,
+      "accepted": 26
+    },
+    "EXTEND_WALL": {
+      "tried": 2420,
+      "accepted": 2
+    },
+    "SET_TRAINING": {
+      "tried": 7122,
+      "accepted": 4135
+    },
+    "CLEAR": {
+      "tried": 2506,
+      "accepted": 17
+    },
+    "SET_RESEARCH": {
+      "tried": 7009,
+      "accepted": 5649
+    },
+    "BUILD_DEEP_SHAFT": {
+      "tried": 2402,
+      "accepted": 0
+    },
+    "BUY_ITEM": {
+      "tried": 4562,
+      "accepted": 532
+    },
+    "SELL_ITEM": {
+      "tried": 6647,
+      "accepted": 1391
+    },
+    "SELL_MATERIAL": {
+      "tried": 3059,
+      "accepted": 30
+    },
+    "DESTROY_ITEM": {
+      "tried": 6682,
+      "accepted": 5402
+    },
+    "EQUIP_ITEM": {
+      "tried": 6636,
+      "accepted": 3050
+    },
+    "UNEQUIP_ITEM": {
+      "tried": 4353,
+      "accepted": 2415
+    },
+    "USE_CONSUMABLE": {
+      "tried": 2765,
+      "accepted": 414
+    },
+    "BUY_POTION": {
+      "tried": 3504,
+      "accepted": 565
+    },
+    "CLAIM_STORED_ITEM": {
+      "tried": 2477,
+      "accepted": 74
+    },
+    "PLACE_CRAFT_ORDER": {
+      "tried": 2469,
+      "accepted": 3
+    },
+    "CANCEL_CRAFT_ORDER": {
+      "tried": 2400,
+      "accepted": 1
+    },
+    "BUY_NPC": {
+      "tried": 4298,
+      "accepted": 855
+    },
+    "BID_NPC": {
+      "tried": 4484,
+      "accepted": 295
+    },
+    "WITHDRAW_BID": {
+      "tried": 4434,
+      "accepted": 2583
+    },
+    "SELL_NPC": {
+      "tried": 2526,
+      "accepted": 126
+    },
+    "RELEASE_NPC": {
+      "tried": 3032,
+      "accepted": 778
+    },
+    "SET_LEVY": {
+      "tried": 7243,
+      "accepted": 6196
+    },
+    "DONATE_MONEY": {
+      "tried": 6427,
+      "accepted": 5050
+    },
+    "ANSWER_ROBBERY": {
+      "tried": 2575,
+      "accepted": 154
+    },
+    "BUILD_ROOM": {
+      "tried": 7156,
+      "accepted": 1335
+    },
+    "UPGRADE_ROOM": {
+      "tried": 7174,
+      "accepted": 1333
+    },
+    "MOVE_TO_ROOM": {
+      "tried": 2795,
+      "accepted": 449
+    },
+    "SET_ROLE": {
+      "tried": 2840,
+      "accepted": 409
+    },
+    "BUY_FURNITURE": {
+      "tried": 7049,
+      "accepted": 2996
+    },
+    "MOVE_FURNITURE": {
+      "tried": 4684,
+      "accepted": 2667
+    },
+    "SELL_FURNITURE": {
+      "tried": 4500,
+      "accepted": 2717
+    },
+    "MALFORMED": {
+      "tried": 11289,
+      "accepted": 0
+    }
+  },
+  "milliseconds": 2106475.6777379997,
+  "testTimes": [
+    {
+      "name": "deep",
+      "milliseconds": 2106475.6777379997
+    }
+  ],
+  "replayFiles": [],
+  "records": [
+    {
+      "run": {
+        "seed": 1000,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11365.033326,
+      "steps": 1196,
+      "weeksPlayed": 96,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1000,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 13165.02228,
+      "steps": 1294,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1001,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7971.596057999999,
+      "steps": 1249,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1001,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8323.038587000003,
+      "steps": 1362,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1002,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8990.248239,
+      "steps": 1255,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1002,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8355.769376999997,
+      "steps": 1319,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1003,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7634.760435999997,
+      "steps": 937,
+      "weeksPlayed": 77,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1003,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8836.868566000005,
+      "steps": 1302,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1004,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9407.572060999999,
+      "steps": 1320,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1004,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8905.385806999999,
+      "steps": 1287,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1005,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10516.600877999997,
+      "steps": 1268,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1005,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7996.0172220000095,
+      "steps": 1228,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1006,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8049.526026000007,
+      "steps": 1273,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1006,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10437.272531999988,
+      "steps": 1317,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1007,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9375.043166999996,
+      "steps": 1203,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1007,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10426.402086999995,
+      "steps": 1352,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1008,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9477.890327000001,
+      "steps": 1257,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1008,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10592.506686999986,
+      "steps": 1341,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1009,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8606.795744000003,
+      "steps": 1287,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1009,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3870.457334000006,
+      "steps": 555,
+      "weeksPlayed": 45,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1010,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8501.193941000005,
+      "steps": 1279,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1010,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10044.681829000008,
+      "steps": 1118,
+      "weeksPlayed": 88,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1011,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12236.24736399998,
+      "steps": 1294,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1011,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10945.660319999995,
+      "steps": 1196,
+      "weeksPlayed": 95,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1012,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9554.89188900002,
+      "steps": 1283,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1012,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9833.471823,
+      "steps": 1298,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1013,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12164.330102000007,
+      "steps": 1303,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1013,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11527.694034000015,
+      "steps": 1241,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1014,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11164.474103000015,
+      "steps": 1286,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1014,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 13231.606098999968,
+      "steps": 1312,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1015,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11657.726334000006,
+      "steps": 1280,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1015,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12102.084297000023,
+      "steps": 1346,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1016,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8400.66104799998,
+      "steps": 1027,
+      "weeksPlayed": 81,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1016,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3863.284776000015,
+      "steps": 469,
+      "weeksPlayed": 38,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1017,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 2885.9170610000147,
+      "steps": 394,
+      "weeksPlayed": 29,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1017,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8841.621763000032,
+      "steps": 1156,
+      "weeksPlayed": 94,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1018,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10463.180284000002,
+      "steps": 1270,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1018,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5844.4840439999825,
+      "steps": 669,
+      "weeksPlayed": 51,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1019,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11415.373385999992,
+      "steps": 1244,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1019,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8246.296855000022,
+      "steps": 969,
+      "weeksPlayed": 78,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1020,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11581.99734500004,
+      "steps": 1295,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1020,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11114.885968000046,
+      "steps": 1294,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1021,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9774.965461999993,
+      "steps": 1331,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1021,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10434.624025000026,
+      "steps": 1364,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1022,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3811.8024379999842,
+      "steps": 406,
+      "weeksPlayed": 31,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1022,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9157.447022999986,
+      "steps": 1305,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1023,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8839.784748999984,
+      "steps": 1327,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1023,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9422.321547000029,
+      "steps": 1306,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1024,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3264.1396710000117,
+      "steps": 534,
+      "weeksPlayed": 39,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1024,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12522.71603499999,
+      "steps": 1292,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1025,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3005.5454409999656,
+      "steps": 444,
+      "weeksPlayed": 33,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1025,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5815.879628000024,
+      "steps": 698,
+      "weeksPlayed": 56,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1026,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9907.53642899997,
+      "steps": 1320,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1026,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12761.62715799996,
+      "steps": 1344,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1027,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9112.776318999997,
+      "steps": 1173,
+      "weeksPlayed": 95,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1027,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8717.37173199997,
+      "steps": 1345,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1028,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10227.625904999964,
+      "steps": 1347,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1028,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7992.988592999987,
+      "steps": 1319,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1029,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11383.496501999907,
+      "steps": 1305,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1029,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9626.535947999917,
+      "steps": 1323,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1030,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11166.437232999946,
+      "steps": 1270,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1030,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12736.120396999991,
+      "steps": 1240,
+      "weeksPlayed": 104,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1031,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 13363.293385000085,
+      "steps": 1328,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1031,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12657.664950999897,
+      "steps": 1267,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1032,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7876.041293999995,
+      "steps": 1194,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1032,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8446.076359000057,
+      "steps": 1273,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1033,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3538.5554370000027,
+      "steps": 389,
+      "weeksPlayed": 28,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1033,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9590.31446299993,
+      "steps": 1324,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1034,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9920.174712000065,
+      "steps": 1279,
+      "weeksPlayed": 99,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1034,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3236.55441099999,
+      "steps": 414,
+      "weeksPlayed": 31,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1035,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8797.412476000027,
+      "steps": 1223,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1035,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10025.438468999928,
+      "steps": 1288,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1036,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8730.880781000014,
+      "steps": 1304,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1036,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3541.2819339999696,
+      "steps": 479,
+      "weeksPlayed": 39,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1037,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7829.863905000035,
+      "steps": 1155,
+      "weeksPlayed": 88,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1037,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9075.48794599995,
+      "steps": 1307,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1038,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9499.528082999983,
+      "steps": 1336,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1038,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7098.9120859999675,
+      "steps": 1012,
+      "weeksPlayed": 83,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1039,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10177.93306499999,
+      "steps": 1264,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1039,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8578.874980999972,
+      "steps": 1320,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1040,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8216.248748000013,
+      "steps": 1257,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1040,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7541.140799999936,
+      "steps": 1219,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1041,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9012.030656000017,
+      "steps": 1318,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1041,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10146.19032100006,
+      "steps": 1312,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1042,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 2558.6945369999157,
+      "steps": 405,
+      "weeksPlayed": 31,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1042,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4286.107269000029,
+      "steps": 424,
+      "weeksPlayed": 34,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1043,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8003.179205000051,
+      "steps": 1123,
+      "weeksPlayed": 92,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1043,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9958.994941000012,
+      "steps": 1269,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1044,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9026.64718900004,
+      "steps": 1286,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1044,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3300.4042840000475,
+      "steps": 371,
+      "weeksPlayed": 31,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1045,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7653.024046999984,
+      "steps": 1263,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1045,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11179.68442100007,
+      "steps": 1309,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1046,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12263.43370699999,
+      "steps": 1326,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1046,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11100.089789999998,
+      "steps": 1311,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1047,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11232.198325000005,
+      "steps": 1267,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1047,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9056.068597000092,
+      "steps": 1280,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1048,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11123.308718000073,
+      "steps": 1291,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1048,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8699.685653000022,
+      "steps": 1052,
+      "weeksPlayed": 85,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1049,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8956.630653999979,
+      "steps": 1262,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1049,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9313.008872999926,
+      "steps": 1348,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1050,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4477.565724999993,
+      "steps": 733,
+      "weeksPlayed": 56,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1050,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8229.824329999974,
+      "steps": 1340,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1051,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3825.0439300000435,
+      "steps": 617,
+      "weeksPlayed": 50,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1051,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9270.540062999935,
+      "steps": 1285,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1052,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9930.74817399995,
+      "steps": 1259,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1052,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8867.835887999972,
+      "steps": 1259,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1053,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5892.665495999972,
+      "steps": 608,
+      "weeksPlayed": 49,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1053,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12731.021364000044,
+      "steps": 1307,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1054,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11694.927540000062,
+      "steps": 1275,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1054,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6006.373697999981,
+      "steps": 561,
+      "weeksPlayed": 42,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1055,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10375.16582799994,
+      "steps": 1308,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1055,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10432.98348699999,
+      "steps": 1315,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1056,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10951.430779999937,
+      "steps": 1338,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1056,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10469.410210999893,
+      "steps": 1218,
+      "weeksPlayed": 95,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1057,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9640.899864000035,
+      "steps": 1166,
+      "weeksPlayed": 91,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1057,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5213.525517000002,
+      "steps": 576,
+      "weeksPlayed": 46,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1058,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10961.045172999962,
+      "steps": 1318,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1058,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9302.23956799996,
+      "steps": 1340,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1059,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10386.472076999955,
+      "steps": 1247,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1059,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11819.724960000021,
+      "steps": 1326,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1060,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9249.782181000104,
+      "steps": 1297,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1060,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8107.380038999952,
+      "steps": 1218,
+      "weeksPlayed": 94,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1061,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8387.000732999993,
+      "steps": 1039,
+      "weeksPlayed": 86,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1061,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9596.474354000064,
+      "steps": 1248,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1062,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7498.245482000057,
+      "steps": 878,
+      "weeksPlayed": 69,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1062,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8380.387740999926,
+      "steps": 1304,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1063,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10270.257507000118,
+      "steps": 1276,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1063,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5155.187603999861,
+      "steps": 623,
+      "weeksPlayed": 50,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1064,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9129.516087000025,
+      "steps": 1199,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1064,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8771.782129999949,
+      "steps": 1242,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1065,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8907.888252999866,
+      "steps": 1304,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1065,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4418.503556000069,
+      "steps": 632,
+      "weeksPlayed": 50,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1066,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6953.356835999992,
+      "steps": 953,
+      "weeksPlayed": 78,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1066,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4671.80323900003,
+      "steps": 531,
+      "weeksPlayed": 41,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1067,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9162.38036199985,
+      "steps": 1273,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1067,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8457.808377000038,
+      "steps": 1233,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1068,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 13224.593496999936,
+      "steps": 1321,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1068,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9951.651027999818,
+      "steps": 1251,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1069,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9653.472833000124,
+      "steps": 1316,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1069,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10923.340152000077,
+      "steps": 1289,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1070,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7821.039840999991,
+      "steps": 1314,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1070,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8434.117451000027,
+      "steps": 1328,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1071,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8621.664592999965,
+      "steps": 1259,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1071,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9183.196089999983,
+      "steps": 1239,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1072,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3763.696727000177,
+      "steps": 433,
+      "weeksPlayed": 35,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1072,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4546.080408000154,
+      "steps": 567,
+      "weeksPlayed": 47,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1073,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10908.131216999842,
+      "steps": 1199,
+      "weeksPlayed": 98,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1073,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9304.814473000122,
+      "steps": 1283,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1074,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8628.383722000057,
+      "steps": 1218,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1074,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5374.522874000017,
+      "steps": 550,
+      "weeksPlayed": 42,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1075,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7498.357974000042,
+      "steps": 1092,
+      "weeksPlayed": 89,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1075,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10336.344900000142,
+      "steps": 1341,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1076,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10771.518790000118,
+      "steps": 1282,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1076,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8217.266531999921,
+      "steps": 1003,
+      "weeksPlayed": 82,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1077,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5408.145043000113,
+      "steps": 794,
+      "weeksPlayed": 64,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1077,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7657.027932000114,
+      "steps": 1259,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1078,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9136.972504999954,
+      "steps": 1280,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1078,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 2833.4431720001157,
+      "steps": 366,
+      "weeksPlayed": 30,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1079,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3015.768148999894,
+      "steps": 462,
+      "weeksPlayed": 37,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1079,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3626.5218270001933,
+      "steps": 450,
+      "weeksPlayed": 35,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1080,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8306.247097000014,
+      "steps": 1285,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1080,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9558.88777199993,
+      "steps": 1259,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1081,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3368.5914570000023,
+      "steps": 406,
+      "weeksPlayed": 32,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1081,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 12178.118559000082,
+      "steps": 1262,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1082,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11101.232016999973,
+      "steps": 1262,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1082,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10470.67187099997,
+      "steps": 1256,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1083,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6197.0729600000195,
+      "steps": 889,
+      "weeksPlayed": 75,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1083,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9035.281753000105,
+      "steps": 1258,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1084,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8331.322593000019,
+      "steps": 1300,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1084,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9193.251500999788,
+      "steps": 1334,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1085,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8589.163034999976,
+      "steps": 1300,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1085,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8180.780922000064,
+      "steps": 1246,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1086,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9044.862549999962,
+      "steps": 1285,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1086,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9961.036118000047,
+      "steps": 1345,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1087,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3805.9011959999334,
+      "steps": 509,
+      "weeksPlayed": 38,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1087,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8185.239404999884,
+      "steps": 1343,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1088,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 2815.8414320000447,
+      "steps": 362,
+      "weeksPlayed": 29,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1088,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9767.380615999922,
+      "steps": 1331,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1089,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9726.3978279999,
+      "steps": 1313,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1089,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8097.649813999888,
+      "steps": 813,
+      "weeksPlayed": 64,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1090,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8823.494729999918,
+      "steps": 1275,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1090,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6643.255601000041,
+      "steps": 798,
+      "weeksPlayed": 62,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1091,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10067.181556000141,
+      "steps": 1326,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1091,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7794.071973999962,
+      "steps": 1308,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1092,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8778.571590000065,
+      "steps": 1301,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1092,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4468.663290000055,
+      "steps": 613,
+      "weeksPlayed": 48,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1093,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4430.593084000051,
+      "steps": 699,
+      "weeksPlayed": 55,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1093,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7812.025986999972,
+      "steps": 1269,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1094,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3742.1168920001946,
+      "steps": 634,
+      "weeksPlayed": 53,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1094,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7961.659433000023,
+      "steps": 1241,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1095,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9599.653045000043,
+      "steps": 1334,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1095,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8403.650386000052,
+      "steps": 982,
+      "weeksPlayed": 78,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1096,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8213.095388999907,
+      "steps": 1264,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1096,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3212.4367060000077,
+      "steps": 441,
+      "weeksPlayed": 34,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1097,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9201.238276000135,
+      "steps": 1343,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1097,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5754.421556999907,
+      "steps": 912,
+      "weeksPlayed": 68,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1098,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 2646.8306520001497,
+      "steps": 430,
+      "weeksPlayed": 33,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1098,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6735.742178999819,
+      "steps": 1110,
+      "weeksPlayed": 84,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1099,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9870.056462999899,
+      "steps": 1279,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1099,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8990.160121999914,
+      "steps": 1246,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1100,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7635.08094200003,
+      "steps": 1263,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1100,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8640.417254999978,
+      "steps": 1243,
+      "weeksPlayed": 97,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1101,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9207.990026000189,
+      "steps": 1294,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1101,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6697.831954000052,
+      "steps": 696,
+      "weeksPlayed": 55,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1102,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5343.990366999991,
+      "steps": 641,
+      "weeksPlayed": 51,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1102,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8489.407587000169,
+      "steps": 1300,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1103,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11177.566102999961,
+      "steps": 1345,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1103,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11277.280243000016,
+      "steps": 1330,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1104,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8557.856636000099,
+      "steps": 1291,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1104,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8157.96913400013,
+      "steps": 1322,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1105,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10866.717121999944,
+      "steps": 1339,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1105,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10881.691298000049,
+      "steps": 1323,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1106,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8123.158766000066,
+      "steps": 1259,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1106,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3521.2985660000704,
+      "steps": 485,
+      "weeksPlayed": 40,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1107,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8213.993813999929,
+      "steps": 1038,
+      "weeksPlayed": 93,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1107,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8446.021419999888,
+      "steps": 1300,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1108,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3971.057478999952,
+      "steps": 594,
+      "weeksPlayed": 51,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1108,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10301.992081000004,
+      "steps": 1258,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1109,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8960.685638000024,
+      "steps": 950,
+      "weeksPlayed": 74,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1109,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5022.691996000009,
+      "steps": 696,
+      "weeksPlayed": 59,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1110,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9016.771018000087,
+      "steps": 1269,
+      "weeksPlayed": 102,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1110,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6412.431925000157,
+      "steps": 775,
+      "weeksPlayed": 62,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1111,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8155.905303000007,
+      "steps": 1046,
+      "weeksPlayed": 84,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1111,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8861.881379000144,
+      "steps": 1248,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1112,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7072.011193000013,
+      "steps": 925,
+      "weeksPlayed": 73,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1112,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8984.485335000092,
+      "steps": 1236,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1113,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8934.96595699992,
+      "steps": 1241,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1113,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9292.608602999942,
+      "steps": 1227,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1114,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6316.267420000164,
+      "steps": 1049,
+      "weeksPlayed": 89,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1114,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8252.423069000011,
+      "steps": 1353,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1115,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5961.737445999868,
+      "steps": 817,
+      "weeksPlayed": 67,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1115,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4672.47467799997,
+      "steps": 628,
+      "weeksPlayed": 51,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1116,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 10560.29741499992,
+      "steps": 1302,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1116,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6698.779432000127,
+      "steps": 943,
+      "weeksPlayed": 73,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1117,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6190.97798700002,
+      "steps": 697,
+      "weeksPlayed": 58,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1117,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 11548.271038000006,
+      "steps": 1291,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1118,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9869.00560100004,
+      "steps": 1322,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1118,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7291.579726000084,
+      "steps": 1108,
+      "weeksPlayed": 88,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1119,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 7538.4460659998,
+      "steps": 1267,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1119,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8665.370912999846,
+      "steps": 1338,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1120,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8379.361603000201,
+      "steps": 1204,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1120,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9696.652428000001,
+      "steps": 1269,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1121,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 6885.560550999828,
+      "steps": 1050,
+      "weeksPlayed": 84,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1121,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9648.90294900001,
+      "steps": 1260,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1122,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 3334.80413100007,
+      "steps": 449,
+      "weeksPlayed": 34,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1122,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 8505.947232999839,
+      "steps": 1284,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1123,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 4497.593815000029,
+      "steps": 649,
+      "weeksPlayed": 51,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1123,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 5533.9946969999,
+      "steps": 725,
+      "weeksPlayed": 57,
+      "fallen": true,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1124,
+        "difficulty": "normal",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9318.82037800015,
+      "steps": 1302,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    },
+    {
+      "run": {
+        "seed": 1124,
+        "difficulty": "easy",
+        "weeks": 104
+      },
+      "role": "deep",
+      "milliseconds": 9150.791163000278,
+      "steps": 1306,
+      "weeksPlayed": 104,
+      "fallen": false,
+      "failure": null,
+      "replay": null
+    }
+  ],
+  "refusals": {
+    "ENACT_LAW": {
+      "TOWN_HALL_CLOSED": {
+        "count": 1953,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 64,
+          "message": "Staff the Town Hall to call a vote."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 317,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 487,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "FORBIDDEN": {
+        "count": 18,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 767,
+          "message": "Read the report, then choose Plan next week."
+        }
+      },
+      "INVALID_COMMAND": {
+        "count": 75,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1186,
+          "message": "Unknown command or fields."
+        }
+      },
+      "CARD_PENDING": {
+        "count": 34,
+        "first": {
+          "seed": 1001,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 333,
+          "message": "Answer the crisis first."
+        }
+      },
+      "VOTE_USED": {
+        "count": 8,
+        "first": {
+          "seed": 1006,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 785,
+          "message": "The Council has already voted this week."
+        }
+      },
+      "LAW_SLOTS_FULL": {
+        "count": 15,
+        "first": {
+          "seed": 1028,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 899,
+          "message": "Three laws are in force. Repeal one first."
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 2,
+        "first": {
+          "seed": 1036,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 479,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    },
+    "REPEAL_LAW": {
+      "LAW_INACTIVE": {
+        "count": 2002,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 39,
+          "message": "This law is not in force."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 320,
+        "first": {
+          "seed": 1000,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 182,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "INVALID_COMMAND": {
+        "count": 74,
+        "first": {
+          "seed": 1001,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1245,
+          "message": "Unknown command or fields."
+        }
+      },
+      "FORBIDDEN": {
+        "count": 13,
+        "first": {
+          "seed": 1001,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 1105,
+          "message": "Read the report, then choose Plan next week."
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 2,
+        "first": {
+          "seed": 1110,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1269,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    },
+    "EXTEND_WALL": {
+      "PREREQUISITE_MISSING": {
+        "count": 1678,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 14,
+          "message": "An operating prerequisite building is required."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 314,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1026,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "INVALID_COMMAND": {
+        "count": 78,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1166,
+          "message": "Unknown command or fields."
+        }
+      },
+      "INSUFFICIENT_RESOURCES": {
+        "count": 334,
+        "first": {
+          "seed": 1001,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 336,
+          "message": "Not enough resources to extend the wall."
+        }
+      },
+      "FORBIDDEN": {
+        "count": 11,
+        "first": {
+          "seed": 1019,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 448,
+          "message": "Read the report, then choose Plan next week."
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 3,
+        "first": {
+          "seed": 1025,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 698,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    },
+    "CLEAR": {
+      "INVALID_COMMAND": {
+        "count": 84,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 13,
+          "message": "Unknown command or fields."
+        }
+      },
+      "LOCKED_PLOT": {
+        "count": 2226,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 208,
+          "message": "Extend the wall first."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 114,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 301,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "FORBIDDEN": {
+        "count": 52,
+        "first": {
+          "seed": 1003,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 1273,
+          "message": "Read the report, then choose Plan next week."
+        }
+      },
+      "INVALID_WORKFORCE": {
+        "count": 1,
+        "first": {
+          "seed": 1015,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 415,
+          "message": "Use whole nonnegative clearing workers."
+        }
+      },
+      "INSUFFICIENT_RESOURCES": {
+        "count": 11,
+        "first": {
+          "seed": 1015,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 904,
+          "message": "Not enough Gold to start clearing."
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 1,
+        "first": {
+          "seed": 1038,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 1012,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    },
+    "BUILD_DEEP_SHAFT": {
+      "RESEARCH_REQUIRED": {
+        "count": 1858,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 22,
+          "message": "Complete Deep Mining first."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 313,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1057,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "INVALID_COMMAND": {
+        "count": 103,
+        "first": {
+          "seed": 1000,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 856,
+          "message": "Unknown command or fields."
+        }
+      },
+      "INSUFFICIENT_RESOURCES": {
+        "count": 80,
+        "first": {
+          "seed": 1006,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 460,
+          "message": "Not enough resources for a Deep Shaft."
+        }
+      },
+      "FORBIDDEN": {
+        "count": 11,
+        "first": {
+          "seed": 1008,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 1111,
+          "message": "Read the report, then choose Plan next week."
+        }
+      },
+      "NOT_A_MINE": {
+        "count": 37,
+        "first": {
+          "seed": 1013,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1115,
+          "message": "Choose an Iron Mine or Quarry."
+        }
+      }
+    },
+    "PLACE_CRAFT_ORDER": {
+      "RECIPE_UNKNOWN": {
+        "count": 2005,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 177,
+          "message": "RECIPE_UNKNOWN"
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 269,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 316,
+          "message": "STALE_COMMAND"
+        }
+      },
+      "FORBIDDEN": {
+        "count": 149,
+        "first": {
+          "seed": 1000,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 828,
+          "message": "FORBIDDEN"
+        }
+      },
+      "NO_WORKSHOP": {
+        "count": 42,
+        "first": {
+          "seed": 1026,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 840,
+          "message": "NO_WORKSHOP"
+        },
+        "details": {
+          "unknown-tile": 42
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 1,
+        "first": {
+          "seed": 1094,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 634,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    },
+    "CANCEL_CRAFT_ORDER": {
+      "ORDER_UNKNOWN": {
+        "count": 2172,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 30,
+          "message": "ORDER_UNKNOWN"
+        }
+      },
+      "FORBIDDEN": {
+        "count": 141,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 959,
+          "message": "FORBIDDEN"
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 85,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 1084,
+          "message": "STALE_COMMAND"
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 1,
+        "first": {
+          "seed": 1042,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 405,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    },
+    "MOVE_TO_ROOM": {
+      "UNKNOWN_NPC": {
+        "count": 1739,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 20,
+          "message": "Select a known NPC."
+        }
+      },
+      "INVALID_COMMAND": {
+        "count": 142,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 173,
+          "message": "Unknown Mansion command fields."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 299,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 181,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "NOT_A_HOME": {
+        "count": 161,
+        "first": {
+          "seed": 1001,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 111,
+          "message": "Choose a Mansion resident."
+        }
+      },
+      "REFUSAL_OPEN": {
+        "count": 5,
+        "first": {
+          "seed": 1079,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 83,
+          "message": "Answer the pending refusal first."
+        }
+      }
+    },
+    "SET_ROLE": {
+      "UNKNOWN_NPC": {
+        "count": 1847,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 123,
+          "message": "Select a known NPC."
+        }
+      },
+      "STALE_COMMAND": {
+        "count": 323,
+        "first": {
+          "seed": 1000,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 182,
+          "message": "The plan changed. Refresh the action before retrying."
+        }
+      },
+      "INVALID_COMMAND": {
+        "count": 110,
+        "first": {
+          "seed": 1000,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 271,
+          "message": "Unknown Mansion command fields."
+        }
+      },
+      "ROLE_NOT_RESIDENT": {
+        "count": 147,
+        "first": {
+          "seed": 1001,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 134,
+          "message": "Choose a Mansion resident."
+        }
+      },
+      "REFUSAL_OPEN": {
+        "count": 2,
+        "first": {
+          "seed": 1024,
+          "difficulty": "easy",
+          "weeks": 104,
+          "step": 337,
+          "message": "Answer the pending refusal first."
+        }
+      },
+      "CITY_FALLEN": {
+        "count": 2,
+        "first": {
+          "seed": 1025,
+          "difficulty": "normal",
+          "weeks": 104,
+          "step": 444,
+          "message": "The city has fallen. Start a New Game."
+        }
+      }
+    }
+  }
+}
