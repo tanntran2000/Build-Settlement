@@ -2082,3 +2082,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Thêm PR vóc dáng"; "Duyệt số vóc dáng"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** Claude wrote the trial patches for both commits; Codex Cloud was the independent check. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** D2 is split into D2a (wear, marks, everyday harassment) and D2b (horny rule, straying), plan Correction 3 (`995e5622`), owner: "Ok theo A đi". D2a is with the Builder.
+
+## P7-DESC D2a weekly body wear, marks and everyday harassment — PR #155 G6 (2026-12-22 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `3e628b3`.
+
+- **What changed.** Plan Tasks D2.1 and D2.2 with Correction 3 (`995e5622`). 14 paths (8 product, 6 tests). Body parts of an NPC wear and recover each week; an NPC who worked an active city post can be bothered by men (10 % plus city Corruption / 10); forced actions and some harassments leave marks. Letters show one Household row and the wear warning. No data, save key, ruleset, command or screen change.
+- **Merge.** PR #155 (`feat/p7desc-d2a-body-week`) merged under G5 at 2026-12-22T12:52:28Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `3e628b3e88464cf55ec9478abfb1e091379ca79b`, with parents `0f302a9` and `27186bc`.
+  - Accepted head: `27186bccb1d64e316f77042e32812d4b7ce4a89d`.
+- **Trees.** The merge tree `e5a63e957b246ab799d275efb9ba880e2c94ac76` is identical to the accepted head tree `e5a63e957b246ab799d275efb9ba880e2c94ac76`.
+- **Main CI.** Quality Gate run [51062255206](https://github.com/tanntran2000/Build-Settlement/actions/runs/51062255206) (push, at the merge SHA). SUCCESS:
+  - unit: 5,111/5,111 tests;
+  - smoke: 612/612 (21.2 min).
+- **Pre-merge.**
+  - Tester (cloud) at `27186bcc`: gates 1–7 exit 0, unit 5,111, architecture 154; full `CI=1` smoke 612/612 (Chromium override, 3 workers).
+  - Builder (TUF): gates 7/7; smoke 612; first download 214,663 B gzip.
+  - PR CI: run 51050494738 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2a64a1-19f4-83ec-9645-174bd5bfe099`. TASK-26 **PASS**, no P1 or P2, two nonblocking P3 (report `5bd637a2`, Claude review `80f79b95`).
+- **Evidence.** [`docs/verification/p7desc-d2a-pr155/`](https://github.com/tanntran2000/Build-Settlement/tree/a8d4ac535bd5b5b75563c20bace499ef1153dd30/docs/verification/p7desc-d2a-pr155) on `docs/p7-npc-design` (`a8d4ac5`).
+- **Owner instructions** (verbatim): "Duyệt spec v0.2"; "Duyệt plan, giao D1"; "Ok theo A đi" (Correction 3); and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product draft and repaired eight test fixtures after one Builder HOLD; Codex Cloud was the independent check. The Builder's checksum list was broken and was rebuilt by Claude. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open.** TASK-26 P3-1 (test D2_W06) goes into D2b. P3-2 (show the Stress amount in Letters) is an owner question for D5.
+- **Next.** D2b (horny rule, silent straying, balance and speed evidence) is with the Builder, release r1 `0be91bda`.
