@@ -310,6 +310,7 @@ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, '
     const secret = contexts.get(id)?.secret;
     add(id, secret ? NPC_BONDS.secrets.reveal[secret.id] : 'Secret revealed.');
   }
+  for (const row of report.interactions?.ntr ?? []) add(row.npcId, row.text);
   const intentLines = { rest: 'Rested', hobby: 'Pursued a hobby', seekPlayer: 'Wanted you', socialise: 'Socialised', seekNpcPartner: 'Sought her NPC partner', seekMan: 'Sought a man in the city' };
   for (const npc of npcs) {
     const intent = npc.intent;

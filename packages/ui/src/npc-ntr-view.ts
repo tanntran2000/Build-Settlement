@@ -1,6 +1,6 @@
 import {
   actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, TRIAL_BUILDINGS,
-  type CharacterLifeSessionState, type LaneId, type TileTrialReport, type WorldNpc,
+  type CharacterLifeSessionState, type LaneId, type SexPart, type TileTrialReport, type WorldNpc,
 } from '@haven/core';
 
 export type NtrUiContext = Readonly<Pick<TileTrialReport, 'week' | 'interactions'>> | null;
@@ -75,3 +75,29 @@ export function npcNtrView(session: CharacterLifeSessionState, npcId: string, co
 }
 
 export type NpcNtrView = NonNullable<ReturnType<typeof npcNtrView>>;
+
+export function npcBodyView(session: Pick<CharacterLifeSessionState, 'npcs'>, npcId: string) {
+  const npc = session.npcs.find(row => row.character.id === npcId);
+  if (!npc) return null;
+  const partners = ['player', 'r1', 'r2', 'r3', 'strangers'] as const;
+  const sum = (counts: Partial<Record<string, number>>) => Object.values(counts).reduce<number>((total, count) => total + (count ?? 0), 0);
+  return {
+    parts: Object.entries(NPC_NTR.body.parts).map(([id, configuredActs]) => {
+      const record = npc.body[id];
+      const actRow = (act: string) => {
+        const counts = record?.acts[act] ?? {};
+        return {
+          label: NPC_NTR.body.labels[act], count: sum(counts),
+          partners: partners.filter(partner => (counts[partner] ?? 0) > 0).map(partner =>
+            partner === 'player' ? 'You' : partner === 'strangers' ? 'Strangers' : laneName(npc, partner)),
+        };
+      };
+      const acts = [...(sum(record?.acts.earlier ?? {}) > 0 ? [actRow('earlier')] : []), ...configuredActs.map(actRow)];
+      return {
+        id, name: title(id), tier: title(npc.life.sexExp[id as SexPart].level),
+        recorded: Object.values(record?.acts ?? {}).reduce<number>((total, counts) => total + sum(counts ?? {}), 0),
+        how: record ? { ...record.how } : { together: 0, cheating: 0, shared: 0 }, acts,
+      };
+    }),
+  };
+}

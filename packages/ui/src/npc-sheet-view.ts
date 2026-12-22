@@ -1,4 +1,4 @@
-import { NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
+import { NPC_NTR, NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
 
 const partLabels = {
   hand: 'Hand', mouth: 'Mouth', breast: 'Breast', vagina: 'Vagina', ass: 'Ass',
@@ -27,13 +27,13 @@ function eventLabel(kind: string): string {
 }
 
 const startingPast = [
-  ...parts.map(part => ({ key: 'sex.' + part + '.outsider', label: partLabels[part] + ' · Outsider encounters' })),
   { key: 'partners.outsider', label: 'Outsider partners' },
   { key: 'brothel.customers', label: 'Brothel customers' },
   { key: 'act.threesome', label: 'Threesome' },
   { key: 'act.withNpc', label: 'With another NPC' },
 ];
 const pastKeys = new Set(startingPast.map(row => row.key));
+const bodyCounters = new Set(Object.keys(NPC_NTR.body.parts).flatMap(part => [`sex.${part}.outsider`, `sex.${part}.player`, `withPlayer.${part}`]));
 
 function historyView({ counters, recent }: WorldNpc['life']['history']) {
   const counter = (kind: string) => ({
@@ -46,7 +46,7 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
   if (knownPast.length) categories.push({
     label: 'Starting past', counters: knownPast.map(({ key, label }) => ({ label, count: counters[key] })),
   });
-  const other = Object.keys(counters).filter(kind => !Object.hasOwn(eventLabels, kind) && !pastKeys.has(kind)).sort();
+  const other = Object.keys(counters).filter(kind => !Object.hasOwn(eventLabels, kind) && !pastKeys.has(kind) && !bodyCounters.has(kind)).sort();
   if (other.length) categories.push({ label: 'Other', counters: other.map(counter) });
   return {
     groups: categories,
