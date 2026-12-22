@@ -1,3 +1,4 @@
+import type { NpcConditionCatalog } from '../condition/catalog.js';
 import type { NpcBondsCatalog } from '../bonds/types.js';
 import type { NpcNtrCatalog } from '../ntr/catalog.js';
 import buildingJson from './buildings.json' with { type: 'json' };
@@ -516,7 +517,7 @@ function object(shape: Record<string, Rule>): Rule {
             if (!Object.hasOwn(shape, key))
                 fail(ref, child(field, key), 'unexpected field');
         for (const [key, rule] of Object.entries(shape))
-            rule(fields[key], ref, child(field, key));
+            rule(Object.hasOwn(fields, key) ? fields[key] : undefined, ref, child(field, key));
     };
 }
 function tuple(rules: Rule[]): Rule {
@@ -1564,6 +1565,93 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
         }
         for (const [id, view] of Object.entries(data.peek.views))
             template(...(view.clear ? view.identifies ? ['{name}', '{man}'] : ['{name}'] : ['{spot}']))(data.text.view[id], ref, 'text.view.' + id);
+        return data;
+    } catch (error) {
+        if (error instanceof CatalogError && error.ref === ref) error.message = error.message.replace(ref + '.', ref);
+        throw error;
+    }
+}
+
+// Condition data follows the NTR closed-schema pattern and keeps its own diagnostics.
+export function validateNpcCondition(value: unknown): NpcConditionCatalog {
+    const ref = 'npc-condition.json#', stat = integerInRange(0, 100);
+    const fields = (keys: string[], rule: Rule) => ntrObject(Object.fromEntries(keys.map(key => [key, rule])));
+    const denseTuple = (rules: Rule[]): Rule => (raw, file, field) => {
+        const entries = readDenseArray(raw);
+        if (!entries || entries.length !== rules.length) fail(file, field, `expected array of length ${rules.length}`);
+        tuple(rules)(entries, file, field);
+    };
+    const choices = (rule: Rule): Rule => (raw, file, field) => {
+        const entries = readDenseArray(raw);
+        if (!entries?.length) return fail(file, field, 'expected nonempty dense array');
+        entries.forEach((entry, i) => rule(entry, file, child(field, String(i))));
+        if (new Set(entries).size !== entries.length) fail(file, field, 'expected unique values');
+    };
+    const region: Rule = (raw, file, field) => {
+        if (!['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(raw as string))
+            fail(file, field, 'unknown mark region');
+    };
+    const template = (...tokens: string[]): Rule => (raw, file, field) => {
+        text(raw, file, field);
+        const source = raw as string;
+        for (const token of tokens)
+            if (!source.includes(token)) fail(file, field, 'missing placeholder ' + token);
+        // A space keeps the text around a removed token from joining into a new one.
+        if (/[{}]/.test(tokens.reduce((rest, token) => rest.replaceAll(token, ' '), source)))
+            fail(file, field, 'unknown placeholder');
+    };
+    const group: Rule = (raw, file) => {
+        const entries = readDenseArray(raw);
+        if (!entries?.length || entries.some(entry => typeof entry !== 'string'))
+            fail(file, 'workGroups', 'expected every manager building exactly once');
+    };
+    try {
+        ntrObject({
+            marker: literal('TRIAL'),
+            wear: ntrObject({ levels: denseTuple([stat, stat, stat]), freeLoad: nonnegative, perLoad: nonnegative,
+                actLoad: nonnegative, extraLoad: nonnegative, harassment: nonnegative, rest: nonnegative,
+                restWorn: nonnegative, permanentWeeks: positive, warnAt: positive, pastPerCount: nonnegative, pastCap: stat }),
+            marks: ntrObject({ max: positive, harassmentPercent: stat, weeks: denseTuple([positive, positive]),
+                kinds: choices(oneOf('bruise', 'scratch')), regions: choices(region) }),
+            scent: ntrObject({ heavyMean: stat, alluringMind: stat, pleasantBelow: stat,
+                alluring: ntrObject({ consent: stat, intimacyAffection: stat, harassmentPercent: stat }) }),
+            exposure: fields(['rags', 'partial', 'naked', 'braless', 'cap'], integerInRange(0, 4)),
+            lewd: ntrObject({ consent: stat, alluringConsentMultiplier: positive,
+                light: ntrObject({ stress: stat, obedience: integer }) }),
+            missing: ntrObject({
+                naked: ntrObject({ light: ntrObject({ stress: stat, obedience: integer }),
+                    middle: ntrObject({ stress: stat }), dark: ntrObject({ arousal: stat }) }),
+                braless: ntrObject({ light: ntrObject({ stress: stat }) }),
+                pantieless: ntrObject({ light: ntrObject({ stress: stat }), middle: ntrObject({ stress: stat }),
+                    dark: ntrObject({ arousal: stat }) }),
+                lifelong: ntrObject({ trust: integer, affection: integer }),
+            }),
+            dateBeautyDivisor: positive,
+            harassment: ntrObject({ basePercent: stat, perExposure: stat, corruptionDivisor: positive,
+                capPercent: stat, stress: stat, darkStress: stat }),
+            horny: ntrObject({ arousalMin: stat, loyalAbove: stat, requestMin: stat, neglectWeeks: positive,
+                strayPercent: stat, perWeekPercent: stat, strayCapPercent: stat, reliefDivisor: positive }),
+            care: ntrObject({ ointment: fields(['ointment-1', 'ointment-2', 'ointment-3'], stat),
+                clearsPermanent: choices(oneOf('ointment-1', 'ointment-2', 'ointment-3')),
+                perfume: ntrObject({ 'fresh-perfume': literal('fresh'), 'rose-perfume': literal('rose') }),
+                perfumeWeeks: positive, surgery: ntrObject({ priceMilli: positive, stress: stat }) }),
+            sale: ntrObject({ levelBps: denseTuple([nonnegative, nonnegative, nonnegative, nonnegative]),
+                pleasantBps: nonnegative, heavyBps: nonnegative }),
+            workGroups: fields(['field', 'labour', 'craft', 'trade', 'guard', 'care'], group),
+            text: ntrObject({ harassment: template('{names}'), warn: template('{name}', '{part}'),
+                permanent: template('{name}', '{part}'), exposed: template('{name}', '{state}'), stray: template('{venue}') }),
+        })(value, ref, '');
+        const data = value as NpcConditionCatalog;
+        if (data.wear.levels.some((level, i, levels) => i > 0 && levels[i - 1] >= level))
+            fail(ref, 'wear.levels', 'expected strictly ascending levels');
+        if (data.wear.warnAt >= data.wear.permanentWeeks) fail(ref, 'wear.warnAt', 'expected less than permanentWeeks');
+        if (data.marks.weeks[0] > data.marks.weeks[1]) fail(ref, 'marks.weeks', 'expected ascending week range');
+        if (data.sale.levelBps.some((bps, i, levels) => i > 0 && levels[i - 1] < bps))
+            fail(ref, 'sale.levelBps', 'expected nonincreasing levelBps');
+        const managers = Object.values(data.workGroups).flat();
+        if (managers.length !== NPC_MANAGER_BUILDING_TYPES.length || new Set(managers).size !== managers.length ||
+            managers.some(id => !NPC_MANAGER_BUILDING_TYPES.includes(id)))
+            fail(ref, 'workGroups', 'expected every manager building exactly once');
         return data;
     } catch (error) {
         if (error instanceof CatalogError && error.ref === ref) error.message = error.message.replace(ref + '.', ref);
