@@ -2060,3 +2060,25 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt khung P7-DESC"; "Duyệt spec v0.2"; "Duyệt plan, giao D1"; "Duyệt cả 4 theo A" (Correction 1); and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** Three Builder HOLDs (unlisted UI shape pins, evidence script buffer, slow provenance test), each released after a cloud trial. No threshold or time limit was loosened. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** D1c (figure follows build, plan Correction 2; "Thêm PR vóc dáng", "Duyệt số vóc dáng") is with the Builder. D2 follows.
+
+## P7-DESC D1c an NPC's figure fits her build — PR #154 G6 (2026-12-22 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `0f302a9`.
+
+- **What changed.** D1c, per plan Correction 2 (`b5529139`). 6 paths in `packages/core/src`. Height, weight and measurements of a new NPC follow her build; every NPC has measurements; the generator catalog accepts plain data only. No save key, ruleset or screen change. An unsold offer in an older save is generated again and can show new numbers.
+- **Merge.** PR #154 (`feat/p7desc-d1c-figure`) merged under G5 at 2026-12-22T10:43:14Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `0f302a91df67a86387c4622d06b5c8dcf6055d7c`, with parents `3bd5b84` and `2d606fa`.
+  - Accepted head: `2d606fadaad33a3de147bddddb2e682a2e7ff289`.
+- **Trees.** The merge tree `a0bd194524911a4f59c968ebda958ca21c7bade8` is identical to the accepted head tree `a0bd194524911a4f59c968ebda958ca21c7bade8`.
+- **Main CI.** Quality Gate run [51037119559](https://github.com/tanntran2000/Build-Settlement/actions/runs/51037119559) (push, at the merge SHA). SUCCESS:
+  - unit: 5,052/5,052 tests;
+  - smoke: 610/610 (25.1 min).
+- **Pre-merge.**
+  - Tester (cloud) at `2d606fad`: gates 1–7 exit 0, unit 5,052, architecture 154; full `CI=1` smoke 610/610 (Chromium override, 3 workers).
+  - Builder (TUF): gates 7/7; smoke 610; first download 213,487 B gzip.
+  - PR CI: run 51030408441 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2a417d-c3cc-83ec-aad6-64c519e9a09a`. TASK-24 **FAIL** at `3d6e0329` (two P2 in the catalog validator, fixed in `2d606fad`); TASK-25 **PASS**, no findings (report `d5d86bb3`, Claude review `78f859f1`).
+- **Evidence.** [`docs/verification/p7desc-d1c-pr154/`](https://github.com/tanntran2000/Build-Settlement/tree/57f031dcade623d30716024fb0e04e8c287e19f0/docs/verification/p7desc-d1c-pr154) on `docs/p7-npc-design` (`57f031d`).
+- **Owner instructions** (verbatim): "Thêm PR vóc dáng"; "Duyệt số vóc dáng"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the trial patches for both commits; Codex Cloud was the independent check. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** D2 is split into D2a (wear, marks, everyday harassment) and D2b (horny rule, straying), plan Correction 3 (`995e5622`), owner: "Ok theo A đi". D2a is with the Builder.
