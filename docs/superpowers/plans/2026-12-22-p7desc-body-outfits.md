@@ -352,3 +352,20 @@ The owner (Tân) asked for this PR, verbatim: "Thêm PR vóc dáng", after his a
 **Files.** `npc-generator.json`, `data/validate.ts`, `world/npc-generator.ts`, and the tests that pin generated figures. Step 0 lists these file:line, as for every PR; the Orchestrator supplies the list from a trial run.
 
 **Tests.** Over 200 seeds × every source and slot: height, BMI, waist, bust and hips lie in the ranges of that NPC's build; every build, bust size and hip size appears; at least one slim NPC has both a large bust and wide hips; every generated profile is valid; every field except height, weight and measurements equals the D1b output. The validator refuses a missing or extra build, reversed or out-of-limit ranges, and shares that do not add up to 100.
+
+### Correction 3 (2026-12-22): D2 after its Step 0
+
+The owner (Tân) approved these five items, verbatim: "Ok theo A đi". Source: the Builder's Step 0 packet in `docs/codex-handoff/carry-over/p7desc-d2-local/` on the mailbox branch, checked by the Orchestrator.
+
+1. **Split.** D2 is estimated at 1,950 to 2,670 changed lines without fixtures, so it becomes two PRs, each from the latest `main`:
+   - **D2a** `feat/p7desc-d2a-body-week` = Tasks D2.1 and D2.2 (load, wear, marks, everyday harassment).
+   - **D2b** `feat/p7desc-d2b-horny-rule` = Tasks D2.3 and D2.4 (horny rule, straying, gate, balance and speed). The `clearNtrPlanOutsideRoute` call of Decision 7 ships here.
+2. **A silent stray is exactly one act:** load 2 and one body record. The extra act of a P7-E Encounter is never drawn for it.
+3. **A stray does not touch next week's plan.** "No `planned`" means the stray itself plans nothing. An event that the NTR step planned for the next week in the same End Week stays, with its warning.
+4. **Protection above 80 affection** reads her affection when the NTR step starts, before the weekly tier loss. An NPC at 81 who drops to 80 in that step is still protected for that plan.
+5. **An active city post** for everyday harassment is an open building plus the existing `npcCityPostActive`, with the NPC working at the opening of the week. A building that lacks staff or materials counts. A paused or demolished one does not.
+
+Contract details, set by the Orchestrator:
+- **Marks:** `untilWeek` = the week of the mark + the drawn weeks − 1. The End Week that closes week W keeps the marks with `untilWeek` ≥ W + 1.
+- **Stray stream:** `stray:<week>:<npcId>` takes a fourth and last draw for the Sex-exp amount. The stream is new, so no existing draw moves, and the `ntr-extra` stream is never opened for a stray.
+- **Rest week:** a week in which no part of the NPC was harassed, by an NTR event or at work.
