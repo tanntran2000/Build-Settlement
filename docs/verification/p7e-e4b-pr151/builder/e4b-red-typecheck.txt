@@ -1,0 +1,77 @@
+HEAD: a098d4d962e27c52c590fdae30a208ff6441e96b
+Tree: 919ead50e5ced1819d3164f688499e1176b1efc4
+Base: a098d4d962e27c52c590fdae30a208ff6441e96b
+Branch: feat/p7e-e4b-ntr-body-history
+Phase: e4b-red-typecheck
+UTC start: 2026-12-21T11:42:10.801Z
+
+UTC start: 2026-12-21T11:42:10.803Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\ui
+Getting Svelte diagnostics...
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\ui\src\__tests__\npc-ntr-view.test.ts:322:52
+Error: Type '[string]' is not assignable to type '[string, string, string]'.
+  Source has 1 element(s) but target requires 3. 
+    const s = fixture(), n = s.npcs[0], id = n.character.id;
+    n.intent = { id: 'rest', week: 2, hobby: null, factors: ['high Stress'] };
+    const report = { week: 1, interactions: { actions: [{ npcId: id, action: 'talk' as const, outcome: 'done' as const }],
+
+====================================
+svelte-check found 1 error and 0 warnings in 1 file
+
+STDERR:
+npm error Lifecycle script `check` failed with error:
+npm error code 1
+npm error path C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\ui
+npm error workspace @haven/ui@0.1.0
+npm error location C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\ui
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c svelte-check --tsconfig ./tsconfig.json
+
+Exit code: 1
+UTC end: 2026-12-21T11:42:32.030Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: npm run typecheck
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-21T11:42:32.031Z

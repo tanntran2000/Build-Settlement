@@ -1,0 +1,48 @@
+{
+    "status":  "PASS",
+    "head":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+    "tree":  "715546e709b897d7c9be598cd03ceda5ccdf680b",
+    "label":  "e4b-gates-r1",
+    "commands":  [
+                     "git diff --check origin/main...HEAD",
+                     "npm run lint",
+                     "npm run typecheck",
+                     "npm run check:architecture",
+                     "npm run test:architecture",
+                     "npm test",
+                     "npm run build"
+                 ],
+    "exitCodes":  [
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0,
+                      0
+                  ],
+    "fullUnit":  {
+                     "failed":  0,
+                     "durationSeconds":  103.83,
+                     "files":  213,
+                     "total":  4843,
+                     "passed":  4843
+                 },
+    "architecture":  {
+                         "cancelled":  0,
+                         "failed":  0,
+                         "skipped":  0,
+                         "total":  154,
+                         "passed":  154
+                     },
+    "typecheck":  {
+                      "exitCode":  0,
+                      "errors":  0,
+                      "warnings":  0
+                  },
+    "lintExitCode":  0,
+    "cleanBeforeAndAfter":  true,
+    "evidence":  "runner/e4b-gates-r1.txt",
+    "utcStart":  "2026-12-21T23:06:23.794Z",
+    "utcEnd":  "2026-12-21T23:09:19.254Z"
+}
