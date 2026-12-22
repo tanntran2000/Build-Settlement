@@ -1,0 +1,963 @@
+{
+  "status": "HOLD",
+  "head": "73fc2d05236ae49373d0367765bf58d9a475b289",
+  "tree": "7edb927c529d793b046d99f898e93ea906ecae8b",
+  "base": "118ab4ff6ac91b7fc6c10ddea3069debed41632e",
+  "branch": "feat/p7desc-d1b-condition-state",
+  "remoteRef": "refs/heads/feat/p7desc-d1b-condition-state",
+  "remoteRefExists": false,
+  "pushed": false,
+  "model": "gpt-6.1-sol",
+  "effort": "xhigh",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b",
+  "scopeFiles": 91,
+  "nonFixtureChangedLines": 1236,
+  "focused": {
+    "passed": 1300,
+    "files": 50,
+    "exitCode": 0
+  },
+  "gates": {
+    "exitCodes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "architecturePassed": 154,
+    "unitPassed": 4985,
+    "unitFailed": 1,
+    "unitTotal": 4986,
+    "unitFiles": 218,
+    "passedFiles": 217,
+    "failedFiles": 1,
+    "unitExitCode": 1,
+    "build": "NOT RUN"
+  },
+  "failure": {
+    "path": "packages/core/src/condition/__tests__/capture-generator-v18.test.ts",
+    "line": 78,
+    "error": "Test timed out in 5000ms.",
+    "phase": "d1b-gates",
+    "utc": "2026-12-22T07:26:15.285Z",
+    "cause": "The provenance test exceeded the existing 5000ms test limit; underlying timing cause not established.",
+    "hypothesis": "The normal verification branch launches one synchronous git rev-parse process per source blob; this may be costly during the full suite.",
+    "sourceBlobCount": 93,
+    "verificationLine": 113,
+    "retries": 0,
+    "productEditsAfterFailure": 0
+  },
+  "smoke": "NOT RUN",
+  "firstDownload": "NOT RUN",
+  "push": "NOT RUN",
+  "d306Bytes": 615157,
+  "d306Cap": 1048576,
+  "fixtureHashes": [
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-5-weeks.json",
+      "sha256": "fd018d93ca15f0123d1d0ff91668f7ade61728e0e2bda12cca2c877ecd8ef8aa",
+      "bytes": 17893
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-death.json",
+      "sha256": "0de43747895c5a020864cc90713b5f5b4f334f88c97c61f887d2872d095e42cd",
+      "bytes": 17857
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-raid.json",
+      "sha256": "ffdadd55529425153a174f11bb0f07bd7a9f1d18bd9a7c5507811ebae994cfa6",
+      "bytes": 17915
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-robbery.json",
+      "sha256": "0eefa1770b5bcb0144c9c9e1a536933b09202c8e841badd21a55655278aa3bd6",
+      "bytes": 17855
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-wound.json",
+      "sha256": "ee01150cfdbdab6019862c10ca42a6b5042fd92fc2914ae71be234733526bf66",
+      "bytes": 17856
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-demand-card.json",
+      "sha256": "61d57b4e579abc0f41daf67636f18f960c9aa1fb02d72b19e78df1e79ae8d9d7",
+      "bytes": 17930
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-laws.json",
+      "sha256": "43308456281a7e9f8a43d340012901efc7071bda4e78dd94bdedbd9cae2a40bb",
+      "bytes": 18073
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-new-game.json",
+      "sha256": "a1c0494bf7163e3c3f40f19dcaf2abab254fc7cb1448df3e8083806e9be1eefa",
+      "bytes": 17863
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-rebellion-last-week.json",
+      "sha256": "5009d7d4d14e6591e38bae73df7b2bb2c2bd55d9063409dada1fe5055c499f53",
+      "bytes": 17873
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/new-game.json",
+      "sha256": "2dd279aa9a2cf944bf789a7722cc4fb1b0aa7f18c5f264b2eb22d2b2b86347bd",
+      "bytes": 10785
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+      "sha256": "4530b0f140dac6ae1384d888de1d7e675068137a206b00baf85d4aa63daeb60d",
+      "bytes": 67578
+    }
+  ],
+  "sourceFiles": [
+    {
+      "path": "packages/core/src/__tests__/catalog-data.test.ts",
+      "blob": "c1b058a54c9eefb4088d424b2ee38de2ed09889c",
+      "sha256": "31842f92c7ac92f37a712ab3507e15761b30b1c10cb537d8f592f143e2cc49c5",
+      "workingSha256": "bfe52ad4caee87ef5c25caf3d7dccb737339a8ab0da96da5a79faa35cca11468",
+      "bytes": 10403,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/bonds/__tests__/npc-bonds-state.test.ts",
+      "blob": "2da0380afd29b4e546fe9a7d62596afe2c9ba9ad",
+      "sha256": "1c4fff9b5416cd3648078568b9c5a57363801e75876d5648aa73228735bef04f",
+      "workingSha256": "959adbdb69d3a9e6de4a2eaa30e42be12972dd16a1f0255acd0d27f829ed50d3",
+      "bytes": 13357,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/character/__tests__/session.test.ts",
+      "blob": "ca52b4f2e8507fadaefed72db7764894a5f50f0b",
+      "sha256": "d350aa565f8e545b717f00d5ea6ac36bda3957142752401d95b97f109cefc739",
+      "workingSha256": "2bd375961f69d648f67e2f12c5ee447a12e1d65237f3acbc74ef00722c383bae",
+      "bytes": 13942,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/condition/__tests__/capture-generator-v18.test.ts",
+      "blob": "2ce6d7983c56bde326418cfb9407f8d284786d5c",
+      "sha256": "ee5042e90846de7f420541d8eaf697d7828aaba021a819f67fdcfffddba935ee",
+      "workingSha256": "ee5042e90846de7f420541d8eaf697d7828aaba021a819f67fdcfffddba935ee",
+      "bytes": 8770,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/condition/__tests__/fixtures/generator-v18.json",
+      "blob": "bed65400ed3e8ff39aa21fcef8a81434b6df3bdb",
+      "sha256": "452bc0dd1a811f2d061ff299ede6000c62e4faaf8f41ee6c8ec30553e121b5ab",
+      "workingSha256": "452bc0dd1a811f2d061ff299ede6000c62e4faaf8f41ee6c8ec30553e121b5ab",
+      "bytes": 2285088,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/condition/__tests__/fixtures/generator-v18.manifest.json",
+      "blob": "07c341245dcb286f7ffd487cea5895fdb1a9229a",
+      "sha256": "c39c1c4a95ef28801f1218254e2affb74005b588c14d937bd6d39ac22aec5543",
+      "workingSha256": "c39c1c4a95ef28801f1218254e2affb74005b588c14d937bd6d39ac22aec5543",
+      "bytes": 20418,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/condition/__tests__/npc-condition-state.test.ts",
+      "blob": "f117d0f302db9fc60e8f0d873c18fd4d93dd4bef",
+      "sha256": "54a62f49ad06a1f734d21d5ae5267e4aaff65bdeb55241a25f07cc9c9423f01a",
+      "workingSha256": "54a62f49ad06a1f734d21d5ae5267e4aaff65bdeb55241a25f07cc9c9423f01a",
+      "bytes": 12508,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/condition/invariants.ts",
+      "blob": "274632bea7772c9ff180fcbaa5f4733d23670e45",
+      "sha256": "1d92c626ccf7b9a255a9440329991175b3aa32c025292243e9768aa72a41121c",
+      "workingSha256": "1d92c626ccf7b9a255a9440329991175b3aa32c025292243e9768aa72a41121c",
+      "bytes": 2044,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/condition/rules.ts",
+      "blob": "f2388fbd65c114320412acb7efc21b5c06deb2be",
+      "sha256": "9f13e41c39a24dcd29d40bac7b215a8354c955eca4ce31885e874e44ba9403f6",
+      "workingSha256": "9f13e41c39a24dcd29d40bac7b215a8354c955eca4ce31885e874e44ba9403f6",
+      "bytes": 1374,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/data/npc-generator.json",
+      "blob": "244733ad126bd8598cf459c889b5d6868ad2d863",
+      "sha256": "451ea09b04d2ca9a276cecc095130b76c602acc9883375b89a8ff55bc7b729ec",
+      "workingSha256": "a12d399f1e12bd3c7f95092e700be994431b1c5b7dc0caf39997fe806d69a40c",
+      "bytes": 9439,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/data/tuning.json",
+      "blob": "510283c9621008fb6fd63a6cedc2cc6dc056a162",
+      "sha256": "bb39630f2144515903fbb4feeb129dc7eba5a60be840c4576686232c0f64f12a",
+      "workingSha256": "ba8b3c5dc3b66b638bf340194e490b59c353b92faab1f44251440a89543fab4f",
+      "bytes": 14569,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/data/validate.ts",
+      "blob": "400e2f1f090b2c318374b28f108de0d9aa9a315e",
+      "sha256": "01ba26a5fbda8d33a2d1cd67e0aa307f6abd1717c12af5ed348b5b3b156a0794",
+      "workingSha256": "e6fd40c09d490259f0df70c0d06e804fdde85eabda31ce34c85019ee8e302a5d",
+      "bytes": 94831,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/index.ts",
+      "blob": "c24a992b240873b1b3952978ad988e4eb42a8c0d",
+      "sha256": "5798a1d1b81b20ab4b4c4f75ef4e3b8de4bfe79fe432a56de1f65c4d0896aefe",
+      "workingSha256": "00c7e3ed55d98ea3766ded550550eef527632f706ebb97c16a38c754d501ae50",
+      "bytes": 3097,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "blob": "63deb5648e09d9be1aad0474ff7758e16f412836",
+      "sha256": "26f0e4a4df686262911b91f57ff203c7a67d673379df3b2de9014c5b5b413dca",
+      "workingSha256": "bf266e0df88e80fef46be60002fb6363cb3d288358f2acba5ee4c9c220903009",
+      "bytes": 16996,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/mansion/__tests__/shape.test.ts",
+      "blob": "9d75232746191f837162cf7dada7624e4c5879c3",
+      "sha256": "90f92ef2cec097241f5ad783094263f22ad7fceb1bdae4c58339eb99951732e4",
+      "workingSha256": "08ad59cb401cf0813703fbee174100da019ec29a81b74c82aab262fc9a3272cb",
+      "bytes": 5491,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/ntr/__tests__/npc-ntr-state.test.ts",
+      "blob": "243c7147d8c21899c749a68c9b07d3657852e09a",
+      "sha256": "8d85862ae1248e8c3998146f9a83d4fdd42af6ca4510d8d30c66b643cbdc3250",
+      "workingSha256": "2a3baa80ce832ae10fb87931a699702d97293bfd8ba03fab8f80396a3349e0f0",
+      "bytes": 20601,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/ntr/body.ts",
+      "blob": "09aec5a952704820854891f75287e6c927d18245",
+      "sha256": "4952ddcc3dea8061340823ec1815aafdda179bcf2de43f411ee6e5b6b234132b",
+      "workingSha256": "23016483cdf8aef3caa792f6a347f6ff569d8993c0480771ff478d9bce78e2a2",
+      "bytes": 2184,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/ntr/invariants.ts",
+      "blob": "dc943743d7686bcaa1ad4188165849bc05678a86",
+      "sha256": "84a8cfd0f84d9c71b276d683d63f9d0e78252ba17ce8793189bd690008c957a3",
+      "workingSha256": "ce56a1c41190dce6ea6b8b6c1d3e0b6765bb3003b58a0786bf7ec45d27244d27",
+      "bytes": 5837,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/ntr/types.ts",
+      "blob": "1c1268b94a893835d7f9cfa55a12b6b4e600ed65",
+      "sha256": "d6fc7d4cf0f593dbab1bf98c2db7d873d4a8b19e7f6ab2c9fe7125874571124a",
+      "workingSha256": "7305a985720d09575e68a026f4320a1e69ade031497c6482042cb9832a3e2488",
+      "bytes": 1417,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/crime.test.ts",
+      "blob": "5bac13344773eab604db1bd14e4bb7241e0b635a",
+      "sha256": "30ecfa2dcc782cafc442a78979ae33bd72843677cbc7399e5905eee736278133",
+      "workingSha256": "2949ce3858630d5cb2e0ebd0f6d3019350d3b9bd50a20d073d0bd1e70b8f1fc0",
+      "bytes": 1925,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/crisis.test.ts",
+      "blob": "4c9ff73c3579f35d15c8bac348d3d58cedbb6097",
+      "sha256": "6069d0dc81e78bcc333c20fe8265a1392729ffca7ed9629e981a5121ba6edbbc",
+      "workingSha256": "4782118ed52a9e4b852345d8147c76ba9858a073df69f34a414e65a5daaeb079",
+      "bytes": 2718,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/items.test.ts",
+      "blob": "e1e84b918f1ac7056ef92016bfaa1221fd755e28",
+      "sha256": "78e98b6ba1cce5a58a8176fb6a03c20bdde7338b964b6d7d96a54dd3195cc35c",
+      "workingSha256": "41fe8105460e8cdb9dd28bdd95cd42b95044ab8b6c34482965b23ab34a38b8d0",
+      "bytes": 4705,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/law.test.ts",
+      "blob": "e1298ad8abd69d91f373b8275e04ed8205a3f93f",
+      "sha256": "022d5a6a793f578c2541d7ef35f8fd0af9b3ea06d2edacc467bc8a68ecab64f4",
+      "workingSha256": "d3610836aced6bdd101bc1f1ea0123b274d984c724d8ce43040dcdef46623909",
+      "bytes": 8705,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/order.test.ts",
+      "blob": "32f5fe425a1c1f0133c09325e6d9b6743954f68d",
+      "sha256": "37236e2a841cea3eaa2cbaae2eea85bf1567ec0f59dfaa1d5425bffb83461567",
+      "workingSha256": "b3ee7317389e6732fbdfb47df19493451955e98a4fe7012c2095f79314829d20",
+      "bytes": 5832,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/outside.test.ts",
+      "blob": "0e8da0c2800b0385e82f7a63e6adb12acec07350",
+      "sha256": "d285c7087e09206a5b413c260b05062d7430c54ae3d25b78a5c1ed21d3e85679",
+      "workingSha256": "0dc93480904f30107bd1dc6ab419cdc4b24662edca845c829a2d21a825b3741a",
+      "bytes": 9177,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/society-p7b.test.ts",
+      "blob": "788d95a71da55c1c0a9baa4248f413925963f884",
+      "sha256": "2966d6b1504a147f61bda76e98af595507dcef0f52955a06172badd95cd8a54b",
+      "workingSha256": "59f328b6b1bd8316960bc79810b3c13d2a247caceac7e2f43cc8a296eb95b457",
+      "bytes": 6790,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/__tests__/society.test.ts",
+      "blob": "51975685d95433cc2352a4db6937e6a6b07ea4c1",
+      "sha256": "89e4b84f4f333f8a201dfcffa07719721e84a7b13bfae6f6635657b413af112d",
+      "workingSha256": "f82dfd397b10e3d72627614cd09f5bb29ff0b6e8b5bbe65c52503af5a2eb0c90",
+      "bytes": 6327,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/trial/society.ts",
+      "blob": "f941a802f92de36449166f4b175ece9e6a728c56",
+      "sha256": "2bf01678c948e36ceb47e5e10067b3458865fe30ffbdeb73128fdf53c7714df3",
+      "workingSha256": "5992f2c0f3bb42aabce26dc114618ca16c5da5b5d1045d6e3304f63f5cba3876",
+      "bytes": 9977,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/world/__tests__/npc-generator.test.ts",
+      "blob": "a5ea160664ed0e5b156054f34d23999769192157",
+      "sha256": "5a636dfed1c2362785a608d7f9c88b6fb60b40c1c4fea7521533b7492f791605",
+      "workingSha256": "33bfd37f1d4e855f89b720c96d5c618c425722aaa9ab65fe85b1e507d5b9a594",
+      "bytes": 17541,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/world/__tests__/npc-life.test.ts",
+      "blob": "ff3260f15eab940fdcb19ea1f90c35ecab05633f",
+      "sha256": "d49d09ff82459e503096f840e3db483b136c9bf3499a054a29a4417bc6a28fb6",
+      "workingSha256": "6879336a7fe7efbd85a5d1f7735948f32619a8172a525ab937b5c12944a819ce",
+      "bytes": 11608,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/world/__tests__/session.test.ts",
+      "blob": "1efaeb9694dd7e62107400cf133d7b53b797de83",
+      "sha256": "db95fb485d60c268d6b78e76332a4e5fc8b518e03ea65117916f7b354e27e77f",
+      "workingSha256": "abbe7bd763f05ae92cf25b208fb4b2b444501656ae7d75ec2087b9d9509cb80f",
+      "bytes": 6316,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/world/npc-generator.ts",
+      "blob": "f34739e866940ea9ffe51b51e97a6aec72fe204d",
+      "sha256": "afd5f8424b911ede7c44886c8c3bb1aea1ee9ae222d476c76539c4ca7f83b763",
+      "workingSha256": "12f87c3aded731141a27c3698d505474a8967d484ebfa3da4373aada6942dc5f",
+      "bytes": 9086,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/core/src/world/npc.ts",
+      "blob": "e0f178d9a99774ad06764c4f776a5e313ee81287",
+      "sha256": "a3aab69682a4ef95d0393a59ae7042c2a3f4cc2b400a4729b34adcbb1139461e",
+      "workingSha256": "bc4f8fabbd82fb1eadec6ee40c7b94372ce81096c7d2cca2d8fad7c136fd5284",
+      "bytes": 8151,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/character-life-save.test.ts",
+      "blob": "b4d73160fc6bca3b335cb079ffbfc0eb203ea5f1",
+      "sha256": "da11f53dad4505a66dd35fe913ea7b01feb337bd5b75215435fd3c12dd95a04f",
+      "workingSha256": "d6d7a0c19ca5bea8e8e7f0b05a63b5b6fefaf22a071e7ab1b1d41a4d5d1ba406",
+      "bytes": 7716,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-5-weeks.json",
+      "blob": "350c3871477149773f94181c262fe579e06e4f49",
+      "sha256": "fd018d93ca15f0123d1d0ff91668f7ade61728e0e2bda12cca2c877ecd8ef8aa",
+      "workingSha256": "fd018d93ca15f0123d1d0ff91668f7ade61728e0e2bda12cca2c877ecd8ef8aa",
+      "bytes": 17893,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-death.json",
+      "blob": "02432294e181d7179398c20f24ba638cee95d952",
+      "sha256": "0de43747895c5a020864cc90713b5f5b4f334f88c97c61f887d2872d095e42cd",
+      "workingSha256": "0de43747895c5a020864cc90713b5f5b4f334f88c97c61f887d2872d095e42cd",
+      "bytes": 17857,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-raid.json",
+      "blob": "7605f7a0b38ffc7a7d18c72eac90057db61a62a2",
+      "sha256": "ffdadd55529425153a174f11bb0f07bd7a9f1d18bd9a7c5507811ebae994cfa6",
+      "workingSha256": "ffdadd55529425153a174f11bb0f07bd7a9f1d18bd9a7c5507811ebae994cfa6",
+      "bytes": 17915,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-robbery.json",
+      "blob": "9beebbb6194263252956e4eb5fae581cbc5853aa",
+      "sha256": "0eefa1770b5bcb0144c9c9e1a536933b09202c8e841badd21a55655278aa3bd6",
+      "workingSha256": "0eefa1770b5bcb0144c9c9e1a536933b09202c8e841badd21a55655278aa3bd6",
+      "bytes": 17855,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-crime-wound.json",
+      "blob": "314d616f13a2b6e1ebe917ff83ebeddafb8bd1e0",
+      "sha256": "ee01150cfdbdab6019862c10ca42a6b5042fd92fc2914ae71be234733526bf66",
+      "workingSha256": "ee01150cfdbdab6019862c10ca42a6b5042fd92fc2914ae71be234733526bf66",
+      "bytes": 17856,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-demand-card.json",
+      "blob": "b10b1b1a95021c9c124202575d86561ef8ae04c3",
+      "sha256": "61d57b4e579abc0f41daf67636f18f960c9aa1fb02d72b19e78df1e79ae8d9d7",
+      "workingSha256": "61d57b4e579abc0f41daf67636f18f960c9aa1fb02d72b19e78df1e79ae8d9d7",
+      "bytes": 17930,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-laws.json",
+      "blob": "7c827aacff0cfe770510d133c24b8facace12537",
+      "sha256": "43308456281a7e9f8a43d340012901efc7071bda4e78dd94bdedbd9cae2a40bb",
+      "workingSha256": "43308456281a7e9f8a43d340012901efc7071bda4e78dd94bdedbd9cae2a40bb",
+      "bytes": 18073,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-new-game.json",
+      "blob": "21d3fd2abcb741ced6cb8003538dc3a708b83e29",
+      "sha256": "a1c0494bf7163e3c3f40f19dcaf2abab254fc7cb1448df3e8083806e9be1eefa",
+      "workingSha256": "a1c0494bf7163e3c3f40f19dcaf2abab254fc7cb1448df3e8083806e9be1eefa",
+      "bytes": 17863,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/life-rebellion-last-week.json",
+      "blob": "3d102a9f280ffd060804e49a67f814cdf91eabb5",
+      "sha256": "5009d7d4d14e6591e38bae73df7b2bb2c2bd55d9063409dada1fe5055c499f53",
+      "workingSha256": "5009d7d4d14e6591e38bae73df7b2bb2c2bd55d9063409dada1fe5055c499f53",
+      "bytes": 17873,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/fixtures/society-v19/new-game.json",
+      "blob": "443e03c7afbd974cfaed90c7e5026ab34ad34caf",
+      "sha256": "2dd279aa9a2cf944bf789a7722cc4fb1b0aa7f18c5f264b2eb22d2b2b86347bd",
+      "workingSha256": "2dd279aa9a2cf944bf789a7722cc4fb1b0aa7f18c5f264b2eb22d2b2b86347bd",
+      "bytes": 10785,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/item-records.test.ts",
+      "blob": "a0d13bcf300a03edf865eb0a211958220bcad623",
+      "sha256": "9bde8b584c517f3b3dded845d771be8004c0ea714d863f0df7ac4d81db27b70f",
+      "workingSha256": "d9d30d79ee2a7472cc1d7a9a4898d2bccb3cd8dc95f652ba64bb5c95aac1a74a",
+      "bytes": 4962,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/items-rebuild-order.test.ts",
+      "blob": "da215301105172fa462a8ba16b15890d18a418c4",
+      "sha256": "dae6d186ae456c0405edc1fd3c1fbafe8e1834bb637c8ae88049e0717a2c5496",
+      "workingSha256": "4fd8fbf44cfcaf24d6a3066d83757f60ed8ecfe15ea1b77aa0e61e6404b9c1cf",
+      "bytes": 5160,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/npc-life-records.test.ts",
+      "blob": "ced9ce32f055a86399eee5618d1c3a47f34ce18c",
+      "sha256": "e3f3333fa9ec4c165059432d6ff034c140b17239dd4e04b8c9379a81753a07c9",
+      "workingSha256": "4283996ab9636e21eaca3bc0c00e1ee8be2b44c9bbd8118bdee3005c5cfe4d0f",
+      "bytes": 6486,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/session-records.test.ts",
+      "blob": "34f3528d7447871549f7e784296d4e28c194fb68",
+      "sha256": "de982fd7f04188c27666bd10f1f703f5f6eb9054e256fceef0b4daab309e34bd",
+      "workingSha256": "0955b0c4cd70d564ea28aa6ffd20ec5caef5a3de72c6b9952cbe2a4853406025",
+      "bytes": 13212,
+      "lineEndings": "CRLF",
+      "bom": true
+    },
+    {
+      "path": "packages/persistence/src/__tests__/society-new-game-fixture.test.ts",
+      "blob": "5ee8b1b54324710dca3f3439b098d3fdda0efb76",
+      "sha256": "cdaf906fb4093754cd94c29ca903631c1cf43cd0779f76dffe936e11624f24ff",
+      "workingSha256": "73b8d51fb2690539c4b17e602ae57bfd16d83789e8f0d514453a811a617dba15",
+      "bytes": 3390,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/society-v9-fixture.test.ts",
+      "blob": "dddbe91ed140787eb6ad55aba01a05b2a3767e88",
+      "sha256": "da96630073e72fb311d50d9ebdcef641b4a9adb97b8cb45840178223f4cbbe45",
+      "workingSha256": "bee21868fe72600dacdefa995fb3322370577b8ba78671aa2ca6264b12a22465",
+      "bytes": 2309,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/upgrade-v14.test.ts",
+      "blob": "09d06848024548f5ff82f48655ee1f5da11ffc8c",
+      "sha256": "45d4fc738509080a7686def042a42239d68455f8315321d3a69c75527c9308d6",
+      "workingSha256": "72c8f7583c8f8d478b7d6e6e14f40b0e250902447faa17bbba807be626c2bbc6",
+      "bytes": 6992,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/upgrade-v15.test.ts",
+      "blob": "0f6bf02587519a899fa0e27d24c16c32f7a01024",
+      "sha256": "0ac9b68e111d44fe9e70ac68ad1ca209f1f0eaff5408d84b9c88fb0d49603e1c",
+      "workingSha256": "0536bfd8bee028f1acbc858ce405e6b0498a2d6b2efd90acf67ca501f447a374",
+      "bytes": 9909,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/upgrade-v16.test.ts",
+      "blob": "7505de3c07bf9e8e2118e350c4a1e57093d35768",
+      "sha256": "bfbbde4f29e024b8fe77bddcf30e432ba67472c8226a1ac1deed6b36df740fce",
+      "workingSha256": "d3cdc240a77ab46bb7f57d904edc6e58bed6aad2967df6a0ad8296ed5be5b09a",
+      "bytes": 18517,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/upgrade-v17.test.ts",
+      "blob": "7341807b5d44f7a49f1e9d900004713f90e75733",
+      "sha256": "e2757fbaf8ddd2dd8594184cac6fa339c0d152eb977acb0143e29dc11edf78c3",
+      "workingSha256": "7a9b29ac06cfcedef9cc239d3e6b6857c49bc77f96fdd3ef3224dbbbde3d4fb9",
+      "bytes": 20262,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/__tests__/upgrade-v18.test.ts",
+      "blob": "a893437d6e4e484d19739d3e19cf76bd6aa370ea",
+      "sha256": "2deece748640c5212dbfd308d20615707865321ddacfe3b484f93b8d1753024d",
+      "workingSha256": "2deece748640c5212dbfd308d20615707865321ddacfe3b484f93b8d1753024d",
+      "bytes": 16815,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/character-life-save.ts",
+      "blob": "16b401a60cee6f59a7fd8f948354a49d6f9e7a9d",
+      "sha256": "86d8fe7d0fa65ffa2bbaab0bd83ea41336b0a7db4ea33140b6155ab3d0bb405a",
+      "workingSha256": "fa0e56a0e8d9c3b05ef7fcceb9b6b580ce0abf7c80cefec41a3a85417216ea97",
+      "bytes": 6325,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/index.ts",
+      "blob": "aa145502698fef9987dcab306886e4a067a9584f",
+      "sha256": "eff2ee43d890d20c9dbf3c2806086975a3e673b91ce5b265e867fb4f1f82f527",
+      "workingSha256": "72b891d6657b5b646f2eb1c68ca38c3dc243e7a4644e2040373653e5efb0e2a8",
+      "bytes": 599,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/session-records.ts",
+      "blob": "a30658a2f796cd70d5a0d5345e02cfac1ae9d12b",
+      "sha256": "328cda988494352f5d46e921f89a853f39883b5116e28fd7be68a288e0192245",
+      "workingSha256": "2004df64b613e5b9cbe37177464f4c19f0d5aaef63ebd6ffe55927672e66adc6",
+      "bytes": 21291,
+      "lineEndings": "CRLF",
+      "bom": true
+    },
+    {
+      "path": "packages/persistence/src/upgrade-v17.ts",
+      "blob": "dbd3fefd21e31a991b9ff261793a74951c50eed0",
+      "sha256": "be4e081c1f52573870ddc12bc3201a0f8d4d4951aa675357d1550969282922a9",
+      "workingSha256": "8818a3423bf1433e09e5fc2a0a0857992d24a9d50a7ee07b3688347931d21d07",
+      "bytes": 3288,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/upgrade-v18.ts",
+      "blob": "422653a39096cf3c7839b7cd9e7df0a04b658e20",
+      "sha256": "52700941061ee621e047946beb578d400e5f12937b0aaf07166ff65d03664db2",
+      "workingSha256": "52700941061ee621e047946beb578d400e5f12937b0aaf07166ff65d03664db2",
+      "bytes": 3038,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/persistence/src/world-session-save.ts",
+      "blob": "3ccaf8e61fe8d5c1651fc66eff31d8bf38997de8",
+      "sha256": "82baa10836ce48b5a1a0c1bed6e7d86106cec73d5035a3db4f5700f614d0333f",
+      "workingSha256": "85956ecbb8be01bf8347dbfbb6e1378cdca83dee80e14e0855cef6bfb7cbd1f8",
+      "bytes": 6651,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/craft-week.test.ts",
+      "blob": "412aa3cde0a2561ea26c2c291efa974310d3ba16",
+      "sha256": "a6124172e8ad77a479d6ce58d504f2e30d91b660a99a97d339e0c9e171520e01",
+      "workingSha256": "32f202fd1b96e1366e329c94c3cac4b3ef3e1ce9ec24f8d54469f08fc6cf6723",
+      "bytes": 16521,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/crisis-fixtures.test.ts",
+      "blob": "9a0f16459c68fff63674d805b6fc4e8eaa8cc0fa",
+      "sha256": "c589d86e1fb1a1e53be9b95c62435e1061a756719338e41be993e8b3b077bcc0",
+      "workingSha256": "1bae0bb5a35d7fd313e29c1ef753e5be53992ac6a252988cf891735a89dbcd05",
+      "bytes": 1634,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/catalog-golden.json",
+      "blob": "b439b721b8c87b12907a0f2ac0f44d0f42cc0f9a",
+      "sha256": "4530b0f140dac6ae1384d888de1d7e675068137a206b00baf85d4aa63daeb60d",
+      "workingSha256": "4530b0f140dac6ae1384d888de1d7e675068137a206b00baf85d4aa63daeb60d",
+      "bytes": 67578,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/p7desc-d1-manifest.json",
+      "blob": "644a8bf6f89d530faf1a38f91a6cab544300ef70",
+      "sha256": "9b2d42f69a06501636320be6f246f45dbf9df5355ecf62e7fd479beb3cdb2d0d",
+      "workingSha256": "9b2d42f69a06501636320be6f246f45dbf9df5355ecf62e7fd479beb3cdb2d0d",
+      "bytes": 4176,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.ts",
+      "blob": "8709a9f68bbd55073d875ad290360a085e2419d0",
+      "sha256": "f865abc27625842402c04538c14fed98991c23191b04b55984e3782a82153b0e",
+      "workingSha256": "f865abc27625842402c04538c14fed98991c23191b04b55984e3782a82153b0e",
+      "bytes": 6806,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.txt",
+      "blob": "b7cb4536d45f84cc856c12040c6513a740da17fc",
+      "sha256": "aff4e254c4dd3bf8af7f30e96379d9fef00cd2216f8b8d3c3134ea7739b1f8f6",
+      "workingSha256": "aff4e254c4dd3bf8af7f30e96379d9fef00cd2216f8b8d3c3134ea7739b1f8f6",
+      "bytes": 2811,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts",
+      "blob": "562f4e82cd792e830cb85eb0faf23dfd46ff3b2e",
+      "sha256": "573ac2c09d1b2736d3f614757dd5a1f5435287566ecd92ad2f4f6adf94feaf51",
+      "workingSha256": "ddf4d22c2ce167c0f1a1f7f519883d04f5035e22b9e6e2a6dc855e862b732846",
+      "bytes": 18964,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+      "blob": "de40e41f532059ed6353e330fbbf6eb3c1404dd5",
+      "sha256": "7b7f9c128c57a288032e6ab22196b94a3655cb07ee9d7948e41412c8f4fd61fc",
+      "workingSha256": "c983dd06c00e7c489679b98890ed658a32be6df047a9901a50cc7bcdfdfc3077",
+      "bytes": 36254,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/guard-bot/properties.ts",
+      "blob": "be2cec197f8599ac45e6838dd28a7403186fd047",
+      "sha256": "e146bdf330bcc3fd102f0152d1a9ffed95ff7acbfb5886d1a71a3ede06751bb4",
+      "workingSha256": "32ac0395e54e0ccde044642925b5b75d8922718fa2ce0aa033b7fcfee7a99095",
+      "bytes": 12150,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/household-week.test.ts",
+      "blob": "04c9b011c30afb2631841416fd894d808f26013a",
+      "sha256": "447e0489c7c80b38a6ed7873393dcb8a4ac23a97e7bcaea274eaed5f1d2b4433",
+      "workingSha256": "a926c9e9e737d934ba1906fdfc2841316e0e6ad4341c1652e89a5da2baec0c1b",
+      "bytes": 10101,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/law-fixture.test.ts",
+      "blob": "56b0dce936f71dc2af2f53eace5c292bab5a7619",
+      "sha256": "956cf81c8b13044610437204f10b64b86d429c04179a0c685c332164db79222e",
+      "workingSha256": "2bee97bd007c7a0bcdbf212555b536abbffea7c7ebe7308d57feb25f2d3abd21",
+      "bytes": 3429,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-bonds-imports.test.ts",
+      "blob": "1adc53fbef5631d10840cc198f4a03b8c02d3f43",
+      "sha256": "94ec2be774d60b4d7ff43965b79f9c6df2105a0f559ea4930c033ca05ba6437d",
+      "workingSha256": "f548bad17c3d0a8639542d1caebedbbe3478ce5496310a9a51a5b9eca818cc6c",
+      "bytes": 6611,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-homes.test.ts",
+      "blob": "47d0e374fe838a55368f40d878a3917767e82620",
+      "sha256": "4953d29ad828ec0326d8e23311b0b989633564e431850cb94e30c34369dcdede",
+      "workingSha256": "5d95aec826e385cb074e272ac7aa3162ed6214e97841a04a333fde21001634ff",
+      "bytes": 13635,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-interaction-imports.test.ts",
+      "blob": "48d87fbbfd011db4c7962f5bff953e8476780f0c",
+      "sha256": "b16a486e211daeb70756cffb9216b8ebc5f750c77ca22a446aac203330bfc24f",
+      "workingSha256": "703d5dda7a4dff726a9209b5715f9a2282cb99a15e5ebb33b2cac5bd37b98322",
+      "bytes": 16795,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-interaction-simple.test.ts",
+      "blob": "2fd42c5c552b1d860d6ec6c2d541d42c51219197",
+      "sha256": "9680a29471310b47cbf87fabeadff12427e75f980b2e0784fe87dd386c6fc6bb",
+      "workingSha256": "b4e03c96a230e179837a9db54b764e94d5eb3982786e4b7a3f14f352e0439d4d",
+      "bytes": 38198,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/npc-ntr-imports.test.ts",
+      "blob": "e71c440e1061ad78f7a283e49d777fc6e9e4db26",
+      "sha256": "d59be7bb7142fb27c9a995e8404feae0d6bf73c6a4ede10a5adc02898b8a2f96",
+      "workingSha256": "eaf88b76c560a4104051184d9478666ededca9e143022fcb43782415f629b086",
+      "bytes": 5915,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/simulation/src/__tests__/smithy-data.test.ts",
+      "blob": "940a191dc27cbab3cd5e951e5d1da1aae36fe81c",
+      "sha256": "71a25fa98d839a8f379e24c18deee1fe4ec5af479603ffa9cbb02e3f7d34b6ac",
+      "workingSha256": "37ac2d794e4e085142a6c4961fb6164388edc201bc491745dcdcef3745757534",
+      "bytes": 3688,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/__tests__/npc-interaction-forecast.test.ts",
+      "blob": "e53c385010f50446bde12fe9e948ad2419ec0929",
+      "sha256": "6d4b014530c28a7da7681dd2a374814fb82c99a656a0c183cb10be56132ef97d",
+      "workingSha256": "45e91ba0c58b815b1aef3d7cb7b1c407c9ab46d1f6af24f651283c59448c0b29",
+      "bytes": 8386,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/__tests__/v14-load.test.ts",
+      "blob": "37e024c25a15e8febbd7527f8b8a5053af4635d3",
+      "sha256": "2084c7e9c3cea74fa70f3029e2587d353286d86ec109f5ce4903a0a6b3ecafee",
+      "workingSha256": "dfb95d85f46f39baae3ba48d8aa348fd00008cedd80461cf2e98d2d179102425",
+      "bytes": 9175,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/__tests__/v16-load.test.ts",
+      "blob": "fb0e9bfb59dbd8a6f9eb9538db3ed077fc21c075",
+      "sha256": "68626c8c78e6fb954b707024531a8d42244cc2b5ba3c4858280e9b52d5925851",
+      "workingSha256": "a59fa6ffed1564da33c0b8797082a819973b4e638f6ec6e7ec09c20abe5c8a7b",
+      "bytes": 10730,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/__tests__/v17-load.test.ts",
+      "blob": "19a317658ab4eb66b8930f0518c6b3f7305e3d6c",
+      "sha256": "071558013373d748375e281e65d397a42182ef643cbac2822580c4fce2886c8b",
+      "workingSha256": "2e0044209e4c6651e2c74c6df08267bf8b1ec0816bc5cfada7be52690b78be9b",
+      "bytes": 6618,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/__tests__/v18-load.test.ts",
+      "blob": "266e591611214b3cd2ae8351331dc647ec96e294",
+      "sha256": "7ddeead8c33b11c273da157802aa0c09909aa58088a6233d40ea375765343f55",
+      "workingSha256": "7ddeead8c33b11c273da157802aa0c09909aa58088a6233d40ea375765343f55",
+      "bytes": 7836,
+      "lineEndings": "LF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/__tests__/world-session.test.ts",
+      "blob": "4eda8d1c20aee577d5f8a7b837d7a4e97ca8880b",
+      "sha256": "4832b7998c65ce4b9ff68fe7fab89c61dcf758d680722f068130e2e7d9a1417e",
+      "workingSha256": "8cd4e1b3483719c6cb6427bff8677575519f9f059825335cdd874e90f535be2c",
+      "bytes": 8207,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/character-life-session.ts",
+      "blob": "e2ea74e42cf95377cbe84176e0cb51da85fcb627",
+      "sha256": "cb084dbb1845ef41e6134271a0851e8b2dc9f454e056e9ebb1d91b97775ad85f",
+      "workingSha256": "c7ebbd61517798c5eaab10a91292ad3dcc058bebaad1914aac53337ece32570e",
+      "bytes": 9561,
+      "lineEndings": "CRLF",
+      "bom": true
+    },
+    {
+      "path": "packages/ui/src/world-npc-session.ts",
+      "blob": "b5a9056b8062b9f3c835478f0509458ac4d57d01",
+      "sha256": "5c6b84f5a27d9af2397310eb37cd7927460d93a0809b7ca20b797b5606df113a",
+      "workingSha256": "634b4cdd3f45132b634d51a8fba3b7b38554632d185f75f1bab49003265c2a3d",
+      "bytes": 1973,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "packages/ui/src/world-session.ts",
+      "blob": "07a618146d175aa79fba789d6a206160bcc6f074",
+      "sha256": "aaaa890a9e1fc321789e06f23f4eea11347637cf6dd3de348dbe270f6cdcacd9",
+      "workingSha256": "696f8e21ea3237145d753d303342b638faaa597b4ce43ddbf22d28633e21bfe5",
+      "bytes": 1603,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "tests/e2e/mansion-rooms.spec.ts",
+      "blob": "6a040009cc8b911ada3cf9f80aa8acf0242c7572",
+      "sha256": "26f4f87abbcada3aa9fc45f09349bb6e156c77b0c090a6e2a3fbe6a7dc7e699f",
+      "workingSha256": "e79a648b7958037fce27afba1dcadb2c67bdd2ccb9abc7885166c790ccd48d32",
+      "bytes": 23322,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "tests/e2e/society.spec.ts",
+      "blob": "9ec0a28318f6425ddc654c09bc820cae2c3b96b2",
+      "sha256": "908f4ac4b4fe770408c13e1a9e7a706d1a91e0a197ac6e5574f637c2da8d5d5e",
+      "workingSha256": "6b1d1f5f1df39774a3af9716bd54532a1b7d4fd4b4f07f6ea7d26a87acf83e0c",
+      "bytes": 42122,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "tests/e2e/tile-save.spec.ts",
+      "blob": "d77f2c2df85c3b7552ab4c079b9acbf9db71d1ea",
+      "sha256": "60b6179a3466936eafd9b8f82e72227272f5eb6ba045aa36a746126d98639fb6",
+      "workingSha256": "2c625aa47386373742210a594179ae0c0e270cc046ca899381d64aa7111f00d7",
+      "bytes": 7340,
+      "lineEndings": "CRLF",
+      "bom": false
+    },
+    {
+      "path": "tests/e2e/world-session.spec.ts",
+      "blob": "05443d81af03c740ca931278a9ed02db1b3d22a1",
+      "sha256": "29ece04dee1df8ebbe06479a9acf20013e72b02c686b6cf0347dd12d4f7dd443",
+      "workingSha256": "9cf236d82c5cc39107b7275045b429e13c825ac17d7b4cf162329aab6fe4ac09",
+      "bytes": 41966,
+      "lineEndings": "CRLF",
+      "bom": false
+    }
+  ],
+  "snapshotReference": {
+    "path": "packages/core/src/condition/__tests__/fixtures/generator-v18.json",
+    "bytes": 2285088,
+    "sha256": "452bc0dd1a811f2d061ff299ede6000c62e4faaf8f41ee6c8ec30553e121b5ab",
+    "sourceCommit": "118ab4ff6ac91b7fc6c10ddea3069debed41632e",
+    "sourceTree": "20de3b763215721c27fd126a8cc599f8f7492331",
+    "rows": 700,
+    "samplePins": 4,
+    "alreadyRelayed": true
+  },
+  "patchOmissions": [
+    "packages/core/src/condition/__tests__/fixtures/generator-v18.json"
+  ],
+  "redPatchAlreadyRelayed": true,
+  "priorHoldsPreserved": [
+    {
+      "path": "delivery-d1b/runner/HOLD.txt",
+      "sha256": "ef9ca89b44af053828756a2ad6cd8a924df66b5898b212803563b4889e32bd3d"
+    },
+    {
+      "path": "delivery-d1b/release-1/runner/HOLD.txt",
+      "sha256": "db4c7fa8bf124500088d43e3c4b6a5276c3922bf5e773985d7e6b2ee34f3bd12"
+    }
+  ],
+  "ownScriptFixesDuringRelease2": [],
+  "runnerSha256": "91b4c0a4f9f2261dbdf05f77921cdb59c0ef142ce4a21dad1515124fb480c2aa",
+  "node": "v24.22.1",
+  "utc": "2026-12-22T07:32:44.560Z"
+}

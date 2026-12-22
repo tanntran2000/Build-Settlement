@@ -1,0 +1,45 @@
+HEAD: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Tree: 20de3b763215721c27fd126a8cc599f8f7492331
+Base: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Branch: feat/p7desc-d1b-condition-state
+Phase: d1b-r2-path-diff
+UTC start: 2026-12-22T07:20:00.617Z
+
+UTC start: 2026-12-22T07:20:00.618Z
+Command: node packages/simulation/src/__tests__/fixtures/p7desc-d1-path-diff.ts --verify --expected=C:/Users/ADMIN/.t3/local-drafts/p7desc-d1/delivery-d1b/release-2/expected-fixture-sha256.txt
+STDOUT:
+Base: 118ab4ff6ac91b7fc6c10ddea3069debed41632e
+Source tree: 20de3b763215721c27fd126a8cc599f8f7492331
+Allowed fixture paths: envelope version and state society.rulesetId only; every owned NPC list is empty.
+life-5-weeks.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 00f023a8367570505c763f9554f7eff1925476bdbd4e4c29368411ad3bf08a97 -> fd018d93ca15f0123d1d0ff91668f7ade61728e0e2bda12cca2c877ecd8ef8aa
+life-crime-death.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: ed20d0686c2feedc0858fd9a01182f7894b5807710ada11efca7995e4b67c10c -> 0de43747895c5a020864cc90713b5f5b4f334f88c97c61f887d2872d095e42cd
+life-crime-raid.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 95b7cfc2f3fc4e1cf2bedb2d10134aea05f5187dbf6f9194856acf1c446b5c50 -> ffdadd55529425153a174f11bb0f07bd7a9f1d18bd9a7c5507811ebae994cfa6
+life-crime-robbery.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 2e2a4e51b2e3a285e78c148fa8dae5f384990e42a4135f25514f9d578372bb77 -> 0eefa1770b5bcb0144c9c9e1a536933b09202c8e841badd21a55655278aa3bd6
+life-crime-wound.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 502fd6a3017669b8c6be9c34e1752c73d7a03247182ce36bea82134cc9ded859 -> ee01150cfdbdab6019862c10ca42a6b5042fd92fc2914ae71be234733526bf66
+life-demand-card.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: f635ff9f8d3c0b275f877674b5d848b7f2600122da75fe98d82997dcb1492d03 -> 61d57b4e579abc0f41daf67636f18f960c9aa1fb02d72b19e78df1e79ae8d9d7
+life-laws.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 8ba8fe7b9e2671d651605a657d57fe12885b60c8fb3faba557cacd22e7a7abee -> 43308456281a7e9f8a43d340012901efc7071bda4e78dd94bdedbd9cae2a40bb
+life-new-game.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 42efff83e95758ed0d69b7451ae4a13473bdece8ceb93f9f4ae01af72caa0b07 -> a1c0494bf7163e3c3f40f19dcaf2abab254fc7cb1448df3e8083806e9be1eefa
+life-rebellion-last-week.json: cityRulesetId, state.city.society.rulesetId
+SHA-256 LF: 4daf9e96b82986820e2c1898a2407a8b10e096b1390067a587efcf89ea0cd010 -> 5009d7d4d14e6591e38bae73df7b2bb2c2bd55d9063409dada1fe5055c499f53
+new-game.json: rulesetId, state.society.rulesetId
+SHA-256 LF: b4a4b660938238b284a9da47dbc08225dceb5c0d197a56bcbb5f942d7f263532 -> 2dd279aa9a2cf944bf789a7722cc4fb1b0aa7f18c5f264b2eb22d2b2b86347bd
+Golden seed 0: session.cityRulesetId, session.state.city.society.rulesetId; summaries and every other byte unchanged.
+Golden seed 42: session.cityRulesetId, session.state.city.society.rulesetId; summaries and every other byte unchanged.
+Golden seed 20261028: session.cityRulesetId, session.state.city.society.rulesetId; summaries and every other byte unchanged.
+All eleven released LF-normalized hashes match; v1..v18, both prior generator oracles, the E2 oracle and the captured v18 snapshot are unchanged.
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T07:20:01.408Z
+
+Phase completed: d1b-r2-path-diff
+UTC end: 2026-12-22T07:20:01.408Z
