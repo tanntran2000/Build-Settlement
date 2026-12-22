@@ -1,0 +1,523 @@
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/__tests__/helpers/npcs.ts:15:export const NPC_TEST_KEYS = [
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:4:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:11:type BondCheck = (raw: unknown, npcs: readonly core.WorldNpc[]) => boolean;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:31:  const state = withNpcs(start(), NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:51:  expect(Object.keys(state)).toStrictEqual(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:55:  expect(Object.keys(world.value)).toStrictEqual(['city', 'outside', 'npcs', 'bonds']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/__tests__/npc-bonds-state.test.ts:66:    expect(Object.keys(made.npc)).toStrictEqual(NPC_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/invariants.ts:4:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/invariants.ts:37:export function isNpcBondList(raw: unknown, npcs: readonly WorldNpc[]): raw is NpcBond[] {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:2:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:9:export function intentFactors(session: CharacterLifeSessionState, npc: WorldNpc): Record<string, number> {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:33:export function intentScores(session: CharacterLifeSessionState, npc: WorldNpc): { id: IntentId; score: number; top: [string, string, string] }[] {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:55:export function arcTemplate(npc: WorldNpc): 'slave' | 'servant' | 'lifelong' {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:59:export function arcStageName(npc: WorldNpc): string {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:65:export function nextGate(npc: WorldNpc, week: number): { any: [string, number][]; weeksLeft: number; road: boolean } | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/bonds/rules.ts:71:export function arcRoad(npc: WorldNpc): 'light' | 'dark' | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/session.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/session.test.ts:131:    const s = withNpcs(session(0, draft()), NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/session.test.ts:173:    const d = draft(), first = withNpcs(session(0, d), NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/session.test.ts:181:    const generated = withNpcs(second, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/session.test.ts:188:    const s = withNpcs(session(3, draft()), NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/session.test.ts:189:    expect(s.npcs).toEqual(withNpcs(npc.value, NPC_TEST_KEYS).npcs);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:4:import { createNpcWorldSession, isNamedCharacterRecord, isWorldNpcList } from '../../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:11:const npcSession = () => { const r = createNpcWorldSession(0); if (!r.success) throw Error(r.error.message); return withNpcs(r.value, NPC_TEST_KEYS); };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:28:const lifeSession = () => { const r = createNpcWorldSession(0); if (!r.success) throw Error(r.error.message); return withNpcs({ ...r.value, player: player(), profiles: [] as CharacterProfile[] }, NPC_TEST_KEYS); };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:296:  it('isWorldNpcList unchanged on existing npc.test fixtures', () => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:298:    expect(isWorldNpcList(s.npcs, s.city)).toBe(true);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:300:    expect(isWorldNpcList(dup, s.city)).toBe(false);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/__tests__/validate.test.ts:302:    expect(isWorldNpcList(bad, s.city)).toBe(false);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/validate.ts:13:import { isNamedCharacterRecord,isNpcWorldSessionState,isWorldNpcList,type WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/validate.ts:114:    const npcs = raw.npcs as WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/validate.ts:130:        !isWorldNpcList(raw.npcs, city) || !isNpcBondList(raw.bonds, raw.npcs) ||
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/character/validate.ts:137:function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/validate.ts:538:    for (const id of Object.keys(entries))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/validate.ts:1042:        if (Object.keys(entries).length < minimum) fail('npc-life.json#catalog', key, `expected at least ${minimum} entries`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/validate.ts:1185:    const originIds = Object.keys(npcLifeJson.origins);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/validate.ts:1539:            body: ntrObject({ parts: bodyParts, intimacyAct: fields(parts, text),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/__tests__/npc-interaction-data.test.ts:156:    expect(Object.keys(first)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:2:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:26:export function interactionDelta(npc: WorldNpc, delta: number, effects: readonly (readonly [string, number])[]): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:30:function scaledDelta(npc: WorldNpc, delta: number, effects: readonly (readonly [string, number])[], percent: number): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:44:export function interactionStat(npc: WorldNpc, old: number, delta: number, effects: readonly (readonly [string, number])[], percent: number): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:60:export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc, action: 'date' | 'intimacy'): InteractionChance {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:83:export function forceChance(npc: WorldNpc): InteractionChance {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/interaction/rules.ts:92:export function canForce(npc: WorldNpc): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/catalog.test.ts:83:    const { NPC_TEST_KEYS, withNpcs } = await import('../../__tests__/helpers/npcs.js');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/catalog.test.ts:87:    const state = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/shape.test.ts:3:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/shape.test.ts:26:  const state = withNpcs(newGame(), NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/effects.ts:7:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/effects.ts:69:type MansionHousehold = { city: TileTrialState; npcs: readonly WorldNpc[] };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:4:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:38:export function furnitureBedInUse(room: MansionRoom, id: string, npcs: readonly WorldNpc[]): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:73:export function furnitureForNpc(compiled: readonly RoomFurniture[], npc: WorldNpc): FurnitureAmounts {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:96:export function compileNpcFurniture(compiled: readonly RoomFurniture[], npcs: readonly WorldNpc[]) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:101:  const lookup = (npc: WorldNpc, training = npcTrainingSkill(npc) !== null): FurnitureDeltas => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:141:  return (npc: WorldNpc) => lookup(npc);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:159:export function applyNpcFurniture(npc: WorldNpc, amounts: FurnitureAmounts): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/furniture.ts:162:export function applyNpcFurnitureDeltas(npc: WorldNpc, values: FurnitureDeltas): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/invariants.ts:4:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/invariants.ts:43:export function isMansionState(raw: unknown, city: TileTrialState, npcs: readonly WorldNpc[]): raw is MansionState {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:2:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:15:export function roleContractEnded({ contract, notice }: WorldNpc['household']): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:19:export function npcTrainingSkill(npc: WorldNpc): SkillKey | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:24:export function npcCityPostActive(npc: WorldNpc): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:38:export function trainingCount(npcs: readonly WorldNpc[], playerSkill: SkillKey | null = null): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:42:export function validTrainingCount(city: TileTrialState, npcs: readonly WorldNpc[], playerSkill: SkillKey | null = null): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:51:export function trainingRefusal(city: TileTrialState, npcs: readonly WorldNpc[], playerSkill: SkillKey | null,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:52:  npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:57:  npc: WorldNpc | null, skill: SkillKey | null): keyof typeof TRAINING_REFUSALS | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:64:export function mansionResidentRole(household: WorldNpc['household']): MansionRole | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:84:  city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, role: MansionRole | null,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:136:export function mansionResidents(state: { npcs: readonly WorldNpc[] }): WorldNpc[] {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:140:export function roomOccupancy(npcs: readonly WorldNpc[], roomId: string): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:144:export function canMoveToMansionRoom(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, room: MansionRoom) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/rules.ts:153:export function mansionRecruitment(city: TileTrialState, npcs: readonly WorldNpc[]) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:4:import { NPC_TEST_KEYS, seedFixtureMansionBeds, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:21:  letGo: boolean; boundaries: Record<string, { harassment: boolean; encounter: boolean }>; lastTier: string;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:26:  confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure',
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:46:  const empty = required<() => Ntr>('emptyNtr'), first = empty(), second = empty();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:59:    expect(Object.keys(made.npc)).toStrictEqual(NPC_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:60:    const augmented = made.npc as core.WorldNpc & { ntr: Ntr; body: Body };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:93:  ['unknown tier', 'lastTier', 'other'], ['extra state key', 'extra', 0],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:150:  const map = required<(counters: Record<string, number>) => Body>('bodyFromCounters'), before = JSON.stringify(counters);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:154:  const map = required<(counters: Record<string, number>) => Body>('bodyFromCounters');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:178:  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody'), body: Body = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:218:  const state = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:219:  Object.assign(state.npcs[0], { ntr: structuredClone(ZERO), body: {} });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:234:  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody'), body: Body = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:243:  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:244:  const body: Body = {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:260:  const state = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:261:  Object.assign(state.npcs[0], { ntr: structuredClone(ZERO), body: {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:270:  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:274:  const body: Body = { mouth: previous };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/__tests__/npc-ntr-state.test.ts:289:  const add = required<(body: Body, part: core.SexPart, act: string, partner: string, how: How) => void>('addBody');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/body.ts:5:export function emptyNtr(): NpcNtr {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/body.ts:8:    confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure' };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/body.ts:11:export function bodyFromCounters(counters: Record<string, number>): NpcBody {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/body.ts:12:  const body: NpcBody = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/body.ts:27:export function addBody(body: NpcBody, part: SexPart, act: string, partner: string, how: BodyHow): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/catalog.ts:30:  body: { parts: Record<string, string[]>; intimacyAct: Record<string, string>; harassmentParts: Record<string, string>;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/invariants.ts:25:      'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier']) ||
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/invariants.ts:28:      typeof raw.letGo !== 'boolean' || !known(raw.lastTier, ['pure', 'curious', 'willing', 'corrupted'])) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:2:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:13:export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:18:export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:24:export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:29:export function ntrPostAbsent(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, workWeek: number, seed: number): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:36:export function planChancePercent(session: CharacterLifeSessionState, npc: WorldNpc): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:48:export function planNtrEvent(session: CharacterLifeSessionState, npc: WorldNpc, week: number,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:59:export function chooseNtrRegular(session: CharacterLifeSessionState, npc: WorldNpc, venue: NtrVenue,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:77:export function styleScore(npc: WorldNpc): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:84:export function isPublic(npc: WorldNpc): boolean { return styleScore(npc) >= NPC_NTR.style.publicMin; }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/rules.ts:88:export function ntrPostSkills(city: TileTrialState, npc: WorldNpc, skills: Skills): Skills | undefined {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/ntr/types.ts:17:  boundaries: Partial<Record<LaneId, { harassment: boolean; encounter: boolean }>>; lastTier: NtrTier;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/items.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/items.test.ts:29: const r=createCharacterLifeSession(0,{...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Ana'});if(!r.success)throw Error();const s=withNpcs(r.value,NPC_TEST_KEYS.slice(0,1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:57:  const first = withNpcs(a.value, NPC_TEST_KEYS), second = withNpcs(b.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/acquisition-replay.ts:7:import type { WorldNpc } from '../world/npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/acquisition-replay.ts:91:export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly WorldNpc[]): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/items.ts:132:    const ownerKeys=Object.keys(Object.fromEntries(ownerFirstIds.sort((a,b)=>a[1]-b[1])));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-generator.test.ts:61:    const { interaction, intent, arc, secret, ntr, body, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-generator.test.ts:175:    for (const key of Object.keys(npc.life.sexExp) as (keyof typeof npc.life.sexExp)[]) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-life.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-life.test.ts:89:    const first = withNpcs(made.value, NPC_TEST_KEYS), second = withNpcs(again.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-life.test.ts:94:      expect(Object.keys(npc)).toEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-life.test.ts:152:  it('rejects missing life and nonadult/nonfemale NPCs at the WorldNpc boundary', () => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc-life.test.ts:158:      const npcs = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1)).npcs; mutate(npcs[0]); expect(api.isWorldNpcList(npcs, made.value.city)).toBe(false);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc.test.ts:6:import { createNpcWorldSession,isNpcWorldSessionState,isWorldNpcList,managerSlotTileIds } from '../npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc.test.ts:10:const session = (seed = 0) => withNpcs(emptySession(seed), NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc.test.ts:29:    expect(isWorldNpcList(s.npcs, s.city)).toBe(true);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/npc.test.ts:38:    const empty = emptySession(), s = withNpcs(empty, NPC_TEST_KEYS), again = session();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-generator.ts:2:import { emptyNtr, bodyFromCounters } from '../ntr/body.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-generator.ts:12:import type { WorldNpc } from './npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-generator.ts:71:function rollPast(life: WorldNpc['life'], random: Random, range: readonly [number, number]): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-generator.ts:86:  { npc: WorldNpc; profile: CharacterProfile } {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-generator.ts:147:    ntr: emptyNtr(), body: bodyFromCounters(life.history.counters) }, profile };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-household.ts:7:import type { WorldNpc } from './npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-household.ts:69:export function homeResidents(npcs: readonly WorldNpc[], tileId: string): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-price.ts:3:import type { WorldNpc } from './npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-price.ts:8:export function npcValueMilli(npc: WorldNpc, source: AcquisitionSource, lot: boolean): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc-price.ts:17:export function npcSellMilli(npc: WorldNpc): number {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc.ts:26:export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc.ts:27:export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc.ts:57:export function isWorldNpcList(raw: unknown, city: TileTrialState): raw is WorldNpc[] {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc.ts:100:    return historical || isMansionState(city.society?.mansion, city, list as WorldNpc[]);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/npc.ts:107:      isWorldNpcList(raw.npcs, raw.city as TileTrialState) && isNpcBondList(raw.bonds, raw.npcs) &&
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:8:const session = (seed = 0) => { const r = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Ana' }); if (!r.success) throw Error(r.error.message); return withNpcs(r.value, NPC_TEST_KEYS); };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/item-owner-import.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/item-owner-import.test.ts:10:  const state = withNpcs(result.value, NPC_TEST_KEYS.slice(0, 1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/item-records.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/item-records.test.ts:8:function life(){const r=createCharacterLifeSession(0,{...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Ana'});if(!r.success)throw Error(r.error.message);return withNpcs(r.value,NPC_TEST_KEYS.slice(0,1));}
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/items-canonical.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/items-canonical.test.ts:11:  const session = withNpcs(result.value, NPC_TEST_KEYS.slice(0, 1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/items-rebuild-order.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/items-rebuild-order.test.ts:11:  const s = withNpcs(result.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/npc-life-records.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/npc-life-records.test.ts:10:const life = () => { const r = createCharacterLifeSession(42, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Synthetic Keeper' }); if (!r.success) throw Error(r.error.message); return withNpcs(r.value, NPC_TEST_KEYS.slice(0, 1)); };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:4:import { bodyFromCounters, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isCharacterLifeSessionState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:95:const session = () => withNpcs(newGame(), NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:141:  npc.body = bodyFromCounters(npc.life.history.counters);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:176:  (rows.find(row => row.table === 'characters' && row.id === npcId)!.value as { npc: WorldNpc }).npc.ntr.caught = 4;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:11:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:18:  letGo: false, boundaries: {}, lastTier: 'pure' };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:20:  const body: Record<string, { acts: { earlier: Record<string, number> }; how: { together: number; cheating: number; shared: number } }> = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:52:  for (const npc of next.npcs) Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters) });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:12:  letGo: false, boundaries: {}, lastTier: 'pure' };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:14:  const body: Record<string, { acts: { earlier: Record<string, number> }; how: { together: number; cheating: number; shared: number } }> = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:78:    Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters) });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:93:  expect(Object.keys(next)).toStrictEqual(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:95:  for (const npc of next.npcs) expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:4:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:17:  confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure',
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:29:  const old = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:43:  next.npcs.forEach((npc, i) => Object.assign(npc, { ntr: structuredClone(ZERO), body: structuredClone(bodies[i]) }));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:64:  expect(Object.keys(next.npcs[0])).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:65:  expect(Object.keys(Reflect.get(next.npcs[0], 'ntr'))).toStrictEqual(Object.keys(ZERO));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:227:    const body: Body = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:23:    const ntr: unknown = npc && typeof npc === 'object' ? Object.getOwnPropertyDescriptor(npc, 'ntr')?.value : undefined;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:30:      planned.part = Object.keys(parts)[0]; recovered.push(ntr as Record<string, unknown>);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:1:﻿import type { CharacterLifeSessionState, CharacterProfile, WorldNpc, PlayerCharacter, TileTrialState } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:4:import { isNpcBondList, createSocietyState, isNamedCharacterRecord, isNpcLife, managerSlotTileIds, npcAge, WORLD_TRAITS, GOODS_STOCK_RULESET, hasWeeklyKeys, isCanonicalGameState, isCharacterProfile, isHistoricalPlayerCharacter, isHistoricalHouseholdNpcList, isPlayerCharacter, isSocietyState, isTileTrialState, isWorldNpcList, isWorldSessionState, SOCIETY_RULESET } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:189:  const npcs: { npc: WorldNpc; order: number }[] = [], profiles: { profile: CharacterProfile; order: number }[] = [];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:192:    const v = r.value as { kind: string; player: PlayerCharacter; npc: WorldNpc; order: number; profile: CharacterProfile; profileOrder: number };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:197:      const npc = (current ? captureSaveData(v.npc) : v.npc) as WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:199:      const validNpcList = current ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] => isWorldNpcList(raw, city))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:2:  bodyFromCounters, emptyNtr, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:23:    Object.assign(npc, { ntr: emptyNtr(), body: bodyFromCounters(npc.life.history.counters as Record<string, number>) });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:1:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:16:  return withNpcs(r.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:30:  const r: delegates.WorldNpcCityResult = raw.type === 'ASSIGN_NPC' || raw.type === 'UNASSIGN_NPC'
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:31:    ? delegates.executeWorldNpcCommand(world, raw) : delegates.executeWorldNpcCityCommand(world, raw);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:126:    expect(Object.keys(r.next).sort()).toEqual(['bonds', 'city', 'npcs', 'outside', 'player', 'profiles']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:323:    const spy = action.type === 'ASSIGN_NPC' ? vi.spyOn(delegates, 'executeWorldNpcCommand') : vi.spyOn(applies, 'applyWorldNpcCityCommand');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:351:  it.each(['executeWorldNpcCommand', 'applyWorldNpcCityCommand'] as const)('revalidates invalid successful output from %s', handler => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:355:    if (handler === 'executeWorldNpcCommand') vi.spyOn(delegates, handler).mockReturnValueOnce(output);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-command.test.ts:357:    const raw = handler === 'executeWorldNpcCommand'
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-observation.test.ts:1:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-observation.test.ts:16:  const s = withNpcs(r.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/character-life-observation.test.ts:313:  const one = withNpcs(none, NPC_TEST_KEYS.slice(0, 1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-command.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-command.test.ts:179:  const next=act(withNpcs(life(),NPC_TEST_KEYS.slice(0,1)),'ASSIGN_NPC',{npcId:'npc_w1_guild_0',tileId});expect(next.npcs[0].postTileId).toBe(tileId);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-week.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-week.test.ts:182:  const s=withNpcs(session(),NPC_TEST_KEYS.slice(0,1)),items=s.city.society!.items;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:4:  isTileTrialState, isWorldNpcList, isWorldSessionState, type CharacterLifeSessionState,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:8:import { executeWorldNpcCityCommand, executeWorldNpcCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:9:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:17:    isWorldNpcList: vi.fn(core.isWorldNpcList),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:33:const counts = () => [isLiveCharacterLifeSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:68:  expect(executeWorldNpcCityCommand({ city: {}, outside: {}, npcs: [] }, { type: 'END_WEEK' })).toEqual({
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:92:  return withNpcs(made.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/end-week-checks.test.ts:175:  ['the NPC handler', (s: CharacterLifeSessionState, c: unknown) => executeWorldNpcCommand({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, c)],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/exhausted-materials.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/exhausted-materials.test.ts:16:  const s = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 2)), stocks = s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:40:      assert.equal(Object.keys(newState.npcs[i]).at(-1), 'life', `${label}: life must be last`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:25:    assert.deepEqual(Object.keys(value.state), ['city', 'outside', 'npcs', 'player', 'profiles']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:91:  assert.deepEqual(Object.keys(npc), ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27374 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27376 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32472 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27798 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27829 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27801 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27875 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27739 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32131 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27721 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27751 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27723 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32152 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27764 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27794 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27363 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27365 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32405 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27771 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27801 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27773 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27847 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27711 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32125 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27715 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27745 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27717 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32146 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27758 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27788 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30533 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30535 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 35577 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30964 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30994 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30966 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 35387 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30998 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31028 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31000 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 35502 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31028 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31058 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:48:    npc.body = core.bodyFromCounters(npc.life.history.counters); npc.ntr = core.emptyNtr();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:229:    n.ntr = { ...core.emptyNtr(), regulars: [
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts:234:    lastTier: lead === 75 ? 'corrupted' : lead === 50 ? 'willing' : 'curious', letGo,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guard-bot-self.test.ts:574:  type Tracker = { observe(npcs: readonly core.WorldNpc[], workWeek: number): void; snapshot(): unknown };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guard-bot-self.test.ts:588:  n.ntr.lanes = [{ id: 'strangers', live: 75, core: 0 }]; n.ntr.lastTier = 'corrupted';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guard-bot/properties.ts:108:          !['pure', 'curious', 'willing', 'corrupted'].includes(ntr.lastTier) || typeof ntr.letGo !== 'boolean') return invalid();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guard-bot/run.ts:2:  crisisOptions, societyPopulation, RECIPES, NPC_NTR, type WorldNpc, type CharacterLifeSessionState } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guard-bot/run.ts:88:    observe(npcs: readonly WorldNpc[], workWeek: number): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guild-fixture-names.test.ts:3:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/guild-fixture-names.test.ts:9:  const key = NPC_TEST_KEYS[2], homeTileId = 'estate-2';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/item-command.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/item-command.test.ts:6:function life(){const r=createCharacterLifeSession(0,{...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Ana'});if(!r.success)throw Error(r.error.message);return withNpcs(r.value,NPC_TEST_KEYS);}
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/item-effects.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/item-effects.test.ts:119:function life() { const r = createCharacterLifeSession(0,{ ...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Keeper' }); if (!r.success) throw Error(r.error.message); return withNpcs(r.value, NPC_TEST_KEYS.slice(0, 1)); }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/mansion-command.test.ts:2:import { acquisitionNpc, canMoveToMansionRoom, createMansionState, emptyAcquisition, emptyNtr, isLiveCharacterLifeSessionState, type CharacterLifeSessionState, type MansionRoom } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/mansion-command.test.ts:4:import { NPC_TEST_KEYS, seedFixtureMansionBeds, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/mansion-command.test.ts:31:  const state = withNpcs(town(), NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/mansion-command.test.ts:162:  Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80 }); n.ntr = emptyNtr();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/mansion-needs-week.test.ts:6:import { executeWorldNpcCityCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/mansion-needs-week.test.ts:46:  const cityOnly = executeWorldNpcCityCommand({ city: s.city, npcs: s.npcs, outside: s.outside, bonds: Reflect.get(s, 'bonds') },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-acquisition.test.ts:6:import { executeWorldNpcCityCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-acquisition.test.ts:112:    const baseline = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw, buildItemWeekContext(s));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-arcs.test.ts:17:type N = core.WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-bonds-week.test.ts:16:type Life=(n:core.WorldNpc[],i:{week:number;authority:number;bonds?:readonly core.NpcBond[]})=>ReturnType<typeof runNpcLifeWeek>;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-bonds-week.test.ts:19:function neutral(n:core.WorldNpc){Object.assign(n.household,{notice:null,role:null,training:null,obedience:50});if(n.household.status==='servant')n.household.contract={weeksLeft:1000,wageMilli:1000,unpaidWeeks:0,stressHits:0};n.household.will={preference:{id:'privacy',strength:0},flaw:{id:'impatient',strength:0}};Object.assign(n.life,{mind:50,lust:0,arousal:0,stress:0,working:true,hobbies:['reading','cooking']});n.life.history={counters:{},recent:[]};for(const k of core.REQUIRED_RELATIONSHIP)n.character.relationshipToPlayer[k]=0;Object.assign(n.character.needs,{intimacy:100,recognition:100});Object.assign(n.character.emotions,{joy:0,sadness:0,jealousy:0,shame:0});n.interaction=core.createNpcInteraction();n.intent=null;}
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-homes.test.ts:7:  type AcquisitionSource, type CharacterLifeSessionState, type NpcHousehold, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-homes.test.ts:13:type Resident = WorldNpc & { household: NpcHousehold };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-homes.test.ts:225:      for (const key of Object.keys(npc.life.history.counters)) npc.life.history.counters[key] = 1000;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-intents.test.ts:9:type Factors = (s: S, n: core.WorldNpc) => Record<string, number>;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-intents.test.ts:10:type Scores = (s: S, n: core.WorldNpc) => { id: core.IntentId; score: number; top: [string,string,string] }[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-intents.test.ts:119:  for(const n of s.npcs){n.character.needs.intimacy=40;n.character.needs.recognition=50;n.character.emotions.sadness=10;}const full=interaction(s);expect(full.report).toStrictEqual({actions:[],requests:want.requests,expired:[],unasked:want.unasked,ntr:[{line:'warning',npcId:'npc_w1_guild_0',text:"Someone keeps lingering near Ardis Frostmere at the Retainers' Hall."},{line:'warning',npcId:'npc_w5_guild_0',text:"Someone keeps lingering near Caedra Saltglass at the Retainers' Hall."}]});expect(Object.keys(full.report!)).toStrictEqual(['actions','requests','expired','unasked','ntr']);expect(Object.isFrozen(full.report!.unasked)).toBe(true);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-consent.test.ts:9:type N = core.WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:14:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:136:      expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:203:      for (const key of Object.keys(npc.life.history.counters)) npc.life.history.counters[key] = 1000;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:14:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:336:  expect(Object.keys(result.report!).sort()).toStrictEqual([...Object.keys(control.report!), 'interactions'].sort());
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-week.test.ts:38:  const s=fixture(6),ids=s.npcs.map(n=>n.character.id),names=s.npcs.map(n=>n.character.name);[80,100,90,90,99,79].forEach((arousal,i)=>npc(s,i).life.arousal=arousal);s.npcs.reverse();s.profiles.reverse();const order=s.npcs.map(n=>n.character.id),r=step(s);expect(r.report).toStrictEqual({...notes([],[ids[1],ids[4],ids[2]]),unasked:[ids[3],ids[0],ids[5]],ntr:[{npcId:ids[0],line:'warning',text:`Someone keeps lingering near ${names[0]} at the Retainers' Hall.`},{npcId:ids[4],line:'warning',text:`Someone keeps lingering near ${names[4]} at the Retainers' Hall.`}]});expect(r.session.npcs.map(n=>n.character.id)).toStrictEqual(order);expect(r.session.npcs.filter(n=>n.household.notice==='request').map(n=>n.character.id).sort()).toStrictEqual([ids[1],ids[2],ids[4]].sort());
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:5:  npcAge, npcAgeTitle, type CharacterLifeSessionState, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:9:import { executeWorldNpcCityCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:12:type Week = (npcs: WorldNpc[], input: { week: number; authority: number }) => { npcs: WorldNpc[]; report: Notes };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:18:function run(npcs: WorldNpc[], week = 2, authority = 0) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:25:  const s = withNpcs(made.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-life-week.test.ts:243:    const old = executeWorldNpcCityCommand({ city: s.city, outside: s.outside, npcs: [], bonds: [] }, raw, buildItemWeekContext(s));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:17:type N = core.WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:32:    n.interaction = core.createNpcInteraction(); n.ntr = core.emptyNtr(); n.body = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:39:  n.ntr.lanes[0] = { id: 'strangers', live, core: live }; n.ntr.lastTier = tier;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:262:it('E2B2_TIER_UP reports only increases, persists the observed tier and preserves closed historical lastTier', () => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:267:  expect(first.next.npcs.map(n => n.ntr.lastTier)).toStrictEqual(['willing', 'willing', 'pure']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-c14.test.ts:20:    npc.interaction = core.createNpcInteraction(); npc.ntr = core.emptyNtr(); npc.body = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-c14.test.ts:156:  s.npcs[0].body = core.bodyFromCounters(s.npcs[0].life.history.counters);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-command.test.ts:15:type N = core.WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-command.test.ts:37:    n.arc = { stage: 0, stageWeek: s.city.world.week, road: null }; n.ntr = core.emptyNtr();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:24:    n.ntr = core.emptyNtr();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:27:  npc(s).ntr.lastTier = 'corrupted'; npc(s).ntr.letGo = true; return s;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:151:    n.ntr = core.emptyNtr();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:188:function e3bBody(body: core.NpcBody, part: core.SexPart, extra = false): core.NpcBody {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-hooks.test.ts:361:  expect(Object.keys(s.player.actions.pending!)).toStrictEqual(['seq', 'npcId', 'action', 'part']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:3:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:11:  letGo: false, boundaries: {}, lastTier: 'pure' };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:19:  return withNpcs(made.value, NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:43:  Object.assign(npc, { ntr: { ...structuredClone(ZERO), caught: 2, lastView: 'her' },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:44:    body: { hand: { acts: { earlier: { player: 1000001 } }, how: { together: 1000001, cheating: 0, shared: 0 } } } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:45:  Object.assign(state.npcs[1], { ntr: structuredClone(ZERO), body: {} });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:69:  const shared = structuredClone(ZERO), body: Body = { hand: {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-imports.test.ts:72:  Object.assign(first, { ntr: shared, body }); Object.assign(second, { ntr: shared, body });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:34:    n.ntr = core.emptyNtr();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:167:    return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:172:      body: { mouth: { acts: { earlier: { strangers: 2 }, kissing: { r1: 1 } }, how: { together: 0, cheating: 3, shared: 0 } } } },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:174:      body: { mouth: { acts: { earlier: { strangers: 2 }, kissing: { strangers: 1 } }, how: { together: 0, cheating: 3, shared: 0 } } } },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:318:    return { regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:323:      body: body('mouth', 'kissing', 'r1') },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:325:      body: body('mouth', 'kissing', 'strangers') },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:359:  expect({ regulars: n.ntr.regulars, lanes: n.ntr.lanes, body: n.body }).toStrictEqual({
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-week.test.ts:360:    regulars: [], lanes: [{ id: 'strangers', live: 4, core: 1 }], body: body('mouth', 'kissing', 'strangers'),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-record-isolation.test.ts:4:  isLiveCharacterLifeSessionState, isWorldNpcList, type CharacterLifeSessionState, type NpcWorldSessionState,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-record-isolation.test.ts:8:import { executeWorldNpcCityCommand, executeWorldNpcCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-record-isolation.test.ts:146:  const result = prepared.direct === 'city' ? executeWorldNpcCityCommand(deepFreeze(world(input)), raw)
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-record-isolation.test.ts:147:    : prepared.direct === 'npc' ? executeWorldNpcCommand(deepFreeze(world(input)), raw)
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-record-isolation.test.ts:154:  expect(isWorldNpcList(result.next.npcs, result.next.city), 'SETUP: accepted roster structure').toBe(true);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-guard.test.ts:5:import { executeWorldNpcCityCommand,executeWorldNpcCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-guard.test.ts:18:  { name: 'npc', create: () => unwrap(createNpcWorldSession(20261028)), execute: executeWorldNpcCityCommand, assign: executeWorldNpcCommand },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-life.test.ts:5:import { executeWorldNpcCityCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-life.test.ts:43:  const r = executeWorldNpcCityCommand(s, { ...command, expectedRevision: s.city.revision });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-stock-integrity.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-stock-integrity.test.ts:126:    const s = withNpcs(r.value, NPC_TEST_KEYS);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:2:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:4:import { executeWorldNpcCityCommand,executeWorldNpcCommand } from '../world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:6:const session = () => { const r = createNpcWorldSession(0); if (!r.success) throw Error(r.error.message); return withNpcs(r.value, NPC_TEST_KEYS); };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:12:  const r = executeWorldNpcCommand(s, { expectedRevision: s.city.revision, ...cmd });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:17:  const r = executeWorldNpcCityCommand(s, { expectedRevision: s.city.revision, ...cmd });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:26:  const r = executeWorldNpcCommand(s, { expectedRevision: s.city.revision, ...cmd });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:30:describe('executeWorldNpcCommand', () => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:77:    expect(executeWorldNpcCommand(s, { type: 'ASSIGN_NPC', expectedRevision: s.city.revision - 1, npcId: 'npc_w1_guild_0', tileId: 'field-1' }))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:88:    expect(executeWorldNpcCommand(session(), getter)).toMatchObject({ success: false, error: { code: 'INVALID_COMMAND' } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:91:    expect(executeWorldNpcCommand(null, { type: 'UNASSIGN_NPC', expectedRevision: 0, npcId: 'npc_w1_guild_0' })).toMatchObject({ success: false, error: { code: 'INVALID_STATE' } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:108:describe('executeWorldNpcCityCommand', () => {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:128:    const s = held(), r = executeWorldNpcCityCommand(s, { type: 'END_WEEK', expectedRevision: s.city.revision, expectedWeek: 1 });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:136:    expect(executeWorldNpcCityCommand(s, { type: 'REPLACE', expectedRevision: s.city.revision, tileId: 'plain-1', typeId: 'farm' }))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:138:    expect(executeWorldNpcCityCommand(s, { type: 'BUILD', expectedRevision: s.city.revision - 1, tileId: 'plain-2', typeId: 'processor' }))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:144:    expect(executeWorldNpcCityCommand(s, { type: 'LOAD_TRIAL', expectedRevision: s.city.revision, snapshot: session().city }))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:147:    expect(executeWorldNpcCityCommand(bad, { type: 'NEXT_WEEK', expectedRevision: bad.city.revision }))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/world-npc.test.ts:163:      expect(executeWorldNpcCityCommand(bad, { expectedRevision: base.city.revision, ...cmd }))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/character-life-command.ts:2:import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/character-life-command.ts:3:import { executeWorldNpcCommand } from './world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/character-life-command.ts:97:        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/character-life-command.ts:98:        : executeWorldNpcCommand(world, raw))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/character-life-command.ts:99:      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, buildItemWeekContext(opening),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/character-life-command.ts:102:      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/household-week.ts:3:  type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/household-week.ts:49:export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; opening: readonly WorldNpc[] }) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/mansion-command.ts:5:  type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/mansion-command.ts:20:export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc, roomId: string): { code: RoomMoveErrorCode; message: string } | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/mansion-week.ts:1:import { applyNpcFurnitureDeltas, REQUIRED_SKILLS, npcTrainingSkill, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/mansion-week.ts:13:export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacter, week: number,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-acquisition.ts:6:  type TileTrialState, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-acquisition.ts:43:export function drawAcquisition(seed: number, week: number, city: TileTrialState, npcs: readonly WorldNpc[] = [],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-arcs-week.ts:3:  type CharacterLifeSessionState, type InteractionReport, type NpcArc, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-arcs-week.ts:7:const byId = (a: WorldNpc, b: WorldNpc) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-bonds-week.ts:3:  type CharacterLifeSessionState, type InteractionReport, type NpcBond, type NpcWorldSessionState, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-bonds-week.ts:7:const byId = (a: WorldNpc, b: WorldNpc) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-bonds-week.ts:20:  const candidates: { npc: WorldNpc; score: number }[] = [];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-bonds-week.ts:60:function met(a: WorldNpc, b: WorldNpc, week: number): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-interaction-command.ts:4:  type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-interaction-command.ts:32:function incrementHistory(npc: WorldNpc, key: string): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-interaction-command.ts:37:function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 'tavern' | 'brothel' = 'tavern'): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-interaction-command.ts:44:export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-life-week.ts:1:import { NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-life-week.ts:16:export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:3:  type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:14:function venueName(session: Session, npc: WorldNpc, venue: NtrVenue): string {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:21:function neglected(npc: WorldNpc): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:27:function regularLane(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number): LaneId {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:44:function experience(npc: WorldNpc, event: NtrPlanned, amount: number): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:53:function stopped(npc: WorldNpc, event: NtrPlanned, seed: number): boolean {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:63:function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, cityGain: number): { laneId: LaneId; cityGain: number; approved: boolean } {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:98:function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId: LaneId,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:155:function tierBehaviour(npc: WorldNpc): void {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:191:      if (tier !== 'pure' && tiers.indexOf(tier) > tiers.indexOf(ntr.lastTier))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/npc-ntr-week.ts:193:      ntr.lastTier = tier;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/workshop-operation.ts:3:  type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/workshop-operation.ts:12:function postContext(state:TileTrialState,context:ItemWeekContext|readonly WorldNpc[]|undefined):PostContext|undefined {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/workshop-operation.ts:44:export function resolveWorkshopOperation(input:TileTrialState,context?:ItemWeekContext|readonly WorldNpc[]) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc-apply.ts:4:import type { WorldNpcCityResult } from './world-npc.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc-apply.ts:8:export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unknown, ctx: ItemWeekContext | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined): WorldNpcCityResult {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc-apply.ts:9:  const fail = (code: string, message: string): WorldNpcCityResult => ({ success: false, error: { code, message } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:1:import { isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:5:import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:7:export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | "REFUSAL_OPEN" | RoomMoveErrorCode;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:8:export type WorldNpcResult = { success: true; next: NpcWorldSessionState } | { success: false; error: { code: WorldNpcErrorCode; message: string } };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:9:export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; report?: Readonly<TileTrialReport> } | { success: false; error: { code: string; message: string } };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:12:export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string): WorldNpcResult {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:13:  const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:63:export function executeWorldNpcCityCommand(session: unknown, raw: unknown,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): WorldNpcCityResult {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:64:  const fail = (code: string, message: string): WorldNpcCityResult => ({ success: false, error: { code, message } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:66:    if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city) ||
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/world-npc.ts:71:    return applyWorldNpcCityCommand({ city: session.city, outside: session.outside as NpcWorldSessionState['outside'], npcs: session.npcs, bonds: session.bonds }, raw, ctx, levyPenalty, mansion);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/AcquisitionPanel.svelte:3:  import { AUCTION_TRIAL, type AcquisitionSource, type TileTrialState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/AcquisitionPanel.svelte:8:  export let npcs: readonly WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/CharacterLifeCity.svelte:5:  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/CharacterLifeCity.svelte:21:  export let npcs: WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/CharacterProfile.svelte:10:    type CharacterView, type CharacterLifeSessionState, type Relationship8D, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/CharacterProfile.svelte:17:  export let npc: WorldNpc | undefined = undefined;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/FurnishPanel.svelte:2:  import { MANSION_CATALOG, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/FurnishPanel.svelte:5:  export let npcs: WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/HouseholdNotice.svelte:2:  import type { CharacterLifeSessionState, SexPart, TileTrialState, WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/HouseholdNotice.svelte:7:    city: TileTrialState; session: CharacterLifeSessionState; npc: WorldNpc; locked: boolean;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/InsideCity.svelte:5: import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/InsideCity.svelte:10: export let npcs:WorldNpc[]=[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/MansionPanel.svelte:3:  import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type CharacterLifeSessionState, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/MansionPanel.svelte:9:  export let npcs: WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NeedsPanel.svelte:2:  import type { PlayerCharacter, WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NeedsPanel.svelte:6:  export let npcs: readonly WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcActionsPanel.svelte:2:  import { ITEM_CATALOG, type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcActionsPanel.svelte:8:  export let npc: WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcActionsPanel.svelte:14:  let seenNpc: WorldNpc | undefined;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcBodyHistory.svelte:3:  import type { WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcBodyHistory.svelte:6:  let { npc }: { npc: WorldNpc } = $props();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcSheet.svelte:2:  import type { CharacterLifeSessionState, WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/NpcSheet.svelte:14:    npc: WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/OutsideCity.svelte:2: import {TRIAL_BUILDINGS,type TileTrialState,type WorldNpc} from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/OutsideCity.svelte:5: export let state:TileTrialState;export let npcs:WorldNpc[];export let selectedId:string;export let locked:boolean;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/PotionPanel.svelte:4: import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/PotionPanel.svelte:11: export let npcs:WorldNpc[]=[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/RolePicker.svelte:2:  import { isMansionRole, mansionResidentRole, type MansionRole, type TileTrialState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/RolePicker.svelte:6:  export let npcs: readonly WorldNpc[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/RolePicker.svelte:7:  export let npc: WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/TileManagement.svelte:16:  import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/TileManagement.svelte:58:  let npcs: WorldNpc[] | null = null;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/WorkshopPanel.svelte:3:  import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/WorkshopPanel.svelte:11:  export let npcs:WorldNpc[]=[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/data-inspector.test.ts:79:  expect(Object.keys(get(log).entries[0])).toEqual([
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/error-log.test.ts:79:    expect(Object.keys(JSON.parse(values.get(ERROR_LOG_KEY)!))).toEqual(['schemaVersion', 'entries']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/error-log.test.ts:110:    vi.stubGlobal('document', { createElement: vi.fn(() => anchor), body: { append: vi.fn() } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/mansion-roles-view.test.ts:3:import { NPC_TEST_KEYS, seedFixtureMansionBeds, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/mansion-roles-view.test.ts:16:  const s = withNpcs(state(), NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/mansion-view.test.ts:3:import { NPC_TEST_KEYS, seedFixtureMansionBeds, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/mansion-view.test.ts:9:  return withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-actions-view.test.ts:11:type N = core.WorldNpc;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-bonds-view.test.ts:287:  const text = (body: string) => body.replace(/<!--.*?-->/gs, '').replace(/<[^>]*>/g, '').trim();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:17:  npcs: (core.WorldNpc & { interaction: Interaction })[];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-ntr-view.test.ts:51:    n.ntr = { ...core.emptyNtr(), regulars: [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }, { id: 'r2', name: 'Bram', socialClass: 'free' }],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-ntr-view.test.ts:53:      sharing: { live: 50, core: 25 }, lastTier: 'corrupted',
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-ntr-view.test.ts:66:function context(s: S, ntr: NonNullable<core.InteractionReport['ntr']>): NonNullable<Context> {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-ntr-view.test.ts:309:    const report = { interactions: { actions: [], requests: [], expired: [], ntr: [
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-ntr-view.test.ts:324:      requests: [id], expired: [], ntr: [{ npcId: id, line: 'warning' as const, text: 'Exact emitted warning.' }] } };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:25:  expect(Object.keys(preparedNpc.next)).toEqual(['city', 'outside', 'npcs', 'bonds']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:12:  letGo: false, boundaries: {}, lastTier: 'pure' };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:14:  const body: Record<string, { acts: { earlier: Record<string, number> }; how: { together: number; cheating: number; shared: number } }> = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:62:    Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters) });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:91:  expect(Object.keys(npc.next)).toStrictEqual(['city', 'outside', 'npcs', 'bonds']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:3:import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:12:  letGo: false, boundaries: {}, lastTier: 'pure' };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:18:  const state = withNpcs(live(), NPC_TEST_KEYS.slice(0, 2));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:30:  Object.assign(next.npcs[0], { ntr: structuredClone(ZERO), body: { hand: {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:33:  Object.assign(next.npcs[1], { ntr: structuredClone(ZERO), body: {} });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/acquisition-view.ts:4:  type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/acquisition-view.ts:12:export function cardFor(npc: WorldNpc, priceMilli: number) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/acquisition-view.ts:25:export function acquisitionView(city: TileTrialState, npcs: readonly WorldNpc[], source: AcquisitionSource) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/acquisition-view.ts:71:export function departureReason(city: TileTrialState, npc: WorldNpc, locked: boolean, selling: boolean): string {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/acquisition-view.ts:75:  const count = Object.hasOwn(equipped, npc.character.id) ? Object.keys(equipped[npc.character.id]).length : 0;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/acquisition-view.ts:78:export const saleGold = (npc: WorldNpc) => goldLabel(npcSellMilli(npc));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/items-view.ts:4:import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/items-view.ts:114:function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/items-view.ts:120:export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null}|undefined {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/items-view.ts:142:export const workshopCapacity=(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string):number|undefined=>workshopForecast(state,npcs,tileId)?.capacity;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:5:  type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:26:export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, roomId: string, locked: boolean) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:54:export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:77:export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:90:export function mansionNeedsView(player: PlayerCharacter, npcs: readonly WorldNpc[], week: number) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:101:function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[], session?: CharacterLifeSessionState) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:133:export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/mansion-view.ts:140:export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[], session?: CharacterLifeSessionState) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-bonds-view.ts:3:  type CharacterLifeSessionState, type SecretAnswer, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-bonds-view.ts:24:function gateText(npc: WorldNpc, week: number): string | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-bonds-view.ts:33:function secretView(session: CharacterLifeSessionState, npc: WorldNpc): NpcSecretView | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-ntr-view.ts:3:  type CharacterLifeSessionState, type LaneId, type SexPart, type TileTrialReport, type WorldNpc,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-ntr-view.ts:12:function laneName(npc: WorldNpc, id: LaneId): string {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-ntr-view.ts:19:function currentWarning(session: CharacterLifeSessionState, npc: WorldNpc): string | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-sheet-view.ts:1:import { NPC_NTR, NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-sheet-view.ts:38:function historyView({ counters, recent }: WorldNpc['life']['history']) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/npc-sheet-view.ts:57:export function buildNpcSheetView({ character, life, household, interaction }: WorldNpc) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/world-npc-session.ts:1:import { isNpcWorldSessionState, isWorldNpcList, type NpcWorldSessionState } from '@haven/core';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/world-npc-session.ts:18:    return isWorldNpcList(npcs, prepared.next.city) ? { success: true, next: { ...prepared.next, npcs, bonds: structuredClone(captured.bonds) } } : fail('Checkpoint NPC posts do not match its city.');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/error-log.spec.ts:39:    await route.fulfill({ response, body: body.slice(0, offset) + injected + body.slice(offset) });
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:316:      body: '<!doctype html><title>Checkpoint adapter probe</title>',
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-bonds.spec.ts:21:const deltas: Record<core.SecretId, Record<core.SecretAnswer, { relationship?: Partial<core.WorldNpc['character']['relationshipToPlayer']>; mind?: number; obedience?: number; money?: number }>> = {
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-bonds.spec.ts:59:function intentLine(n: core.WorldNpc): string {
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-ntr.helpers.ts:44:  n.ntr = { ...core.emptyNtr(), regulars: [{ id: 'r1', name: 'Aldric', socialClass: 'makers' },
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-ntr.helpers.ts:47:    sharing: { live: 50, core: 25 }, discovered: ['strangers', 'r1'], lastTier: 'corrupted',
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-ntr.helpers.ts:182:  let s = ntrFixture(); s.npcs[0].ntr = core.emptyNtr(); s.npcs[0].body = {};
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-ntr.spec.ts:250:    await info.attach('reset-selections-' + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: 'application/json' });
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-ntr.spec.ts:267:    await info.attach('count-header-' + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: 'application/json' });
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/npc-ntr.spec.ts:286:      await info.attach('long-count-' + width + '-' + viewport, { body: JSON.stringify({ number, name }), contentType: 'application/json' });
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/title.spec.ts:83:  await page.route('**/title-art.webp', route => route.fulfill({ contentType: 'image/svg+xml', body: '<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540"><rect width="960" height="540" fill="brown"/></svg>' }));

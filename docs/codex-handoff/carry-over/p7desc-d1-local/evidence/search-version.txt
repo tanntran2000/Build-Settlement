@@ -1,0 +1,648 @@
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/tuning.json:204:    "rulesetId": "tile-society-18",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/validate.ts:324:    readonly rulesetId: "tile-society-18";
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/data/validate.ts:699:        "rulesetId": literal("tile-society-18"), "standing": nonnegative, "laws": object({
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/shape.test.ts:14:  expect(state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/shape.test.ts:27:  expect(state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/mansion/__tests__/shape.test.ts:65:  expect(state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/crime.test.ts:7:it('starts v6 with neutral standing and no fall cause',()=>{const s=createSocietyState().society!;expect([s.rulesetId,s.standing,s.crisis.fallCause]).toEqual(['tile-society-18',50,null]);});
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/crime.test.ts:11:it('refuses v4',()=>{const s=createSocietyState().society!;Object.assign(s,{rulesetId:'tile-society-04'});expect(isSocietyState(s)).toBe(false);});
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/crisis.test.ts:6: expect(s.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/crisis.test.ts:34: if(kind==='old')Object.assign(s,{rulesetId:'tile-society-03'});
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/items.test.ts:9: expect(createSocietyState().society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/law.test.ts:12:  expect(society.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/law.test.ts:14:  expect(isSocietyState({ ...society, rulesetId: 'tile-society-05' })).toBe(false);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/order.test.ts:33: expect(s.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/order.test.ts:58:  (s: ReturnType<typeof createSocietyState>) => { Object.assign(s.society!,{rulesetId:'tile-society-02'}); },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/outside.test.ts:21: expect(s.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/outside.test.ts:43: ['old ruleset',s=>{Object.assign(s.society!,{rulesetId:'tile-society-01'});}],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-p7b.test.ts:92:  expect([envelope.cityRulesetId, envelope.state.city.society.rulesetId]).toStrictEqual(['tile-society-18', 'tile-society-18']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:9:it.each(['goodsStock getter', 'amountMilli getter', 'hidden amountMilli', 'extra Goods field', 'extra root rulesetId'])(
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:17:    if (kind === 'extra root rulesetId') Object.assign(state, { rulesetId: GOODS_STOCK_RULESET });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:28:  expect(state).toHaveProperty('goodsStock', { rulesetId: GOODS_STOCK_RULESET, amountMilli: 30000 });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:40:    { rulesetId: 'unknown', amountMilli: 0 },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:41:    { rulesetId: GOODS_STOCK_RULESET, amountMilli: 0, extra: 1 },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society-stock-integrity.test.ts:43:    ...[-1, 0.5, NaN, Infinity, Number.MAX_SAFE_INTEGER + 1].map(amountMilli => ({ rulesetId: GOODS_STOCK_RULESET, amountMilli })),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society.test.ts:8:    rulesetId: 'tile-society-18', difficulty: 'normal', standing:50,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/__tests__/society.test.ts:60:  ['future ruleset', s => { Object.assign(s.society!, { rulesetId: 'future' }); }],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/goods-stock.ts:6:export interface GoodsStock { rulesetId: typeof GOODS_STOCK_RULESET; amountMilli: number }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/society.ts:20:export const SOCIETY_RULESET = 'tile-society-18';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/society.ts:27:  rulesetId: typeof SOCIETY_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/society.ts:60:    goodsStock: { rulesetId: GOODS_STOCK_RULESET, amountMilli: GOODS_STOCK_TRIAL.initialGoodsMilli },
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/society.ts:68:    if (!hasWeeklyKeys(raw, ['rulesetId', 'difficulty', 'standing', 'laws', 'crisis', 'pendingCard', 'order', 'classes', 'satisfaction', 'desperation', 'tension', 'debtPressure', 'corruption', 'luxuryStockMilli', 'training', 'wallRing', 'stocksMilli', 'outside', 'research','items','acquisition','mansion']) || (raw.difficulty !== 'normal' && raw.difficulty !== 'easy') || !isAcquisitionState(raw.acquisition) || raw.rulesetId !== SOCIETY_RULESET || !isLawsState(raw.laws) ||
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/trial/state.ts:18:        !(hasWeeklyKeys(raw.goodsStock, ['rulesetId', 'amountMilli']) && raw.goodsStock.rulesetId === GOODS_STOCK_RULESET && integer(raw.goodsStock.amountMilli))) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/generate.test.ts:10:  scenarioId: 'f12', generator: 'outside-gen-01', cityRulesetId: SOCIETY_RULESET,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/__tests__/session.test.ts:32:  ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/generate.ts:8:  scenarioId: string; generator: string; cityRulesetId: typeof SOCIETY_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/generate.ts:29:    const config = configRecord(raw, ['scenarioId', 'generator', 'cityRulesetId', 'actors', 'tiles', 'depositBudget', 'lootBudget', 'depositResources']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/generate.ts:31:        config.cityRulesetId !== SOCIETY_RULESET) return invalid();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/generate.ts:50:      scenarioId: config.scenarioId, generator: config.generator, cityRulesetId: config.cityRulesetId as typeof SOCIETY_RULESET,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/scenario.ts:6:  scenarioId: 'outside-trial-01', generator: 'outside-gen-01', cityRulesetId: SOCIETY_RULESET,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/core/src/world/session.ts:42:    if (scenario.cityRulesetId !== WORLD_SESSION_CITY_RULESET || !Number.isSafeInteger(o.seed) || (o.seed as number) < 0 || (o.seed as number) > 4294967295) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:19:  const { format, schemaVersion, cityRulesetId } = JSON.parse(text);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:20:  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-18' });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:21:  expect(Object.keys(JSON.parse(text))).toEqual(['format', 'schemaVersion', 'cityRulesetId', 'state']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:28:  const npc: { success: true; text: string } | { success: false; error: { message: string } } = { success: true, text: JSON.stringify({ format: 'haven.world-npc-session.save', schemaVersion: 1, cityRulesetId: 'tile-population-01', state: npcSession.value }) }, v1 = serializeWorldSessionSave(world.value), tile = ({ success: true, text: JSON.stringify({ format: 'haven.tile-trial.save', schemaVersion: 1, rulesetId: 'tile-society-01', state: createSocietyState() }) } as {success:true;text:string}|{success:false;error:{message:string}});
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:40:  ['other ruleset', 'INCOMPATIBLE_SAVE', (e: ReturnType<typeof envelope>) => { e.cityRulesetId = 'tile-trial-01'; }],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/character-life-save.test.ts:94: expect(value.cityRulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v1/life-5-weeks.json: [long JSON line omitted; use pinned blob; 14389 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v1/life-new-game.json: [long JSON line omitted; use pinned blob; 14385 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v1/new-game.json: [long JSON line omitted; use pinned blob; 3949 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-5-weeks.json: [long JSON line omitted; use pinned blob; 21579 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-crime-death.json: [long JSON line omitted; use pinned blob; 21545 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-crime-raid.json: [long JSON line omitted; use pinned blob; 21602 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 21545 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-crime-wound.json: [long JSON line omitted; use pinned blob; 21544 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-demand-card.json: [long JSON line omitted; use pinned blob; 21618 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-laws.json: [long JSON line omitted; use pinned blob; 21753 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-new-game.json: [long JSON line omitted; use pinned blob; 21548 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 21569 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v10/new-game.json: [long JSON line omitted; use pinned blob; 9927 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-5-weeks.json: [long JSON line omitted; use pinned blob; 22298 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-crime-death.json: [long JSON line omitted; use pinned blob; 22264 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-crime-raid.json: [long JSON line omitted; use pinned blob; 22321 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 22264 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-crime-wound.json: [long JSON line omitted; use pinned blob; 22263 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-demand-card.json: [long JSON line omitted; use pinned blob; 22337 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-laws.json: [long JSON line omitted; use pinned blob; 22472 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-new-game.json: [long JSON line omitted; use pinned blob; 22267 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 22288 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v11/new-game.json: [long JSON line omitted; use pinned blob; 10646 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-5-weeks.json: [long JSON line omitted; use pinned blob; 17506 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-crime-death.json: [long JSON line omitted; use pinned blob; 17475 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-crime-raid.json: [long JSON line omitted; use pinned blob; 17532 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17475 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17474 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-demand-card.json: [long JSON line omitted; use pinned blob; 17548 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-laws.json: [long JSON line omitted; use pinned blob; 17682 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-new-game.json: [long JSON line omitted; use pinned blob; 17478 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 17499 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v12/new-game.json: [long JSON line omitted; use pinned blob; 10647 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-5-weeks.json: [long JSON line omitted; use pinned blob; 17568 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-crime-death.json: [long JSON line omitted; use pinned blob; 17537 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-crime-raid.json: [long JSON line omitted; use pinned blob; 17594 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17537 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17536 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-demand-card.json: [long JSON line omitted; use pinned blob; 17610 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-laws.json: [long JSON line omitted; use pinned blob; 17744 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-new-game.json: [long JSON line omitted; use pinned blob; 17540 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 17561 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v13/new-game.json: [long JSON line omitted; use pinned blob; 10709 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-5-weeks.json: [long JSON line omitted; use pinned blob; 17672 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-crime-death.json: [long JSON line omitted; use pinned blob; 17640 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-crime-raid.json: [long JSON line omitted; use pinned blob; 17697 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17640 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17639 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-demand-card.json: [long JSON line omitted; use pinned blob; 17713 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-laws.json: [long JSON line omitted; use pinned blob; 17849 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-new-game.json: [long JSON line omitted; use pinned blob; 17643 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 17664 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v14/new-game.json: [long JSON line omitted; use pinned blob; 10731 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-5-weeks.json: [long JSON line omitted; use pinned blob; 17909 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-crime-death.json: [long JSON line omitted; use pinned blob; 17877 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json: [long JSON line omitted; use pinned blob; 17934 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17877 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17876 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-demand-card.json: [long JSON line omitted; use pinned blob; 17950 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-laws.json: [long JSON line omitted; use pinned blob; 18086 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-new-game.json: [long JSON line omitted; use pinned blob; 17880 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 17901 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v15/new-game.json: [long JSON line omitted; use pinned blob; 10898 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-5-weeks.json: [long JSON line omitted; use pinned blob; 17958 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-crime-death.json: [long JSON line omitted; use pinned blob; 17926 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-crime-raid.json: [long JSON line omitted; use pinned blob; 17983 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17926 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17925 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-demand-card.json: [long JSON line omitted; use pinned blob; 17999 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-laws.json: [long JSON line omitted; use pinned blob; 18135 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-new-game.json: [long JSON line omitted; use pinned blob; 17929 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 17950 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v16/new-game.json: [long JSON line omitted; use pinned blob; 10898 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-5-weeks.json: [long JSON line omitted; use pinned blob; 18010 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-crime-death.json: [long JSON line omitted; use pinned blob; 17978 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-crime-raid.json: [long JSON line omitted; use pinned blob; 18035 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17978 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17977 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-demand-card.json: [long JSON line omitted; use pinned blob; 18051 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-laws.json: [long JSON line omitted; use pinned blob; 18187 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-new-game.json: [long JSON line omitted; use pinned blob; 17981 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 18002 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v17/new-game.json: [long JSON line omitted; use pinned blob; 10898 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-5-weeks.json: [long JSON line omitted; use pinned blob; 18010 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-crime-death.json: [long JSON line omitted; use pinned blob; 17978 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-crime-raid.json: [long JSON line omitted; use pinned blob; 18035 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 17978 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-crime-wound.json: [long JSON line omitted; use pinned blob; 17977 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-demand-card.json: [long JSON line omitted; use pinned blob; 18051 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-laws.json: [long JSON line omitted; use pinned blob; 18187 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-new-game.json: [long JSON line omitted; use pinned blob; 17981 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 18002 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v18/new-game.json: [long JSON line omitted; use pinned blob; 10898 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v2/life-5-weeks.json: [long JSON line omitted; use pinned blob; 19460 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v2/life-new-game.json: [long JSON line omitted; use pinned blob; 19456 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v2/new-game.json: [long JSON line omitted; use pinned blob; 9020 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v3/life-5-weeks.json: [long JSON line omitted; use pinned blob; 19546 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v3/life-new-game.json: [long JSON line omitted; use pinned blob; 19543 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v3/new-game.json: [long JSON line omitted; use pinned blob; 9107 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v4/life-5-weeks.json: [long JSON line omitted; use pinned blob; 19673 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v4/life-demand-card.json: [long JSON line omitted; use pinned blob; 19740 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v4/life-new-game.json: [long JSON line omitted; use pinned blob; 19670 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v4/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 19691 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v4/new-game.json: [long JSON line omitted; use pinned blob; 9234 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-5-weeks.json: [long JSON line omitted; use pinned blob; 19708 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-crime-death.json: [long JSON line omitted; use pinned blob; 19702 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-crime-raid.json: [long JSON line omitted; use pinned blob; 19759 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 19702 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-crime-wound.json: [long JSON line omitted; use pinned blob; 19701 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-demand-card.json: [long JSON line omitted; use pinned blob; 19775 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-new-game.json: [long JSON line omitted; use pinned blob; 19705 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 19726 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v5/new-game.json: [long JSON line omitted; use pinned blob; 9265 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-5-weeks.json: [long JSON line omitted; use pinned blob; 19780 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-crime-death.json: [long JSON line omitted; use pinned blob; 19774 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-crime-raid.json: [long JSON line omitted; use pinned blob; 19831 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 19774 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-crime-wound.json: [long JSON line omitted; use pinned blob; 19773 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-demand-card.json: [long JSON line omitted; use pinned blob; 19847 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-laws.json: [long JSON line omitted; use pinned blob; 19966 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-new-game.json: [long JSON line omitted; use pinned blob; 19777 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 19798 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v6/new-game.json: [long JSON line omitted; use pinned blob; 9337 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-5-weeks.json: [long JSON line omitted; use pinned blob; 19780 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-crime-death.json: [long JSON line omitted; use pinned blob; 19774 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-crime-raid.json: [long JSON line omitted; use pinned blob; 19831 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 19774 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-crime-wound.json: [long JSON line omitted; use pinned blob; 19773 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-demand-card.json: [long JSON line omitted; use pinned blob; 19847 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-laws.json: [long JSON line omitted; use pinned blob; 19966 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-new-game.json: [long JSON line omitted; use pinned blob; 19777 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 19798 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v7/new-game.json: [long JSON line omitted; use pinned blob; 9337 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-5-weeks.json: [long JSON line omitted; use pinned blob; 20373 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-crime-death.json: [long JSON line omitted; use pinned blob; 20338 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-crime-raid.json: [long JSON line omitted; use pinned blob; 20395 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 20338 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-crime-wound.json: [long JSON line omitted; use pinned blob; 20337 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-demand-card.json: [long JSON line omitted; use pinned blob; 20411 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-laws.json: [long JSON line omitted; use pinned blob; 20567 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-new-game.json: [long JSON line omitted; use pinned blob; 20341 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 20362 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v8/new-game.json: [long JSON line omitted; use pinned blob; 9900 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-5-weeks.json: [long JSON line omitted; use pinned blob; 20401 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-crime-death.json: [long JSON line omitted; use pinned blob; 20370 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-crime-raid.json: [long JSON line omitted; use pinned blob; 20427 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-crime-robbery.json: [long JSON line omitted; use pinned blob; 20370 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-crime-wound.json: [long JSON line omitted; use pinned blob; 20369 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-demand-card.json: [long JSON line omitted; use pinned blob; 20443 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-laws.json: [long JSON line omitted; use pinned blob; 20578 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-new-game.json: [long JSON line omitted; use pinned blob; 20373 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/life-rebellion-last-week.json: [long JSON line omitted; use pinned blob; 20394 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/fixtures/society-v9/new-game.json: [long JSON line omitted; use pinned blob; 9926 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/item-owner-import.test.ts:13:  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: SOCIETY_RULESET, state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/items-rebuild-order.test.ts:59:  const checkpoint = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state: s });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/law-save.test.ts:48:  city.society.rulesetId='tile-society-05';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/law-save.test.ts:49:  current[name==='new-game'?'rulesetId':'cityRulesetId']='tile-society-05';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/money-save.test.ts:28:  staged.city.society.rulesetId = 'tile-society-15';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/money-save.test.ts:31:    if (row.table === 'meta') (row.value as { rulesetId: string }).rulesetId = 'tile-society-13';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/money-save.test.ts:32:    if (row.table === 'city') (row.value as typeof staged.city).society.rulesetId = 'tile-society-13';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/npc-life-records.test.ts:40:  const envelope = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: state.city.society!.rulesetId, state: candidate });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/npc-life-records.test.ts:70:    expect(decoded.state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/npc-life-records.test.ts:81:  expect(state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:47:  staged.city.society.rulesetId = 'tile-society-15';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:49:  const meta = rows.find(row => row.table === 'meta')!.value as { rulesetId: string };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:50:  const city = rows.find(row => row.table === 'city')!.value as { society: { rulesetId: string } };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:51:  meta.rulesetId = state.city.society.rulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:52:  city.society.rulesetId = state.city.society.rulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:71:  const meta = rows.find(row => row.table === 'meta')!.value as { rulesetId: string };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:72:  const city = rows.find(row => row.table === 'city')!.value as { society: { rulesetId: string; acquisition?: unknown; difficulty?: unknown; mansion?: unknown } };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:73:  meta.rulesetId = 'tile-society-12';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:74:  city.society.rulesetId = 'tile-society-12';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:109:it.each(['rulesetId','revision','phase'] as const)('fix1 F4: inconsistent meta %s identifies meta:session',field=>{
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/session-records.test.ts:111:  meta[field]=field==='rulesetId'?'tile-society-06':field==='revision'?1:'report';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:8: if(process.env.GENERATE_SOCIETY_FIXTURES==='1')writeFileSync(new URL('./fixtures/society-v18/new-game.json',import.meta.url),JSON.stringify({format:'haven.tile-trial.save',schemaVersion:1,rulesetId:'tile-society-18',state}),'utf8');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-new-game-fixture.test.ts:12: const encoded = ({ success: true, text: JSON.stringify({ format: 'haven.tile-trial.save', schemaVersion: 1, rulesetId: 'tile-society-18', state }) });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-only-save.test.ts:10:      "cityRulesetId": "tile-population-goods-01",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-only-save.test.ts:122:            "rulesetId": "tile-population-goods-01",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-only-save.test.ts:1132:      "cityRulesetId": "tile-population-goods-01",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-only-save.test.ts:1244:            "rulesetId": "tile-population-goods-01",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-only-save.test.ts:1883:      "cityRulesetId": "tile-population-01",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-only-save.test.ts:2996:      "cityRulesetId": "tile-population-01",
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-save.test.ts:16:    const value = JSON.parse(saved.text), field = c.name === 'population' ? 'rulesetId' : 'cityRulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v1-fixture.test.ts:16: expect(envelope.rulesetId).toBe('tile-society-01');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v1-fixture.test.ts:17: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v2-fixture.test.ts:18: expect(envelope.rulesetId).toBe('tile-society-02');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v2-fixture.test.ts:19: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v3-fixture.test.ts:18: expect(envelope.rulesetId).toBe('tile-society-03');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v3-fixture.test.ts:19: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v4-fixture.test.ts:18: expect(envelope.rulesetId).toBe('tile-society-04');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v4-fixture.test.ts:19: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v5-fixture.test.ts:18: expect(envelope.rulesetId).toBe('tile-society-05');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v5-fixture.test.ts:19: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v6-fixture.test.ts:18: expect(envelope.rulesetId).toBe('tile-society-06');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v6-fixture.test.ts:19: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v7-fixture.test.ts:18: expect(envelope.rulesetId).toBe('tile-society-07');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v7-fixture.test.ts:19: expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v8-fixture.test.ts:23:  expect(envelope.rulesetId).toBe('tile-society-08');expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v9-fixture.test.ts:7:it('uses ruleset 17 for current factories', () => expect(SOCIETY_RULESET).toBe('tile-society-18'));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/society-v9-fixture.test.ts:25:  expect(envelope.rulesetId).toBe('tile-society-09');expect(envelope.rulesetId).not.toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:11:const encode = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-14', state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:18:  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:29:  expect(city?.society?.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:55:  old.city.society.rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:73:  oldFields.city.society.rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:91:  const oldText = JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-14', state: oldWorld });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:96:  expect(city.society.rulesetId).toBe('tile-society-14');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v14.test.ts:109:  current.state.city.society.rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:14:interface Envelope { format: string; schemaVersion: number; cityRulesetId: string; state: Session }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:33:const envelope = (state: core.CharacterLifeSessionState, version: number) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: `tile-society-${version}`, state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:42:  (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:49:  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:71:    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:75:    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-18', state: expected });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:86:  const worldText = JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-15', state: oldWorld });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v15.test.ts:89:  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-18' } } });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:55:  const old = stripD1(state); Reflect.set(old.city.society!, 'rulesetId', `tile-society-${version}`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:67:  format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: `tile-society-${version}`, state,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:71:  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:96:  const restored = stripD1(next); Reflect.set(restored.city.society!, 'rulesetId', 'tile-society-16');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:113:    expect(next?.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:132:  expect(decoded.state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:135:    cityRulesetId: 'tile-society-16', state: { city: old.city, outside: old.outside } }));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v16.test.ts:138:    cityRulesetId: 'tile-society-16', state: { city: old.city, outside: old.outside, npcs: old.npcs } }))).toStrictEqual({
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:30:  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:42:  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:47:  return JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-' + version, state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:54:  const result = structuredClone(next); Reflect.set(result.city.society!, 'rulesetId', 'tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:59:  expect(Reflect.get(persistence, 'V17_RULESET')).toBe('tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:62:  const upgrade = required<Upgrade>('upgradeV17Session'), old = source(), before = JSON.stringify(old), next = get(upgrade, old);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:69:  const city = required<(raw: unknown) => core.TileTrialState | null>('upgradeV17City');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:70:  const world = required<(raw: unknown) => core.WorldSessionState | null>('upgradeV17WorldSession');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:71:  const npcs = required<(raw: unknown) => core.NpcWorldSessionState | null>('upgradeV17NpcWorldSession');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:83:  const upgrade = required<Upgrade>('upgradeV17Session');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:86:  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-' + version); old.bonds = [];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:98:  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:106:  const upgrade = required<Upgrade>('upgradeV17Session'), old = source(), bytes = encode(old), want = expected(old);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:115:  const upgrade = required<Upgrade>('upgradeV17Session'), old = source(); get(upgrade, old);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:155:  const upgrade = required<Upgrade>('upgradeV17Session'), old = source();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:167:  const upgrade = required<Upgrade>('upgradeV17Session'), old = source();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:178:  const upgrade = required<Upgrade>('upgradeV17Session'), next = get(upgrade, source());
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:189:  const upgrade = required<Upgrade>('upgradeV17Session'), old = source();
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:203:  const upgrade = required<Upgrade>('upgradeV17Session');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:211:  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:244:  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-' + version);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/upgrade-v17.test.ts:267:  const state = get(required<Upgrade>('upgradeV17Session'), source());
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/world-session-save.test.ts:31:  ['ruleset', 'INCOMPATIBLE_SAVE', (e: ReturnType<typeof envelope>) => { e.cityRulesetId = 'tile-trial-01'; }],
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/world-session-save.test.ts:45:  const e = envelope(); e.cityRulesetId = 'bad'; delete e.state.outside.generator;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/__tests__/world-session-save.test.ts:47:  e.cityRulesetId = SOCIETY_RULESET; e.state.city = null; e.state.outside.generator = 'outside-gen-99';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:7:import { upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:42:    if (city && typeof city === 'object' && (!Object.hasOwn(city, 'society') || Object.getOwnPropertyDescriptor(city, 'society')?.value?.rulesetId !== SOCIETY_RULESET)) return fail('INCOMPATIBLE_SAVE', OLD);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:44:    const text = JSON.stringify({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: SOCIETY_RULESET, state: snapshot });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:58:    const version = value.cityRulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:59:    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:61:        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET ? OLD : INCOMPATIBLE);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:64:    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:65:      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state)) : upgradeV17Session(state, savedSessionWeek(state));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/character-life-save.ts:68:    if (value.cityRulesetId !== SOCIETY_RULESET) return fail('INCOMPATIBLE_SAVE', OLD);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/index.ts:12:export { V17_RULESET, upgradeV17City, upgradeV17WorldSession, upgradeV17NpcWorldSession, upgradeV17Session } from './upgrade-v17.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:9:import { upgradeV17City, upgradeV17NpcWorldSession, upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:25:    const ruleset = Object.getOwnPropertyDescriptor(raw.society, 'rulesetId')?.value;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:29:    if (ruleset === V17_RULESET) return upgradeV17City(raw) !== null;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:34:        !hasWeeklyKeys(raw.goodsStock, ['rulesetId','amountMilli']) || raw.goodsStock.rulesetId !== GOODS_STOCK_RULESET || !count(raw.goodsStock.amountMilli)) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:37:      ? ['rulesetId','standing','laws','crisis','pendingCard','order','classes','satisfaction','desperation','tension','debtPressure','corruption','luxuryStockMilli','training','wallRing','stocksMilli','outside','research']
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:38:      : ['rulesetId','classes','satisfaction','desperation','tension','debtPressure','corruption','luxuryStockMilli','training','wallRing'];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:51:    const validation: Record<string, unknown> = { ...defaults, ...raw.society, rulesetId: SOCIETY_RULESET };
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:78:const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:84:  if (city.society && usesDetachedItems(city.society.rulesetId)) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:101:    record('meta','session',{ saveFormat: CHARACTER_LIFE_SAVE_FORMAT, rulesetId: session.city.society?.rulesetId, revision: session.city.revision, phase: session.city.phase }),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:103:    ...(session.city.society?.rulesetId === SOCIETY_RULESET || session.city.society?.rulesetId === V17_RULESET ? [record('world','bonds',session.bonds)] : []),
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:115:  if (!hasWeeklyKeys(meta, ['saveFormat','rulesetId','revision','phase']) || meta.saveFormat !== CHARACTER_LIFE_SAVE_FORMAT ||
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:116:      typeof meta.rulesetId !== 'string' || !count(meta.revision) || !['planning','report'].includes(meta.phase as string)) throw new StoreRecordError('meta:session');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:117:  if ((meta.rulesetId === V14_RULESET || meta.rulesetId === V15_RULESET || meta.rulesetId === V16_RULESET) && seen.has('world:bonds'))
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:121:  const storedRuleset=storedSociety&&typeof storedSociety==='object'?Object.getOwnPropertyDescriptor(storedSociety,'rulesetId')?.value:undefined;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:122:  if(typeof storedRuleset==='string'&&storedRuleset!==meta.rulesetId)throw new StoreRecordError('meta:session');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:126:  if (usesDetachedItems(meta.rulesetId) || (historicalNpcLifeRuleset.test(meta.rulesetId) && detachedItems)) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:179:  const current = meta.rulesetId === SOCIETY_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:180:  const v14 = meta.rulesetId === V14_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:181:  const v15 = meta.rulesetId === V15_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:182:  const v16 = meta.rulesetId === V16_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:183:  const v17 = meta.rulesetId === V17_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:185:  if (meta.rulesetId !== city.society?.rulesetId || meta.revision !== city.revision || meta.phase !== city.phase) throw new StoreRecordError('meta:session');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:200:        : v17 ? upgradeV17NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:203:        : historicalHouseholdRuleset.test(meta.rulesetId) ? isHistoricalHouseholdNpcList(candidate, city)
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:204:          : historicalSocietyRuleset.test(meta.rulesetId) && isHistoricalNpcList(candidate, city, historicalNpcLifeRuleset.test(meta.rulesetId));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:213:  if (meta.rulesetId === SOCIETY_RULESET && city.phase === 'planning') {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/session-records.ts:232:    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : v16 ? upgradeV16Session(state, city.world.week) : upgradeV17Session(state, city.world.week);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v14.ts:26:  return field(field(field(raw, 'city'), 'society'), 'rulesetId');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v14.ts:37:  if (!society || society.rulesetId !== V14_RULESET || Object.hasOwn(society, 'mansion')) return;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v14.ts:45:  society.rulesetId = V15_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v15.ts:18:  if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V15_RULESET) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v15.ts:19:  raw.society.rulesetId = V16_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:6:import { V17_RULESET, upgradeV17City, upgradeV17WorldSession, upgradeV17NpcWorldSession, upgradeV17Session } from './upgrade-v17.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:18:  if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V16_RULESET) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:19:  raw.society.rulesetId = V17_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:20:  return upgradeV17City(raw) !== null;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:46:  return convert(raw, snapshot => cityToV17(snapshot) ? snapshot : null, upgradeV17City);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:49:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, upgradeV17WorldSession);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:55:  }, upgradeV17NpcWorldSession);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v16.ts:65:  }, next => upgradeV17Session(next, week));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:8:export const V17_RULESET = 'tile-society-17';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:13:  if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V17_RULESET) return false;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:15:  raw.society.rulesetId = SOCIETY_RULESET;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:37:export function upgradeV17City(raw: unknown): TileTrialState | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:40:export function upgradeV17WorldSession(raw: unknown): WorldSessionState | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:43:export function upgradeV17NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/upgrade-v17.ts:49:export function upgradeV17Session(raw: unknown, week: number): CharacterLifeSessionState | null {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:6:import { upgradeV17WorldSession, V17_RULESET } from './upgrade-v17.js';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:53:    if (city && typeof city === 'object' && (!Object.hasOwn(city, 'society') || Object.getOwnPropertyDescriptor(city, 'society')?.value?.rulesetId !== SOCIETY_RULESET)) return fail('INCOMPATIBLE_SAVE', 'Unsupported city economy.');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:55:    const text = JSON.stringify({ format: WORLD_SESSION_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: SOCIETY_RULESET, state: snapshot });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:66:    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET)) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:70:    if (value.cityRulesetId === V14_RULESET || value.cityRulesetId === V15_RULESET || value.cityRulesetId === V16_RULESET || value.cityRulesetId === V17_RULESET) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:71:      const upgraded = value.cityRulesetId === V14_RULESET ? upgradeV14WorldSession(state) : value.cityRulesetId === V15_RULESET ? upgradeV15WorldSession(state) : value.cityRulesetId === V16_RULESET ? upgradeV16WorldSession(state) : upgradeV17WorldSession(state);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/persistence/src/world-session-save.ts:75:    if (city && typeof city === 'object' && (!Object.hasOwn(city, 'society') || Object.getOwnPropertyDescriptor(city, 'society')?.value?.rulesetId !== SOCIETY_RULESET)) return fail('INCOMPATIBLE_SAVE', 'Unsupported city economy.');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-week.test.ts:40:  expect(city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-week.test.ts:42:  expect({ reports:hash(reports),items:hash(itemStates),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15' } }) }).toEqual(expected);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/craft-week.test.ts:45:  expect(hash({ ...city, society: { ...v12Society, rulesetId: 'tile-society-12' } })).toBe(priorCity);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:11:Seed 0: city.society.rulesetId, city.society.items
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:12:Seed 42: city.society.rulesetId, city.society.items
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:13:Seed 20261028: city.society.rulesetId, city.society.items
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden-path-diff.txt:14:PASS: only city.society.rulesetId and city.society.items differ in all decoded sessions.
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden.json: [long JSON line omitted; use pinned blob; 22666 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden.json: [long JSON line omitted; use pinned blob; 22605 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/catalog-golden.json: [long JSON line omitted; use pinned blob; 22271 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/golden-path-diff.ts:28:  assert.equal(a.cityRulesetId,'tile-society-07');assert.equal(b.cityRulesetId,'tile-society-08');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/golden-path-diff.ts:31:  assert.deepEqual([...changed].sort(),['city.society.items','city.society.rulesetId']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/golden-path-diff.ts:33:console.log('PASS: only city.society.rulesetId and city.society.items differ in all decoded sessions.');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:16:  rulesetId?: string;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:17:  cityRulesetId?: string;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:24:  const envelopeVersion = life ? 'cityRulesetId' : 'rulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:31:  assert.equal(previousCity.society.rulesetId, 'tile-society-14');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:32:  assert.equal(nextCity.society.rulesetId, 'tile-society-15');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:37:  nextCity.society.rulesetId = previousCity.society.rulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/mansion-r1-path-diff.ts:39:  const paths = [envelopeVersion, societyPath + '.rulesetId', societyPath + '.mansion'];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:23:  const envelopeKey = tile ? 'rulesetId' : 'cityRulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:28:  assert.ok(changed.includes(`${society}.rulesetId`), `${label}: missing ruleset change`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.ts:29:  const unexpected = changed.filter(p => p !== `${society}.rulesetId` && !p.startsWith(`${society}.items.`));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:6:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:46:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:85:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:115:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:126:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:136:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:146:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:156:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:166:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:176:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:185:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:195:  city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p6b-crafting-path-diff.txt:205:  society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:29:  const key = tile ? 'rulesetId' : 'cityRulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:34:  assert.ok(changed.includes('city.society.rulesetId'), `${label}: missing ruleset change`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.ts:35:  for (const path of changed) assert.ok(path === 'city.society.rulesetId' || /^npcs\.\d+\.life\..+$/.test(path), `${label}: FORBIDDEN ${path}`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1945 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1949 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1948 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1952 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1950 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1950 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1943 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1947 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1958 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt:22:v10/new-game.json: 1 leaves: city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1938 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1939 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-path-diff.txt: [long JSON line omitted; use pinned blob; 1945 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7a-week-path-diff.ts:33:  assert.equal(oldEnvelope.cityRulesetId, 'tile-society-10', `${label}: base ruleset`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:22:  assert.equal(envelope.cityRulesetId, 'tile-society-11');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:23:  assert.equal(envelope.state.city.society.rulesetId, 'tile-society-11');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:24:  envelope.cityRulesetId = v12;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:25:  envelope.state.city.society.rulesetId = v12;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:29:  console.log('Seed ' + row.seed + ': cityRulesetId, state.city.society.rulesetId, state.npcs, state.profiles');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:42:  if (standaloneTile) expected.rulesetId = v12;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:44:    expected.cityRulesetId = v12;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.ts:49:  city.society.rulesetId = v12;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.txt:1:Seed 0: cityRulesetId, state.city.society.rulesetId, state.npcs, state.profiles
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.txt:2:Seed 42: cityRulesetId, state.city.society.rulesetId, state.npcs, state.profiles
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b2-path-diff.txt:3:Seed 20261028: cityRulesetId, state.city.society.rulesetId, state.npcs, state.profiles
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:17:  const ruleField = standalone ? 'rulesetId' : 'cityRulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:19:  assert.equal(city.society.rulesetId, versions.before);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:22:  city.society.rulesetId = versions.after;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.ts:32:  console.log('Seed ' + row.seed + ': cityRulesetId, state.city.society.rulesetId, state.city.society.acquisition');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.txt:1:Seed 0: cityRulesetId, state.city.society.rulesetId, state.city.society.acquisition
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.txt:2:Seed 42: cityRulesetId, state.city.society.rulesetId, state.city.society.acquisition
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-b3-path-diff.txt:3:Seed 20261028: cityRulesetId, state.city.society.rulesetId, state.city.society.acquisition
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:39:  assert.equal(before.cityRulesetId, 'tile-society-10');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:40:  assert.equal(before.state.city.society.rulesetId, 'tile-society-10');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:45:  before.cityRulesetId = 'tile-society-11';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:46:  before.state.city.society.rulesetId = 'tile-society-11';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:51:  console.log(`Seed ${seed}: cityRulesetId, state.city.society.rulesetId, state.city.tiles[63..74], state.city.world.settlements.settlement_haven_01.inventory.gold ${beforeGold} → ${afterGold}`);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.ts:70:  assert.equal(name === 'new-game.json' ? decoded.rulesetId : decoded.cityRulesetId, 'tile-society-11', name);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.txt:1:Seed 0: cityRulesetId, state.city.society.rulesetId, state.city.tiles[63..74], state.city.world.settlements.settlement_haven_01.inventory.gold 592989 → 420189
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.txt:2:Seed 42: cityRulesetId, state.city.society.rulesetId, state.city.tiles[63..74], state.city.world.settlements.settlement_haven_01.inventory.gold 581669 → 402419
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7b-path-diff.txt:3:Seed 20261028: cityRulesetId, state.city.society.rulesetId, state.city.tiles[63..74], state.city.world.settlements.settlement_haven_01.inventory.gold 626484 → 446484
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:16:  format: string; cityRulesetId?: string; rulesetId?: string; state: Record<string, any>;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:23:  const version = life ? 'cityRulesetId' : 'rulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:26:  assert.equal(city.society.rulesetId, 'tile-society-15');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:27:  envelope[version] = city.society.rulesetId = 'tile-society-16';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:44:  const version = life ? 'cityRulesetId' : 'rulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:49:  assert.equal(previousCity.society.rulesetId, 'tile-society-15');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:50:  assert.equal(nextCity.society.rulesetId, 'tile-society-16');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:52:  nextCity.society.rulesetId = previousCity.society.rulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.ts:53:  const paths = [version, life ? 'state.city.society.rulesetId' : 'state.society.rulesetId'];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:3:Golden seed 0: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:6:Golden seed 42: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:9:Golden seed 20261028: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:12:life-5-weeks.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:15:life-crime-death.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:18:life-crime-raid.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:21:life-crime-robbery.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:24:life-crime-wound.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:27:life-demand-card.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:30:life-laws.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:33:life-new-game.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:36:life-rebellion-last-week.json: cityRulesetId, state.city.society.rulesetId, state.player.actions
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7c-path-diff.txt:39:new-game.json: rulesetId, state.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:14:interface Envelope { format: string; cityRulesetId?: string; rulesetId?: string; state: Record<string, any> }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:20:  const version = life ? 'cityRulesetId' : 'rulesetId', city = life ? value.state.city : value.state;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:22:  assert.equal(city.society.rulesetId, 'tile-society-16');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:23:  value[version] = city.society.rulesetId = 'tile-society-17';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:36:  const life = old.format === 'haven.character-life-session.save', version = life ? 'cityRulesetId' : 'rulesetId';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:39:  assert.equal(oldCity.society.rulesetId, 'tile-society-16'); assert.equal(nextCity.society.rulesetId, 'tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:40:  next[version] = old[version]; nextCity.society.rulesetId = oldCity.society.rulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:41:  const paths = [version, life ? 'state.city.society.rulesetId' : 'state.society.rulesetId'];
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.ts:84:oldTuning.SOCIETY_TRIAL.rulesetId = 'tile-society-17';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:3:Golden seed 0: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:6:Golden seed 42: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:9:Golden seed 20261028: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:12:life-5-weeks.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:15:life-crime-death.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:18:life-crime-raid.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:21:life-crime-robbery.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:24:life-crime-wound.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:27:life-demand-card.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:30:life-laws.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:33:life-new-game.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:36:life-rebellion-last-week.json: cityRulesetId, state.city.society.rulesetId, state.bonds, state.player.road
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7d-d1-path-diff.txt:39:new-game.json: rulesetId, state.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:16:interface Envelope { format: string; rulesetId?: string; cityRulesetId?: string; state: Record<string, any> }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:20:  const version = life ? 'cityRulesetId' : 'rulesetId', city = life ? value.state.city : value.state;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:21:  assert.equal(value[version], 'tile-society-17'); assert.equal(city.society.rulesetId, 'tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:23:  value[version] = city.society.rulesetId = 'tile-society-18';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:25:  value[version] = city.society.rulesetId = 'tile-society-17';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:32:  lines.push(label + ': ' + (life ? 'cityRulesetId, state.city.society.rulesetId' : 'rulesetId, state.society.rulesetId'));
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:63:beforeTuning.SOCIETY_TRIAL.rulesetId = 'tile-society-18';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.ts:65:lines.push('Tuning path: SOCIETY_TRIAL.rulesetId. Every other catalog/tuning value is unchanged.');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:3:life-5-weeks.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:6:life-crime-death.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:9:life-crime-raid.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:12:life-crime-robbery.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:15:life-crime-wound.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:18:life-demand-card.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:21:life-laws.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:24:life-new-game.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:27:life-rebellion-last-week.json: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:30:new-game.json: rulesetId, state.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:33:Golden seed 0: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:36:Golden seed 42: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:39:Golden seed 20261028: cityRulesetId, state.city.society.rulesetId
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e1-path-diff.txt:44:Tuning path: SOCIETY_TRIAL.rulesetId. Every other catalog/tuning value is unchanged.
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21011 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21014 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 25492 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21060 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21090 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21062 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21136 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21000 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 25279 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21030 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21060 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21032 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21107 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 20971 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 25395 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21088 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 21118 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27374 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27376 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32472 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27798 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27829 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27801 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27875 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27739 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32131 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27721 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27751 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27723 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32152 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27764 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27794 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27363 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27365 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32405 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27771 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27801 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27773 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27847 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27711 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32125 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27715 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27745 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27717 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 32146 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27758 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 27788 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30533 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30535 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 35577 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30964 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30994 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30966 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 35387 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 30998 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31028 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31000 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 35502 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31028 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/fixtures/p7e-e2-main-baseline.json: [long JSON line omitted; use pinned blob; 31058 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/household-week.test.ts:31:  expect(JSON.parse(encoded.text).cityRulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/law-week.test.ts:99: const {rulesetId:_ruleset,laws:_laws,...society}=s.city.society!;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/law-week.test.ts:100: const {rulesetId:_oldRuleset,...oldSociety}=old.city.society;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-bonds-imports.test.ts:12:  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-bonds-imports.test.ts:24:const envelope = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-homes.test.ts:118:    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-18', 'tile-society-18']);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:17:interface Envelope { format: string; schemaVersion: number; cityRulesetId: string; state: Session }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:25:const envelope = (state: core.CharacterLifeSessionState, version: number) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: `tile-society-${version}`, state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:34:  (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:41:  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:64:  (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:120:    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:131:    expect(actual.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-imports.test.ts:139:    const restored = v15(actual); (restored.city.society! as { rulesetId: string }).rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:74:  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-interaction-simple.test.ts:83:  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/npc-ntr-c14.test.ts:47:  return JSON.stringify({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: core.SOCIETY_RULESET, state: s });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/smithy-data.test.ts:22:  expect(createSocietyState().society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-factory-determinism.test.ts:9:  expect(r.value.city.society?.rulesetId).toBe(SOCIETY_RULESET);
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/simulation/src/__tests__/society-stock-integrity.test.ts:132:    expect(observation.settlement.goodsStock).toEqual({ rulesetId: GOODS_STOCK_RULESET, amountMilli: 8550 });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/character-life-session.test.ts: [long JSON line omitted; use pinned blob; 10731 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/character-life-session.test.ts:157: if(kind==='ruleset')data.cityRulesetId='future';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/character-life-session.test.ts: [long JSON line omitted; use pinned blob; 27973 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:57:  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/npc-interaction-forecast.test.ts:67:  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:12:const encode = (state: unknown) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-14', state });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:21:  expect(prepared.success ? prepared.next.city.society?.rulesetId : null).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:43:        if (row.table === 'meta') value.rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:45:          value.society.rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:64:  const meta = (await store.read('main'))?.find(row => row.table === 'meta')?.value as { rulesetId?: unknown } | undefined;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:65:  expect(meta?.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:82:  if (version === 'missing') delete envelope.cityRulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:83:  else envelope.cityRulesetId = 'tile-society-18';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v14-load.test.ts:130:      : incoming === 'v16 missing city' ? JSON.parse(readFileSync(new URL('society-v16/life-new-game.json', fixtures), 'utf8')).state : incoming === 'v17 missing city' ? (() => { const current = JSON.parse(backup).state; current.city.society.rulesetId = 'tile-society-18'; current.bonds = []; current.player.road = { light: 0, dark: 0, trait: null }; return current; })() : parsed().state;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:42:  Reflect.set(state.city.society!, 'rulesetId', `tile-society-${version}`); return state;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:54:  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:67:  format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: `tile-society-${version}`, state,
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:74:    expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:87:  expect(npc.next.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v16-load.test.ts:104:    expect(result.state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:19:  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-17');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:29:  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:41:  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:51:  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:61:  expect(result.next.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:68:  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-17', state: old });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:73:  expect(result.state.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:80:  const exported: unknown = Reflect.get(persistence, 'upgradeV17NpcWorldSession');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/v17-load.test.ts:81:  expect(typeof exported, 'Missing persistence export upgradeV17NpcWorldSession').toBe('function');
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/__tests__/world-session.test.ts:95:  const text = () => JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state: loaded });
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:2:import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:9:export function isPlayableCheckpoint(state: CharacterLifeSessionState): boolean { return state.city.society?.rulesetId === SOCIETY_RULESET; }
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:50:      : version === V17_RULESET ? upgradeV17Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:75:    return Object.getOwnPropertyDescriptor(value, 'rulesetId')?.value === ruleset ||
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:98:    if (!marker && (!records || (loaded.success && !identifiesRuleset(records, V14_RULESET) && !identifiesRuleset(records, V15_RULESET) && !identifiesRuleset(records, V16_RULESET) && !identifiesRuleset(records, V17_RULESET)))) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:109:          if ([V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET].includes(raw?.cityRulesetId) || [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET].includes(savedCityRuleset(raw?.state) as string)) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/character-life-session.ts:116:              raw.cityRulesetId !== SOCIETY_RULESET && savedCityRuleset(raw.state) === raw.cityRulesetId && raw.state?.city?.society) {
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/world-npc-session.ts:2:import { captureSaveData, savedCityRuleset, upgradeV14NpcWorldSession, upgradeV15NpcWorldSession, upgradeV16NpcWorldSession, upgradeV17NpcWorldSession, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET } from '@haven/persistence';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/world-npc-session.ts:13:    const captured = version === V14_RULESET ? upgradeV14NpcWorldSession(snapshot) : version === V15_RULESET ? upgradeV15NpcWorldSession(snapshot) : version === V16_RULESET ? upgradeV16NpcWorldSession(snapshot) : version === V17_RULESET ? upgradeV17NpcWorldSession(snapshot) : snapshot;
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/world-session.ts:2:import { captureSaveData, savedCityRuleset, upgradeV14WorldSession, upgradeV15WorldSession, upgradeV16WorldSession, upgradeV17WorldSession, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET } from '@haven/persistence';
+2d9baa377966e9c58cd86803076b909b25f4686d:packages/ui/src/world-session.ts:12:    const captured = version === V14_RULESET ? upgradeV14WorldSession(snapshot) : version === V15_RULESET ? upgradeV15WorldSession(snapshot) : version === V16_RULESET ? upgradeV16WorldSession(snapshot) : version === V17_RULESET ? upgradeV17WorldSession(snapshot) : snapshot;
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/character-life.spec.ts: [long JSON line omitted; use pinned blob; 10802 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:74:  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:139:    if (row.table === 'meta') Object.assign(row.value as object, { rulesetId: 'tile-society-14' });
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:142:      society.rulesetId = 'tile-society-14';
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:170:  expect(loaded.city.society?.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:192:  expect(loaded.city.society?.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:223:    const city = after.find(row => row.table === 'city')?.value as { society: { rulesetId: string } };
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:224:    expect.soft(city.society.rulesetId).toBe('tile-society-14');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/mansion-rooms.spec.ts:348:      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/society.spec.ts:17:  const saved=await exportLife(page);expect(saved.city.society!.rulesetId).toBe('tile-society-18');
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/society.spec.ts: [long JSON line omitted; use pinned blob; 29530 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/storage.helpers.ts:39:    const city=rows.find(r=>r.table==='city')!.value as {society?:{rulesetId:string}};
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/storage.helpers.ts:40:    if(city.society)city.society.rulesetId=data.cityRulesetId;
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/tile-local-checkpoint.spec.ts: [long JSON line omitted; use pinned blob; 1150 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/tile-population.spec.ts: [long JSON line omitted; use pinned blob; 29538 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/tile-save.spec.ts:12: const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-18',phase:'planning',week:3});
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/tile-save.spec.ts:18: for(const text of ['{','{}',JSON.stringify({...valid,cityRulesetId:'future'}),JSON.stringify(bad),JSON.stringify(report),' '.repeat(1024*1024+1)]){await put(page,text);await expect(page.getByRole('alert')).toBeVisible();expect(await exportLife(page)).toEqual(valid.state);await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled','false');}
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/world-npc-session.spec.ts: [long JSON line omitted; use pinned blob; 11464 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/world-session.spec.ts: [long JSON line omitted; use pinned blob; 1595 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/world-session.spec.ts: [long JSON line omitted; use pinned blob; 1019 search bytes]
+2d9baa377966e9c58cd86803076b909b25f4686d:tests/e2e/world-session.spec.ts: [long JSON line omitted; use pinned blob; 29536 search bytes]
