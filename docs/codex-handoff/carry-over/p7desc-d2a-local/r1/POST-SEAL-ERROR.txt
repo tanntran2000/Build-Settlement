@@ -1,0 +1,17 @@
+Location: direct PowerShell post-seal checksum command, after run:d2a-r1-seal completed.
+The command attempted to add runner/d2a-r1-seal.txt to PACKAGE-CHECKS.json, regenerate SHA256SUMS.txt and read back every checksum.
+
+Representative observed errors from the tool transcript:
+Method invocation failed because [System.IO.Path] does not contain a method named 'GetRelativePath'.
+CategoryInfo: InvalidOperation: (:) [], RuntimeException
+FullyQualifiedErrorId: MethodNotFound
+
+You cannot call a method on a null-valued expression.
+CategoryInfo: InvalidOperation: (:) [], RuntimeException
+FullyQualifiedErrorId: InvokeMethodOnNull
+
+Outer process exit: 0. The PowerShell errors were non-terminating. The reported verifiedHashes=37 was an iteration counter and does not prove verification; the claim is withdrawn. The tool output was truncated after repeated errors, so this file contains representative output, not a fabricated full transcript.
+
+Cause: the script assumed a newer .NET Path API existed in the current PowerShell/.NET Framework host. Invalid empty manifest path entries were written. The post-seal command was also mistakenly outside the shared runner.
+
+State: product pushed and remote equality confirmed; checksum manifest invalid. No retry or repair was made after this failure. The single evidence-script repair exception was already consumed, so the task is on HOLD. A bounded manifest-rebuild release is required.
