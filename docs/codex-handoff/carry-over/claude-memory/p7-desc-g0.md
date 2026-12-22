@@ -91,3 +91,9 @@ Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông
 **New PR D1c**, Tân verbatim: "Thêm PR vóc dáng" and "Duyệt số vóc dáng" (plan Correction 2, `b5529139`): height, weight and measurements follow the build. Branch `feat/p7desc-d1c-figure`, brief `briefs/p7desc-d1c-tuf.md` (`6751e346`, 6 paths, tested patches). Then D2 (first rule-changing PR) to D5.
 
 **Art direction**, Tân 2026-12-22: pictures must match the NPC's skin, hair and figure; one drawn form per shape, recoloured per NPC. Notes: `docs/superpowers/specs/2026-12-22-p7art-direction-notes.md` on `docs/p7-npc-design`.
+
+**D1c MERGED 2026-12-22**: PR #154 → `main` `0f302a91` (TASK-24 FAIL 2 P2, fix-1, TASK-25 PASS; evidence `57f031dc`).
+
+**D2 split APPROVED 2026-12-22**, Tân verbatim: "Ok theo A đi" (plan Correction 3, `995e5622`): D2a (wear, marks, everyday harassment) and D2b (horny rule, straying, balance and speed).
+
+**D2a MERGED 2026-12-22**: PR #155 → `main` `3e628b3e` (TASK-26 PASS first time; evidence `a8d4ac53`). D2b: briefs `briefs/p7desc-d2b-tuf.md` and `briefs/p7desc-d2b-r1-tuf.md` (`0be91bda`), branch `feat/p7desc-d2b-horny-rule`, thread "P7-DESC D2b". Question for him in D5: should Letters show how much Stress a harassment caused?
