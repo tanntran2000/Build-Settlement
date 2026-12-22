@@ -102,3 +102,60 @@ describe('figure catalog', () => {
     expect((error as Error).message).toBe('npc-generator.json#' + message);
   });
 });
+
+const objects = ['figure', 'figure.builds', ...Object.keys(builds).map(id => 'figure.builds.' + id),
+  'figure.bust', ...Object.keys(bust).map(id => 'figure.bust.' + id), 'figure.hips', ...Object.keys(hips).map(id => 'figure.hips.' + id)];
+const ranges = ['figure.heightCm', ...Object.keys(builds).flatMap(id => ['figure.builds.' + id + '.bmi10', 'figure.builds.' + id + '.waistCm']),
+  ...Object.keys(bust).map(id => 'figure.bust.' + id + '.overWaistCm'), ...Object.keys(hips).map(id => 'figure.hips.' + id + '.overWaistCm')];
+const at = (data: object, path: string) => path.split('.').reduce((row, key) => Reflect.get(row, key) as object, data);
+function refusal(data: unknown): string {
+  let error: unknown;
+  try { core.validateNpcGenerator(data); } catch (caught) { error = caught; }
+  expect(error).toBeInstanceOf(CatalogError);
+  return (error as Error).message;
+}
+describe('figure catalog as plain data', () => {
+  const fresh = () => structuredClone(core.NPC_GENERATOR_CATALOG);
+  it.each(objects)('D1C07 refuses a getter, a symbol and hidden fields at %s', path => {
+    const message = 'npc-generator.json#' + (path === 'figure' ? 'catalog.figure' : path) + ': expected plain data fields';
+    let reads = 0;
+    const changes: ((row: object, key: string, value: unknown) => void)[] = [
+      (row, key, value) => Object.defineProperty(row, key, { enumerable: true, configurable: true, get() { reads++; return value; } }),
+      (row, key) => Object.defineProperty(row, key, { enumerable: false }),
+      row => Object.defineProperty(row, 'hidden', { value: 1 }),
+      row => Reflect.set(row, Symbol('extra'), 1),
+    ];
+    for (const change of changes) {
+      const data = fresh(), row = at(data, path), key = Object.keys(row)[0];
+      change(row, key, Reflect.get(row, key));
+      expect(refusal(data)).toBe(message);
+    }
+    expect(reads).toBe(0);
+  });
+  it.each(ranges)('D1C08 refuses a getter, an inherited entry and extra fields at %s', path => {
+    let reads = 0;
+    const changes: ((row: object, value: unknown) => void)[] = [
+      (row, value) => Object.defineProperty(row, '0', { enumerable: true, configurable: true, get() { reads++; return value; } }),
+      (row, value) => { Reflect.deleteProperty(row, '0'); Object.setPrototypeOf(row, Object.assign(Object.create(Array.prototype) as object, { 0: value })); },
+      row => Reflect.set(row, 'extra', 1), row => Reflect.set(row, Symbol('extra'), 1),
+    ];
+    for (const change of changes) {
+      const data = fresh(), row = at(data, path);
+      change(row, Reflect.get(row, '0'));
+      expect(refusal(data)).toBe('npc-generator.json#' + path + ': expected array of length 2');
+    }
+    expect(reads).toBe(0);
+  });
+  it('D1C09 refuses a figure behind a getter without running it', () => {
+    const data = fresh(), { figure } = data; let reads = 0;
+    Object.defineProperty(data, 'figure', { enumerable: true, configurable: true, get() { reads++; return figure; } });
+    expect(refusal(data)).toBe('npc-generator.json#catalog.entries: expected plain data fields');
+    expect(reads).toBe(0);
+  });
+  it.each([['bmi10', [1, 1]], ['waistCm', [150, 150]]])('D1C10 refuses a hidden slim build with %s %j', (key, range) => {
+    const data = fresh(), all = at(data, 'figure.builds');
+    Reflect.set(Reflect.get(all, 'slim') as object, key, range);
+    Object.defineProperty(all, 'slim', { enumerable: false });
+    expect(refusal(data)).toBe('npc-generator.json#figure.builds: expected plain data fields');
+  });
+});

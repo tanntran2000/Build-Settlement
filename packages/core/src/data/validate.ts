@@ -1176,8 +1176,9 @@ export function validateNpcAcquisition(json: unknown): AcquisitionCatalog {
 export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
     const ref = `${npcGeneratorFile}#catalog`;
     const root = record(json, ref, 'entries');
+    if (!hasWeeklyKeys(root, Object.keys(root))) fail(ref, 'entries', 'expected plain data fields');
     object({ cultures: () => {}, originCulture: record, originProfile: record, sources: () => {},
-        appearance: record, figure: record, preferences: denseChoices(npcDataKey), flaws: denseChoices(npcDataKey), price: record, P7B_TRIAL: record,
+        appearance: record, figure: ntrMap(() => {}), preferences: denseChoices(npcDataKey), flaws: denseChoices(npcDataKey), price: record, P7B_TRIAL: record,
     })(root, ref, '');
     const cultures = record(root.cultures, ref, 'cultures');
     const cultureIds = Object.keys(cultures);
@@ -1247,11 +1248,17 @@ export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
         build: denseChoices(npcWordIds(BUILDS)),
         outfit: denseChoices(oneOf('role_default', ...OUTFITS.map(outfit => outfit.id))),
     })(root.appearance, `${npcGeneratorFile}#appearance`, '');
-    const figureRef = `${npcGeneratorFile}#figure`, size = object({ share: positive, overWaistCm: ascending(positive) });
-    object({
-        heightCm: ascending(within(CHARACTER_LIMITS.heightCm)),
-        builds: object(Object.fromEntries(BUILDS.map(build => [build.id, object({ bmi10: ascending(positive), waistCm: ascending(within(CHARACTER_LIMITS.waistCm)) })]))),
-        bust: object({ small: size, medium: size, large: size }), hips: object({ narrow: size, medium: size, wide: size }),
+    const figureRef = `${npcGeneratorFile}#figure`;
+    const span = (item: Rule): Rule => (value, rowRef, field) => {
+        const entries = readDenseArray(value);
+        if (entries?.length !== 2) fail(rowRef, field, 'expected array of length 2');
+        ascending(item)(entries, rowRef, field);
+    };
+    const size = ntrObject({ share: positive, overWaistCm: span(positive) });
+    ntrObject({
+        heightCm: span(within(CHARACTER_LIMITS.heightCm)),
+        builds: ntrObject(Object.fromEntries(BUILDS.map(build => [build.id, ntrObject({ bmi10: span(positive), waistCm: span(within(CHARACTER_LIMITS.waistCm)) })]))),
+        bust: ntrObject({ small: size, medium: size, large: size }), hips: ntrObject({ narrow: size, medium: size, wide: size }),
     })(root.figure, figureRef, '');
     const figure = root.figure as NpcGeneratorCatalog['figure'], waists = Object.values(figure.builds).flatMap(build => [...build.waistCm]);
     for (const [key, limit] of [['bust', CHARACTER_LIMITS.chestCm], ['hips', CHARACTER_LIMITS.hipsCm]] as const) {
