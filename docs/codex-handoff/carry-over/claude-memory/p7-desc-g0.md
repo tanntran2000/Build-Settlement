@@ -50,3 +50,15 @@ More owner direction, Tân 2026-12-22 (underwear):
 Claude's proposals, not yet confirmed: two underwear slots (bra, panties); the basic set cannot be sold and comes back by itself when better clothes come off; NPCs in older saves get the basic set on upgrade; basic underwear is part of P7-DESC, while special underwear and adult toys are P6-C, moved to right after P7-DESC.
 
 Owner, Tân 2026-12-22, verbatim: "bộ cơ bản đc quyền tháo ra / Player đc toàn quyền tháo outfit của NPC". So every worn item, the basic set included, can be taken off; she cannot refuse, and only the state effects follow. This replaces Claude's idea that the basic set comes back by itself. The basic set stays with her, so the Player can put it back on at any time. The split between P7-DESC and P6-C was asked twice and not answered; put it in the frame for his approval instead of asking again.
+
+Tone, Tân 2026-12-22: "Gợi hình" (evocative, 1–2 sentences per section; restrained for intimate parts). A five-part frame was shown in chat; he then asked to compare it with what Haven has. Conflicts found on `main` 2d9baa37, with Claude's proposed fixes (not yet confirmed):
+1. **Harassment gate.** `onRoute` needs a Retainers' Hall home and bond >= 40, with at most one planned event a week. So lewd clothes, exposure, scent and wear do nothing for Mansion or low-bond NPCs. Fix: a separate everyday harassment for any NPC working a city post outside the Mansion; it affects condition, marks and Stress, and never moves the NTR lanes. P7-E gate stays.
+2. **Brothel work** is the main wear source he named, but Brothel posts come with P7-F. Until then only Player intimacy, everyday harassment and NTR events wear parts down.
+3. **Price.** `npcValueMilli` sets both buying and selling (sell share 60%). Buying a worn NPC, healing her and selling could pay if the condition factor goes below about 0.6. Fix: a floor above that. Casual outfits must not raise the Beauty used for the sale price, because the clothes come back to the Player.
+4. **Clothes** boost one skill for any post today. Work outfits must match the post; the 12 NPC clothing items need re-sorting.
+5. **Taking clothes off** needs inventory space (cap 50), and selling an NPC needs storage space (cap 10). The basic set should be a flag on the NPC, outside both.
+6. **Force rule (P7-C):** lifelong servants cannot be forced, while the Player may now undress anyone. Fix: allowed, with a larger trust and affection loss for lifelong servants.
+7. **No NPC Health** (2026-11-12): bruises and scratches affect looks and Stress only.
+8. **Body history tab** (E4b) already has five part cards with image frames. The body map replaces its grid and keeps the details page.
+9. **Intimate slots** (nipple, vagina, anus; NPC only) were decided 2026-11-11 for accessories; bra and panties are new, separate slots.
+10. **Roadmap:** the fixed order of 2026-12-17 has P6-C after P7-G; moving it needs his explicit OK.
