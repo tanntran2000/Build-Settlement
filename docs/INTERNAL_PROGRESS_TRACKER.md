@@ -2105,3 +2105,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** Claude wrote the product draft and repaired eight test fixtures after one Builder HOLD; Codex Cloud was the independent check. The Builder's checksum list was broken and was rebuilt by Claude. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Open.** TASK-26 P3-1 (test D2_W06) goes into D2b. P3-2 (show the Stress amount in Letters) is an owner question for D5.
 - **Next.** D2b (horny rule, silent straying, balance and speed evidence) is with the Builder, release r1 `0be91bda`.
+
+## P7-DESC D2b horny rule, silent straying, balance and speed — PR #156 G6 (2026-12-22 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `9b821f2`.
+
+- **What changed.** Plan Tasks D2.3 and D2.4 with Correction 3 (`995e5622`). An NPC with Arousal 80 or more asks for the Player, relieves herself above 80 affection, or, after six neglected weeks, looks for a man outside without a warning. Straying shows only in her History and opens the outside-ties route until the Player's attention closes it. No data, save key, ruleset, command or screen change.
+- **Merge.** PR #156 (`feat/p7desc-d2b-horny-rule`) merged under G5 at 2026-12-22T15:40:37Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `9b821f2b10ff5bc981df5609d19ffb99906e62fa`, with parents `3e628b3` and `e9be267`.
+  - Accepted head: `e9be2678ff0b19583b7d41624100e419aa991ba5`.
+- **Trees.** The merge tree `d416b77031a0d9967ad5642798bb8e6cf267e396` is identical to the accepted head tree `d416b77031a0d9967ad5642798bb8e6cf267e396`.
+- **Main CI.** Quality Gate run [51098806609](https://github.com/tanntran2000/Build-Settlement/actions/runs/51098806609) (push, at the merge SHA). SUCCESS:
+  - unit: 5,149/5,149 tests;
+  - smoke: 613/613 (28.4 min).
+- **Pre-merge.**
+  - Tester (cloud) at `e9be2678`: gates 1–7 exit 0, unit 5,149, architecture 154; full `CI=1` smoke 613/613 (Chromium override, 3 workers); guard bot 500 seeds, 1,000 runs, 1,103,936 steps, 0 failures.
+  - Builder (TUF): gates 7/7; smoke 613; first download 215,323 B gzip; End Week medians with 100 NPCs 28.34 and 29.27 ms; balance means 1.0475 and 45.265.
+  - PR CI: run 51092820521 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2a87b2-61e8-83ec-b595-39f9d9b79111`. TASK-27 **FAIL** (two P2: a cancelled event kept its warning, fixed in fix-1; End Week speed, withdrawn after paired runs against `main`). TASK-28 **PASS**, no P1 or P2 (reports `ca536ddb`, `6ffb39f7`).
+- **Evidence.** [`docs/verification/p7desc-d2b-pr156/`](https://github.com/tanntran2000/Build-Settlement/tree/51ba4d6ae37751ca9a2bb725f9baa15b48475cf6/docs/verification/p7desc-d2b-pr156) on `docs/p7-npc-design` (`51ba4d6`).
+- **Owner instructions** (verbatim): "Ok theo A đi" (Correction 3); "Tự đi tìm đàn ông: Ko cần có cảnh báo nhưng sẽ biểu thị trên lịch sử"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product draft, repaired test fixtures after two Builder HOLDs and wrote fix-1; Codex Cloud was the independent check. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open.** An NPC neglected for very long can stay `strayed` for good: owner question for D5. Older small defect, not from this PR: the crisis report can keep a Demand card when the Lord dies of wounds in the same End Week; the fallen screen hides it.
+- **Next.** D3 (outfits, exposure, scent, basic set) is with the Builder, release `3288b078`.
