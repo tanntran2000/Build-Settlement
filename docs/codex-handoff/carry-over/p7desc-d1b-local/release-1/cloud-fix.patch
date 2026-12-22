@@ -1,0 +1,78 @@
+diff --git a/packages/core/src/world/__tests__/npc-generator.test.ts b/packages/core/src/world/__tests__/npc-generator.test.ts
+index dc8d65a8..a5ea1606 100644
+--- a/packages/core/src/world/__tests__/npc-generator.test.ts
++++ b/packages/core/src/world/__tests__/npc-generator.test.ts
+@@ -214,7 +214,11 @@ describe('NPC generator catalog', () => {
+     expect(api.validateNpcGenerator).toBeTypeOf('function');
+     const data = api.NPC_GENERATOR_CATALOG;
+     expect(api.validateNpcGenerator(structuredClone(data))).toStrictEqual(data);
+-    expect(sha(data)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
++    const before = { ...data, appearance: { ...data.appearance, skinTone: ['light_olive', 'deep_brown', 'fair'], eyeColor: ['grey', 'brown', 'green'],
++      hair: { ...data.appearance.hair, color: ['brown', 'black', 'red'], length: ['shoulder_length', 'short', 'long'], texture: ['straight', 'wavy'], style: ['tied_back', 'loose', 'braided'] },
++      face: { ...data.appearance.face, shape: ['oval', 'heart_shaped', 'round'], features: [['freckles'], ['glasses'], ['high_cheekbones']] }, build: ['slim', 'average'] } };
++    expect(sha(before)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
++    expect(sha(data)).toBe('ffd3d216d249816c552bf9418caa1a1d310f88a5afc9f48859a00d60c4cbc361');
+     expect(Object.isFrozen(data.cultures.saltmere.given)).toBe(true);
+     const cultures = Object.values(data.cultures);
+     expect(cultures.map(c => [c.given.length, c.epithets.length])).toStrictEqual(Array.from({ length: 5 }, () => [16, 8]));
+diff --git a/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts b/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
+index 4ed18f70..562f4e82 100644
+--- a/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
++++ b/packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
+@@ -116,7 +116,7 @@ export function compareMainScenario(id: Kind): number {
+   assert(state);
+   for (const row of scenario.steps) {
+     assert.equal(JSON.stringify(v18Projection(state)), row.input);
+-    const input = JSON.stringify(state), actual = apply(state, row.command);
++    const input: string = JSON.stringify(state), actual = apply(state, row.command);
+     assert.equal(JSON.stringify(v18Projection(actual)), row.result, id + ': full main dispatcher result bytes');
+     assert.equal(JSON.stringify(state), input); state = actual.next;
+   }
+diff --git a/packages/simulation/src/__tests__/npc-interaction-imports.test.ts b/packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+index 06da4afe..48d87fbb 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-imports.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+@@ -157,7 +157,7 @@ it('refuses forged v15 fields and invalid current logs without repairing or refi
+     { week: 1, entries: [entries[0]], pending: { seq: 0, npcId: 'npc_w1_guild_0', action: 'date', part: null } },
+   ]) {
+     const candidate = structuredClone(current); candidate.player.actions = log as core.PlayerActionLog;
+-    const bytes = envelope(candidate, 18), before = JSON.stringify(candidate);
++    const bytes = envelope(candidate, 19), before = JSON.stringify(candidate);
+     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual(INVALID);
+     expect(JSON.stringify(candidate)).toBe(before);
+     const rows = persistence.sessionToRecords('invalid-log', candidate), rowBytes = JSON.stringify(rows);
+diff --git a/packages/ui/src/__tests__/v16-load.test.ts b/packages/ui/src/__tests__/v16-load.test.ts
+index ad64497b..fb0e9bfb 100644
+--- a/packages/ui/src/__tests__/v16-load.test.ts
++++ b/packages/ui/src/__tests__/v16-load.test.ts
+@@ -9,7 +9,7 @@ import { prepareWorldSessionLoad } from '../world-session.js';
+ const marker = 'migration:legacy-local-checkpoint';
+ const E1_NTR = { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
+   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [], confrontations: [],
+-  letGo: false, boundaries: {}, lastTier: 'pure' };
++  letGo: false, boundaries: {}, lastTier: 'pure', strayed: false };
+ function earlierBody(counters: Record<string, number>) {
+   const body: Record<string, { acts: { earlier: Record<string, number> }; how: { together: number; cheating: number; shared: number } }> = {};
+   for (const part of ['hand', 'mouth', 'breast', 'vagina', 'ass']) {
+@@ -59,7 +59,7 @@ function expected(old: core.CharacterLifeSessionState, version: number) {
+     Reflect.set(npc.interaction, 'lastRefusedWeek', null);
+     Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null });
+     Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null });
+-    Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters) });
++    Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters), condition: {"parts":{"hand":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"mouth":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"breast":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"vagina":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"ass":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null}},"marks":[],"perfume":null,"surgeryWeek":null,"basics":{"rags":true,"bra":true,"panties":true}} });
+   }
+   return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles };
+ }
+diff --git a/packages/ui/src/__tests__/v18-load.test.ts b/packages/ui/src/__tests__/v18-load.test.ts
+index e24db637..266e5916 100644
+--- a/packages/ui/src/__tests__/v18-load.test.ts
++++ b/packages/ui/src/__tests__/v18-load.test.ts
+@@ -28,7 +28,7 @@ it.each(['life', 'world', 'npc-world'])('D307 direct %s loader accepts v18 and p
+     ? prepareWorldSessionLoad(current, input, 0) : prepareNpcWorldSessionLoad(current, input, 0);
+   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
+   expect(result.next.city.society!.rulesetId).toBe('tile-society-19'); expect(result.next.city.revision).toBe(1);
+-  if ('npcs' in result.next) for (const npc of result.next.npcs) { expect(npc.condition.parts.hand.wear).toBe(0); expect(npc.ntr.strayed).toBe(false); }
++  if ('npcs' in result.next) for (const npc of result.next.npcs as core.WorldNpc[]) { expect(npc.condition.parts.hand.wear).toBe(0); expect(npc.ntr.strayed).toBe(false); }
+   if ('profiles' in result.next) expect(result.next.profiles).toStrictEqual(old.profiles);
+   expect(Object.keys(result.next)).toStrictEqual(Object.keys(input)); expect(JSON.stringify([current, input])).toBe(before);
+ });
