@@ -1,0 +1,342 @@
+diff --git a/packages/core/src/condition/rules.ts b/packages/core/src/condition/rules.ts
+index c7a0e228..a4e60eab 100644
+--- a/packages/core/src/condition/rules.ts
++++ b/packages/core/src/condition/rules.ts
+@@ -46,3 +46,8 @@ export function harassmentPercent(session: CharacterLifeSessionState, _npc: Worl
+   const rules = NPC_CONDITION.harassment;
+   return Math.min(rules.capPercent, rules.basePercent + session.city.society!.corruption / rules.corruptionDivisor);
+ }
++export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
++  const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;
++  if (npc.life.arousal < rules.arousalMin) return null;
++  return affection > rules.loyalAbove ? 'loyal' : affection >= rules.requestMin ? 'asks' : 'drifts';
++}
+diff --git a/packages/core/src/ntr/rules.ts b/packages/core/src/ntr/rules.ts
+index 15247f70..29bbf39e 100644
+--- a/packages/core/src/ntr/rules.ts
++++ b/packages/core/src/ntr/rules.ts
+@@ -15,10 +15,11 @@ export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
+   for (const lane of ntr.lanes) if (lane.live > lead.live) lead = lane;
+   return { tier: ntrTier(lead.live), laneId: lead.id };
+ }
++// Her bond opens the route; so does having strayed, at any bond.
+ export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
+   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
+   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
+-  return home?.building?.typeId === 'retainers-hall' && bond >= NPC_NTR.gate.bondMin;
++  return home?.building?.typeId === 'retainers-hall' && (npc.ntr.strayed || bond >= NPC_NTR.gate.bondMin);
+ }
+ // Callers own this NPC before changing its pending state.
+ export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {
+@@ -45,13 +46,17 @@ function weighted<T>(rows: { value: T; weight: number }[], draw: number): T | un
+   for (const row of rows) { point -= row.weight; if (point < 0) return row.value; }
+   return rows.at(-1)?.value;
+ }
++export function ntrVenues(session: Pick<CharacterLifeSessionState, 'city'>) {
++  return NPC_NTR.venues.filter(venue => venue === 'slum' || session.city.tiles.some(tile => tile.building?.typeId === venue));
++}
+ export function planNtrEvent(session: CharacterLifeSessionState, npc: WorldNpc, week: number,
+-  draws: readonly [number, number, number, number, number]): NtrPlanned | null {
++  draws: readonly [number, number, number, number, number], loyal = false): NtrPlanned | null {
+   if (draws[0] >= planChancePercent(session, npc) / 100) return null;
+   const tier = npcLevel(npc.ntr).tier;
+-  const kind = draws[1] < NPC_NTR.plan.encounterPercent[tier] / 100 ? 'encounter' : 'harassment';
+   const lane = weighted(npc.ntr.lanes.map(value => ({ value, weight: value.live + NPC_NTR.plan.laneWeightBonus })), draws[2])!;
+-  const venues = NPC_NTR.venues.filter(venue => venue === 'slum' || session.city.tiles.some(tile => tile.building?.typeId === venue));
++  // A loyal NPC only meets a man in private when the Player allowed that lane.
++  const kind = draws[1] < NPC_NTR.plan.encounterPercent[tier] / 100 && (!loyal || npc.ntr.boundaries[lane.id]?.encounter === true) ? 'encounter' : 'harassment';
++  const venues = ntrVenues(session);
+   const venue = kind === 'harassment' ? 'post' : venues[Math.floor(draws[3] * venues.length)];
+   const parts = Object.keys(kind === 'harassment' ? NPC_NTR.body.harassmentParts : NPC_NTR.body.intimacyAct) as SexPart[];
+   return { week, kind, laneId: lane.id, venue, part: parts[Math.floor(draws[4] * parts.length)], absent: kind === 'encounter' };
+diff --git a/packages/core/src/world/npc.ts b/packages/core/src/world/npc.ts
+index e0f178d9..db3e184c 100644
+--- a/packages/core/src/world/npc.ts
++++ b/packages/core/src/world/npc.ts
+@@ -88,7 +88,7 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean):
+           ids.has(c.id) || names.has(c.name)) return false;
+       const ntr = npc.ntr as NpcNtr;
+       if (!historical && ntr.planned !== null && (household.home === 'estate-1' ||
+-          Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
++          !ntr.strayed && Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
+       if (c.legalStatus !== (household.status === 'slave' ? 'enslaved' : 'contract_bound') || household.boughtWeek > city.world.week) return false;
+       if (!traits || !traits.every(t => oneOf(t, traitIds)) || new Set(traits).size !== traits.length) return false;
+       const capacity = homeBeds(city, household.home);
+diff --git a/packages/simulation/src/__tests__/guard-bot/properties.ts b/packages/simulation/src/__tests__/guard-bot/properties.ts
+index be2cec19..7b0c9266 100644
+--- a/packages/simulation/src/__tests__/guard-bot/properties.ts
++++ b/packages/simulation/src/__tests__/guard-bot/properties.ts
+@@ -1,5 +1,5 @@
+ import { createHash } from 'node:crypto';
+-import { NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
++import { isNpcCondition, NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
+ import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+ import type { CharacterLifeCommandResult } from '../../character-life-command.js';
+ import * as observation from '../../character-life-observation.js';
+@@ -141,7 +141,7 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
+         const home = state.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;
+         const relation = npc.character.relationshipToPlayer;
+         const parts = planned.kind === 'harassment' ? NPC_NTR.body.harassmentParts : NPC_NTR.body.intimacyAct;
+-        if (home !== 'retainers-hall' || Math.floor((relation.affection + relation.attraction) / 2) < NPC_NTR.gate.bondMin ||
++        if (home !== 'retainers-hall' || !ntr.strayed && Math.floor((relation.affection + relation.attraction) / 2) < NPC_NTR.gate.bondMin ||
+             planned.week !== week && planned.week !== week + 1 || !['harassment', 'encounter'].includes(planned.kind) ||
+             !laneIds.includes(planned.laneId) || !['post', ...NPC_NTR.venues].includes(planned.venue) ||
+             !Object.hasOwn(parts, planned.part) || typeof planned.absent !== 'boolean') return invalid();
+@@ -154,7 +154,7 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
+             !['harassment', 'encounter'].includes(card.kind) || !count(card.week) || card.week < 1 || card.week > week) ||
+           Object.entries(ntr.boundaries).some(([id, value]) => !laneIds.includes(id as typeof laneIds[number]) ||
+             !value || typeof value.harassment !== 'boolean' || typeof value.encounter !== 'boolean')) return invalid();
+-      if (!validCondition(npc.condition, week)) return failure('P1', 'NPC condition invariant failed.');
++      if (!validCondition(npc.condition, week) || !isNpcCondition(npc.condition, week)) return failure('P1', 'NPC condition invariant failed.');
+       for (const [part, record] of Object.entries(npc.body)) {
+         const bodyFailure = () => failure('P1', 'NTR body invariant failed.');
+         if (!Object.hasOwn(NPC_NTR.body.parts, part) || !record || !record.acts || !record.how ||
+diff --git a/packages/simulation/src/npc-body-week.ts b/packages/simulation/src/npc-body-week.ts
+index 295b9a25..45f5889f 100644
+--- a/packages/simulation/src/npc-body-week.ts
++++ b/packages/simulation/src/npc-body-week.ts
+@@ -1,8 +1,8 @@
+ import {
+-  addMark, applyWearWeek, harassmentPercent, NPC_BONDS, NPC_CONDITION, npcLifeRandom,
++  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom,
+   type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type SexPart, type WorldNpc,
+ } from '@haven/core';
+-import type { NtrWeekTally } from './npc-ntr-week.js';
++import { runStray, type NtrWeekTally } from './npc-ntr-week.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ const PARTS: readonly SexPart[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
+@@ -11,10 +11,6 @@ const pick = <T>(rows: readonly T[], draw: number): T => rows[Math.floor(draw *
+ const markRegion = (part: SexPart): BodyRegion => part === 'vagina' ? 'leg' : part;
+ const joinNames = (names: readonly string[]) => names.length < 2 ? names.join('') : names.slice(0, -1).join(', ') + ' and ' + names.at(-1);
+ 
+-export function addPartLoad(npc: WorldNpc, part: SexPart, amount: number): void {
+-  const { parts } = npc.condition;
+-  npc.condition = { ...npc.condition, parts: { ...parts, [part]: { ...parts[part], load: trialSafe(parts[part].load + amount) } } };
+-}
+ function markNpc(npc: WorldNpc, region: BodyRegion, week: number, kindDraw: number, weeksDraw: number): void {
+   const { kinds, weeks: [min, max] } = NPC_CONDITION.marks;
+   npc.condition = { ...npc.condition };
+@@ -25,12 +21,28 @@ export function markForcedAction(npc: WorldNpc, week: number, seq: number, seed:
+   markNpc(npc, pick(NPC_CONDITION.marks.regions, draw()), week, draw(), draw());
+ }
+ 
++export interface BodyWeekInput { week: number; seed: number; worked?: ReadonlySet<string>; attended?: ReadonlySet<string> }
++// Settled for every NPC before any harassment, on the values the NTR step left.
++function runHornyRule(session: CharacterLifeSessionState, npc: WorldNpc, week: number, input: BodyWeekInput, tally: NtrWeekTally): void {
++  const { id } = npc.character, rules = NPC_CONDITION.horny, band = hornyBand(npc);
++  if (npc.ntr.strayed && input.attended?.has(id) && npcLevel(npc.ntr).tier === 'pure') npc.ntr.strayed = false;
++  if (band === null || npc.ntr.letGo || npc.household.home === 'estate-1') return;
++  if (band === 'loyal') {
++    const { counters } = npc.life.history;
++    npc.life.arousal = Math.floor(npc.life.arousal / rules.reliefDivisor);
++    npc.life.history.counters = { ...counters, 'self-relief': trialSafe((counters['self-relief'] ?? 0) + 1) };
++  } else if (npc.interaction.weeksNeglected >= rules.neglectWeeks && !tally.encounters.has(id)) {
++    const percent = Math.min(rules.strayCapPercent, rules.strayPercent + rules.perWeekPercent * (npc.interaction.weeksNeglected - rules.neglectWeeks));
++    runStray(session, npc, week, percent, input.seed, tally);
++  }
++}
+ // input.week is the week that opens; every roll here belongs to the closed week.
+-export function runBodyStep(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> },
++export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekInput,
+   tally: NtrWeekTally): NonNullable<InteractionReport['body']> {
+   const week = input.week - 1, chance = NPC_CONDITION.marks.harassmentPercent / 100;
+   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+   const bothered: string[] = [], rows: NonNullable<InteractionReport['body']> = [];
++  for (const npc of ordered) runHornyRule(session, npc, week, input, tally);
+   for (const npc of ordered) {
+     const { id, name } = npc.character;
+     let harassed = tally.harassed.get(id);
+diff --git a/packages/simulation/src/npc-bonds-week.ts b/packages/simulation/src/npc-bonds-week.ts
+index 3db7f89b..7b6cb3d9 100644
+--- a/packages/simulation/src/npc-bonds-week.ts
++++ b/packages/simulation/src/npc-bonds-week.ts
+@@ -1,5 +1,5 @@
+ import {
+-  buildingWorkerCap, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
++  buildingWorkerCap, hornyBand, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
+   type CharacterLifeSessionState, type InteractionReport, type NpcBond, type NpcWorldSessionState, type WorldNpc,
+ } from '@haven/core';
+ 
+@@ -17,9 +17,11 @@ export function runNpcDrives(session: CharacterLifeSessionState): void {
+ }
+ 
+ export function runIntentStep(session: CharacterLifeSessionState, input: { week: number; seed: number }): { requests: string[]; unasked: string[] } {
+-  const candidates: { npc: WorldNpc; score: number }[] = [];
++  const candidates: { npc: WorldNpc; rank: number; score: number }[] = [];
+   for (const npc of [...session.npcs].sort(byId)) {
+     const scores = intentScores(session, npc);
++    // Read before her own week changes it. The horny rule stops at the Mansion door.
++    const band = npc.household.home === 'estate-1' ? null : hornyBand(npc), rank = band === 'loyal' ? 2 : band === 'asks' ? 1 : 0;
+     const highest = Math.max(...scores.map(row => row.score));
+     const tied = scores.filter(row => row.score === highest);
+     const chosen = !npc.life.working ? scores.find(row => row.id === 'rest')! : tied.length === 1 ? tied[0]
+@@ -40,12 +42,12 @@ export function runIntentStep(session: CharacterLifeSessionState, input: { week:
+         npc.life.arousal = clamp(npc.life.arousal / outcomes.partnerArousalDivisor);
+         npc.character.needs.intimacy = clamp(npc.character.needs.intimacy + outcomes.partnerIntimacy);
+         break;
+-      case 'seekPlayer':
+-        if (!npc.ntr.letGo && npc.household.notice === null) candidates.push({ npc, score: chosen.score });
+-        break;
+     }
++    // No row means that she cannot ask at all: locked this week, or let go.
++    const seek = scores.find(row => row.id === 'seekPlayer');
++    if (seek && (rank > 0 || chosen === seek) && npc.household.notice === null) candidates.push({ npc, rank, score: seek.score });
+   }
+-  candidates.sort((a, b) => b.score - a.score || byId(a.npc, b.npc));
++  candidates.sort((a, b) => b.rank - a.rank || b.score - a.score || byId(a.npc, b.npc));
+   const requests = candidates.slice(0, NPC_INTERACTION.requests.perWeek).map(({ npc }) => {
+     npc.household.notice = 'request';
+     return npc.character.id;
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index f46d097c..aa40d937 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -4,7 +4,8 @@ import {
+   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+-import { addPartLoad, markForcedAction } from './npc-body-week.js';
++import { markForcedAction } from './npc-body-week.js';
++import { addPartLoad } from './npc-ntr-week.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+diff --git a/packages/simulation/src/npc-interaction-week.ts b/packages/simulation/src/npc-interaction-week.ts
+index 1629c1f7..130b3231 100644
+--- a/packages/simulation/src/npc-interaction-week.ts
++++ b/packages/simulation/src/npc-interaction-week.ts
+@@ -1,4 +1,4 @@
+-import { createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
++import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
+ import { recordNpcLifeEvent } from './npc-life-week.js';
+ import { acceptPendingRefusal } from './npc-interaction-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -86,7 +86,8 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: {
+   const secrets = runSecretStep(session, input);
+   const tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() };
+   const ntr = runNtrStep(session, input, tally);
+-  const body = runBodyStep(session, input, tally);
++  const body = runBodyStep(session, { ...input, attended: new Set(attention.keys()) }, tally);
++  for (const npc of ordered) clearNtrPlanOutsideRoute(session, npc);
+   for (const npc of ordered) npc.interaction.consentLocked = false;
+   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
+   if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };
+diff --git a/packages/simulation/src/npc-ntr-week.ts b/packages/simulation/src/npc-ntr-week.ts
+index bbf0077b..d62ccfe2 100644
+--- a/packages/simulation/src/npc-ntr-week.ts
++++ b/packages/simulation/src/npc-ntr-week.ts
+@@ -1,8 +1,7 @@
+ import {
+-  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
++  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
+ } from '@haven/core';
+-import { addPartLoad } from './npc-body-week.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ type Session = CharacterLifeSessionState;
+@@ -44,7 +43,11 @@ function regularLane(session: Session, npc: WorldNpc, event: NtrPlanned, seed: n
+   npc.ntr.lanes = [...npc.ntr.lanes, { id: regular.id, live: 0, core: 0 }].sort((a, b) => laneOrder.indexOf(a.id) - laneOrder.indexOf(b.id));
+   return regular.id;
+ }
+-function experience(npc: WorldNpc, event: NtrPlanned, amount: number): void {
++export function addPartLoad(npc: WorldNpc, part: SexPart, amount: number): void {
++  const { parts } = npc.condition;
++  npc.condition = { ...npc.condition, parts: { ...parts, [part]: { ...parts[part], load: trialSafe(parts[part].load + amount) } } };
++}
++function experience(npc: WorldNpc, event: Pick<NtrPlanned, 'part'>, amount: number): void {
+   const entry = { ...npc.life.sexExp[event.part] }, tiers = ['novice', 'professional', 'expert'] as const;
+   entry.exp += amount;
+   while (entry.level !== 'expert' && entry.exp >= P7A_TRIAL.sexExpCaps[entry.level]) {
+@@ -63,6 +66,36 @@ function stopped(npc: WorldNpc, event: NtrPlanned, seed: number): boolean {
+   lane.live = Math.max(lane.core, clamp(lane.live + rules.successLive));
+   return true;
+ }
++// The act itself, shared by a planned Encounter and a silent stray.
++function encounter(session: Session, npc: WorldNpc, part: SexPart, laneId: LaneId, meter: { live: number; core: number },
++  how: 'shared' | 'cheating', xp: number, both: boolean, tally: NtrWeekTally): void {
++  const rules = NPC_NTR.outcomes.encounter, [min, max] = rules.sexExp, wear = NPC_CONDITION.wear, extra = NPC_NTR.body.extras[part];
++  gain(meter, rules.live); npc.life.arousal = 0; npc.character.needs.intimacy = 100;
++  experience(npc, { part }, min + Math.floor(xp * (max - min + 1)));
++  const key = 'sex.' + part + '.outsider', counters = npc.life.history.counters;
++  npc.life.history.counters = { ...counters, [key]: trialSafe((counters[key] ?? 0) + 1) };
++  addBody(npc.body, part, NPC_NTR.body.intimacyAct[part], laneId, how);
++  if (both && extra) addBody(npc.body, part, extra[0], laneId, how);
++  addPartLoad(npc, part, wear.actLoad + (both ? wear.extraLoad : 0));
++  if (npc.life.mind < NPC_NTR.style.publicMin) npc.character.emotions.shame = clamp(npc.character.emotions.shame + rules.lightShame);
++  else {
++    const amount = Math.min(rules.darkCorruption, rules.cityCorruptionCapPerWeek - tally.cityGain);
++    session.city.society!.corruption = clamp(session.city.society!.corruption + amount); tally.cityGain += amount;
++  }
++}
++// She goes out by herself in the closed week. Nothing is reported; her History keeps it.
++export function runStray(session: Session, npc: WorldNpc, week: number, percent: number, seed: number, tally: NtrWeekTally): void {
++  const draw = npcLifeRandom(seed, `stray:${week}:${npc.character.id}`), happens = draw(), venueDraw = draw(), partDraw = draw(), xp = draw();
++  if (happens >= percent / 100) return;
++  const venues = ntrVenues(session), venue = venues[Math.floor(venueDraw * venues.length)];
++  const parts = Object.keys(NPC_NTR.body.intimacyAct) as SexPart[], part = parts[Math.floor(partDraw * parts.length)];
++  npc.body = { ...npc.body };
++  encounter(session, npc, part, 'strangers', npc.ntr.lanes.find(row => row.id === 'strangers')!, 'cheating', xp, false, tally);
++  npc.ntr.strayed = true;
++  const { counters, recent } = npc.life.history;
++  npc.life.history.counters = { ...counters, strayed: trialSafe((counters.strayed ?? 0) + 1) };
++  npc.life.history.recent = [...recent, { week, kind: NPC_CONDITION.text.stray.replaceAll('{venue}', venueName(session, npc, venue)) }].slice(-P7A_TRIAL.recentCap);
++}
+ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, tally: NtrWeekTally): { laneId: LaneId; approved: boolean } {
+   const tier = npcLevel(npc.ntr).tier;
+   const laneId = regularLane(session, npc, event, seed), lane = npc.ntr.lanes.find(row => row.id === laneId)!;
+@@ -79,23 +112,10 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
+     addBody(npc.body, event.part, NPC_NTR.body.harassmentParts[event.part], laneId, how);
+     tally.harassed.set(npc.character.id, event.part);
+   } else {
+-    const rules = NPC_NTR.outcomes.encounter, draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`);
+-    const xp = draw(), extraDraw = draw(), [min, max] = rules.sexExp;
+-    gain(meter, rules.live); npc.life.arousal = 0; npc.character.needs.intimacy = 100;
+-    experience(npc, event, min + Math.floor(xp * (max - min + 1)));
+-    const key = 'sex.' + event.part + '.outsider', counters = npc.life.history.counters;
+-    npc.life.history.counters = { ...counters, [key]: trialSafe((counters[key] ?? 0) + 1) };
+-    addBody(npc.body, event.part, NPC_NTR.body.intimacyAct[event.part], laneId, how);
++    const draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`), xp = draw(), extraDraw = draw();
+     const extra = NPC_NTR.body.extras[event.part];
+-    const both = extra !== undefined && extraDraw < extra[1] / 100, wear = NPC_CONDITION.wear;
+-    if (both) addBody(npc.body, event.part, extra[0], laneId, how);
+-    addPartLoad(npc, event.part, wear.actLoad + (both ? wear.extraLoad : 0));
++    encounter(session, npc, event.part, laneId, meter, how, xp, extra !== undefined && extraDraw < extra[1] / 100, tally);
+     tally.encounters.add(npc.character.id);
+-    if (npc.life.mind < NPC_NTR.style.publicMin) npc.character.emotions.shame = clamp(npc.character.emotions.shame + rules.lightShame);
+-    else {
+-      const amount = Math.min(rules.darkCorruption, rules.cityCorruptionCapPerWeek - tally.cityGain);
+-      session.city.society!.corruption = clamp(session.city.society!.corruption + amount); tally.cityGain += amount;
+-    }
+   }
+   return { laneId, approved };
+ }
+@@ -163,7 +183,8 @@ function tierBehaviour(npc: WorldNpc): void {
+   const tier = npcLevel(npc.ntr).tier;
+   if (tier === 'pure' || npc.ntr.letGo) return;
+   const rules = NPC_NTR.tierBehaviour[tier], bond = npc.character.relationshipToPlayer;
+-  const floor = Math.max(0, Math.ceil(2 * NPC_NTR.gate.bondMin - bond.attraction));
++  // A strayed NPC can be below the gate already; the weekly loss never lifts her to it.
++  const floor = Math.min(bond.affection, Math.max(0, Math.ceil(2 * NPC_NTR.gate.bondMin - bond.attraction)));
+   bond.affection = Math.max(floor, clamp(bond.affection + rules.affectionPerWeek));
+   bond.respect = clamp(bond.respect + rules.respectPerWeek);
+ }
+@@ -178,6 +199,8 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
+   for (const bond of session.bonds) if (bond.closeness >= NPC_NTR.gossip.closenessMin && residents.has(bond.a) && residents.has(bond.b)) {
+     friends.add(bond.a); friends.add(bond.b);
+   }
++  // Read before the weekly tier loss, which can take her from 81 to 80 in this very step.
++  const loyal = new Set(ordered.filter(npc => npc.character.relationshipToPlayer.affection > NPC_CONDITION.horny.loyalAbove).map(npc => npc.character.id));
+   for (const npc of ordered) {
+     const ntr = npc.ntr, eligible = onRoute(session, npc);
+     let eventLane: LaneId | undefined;
+@@ -205,7 +228,7 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
+     const ntr = npc.ntr;
+     if (!onRoute(session, npc) || ntr.planned !== null) continue;
+     const draw = npcLifeRandom(input.seed, `ntr-plan:${input.week}:${npc.character.id}`);
+-    ntr.planned = planNtrEvent(session, npc, input.week, [draw(), draw(), draw(), draw(), draw()]);
++    ntr.planned = planNtrEvent(session, npc, input.week, [draw(), draw(), draw(), draw(), draw()], loyal.has(npc.character.id));
+     if (ntr.planned) {
+       ntr.planned.absent = ntrPostAbsent(session, npc, input.week, input.seed);
+       lines.push({ npcId: npc.character.id, line: 'warning', text: NPC_NTR.text.warning[ntr.planned.kind]
