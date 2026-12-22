@@ -315,3 +315,40 @@ The owner (Tân) approved these four items, verbatim: "Duyệt cả 4 theo A". S
    - `perfume.untilWeek` is a safe integer ≥ the saved week, like marks.
    - `meanWear` keeps fractions.
    - The skin, eye, hair, face, feature and build lists take every catalog id. **`appearance.outfit` stays `["role_default"]`**, and height, weight and measurements stay as they are: the spec (§12) does not ask for random clothes, and D3 and D5 own what an NPC wears.
+
+### Correction 2 (2026-12-22, DRAFT): new PR D1c, an NPC's figure fits her build
+
+The owner (Tân) asked for this PR, verbatim: "Thêm PR vóc dáng", after his art direction in `docs/superpowers/specs/2026-12-22-p7art-direction-notes.md`. **The numbers below wait for his approval; no code before that.**
+
+**Why.** Build, height, weight and measurements are rolled independently, so a heavy-set NPC can be 174 cm and 55 kg, and one NPC in three has no measurements. Descriptions (D5) and pictures (P7-ART) need a figure that agrees with itself.
+
+**Order.** D1b → **D1c** `feat/p7desc-d1c-figure` → D2. D1b does not change. D1c starts from `main` after the D1b merge.
+
+**Data (TRIAL)**, in `npc-generator.json`. `appearance.heightCm`, `weightKg` and `measurements` leave the file; a new closed `figure` object takes their place. Height is 155–180 cm for every build.
+
+| Build | BMI | Waist (cm) | Weight that follows (kg) |
+|---|---|---|---|
+| very_slim | 17.0–18.4 | 56–60 | 41–60 |
+| slim | 18.5–20.4 | 60–65 | 44–66 |
+| average | 20.5–23.4 | 66–72 | 49–76 |
+| sturdy | 23.5–25.9 | 72–78 | 56–84 |
+| broad | 26.0–28.9 | 78–85 | 62–94 |
+| heavy_set | 29.0–34.0 | 86–98 | 70–110 |
+
+| Size | Share | Bust: chest minus waist (cm) | Hips: hips minus waist (cm) |
+|---|---|---|---|
+| small / narrow | 30 % | 14–17 | 22–24 |
+| medium | 45 % | 19–23 | 26–30 |
+| large / wide | 25 % | 26–32 | 33–40 |
+
+**Rules.**
+1. Bust and hips are rolled independently of each other and of the build, so a slim NPC can have a large bust and wide hips.
+2. Weight = BMI × height², rounded to a whole kg. BMI is stored ×10 as an integer.
+3. Every new NPC has measurements, with `disclosure: "unknown"` as today. The profile still hides the numbers until they are known.
+4. The main random stream keeps its three draws for these fields (height, BMI, waist). Bust and hips use their own stream, `<npcId>:figure`. So every other generated value stays identical: name, age, skills, traits, value, wage, rivals, lot price, and the skin, hair, face and build of the same NPC.
+5. No new save key, no ruleset change, no upgrade. Owned NPCs keep their stored figures. An NPC still on offer in a save from between D1b and D1c shows her new figure.
+6. The picture size is read back from the numbers: bust below 18 is small, below 25 medium, else large; hips below 25 narrow, below 32 medium, else wide. An NPC without measurements counts as medium. D5 adds this function with its first user, the Figure text; D1c does not add unused code.
+
+**Files.** `npc-generator.json`, `data/validate.ts`, `world/npc-generator.ts`, and the tests that pin generated figures. Step 0 lists these file:line, as for every PR; the Orchestrator supplies the list from a trial run.
+
+**Tests.** Over 200 seeds × every source and slot: height, BMI, waist, bust and hips lie in the ranges of that NPC's build; every build, bust size and hip size appears; at least one slim NPC has both a large bust and wide hips; every generated profile is valid; every field except height, weight and measurements equals the D1b output. The validator refuses a missing or extra build, reversed or out-of-limit ranges, and shares that do not add up to 100.
