@@ -29,3 +29,15 @@ Claude's proposals, not yet confirmed:
 - Ointment I/II/III made at the Hospital or Drug Store, like the Heal Potions.
 - P7-DESC stores scent and its effect on men already in the game; client tastes and Brothel work wait for P7-F, which adds Brothel posts.
 - Frames ship empty; art comes at P7-ART. Claude does not draw nude or sexual images or write prompts for them.
+
+More owner direction, Tân 2026-12-22:
+- **Pheromone:** "Cả lợi lẫn hại". It brings risk (more harassment, faster wear, more NTR risk) and benefit (better intimacy with the Player, later Brothel earnings).
+- **Outfits, three kinds:**
+  - Work: made for one profession and boosts that profession only, verbatim: "Nếu như làm nghề khác với đồ thì sẽ ko đc bonus buff".
+  - Casual: for unimportant routine work; easy to find; adds comfort and beauty.
+  - Lewd: for work such as the Brothel; strongly attracts men. A Light Mind NPC dislikes it and gets a debuff; a Dark Mind NPC gets the opposite.
+- **Exposure:** each outfit has its own level. More exposure means easier work and more harassment.
+- **Underwear:** its own layer; each kind gives comfort or desire.
+- **Accessories:** adult toys, necklace, ring, perfume and similar items support the NPC.
+
+Facts on `main`: necklace, ring and earrings already exist; clothing gives skill stats for any post, not for one profession; NPCs have no comfort stat (proposal: comfort lowers Stress). Underwear was placed in P6-C on 2026-11-11 ("P6-C with 18+ items (Recommended)").
