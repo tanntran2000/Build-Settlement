@@ -81,3 +81,5 @@ Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông
 **G1 spec APPROVED 2026-12-22**, Tân verbatim: "Duyệt spec v0.2". Plan written: `docs/superpowers/plans/2026-12-22-p7desc-body-outfits.md` on `docs/p7-npc-design`, five PRs D1–D5, waiting for his approval. The plan lists 7 points where it differs from the spec (saved weekly load, one-ointment check, allowed Encounters above 80 affection, counter keys, sale scent, surgery timing, Casual notice). After approval: send D1 Step 0 to T3 on TUF.
 
 **Plan APPROVED 2026-12-22**, Tân verbatim: "Duyệt plan, giao D1" (includes the 7 differences). D1 Step 0 brief: `docs/codex-handoff/carry-over/briefs/p7desc-d1-step0-tuf.md`.
+
+**D1 Step 0 decisions APPROVED 2026-12-22**, Tân verbatim: "Duyệt cả 4 theo A" (plan Correction 1): 95 paths; split into D1a (data) and D1b (state + upgrade); reuse the `p7e-e4b` folder on TUF, delete nothing; contract details, `appearance.outfit` stays `role_default`. D1a brief: `briefs/p7desc-d1a-tuf.md` (RED, GREEN, gates, smoke and push in one turn).
