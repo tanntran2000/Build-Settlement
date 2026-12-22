@@ -1,0 +1,37 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const assert = require('node:assert/strict');
+const file = path.join(process.argv[2], 'tests/e2e/npc-ntr.spec.ts');
+const raw = fs.readFileSync(file);
+const bom = raw.subarray(0, 3).equals(Buffer.from([239, 187, 191]));
+const original = raw.subarray(bom ? 3 : 0).toString('utf8');
+const crlf = original.includes('\r\n');
+let text = original.replace(/\r\n/g, '\n');
+const sha = value => crypto.createHash('sha256').update(value).digest('hex');
+const pre = sha(text);
+assert.equal(pre, '21431499804d567c8245b346a7eac4d6a89b9aec308d44327aaf2c622fcf5ae8', 'Accepted pre-fix test SHA-256; refuse a second run');
+assert(!text.includes('\r'), 'No lone CR');
+const old = "    const styles = await detail.locator('[style]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style'))); expect(styles.join(' ')).not.toMatch(/NaN|Infinity/);\n";
+const replacement = `    const how = detail.getByRole('group', { name: 'How it happened', exact: true }); await expect(how).toBeVisible();
+    await expect(how.getByRole('meter')).toHaveCount(3);
+    for (const name of ['Together', 'Cheating', 'Shared']) {
+      const meter = how.getByRole('meter', { name, exact: true }); await expect(meter).toHaveAttribute('aria-valuenow', '0');
+      const computedWidth = await meter.evaluate(element => Number.parseFloat(getComputedStyle(element).width));
+      expect(Number.isFinite(computedWidth), name + ' has a finite computed width').toBe(true); expect(computedWidth, name + ' empty width').toBe(0);
+    }
+`;
+assert.equal(text.split(old).length, 2, 'Unique vacuous E04 assertion');
+text = text.replace(old, replacement);
+const anchor = "  test('E4B_E05 History removes per-part counters while preserving general past and recent20', async ({ page }) => {\n";
+assert.equal(text.split(anchor).length, 2, 'Unique E05 insertion anchor');
+const additions = fs.readFileSync(path.join(__dirname, 'fix1-cases.txt'), 'utf8').replace(/\r\n/g, '\n');
+assert(!text.includes('E4B_FIX1_RESET'), 'Fix-1 cases are new');
+assert(additions.endsWith('\n') && !additions.endsWith('\n\n'), 'One final newline in additions');
+text = text.replace(anchor, additions + anchor);
+assert(text.endsWith('\n') && !text.endsWith('\n\n'), 'One final newline');
+const output = (bom ? '\ufeff' : '') + (crlf ? text.replace(/\n/g, '\r\n') : text);
+fs.writeFileSync(file, output, 'utf8');
+assert.equal(fs.readFileSync(file, 'utf8'), output, 'Exact write');
+console.log(JSON.stringify({ file: 'tests/e2e/npc-ntr.spec.ts', pre, post: sha(text), eol: crlf ? 'crlf' : 'lf', bom, newCasesPerDesktopWidth: 2, strengthened: 'E4B_E04' }));

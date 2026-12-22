@@ -23,3 +23,17 @@ Owner release 1129fe6061e3178d5f8486d7470a327bc66df6eb approved household.spec.t
 All final gates passed 7/7 (unit 4,843/4,843, architecture 154/154, lint/typecheck 0). Full CI smoke restarted from the beginning and passed 604/604 in 26.8 minutes, including Household 2/2 and focused browser 138/138. First-download passed 11/11 at 209,860 B gzip. The regular push and ls-remote exited 0 and verified refs/heads/feat/p7e-e4b-ntr-body-history at fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee. Worktree clean. No PR, force, timing run, assertion change or repository deletion.
 
 Prior HOLD/report/patch preserved in delivery/green-hold-1/ and delivery/runner/released/. Both required 1280 screenshots remain at delivery root. Final manifests and file inventory cover the delivery; no passing trace was copied. Relay p7e-e4b/ add/overwrite only. This entry supersedes historical HOLD instructions above.
+
+## TASK-18 fix-1 active — full smoke
+
+Release 214c24408e2a48abdb5319bd2073e5104f7792af. RED:142/4/138, all four failures expected (RESET and HEADER at both desktop widths), strengthened E04 passed twice. Both stale part and item were observed; Count text heights were 41.390625 vs Act19 at1280 and75.1875 vs22 at1600. Two oversized reset traces are external, paths/bytes/hashes in delivery/fix1/RED-RESULTS.json.
+
+Fixed only NpcActionsPanel.svelte and NpcBodyHistory.svelte after RED; only test edit is authorized E04 strengthening plus four new cases. Focused typecheck/lint0,unit56/56,browser142/142. Updated grid/details screenshots are saved in delivery/fix1/ and delivery/. Count now has one line (19=19 at1280,22=22 at1600); no overflow. Raw reports and edit hashes are in delivery/fix1/.
+
+Commit cf39bd46bfe8eb26fa11356bffcd24ade3039390,tree9ec781f99f85c5a2285fad27e0edabee6a35af90,parentfd2034bb. Clean. Fix3paths,+69/-3;wholePR16paths,+641/-26. Gates e4b-fix1-gates passed7/7 (full unit4843/4843,architecture154/154). Full smoke e4b-fix1-smoke started2026-12-22T00:26:27.740Z and is still active. First-download and push are pending its result. Do not reuse labels or rerun one-time helpers. Stop/HOLD at any unexpected failure. No passing traces copied; no repository deletion; no PR opened. PR151 is linked to this thread.
+
+## TASK-18 fix-1 complete — pushed
+
+Commit cf39bd46bfe8eb26fa11356bffcd24ade3039390,tree9ec781f99f85c5a2285fad27e0edabee6a35af90. Full smoke e4b-fix1-smoke passed608/608 in26.3minutes and verified the tested head/tree and clean worktree. All142focused cases passed again within it, including RESET/HEADER4/4 and E04 2/2. First-download e4b-fix1-size passed11/11 at209871B gzip. The regular fast-forward push and ls-remote e4b-fix1-push exited0 and verified refs/heads/feat/p7e-e4b-ntr-body-history atcf39bd46. PR151 link refreshed;no new PR or force.
+
+The committed full-smoke screenshots were preserved before size ran and match the visually inspected focused captures. Full report delivery/fix1/FIX1-REPORT.md;structuredresults delivery/GREEN-RESULTS.json. Previous GREEN r1 evidence is in delivery/green-r1-accepted/. Two new oversized RED reset traces remain external with exact paths and SHA in delivery/fix1/RED-RESULTS.json. Final inventory/manifests cover every retained file;no passing traces;no repository deletion;reclaimed0B. Relay p7e-e4b/ add/overwrite only. This entry supersedes the active/pending status above.

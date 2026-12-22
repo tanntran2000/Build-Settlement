@@ -1,0 +1,163 @@
+{
+    "status":  "EXPECTED_RED",
+    "head":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+    "total":  142,
+    "failed":  4,
+    "passed":  138,
+    "playwrightUnexpected":  4,
+    "unexpectedFindings":  [
+
+                           ],
+    "skipped":  0,
+    "flaky":  0,
+    "globalErrors":  [
+
+                     ],
+    "e04":  [
+                {
+                    "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_E04 empty body has finite zero bars and no recorded partners",
+                    "status":  "expected",
+                    "result":  "passed"
+                },
+                {
+                    "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_E04 empty body has finite zero bars and no recorded partners",
+                    "status":  "expected",
+                    "result":  "passed"
+                }
+            ],
+    "failures":  [
+                     {
+                         "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX1_RESET action selections reset after revisions in the same sheet",
+                         "kind":  "reset",
+                         "width":  1280,
+                         "intended":  true,
+                         "errors":  [
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  90,
+                                                             "line":  236
+                                                         },
+                                            "message":  "Error: E4B_FIX1_RESET: Intimacy returns to Hand after a revision\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a part\u0027, exact: true }).getByLabel(\u0027Intimacy part\u0027, { exact: true })\nExpected: \u001b[32m\"hand\"\u001b[39m\nReceived: \u001b[31m\"mouth\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - E4B_FIX1_RESET: Intimacy returns to Hand after a revision locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a part\u0027, exact: true }).getByLabel(\u0027Intimacy part\u0027, { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a part\u0027, exact: true }).getByLabel(\u0027Intimacy part\u0027, { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to \u003cselect class=\"svelte-bms1wb\" id=\"part-npc_w1_guild_0\"\u003e…\u003c/select\u003e\u001b[22m\n\u001b[2m       - unexpected value \"mouth\"\u001b[22m\n\n\n  234 |     await expect(intimacy).toBeVisible();\n  235 |     const actualPart = await part.inputValue();\n\u003e 236 |     await expect.soft(part, \u0027E4B_FIX1_RESET: Intimacy returns to Hand after a revision\u0027).toHaveValue(\u0027hand\u0027);\n      |                                                                                          ^\n  237 |     await keyActivate(page, intimacy.getByRole(\u0027button\u0027, { name: \u0027Cancel intimacy\u0027, exact: true }));\n  238 |     const gift = actions.getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true });\n  239 |     const item = gift.getByLabel(\u0027Storage item\u0027, { exact: true });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:236:90"
+                                        },
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  104,
+                                                             "line":  249
+                                                         },
+                                            "message":  "Error: E4B_FIX1_RESET: Gift returns to the first storage item after a revision\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true }).getByLabel(\u0027Storage item\u0027, { exact: true })\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"2\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - E4B_FIX1_RESET: Gift returns to the first storage item after a revision locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true }).getByLabel(\u0027Storage item\u0027, { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true }).getByLabel(\u0027Storage item\u0027, { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to \u003cselect class=\"svelte-bms1wb\" id=\"gift-npc_w1_guild_0\"\u003e…\u003c/select\u003e\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  247 |     await expect(gift).toBeVisible();\n  248 |     const actualItem = await item.inputValue();\n\u003e 249 |     await expect.soft(item, \u0027E4B_FIX1_RESET: Gift returns to the first storage item after a revision\u0027).toHaveValue(\u00271\u0027);\n      |                                                                                                        ^\n  250 |     await info.attach(\u0027reset-selections-\u0027 + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: \u0027application/json\u0027 });\n  251 |     await keyActivate(page, gift.getByRole(\u0027button\u0027, { name: \u0027Cancel gift\u0027, exact: true }));\n  252 |     expect(await exportLife(page)).toStrictEqual(expected);\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:249:104"
+                                        }
+                                    ]
+                     },
+                     {
+                         "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1280px \u003e E4B_FIX1_HEADER Count header fits on one line",
+                         "kind":  "header",
+                         "width":  1280,
+                         "intended":  true,
+                         "errors":  [
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  90,
+                                                             "line":  268
+                                                         },
+                                            "message":  "Error: E4B_FIX1_HEADER: Count text stays on one line like Act\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: \u003c= \u001b[32m19\u001b[39m\nReceived:    \u001b[31m41.390625\u001b[39m\n\n  266 |     });\n  267 |     await info.attach(\u0027count-header-\u0027 + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: \u0027application/json\u0027 });\n\u003e 268 |     expect(metrics.textHeight, \u0027E4B_FIX1_HEADER: Count text stays on one line like Act\u0027).toBeLessThanOrEqual(actHeight);\n      |                                                                                          ^\n  269 |     expect(metrics.scrollWidth, \u0027E4B_FIX1_HEADER: Count fits its column\u0027).toBeLessThanOrEqual(metrics.clientWidth);\n  270 |     expect(await exportLife(page)).toStrictEqual(s);\n  271 |   });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:268:90"
+                                        }
+                                    ]
+                     },
+                     {
+                         "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX1_RESET action selections reset after revisions in the same sheet",
+                         "kind":  "reset",
+                         "width":  1600,
+                         "intended":  true,
+                         "errors":  [
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  90,
+                                                             "line":  236
+                                                         },
+                                            "message":  "Error: E4B_FIX1_RESET: Intimacy returns to Hand after a revision\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a part\u0027, exact: true }).getByLabel(\u0027Intimacy part\u0027, { exact: true })\nExpected: \u001b[32m\"hand\"\u001b[39m\nReceived: \u001b[31m\"mouth\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - E4B_FIX1_RESET: Intimacy returns to Hand after a revision locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a part\u0027, exact: true }).getByLabel(\u0027Intimacy part\u0027, { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a part\u0027, exact: true }).getByLabel(\u0027Intimacy part\u0027, { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to \u003cselect class=\"svelte-bms1wb\" id=\"part-npc_w1_guild_0\"\u003e…\u003c/select\u003e\u001b[22m\n\u001b[2m       - unexpected value \"mouth\"\u001b[22m\n\n\n  234 |     await expect(intimacy).toBeVisible();\n  235 |     const actualPart = await part.inputValue();\n\u003e 236 |     await expect.soft(part, \u0027E4B_FIX1_RESET: Intimacy returns to Hand after a revision\u0027).toHaveValue(\u0027hand\u0027);\n      |                                                                                          ^\n  237 |     await keyActivate(page, intimacy.getByRole(\u0027button\u0027, { name: \u0027Cancel intimacy\u0027, exact: true }));\n  238 |     const gift = actions.getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true });\n  239 |     const item = gift.getByLabel(\u0027Storage item\u0027, { exact: true });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:236:90"
+                                        },
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  104,
+                                                             "line":  249
+                                                         },
+                                            "message":  "Error: E4B_FIX1_RESET: Gift returns to the first storage item after a revision\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveValue\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true }).getByLabel(\u0027Storage item\u0027, { exact: true })\nExpected: \u001b[32m\"1\"\u001b[39m\nReceived: \u001b[31m\"2\"\u001b[39m\nTimeout:  5000ms\n\nCall log:\n\u001b[2m  - E4B_FIX1_RESET: Gift returns to the first storage item after a revision locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true }).getByLabel(\u0027Storage item\u0027, { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator(\u0027[data-life-view=\"characters\"]\u0027).getByRole(\u0027region\u0027, { name: \u0027Character window\u0027, exact: true }).getByTestId(\u0027npc-sheet\u0027).getByRole(\u0027region\u0027, { name: \u0027Actions for Rhea\u0027, exact: true }).getByRole(\u0027group\u0027, { name: \u0027Choose a gift\u0027, exact: true }).getByLabel(\u0027Storage item\u0027, { exact: true })\u001b[22m\n\u001b[2m    14 × locator resolved to \u003cselect class=\"svelte-bms1wb\" id=\"gift-npc_w1_guild_0\"\u003e…\u003c/select\u003e\u001b[22m\n\u001b[2m       - unexpected value \"2\"\u001b[22m\n\n\n  247 |     await expect(gift).toBeVisible();\n  248 |     const actualItem = await item.inputValue();\n\u003e 249 |     await expect.soft(item, \u0027E4B_FIX1_RESET: Gift returns to the first storage item after a revision\u0027).toHaveValue(\u00271\u0027);\n      |                                                                                                        ^\n  250 |     await info.attach(\u0027reset-selections-\u0027 + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: \u0027application/json\u0027 });\n  251 |     await keyActivate(page, gift.getByRole(\u0027button\u0027, { name: \u0027Cancel gift\u0027, exact: true }));\n  252 |     expect(await exportLife(page)).toStrictEqual(expected);\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:249:104"
+                                        }
+                                    ]
+                     },
+                     {
+                         "title":  "npc-ntr.spec.ts \u003e E4b Body history and Date at 1600px \u003e E4B_FIX1_HEADER Count header fits on one line",
+                         "kind":  "header",
+                         "width":  1600,
+                         "intended":  true,
+                         "errors":  [
+                                        {
+                                            "location":  {
+                                                             "file":  "C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts",
+                                                             "column":  90,
+                                                             "line":  268
+                                                         },
+                                            "message":  "Error: E4B_FIX1_HEADER: Count text stays on one line like Act\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: \u003c= \u001b[32m22\u001b[39m\nReceived:    \u001b[31m75.1875\u001b[39m\n\n  266 |     });\n  267 |     await info.attach(\u0027count-header-\u0027 + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: \u0027application/json\u0027 });\n\u003e 268 |     expect(metrics.textHeight, \u0027E4B_FIX1_HEADER: Count text stays on one line like Act\u0027).toBeLessThanOrEqual(actHeight);\n      |                                                                                          ^\n  269 |     expect(metrics.scrollWidth, \u0027E4B_FIX1_HEADER: Count fits its column\u0027).toBeLessThanOrEqual(metrics.clientWidth);\n  270 |     expect(await exportLife(page)).toStrictEqual(s);\n  271 |   });\n    at C:\\Users\\ADMIN\\.t3\\worktrees\\Build-Settlement\\p7e-e4b\\tests\\e2e\\npc-ntr.spec.ts:268:90"
+                                        }
+                                    ]
+                     }
+                 ],
+    "artifacts":  [
+                      {
+                          "test":  "reset-1280",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\red\\reset-1280\\error-context.md",
+                          "bytes":  24484,
+                          "sha256":  "09D30D72AEE3D9EFDF1619034B8927E6399C40AE17ADDD308498DA4285B6EA1C"
+                      },
+                      {
+                          "test":  "reset-1280",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b-large-traces\\fix1\\red\\reset-1280\\trace.zip",
+                          "bytes":  6162434,
+                          "sha256":  "0B7CE1BDF0443F7C63532E7666D9BF8C5F571F8D33EF3C1FFD1A4BBEC7C44335"
+                      },
+                      {
+                          "test":  "header-1280",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\red\\header-1280\\error-context.md",
+                          "bytes":  28444,
+                          "sha256":  "FAC84E456284CA90C5768F5706100BF69BA777F87C89660956B8E1F0401622B3"
+                      },
+                      {
+                          "test":  "header-1280",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\red\\header-1280\\trace.zip",
+                          "bytes":  763823,
+                          "sha256":  "F8F29BB7FA6A676FC24D323B40576EC3B0F77002A589DAA7EA20AB47C7CF9005"
+                      },
+                      {
+                          "test":  "reset-1600",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\red\\reset-1600\\error-context.md",
+                          "bytes":  24484,
+                          "sha256":  "427FCD6CB97ECA53B74F9ECD16C28654DE7B326466335872B4A9DA4796B2898F"
+                      },
+                      {
+                          "test":  "reset-1600",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b-large-traces\\fix1\\red\\reset-1600\\trace.zip",
+                          "bytes":  5718841,
+                          "sha256":  "7B917C5269DC37D2470258CE993C3B4918CBBC628395BA1E76CBCC6B357799C5"
+                      },
+                      {
+                          "test":  "header-1600",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\red\\header-1600\\error-context.md",
+                          "bytes":  28442,
+                          "sha256":  "7364D7EE3140E0A71E020255B47E0F60FB8F485997269811859DDCDB07858E49"
+                      },
+                      {
+                          "test":  "header-1600",
+                          "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\fix1\\red\\header-1600\\trace.zip",
+                          "bytes":  723676,
+                          "sha256":  "377D9BEA8F4C0A7523D184DD5812B6BA51455795042C9FB45346957B30F8B7BE"
+                      }
+                  ],
+    "childExitCode":  1,
+    "runnerExitCode":  0,
+    "source":  "runner/e4b-fix1-red-e2e.txt"
+}

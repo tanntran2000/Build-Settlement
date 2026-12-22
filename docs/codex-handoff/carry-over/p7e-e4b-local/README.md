@@ -1,13 +1,11 @@
-# E4b GREEN r1 — passed and pushed
+# E4b TASK-18 fix-1 — passed and pushed
 
-Read delivery/GREEN-REPORT.md and delivery/GREEN-RESULTS.json. The complete delivery is C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery.
+Read delivery/fix1/FIX1-REPORT.md and delivery/GREEN-RESULTS.json. Commit: cf39bd46bfe8eb26fa11356bffcd24ade3039390. Tree: 9ec781f99f85c5a2285fad27e0edabee6a35af90. Parent: fd2034bb. The feature worktree is clean.
 
-Commits: 842508078ba206e87de5aec9be54e92ac123bb75 (tree c606efe23869160dcf1daeeda490708337382f0e), then fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee (final tree 715546e709b897d7c9be598cd03ceda5ccdf680b).
+RED: 142 total, 4 intended failed, 138 passed. Only RESET and HEADER failed at 1280/1600; strengthened E04 already passed twice. GREEN: typecheck/lint 0, unit 56/56, browser 142/142. Gates: 7/7, including full unit 4,843/4,843 and architecture 154/154. Full smoke: 608/608. First-download: 11/11 at 209,871 B gzip.
 
-Final gates: 7/7, full unit 4,843/4,843, architecture 154/154, lint/typecheck exit 0. Full smoke: 604/604, including Household 2/2 and all 138 focused browser cases. First-download: 11/11, 209,860 B gzip. The regular push verified refs/heads/feat/p7e-e4b-ntr-body-history at fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee. Worktree clean; no PR.
+Push and ls-remote verified refs/heads/feat/p7e-e4b-ntr-body-history at cf39bd46bfe8eb26fa11356bffcd24ade3039390. No force or new PR. Fix: 3 paths, +69/−3; complete PR: 16 paths, +641/−26. Updated grid/details screenshots are in delivery/fix1/ and delivery/. Earlier accepted GREEN r1 evidence is preserved in delivery/green-r1-accepted/.
 
-Correction 20 adds only exact: true to the Household History selector. Its byte-exact script hash and one-path commit are recorded in delivery/GREEN-R1-RELEASE.json. The previous HOLD report and original patch are preserved in delivery/green-hold-1/; the old marker is in delivery/runner/released/. The historical failure diagnostics remain in delivery/smoke-hold/. No active HOLD remains.
-
-Both required screenshots remain at delivery/npc-ntr-body-history-1280.png and delivery/npc-ntr-body-details-1280.png. Every draft file is below 5,000,000 B, with no passing-run traces. The two oversized accepted-RED failure traces stay outside this folder; paths and hashes are in delivery/ACCEPTED-RED.json. Both E4a/E4b worktrees remain for their owner/review reasons. Reclaimed storage: 0 B.
+All draft files are below 5 MB, with no passing-run traces. Oversized failure traces remain external, recorded in delivery/fix1/RED-RESULTS.json and delivery/ACCEPTED-RED.json. Manifests cover the final inventory. No repository deletion or cleanup; E4a/E4b remain for their owner/review reasons. Storage reclaimed: 0 B.
 
 Next action under two minutes: relay p7e-e4b/ add/overwrite only.

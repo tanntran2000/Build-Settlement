@@ -1,8 +1,8 @@
 diff --git a/packages/ui/src/NpcActionsPanel.svelte b/packages/ui/src/NpcActionsPanel.svelte
-index a9b13cf0..8339ee6f 100644
+index a9b13cf0..a9edec87 100644
 --- a/packages/ui/src/NpcActionsPanel.svelte
 +++ b/packages/ui/src/NpcActionsPanel.svelte
-@@ -10,7 +10,16 @@
+@@ -10,7 +10,17 @@
    let mode: 'gift' | 'intimacy' | null = null;
    let itemId = '';
    let part: SexPart = 'hand';
@@ -12,7 +12,8 @@ index a9b13cf0..8339ee6f 100644
 +  let seenRevision = -1;
 +  $: if (seenNpc !== npc || seenRevision !== session.city.revision) {
 +    seenNpc = npc; seenRevision = session.city.revision;
-+    dateVenue = 'tavern'; mode = null;
++    dateVenue = 'tavern'; mode = null; part = 'hand';
++    itemId = String(session.city.society!.items.storage[0]?.item.id ?? '');
 +  }
 +  $: hasBrothel = session.city.tiles.some(tile => tile.building?.typeId === 'brothel');
 +  $: if (!hasBrothel && dateVenue === 'brothel') dateVenue = 'tavern';
@@ -20,7 +21,7 @@ index a9b13cf0..8339ee6f 100644
    $: storage = session.city.society!.items.storage;
    $: if (!storage.some(row => String(row.item.id) === itemId)) itemId = storage[0] ? String(storage[0].item.id) : '';
    $: target = session.npcs.find(row => row.character.id === session.player.actions.pending?.npcId);
-@@ -19,7 +28,7 @@
+@@ -19,7 +29,7 @@
    function start(action: InteractionAction) {
      if (!view.buttons.find(row => row.action === action)?.enabled) return;
      if (action === 'gift' || action === 'intimacy') mode = action;
@@ -29,7 +30,7 @@ index a9b13cf0..8339ee6f 100644
    }
    function confirm() {
      if (!mode || !view.buttons.find(row => row.action === mode)?.enabled) return;
-@@ -30,13 +39,24 @@
+@@ -30,13 +40,24 @@
  <section class="actions" aria-label={'Actions for ' + npc.character.name}>
    <h4>Actions</h4>
    <p>Actions {view.left}/{view.budget}</p>
@@ -55,7 +56,7 @@ index a9b13cf0..8339ee6f 100644
          {#if button.reason}<p id={'action-' + npc.character.id + '-' + button.action}>{button.reason}</p>{/if}
          {#if button.band}<p data-consent-band>{button.band}</p><ul data-consent-factors>{#each button.factors ?? [] as factor}<li>{factor}</li>{/each}</ul>{/if}
        </div>
-@@ -72,6 +92,7 @@
+@@ -72,6 +93,7 @@
    .actions { margin-top: 16px; min-width: 0; overflow-wrap: anywhere; }
    .action-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; }
    .action-list > div, .refusal { min-width: 0; }
@@ -65,7 +66,7 @@ index a9b13cf0..8339ee6f 100644
    p, ul { margin-block: 6px; } label { display: block; }
 diff --git a/packages/ui/src/NpcBodyHistory.svelte b/packages/ui/src/NpcBodyHistory.svelte
 new file mode 100644
-index 00000000..49a88b24
+index 00000000..b2be7100
 --- /dev/null
 +++ b/packages/ui/src/NpcBodyHistory.svelte
 @@ -0,0 +1,99 @@
@@ -165,7 +166,7 @@ index 00000000..49a88b24
 +  .together { background: var(--ink-gain); } .cheating { background: var(--ink-loss); } .shared { background: var(--ink); }
 +  table { width: 100%; table-layout: fixed; border-collapse: collapse; }
 +  th, td { padding: 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--ink-muted); overflow-wrap: anywhere; }
-+  th:nth-child(2), td:nth-child(2) { width: 3rem; }
++  th:nth-child(2), td:nth-child(2) { width: calc(5ch + 16px); white-space: nowrap; }
 +  :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
 +</style>
 diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
@@ -691,7 +692,7 @@ index 1251956d..a5f1a78a 100644
 +  await keyActivate(page, submit); expect(await exportLife(page)).toStrictEqual(blocked);
 +}
 diff --git a/tests/e2e/npc-ntr.spec.ts b/tests/e2e/npc-ntr.spec.ts
-index 4d4c1bed..0927c5e9 100644
+index 4d4c1bed..921992e7 100644
 --- a/tests/e2e/npc-ntr.spec.ts
 +++ b/tests/e2e/npc-ntr.spec.ts
 @@ -1,13 +1,13 @@
@@ -721,7 +722,7 @@ index 4d4c1bed..0927c5e9 100644
        await expect(relationship(page).getByRole('button', { name: 'Plead', exact: true })).toHaveCount(0);
      }
    });
-@@ -151,3 +152,144 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
+@@ -151,3 +152,209 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
      expect(await exportLife(page)).toStrictEqual(s);
    });
  });
@@ -774,8 +775,73 @@ index 4d4c1bed..0927c5e9 100644
 +    const input = ntrBodyFixture(); input.npcs[0].body = {}; const s = await openNtr(page, ntrCodec(input)); await openBody(page);
 +    const detail = await bodyDetails(page, 'Mouth'); await expect(detail.getByText('No recorded partners', { exact: true })).toHaveCount(3);
 +    for (const name of ['Together', 'Cheating', 'Shared']) await expect(detail.getByText(name + ': 0', { exact: true })).toBeVisible();
-+    const styles = await detail.locator('[style]').evaluateAll(nodes => nodes.map(n => n.getAttribute('style'))); expect(styles.join(' ')).not.toMatch(/NaN|Infinity/);
++    const how = detail.getByRole('group', { name: 'How it happened', exact: true }); await expect(how).toBeVisible();
++    await expect(how.getByRole('meter')).toHaveCount(3);
++    for (const name of ['Together', 'Cheating', 'Shared']) {
++      const meter = how.getByRole('meter', { name, exact: true }); await expect(meter).toHaveAttribute('aria-valuenow', '0');
++      const computedWidth = await meter.evaluate(element => Number.parseFloat(getComputedStyle(element).width));
++      expect(Number.isFinite(computedWidth), name + ' has a finite computed width').toBe(true); expect(computedWidth, name + ' empty width').toBe(0);
++    }
 +    await expect(detail.getByRole('table', { name: 'Mouth acts', exact: true }).getByRole('row')).toHaveCount(4); expect(await exportLife(page)).toStrictEqual(s);
++  });
++  test('E4B_FIX1_RESET action selections reset after revisions in the same sheet', async ({ page }, info) => {
++    const input = ntrBodyFixture();
++    input.city.society!.items.storage = [
++      { item: { id: 1, defId: 'common-ring' }, expiresWeek: input.city.world.week + 2 },
++      { item: { id: 2, defId: 'common-ring' }, expiresWeek: input.city.world.week + 2 },
++    ];
++    input.city.society!.items.nextItemId = 3;
++    const s = ntrCodec(input), id = s.npcs[0].character.id;
++    const first = ntrAct(s, 'NPC_ACTION', { npcId: id, action: 'talk' }).next;
++    const expected = ntrAct(first, 'NPC_ACTION', { npcId: id, action: 'talk' }).next;
++    await openNtr(page, s);
++    const actions = ntrSheet(page).getByRole('region', { name: 'Actions for Rhea', exact: true });
++    const intimacy = actions.getByRole('group', { name: 'Choose a part', exact: true });
++    const part = intimacy.getByLabel('Intimacy part', { exact: true });
++    await expect(actions).toBeVisible();
++    await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
++    await expect(intimacy).toBeVisible(); await part.selectOption('mouth'); await expect(part).toHaveValue('mouth');
++    await keyActivate(page, actions.getByRole('button', { name: 'Talk (1 action)', exact: true }));
++    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(first.city.revision));
++    await expect(intimacy).toBeHidden();
++    await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
++    await expect(intimacy).toBeVisible();
++    const actualPart = await part.inputValue();
++    await expect.soft(part, 'E4B_FIX1_RESET: Intimacy returns to Hand after a revision').toHaveValue('hand');
++    await keyActivate(page, intimacy.getByRole('button', { name: 'Cancel intimacy', exact: true }));
++    const gift = actions.getByRole('group', { name: 'Choose a gift', exact: true });
++    const item = gift.getByLabel('Storage item', { exact: true });
++    await keyActivate(page, actions.getByRole('button', { name: 'Gift (1 action)', exact: true }));
++    await expect(gift).toBeVisible(); await expect(item).toHaveValue('1');
++    await item.selectOption('2'); await expect(item).toHaveValue('2');
++    await keyActivate(page, actions.getByRole('button', { name: 'Talk (1 action)', exact: true }));
++    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(expected.city.revision));
++    await expect(gift).toBeHidden();
++    await keyActivate(page, actions.getByRole('button', { name: 'Gift (1 action)', exact: true }));
++    await expect(gift).toBeVisible();
++    const actualItem = await item.inputValue();
++    await expect.soft(item, 'E4B_FIX1_RESET: Gift returns to the first storage item after a revision').toHaveValue('1');
++    await info.attach('reset-selections-' + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: 'application/json' });
++    await keyActivate(page, gift.getByRole('button', { name: 'Cancel gift', exact: true }));
++    expect(await exportLife(page)).toStrictEqual(expected);
++  });
++  test('E4B_FIX1_HEADER Count header fits on one line', async ({ page }, info) => {
++    const s = await openNtr(page, ntrBodyFixture()); await openBody(page); const detail = await bodyDetails(page, 'Mouth');
++    const table = detail.getByRole('table', { name: 'Mouth acts', exact: true });
++    const count = table.getByRole('columnheader', { name: 'Count', exact: true });
++    const act = table.getByRole('columnheader', { name: 'Act', exact: true });
++    await expect(count).toBeVisible(); await expect(act).toBeVisible();
++    const metrics = await count.evaluate(element => {
++      const range = document.createRange(); range.selectNodeContents(element);
++      return { textHeight: range.getBoundingClientRect().height, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
++    });
++    const actHeight = await act.evaluate(element => {
++      const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect().height;
++    });
++    await info.attach('count-header-' + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: 'application/json' });
++    expect(metrics.textHeight, 'E4B_FIX1_HEADER: Count text stays on one line like Act').toBeLessThanOrEqual(actHeight);
++    expect(metrics.scrollWidth, 'E4B_FIX1_HEADER: Count fits its column').toBeLessThanOrEqual(metrics.clientWidth);
++    expect(await exportLife(page)).toStrictEqual(s);
 +  });
 +  test('E4B_E05 History removes per-part counters while preserving general past and recent20', async ({ page }) => {
 +    const s = await openNtr(page, ntrBodyFixture());

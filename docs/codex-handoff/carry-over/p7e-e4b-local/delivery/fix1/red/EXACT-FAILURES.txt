@@ -1,0 +1,139 @@
+npc-ntr.spec.ts > E4b Body history and Date at 1280px > E4B_FIX1_RESET action selections reset after revisions in the same sheet
+Error: E4B_FIX1_RESET: Intimacy returns to Hand after a revision
+
+[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+Locator:  locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a part', exact: true }).getByLabel('Intimacy part', { exact: true })
+Expected: [32m"hand"[39m
+Received: [31m"mouth"[39m
+Timeout:  5000ms
+
+Call log:
+[2m  - E4B_FIX1_RESET: Intimacy returns to Hand after a revision locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a part', exact: true }).getByLabel('Intimacy part', { exact: true }) with timeout 5000ms[22m
+[2m  - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a part', exact: true }).getByLabel('Intimacy part', { exact: true })[22m
+[2m    14 × locator resolved to <select class="svelte-bms1wb" id="part-npc_w1_guild_0">…</select>[22m
+[2m       - unexpected value "mouth"[22m
+
+
+  234 |     await expect(intimacy).toBeVisible();
+  235 |     const actualPart = await part.inputValue();
+> 236 |     await expect.soft(part, 'E4B_FIX1_RESET: Intimacy returns to Hand after a revision').toHaveValue('hand');
+      |                                                                                          ^
+  237 |     await keyActivate(page, intimacy.getByRole('button', { name: 'Cancel intimacy', exact: true }));
+  238 |     const gift = actions.getByRole('group', { name: 'Choose a gift', exact: true });
+  239 |     const item = gift.getByLabel('Storage item', { exact: true });
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:236:90
+
+Error: E4B_FIX1_RESET: Gift returns to the first storage item after a revision
+
+[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+Locator:  locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a gift', exact: true }).getByLabel('Storage item', { exact: true })
+Expected: [32m"1"[39m
+Received: [31m"2"[39m
+Timeout:  5000ms
+
+Call log:
+[2m  - E4B_FIX1_RESET: Gift returns to the first storage item after a revision locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a gift', exact: true }).getByLabel('Storage item', { exact: true }) with timeout 5000ms[22m
+[2m  - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a gift', exact: true }).getByLabel('Storage item', { exact: true })[22m
+[2m    14 × locator resolved to <select class="svelte-bms1wb" id="gift-npc_w1_guild_0">…</select>[22m
+[2m       - unexpected value "2"[22m
+
+
+  247 |     await expect(gift).toBeVisible();
+  248 |     const actualItem = await item.inputValue();
+> 249 |     await expect.soft(item, 'E4B_FIX1_RESET: Gift returns to the first storage item after a revision').toHaveValue('1');
+      |                                                                                                        ^
+  250 |     await info.attach('reset-selections-' + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: 'application/json' });
+  251 |     await keyActivate(page, gift.getByRole('button', { name: 'Cancel gift', exact: true }));
+  252 |     expect(await exportLife(page)).toStrictEqual(expected);
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:249:104
+
+
+npc-ntr.spec.ts > E4b Body history and Date at 1280px > E4B_FIX1_HEADER Count header fits on one line
+Error: E4B_FIX1_HEADER: Count text stays on one line like Act
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+Expected: <= [32m19[39m
+Received:    [31m41.390625[39m
+
+  266 |     });
+  267 |     await info.attach('count-header-' + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: 'application/json' });
+> 268 |     expect(metrics.textHeight, 'E4B_FIX1_HEADER: Count text stays on one line like Act').toBeLessThanOrEqual(actHeight);
+      |                                                                                          ^
+  269 |     expect(metrics.scrollWidth, 'E4B_FIX1_HEADER: Count fits its column').toBeLessThanOrEqual(metrics.clientWidth);
+  270 |     expect(await exportLife(page)).toStrictEqual(s);
+  271 |   });
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:268:90
+
+
+npc-ntr.spec.ts > E4b Body history and Date at 1600px > E4B_FIX1_RESET action selections reset after revisions in the same sheet
+Error: E4B_FIX1_RESET: Intimacy returns to Hand after a revision
+
+[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+Locator:  locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a part', exact: true }).getByLabel('Intimacy part', { exact: true })
+Expected: [32m"hand"[39m
+Received: [31m"mouth"[39m
+Timeout:  5000ms
+
+Call log:
+[2m  - E4B_FIX1_RESET: Intimacy returns to Hand after a revision locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a part', exact: true }).getByLabel('Intimacy part', { exact: true }) with timeout 5000ms[22m
+[2m  - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a part', exact: true }).getByLabel('Intimacy part', { exact: true })[22m
+[2m    14 × locator resolved to <select class="svelte-bms1wb" id="part-npc_w1_guild_0">…</select>[22m
+[2m       - unexpected value "mouth"[22m
+
+
+  234 |     await expect(intimacy).toBeVisible();
+  235 |     const actualPart = await part.inputValue();
+> 236 |     await expect.soft(part, 'E4B_FIX1_RESET: Intimacy returns to Hand after a revision').toHaveValue('hand');
+      |                                                                                          ^
+  237 |     await keyActivate(page, intimacy.getByRole('button', { name: 'Cancel intimacy', exact: true }));
+  238 |     const gift = actions.getByRole('group', { name: 'Choose a gift', exact: true });
+  239 |     const item = gift.getByLabel('Storage item', { exact: true });
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:236:90
+
+Error: E4B_FIX1_RESET: Gift returns to the first storage item after a revision
+
+[2mexpect([22m[31mlocator[39m[2m).[22mtoHaveValue[2m([22m[32mexpected[39m[2m)[22m failed
+
+Locator:  locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a gift', exact: true }).getByLabel('Storage item', { exact: true })
+Expected: [32m"1"[39m
+Received: [31m"2"[39m
+Timeout:  5000ms
+
+Call log:
+[2m  - E4B_FIX1_RESET: Gift returns to the first storage item after a revision locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a gift', exact: true }).getByLabel('Storage item', { exact: true }) with timeout 5000ms[22m
+[2m  - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByTestId('npc-sheet').getByRole('region', { name: 'Actions for Rhea', exact: true }).getByRole('group', { name: 'Choose a gift', exact: true }).getByLabel('Storage item', { exact: true })[22m
+[2m    14 × locator resolved to <select class="svelte-bms1wb" id="gift-npc_w1_guild_0">…</select>[22m
+[2m       - unexpected value "2"[22m
+
+
+  247 |     await expect(gift).toBeVisible();
+  248 |     const actualItem = await item.inputValue();
+> 249 |     await expect.soft(item, 'E4B_FIX1_RESET: Gift returns to the first storage item after a revision').toHaveValue('1');
+      |                                                                                                        ^
+  250 |     await info.attach('reset-selections-' + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: 'application/json' });
+  251 |     await keyActivate(page, gift.getByRole('button', { name: 'Cancel gift', exact: true }));
+  252 |     expect(await exportLife(page)).toStrictEqual(expected);
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:249:104
+
+
+npc-ntr.spec.ts > E4b Body history and Date at 1600px > E4B_FIX1_HEADER Count header fits on one line
+Error: E4B_FIX1_HEADER: Count text stays on one line like Act
+
+[2mexpect([22m[31mreceived[39m[2m).[22mtoBeLessThanOrEqual[2m([22m[32mexpected[39m[2m)[22m
+
+Expected: <= [32m22[39m
+Received:    [31m75.1875[39m
+
+  266 |     });
+  267 |     await info.attach('count-header-' + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: 'application/json' });
+> 268 |     expect(metrics.textHeight, 'E4B_FIX1_HEADER: Count text stays on one line like Act').toBeLessThanOrEqual(actHeight);
+      |                                                                                          ^
+  269 |     expect(metrics.scrollWidth, 'E4B_FIX1_HEADER: Count fits its column').toBeLessThanOrEqual(metrics.clientWidth);
+  270 |     expect(await exportLife(page)).toStrictEqual(s);
+  271 |   });
+    at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\tests\e2e\npc-ntr.spec.ts:268:90
+

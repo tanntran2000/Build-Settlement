@@ -1,0 +1,210 @@
+{
+    "status":  "PASS_GREEN_R1_PUSHED",
+    "release":  "1129fe6061e3178d5f8486d7470a327bc66df6eb",
+    "originalRelease":  "2d2877dca1bdbe6d9c8cff19f1f15584fda76f2b",
+    "correction":  20,
+    "model":  "gpt-6.1-sol",
+    "effort":  "xhigh",
+    "base":  "a098d4d962e27c52c590fdae30a208ff6441e96b",
+    "branch":  "feat/p7e-e4b-ntr-body-history",
+    "commits":  [
+                    {
+                        "sha":  "842508078ba206e87de5aec9be54e92ac123bb75",
+                        "tree":  "c606efe23869160dcf1daeeda490708337382f0e",
+                        "subject":  "feat(ui): ntr body history tab, report lines and brothel date (E4b)"
+                    },
+                    {
+                        "sha":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                        "tree":  "715546e709b897d7c9be598cd03ceda5ccdf680b",
+                        "subject":  "test(e2e): exact History tab selector beside Body history (E4b, Correction 20)"
+                    }
+                ],
+    "commit":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+    "tree":  "715546e709b897d7c9be598cd03ceda5ccdf680b",
+    "typecheckExitCode":  0,
+    "lintExitCode":  0,
+    "focusedUnit":  {
+                        "passed":  56,
+                        "evidence":  [
+                                         "green/unit-final.json",
+                                         "runner/e4b-gates-r1.txt"
+                                     ],
+                        "failed":  0,
+                        "total":  56,
+                        "standaloneHead":  "842508078ba206e87de5aec9be54e92ac123bb75",
+                        "reverifiedWithinFullUnitAtHead":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee"
+                    },
+    "focusedBrowser":  {
+                           "passed":  138,
+                           "evidence":  [
+                                            "green/browser-final.json",
+                                            "runner/e4b-smoke-r1.txt"
+                                        ],
+                           "failed":  0,
+                           "reverifiedWithinFullSmokeAtHead":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                           "total":  138,
+                           "flaky":  0,
+                           "skipped":  0
+                       },
+    "diff":  {
+                 "files":  16,
+                 "insertions":  575,
+                 "deletions":  26,
+                 "changedLines":  601,
+                 "newFiles":  [
+                                  {
+                                      "lines":  99,
+                                      "path":  "packages/ui/src/NpcBodyHistory.svelte"
+                                  }
+                              ],
+                 "allowlistPaths":  16,
+                 "correction20":  {
+                                      "path":  "tests/e2e/household.spec.ts",
+                                      "deletions":  1,
+                                      "insertions":  1
+                                  },
+                 "aboveAbout1500":  false,
+                 "evidence":  "DIFF-STAT.txt"
+             },
+    "gates":  {
+                  "status":  "PASS",
+                  "head":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                  "tree":  "715546e709b897d7c9be598cd03ceda5ccdf680b",
+                  "label":  "e4b-gates-r1",
+                  "commands":  [
+                                   "git diff --check origin/main...HEAD",
+                                   "npm run lint",
+                                   "npm run typecheck",
+                                   "npm run check:architecture",
+                                   "npm run test:architecture",
+                                   "npm test",
+                                   "npm run build"
+                               ],
+                  "exitCodes":  [
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0,
+                                    0
+                                ],
+                  "fullUnit":  {
+                                   "failed":  0,
+                                   "durationSeconds":  103.83,
+                                   "files":  213,
+                                   "total":  4843,
+                                   "passed":  4843
+                               },
+                  "architecture":  {
+                                       "cancelled":  0,
+                                       "failed":  0,
+                                       "skipped":  0,
+                                       "total":  154,
+                                       "passed":  154
+                                   },
+                  "typecheck":  {
+                                    "exitCode":  0,
+                                    "errors":  0,
+                                    "warnings":  0
+                                },
+                  "lintExitCode":  0,
+                  "cleanBeforeAndAfter":  true,
+                  "evidence":  "runner/e4b-gates-r1.txt",
+                  "utcStart":  "2026-12-21T23:06:23.794Z",
+                  "utcEnd":  "2026-12-21T23:09:19.254Z"
+              },
+    "smoke":  {
+                  "status":  "PASS",
+                  "head":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                  "tree":  "715546e709b897d7c9be598cd03ceda5ccdf680b",
+                  "label":  "e4b-smoke-r1",
+                  "total":  604,
+                  "passed":  604,
+                  "failed":  0,
+                  "skipped":  0,
+                  "flaky":  0,
+                  "completedRows":  604,
+                  "finalSuiteTotalsAvailable":  true,
+                  "childExitCode":  0,
+                  "runnerExitCode":  0,
+                  "reportedDuration":  "26.8m",
+                  "cleanBeforeAndAfter":  true,
+                  "retries":  0,
+                  "CI":  "1",
+                  "focusedBrowserPassed":  138,
+                  "householdPassed":  2,
+                  "householdResults":  [
+                                           "  ok 180 [chromium] › tests\\e2e\\household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1280 (3.9s)",
+                                           "  ok 181 [chromium] › tests\\e2e\\household.spec.ts:23:3 › renewal renders in the ledger, roster, sheet and Homes with a keyboard path at 1600 (3.7s)"
+                                       ],
+                  "evidence":  "runner/e4b-smoke-r1.txt",
+                  "utcStart":  "2026-12-21T23:09:24.783Z",
+                  "utcEnd":  "2026-12-21T23:36:17.126Z"
+              },
+    "firstDownload":  {
+                          "head":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                          "tree":  "715546e709b897d7c9be598cd03ceda5ccdf680b",
+                          "status":  "PASS",
+                          "stats":  {
+                                        "startTime":  "2026-12-21T23:36:31.908Z",
+                                        "duration":  21398.814,
+                                        "expected":  11,
+                                        "skipped":  0,
+                                        "unexpected":  0,
+                                        "flaky":  0
+                                    },
+                          "annotations":  [
+                                              {
+                                                  "type":  "first-download",
+                                                  "description":  "209860 B gzip: assets/index-BN5FMEjP.js, assets/index-DoJjWli4.css"
+                                              }
+                                          ],
+                          "capExclusiveBytes":  250000,
+                          "evidence":  [
+                                           "runner/e4b-size.txt",
+                                           "first-download.json"
+                                       ],
+                          "bytes":  209860,
+                          "assets":  [
+                                         "assets/index-BN5FMEjP.js",
+                                         "assets/index-DoJjWli4.css"
+                                     ]
+                      },
+    "remoteRef":  {
+                      "ref":  "refs/heads/feat/p7e-e4b-ntr-body-history",
+                      "sha":  "fd2034bbf6144edf4d00ba9134ca13f3ca3e9eee",
+                      "verified":  true,
+                      "evidence":  "runner/e4b-push.txt",
+                      "repository":  "https://github.com/tanntran2000/Build-Settlement.git",
+                      "pushExitCode":  0,
+                      "lsRemoteExitCode":  0,
+                      "force":  false,
+                      "pullRequestOpened":  false
+                  },
+    "cleanWorktree":  true,
+    "allowlistCount":  16,
+    "acceptedRedTestsUnchanged":  true,
+    "selectorChangeOnly":  true,
+    "assertionsOrExpectedValuesChanged":  false,
+    "passingTracesRetained":  0,
+    "screenshots":  [
+                        "npc-ntr-body-history-1280.png",
+                        "npc-ntr-body-details-1280.png"
+                    ],
+    "externalFailureTraces":  "ACCEPTED-RED.json",
+    "previousHold":  {
+                         "marker":  "runner/released/HOLD-e4b-household-pin.txt",
+                         "status":  "RELEASED_AND_RESOLVED",
+                         "householdPassed":  2,
+                         "originalFailures":  "smoke-hold/EXACT-FAILURES.txt",
+                         "report":  "green-hold-1/GREEN-REPORT.md"
+                     },
+    "delivery":  "C:/Users/ADMIN/.t3/local-drafts/p7e-e4b/delivery",
+    "fileBudget":  {
+                       "evidence":  "FILE-BUDGET.json",
+                       "limitExclusiveBytes":  5000000
+                   },
+    "bytesReclaimed":  0,
+    "next":  "Relay p7e-e4b/ add/overwrite only; no PR opened."
+}

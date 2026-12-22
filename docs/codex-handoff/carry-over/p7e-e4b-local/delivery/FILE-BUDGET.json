@@ -1,6 +1,6 @@
 {
     "status":  "PASS_DELIVERY_COMPLETE",
-    "fileCountInspected":  376,
+    "fileCountInspected":  477,
     "limitExclusiveBytes":  5000000,
     "filesAtOrAboveLimit":  [
 
@@ -12,11 +12,14 @@
                         "bytes":  4651370,
                         "path":  "C:\\Users\\ADMIN\\.t3\\local-drafts\\p7e-e4b\\delivery\\red-accepted\\r1\\browser-artifacts\\npc-ntr-E4b-Body-history-a-cf2c5-r-NPC-before-closing-intent-chromium\\trace.zip"
                     },
-    "retainedTraces":  "Accepted RED and original smoke HOLD failures only",
-    "oversizedRedFailureTracesOutsideDraft":  "ACCEPTED-RED.json",
-    "bytesReclaimed":  0,
+    "retainedTraces":  "Failure evidence from accepted RED, original smoke HOLD and fix-1 RED only",
+    "oversizedFailureTraceEvidence":  [
+                                          "ACCEPTED-RED.json",
+                                          "fix1/RED-RESULTS.json"
+                                      ],
     "screenshots":  [
-                        "npc-ntr-body-history-1280.png",
-                        "npc-ntr-body-details-1280.png"
-                    ]
+                        "fix1/npc-ntr-body-history-1280.png",
+                        "fix1/npc-ntr-body-details-1280.png"
+                    ],
+    "bytesReclaimed":  0
 }

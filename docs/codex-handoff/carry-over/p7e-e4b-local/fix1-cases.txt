@@ -1,0 +1,59 @@
+  test('E4B_FIX1_RESET action selections reset after revisions in the same sheet', async ({ page }, info) => {
+    const input = ntrBodyFixture();
+    input.city.society!.items.storage = [
+      { item: { id: 1, defId: 'common-ring' }, expiresWeek: input.city.world.week + 2 },
+      { item: { id: 2, defId: 'common-ring' }, expiresWeek: input.city.world.week + 2 },
+    ];
+    input.city.society!.items.nextItemId = 3;
+    const s = ntrCodec(input), id = s.npcs[0].character.id;
+    const first = ntrAct(s, 'NPC_ACTION', { npcId: id, action: 'talk' }).next;
+    const expected = ntrAct(first, 'NPC_ACTION', { npcId: id, action: 'talk' }).next;
+    await openNtr(page, s);
+    const actions = ntrSheet(page).getByRole('region', { name: 'Actions for Rhea', exact: true });
+    const intimacy = actions.getByRole('group', { name: 'Choose a part', exact: true });
+    const part = intimacy.getByLabel('Intimacy part', { exact: true });
+    await expect(actions).toBeVisible();
+    await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+    await expect(intimacy).toBeVisible(); await part.selectOption('mouth'); await expect(part).toHaveValue('mouth');
+    await keyActivate(page, actions.getByRole('button', { name: 'Talk (1 action)', exact: true }));
+    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(first.city.revision));
+    await expect(intimacy).toBeHidden();
+    await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+    await expect(intimacy).toBeVisible();
+    const actualPart = await part.inputValue();
+    await expect.soft(part, 'E4B_FIX1_RESET: Intimacy returns to Hand after a revision').toHaveValue('hand');
+    await keyActivate(page, intimacy.getByRole('button', { name: 'Cancel intimacy', exact: true }));
+    const gift = actions.getByRole('group', { name: 'Choose a gift', exact: true });
+    const item = gift.getByLabel('Storage item', { exact: true });
+    await keyActivate(page, actions.getByRole('button', { name: 'Gift (1 action)', exact: true }));
+    await expect(gift).toBeVisible(); await expect(item).toHaveValue('1');
+    await item.selectOption('2'); await expect(item).toHaveValue('2');
+    await keyActivate(page, actions.getByRole('button', { name: 'Talk (1 action)', exact: true }));
+    await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', String(expected.city.revision));
+    await expect(gift).toBeHidden();
+    await keyActivate(page, actions.getByRole('button', { name: 'Gift (1 action)', exact: true }));
+    await expect(gift).toBeVisible();
+    const actualItem = await item.inputValue();
+    await expect.soft(item, 'E4B_FIX1_RESET: Gift returns to the first storage item after a revision').toHaveValue('1');
+    await info.attach('reset-selections-' + width, { body: JSON.stringify({ part: actualPart, itemId: actualItem }), contentType: 'application/json' });
+    await keyActivate(page, gift.getByRole('button', { name: 'Cancel gift', exact: true }));
+    expect(await exportLife(page)).toStrictEqual(expected);
+  });
+  test('E4B_FIX1_HEADER Count header fits on one line', async ({ page }, info) => {
+    const s = await openNtr(page, ntrBodyFixture()); await openBody(page); const detail = await bodyDetails(page, 'Mouth');
+    const table = detail.getByRole('table', { name: 'Mouth acts', exact: true });
+    const count = table.getByRole('columnheader', { name: 'Count', exact: true });
+    const act = table.getByRole('columnheader', { name: 'Act', exact: true });
+    await expect(count).toBeVisible(); await expect(act).toBeVisible();
+    const metrics = await count.evaluate(element => {
+      const range = document.createRange(); range.selectNodeContents(element);
+      return { textHeight: range.getBoundingClientRect().height, scrollWidth: element.scrollWidth, clientWidth: element.clientWidth };
+    });
+    const actHeight = await act.evaluate(element => {
+      const range = document.createRange(); range.selectNodeContents(element); return range.getBoundingClientRect().height;
+    });
+    await info.attach('count-header-' + width, { body: JSON.stringify({ ...metrics, actHeight }), contentType: 'application/json' });
+    expect(metrics.textHeight, 'E4B_FIX1_HEADER: Count text stays on one line like Act').toBeLessThanOrEqual(actHeight);
+    expect(metrics.scrollWidth, 'E4B_FIX1_HEADER: Count fits its column').toBeLessThanOrEqual(metrics.clientWidth);
+    expect(await exportLife(page)).toStrictEqual(s);
+  });
