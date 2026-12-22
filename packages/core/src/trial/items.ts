@@ -1,3 +1,4 @@
+import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
 import { npcCityPostActive } from '../mansion/rules.js';
 import { ntrPostSkills } from '../ntr/rules.js';
 import json from '../data/items.json' with { type: 'json' };
@@ -15,10 +16,14 @@ export type Category = 'material' | 'equipment' | 'accessory' | 'outfit' | 'cons
 export type Slot = 'weapon' | 'earrings' | 'necklace' | 'ring' | 'hand' | 'top' | 'bottom' | 'shoes' | 'set' | 'nipple' | 'vagina' | 'anus';
 export type Skill = 'management' | 'technical' | 'medical' | 'combat' | 'negotiation';
 export type Skills = Record<Skill, number>;
+export type OutfitStyle = 'work' | 'casual' | 'lewd';
+export type WorkGroup = keyof NpcConditionCatalog['workGroups'];
 export interface ItemDefinition {
   name: string; category: Category; rarity: Rarity; kind?: 'player' | 'npc'; slot?: Slot;
   mainStat?: Skill; secondaryStat?: Skill; regen?: number; exclusiveClass?: string;
   trait?: string; basePriceMilli: number; building?: string[]; family?: MaterialFamily;
+  // NPC outfits only; a group belongs to work outfits only.
+  style?: OutfitStyle; group?: WorkGroup; exposure?: number; comfort?: number; beauty?: number;
 }
 export interface ItemTrial {
   marker: 'TRIAL'; bonuses: Record<Rarity,{main:number;secondary:number;regen:number}>;
@@ -175,9 +180,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is 
   } catch {return false;}
 }
 function applies(d:ItemDefinition,socialClass:string|null):boolean {return isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===socialClass);}
-export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null):Skills {
+// A work outfit helps only at a post of its own group.
+export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null,postTypeId?:string):Skills {
   const result={...base};
-  for(const d of worn)if(applies(d,socialClass)){
+  for(const d of worn)if(applies(d,socialClass)&&(!d.group||postTypeId!==undefined&&NPC_CONDITION.workGroups[d.group].includes(postTypeId))){
     const bonus=ITEM_TRIAL.bonuses[d.rarity],m=d.slot==='set'?ITEM_TRIAL.setMultiplier:1;
     if(d.mainStat)result[d.mainStat]+=bonus.main*m;
     if(d.secondaryStat)result[d.secondaryStat]+=bonus.secondary*m;
@@ -192,7 +198,7 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
-    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass));
+    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
     if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
   }
   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),

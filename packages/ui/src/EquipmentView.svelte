@@ -3,7 +3,7 @@
  import { ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type ItemInstance, type Slot } from '@haven/core';
  import { executeCharacterLifeCommand } from '@haven/simulation';
  import ItemCard from './ItemCard.svelte';
- import { equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
+ import { basicSet, equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
  export let session:CharacterLifeSessionState;
  export let characterId:string;
  export let locked:boolean;
@@ -15,6 +15,7 @@
  $: kind=characterId===session.player.character.id?'player' as const:'npc' as const;
  $: totals=characterTotals(session,characterId);
  $: worn=items.equipped[characterId]??{};
+ $: basics=basicSet(session,characterId);
  function run(type:string,fields:Record<string,unknown>) {
    const r=executeCharacterLifeCommand(session,{type,expectedRevision:session.city.revision,...fields});
    error=r.success?'':itemError(r.error.code);if(r.success)onapply(r.next);return r.success;
@@ -56,6 +57,9 @@
    {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{/each}
   </section>
  </div>
+ {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p><p>Rags, bra and panties are her own. They take no inventory space.</p>
+  <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
+ </section>{/if}
  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>
  {#if view==='Inventory'}
   <h5>Inventory {items.inventory.length} / {ITEM_TRIAL.inventoryCap}</h5>

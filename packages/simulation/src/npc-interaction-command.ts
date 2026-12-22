@@ -1,6 +1,6 @@
 import {
   actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL,
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -46,15 +46,19 @@ function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 
 export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
   action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern'): void {
   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
+  const outfit = npcOutfit(session, npc);
   if (action === 'date') {
     const date = rules.actions.date;
     const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
-    relationship.affection = clamp(relationship.affection + delta);
+    relationship.affection = clamp(relationship.affection + delta + Math.floor(outfit.beauty / NPC_CONDITION.dateBeautyDivisor));
     npc.life.stress = clamp(npc.life.stress + date.stress);
     npc.life.mind = clamp(npc.life.mind + date.mind);
   } else {
     if (part === null) throw Error('Intimacy completion requires a part.');
+    // Her scent before the act counts, and only when she agreed.
+    if (!forced && npcScent(npc, outfit.style === 'lewd') === 'alluring')
+      relationship.affection = clamp(relationship.affection + NPC_CONDITION.scent.alluring.intimacyAffection);
     const intimacy = rules.actions.intimacy, [min, max] = intimacy.sexExp;
     const gain = min + Math.floor(npcLifeRandom(session.city.world.worldMetadata.worldSeed, `act:${week}:${seq}:sexExp`)() * (max - min + 1));
     const entry = npc.life.sexExp[part], tiers = ['novice', 'professional', 'expert'] as const;

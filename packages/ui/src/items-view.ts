@@ -1,7 +1,7 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { BASIC_PIECES, NPC_CONDITION, npcOutfit, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
@@ -19,17 +19,33 @@ function character(s: CharacterLifeSessionState,id:string) {
   return id===s.player.character.id?s.player.character:s.npcs.find(n=>n.character.id===id)!.character;
 }
 function worn(s:CharacterLifeSessionState,id:string) { return Object.values(s.city.society!.items.equipped[id]??{}).map(i=>ITEM_CATALOG[i.defId]); }
+// Work outfits help at her current post only.
+function postType(s:CharacterLifeSessionState,id:string):string|undefined {
+  const tileId=s.npcs.find(n=>n.character.id===id)?.postTileId;
+  return tileId?s.city.tiles.find(t=>t.id===tileId)?.building?.typeId:undefined;
+}
 export function characterTotals(s:CharacterLifeSessionState,id:string) {
-  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass);
+  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass,postType(s,id));
   return {skills:(Object.keys(effective) as Skill[]).map(skill=>({skill,base:c.skills[skill],value:effective[skill],bonus:effective[skill]-c.skills[skill]})),
     regen:player?1+defs.reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0):null};
 }
 export function itemPreview(s:CharacterLifeSessionState,id:string,d:ItemDefinition) {
   const c=character(s,id), social=id===s.player.character.id?null:c.socialClass;
-  const before=effectiveSkills(c.skills,worn(s,id),social);
+  const before=effectiveSkills(c.skills,worn(s,id),social,postType(s,id));
   const removed=d.slot==='set'?['set','top','bottom','shoes']:['top','bottom','shoes'].includes(d.slot??'')?[d.slot,'set']:[d.slot];
-  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social);
+  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social,postType(s,id));
   return (Object.keys(before) as Skill[]).map(skill=>({skill,before:before[skill],after:after[skill]}));
+}
+export function outfitLines(d:ItemDefinition):string[] {
+  if(!d.style)return [];
+  const kind=d.style==='work'?`Work outfit · ${itemTitle(d.group!)} posts only`:`${itemTitle(d.style)} outfit`;
+  return [kind,`Exposure ${d.exposure} · Comfort ${d.comfort} · Beauty ${d.beauty}`];
+}
+export function basicSet(s:CharacterLifeSessionState,id:string) {
+  const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
+  const outfit=npcOutfit(s,npc),state=outfit.naked?['Naked']:[...(outfit.braless?['Braless']:[]),...(outfit.pantieless?['Pantieless']:[])];
+  return {pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
+    line:[`Exposure ${outfit.exposure} of ${NPC_CONDITION.exposure.cap}`,...state].join(' · ')};
 }
 export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean {
   if(filter==='Player'||filter==='NPC')return d.kind===filter.toLowerCase();
@@ -39,7 +55,7 @@ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean 
 export function materialRows(items:ItemsState) {
   return Object.entries(items.materials).map(([id,count])=>({id,name:ITEM_CATALOG[id].name,rarity:itemTitle(ITEM_CATALOG[id].rarity),count})).sort((a,b)=>a.name.localeCompare(b.name));
 }
-export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
+export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
 
 export function parseItemCount(text:string,available:number):number|null {
   if(!/^\d+$/.test(text))return null;const count=Number(text);
@@ -132,7 +148,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
       return {capacity:0,reason};
     }
     const {npc,worn}=postedEquipment(city,roster,tileId);
-    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
+    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass,b.typeId)[b.typeId==='smithy'?'technical':'medical']:0;
     return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
   } catch {
     // Imported checkpoints can exceed safe arithmetic in the weekly projection.

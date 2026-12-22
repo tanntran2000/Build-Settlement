@@ -1,6 +1,6 @@
 <script lang="ts">
   import { ITEM_TRIAL, type ItemDefinition } from '@haven/core';
-  import { itemPresentation, itemTitle, craftingHint } from './items-view.js';
+  import { itemPresentation, itemTitle, craftingHint, outfitLines } from './items-view.js';
   import { formatMilli } from './milli-format.js';
   export let definition:ItemDefinition;
   export let preview:{skill:string;before:number;after:number}[]=[];
@@ -20,6 +20,7 @@
   {#if definition.kind}<p>{itemTitle(definition.kind)} · {itemTitle(definition.slot??'')}</p>{/if}
   {#if look.exclusive}<p>{look.exclusive}</p>{/if}
   {#if definition.mainStat}<p>{itemTitle(definition.mainStat)} +{ITEM_TRIAL.bonuses[definition.rarity].main*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{#if definition.secondaryStat} · {itemTitle(definition.secondaryStat)} +{ITEM_TRIAL.bonuses[definition.rarity].secondary*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{/if}</p>{/if}
+  {#each outfitLines(definition) as line}<p>{line}</p>{/each}
   {#if definition.regen}<p>Regen +{definition.regen*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}/week</p>{/if}
   {#if definition.slot==='set'}<p>Covers Top, Bottom and Shoes.</p>{/if}
   {#if hint}<p>{hint}</p>{/if}

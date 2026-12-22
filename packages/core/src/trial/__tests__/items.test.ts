@@ -20,7 +20,7 @@ it('applies Exclusive bonuses only to the matching class and ignores closed slot
  expect(api.effectiveSkills(base,[{...d,slot:'nipple'}],'makers')).toEqual(base);
 });
 it('multiplies set main, secondary and Player regen by three',()=>{
- expect(api.effectiveSkills(base,[api.ITEM_CATALOG['rare-set']],null)).toEqual({...base,management:62,negotiation:53});
+ expect(api.effectiveSkills(base,[api.ITEM_CATALOG['rare-set']],null,'farm')).toEqual({...base,management:62,negotiation:53});
  const r=createCharacterLifeSession(0,{...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Ana'});if(!r.success)throw Error();const s=r.value;
  s.city.society!.items.equipped.player={set:{id:1,defId:'common-set'}};s.city.society!.items.nextItemId=2;
  const ctx=api.buildItemWeekContext(s);expect(ctx.playerRegen).toBe(3);expect(ctx.playerSkills.management).toBe(s.player.character.skills.management+6);

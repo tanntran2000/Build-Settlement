@@ -342,3 +342,32 @@ it('reuses checked action and notice fields through the public command boundary'
     expect.soft(bytes(input), label + ' preserves input bytes').toBe(before);
   }
 });
+function wearing(s: S, ids: readonly string[], mind = 50): S {
+  const { items } = s.city.society!, n = npc(s); n.life.mind = mind; n.condition = core.freshCondition(); delete items.equipped[n.character.id];
+  if (ids.length) items.equipped[n.character.id] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
+  return imported(s);
+}
+it('scent and a lewd outfit add the exact consent bonuses', () => { // D3_K01
+  const at = (ids: readonly string[], mind: number) => { const s = wearing(zero(), ids, mind); npc(s).character.relationshipToPlayer.affection = 45;
+    return [consent(s).percent, consent(s, 'intimacy').percent]; };
+  const [date, intimacy] = at([], 50); expect([date, intimacy]).toStrictEqual([45, 30]);
+  for (const [ids, mind, plus] of [[[], 80, [5, 5]], [['common-lewd-set'], 59, [0, 5]], [['common-lewd-set'], 60, [10, 15]], [['common-lewd-set'], 39, [0, 5]],
+    [['common-set-npc'], 80, [5, 5]], [['common-set-npc'], 79, [0, 0]]] as const) expect(at(ids, mind), ids.join() + mind).toStrictEqual([date + plus[0], intimacy + plus[1]]);
+  const heavy = wearing(zero(), ['common-lewd-set'], 90); npc(heavy).character.relationshipToPlayer.affection = 45; npc(heavy).condition.parts.hand.permanent = true;
+  expect([consent(heavy).percent, consent(heavy, 'intimacy').percent]).toStrictEqual([date, intimacy + 5]);
+});
+it('a Date gains affection from outfit beauty', () => { // D3_K02
+  const gain = (ids: readonly string[]) => { const s = wearing(winDate(), ids), before = npc(s).character.relationshipToPlayer.affection;
+    const next = act(s, 'date'); expect(next.player.actions.entries.at(-1)!.outcome).toBe('done'); return npc(next).character.relationshipToPlayer.affection - before; };
+  const bare = gain([]);
+  expect(gain(['epic-top-npc', 'epic-bottom-npc', 'epic-shoes-npc'])).toBe(bare + 2); expect(gain(['rare-top', 'rare-bottom', 'rare-shoes'])).toBe(bare + 1);
+  expect(gain(['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'])).toBe(bare); expect(gain(['common-lewd-set'])).toBe(bare);
+});
+it('an alluring NPC gains affection 2 from accepted Intimacy, not from forced', () => { // D3_K03
+  const affection = (s: S) => npc(s).character.relationshipToPlayer.affection;
+  const accepted = (mind: number) => { const s = wearing(fixture(1, seedFor(2, 0, 'consent', 95, true)), [], mind); for (const key of core.REQUIRED_RELATIONSHIP) npc(s).character.relationshipToPlayer[key] = 80;
+    npc(s).character.relationshipToPlayer.resentment = 0; const next = act(imported(s), 'intimacy', { part: 'vagina' }); expect(next.player.actions.entries.at(-1)!.outcome).toBe('done'); return affection(next) - 80; };
+  expect(accepted(80) - accepted(79)).toBe(2);
+  const forced = (mind: number) => { const s = wearing(forceFixture(true, 'intimacy', 'vagina'), [], mind); return affection(ok(s, 'ANSWER_REFUSAL', { choice: 'force' }).next) - affection(s); };
+  expect(forced(80)).toBe(forced(79));
+});

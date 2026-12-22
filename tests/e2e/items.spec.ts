@@ -72,7 +72,7 @@ test('C3 Player and NPC silhouettes have their distinct accessible labels',async
 });
 
 test('C2 UI buy, keyboard equip and next Farm report show the post effect',async({page})=>{
-  let s=funded();s.npcs[0].character.skills.management=49;
+  let s=funded(84);s.npcs[0].character.skills.management=49;
   s=act(s,'ASSIGN_NPC',{npcId:s.npcs[0].character.id,tileId:'field-1'});
   const index=s.city.society!.items.market.findIndex(o=>o.defId==='rare-set');expect(index).toBeGreaterThanOrEqual(0);
   const expectedBuy=act(s,'BUY_ITEM',{offerIndex:index});
@@ -245,4 +245,23 @@ test('Review F1 Destroy restores keyboard focus after removal, Cancel and Escape
     return {connected:active?.isConnected??false,visible:!!active?.getClientRects().length&&style?.visibility!=='hidden'&&style?.display!=='none',insideEquipment:e.contains(active)};
   })).toEqual({connected:true,visible:true,insideEquipment:true});
   expect(await exportLife(page)).toEqual(act(s,'DESTROY_ITEM',{itemId:item.id}));
+});
+
+test('D3_E01 basic set, outfit card and exposure at 1280px',async({page})=>{
+  const s=funded(),npc=s.npcs[0],id=npc.character.id,{items}=s.city.society!;
+  items.inventory=[{id:1,defId:'epic-top-npc'},{id:2,defId:'rare-craft-set'}];items.nextItemId=3;
+  await importLife(page,s);let panel=await inventory(page,id);let basic=panel.getByRole('region',{name:'Basic set',exact:true});
+  await expect(basic.getByText('Exposure 2 of 4',{exact:true})).toBeVisible();
+  await expect(panel.getByRole('article',{name:'Fine Craft Set',exact:true}).getByText('Work outfit · Craft posts only',{exact:true})).toBeVisible();
+  await expect(panel.getByRole('article',{name:ITEM_CATALOG['epic-top-npc'].name,exact:true}).getByText('Exposure 1 · Comfort 3 · Beauty 10',{exact:true})).toBeVisible();
+  let expected=s;
+  for(const piece of ['rags','bra','panties']){
+    const off=basic.getByRole('button',{name:`Take off ${piece}`,exact:true});await off.focus();await page.keyboard.press('Enter');
+    expected=act(expected,'SET_BASIC',{npcId:id,piece,on:false});
+    await expect(basic.getByRole('button',{name:`Put on ${piece}`,exact:true})).toBeVisible();
+  }
+  await expect(basic.getByText('Exposure 4 of 4 · Naked',{exact:true})).toBeVisible();
+  expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
+  expect(await exportLife(page)).toEqual(expected);
+  panel=await inventory(page);basic=panel.getByRole('region',{name:'Basic set',exact:true});await expect(basic).toHaveCount(0);
 });

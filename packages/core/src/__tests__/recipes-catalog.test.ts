@@ -15,14 +15,18 @@ const load = () => {
   expect(validation.validateRecipes).toBeTypeOf('function');
   return JSON.parse(readFileSync(new URL('../data/recipes.json',import.meta.url),'utf8'));
 };
-it('has exactly one non-Legendary wearable per slot, tier and wearer', () => {
+it('has exactly one non-Legendary wearable per slot, tier and wearer, except the seven NPC sets per tier', () => {
   const wearables=Object.values(core.ITEM_CATALOG).filter(d=>d.slot&&d.rarity!=='legendary');
-  expect(wearables).toHaveLength(54);
-  for(const slot of slots)for(const rarity of tiers)for(const kind of ['player','npc'])expect(wearables.filter(d=>d.slot===slot&&d.rarity===rarity&&d.kind===kind)).toHaveLength(1);
+  expect(wearables).toHaveLength(72);
+  // NPC sets: one per work group plus one lewd set, in every tier.
+  for(const slot of slots)for(const rarity of tiers)for(const kind of ['player','npc'])expect(wearables.filter(d=>d.slot===slot&&d.rarity===rarity&&d.kind===kind)).toHaveLength(slot==='set'&&kind==='npc'?7:1);
 });
-it('preserves all 22 historical non-Legendary and four Legendary definitions byte for byte', () => {
+it('preserves 18 historical non-Legendary and four Legendary definitions byte for byte and restyles four', () => {
   const originalIds=['common-weapon','rare-weapon','common-earrings','rare-earrings','common-necklace','rare-necklace','common-ring','rare-ring','common-hand','rare-hand','common-top','rare-top','common-bottom','rare-bottom','common-shoes','rare-shoes','epic-weapon','epic-top','epic-hand','epic-necklace','wardens-oath','crown-of-embers','ironhide-gloves','ledger-of-plenty','common-set','rare-set'];
-  expect(hash(Object.fromEntries(originalIds.map(id=>[id,core.ITEM_CATALOG[id]])))).toBe('1413b93d1dbd2392ed64fa8b847cc6ad6a69cc57371b0c7d8b459580d9b72b25');
+  // P7-DESC D3 gives the four NPC outfits a style: rare-top, rare-bottom and rare-shoes lose their skills, rare-set keeps them.
+  const restyled=['rare-top','rare-bottom','rare-shoes','rare-set'];
+  expect(hash(Object.fromEntries(originalIds.filter(id=>!restyled.includes(id)).map(id=>[id,core.ITEM_CATALOG[id]])))).toBe('7324ee5afb959ca5ad135dfe46307d9ab43c975479941b9cdc72ac44b5857dd5');
+  expect(restyled.map(id=>[core.ITEM_CATALOG[id].style,core.ITEM_CATALOG[id].mainStat])).toEqual([['casual',undefined],['casual',undefined],['casual',undefined],['work','management']]);
 });
 it('gives each new definition the approved id, stats, name, regen and price', () => {
   const newDefinitions=Object.entries(core.ITEM_CATALOG).filter(([id])=>/-(player|npc)$/.test(id));
@@ -30,8 +34,9 @@ it('gives each new definition the approved id, stats, name, regen and price', ()
   for(const [id,d] of newDefinitions){
     const slot=d.slot!,rarity=d.rarity as typeof tiers[number];
     expect(id).toBe(`${rarity}-${slot}-${d.kind}`);
-    expect(d.mainStat).toBe(core.ITEM_CATALOG[`common-${slot}`].mainStat);
-    expect(d.secondaryStat).toBe(rarity==='common'?undefined:core.ITEM_CATALOG[`rare-${slot}`].secondaryStat);
+    const casual=d.kind==='npc'&&['top','bottom','shoes'].includes(slot),player=core.ITEM_CATALOG[slot==='set'?'rare-set-player':`rare-${slot}-player`]??core.ITEM_CATALOG[`rare-${slot}`];
+    expect(d.mainStat).toBe(casual?undefined:core.ITEM_CATALOG[`common-${slot}`].mainStat);
+    expect(d.secondaryStat).toBe(casual||rarity==='common'?undefined:player.secondaryStat);
     expect(d.regen).toBe(d.kind==='player'?{common:1,rare:2,epic:3}[rarity]:undefined);
     const name=slot==='set'?{common:'Travelling Set',rare:'Steward Set',epic:'Noble Set'}[rarity]:`${{common:'Plain',rare:'Fine',epic:'Masterwork'}[rarity]} ${slot[0].toUpperCase()+slot.slice(1)}`;
     expect(d.name).toBe((d.kind==='player'?"Lord's ":"Retainer's ")+name);
@@ -62,9 +67,9 @@ it.each([
   const copy=loadItems();copy.definitions[id].family=family;
   expect(()=>validation.validateItems(copy)).toThrow(message);
 });
-it('validates all 47 recipes and recursively freezes both public views', () => {
+it('validates all 59 recipes and recursively freezes both public views', () => {
   const copy=load();expect(validation.validateRecipes(copy)).toEqual({recipes:core.RECIPES,CRAFT_TRIAL:core.CRAFT_TRIAL});
-  expect(Object.keys(core.RECIPES)).toHaveLength(47);
+  expect(Object.keys(core.RECIPES)).toHaveLength(59);
   const frozen=(value:unknown)=>{if(value&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);Object.values(value).forEach(frozen);}};
   frozen(core.RECIPES);frozen(core.CRAFT_TRIAL);
 });
@@ -79,8 +84,8 @@ it('contains eight 2-to-1 same-family one-tier refinements and no Legendary outp
     expect(r.feeMilli).toBe(output.rarity==='rare'?1000:3000);
   }
 });
-it('contains 38 upgrades keeping slot and wearer with one matching material', () => {
-  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(38);
+it('contains 50 upgrades keeping slot and wearer with one matching material', () => {
+  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(50);
   for(const [id,r] of upgrade){
     expect(id).toBe(`upgrade-${r.output}`);expect(r.inputs).toHaveLength(2);expect(r.inputs.map(i=>i.count)).toEqual([1,1]);
     const item=core.ITEM_CATALOG[r.inputs[0].defId],material=core.ITEM_CATALOG[r.inputs[1].defId],output=core.ITEM_CATALOG[r.output];
@@ -102,7 +107,7 @@ it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store', 
   }
 });
 it('pins RECIPES and the exact CRAFT_TRIAL decision', () => {
-  load();expect(hash(core.RECIPES)).toBe('7ccddfc8953ff24d17edf085224ffa8d9937a93080f6021d6379a38e11cc8065');
+  load();expect(hash(core.RECIPES)).toBe('01bcbd1f161613006bc4374f0e91e228d8bf7a4c3b99a783e8803270734918d8');
   expect(hash(core.CRAFT_TRIAL)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
   expect(core.CRAFT_TRIAL).toEqual({marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}});
 });

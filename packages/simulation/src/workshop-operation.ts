@@ -14,7 +14,7 @@ function postContext(state:TileTrialState,context:ItemWeekContext|readonly World
   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
   for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
-    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass));
+    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
     if(!skills)continue;
     postSkills[npc.postTileId]=skills;
     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);

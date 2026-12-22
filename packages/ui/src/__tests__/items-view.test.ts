@@ -137,3 +137,25 @@ it.each([['easy', 2], ['normal', 1]] as const)('forecasts %s Hospital recovery u
   expect(v.healthLine(session)).toBe('Health 50 / 100 · Regen +' + regen + '/week');
   expect(session).toStrictEqual(before);
 });
+it('describes NPC outfits on the card and nothing on other items', async () => { // D3_V01
+  const v = await view(), lines = (id: string) => v.outfitLines(ITEM_CATALOG[id]);
+  expect(lines('epic-top-npc')).toEqual(['Casual outfit', 'Exposure 1 · Comfort 3 · Beauty 10']);
+  expect(lines('rare-craft-set')).toEqual(['Work outfit · Craft posts only', 'Exposure 0 · Comfort 0 · Beauty 0']);
+  expect(lines('rare-lewd-set')).toEqual(['Lewd outfit', 'Exposure 3 · Comfort 0 · Beauty 0']);
+  for (const id of ['common-top', 'common-set', 'common-weapon-npc', 'iron']) expect(lines(id)).toEqual([]);
+});
+it('lists the basic set of an NPC with her exposure and state', async () => { // D3_V02
+  const v = await view(), s = session(), npc = s.npcs[0], line = (rags: boolean, bra: boolean, panties: boolean) => {
+    npc.condition.basics = { rags, bra, panties }; return v.basicSet(s, npc.character.id)!.line; };
+  expect(v.basicSet(s, 'player')).toBeNull();
+  expect(line(true, true, true)).toBe('Exposure 2 of 4');
+  expect(v.basicSet(s, npc.character.id)!.pieces).toEqual([{ piece: 'rags', on: true }, { piece: 'bra', on: true }, { piece: 'panties', on: true }]);
+  expect(line(true, false, false)).toBe('Exposure 3 of 4 · Braless · Pantieless'); expect(line(false, false, false)).toBe('Exposure 4 of 4 · Naked');
+});
+it('previews a work set only at a post of its group', async () => { // D3_V03
+  const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id;
+  const gain = (defId: string) => v.itemPreview(s, id, ITEM_CATALOG[defId]).find(row => row.skill === ITEM_CATALOG[defId].mainStat)!;
+  npc.postTileId = null; expect(gain('rare-set').after).toBe(gain('rare-set').before);
+  const tile = s.city.tiles.find(row => row.id === 'field-1')!; expect(tile.building!.typeId).toBe('farm'); npc.postTileId = 'field-1';
+  expect(gain('rare-set').after).toBe(Math.min(100, gain('rare-set').before + 12)); expect(gain('rare-craft-set').after).toBe(gain('rare-craft-set').before);
+});
