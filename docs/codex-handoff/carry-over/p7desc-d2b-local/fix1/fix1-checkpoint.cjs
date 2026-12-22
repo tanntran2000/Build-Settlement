@@ -1,0 +1,47 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const cp = require('node:child_process');
+const assert = require('node:assert/strict');
+const root = __dirname;
+const gitRaw = (...args) => cp.execFileSync('git', args, { windowsHide: true });
+const git = (...args) => gitRaw(...args).toString('utf8').trim();
+const json = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+const write = (file, value) => fs.writeFileSync(path.join(root, file), typeof value === 'string' || Buffer.isBuffer(value) ? value : JSON.stringify(value, null, 2) + '\n');
+const mode = process.argv[2];
+if (mode === 'red-product') {
+  const r = json('RED-results.json');
+  assert.equal(r.numTotalTests, 34); assert.equal(r.numFailedTests, 2); assert.equal(r.numPassedTests, 32);
+  const failures = r.testResults.flatMap(file => file.assertionResults).filter(test => test.status === 'failed');
+  assert.equal(failures.length, 2);
+  assert(failures.every(test => test.title.startsWith('D2_Y10 ') && test.failureMessages.every(message => message.includes('strictly equal'))));
+  write('RED-AUDIT.md', '# Fix-1 RED\n\nAt 0c57d0d6, only the released tests patch was applied. No build ran at RED. Exactly 2 failed and 32 passed (34), exit 1. Both D2_Y10 failures are retained warning rows for the cancelled NPC. One compares [null, null, []]; one expects only the other NPC warning. The other 32 cases already pass because D2b is implemented at the released base. No fixture, timeout or threshold changed. See RED-results.json and runner/fix1-red.txt.\n');
+  write('PRODUCT-REVIEW.md', '# Fix-1 review\n\nThe released product patch is adopted unchanged. It records only NPC ids whose non-null next-week plan is removed by the existing route check after the body step. Filtering removes only warning rows for those ids. Other NPC warnings and every resolved-event row keep their values and order. The resulting report is frozen by the existing code. No draw, outcome, state schema, threshold or timer changes.\n\nThe old route check also ran when no plan existed. In valid state a choice belongs to a plan; NTR resolution clears that pair. The new guard therefore preserves valid-state cleanup while identifying actual cancellations. D2_Y10 covers both keeping and removing warnings and the two-NPC isolation case; D2_Y08 still covers a surviving plan and warning.\n\nSource verification used codebase-memory Tier 2, generation 2026-12-22T14:38:43Z, project haven-d2b-fix1: runInteractionWeek source and outbound depth-1 trace, clearNtrPlanOutsideRoute source. Product paths had no recorded coverage gap. The test subtree is excluded, so the test source was read directly, including complete fixture validation and the modified cases. Coverage is best effort; exact diff and executed tests provide final evidence.\n\nNo new review delegate: this is the released fix pass for TASK-27 after the prior branch review. Differences from the draft: none.\n');
+  gitRaw('apply', '--check', path.join(root, 'd2b-fix1-product.patch'));
+  gitRaw('apply', path.join(root, 'd2b-fix1-product.patch'));
+  assert.deepEqual(git('diff', '--name-only').split(/\r?\n/), ['packages/simulation/src/__tests__/npc-horny-week.test.ts', 'packages/simulation/src/npc-interaction-week.ts']);
+  gitRaw('diff', '--check');
+  fs.appendFileSync(path.join(root, 'progress-fix1.md'), 'Step 2 RED: exactly 2 failed, 32 passed; both retained-warning assertions fail as expected. Product patch read critically and applied unchanged.\n');
+  console.log(JSON.stringify({ red: { failed: 2, passed: 32, total: 34 }, failures: failures.map(test => test.title), productApplied: true, draftDifferences: [] }));
+} else if (mode === 'green') {
+  const r = json('GREEN-results.json');
+  assert.equal(r.numTotalTests, 34); assert.equal(r.numFailedTests, 0); assert.equal(r.numPassedTests, 34); assert.equal(r.success, true);
+  const t = r.testResults.flatMap(file => file.assertionResults).find(test => test.title.startsWith('D2_Y11 500 fixed seeds'));
+  assert(t && t.status === 'passed');
+  const message = fs.readFileSync(path.join(root, 'commit-fix1.txt'));
+  assert.equal(message.toString('utf8'), 'fix(simulation): drop the warning of a cancelled outsider event\n');
+  assert(!message.includes(13)); assert(!message.subarray(0, 3).equals(Buffer.from([239, 187, 191])));
+  gitRaw('apply', '--reverse', '--check', path.join(root, 'd2b-fix1-tests.patch'));
+  gitRaw('apply', '--reverse', '--check', path.join(root, 'd2b-fix1-product.patch'));
+  write('FOCUSED-SUMMARY.json', { base: git('rev-parse', 'HEAD'), total: 34, passed: 34, failed: 0, d2y11Ms: t.duration, redFailed: 2, redPassed: 32, productDraftDifferences: [] });
+  write('FIX1.patch', gitRaw('diff', '--binary', '0c57d0d6a260e349d98b7c181cab8458d9656001'));
+  fs.appendFileSync(path.join(root, 'progress-fix1.md'), 'Step 2 GREEN: 34/34 passed; D2_Y11 ' + t.duration + ' ms. Exact released patches verified with reverse --check. Commit message UTF-8 LF, no BOM verified.\n');
+  console.log(JSON.stringify({ passed: 34, total: 34, d2y11Ms: t.duration, exactReleasedPatches: true, messageUtf8LfNoBom: true }));
+} else if (mode === 'committed') {
+  assert.equal(git('rev-parse', 'HEAD^{tree}'), 'd416b77031a0d9967ad5642798bb8e6cf267e396');
+  assert.equal(git('rev-parse', 'HEAD^'), '0c57d0d6a260e349d98b7c181cab8458d9656001');
+  assert.equal(git('status', '--porcelain=v1', '--untracked-files=all'), '');
+  const head = git('rev-parse', 'HEAD'), tree = git('rev-parse', 'HEAD^{tree}');
+  fs.appendFileSync(path.join(root, 'progress-fix1.md'), 'Step 2: complete — new commit ' + head + ', released tree ' + tree + '; typecheck exit 0, clean.\n');
+  console.log(JSON.stringify({ head, tree, parent: git('rev-parse', 'HEAD^'), clean: true }));
+} else throw Error('Unknown mode');

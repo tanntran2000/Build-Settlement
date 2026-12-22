@@ -1,0 +1,22 @@
+diff --git a/packages/simulation/src/npc-interaction-week.ts b/packages/simulation/src/npc-interaction-week.ts
+index 130b3231..aa276dea 100644
+--- a/packages/simulation/src/npc-interaction-week.ts
++++ b/packages/simulation/src/npc-interaction-week.ts
+@@ -85,9 +85,15 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: {
+   const { arcs, trait } = runArcStep(session, input);
+   const secrets = runSecretStep(session, input);
+   const tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() };
+-  const ntr = runNtrStep(session, input, tally);
++  const ntrLines = runNtrStep(session, input, tally);
+   const body = runBodyStep(session, { ...input, attended: new Set(attention.keys()) }, tally);
+-  for (const npc of ordered) clearNtrPlanOutsideRoute(session, npc);
++  // Recovery in the body step can close her route again. A cancelled event must not leave its warning behind.
++  const cancelled = new Set<string>();
++  for (const npc of ordered) if (npc.ntr.planned) {
++    clearNtrPlanOutsideRoute(session, npc);
++    if (!npc.ntr.planned) cancelled.add(npc.character.id);
++  }
++  const ntr = ntrLines?.filter(row => row.line !== 'warning' || !cancelled.has(row.npcId));
+   for (const npc of ordered) npc.interaction.consentLocked = false;
+   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
+   if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };

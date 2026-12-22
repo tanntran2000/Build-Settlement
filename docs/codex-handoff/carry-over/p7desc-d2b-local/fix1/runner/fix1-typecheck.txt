@@ -1,0 +1,50 @@
+HEAD: 0c57d0d6a260e349d98b7c181cab8458d9656001
+Tree: 25dd764686b98c92cd3a2d01c8c05d6de9868425
+Base: 3e628b3e88464cf55ec9478abfb1e091379ca79b
+Branch: feat/p7desc-d2b-horny-rule
+Phase: fix1-typecheck
+UTC start: 2026-12-22T14:40:25.348Z
+
+UTC start: 2026-12-22T14:40:25.350Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p7e-e4b\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T14:40:45.002Z
+
+Phase completed: fix1-typecheck
+UTC end: 2026-12-22T14:40:45.003Z
