@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4',phase=process.argv[2],cfg=JSON.parse(fs.readFileSync(root+'-config.json','utf8'));
+const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',windowsHide:true});
+const index=root+'-'+phase+'.index';assert(!fs.existsSync(index));
+fs.copyFileSync(git('rev-parse','--git-path','index').trim(),index);
+const env={...process.env,GIT_INDEX_FILE:index};
+cp.execFileSync('git',['add','-A','--',...cfg.allowlist.filter(p=>fs.existsSync(p))],{env,windowsHide:true});
+const tree=cp.execFileSync('git',['write-tree'],{env,encoding:'utf8',windowsHide:true}).trim();
+const patch=cp.execFileSync('git',['diff','--binary',cfg.base,tree],{windowsHide:true});
+fs.writeFileSync(path.join(root,phase==='red'?'RED-ORIGINAL.patch':'RED.patch'),patch);
+fs.writeFileSync(path.join(root,phase.toUpperCase()+'-TREE.json'),JSON.stringify({head:git('rev-parse','HEAD').trim(),tree,base:cfg.base,utc:new Date().toISOString()},null,2));
+if(phase==='red')assert.equal(tree,'47cee9067e0dea41196213c5031e5bbf9de26507');
+console.log(phase+' tree '+tree+'; patch bytes '+patch.length+'; real Git index unchanged.');

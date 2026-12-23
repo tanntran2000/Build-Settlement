@@ -1,0 +1,18 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4',cfgPath=root+'-config.json',cfg=JSON.parse(fs.readFileSync(cfgPath,'utf8'));
+const git=(...args)=>cp.execFileSync('git',args,{windowsHide:true});
+assert.equal(git('status','--porcelain=v1').toString(),'');
+assert.equal(git('rev-parse','origin/main').toString().trim(),cfg.base);
+git('merge-base','--is-ancestor','b2fedd67','origin/docs/codex-handoff');
+const mailbox=git('rev-parse','origin/docs/codex-handoff').toString().trim();
+fs.mkdirSync(root,{recursive:true});
+for(const name of ['d4-tests.patch','d4-product.patch','end-week-timing.mjs'])fs.writeFileSync(path.join(root,name),git('show',mailbox+':docs/codex-handoff/carry-over/p7desc-d4-local/'+name));
+fs.writeFileSync(path.join(root,'brief.md'),git('show',mailbox+':docs/codex-handoff/carry-over/briefs/p7desc-d4-tuf.md'));
+for(const [name,source] of [['plan.md','plans/2026-12-22-p7desc-body-outfits.md'],['spec.md','specs/2026-12-22-p7desc-body-outfits-design.md']])fs.writeFileSync(path.join(root,name),git('show','d9f5373d:docs/superpowers/'+source));
+cfg.allowlist=[...new Set(['d4-tests.patch','d4-product.patch'].flatMap(name=>[...fs.readFileSync(path.join(root,name),'utf8').matchAll(/^diff --git a\/.* b\/(.+)$/gm)].map(m=>m[1])))];
+fs.writeFileSync(cfgPath,JSON.stringify(cfg,null,2));
+fs.writeFileSync(path.join(root,'SOURCE.json'),JSON.stringify({base:cfg.base,mailbox,plan:'d9f5373d',worktree:cfg.worktree,existingWorktreesRetained:true},null,2));
+git('switch','-c',cfg.branch,'origin/main');
+assert.equal(git('rev-parse','HEAD').toString().trim(),cfg.base);
+console.log('Pinned base and mailbox ancestry verified. Clean worktree reused; branch '+cfg.branch+' created. Exported byte-exact inputs, '+cfg.allowlist.length+' paths.');

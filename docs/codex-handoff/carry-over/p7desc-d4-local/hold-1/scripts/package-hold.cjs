@@ -1,0 +1,43 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4',cfg=JSON.parse(fs.readFileSync(root+'-config.json','utf8'));
+const git=(...a)=>cp.execFileSync('git',a,{encoding:'utf8',windowsHide:true}).trim();
+assert(fs.existsSync(path.join(root,'runner/HOLD.txt')),'Original runner HOLD remains in place');
+const head=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}'),branch=git('branch','--show-current'),ref='refs/heads/feat/p7desc-d4';
+assert.equal(head,cfg.base);assert.equal(branch,cfg.branch);
+const raw=JSON.parse(fs.readFileSync(path.join(root,'RED-results.json'),'utf8'));
+const redTree=JSON.parse(fs.readFileSync(path.join(root,'RED-TREE.json'),'utf8'));
+assert.equal(redTree.tree,'47cee9067e0dea41196213c5031e5bbf9de26507');
+const remote=git('ls-remote','--heads','origin',ref);
+const stdout=fs.readFileSync(path.join(root,'runner/red-unit.txt'),'utf8').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');
+const totals=Object.fromEntries(Object.entries(raw).filter(([key])=>key.startsWith('num')||key==='success'||key==='startTime'));
+const failures=raw.testResults.flatMap(t=>t.assertionResults.filter(a=>a.status==='failed').map(a=>({file:path.relative(cfg.worktree,t.name).replaceAll('\\','/'),title:a.fullName,messages:a.failureMessages})));
+const timeouts=failures.filter(f=>f.messages.some(m=>/timed out|timeout/i.test(m.split('\n')[0])));
+const status={verdict:'HOLD',head,tree,base:cfg.base,branch,remoteRef:ref,remoteHead:remote?remote.split(/\s+/)[0]:null,delivery:root,redTree:redTree.tree,totals,expected:{failed:60,passed:5293,total:5353},timeouts:timeouts.map(({file,title})=>({file,title})),utc:new Date().toISOString(),productApplied:false,extraTestsApplied:false,commitCreated:false,pushed:false,runnerHoldPreserved:true};
+fs.writeFileSync(path.join(root,'STATUS.json'),JSON.stringify(status,null,2));
+fs.writeFileSync(path.join(root,'RED-FAILURES.json'),JSON.stringify(failures,null,2));
+const summaryLines=stdout.split(/\r?\n/).filter(line=>/Test Files|Tests\s|Duration|Start at|timed out|timeout|Exit code:|UTC (start|end):/.test(line));
+fs.writeFileSync(path.join(root,'RED-CONSOLE-SUMMARY.txt'),summaryLines.join('\n'));
+fs.copyFileSync(path.join(root,'RED-ORIGINAL.patch'),path.join(root,'RED.patch'));
+fs.copyFileSync(path.join(root,'RED-ORIGINAL.patch'),path.join(root,'FINAL.patch'));
+fs.mkdirSync(path.join(root,'scripts'),{recursive:true});
+for(const name of ['prepare.cjs','read.cjs','audit.cjs','tree.cjs','add-tests.cjs','package-hold.cjs'])fs.copyFileSync(root+'-'+name,path.join(root,'scripts',name));
+fs.copyFileSync(root+'-config.json',path.join(root,'runner-config.json'));
+const coverage=fs.readFileSync(path.join(root,'COVERAGE.md'),'utf8');
+const report=`# P7-DESC D4 — HOLD at original RED\n\nHead: ${head}\nTree at HEAD: ${tree}\nBase: ${cfg.base}\nWorktree: ${cfg.worktree}\nBranch: ${branch}\nRemote ref: ${ref}\nRemote head observed: ${status.remoteHead??'absent; nothing pushed'}\nDelivery: ${root}\nModel: gpt-6.1-sol; effort: xhigh\n\nFull unit original RED: ${raw.numFailedTests} failed / ${raw.numPassedTests} passed / ${raw.numTotalTests} total. Test process exit 1; red: runner exit 0 as designed. The following summary check exited 1 because the required passed count was 5293. Required total is 5353, so 14 expected cases are absent from this run. Exact supplied tests tree: ${redTree.tree}, matching the brief. No unit timeout was found in the ${failures.length} failed assertions.\n\nHOLD cause: the released test-count assumption does not match test collection on this TUF run, despite byte-exact supplied tests/tree. No rule, expected value, limit, timeout or environment setting was changed to force the total. No product patch, additional test, build, GREEN run, commit, gate, push, smoke, size measurement or timing measurement was executed after the HOLD.\n\nThe two follow-on runner invocations add-coverage-tests and additional-red were rejected before execution because HOLD.txt existed. They made no source change and ran no test.\n\nDifferences from supplied patches: repository content equals d4-tests.patch only, exact RED tree. The product patch is retained unmodified as input. The independent review drafted three extra cases (planned harassment/encounter during surgery and releasing a patient), plus assertions for Ointment II NO_NEED, another NPC's surgery during a refusal and worn retention at exactly 75. Those drafts are preserved in scripts/add-tests.cjs but not applied. RED.patch and FINAL.patch both describe the actual tests-only working tree at HOLD.\n\nRepairs: one permitted evidence-command repair was used when a source lookup named three nonexistent paths (read-ntr-context exit 2). Its HOLD file was preserved as runner/HOLD-evidence-lookup-preserved.txt; corrected path discovery exited 0. No test-fixture repair was used. The subsequent count mismatch is an acceptance HOLD, not a packaging error; runner/HOLD.txt remains in place.\n\nRetention: reused p7e-e4b; kept every existing branch and worktree. Nothing was reset, stashed, cleaned or deleted. Reclaimed storage: 0 B.\n\nNext action for the relay: reconcile the missing 14 collected tests against the cloud command/environment and release a corrected brief or environment instruction before another attempt.\n\n${coverage}`;
+fs.writeFileSync(path.join(root,'REPORT.md'),report.trimEnd()+'\n\nPackaging diagnostic clarification: the first successful packaging pass matched the Vitest stack-frame name runWithTimeout as a timeout mention. Before delivery, classification was restricted to the actual first-line error message; no unit timeout occurred. Both packaging executions exited 0, raw failures remain unchanged, and acceptance HOLD was never cleared.');
+fs.writeFileSync(path.join(root,'README.md'),`# P7-DESC D4 HOLD delivery\n\nRead REPORT.md for the result and bullet-to-test table. STATUS.json identifies the exact head/base/RED tree. runner/red-unit.txt contains the complete full-unit output, exit code and UTC times; RED-results.json and RED-FAILURES.json retain machine-readable evidence. runner/HOLD.txt preserves the count-mismatch stop.\n\nRED.patch and FINAL.patch are the actual tests-only diff at HOLD. No product was applied, committed or pushed. Proposed test additions are saved under scripts/ and were not executed. All existing branches and worktrees were retained; 0 B reclaimed.\n\nEvery file except SHA256SUMS.txt is hashed in that manifest; the packaging log is outside the delivery so read-back does not alter a hashed file. Run the shared runner with p7desc-d4-hold-config.json and run:verify-hold -- node scripts/verify-checksums.cjs <delivery> to recheck.\n\nNext action: relay REPORT.md and the RED totals to the Orchestrator.`);
+function files(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(d=>d.isDirectory()?files(path.join(dir,d.name)):[path.join(dir,d.name)]);}
+const verify=String.raw`'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const root=process.argv[2];let count=0;
+for(const line of fs.readFileSync(path.join(root,'SHA256SUMS.txt'),'utf8').split(/\r?\n/).filter(Boolean)){const match=/^([a-f0-9]{64})  (.+)$/.exec(line);assert(match,line);const bytes=fs.readFileSync(path.join(root,match[2]));assert.equal(createHash('sha256').update(bytes).digest('hex'),match[1],match[2]);count++;}
+console.log('SHA256 read-back verified: '+count+' files.');`;
+fs.writeFileSync(path.join(root,'scripts/verify-checksums.cjs'),verify);
+const list=files(root).filter(f=>path.basename(f)!=='SHA256SUMS.txt').sort();
+const email=/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i;
+for(const file of list){const bytes=fs.readFileSync(file);assert(bytes.length<5_000_000,file+' exceeds 5 MB');assert(!email.test(bytes.toString('utf8')),file+' has email address');assert(!file.endsWith('trace.zip'),file);}
+const manifest=list.map(f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex')+'  '+path.relative(root,f).replaceAll('\\','/')).join('\n');
+fs.writeFileSync(path.join(root,'SHA256SUMS.txt'),manifest);
+for(const line of fs.readFileSync(path.join(root,'SHA256SUMS.txt'),'utf8').split('\n')){const [hash,rel]=line.split('  ');assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,rel))).digest('hex'),hash,rel);}
+console.log(JSON.stringify({...status,timeouts:status.timeouts,manifestFiles:list.length,manifestReadBack:true,maxFileBytes:Math.max(...list.map(f=>fs.statSync(f).size)),emailScan:'no matches',consoleSummary:summaryLines},null,2));

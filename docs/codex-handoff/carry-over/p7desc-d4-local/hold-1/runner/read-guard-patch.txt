@@ -1,0 +1,85 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-guard-patch
+UTC start: 2026-12-23T03:08:55.225Z
+
+UTC start: 2026-12-23T03:08:55.228Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/d4-tests.patch 224 290
+STDOUT:
+224:diff --git a/packages/simulation/src/__tests__/guard-bot/commands.ts b/packages/simulation/src/__tests__/guard-bot/commands.ts
+225:index b29d34f5..e4327a22 100644
+226:--- a/packages/simulation/src/__tests__/guard-bot/commands.ts
+227:+++ b/packages/simulation/src/__tests__/guard-bot/commands.ts
+228:@@ -14,7 +14,7 @@ export const ALL_COMMAND_TYPES = [
+229:   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+230:   'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
+231:   'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
+232:-  'USE_CONSUMABLE', 'BUY_POTION', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+233:+  'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+234:   'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC',
+235:   'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
+236:   'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE',
+237:@@ -26,6 +26,7 @@ const pick = <T>(values: readonly T[], random: Random, fallback: T): T =>
+238:   values.length ? values[Math.floor(random() * values.length)] : fallback;
+239: const skills = ['management', 'technical', 'medical', 'combat', 'negotiation'] as const;
+240: const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
+241:+const careItems = ['ointment-1', 'ointment-2', 'ointment-3', 'fresh-perfume', 'rose-perfume'];
+242: 
+243: function context(s: S) {
+244:   const city = s.city, society = city.society!, items = society.items;
+245:@@ -422,6 +423,12 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
+246:     case 'UNEQUIP_ITEM': return pick(c.worn, random, { characterId: 'player', slot: 'weapon' });
+247:     case 'USE_CONSUMABLE': return { itemId: pick(c.items.consumables, random, c.items.consumables[0])?.id ?? 0 };
+248:     case 'BUY_POTION': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, potion: pick([1, 2, 3], random, 1) };
+249:+    case 'BUY_CARE': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, defId: pick(careItems, random, careItems[0]) };
+250:+    case 'APPLY_CARE': {
+251:+      const item = pick(c.items.consumables.filter(row => careItems.includes(row.defId)), random, c.items.consumables[0]);
+252:+      return { itemId: item?.id ?? 0, npcId, part: item?.defId.endsWith('perfume') ? null : pick(parts, random, 'hand') };
+253:+    }
+254:+    case 'SURGERY': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'hospital'), random, c.city.tiles[0]).id, npcId, part: pick(parts, random, 'hand') };
+255:     case 'CLAIM_STORED_ITEM': return { itemId: pick(c.items.storage, random, c.items.storage[0])?.item.id ?? 0 };
+256:     default: return remainingFields(s, c, type, random, npcId, roomId);
+257:   }
+258:@@ -457,7 +464,9 @@ function ready(s: S, c: Context, type: CommandType): boolean {
+259:     case 'USE_CONSUMABLE': return c.items.consumables.length > 0;
+260:     case 'CLAIM_STORED_ITEM': return c.items.storage.length > 0;
+261:     case 'CANCEL_CRAFT_ORDER': return c.workshops.length > 0;
+262:-    case 'BUY_POTION': return money >= 3000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
+263:+    case 'BUY_POTION': case 'BUY_CARE': return money >= 3000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
+264:+    case 'APPLY_CARE': return npc && c.items.consumables.some(row => careItems.includes(row.defId));
+265:+    case 'SURGERY': return npc && money >= 20000 && c.buildings.some(t => t.building!.typeId === 'hospital' && t.building!.enabled);
+266:     case 'PLACE_CRAFT_ORDER': return craftChoices(s, c).length > 0;
+267:     case 'DONATE_MONEY': return money - (s.player.purse.robbery?.excessMilli ?? 0) >= 1000;
+268:     case 'MOVE_TO_ROOM': return mansionMoves(s, c, true).length > 0;
+269:diff --git a/packages/simulation/src/__tests__/npc-acquisition.test.ts b/packages/simulation/src/__tests__/npc-acquisition.test.ts
+270:index e56fbca6..0c89cb83 100644
+271:--- a/packages/simulation/src/__tests__/npc-acquisition.test.ts
+272:+++ b/packages/simulation/src/__tests__/npc-acquisition.test.ts
+273:@@ -70,7 +70,7 @@ describe('P7-B weekly acquisition', () => {
+274:     refuse(capped, 'BUY_NPC', { ...guild, homeTileId: 'house-5' }, 'NPC_CAP');
+275:   });
+276: 
+277:-  it('refuses a posted slave with two items and storage at 9/10, then sells with one item at 60 percent', () => {
+278:+  it('refuses a posted slave with two items and storage at 9/10, then sells with one item at 60 percent of her value, less her condition', () => {
+279:     const bought = succeeded(market(), 'BUY_NPC', { source: 'slave-market', slot: 0, homeTileId: 'estate-2' }).next;
+280:     const npcId = bought.npcs[0].character.id;
+281:     const posted = succeeded(bought, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
+282:@@ -82,7 +82,7 @@ describe('P7-B weekly acquisition', () => {
+283:     refuse(posted, 'RELEASE_NPC', { npcId }, 'STORAGE_FULL');
+284:     delete items.equipped[npcId].necklace;
+285:     const sold = succeeded(posted, 'SELL_NPC', { npcId }).next;
+286:-    expect(stock(sold).gold - stock(posted).gold).toBe(Math.round(npcValueMilli(posted.npcs[0], 'slave-market', false) * 0.6));
+287:+    expect(stock(sold).gold - stock(posted).gold).toBe(Math.round(npcValueMilli(posted.npcs[0], 'slave-market', false) * 0.6 * 0.95));
+288:     expect(stock(sold).gold - stock(posted).gold).toBe(npcSellMilli(posted.npcs[0]));
+289:     expect([sold.npcs, sold.profiles, sold.city.society!.items.equipped]).toStrictEqual([[], [], {}]);
+290:     expect(sold.city.society!.items.storage).toStrictEqual([...items.storage, {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:08:55.329Z
+
+Phase completed: read-guard-patch
+UTC end: 2026-12-23T03:08:55.360Z

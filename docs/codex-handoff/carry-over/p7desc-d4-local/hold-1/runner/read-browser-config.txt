@@ -1,0 +1,51 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-browser-config
+UTC start: 2026-12-23T03:11:14.307Z
+
+UTC start: 2026-12-23T03:11:14.314Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs playwright.config.ts 1 150
+STDOUT:
+1:import { defineConfig, devices } from '@playwright/test';
+2:
+3:export default defineConfig({
+4:  testDir: './tests/e2e',
+5:  fullyParallel: true,
+6:  forbidOnly: !!process.env.CI,
+7:  retries: 0,
+8:  workers: 1,
+9:  timeout: 60_000,
+10:  reporter: 'list',
+11:  use: {
+12:    baseURL: 'http://localhost:4173',
+13:    trace: 'retain-on-failure',
+14:  },
+15:  projects: [
+16:    {
+17:      name: 'chromium',
+18:      use: { ...devices['Desktop Chrome'] },
+19:    },
+20:  ],
+21:  webServer: [{
+22:    command: 'npm run preview --workspace=@haven/ui -- --port 4173 --strictPort',
+23:    port: 4173,
+24:    reuseExistingServer: !process.env.CI,
+25:    timeout: 30000,
+26:  }, {
+27:    command: 'npm run preview:regression --workspace=@haven/ui -- --port 4174 --strictPort',
+28:    port: 4174,
+29:    reuseExistingServer: !process.env.CI,
+30:    timeout: 30000,
+31:  }],
+32:});
+33:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:11:14.581Z
+
+Phase completed: read-browser-config
+UTC end: 2026-12-23T03:11:14.612Z

@@ -1,0 +1,62 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-test-index
+UTC start: 2026-12-23T03:06:29.326Z
+
+UTC start: 2026-12-23T03:06:29.329Z
+Command: rg -n ^diff|D4_|^\+it|^\+  it C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/d4-tests.patch
+STDOUT:
+1:diff --git a/packages/core/src/__tests__/catalog-data.test.ts b/packages/core/src/__tests__/catalog-data.test.ts
+14:diff --git a/packages/core/src/__tests__/items-catalog.test.ts b/packages/core/src/__tests__/items-catalog.test.ts
+23:+it('contains 76 wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 3 potions, 5 care items and 15 materials', async () => {
+33:diff --git a/packages/core/src/__tests__/recipes-catalog.test.ts b/packages/core/src/__tests__/recipes-catalog.test.ts
+42:+it('validates all 62 recipes and recursively freezes both public views', () => {
+55:+it('contains 52 upgrades keeping slot and wearer with one matching material', () => {
+66:+it('brews exactly one fixed Heal Potion I and one fixed Ointment I, each from two Green Leaves', () => {
+92:diff --git a/packages/core/src/condition/__tests__/outfit.test.ts b/packages/core/src/condition/__tests__/outfit.test.ts
+105:diff --git a/packages/core/src/trial/__tests__/outfits.test.ts b/packages/core/src/trial/__tests__/outfits.test.ts
+118:diff --git a/packages/core/src/world/__tests__/npc-generator.test.ts b/packages/core/src/world/__tests__/npc-generator.test.ts
+135:+  it('prices skills, Beauty and experience monotonically with whole-Gold rounding and a sale near 60 percent', () => {
+160:+  it.each([
+163:+  ])('D4_P01 an NPC worth 12,000 with wear %j sells for %i', (wear, milli) => {
+167:+  it('D4_P02 scent alone moves the price: rose is neutral, fresh is Pleasant, a permanent part is Heavy, a high Mind is Alluring', () => {
+174:+  it('D4_P03 buying prices ignore condition, and buying then selling loses Gold for 50 seeds', () => {
+189:diff --git a/packages/simulation/src/__tests__/guard-bot-self.test.ts b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+208:diff --git a/packages/simulation/src/__tests__/guard-bot.test.ts b/packages/simulation/src/__tests__/guard-bot.test.ts
+224:diff --git a/packages/simulation/src/__tests__/guard-bot/commands.ts b/packages/simulation/src/__tests__/guard-bot/commands.ts
+269:diff --git a/packages/simulation/src/__tests__/npc-acquisition.test.ts b/packages/simulation/src/__tests__/npc-acquisition.test.ts
+278:+  it('refuses a posted slave with two items and storage at 9/10, then sells with one item at 60 percent of her value, less her condition', () => {
+291:diff --git a/packages/simulation/src/__tests__/npc-care-command.test.ts b/packages/simulation/src/__tests__/npc-care-command.test.ts
+340:+it.each(CARE)('D4_B01 buys %s for %i at the Hospital and the Drug Store with the Player\'s Money', (defId, price) => {
+347:+it('D4_B02 refuses a care purchase and keeps the Money, the shelf and the state', () => {
+362:+it.each(idle)('D4_B03 a Hospital %s sells no care and operates on nobody', (_name, change) => {
+367:+it.each([['ointment-1', 70], ['ointment-2', 60], ['ointment-3', 45]] as const)('D4_A01 %s takes wear 80 to %i, once, on one part', (defId, wear) => {
+374:+it.each([['ointment-1', 90, 80, true], ['ointment-1', 78, 75, true], ['ointment-2', 90, 75, true], ['ointment-3', 100, 65, false], ['ointment-3', 75, 40, false]] as const)(
+375:+  'D4_A02 %s on a permanent part at %i leaves %i, permanent %s', (defId, before, after, permanent) => {
+379:+it('D4_A03 one ointment for each part a week: another part works now, the same part works next week', () => {
+389:+it.each([['fresh-perfume', 'pleasant'], ['rose-perfume', 'alluring']] as const)('D4_A04 %s lasts four weeks, and the fifth week shows her natural scent', (defId, scent) => {
+398:+it('D4_A05 every refused treatment keeps the item, the Money and the state', () => {
+417:+it('D4_S01 surgery heals one part for 20 Money and Stress 10', () => {
+425:+it('D4_S02 the patient misses her post for that week only: no bonus, no everyday harassment', () => {
+438:+it('D4_S03 one patient for each operating Hospital a week, and a place for one operation only', () => {
+446:+it('D4_S04 every refused operation keeps the Money and the state', () => {
+454:+it('D4_S05 a patient with items and perfume leaves cleanly and frees the Hospital place (Review Focus 2)', () => {
+466:+it('D4_P04 shop offers, lots and rivals stay as they were for 50 seeds', () => {
+474:diff --git a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+486:diff --git a/packages/ui/src/__tests__/care-items.test.ts b/packages/ui/src/__tests__/care-items.test.ts
+516:+  items.consumables = defIds.map(defId => ({ id: items.nextItemId++, defId })); return s;
+523:+it('D4_V01 names what each care item does', () => {
+527:+it('D4_V02 sells care items apart from potions and offers the Player no Use for them', () => {
+537:+it('D4_V03 the workshop forecast leaves out a manager who is in surgery this week', () => {
+543:diff --git a/packages/ui/src/__tests__/items-view.test.ts b/packages/ui/src/__tests__/items-view.test.ts
+556:diff --git a/tests/e2e/items.spec.ts b/tests/e2e/items.spec.ts
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:06:29.389Z
+
+Phase completed: read-test-index
+UTC end: 2026-12-23T03:06:29.393Z

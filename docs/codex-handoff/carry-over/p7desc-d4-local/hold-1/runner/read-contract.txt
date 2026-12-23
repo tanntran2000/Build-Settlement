@@ -1,0 +1,139 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-contract
+UTC start: 2026-12-23T03:06:30.046Z
+
+UTC start: 2026-12-23T03:06:30.049Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/plan.md 25 145
+STDOUT:
+25:- LAW-04: a refused command leaves the session byte-identical. Every stat is an integer clamped to 0–100.
+26:- LAW-06: ruleset `tile-society-19`. A failed upgrade leaves the source text unchanged.
+27:- Every number is TRIAL and lives in data. Validator errors read `npc-condition.json#<path>: <rule>`.
+28:- Budgets: a 100-NPC save ≤ 1,048,576 B; median End Week with 100 NPCs < 50 ms; first download < 250,000 B gzip (209,862 B today); PC first at 1280 and 1600 px, existing 320 and 375 px tests keep passing.
+29:- RED before product edits; Claude dry-runs RED at the base. No assertion, expected value, timeout or threshold is loosened. An existing test that changes is listed at Step 0, file:line before → after, and released by the owner's approval of this plan only when it follows from a rule in the spec; anything else is a HOLD.
+30:- Every PR runs AGENTS §6 gates 1–7 and `CI=1 npm run test:smoke` at its exact head, with evidence in `docs/verification/p7desc-d<N>-pr<M>/`.
+31:- A PR whose Step 0 shows more than about 1,500 changed lines (fixtures excluded) splits in two at a task boundary.
+32:
+33:## Review Focus
+34:
+35:1. **An NPC moved into the Mansion while straying or with a planned event:** nothing happens to her that week, and no harassment, straying or relief touches her while she lives there (D2).
+36:2. **Selling or releasing an NPC who wears items, has perfume and is on the surgery list:** her items go to storage as today, her flags leave with her, and the Hospital place is not blocked for the next week (D4).
+37:3. **Full inventory while undressing:** taking off an item is refused with the current message, and taking off rags, bra or panties still works because they use no space (D3).
+38:4. **A v18 save opened in the middle of a week,** with a pending refusal, a planned NTR event and an auction lot: all three survive the upgrade and can be finished (D1).
+39:5. **Keyboard only and touch only:** every region, ointment and detail page can be reached without hovering (D5).
+40:
+41:## Points where the plan differs from the spec (approved with the plan)
+42:
+43:1. **The week's load is saved, not derived.** The action log does not record the body part, so `load` is kept per part and cleared at End Week (spec §14 said it is not stored).
+44:2. **`careWeek` per part** is added, to enforce one ointment per part per week.
+45:3. **Above 80 affection, an Encounter the Player already allowed on her Boundaries grid can still be planned.** The spec's "no Encounter is ever planned" would switch off that P7-E feature for the closest NPCs. She still never strays and never seeks a man herself.
+46:4. **Counter keys** are `harassed-<part>`, `self-relief` and `strayed`, because the History tab prints keys as labels.
+47:5. **The sale value reads scent without clothes,** because the clothes come back to the Player.
+48:6. **Surgery** takes effect at once and costs her the week being planned.
+49:7. **The notice about Casual clothes** appears when a save from ruleset 18 or older is opened, not in the first week report, because the saved state does not record that it was upgraded.
+50:
+51:## Decisions
+52:
+53:1. **Data** `packages/core/src/data/npc-condition.json`, validated by `validateNpcCondition` in `data/validate.ts`, exported as `NPC_CONDITION` from `core/src/condition/catalog.ts`:
+54:   ```
+55:   { "marker": "TRIAL",
+56:     "wear": { "levels": [25, 50, 75], "freeLoad": 2, "perLoad": 3, "actLoad": 2, "extraLoad": 1, "harassment": 10,
+57:               "rest": 2, "restWorn": 1, "permanentWeeks": 4, "warnAt": 3, "pastPerCount": 4, "pastCap": 60 },
+58:     "marks": { "max": 5, "harassmentPercent": 25, "weeks": [2, 4], "kinds": ["bruise", "scratch"],
+59:                "regions": ["hand", "mouth", "breast", "ass", "armpit", "belly", "leg"] },
+60:     "scent": { "heavyMean": 50, "alluringMind": 80, "pleasantBelow": 25,
+61:                "alluring": { "consent": 5, "intimacyAffection": 2, "harassmentPercent": 10 } },
+62:     "exposure": { "rags": 2, "partial": 3, "naked": 4, "braless": 1, "cap": 4 },
+63:     "lewd": { "consent": 5, "alluringConsentMultiplier": 2, "light": { "stress": 4, "obedience": -1 } },
+64:     "missing": { "naked": { "light": { "stress": 8, "obedience": -2 }, "middle": { "stress": 4 }, "dark": { "arousal": 5 } },
+65:                  "braless": { "light": { "stress": 2 } },
+66:                  "pantieless": { "light": { "stress": 3 }, "middle": { "stress": 2 }, "dark": { "arousal": 5 } },
+67:                  "lifelong": { "trust": -2, "affection": -1 } },
+68:     "dateBeautyDivisor": 5,
+69:     "harassment": { "basePercent": 10, "perExposure": 5, "corruptionDivisor": 10, "capPercent": 60, "stress": 3, "darkStress": 1 },
+70:     "horny": { "arousalMin": 80, "loyalAbove": 80, "requestMin": 40, "neglectWeeks": 6, "strayPercent": 30, "perWeekPercent": 5,
+71:                "strayCapPercent": 70, "reliefDivisor": 2 },
+72:     "care": { "ointment": { "ointment-1": 10, "ointment-2": 20, "ointment-3": 35 }, "clearsPermanent": ["ointment-3"],
+73:               "perfume": { "fresh-perfume": "fresh", "rose-perfume": "rose" }, "perfumeWeeks": 4,
+74:               "surgery": { "priceMilli": 20000, "stress": 10 } },
+75:     "sale": { "levelBps": [10000, 9500, 8800, 8000], "pleasantBps": 10500, "heavyBps": 9500 },
+76:     "workGroups": { "field": ["farm", "processor", "sheep-pasture", "herb-garden"], "labour": ["logging", "mine", "quarry"],
+77:                     "craft": ["workshop", "weaver", "smithy"], "trade": ["town-market", "town-hall"],
+78:                     "guard": ["watch-house", "military-barracks"], "care": ["hospital", "drug-store"] },
+79:     "text": { "harassment": "Men bothered {names} at work this week.", "warn": "{name}: one more week without rest and her {part} will not recover by itself.",
+80:               "permanent": "{name}: her {part} will not recover without strong medicine or surgery.",
+81:               "exposed": "{name} spent the week {state}.", "stray": "Went looking for a man at the {venue}" } }
+82:   ```
+83:   Light is Mind < `NPC_BONDS.arcs.road.lightMax` (40), Dark is Mind ≥ `darkMin` (60). Every type in `NPC_MANAGER_BUILDING_TYPES` belongs to exactly one work group (validated).
+84:2. **State** in `core/src/condition/types.ts`; `WorldNpc` gains `condition: NpcCondition` as its last key, and `NpcNtr` gains `strayed: boolean` as its last key:
+85:   ```
+86:   interface PartCondition { wear: number; worn: number; permanent: boolean; load: number; careWeek: number | null }
+87:   type BodyRegion = SexPart | 'armpit' | 'belly' | 'leg';
+88:   interface NpcMark { region: BodyRegion; kind: 'bruise' | 'scratch'; untilWeek: number }
+89:   interface NpcCondition {
+90:     parts: Record<SexPart, PartCondition>; marks: NpcMark[];
+91:     perfume: { kind: 'fresh' | 'rose'; untilWeek: number } | null; surgeryWeek: number | null;
+92:     basics: { rags: boolean; bra: boolean; panties: boolean } }
+93:   type Scent = 'pleasant' | 'alluring' | 'heavy' | 'neutral';
+94:   ```
+95:   `isNpcCondition(raw: unknown, week: number)` requires exact keys, `wear` 0–100, `worn` 0–3, `permanent` only with `wear` ≥ 75, `load` a safe integer ≥ 0, `careWeek` and `surgeryWeek` ≤ week, at most 5 marks with known regions and `untilWeek` ≥ week, and a known perfume.
+96:3. **Ruleset** 18 → 19 in `trial/society.ts`, `data/tuning.json`, `data/validate.ts`. New `persistence/src/upgrade-v18.ts`, shaped like `upgrade-v17.ts`. `upgrade-v17.ts` keeps a frozen v18 shape (literal `'tile-society-18'`, `ntr` without `strayed`) and finishes through `upgradeV18*`. Owned NPCs get `freshCondition()` and `strayed: false`.
+97:4. **Wear week** (`applyWearWeek`), per part, in this order: `load` above 2 adds (load − 2) × 3; each harassment on the part adds 10; if the NPC had no harassment at all and the part has load 0, subtract 2 (1 when wear ≥ 75); clamp 0–100, floor 75 when permanent. Then: touched (load > 0 or harassed) with wear ≥ 75 gives `worn` + 1, otherwise `worn` = 0; at 4, `permanent` = true and `worn` = 0. `load` returns to 0.
+98:5. **Salts:** everyday harassment `harass:<week>:<npcId>` (draws: happens, part, mark, region, kind, weeks); mark after an NTR harassment `mark:<week>:<npcId>`; mark after a forced action `mark-forced:<week>:<seq>`; straying `stray:<week>:<npcId>` (draws: happens, venue, part). `<week>` is the closed week. A mark goes on the harassed part's own region, or on the leg for the vagina; a forced action draws its region from `marks.regions`.
+99:6. **End Week.** `runInteractionWeek` input gains `worked?: ReadonlySet<string>`: ids that, in the opening state, held an active city post, were working and were not absent. The command passes it; without it no everyday harassment runs. `runBodyStep` runs right after `runNtrStep` with the order of spec §15. `runNtrStep` gains a third parameter `tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() }`, which it fills and which straying continues, so the weekly city Corruption cap stays shared.
+100:7. **Gate.** `onRoute` is true for a Retainers' Hall NPC with bond ≥ 40 **or** `ntr.strayed`; the `planned` check in `world/npc.ts` follows the same rule. The tier affection floor becomes `Math.min(floor, current affection)`. After `runBodyStep`, `clearNtrPlanOutsideRoute` runs for every NPC, because its effects can lower her bond.
+101:8. **Report.** `InteractionReport` gains optional `body: { npcId: string | null; line: 'harassment' | 'warn' | 'permanent' | 'exposed'; text: string }[]`, omitted when empty. Harassment is one row with `npcId: null`. Straying and self-relief write no row.
+102:9. **Items.** `ItemDefinition` gains, for NPC outfits only, `style: 'work' | 'casual' | 'lewd'`, `exposure`, `comfort`, `beauty`, and `group` (work only). `mainStat` and `secondaryStat` are required for work and forbidden for casual and lewd.
+103:
+104:   | Items | Style | Values |
+105:   |---|---|---|
+106:   | `common-*-npc`, `rare-*`, `epic-*-npc` top, bottom, shoes | casual | comfort 1 / 2 / 3, beauty 2 / 5 / 10, exposure 0; the epic top and bottom have exposure 1 |
+107:   | `common-set-npc`, `rare-set`, `epic-set-npc` | work, field | stats unchanged |
+108:   | new `{common,rare,epic}-{labour,craft,trade,guard,care}-set` | work | main / secondary: labour technical / management, craft technical / negotiation, trade negotiation / management, guard combat / technical, care medical / management |
+109:   | new `{common,rare,epic}-lewd-set` | lewd | exposure 3, comfort 0, beauty 0 |
+110:
+111:   New sets cost 15,000 / 45,000 / 120,000 milli like the current ones, and get `upgrade-<id>` recipes at the Smithy with wool (rare) and silk (epic). Comfort and beauty of an outfit are the sum over top, bottom and shoes divided by 3, rounded down. Exposure is the highest worn piece.
+112:10. **Commands** (all with `expectedRevision`, planning phase only, refused `REFUSAL_OPEN` while her refusal is pending):
+113:    - `SET_BASIC { npcId, piece: 'rags' | 'bra' | 'panties', on: boolean }`; `NO_CHANGE` when it already is.
+114:    - `BUY_CARE { tileId, defId }`, same shop conditions as `BUY_POTION`; price is the item's `basePriceMilli`.
+115:    - `APPLY_CARE { itemId, npcId, part: SexPart | null }`; part for ointments, null for perfume; `CARE_USED` for a second ointment on that part this week; `NO_NEED` at wear 0 and not permanent. A new perfume replaces the old one.
+116:    - `SURGERY { tileId, npcId, part }`; an operating Hospital (the `BUY_POTION` conditions); `HOSPITAL_FULL` when the NPCs with `surgeryWeek` = this week already equal the operating Hospitals; `NO_NEED` as above; `NOT_ENOUGH_MONEY`.
+117:    - Prices are paid from the Player's Money.
+118:    - Perfume used in week W works through week W + 3.
+119:11. **UI files.** `NpcBodyMap.svelte` and `npc-body-map-view.ts` own the map; `NpcBodyHistory.svelte` keeps only the details page; `npc-descriptions.json` and `npc-descriptions.ts` own the texts. All sit in the lazy NPC sheet chunk. The tab `Body history` becomes `Body`.
+120:
+121:## File allowlist
+122:
+123:```
+124:D1  core: data/npc-condition.json (new), data/validate.ts, data/tuning.json, data/npc-generator.json (appearance lists only),
+125:    condition/{catalog,types,invariants,rules}.ts (new), ntr/{types,body,invariants}.ts, world/npc.ts, world/npc-generator.ts, trial/society.ts, index.ts
+126:    persistence: upgrade-v18.ts (new), upgrade-v17.ts, session-records.ts, character-life-save.ts, world-session-save.ts, index.ts
+127:    ui: character-life-session.ts, world-npc-session.ts, world-session.ts (accept v18)
+128:    tests: new, fixtures/society-v19 (new), guard-bot/properties.ts, golden regenerated once with a path diff
+129:D2  core: condition/rules.ts, ntr/rules.ts, world/npc.ts (gate), interaction/types.ts (report)
+130:    simulation: npc-body-week.ts (new), npc-ntr-week.ts, npc-interaction-week.ts, npc-bonds-week.ts, npc-interaction-command.ts, character-life-command.ts
+131:    ui: report-letters.ts (plain rows)
+132:D3  core: data/items.json, data/recipes.json, data/validate.ts, trial/items.ts, condition/{rules,outfit}.ts (outfit new), interaction/rules.ts, index.ts
+133:    simulation: npc-basics-command.ts (new), character-life-command.ts, workshop-operation.ts, npc-body-week.ts, npc-interaction-command.ts
+134:    ui: items-view.ts, ItemCard.svelte, EquipmentView.svelte (basic set rows), report-letters.ts
+135:D4  core: data/items.json, data/recipes.json, data/validate.ts, condition/rules.ts, world/npc-price.ts, ntr/rules.ts (surgery absence)
+136:    simulation: npc-care-command.ts (new), character-life-command.ts
+137:    ui: PotionPanel.svelte, items-view.ts
+138:D5  core: character/describe.ts (worn outfit phrase)
+139:    ui: NpcBodyMap.svelte, npc-body-map-view.ts, npc-descriptions.json, npc-descriptions.ts (new), NpcBodyHistory.svelte, NpcSheet.svelte, npc-sheet-view.ts,
+140:    CharacterProfile.svelte, CharacterLifeCharacters.svelte, acquisition-view.ts and AcquisitionPanel.svelte (shop card), report-letters.ts,
+141:    character-life-session.ts and CharacterLifeApp.svelte (Casual notice)
+142:    tests/e2e: npc-body.spec.ts (new), npc-ntr.spec.ts, npc-ntr.helpers.ts, npc-sheet.spec.ts, npc-bonds.spec.ts, character-life-navigation.helpers.ts
+143:```
+144:D3 and D4 also add their commands to guard-bot/commands.ts. Every PR also touches its new unit tests and the existing tests released at its Step 0.
+145:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:06:30.150Z
+
+Phase completed: read-contract
+UTC end: 2026-12-23T03:06:30.154Z

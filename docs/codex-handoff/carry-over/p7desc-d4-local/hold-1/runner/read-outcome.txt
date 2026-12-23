@@ -1,0 +1,104 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-outcome
+UTC start: 2026-12-23T03:08:10.728Z
+
+UTC start: 2026-12-23T03:08:10.731Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/npc-ntr-week.ts 65 150
+STDOUT:
+65:  const lane = npc.ntr.lanes.find(row => row.id === event.laneId)!;
+66:  lane.live = Math.max(lane.core, clamp(lane.live + rules.successLive));
+67:  return true;
+68:}
+69:// The act itself, shared by a planned Encounter and a silent stray.
+70:function encounter(session: Session, npc: WorldNpc, part: SexPart, laneId: LaneId, meter: { live: number; core: number },
+71:  how: 'shared' | 'cheating', xp: number, both: boolean, tally: NtrWeekTally): void {
+72:  const rules = NPC_NTR.outcomes.encounter, [min, max] = rules.sexExp, wear = NPC_CONDITION.wear, extra = NPC_NTR.body.extras[part];
+73:  gain(meter, rules.live); npc.life.arousal = 0; npc.character.needs.intimacy = 100;
+74:  experience(npc, { part }, min + Math.floor(xp * (max - min + 1)));
+75:  const key = 'sex.' + part + '.outsider', counters = npc.life.history.counters;
+76:  npc.life.history.counters = { ...counters, [key]: trialSafe((counters[key] ?? 0) + 1) };
+77:  addBody(npc.body, part, NPC_NTR.body.intimacyAct[part], laneId, how);
+78:  if (both && extra) addBody(npc.body, part, extra[0], laneId, how);
+79:  addPartLoad(npc, part, wear.actLoad + (both ? wear.extraLoad : 0));
+80:  if (npc.life.mind < NPC_NTR.style.publicMin) npc.character.emotions.shame = clamp(npc.character.emotions.shame + rules.lightShame);
+81:  else {
+82:    const amount = Math.min(rules.darkCorruption, rules.cityCorruptionCapPerWeek - tally.cityGain);
+83:    session.city.society!.corruption = clamp(session.city.society!.corruption + amount); tally.cityGain += amount;
+84:  }
+85:}
+86:// She goes out by herself in the closed week. Nothing is reported; her History keeps it.
+87:export function runStray(session: Session, npc: WorldNpc, week: number, percent: number, seed: number, tally: NtrWeekTally): void {
+88:  const draw = npcLifeRandom(seed, `stray:${week}:${npc.character.id}`), happens = draw(), venueDraw = draw(), partDraw = draw(), xp = draw();
+89:  if (happens >= percent / 100) return;
+90:  const venues = ntrVenues(session), venue = venues[Math.floor(venueDraw * venues.length)];
+91:  const parts = Object.keys(NPC_NTR.body.intimacyAct) as SexPart[], part = parts[Math.floor(partDraw * parts.length)];
+92:  npc.body = { ...npc.body };
+93:  encounter(session, npc, part, 'strangers', npc.ntr.lanes.find(row => row.id === 'strangers')!, 'cheating', xp, false, tally);
+94:  npc.ntr.strayed = true;
+95:  const { counters, recent } = npc.life.history;
+96:  npc.life.history.counters = { ...counters, strayed: trialSafe((counters.strayed ?? 0) + 1) };
+97:  npc.life.history.recent = [...recent, { week, kind: NPC_CONDITION.text.stray.replaceAll('{venue}', venueName(session, npc, venue)) }].slice(-P7A_TRIAL.recentCap);
+98:}
+99:function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, tally: NtrWeekTally): { laneId: LaneId; approved: boolean } {
+100:  const tier = npcLevel(npc.ntr).tier;
+101:  const laneId = regularLane(session, npc, event, seed), lane = npc.ntr.lanes.find(row => row.id === laneId)!;
+102:  const approved = !npc.ntr.letGo && npc.ntr.boundaries[event.laneId]?.[event.kind] === true;
+103:  if (approved) npc.ntr.sharing = { ...npc.ntr.sharing };
+104:  const meter = approved ? npc.ntr.sharing : lane;
+105:  npc.body = { ...npc.body };
+106:  const how = approved ? 'shared' : 'cheating';
+107:  if (event.kind === 'harassment') {
+108:    const rules = NPC_NTR.outcomes.harassment;
+109:    gain(meter, rules.live + (neglected(npc) ? rules.neglectLive : 0));
+110:    if (tier === 'pure') npc.life.stress = clamp(npc.life.stress + rules.pureStress);
+111:    npc.life.arousal = clamp(npc.life.arousal + rules.arousal);
+112:    addBody(npc.body, event.part, NPC_NTR.body.harassmentParts[event.part], laneId, how);
+113:    tally.harassed.set(npc.character.id, event.part);
+114:  } else {
+115:    const draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`), xp = draw(), extraDraw = draw();
+116:    const extra = NPC_NTR.body.extras[event.part];
+117:    encounter(session, npc, event.part, laneId, meter, how, xp, extra !== undefined && extraDraw < extra[1] / 100, tally);
+118:    tally.encounters.add(npc.character.id);
+119:  }
+120:  return { laneId, approved };
+121:}
+122:
+123:type Lines = NonNullable<InteractionReport['ntr']>;
+124:const tiers: NtrTier[] = ['pure', 'curious', 'willing', 'corrupted'];
+125:function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId: LaneId,
+126:  approved: boolean, seed: number, hasFriend: boolean, lines: Lines): void {
+127:  const ntr = npc.ntr, publicEvent = isPublic(npc), peek = ntr.choice === 'peek';
+128:  const row = (line: Lines[number]['line'], text: string) => lines.push({ npcId: npc.character.id, line, text });
+129:  const fill = (text: string, identified: boolean) => text.replaceAll('{name}', npc.character.name)
+130:    .replaceAll('{venue}', venueName(session, npc, event.venue)).replaceAll('{spot}', NPC_NTR.peek.spots[event.venue])
+131:    .replaceAll('{man}', identified ? ntr.regulars.find(man => man.id === laneId)?.name ?? NPC_NTR.text.stranger : NPC_NTR.text.unidentifiedMan);
+132:  let discovered = approved || ntr.letGo || publicEvent, identified = discovered, covered = false, caught = false;
+133:  ntr.lastView = null;
+134:  if (peek) {
+135:    if (!approved && !ntr.letGo && !publicEvent) {
+136:      const percent = NPC_NTR.style.coverPercent + (npc.life.mind < NPC_NTR.style.publicMin ? ntr.caught * NPC_NTR.peek.coverPerCatchPercent : 0);
+137:      covered = npcLifeRandom(seed, "ntr-cover:" + event.week + ":" + npc.character.id)() < percent / 100;
+138:      caught = npcLifeRandom(seed, "ntr-caught:" + event.week + ":" + npc.character.id)() < NPC_NTR.peek.caughtPercent / 100;
+139:      if (caught) ntr.caught = Math.min(NPC_NTR.peek.caughtMax, ntr.caught + 1);
+140:    }
+141:    if (!covered) {
+142:      const draw = npcLifeRandom(seed, "ntr-view:" + event.week + ":" + npc.character.id), clearDraw = draw(), partDraw = draw();
+143:      const clear = Object.keys(NPC_NTR.peek.views).filter(id => NPC_NTR.peek.views[id].clear);
+144:      ntr.lastView = publicEvent || clearDraw < NPC_NTR.peek.clearPercent / 100
+145:        ? clear[Math.floor(partDraw * clear.length)] : NPC_NTR.peek.spotCover[event.venue];
+146:      const view = NPC_NTR.peek.views[ntr.lastView];
+147:      discovered = true; identified = view.identifies;
+148:      session.player.needs.arousal = clamp(session.player.needs.arousal + view.playerArousal);
+149:      if (publicEvent) {
+150:        npc.character.emotions.joy = clamp(npc.character.emotions.joy + NPC_NTR.style.showOff.joy);
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:08:10.842Z
+
+Phase completed: read-outcome
+UTC end: 2026-12-23T03:08:10.845Z

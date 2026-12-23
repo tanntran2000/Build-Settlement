@@ -1,0 +1,224 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-product-rest
+UTC start: 2026-12-23T03:08:56.083Z
+
+UTC start: 2026-12-23T03:08:56.085Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/d4-product.patch 185 400
+STDOUT:
+185:+import { NPC_CONDITION } from '../condition/catalog.js';
+186:+import { meanWear, npcScent, wearLevel } from '../condition/rules.js';
+187: import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
+188: import { NPC_GENERATOR_CATALOG, type AcquisitionSource } from './npc-generator.js';
+189: import type { WorldNpc } from './npc.js';
+190:@@ -14,7 +16,11 @@ export function npcValueMilli(npc: WorldNpc, source: AcquisitionSource, lot: boo
+191:   return Math.round(valueMilli / SOCIAL_RESOURCE_SCALE) * SOCIAL_RESOURCE_SCALE;
+192: }
+193: 
+194:+// Her condition counts when she is sold, never when she is bought. The clothes stay with the Player, so they do not count.
+195: export function npcSellMilli(npc: WorldNpc): number {
+196:   const value = npcValueMilli(npc, npc.household.source, npc.character.id.endsWith('_lot'));
+197:-  return Math.round(value * price.sellShare);
+198:+  const { levelBps, pleasantBps, heavyBps } = NPC_CONDITION.sale, scent = npcScent(npc, false);
+199:+  const level = levelBps[wearLevel(meanWear(npc.condition)) - 1];
+200:+  const scentBps = scent === 'pleasant' ? pleasantBps : scent === 'heavy' ? heavyBps : BASIS_POINTS;
+201:+  return Math.round(value * price.sellShare * level * scentBps / (BASIS_POINTS * BASIS_POINTS));
+202: }
+203:diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+204:index e76cfaa8..c6ba3734 100644
+205:--- a/packages/simulation/src/character-life-command.ts
+206:+++ b/packages/simulation/src/character-life-command.ts
+207:@@ -13,12 +13,13 @@ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+208: import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+209: import { answerSecret } from './npc-secret-command.js';
+210: import { setBasic } from './npc-basics-command.js';
+211:+import { executeCareCommand, CARE_COMMAND_TYPES, type CareCommandType } from './npc-care-command.js';
+212: import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+213: import { runInteractionWeek } from './npc-interaction-week.js';
+214: import { dropNpcBonds } from './npc-bonds-week.js';
+215: 
+216: export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
+217:-  | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+218:+  | CareCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+219:   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+220: export type CharacterLifeCommandResult =
+221:   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
+222:@@ -47,6 +48,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+223:     return type === 'ANSWER_REFUSAL' ? answerRefusal(session, raw as Record<string, unknown>)
+224:       : executeNpcInteractionCommand(session, raw as Record<string, unknown>);
+225:   }
+226:+  if (CARE_COMMAND_TYPES.includes(type as CareCommandType)) {
+227:+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+228:+    return executeCareCommand(session, type as CareCommandType, raw);
+229:+  }
+230:   if (NTR_COMMAND_TYPES.includes(type as NtrCommandType)) {
+231:     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+232:     return executeNtrCommand(session, raw as Record<string, unknown>);
+233:diff --git a/packages/simulation/src/npc-care-command.ts b/packages/simulation/src/npc-care-command.ts
+234:new file mode 100644
+235:index 00000000..442707dd
+236:--- /dev/null
+237:+++ b/packages/simulation/src/npc-care-command.ts
+238:@@ -0,0 +1,83 @@
+239:+import {
+240:+  buildingWorkerCap, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, ITEM_CATALOG, ITEM_TRIAL, NPC_CONDITION, OUTSIDE_TRIAL,
+241:+  treatPart, trialBuilding, type CharacterLifeSessionState, type SexPart,
+242:+} from '@haven/core';
+243:+import type { CharacterLifeCommandResult } from './character-life-command.js';
+244:+import { trialSafe } from './tile-trial-week.js';
+245:+
+246:+export const CARE_COMMAND_TYPES = ['BUY_CARE', 'APPLY_CARE', 'SURGERY'] as const;
+247:+export type CareCommandType = typeof CARE_COMMAND_TYPES[number];
+248:+const FIELDS = { BUY_CARE: ['tileId', 'defId'], APPLY_CARE: ['itemId', 'npcId', 'part'], SURGERY: ['tileId', 'npcId', 'part'] } as const;
+249:+const PARTS: readonly unknown[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'] satisfies SexPart[];
+250:+const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+251:+const own = <T extends object>(values: T, key: unknown): key is keyof T => typeof key === 'string' && Object.hasOwn(values, key);
+252:+
+253:+// A Hospital works when it is enabled, fully staffed and can pay its week; a Drug Store needs no workers.
+254:+function openShops(state: CharacterLifeSessionState): { id: string; hospital: boolean }[] {
+255:+  const { gold } = state.city.world.settlements[state.city.world.activeSettlementId!].inventory, { herbs } = state.city.society!.stocksMilli;
+256:+  return state.city.tiles.flatMap(({ id, building }) => {
+257:+    if (!building?.enabled || !['hospital', 'drug-store'].includes(building.typeId)) return [];
+258:+    const { typeId, level, workers } = building, hospital = typeId === 'hospital';
+259:+    return !hospital || workers === buildingWorkerCap(typeId, level) && gold >= trialSafe(trialBuilding(typeId)!.upkeepMilli * level) &&
+260:+      herbs >= trialSafe(OUTSIDE_TRIAL.hospitalHerbsPerLevelMilli * level) ? [{ id, hospital }] : [];
+261:+  });
+262:+}
+263:+
+264:+export function executeCareCommand(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): CharacterLifeCommandResult {
+265:+  try {
+266:+    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return fail('INVALID_COMMAND', 'Choose the item, the person and the body part.');
+267:+    if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+268:+    if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
+269:+    const { care } = NPC_CONDITION, { week } = state.city.world;
+270:+    const next = structuredClone(state), { items } = next.city.society!, { purse } = next.player;
+271:+    next.npcs = next.npcs.map(npc => structuredClone(npc));
+272:+
+273:+    if (type === 'BUY_CARE') {
+274:+      const { defId, tileId } = raw;
+275:+      if (!own(care.ointment, defId) && !own(care.perfume, defId)) return fail('ITEM_UNKNOWN', 'This item is no longer available.');
+276:+      if (!openShops(state).some(shop => shop.id === tileId)) return fail('NO_SHOP', 'This shop is not operating.');
+277:+      const { basePriceMilli } = ITEM_CATALOG[defId];
+278:+      if (!canSpendMoney(purse, basePriceMilli)) return fail('NOT_ENOUGH_MONEY', 'Not enough Money.');
+279:+      if (items.consumables.length >= ITEM_TRIAL.consumableCap) return fail('INVENTORY_FULL', 'There is no room in the inventory.');
+280:+      items.consumables.push({ id: items.nextItemId, defId });
+281:+      items.nextItemId = trialSafe(items.nextItemId + 1);
+282:+      purse.moneyMilli -= basePriceMilli;
+283:+    } else {
+284:+      const { npcId, part } = raw, npc = next.npcs.find(row => row.character.id === npcId);
+285:+      if (part !== null && !PARTS.includes(part)) return fail('INVALID_COMMAND', 'Choose a body part.');
+286:+      if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+287:+      if (state.player.actions.pending?.npcId === npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+288:+      const { condition } = npc, key = part as SexPart | null, target = key && condition.parts[key];
+289:+      if (type === 'SURGERY') {
+290:+        if (!key || !target) return fail('INVALID_COMMAND', 'Choose a body part.');
+291:+        const hospitals = openShops(state).filter(shop => shop.hospital);
+292:+        if (!hospitals.some(shop => shop.id === raw.tileId)) return fail('NO_SHOP', 'This Hospital is not operating.');
+293:+        if (condition.surgeryWeek === week) return fail('CARE_USED', 'She already had surgery this week.');
+294:+        if (state.npcs.filter(row => row.condition.surgeryWeek === week).length >= hospitals.length) return fail('HOSPITAL_FULL', 'Every Hospital has a patient this week.');
+295:+        if (target.wear === 0 && !target.permanent) return fail('NO_NEED', 'This part does not need care.');
+296:+        if (!canSpendMoney(purse, care.surgery.priceMilli)) return fail('NOT_ENOUGH_MONEY', 'Not enough Money.');
+297:+        condition.parts[key] = treatPart(target, target.wear, true);
+298:+        condition.surgeryWeek = week;
+299:+        npc.life.stress = Math.min(100, npc.life.stress + care.surgery.stress);
+300:+        purse.moneyMilli -= care.surgery.priceMilli;
+301:+      } else {
+302:+        const index = items.consumables.findIndex(item => item.id === raw.itemId), defId = items.consumables[index]?.defId;
+303:+        if (own(care.ointment, defId)) {
+304:+          if (!key || !target) return fail('INVALID_COMMAND', 'Choose a body part.');
+305:+          if (target.careWeek === week) return fail('CARE_USED', 'This part was already treated this week.');
+306:+          const treated = treatPart(target, care.ointment[defId], care.clearsPermanent.some(id => id === defId));
+307:+          // Nothing would change on a fresh part, or with a weak ointment on a permanent part at its floor.
+308:+          if (treated.wear === target.wear && treated.permanent === target.permanent) return fail('NO_NEED', 'This ointment would not help here.');
+309:+          condition.parts[key] = { ...treated, careWeek: week };
+310:+        } else if (own(care.perfume, defId)) {
+311:+          if (key !== null) return fail('INVALID_COMMAND', 'Perfume is not used on one body part.');
+312:+          condition.perfume = { kind: care.perfume[defId], untilWeek: trialSafe(week + care.perfumeWeeks - 1) };
+313:+        } else return fail('ITEM_UNKNOWN', 'This item is no longer available.');
+314:+        items.consumables.splice(index, 1);
+315:+      }
+316:+    }
+317:+    next.city.revision = trialSafe(next.city.revision + 1);
+318:+    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+319:+  } catch { /* validation or overflow preserves the original session */ }
+320:+  return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+321:+}
+322:diff --git a/packages/ui/src/PotionPanel.svelte b/packages/ui/src/PotionPanel.svelte
+323:index 08125406..5693cc5d 100644
+324:--- a/packages/ui/src/PotionPanel.svelte
+325:+++ b/packages/ui/src/PotionPanel.svelte
+326:@@ -2,7 +2,7 @@
+327:   import LazyPanel from './LazyPanel.svelte';
+328:   import { WorkshopPanel } from './lazy-panel.js';
+329:  import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+330:- import { potionShop } from './items-view.js';
+331:+ import { CARE_ITEMS, careLine, potionShop } from './items-view.js';
+332:  import { heldMoneyNotice } from './purse-view.js';
+333:  import { formatMilli } from './milli-format.js';
+334:  export let purse:PlayerCharacter['purse'];
+335:@@ -16,6 +16,8 @@
+336:  $: selling=potionShop(state,tileId);
+337:  $: holdNotice=heldMoneyNotice(purse);
+338:  $: items=state.society!.items;
+339:+ $: potions=items.consumables.filter(item=>careLine(item.defId)===null);
+340:+ $: careItems=items.consumables.filter(item=>careLine(item.defId)!==null);
+341:  $: building=state.tiles.find(t=>t.id===tileId)?.building;
+342:  let active:'Buy'|'Brew'='Buy';
+343:  let lastWorkshop='';
+344:@@ -38,11 +40,16 @@
+345:  <ul>{#each [1,2,3] as tier}{@const key=String(tier) as '1'|'2'|'3'}{@const held=!!holdNotice&&!canSpendMoney(purse,ITEM_TRIAL.potionPricesMilli[key])}<li><strong>{ITEM_CATALOG[`heal-potion-${tier}`].name}</strong><span>Restore {ITEM_TRIAL.potionHeal[key]} health · {formatMilli(ITEM_TRIAL.potionPricesMilli[key])} Money</span><button disabled={locked} aria-disabled={held?true:undefined} aria-describedby={held?'potion-robbery-hold':undefined}
+346:    onclick={()=>{if(!held)oncommand('BUY_POTION',{tileId,potion:tier});}}>Buy {ITEM_CATALOG[`heal-potion-${tier}`].name}</button></li>{/each}</ul>
+347:  {#if managementError?.action==='BUY_POTION'}<p role="alert">{managementError.message}</p>{/if}
+348:+</section>
+349:+<section aria-label="Care for NPCs" class="potion-panel"><h4>Care for NPCs</h4>
+350:+ <ul>{#each CARE_ITEMS as defId}{@const item=ITEM_CATALOG[defId]}{@const held=!!holdNotice&&!canSpendMoney(purse,item.basePriceMilli)}<li><strong>{item.name}</strong><span>{careLine(defId)} · {formatMilli(item.basePriceMilli)} Money</span><button disabled={locked} aria-disabled={held?true:undefined} aria-describedby={held?'potion-robbery-hold':undefined}
+351:+   onclick={()=>{if(!held)oncommand('BUY_CARE',{tileId,defId});}}>Buy {item.name}</button></li>{/each}</ul>
+352: </section>{:else if state.tiles.find(t=>t.id===tileId)?.building?.typeId==='hospital'}<p>A Hospital sells potions when enabled, fully staffed, and supplied with Herbs and upkeep.</p>{/if}
+353:  </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
+354: </section>
+355: {/if}
+356:-{#if items.consumables.length}<section aria-label="Potion inventory" class="potion-panel"><h4>Potion inventory · {items.consumables.length} / {ITEM_TRIAL.consumableCap}</h4><p>Use while Planning to restore the Player's health, up to 100.</p><ul>{#each items.consumables as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><button disabled={locked} onclick={()=>oncommand('USE_CONSUMABLE',{itemId:item.id})}>Use {ITEM_CATALOG[item.defId].name}</button></li>{/each}</ul>{#if managementError?.action==='USE_CONSUMABLE'}<p role="alert">{managementError.message}</p>{/if}</section>{/if}
+357:+{#if potions.length}<section aria-label="Potion inventory" class="potion-panel"><h4>Potion inventory · {items.consumables.length} / {ITEM_TRIAL.consumableCap}</h4><p>Use while Planning to restore the Player's health, up to 100.</p><ul>{#each potions as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><button disabled={locked} onclick={()=>oncommand('USE_CONSUMABLE',{itemId:item.id})}>Use {ITEM_CATALOG[item.defId].name}</button></li>{/each}</ul>{#if managementError?.action==='USE_CONSUMABLE'}<p role="alert">{managementError.message}</p>{/if}</section>{/if}
+358:+{#if careItems.length}<section aria-label="Care items" class="potion-panel"><h4>Care items</h4><p>For the NPCs of your household. They share the room of the potion inventory.</p><ul>{#each careItems as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><span>{careLine(item.defId)}</span></li>{/each}</ul></section>{/if}
+359: <style>
+360:  .potion-panel{min-width:0;border:4px double #6b4f2e;background:#ead8ae;color:#3b2a17;padding:16px;margin:16px 0}h4{font-size:1.3rem;margin:0 0 10px}ul{list-style:none;padding:0;margin:12px 0}li{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid #6b4f2e}li span{flex:1;min-width:140px}button{min-height:44px}p[role='alert']{border:2px solid #8c2a1f;padding:8px}
+361:  .potion-services{min-width:0;margin:16px 0}[role='tablist']{display:flex;flex-wrap:wrap;gap:8px}[role='tab']{font:inherit;min-width:44px;padding:10px 18px;border:2px solid #6b4f2e;background:#ead8ae;color:#3b2a17}[role='tab'][aria-selected='true']{background:#3b2a17;color:#fff2d5;text-decoration:underline;text-underline-offset:4px}[role='tabpanel']{min-width:0}[role='tab']:focus-visible{outline:3px solid #79b8ff;outline-offset:3px;scroll-margin-block:12px}
+362:diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+363:index b0865a95..4b367da5 100644
+364:--- a/packages/ui/src/items-view.ts
+365:+++ b/packages/ui/src/items-view.ts
+366:@@ -61,6 +61,13 @@ export function parseItemCount(text:string,available:number):number|null {
+367:   if(!/^\d+$/.test(text))return null;const count=Number(text);
+368:   return Number.isSafeInteger(count)&&count>0&&count<=available?count:null;
+369: }
+370:+// Care items are for NPCs only, so the Player gets no Use button for them.
+371:+export function careLine(defId:string):string|null {
+372:+  const {ointment,perfume,perfumeWeeks,clearsPermanent}=NPC_CONDITION.care;
+373:+  if(Object.hasOwn(ointment,defId))return `One body part: wear −${ointment[defId as keyof typeof ointment]}${clearsPermanent.some(id=>id===defId)?', and clears permanent wear':''}`;
+374:+  return Object.hasOwn(perfume,defId)?`Scent ${perfume[defId as keyof typeof perfume]==='rose'?'Alluring':'Pleasant'} for ${perfumeWeeks} weeks`:null;
+375:+}
+376:+export const CARE_ITEMS=[...Object.keys(NPC_CONDITION.care.ointment),...Object.keys(NPC_CONDITION.care.perfume)];
+377: export function potionShop(state:TileTrialState,tileId:string):boolean {
+378:   const b=state.tiles.find(t=>t.id===tileId)?.building;if(!b?.enabled)return false;
+379:   if(b.typeId==='drug-store')return true;
+380:@@ -128,7 +135,8 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
+381: }
+382: 
+383: function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
+384:-  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working),equipped=state.society!.items.equipped;
+385:+  // A patient misses her post for the week of her surgery.
+386:+  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working&&n.condition.surgeryWeek!==state.world.week),equipped=state.society!.items.equipped;
+387:   const worn=npc?Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]):[];
+388:   return {npc,worn};
+389: }
+390:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:08:56.188Z
+
+Phase completed: read-product-rest
+UTC end: 2026-12-23T03:08:56.218Z

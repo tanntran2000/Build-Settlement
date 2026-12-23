@@ -1,0 +1,252 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-refusal-release
+UTC start: 2026-12-23T03:07:56.593Z
+
+UTC start: 2026-12-23T03:07:56.600Z
+Command: rg -n -C 3 RELEASE_NPC|function release|profile|return|USE_CONSUMABLE packages/simulation/src/npc-acquisition.ts packages/simulation/src/__tests__/acquisition-fixture.ts packages/core/src/condition/rules.ts
+STDOUT:
+packages/simulation/src/__tests__/acquisition-fixture.ts-7-  if (!made.success) throw Error(made.error.message);
+packages/simulation/src/__tests__/acquisition-fixture.ts-8-  stock(made.value).gold = 1_000_000;
+packages/simulation/src/__tests__/acquisition-fixture.ts-9-  seedFixtureMansionBeds(made.value.city);
+packages/simulation/src/__tests__/acquisition-fixture.ts:10:  return made.value;
+packages/simulation/src/__tests__/acquisition-fixture.ts-11-}
+packages/simulation/src/__tests__/acquisition-fixture.ts-12-export function stock(s: CharacterLifeSessionState) {
+packages/simulation/src/__tests__/acquisition-fixture.ts:13:  return s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
+packages/simulation/src/__tests__/acquisition-fixture.ts-14-}
+packages/simulation/src/__tests__/acquisition-fixture.ts-15-export function command(s: CharacterLifeSessionState, type: string, fields: Record<string, unknown> = {}) {
+packages/simulation/src/__tests__/acquisition-fixture.ts:16:  return executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields });
+packages/simulation/src/__tests__/acquisition-fixture.ts-17-}
+packages/simulation/src/__tests__/acquisition-fixture.ts-18-export function succeeded(s: CharacterLifeSessionState, type: string, fields: Record<string, unknown> = {}) {
+packages/simulation/src/__tests__/acquisition-fixture.ts-19-  const result = command(s, type, fields);
+packages/simulation/src/__tests__/acquisition-fixture.ts-20-  if (!result.success) throw Error(type + ': ' + result.error.code + ': ' + result.error.message);
+packages/simulation/src/__tests__/acquisition-fixture.ts:21:  return result;
+packages/simulation/src/__tests__/acquisition-fixture.ts-22-}
+packages/simulation/src/__tests__/acquisition-fixture.ts-23-export function market() {
+packages/simulation/src/__tests__/acquisition-fixture.ts:24:  return succeeded(succeeded(succeeded(town(), 'BUILD', { tileId: 'service-1', typeId: 'guild' }).next,
+packages/simulation/src/__tests__/acquisition-fixture.ts-25-    'BUILD', { tileId: 'spec-2', typeId: 'auction-house' }).next, 'BUILD', { tileId: 'slum-1', typeId: 'slave-market' }).next;
+packages/simulation/src/__tests__/acquisition-fixture.ts-26-}
+packages/simulation/src/__tests__/acquisition-fixture.ts-27-export function populate(s: CharacterLifeSessionState, homes: readonly string[]) {
+--
+packages/simulation/src/__tests__/acquisition-fixture.ts-34-  const roomIds = seedFixtureMansionBeds(s.city, homes.filter(home => home === 'estate-1').length);
+packages/simulation/src/__tests__/acquisition-fixture.ts-35-  for (const [index, home] of homes.entries()) {
+packages/simulation/src/__tests__/acquisition-fixture.ts-36-    let salt = 0;
+packages/simulation/src/__tests__/acquisition-fixture.ts:37:    let { npc, profile } = acquisitionNpc(s.outside.seed, index + 1, 'guild', 0, salt);
+packages/simulation/src/__tests__/acquisition-fixture.ts:38:    while (names.has(npc.character.name)) ({ npc, profile } = acquisitionNpc(s.outside.seed, index + 1, 'guild', 0, ++salt));
+packages/simulation/src/__tests__/acquisition-fixture.ts-39-    names.add(npc.character.name);
+packages/simulation/src/__tests__/acquisition-fixture.ts-40-    npc.household.home = home;
+packages/simulation/src/__tests__/acquisition-fixture.ts-41-    if (home === 'estate-1') npc.household.room = roomIds.shift()!;
+packages/simulation/src/__tests__/acquisition-fixture.ts-42-    npc.life.history.recent = Array.from({ length: P7A_TRIAL.recentCap }, () => ({ week: index + 1, kind: 'birthday' }));
+packages/simulation/src/__tests__/acquisition-fixture.ts:43:    s.npcs.push(npc); s.profiles.push(profile);
+packages/simulation/src/__tests__/acquisition-fixture.ts-44-  }
+packages/simulation/src/__tests__/acquisition-fixture.ts-45-}
+--
+packages/core/src/condition/rules.ts-8-
+packages/core/src/condition/rules.ts-9-export function freshCondition(): NpcCondition {
+packages/core/src/condition/rules.ts-10-  const part = () => ({ wear: 0, worn: 0, permanent: false, load: 0, careWeek: null });
+packages/core/src/condition/rules.ts:11:  return { parts: { hand: part(), mouth: part(), breast: part(), vagina: part(), ass: part() },
+packages/core/src/condition/rules.ts-12-    marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true } };
+packages/core/src/condition/rules.ts-13-}
+packages/core/src/condition/rules.ts-14-export function conditionFromBody(body: NpcBody): NpcCondition {
+--
+packages/core/src/condition/rules.ts-19-    const wear = (BigInt(how.together) + BigInt(how.cheating) + BigInt(how.shared)) * factor;
+packages/core/src/condition/rules.ts-20-    condition.parts[key].wear = Number(wear > cap ? cap : wear);
+packages/core/src/condition/rules.ts-21-  }
+packages/core/src/condition/rules.ts:22:  return condition;
+packages/core/src/condition/rules.ts-23-}
+packages/core/src/condition/rules.ts-24-export function wearLevel(wear: number): 1 | 2 | 3 | 4 {
+packages/core/src/condition/rules.ts-25-  const [first, second, third] = NPC_CONDITION.wear.levels;
+packages/core/src/condition/rules.ts:26:  return wear < first ? 1 : wear < second ? 2 : wear < third ? 3 : 4;
+packages/core/src/condition/rules.ts-27-}
+packages/core/src/condition/rules.ts-28-export function meanWear(condition: NpcCondition): number {
+packages/core/src/condition/rules.ts-29-  const parts = Object.values(condition.parts);
+packages/core/src/condition/rules.ts:30:  return parts.reduce((sum, part) => sum + part.wear, 0) / parts.length;
+packages/core/src/condition/rules.ts-31-}
+packages/core/src/condition/rules.ts-32-// The first match wins. lewd says whether she wears a lewd outfit.
+packages/core/src/condition/rules.ts-33-export function npcScent(npc: WorldNpc, lewd: boolean): Scent {
+packages/core/src/condition/rules.ts-34-  const { perfume } = npc.condition, rules = NPC_CONDITION.scent, mean = meanWear(npc.condition), { mind } = npc.life;
+packages/core/src/condition/rules.ts:35:  if (perfume) return perfume.kind === 'rose' ? 'alluring' : 'pleasant';
+packages/core/src/condition/rules.ts:36:  if (mean >= rules.heavyMean || Object.values(npc.condition.parts).some(part => part.permanent)) return 'heavy';
+packages/core/src/condition/rules.ts:37:  if (mind >= rules.alluringMind || (lewd && mind >= NPC_BONDS.arcs.road.darkMin)) return 'alluring';
+packages/core/src/condition/rules.ts:38:  return mean < rules.pleasantBelow ? 'pleasant' : 'neutral';
+packages/core/src/condition/rules.ts-39-}
+packages/core/src/condition/rules.ts-40-// One closed week for one part. restWeek means that no part of this NPC was harassed.
+packages/core/src/condition/rules.ts-41-export function applyWearWeek(part: PartCondition, harassments: number, restWeek: boolean): PartCondition {
+--
+packages/core/src/condition/rules.ts-46-  // A permanent part has nothing left to count, so it never warns again.
+packages/core/src/condition/rules.ts-47-  const worn = touched && wear >= high && !part.permanent ? part.worn + 1 : 0;
+packages/core/src/condition/rules.ts-48-  const permanent = part.permanent || worn >= rules.permanentWeeks;
+packages/core/src/condition/rules.ts:49:  return { ...part, wear, worn: permanent ? 0 : worn, permanent, load: 0 };
+packages/core/src/condition/rules.ts-50-}
+packages/core/src/condition/rules.ts-51-// Callers own the condition; the marks array is replaced, never edited in place.
+packages/core/src/condition/rules.ts-52-export function addMark(condition: NpcCondition, mark: NpcMark): void {
+--
+packages/core/src/condition/rules.ts-55-export function harassmentPercent(session: CharacterLifeSessionState, npc: WorldNpc): number {
+packages/core/src/condition/rules.ts-56-  const rules = NPC_CONDITION.harassment, outfit = npcOutfit(session, npc);
+packages/core/src/condition/rules.ts-57-  const scent = npcScent(npc, outfit.style === 'lewd') === 'alluring' ? NPC_CONDITION.scent.alluring.harassmentPercent : 0;
+packages/core/src/condition/rules.ts:58:  return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor);
+packages/core/src/condition/rules.ts-59-}
+packages/core/src/condition/rules.ts-60-export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
+packages/core/src/condition/rules.ts-61-  const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;
+packages/core/src/condition/rules.ts:62:  if (npc.life.arousal < rules.arousalMin) return null;
+packages/core/src/condition/rules.ts:63:  return affection > rules.loyalAbove ? 'loyal' : affection >= rules.requestMin ? 'asks' : 'drifts';
+packages/core/src/condition/rules.ts-64-}
+--
+packages/simulation/src/npc-acquisition.ts-1-import {
+packages/simulation/src/npc-acquisition.ts-2-  ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
+packages/simulation/src/npc-acquisition.ts-3-  emptyHouseholdReport, generateNpc, hasWeeklyKeys, homeBeds, homeResidents, mansionRecruitment, MANSION_TILE_ID, isAcquisitionSource, isAuctionSource,
+packages/simulation/src/npc-acquisition.ts:4:  isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
+packages/simulation/src/npc-acquisition.ts-5-  type AcquisitionSource, type AcquisitionState, type AuctionLot, type CharacterLifeSessionState, type HouseholdReport,
+packages/simulation/src/npc-acquisition.ts-6-  type TileTrialState, type WorldNpc,
+packages/simulation/src/npc-acquisition.ts-7-} from '@haven/core';
+--
+packages/simulation/src/npc-acquisition.ts-15-  BID_NPC: ['source', 'raise', 'homeTileId'],
+packages/simulation/src/npc-acquisition.ts-16-  WITHDRAW_BID: ['source'],
+packages/simulation/src/npc-acquisition.ts-17-  SELL_NPC: ['npcId'],
+packages/simulation/src/npc-acquisition.ts:18:  RELEASE_NPC: ['npcId'],
+packages/simulation/src/npc-acquisition.ts-19-} as const;
+packages/simulation/src/npc-acquisition.ts-20-export type AcquisitionCommandType = keyof typeof fields;
+packages/simulation/src/npc-acquisition.ts-21-export const isAcquisitionCommand = (value: string): value is AcquisitionCommandType => Object.hasOwn(fields, value);
+--
+packages/simulation/src/npc-acquisition.ts-35-    const { name } = marketNpcName(seed, week, source, slot, nameSalt);
+packages/simulation/src/npc-acquisition.ts-36-    if (!used.has(name)) {
+packages/simulation/src/npc-acquisition.ts-37-      used.add(name);
+packages/simulation/src/npc-acquisition.ts:38:      return nameSalt;
+packages/simulation/src/npc-acquisition.ts-39-    }
+packages/simulation/src/npc-acquisition.ts-40-  }
+packages/simulation/src/npc-acquisition.ts-41-}
+--
+packages/simulation/src/npc-acquisition.ts-44-  died?: AcquisitionState['departures'][number]): AcquisitionState {
+packages/simulation/src/npc-acquisition.ts-45-  const previous = city.society!.acquisition;
+packages/simulation/src/npc-acquisition.ts-46-  const sources = ACQUISITION_SOURCES.filter(source => acquisitionEnabled(city, source));
+packages/simulation/src/npc-acquisition.ts:47:  if (previous.week !== week && !sources.length && !died) return previous.week === 0 ? previous : emptyAcquisition();
+packages/simulation/src/npc-acquisition.ts-48-  const next = previous.week === week ? structuredClone(previous) : { ...emptyAcquisition(), week };
+packages/simulation/src/npc-acquisition.ts-49-  if (died) next.departures.push(died);
+packages/simulation/src/npc-acquisition.ts-50-  const added = sources.filter(source => !next.stock.some(offer => offer.source === source));
+packages/simulation/src/npc-acquisition.ts:51:  if (!added.length) return next;
+packages/simulation/src/npc-acquisition.ts-52-  const used = new Set(npcs.map(npc => npc.character.name));
+packages/simulation/src/npc-acquisition.ts-53-  for (const { name } of next.departures) used.add(name);
+packages/simulation/src/npc-acquisition.ts-54-  for (const { source, slot, nameSalt } of next.stock) used.add(marketNpcName(seed, week, source, slot, nameSalt).name);
+--
+packages/simulation/src/npc-acquisition.ts-63-    const out = auctionRivals(seed, week, source, value).map(() => false);
+packages/simulation/src/npc-acquisition.ts-64-    next.lots.push({ source, nameSalt, priceMilli: auctionOpeningMilli(value), leader: null, out, status: 'open', raises: [] });
+packages/simulation/src/npc-acquisition.ts-65-  }
+packages/simulation/src/npc-acquisition.ts:66:  return next;
+packages/simulation/src/npc-acquisition.ts-67-}
+packages/simulation/src/npc-acquisition.ts-68-
+packages/simulation/src/npc-acquisition.ts-69-export function acquisitionWeekReport(seed: number, previous: AcquisitionState, week: number): HouseholdReport | undefined {
+packages/simulation/src/npc-acquisition.ts:70:  if (previous.week !== week) return;
+packages/simulation/src/npc-acquisition.ts-71-  const result = emptyHouseholdReport();
+packages/simulation/src/npc-acquisition.ts-72-  for (const offer of previous.stock) if (offer.status === 'bought') {
+packages/simulation/src/npc-acquisition.ts-73-    result.bought.push(marketNpcName(seed, week, offer.source, offer.slot, offer.nameSalt).name);
+--
+packages/simulation/src/npc-acquisition.ts-86-    Object.freeze(result.bought); Object.freeze(result.sold); Object.freeze(result.released); Object.freeze(result.left);
+packages/simulation/src/npc-acquisition.ts-87-    for (const row of result.lotsToRivals) Object.freeze(row);
+packages/simulation/src/npc-acquisition.ts-88-    Object.freeze(result.lotsToRivals); Object.freeze(result.unpaid); Object.freeze(result.notices);
+packages/simulation/src/npc-acquisition.ts:89:    return Object.freeze(result);
+packages/simulation/src/npc-acquisition.ts-90-  }
+packages/simulation/src/npc-acquisition.ts-91-}
+packages/simulation/src/npc-acquisition.ts-92-
+--
+packages/simulation/src/npc-acquisition.ts-96-
+packages/simulation/src/npc-acquisition.ts-97-function recruitCheck(session: CharacterLifeSessionState, home: string, price: number): { error: AcquisitionRefusal } | { roomId: string | null } {
+packages/simulation/src/npc-acquisition.ts-98-  const { city, npcs } = session;
+packages/simulation/src/npc-acquisition.ts:99:  if (city.world.settlements[city.world.activeSettlementId!].inventory.gold < price) return { error: 'NOT_ENOUGH_GOLD' };
+packages/simulation/src/npc-acquisition.ts-100-  const space = home === MANSION_TILE_ID ? mansionRecruitment(city, npcs) : { free: homeBeds(city, home) - homeResidents(npcs, home), roomId: null };
+packages/simulation/src/npc-acquisition.ts:101:  if (space.free <= 0) return { error: 'NO_BED' };
+packages/simulation/src/npc-acquisition.ts:102:  if (npcs.length >= P7B_TRIAL.npcCap) return { error: 'NPC_CAP' };
+packages/simulation/src/npc-acquisition.ts:103:  return { roomId: space.roomId };
+packages/simulation/src/npc-acquisition.ts-104-}
+packages/simulation/src/npc-acquisition.ts-105-function admit(next: CharacterLifeSessionState, generated: ReturnType<typeof acquisitionNpc>, home: string, roomId: string | null): void {
+packages/simulation/src/npc-acquisition.ts-106-  const tier = lordTraitTier(next, 'light'), relationship = generated.npc.character.relationshipToPlayer, rules = NPC_BONDS.lordTraits.light;
+--
+packages/simulation/src/npc-acquisition.ts-111-  generated.npc.household.home = home;
+packages/simulation/src/npc-acquisition.ts-112-  generated.npc.household.room = roomId;
+packages/simulation/src/npc-acquisition.ts-113-  next.npcs.push(generated.npc);
+packages/simulation/src/npc-acquisition.ts:114:  next.profiles.push(generated.profile);
+packages/simulation/src/npc-acquisition.ts-115-}
+packages/simulation/src/npc-acquisition.ts-116-
+packages/simulation/src/npc-acquisition.ts-117-export function executeAcquisitionCommand(session: CharacterLifeSessionState, type: AcquisitionCommandType, raw: unknown): CharacterLifeCommandResult {
+packages/simulation/src/npc-acquisition.ts:118:  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown acquisition fields.');
+packages/simulation/src/npc-acquisition.ts:119:  if (raw.expectedRevision !== session.city.revision) return refusal('STALE_COMMAND');
+packages/simulation/src/npc-acquisition.ts:120:  if (session.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
+packages/simulation/src/npc-acquisition.ts-121-  try {
+packages/simulation/src/npc-acquisition.ts-122-    const next = structuredClone(session), { city } = next, society = city.society!;
+packages/simulation/src/npc-acquisition.ts-123-    next.npcs = next.npcs.map(npc => structuredClone(npc));
+packages/simulation/src/npc-acquisition.ts-124-    const { week, worldMetadata: { worldSeed: seed } } = city.world;
+packages/simulation/src/npc-acquisition.ts-125-    const gold = city.world.settlements[city.world.activeSettlementId!].inventory;
+packages/simulation/src/npc-acquisition.ts:126:    if (type === 'SELL_NPC' || type === 'RELEASE_NPC') {
+packages/simulation/src/npc-acquisition.ts:127:      if (typeof raw.npcId !== 'string') return fail('INVALID_COMMAND', 'Select a known NPC.');
+packages/simulation/src/npc-acquisition.ts-128-      const index = next.npcs.findIndex(npc => npc.character.id === raw.npcId);
+packages/simulation/src/npc-acquisition.ts-129-      const npc = next.npcs[index];
+packages/simulation/src/npc-acquisition.ts:130:      if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+packages/simulation/src/npc-acquisition.ts:131:      if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+packages/simulation/src/npc-acquisition.ts-132-      if (type === 'SELL_NPC') {
+packages/simulation/src/npc-acquisition.ts:133:        if (!acquisitionEnabled(city, 'slave-market')) return refusal('NO_BUILDING');
+packages/simulation/src/npc-acquisition.ts:134:        if (npc.household.status !== 'slave') return refusal('NOT_A_SLAVE');
+packages/simulation/src/npc-acquisition.ts-135-      }
+packages/simulation/src/npc-acquisition.ts:136:      const items = returnEquippedToStorage(society.items, npc.character.id, week);
+packages/simulation/src/npc-acquisition.ts:137:      if (!items) return refusal('STORAGE_FULL');
+packages/simulation/src/npc-acquisition.ts-138-      society.items = items;
+packages/simulation/src/npc-acquisition.ts-139-      if (type === 'SELL_NPC') gold.gold = trialSafe(gold.gold + npcSellMilli(npc));
+packages/simulation/src/npc-acquisition.ts-140-      if (society.acquisition.week !== week) society.acquisition = { ...emptyAcquisition(), week };
+packages/simulation/src/npc-acquisition.ts-141-      society.acquisition.departures.push({ kind: type === 'SELL_NPC' ? 'sold' : 'released', name: npc.character.name, id: npc.character.id });
+packages/simulation/src/npc-acquisition.ts-142-      next.npcs.splice(index, 1);
+packages/simulation/src/npc-acquisition.ts-143-      dropNpcBonds(next, npc.character.id);
+packages/simulation/src/npc-acquisition.ts:144:      next.profiles.splice(index, 1);
+packages/simulation/src/npc-acquisition.ts-145-    } else {
+packages/simulation/src/npc-acquisition.ts:146:      if (!isAcquisitionSource(raw.source)) return fail('INVALID_COMMAND', 'Unknown acquisition building.');
+packages/simulation/src/npc-acquisition.ts-147-      const source = raw.source, acquisition = society.acquisition;
+packages/simulation/src/npc-acquisition.ts:148:      if (!acquisitionEnabled(city, source)) return refusal('NO_BUILDING');
+packages/simulation/src/npc-acquisition.ts:149:      if (acquisition.week !== week) return refusal('OFFER_GONE');
+packages/simulation/src/npc-acquisition.ts-150-      if (type === 'BUY_NPC') {
+packages/simulation/src/npc-acquisition.ts:151:        if (!Number.isSafeInteger(raw.slot) || typeof raw.homeTileId !== 'string') return fail('INVALID_COMMAND', 'Select an offer and home.');
+packages/simulation/src/npc-acquisition.ts-152-        const offer = acquisition.stock.find(row => row.source === source && row.slot === raw.slot && row.status === 'open');
+packages/simulation/src/npc-acquisition.ts:153:        if (!offer) return refusal('OFFER_GONE');
+packages/simulation/src/npc-acquisition.ts-154-        const generated = acquisitionNpc(seed, week, source, offer.slot, offer.nameSalt);
+packages/simulation/src/npc-acquisition.ts:155:        if (next.player.actions.pending?.npcId === generated.npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+packages/simulation/src/npc-acquisition.ts-156-        const price = npcValueMilli(generated.npc, source, false);
+packages/simulation/src/npc-acquisition.ts-157-        const admission = recruitCheck(next, raw.homeTileId, price);
+packages/simulation/src/npc-acquisition.ts:158:        if ('error' in admission) return refusal(admission.error);
+packages/simulation/src/npc-acquisition.ts-159-        gold.gold -= price;
+packages/simulation/src/npc-acquisition.ts-160-        admit(next, generated, raw.homeTileId, admission.roomId);
+packages/simulation/src/npc-acquisition.ts-161-        offer.status = 'bought';
+packages/simulation/src/npc-acquisition.ts-162-      } else {
+packages/simulation/src/npc-acquisition.ts:163:        if (!isAuctionSource(source)) return fail('INVALID_COMMAND', 'This building has no auction.');
+packages/simulation/src/npc-acquisition.ts-164-        const lot: AuctionLot | undefined = acquisition.lots.find(row => row.source === source && row.status === 'open');
+packages/simulation/src/npc-acquisition.ts:165:        if (!lot || lot.leader === 'player') return refusal('OFFER_GONE');
+packages/simulation/src/npc-acquisition.ts-166-        const rivals = auctionRivals(seed, week, source);
+packages/simulation/src/npc-acquisition.ts-167-        if (type === 'WITHDRAW_BID') closeAuctionLot(lot, rivals, 'lost');
+packages/simulation/src/npc-acquisition.ts-168-        else {
+packages/simulation/src/npc-acquisition.ts:169:          if (!playerRaise(raw.raise) || typeof raw.homeTileId !== 'string') return fail('INVALID_COMMAND', 'Select a bid and home.');
+packages/simulation/src/npc-acquisition.ts-170-          const round = auctionRound(lot.priceMilli, raw.raise, lot.out, rivals);
+packages/simulation/src/npc-acquisition.ts-171-          const admission = recruitCheck(next, raw.homeTileId, round.playerBidMilli);
+packages/simulation/src/npc-acquisition.ts:172:          if ('error' in admission) return refusal(admission.error);
+packages/simulation/src/npc-acquisition.ts-173-          lot.raises.push(raw.raise);
+packages/simulation/src/npc-acquisition.ts-174-          lot.out = round.out;
+packages/simulation/src/npc-acquisition.ts-175-          lot.leader = round.leader;
+packages/simulation/src/npc-acquisition.ts-176-          lot.priceMilli = round.priceMilli;
+packages/simulation/src/npc-acquisition.ts-177-          if (round.leader === 'player') {
+packages/simulation/src/npc-acquisition.ts-178-            const generated = acquisitionNpc(seed, week, source, 'lot', lot.nameSalt);
+packages/simulation/src/npc-acquisition.ts:179:            if (next.player.actions.pending?.npcId === generated.npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+packages/simulation/src/npc-acquisition.ts-180-            gold.gold -= round.playerBidMilli;
+packages/simulation/src/npc-acquisition.ts-181-            admit(next, generated, raw.homeTileId, admission.roomId);
+packages/simulation/src/npc-acquisition.ts-182-            lot.status = 'won';
+--
+packages/simulation/src/npc-acquisition.ts-185-      }
+packages/simulation/src/npc-acquisition.ts-186-    }
+packages/simulation/src/npc-acquisition.ts-187-    city.revision = trialSafe(city.revision + 1);
+packages/simulation/src/npc-acquisition.ts:188:    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+packages/simulation/src/npc-acquisition.ts:189:  } catch { /* return a structured refusal without publishing the clone */ }
+packages/simulation/src/npc-acquisition.ts:190:  return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+packages/simulation/src/npc-acquisition.ts-191-}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:07:56.789Z
+
+Phase completed: read-refusal-release
+UTC end: 2026-12-23T03:07:56.791Z

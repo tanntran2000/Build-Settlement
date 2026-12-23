@@ -1,0 +1,177 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-ntr-context
+UTC start: 2026-12-23T03:07:21.332Z
+
+UTC start: 2026-12-23T03:07:21.341Z
+Command: rg -n -C 4 planned =|planned:|RELEASE_NPC|harassed|ntrPostAbsent|surgeryWeek packages/simulation/src/__tests__/npc-ntr-week.test.ts packages/simulation/src/__tests__/npc-ntr-fixture.ts packages/simulation/src/npc-ntr-week.ts packages/simulation/src/npc-body-week.ts packages/core/src/ntr/rules.ts packages/simulation/src/npc-acquisition-command.ts packages/simulation/src/npc-item-command.ts
+STDOUT:
+packages/simulation/src/npc-ntr-week.ts-1-import {
+packages/simulation/src/npc-ntr-week.ts:2:  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+packages/simulation/src/npc-ntr-week.ts-3-  type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
+packages/simulation/src/npc-ntr-week.ts-4-} from '@haven/core';
+packages/simulation/src/npc-ntr-week.ts-5-import { trialSafe } from './tile-trial-week.js';
+packages/simulation/src/npc-ntr-week.ts-6-
+packages/simulation/src/npc-ntr-week.ts-7-type Session = CharacterLifeSessionState;
+packages/simulation/src/npc-ntr-week.ts-8-// What this End Week's resolved events did, for the body step that follows.
+packages/simulation/src/npc-ntr-week.ts:9:export interface NtrWeekTally { cityGain: number; harassed: Map<string, SexPart>; encounters: Set<string> }
+packages/simulation/src/npc-ntr-week.ts-10-const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+packages/simulation/src/npc-ntr-week.ts-11-const laneOrder: LaneId[] = ['strangers', 'r1', 'r2', 'r3'];
+packages/simulation/src/npc-ntr-week.ts-12-function gain(meter: { live: number; core: number }, amount: number): void {
+packages/simulation/src/npc-ntr-week.ts-13-  meter.live = clamp(meter.live + amount);
+--
+packages/simulation/src/npc-ntr-week.ts-109-    gain(meter, rules.live + (neglected(npc) ? rules.neglectLive : 0));
+packages/simulation/src/npc-ntr-week.ts-110-    if (tier === 'pure') npc.life.stress = clamp(npc.life.stress + rules.pureStress);
+packages/simulation/src/npc-ntr-week.ts-111-    npc.life.arousal = clamp(npc.life.arousal + rules.arousal);
+packages/simulation/src/npc-ntr-week.ts-112-    addBody(npc.body, event.part, NPC_NTR.body.harassmentParts[event.part], laneId, how);
+packages/simulation/src/npc-ntr-week.ts:113:    tally.harassed.set(npc.character.id, event.part);
+packages/simulation/src/npc-ntr-week.ts-114-  } else {
+packages/simulation/src/npc-ntr-week.ts-115-    const draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`), xp = draw(), extraDraw = draw();
+packages/simulation/src/npc-ntr-week.ts-116-    const extra = NPC_NTR.body.extras[event.part];
+packages/simulation/src/npc-ntr-week.ts-117-    encounter(session, npc, event.part, laneId, meter, how, xp, extra !== undefined && extraDraw < extra[1] / 100, tally);
+--
+packages/simulation/src/npc-ntr-week.ts-191-
+packages/simulation/src/npc-ntr-week.ts-192-// Like the other interaction steps, this mutates the caller's detached closing
+packages/simulation/src/npc-ntr-week.ts-193-// session. The dispatcher and standalone callers own each NPC before any write.
+packages/simulation/src/npc-ntr-week.ts-194-export function runNtrStep(session: Session, input: { week: number; seed: number },
+packages/simulation/src/npc-ntr-week.ts:195:  tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() }): InteractionReport['ntr'] {
+packages/simulation/src/npc-ntr-week.ts-196-  const lines: NonNullable<InteractionReport['ntr']> = [], eventWeek = input.week - 1;
+packages/simulation/src/npc-ntr-week.ts-197-  const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+packages/simulation/src/npc-ntr-week.ts-198-  const residents = new Set(session.npcs.map(npc => npc.character.id)), friends = new Set<string>();
+packages/simulation/src/npc-ntr-week.ts-199-  for (const bond of session.bonds) if (bond.closeness >= NPC_NTR.gossip.closenessMin && residents.has(bond.a) && residents.has(bond.b)) {
+--
+packages/simulation/src/npc-ntr-week.ts-203-  const loyal = new Set(ordered.filter(npc => npc.character.relationshipToPlayer.affection > NPC_CONDITION.horny.loyalAbove).map(npc => npc.character.id));
+packages/simulation/src/npc-ntr-week.ts-204-  for (const npc of ordered) {
+packages/simulation/src/npc-ntr-week.ts-205-    const ntr = npc.ntr, eligible = onRoute(session, npc);
+packages/simulation/src/npc-ntr-week.ts-206-    let eventLane: LaneId | undefined;
+packages/simulation/src/npc-ntr-week.ts:207:    if (!eligible || ntr.planned !== null && !isNtrEventPart(ntr.planned.kind, ntr.planned.part)) { ntr.planned = null; ntr.choice = null; }
+packages/simulation/src/npc-ntr-week.ts-208-    else if (ntr.planned?.week === eventWeek) {
+packages/simulation/src/npc-ntr-week.ts-209-      const event = ntr.planned;
+packages/simulation/src/npc-ntr-week.ts-210-      if (stopped(npc, event, input.seed)) eventLane = event.laneId;
+packages/simulation/src/npc-ntr-week.ts-211-      else {
+packages/simulation/src/npc-ntr-week.ts-212-        const resolved = outcome(session, npc, event, input.seed, tally); eventLane = resolved.laneId;
+packages/simulation/src/npc-ntr-week.ts-213-        reportEvent(session, npc, event, eventLane, resolved.approved, input.seed, friends.has(npc.character.id), lines);
+packages/simulation/src/npc-ntr-week.ts-214-      }
+packages/simulation/src/npc-ntr-week.ts:215:      ntr.planned = null; ntr.choice = null;
+packages/simulation/src/npc-ntr-week.ts-216-    }
+packages/simulation/src/npc-ntr-week.ts-217-    if (eligible) tierBehaviour(npc);
+packages/simulation/src/npc-ntr-week.ts-218-    for (const lane of ntr.lanes) if (lane.id !== eventLane) lane.live = Math.max(lane.core, lane.live - NPC_NTR.settlePerWeek);
+packages/simulation/src/npc-ntr-week.ts-219-    if (eligible) {
+--
+packages/simulation/src/npc-ntr-week.ts-227-  for (const npc of ordered) {
+packages/simulation/src/npc-ntr-week.ts-228-    const ntr = npc.ntr;
+packages/simulation/src/npc-ntr-week.ts-229-    if (!onRoute(session, npc) || ntr.planned !== null) continue;
+packages/simulation/src/npc-ntr-week.ts-230-    const draw = npcLifeRandom(input.seed, `ntr-plan:${input.week}:${npc.character.id}`);
+packages/simulation/src/npc-ntr-week.ts:231:    ntr.planned = planNtrEvent(session, npc, input.week, [draw(), draw(), draw(), draw(), draw()], loyal.has(npc.character.id));
+packages/simulation/src/npc-ntr-week.ts-232-    if (ntr.planned) {
+packages/simulation/src/npc-ntr-week.ts:233:      ntr.planned.absent = ntrPostAbsent(session, npc, input.week, input.seed);
+packages/simulation/src/npc-ntr-week.ts-234-      lines.push({ npcId: npc.character.id, line: 'warning', text: NPC_NTR.text.warning[ntr.planned.kind]
+packages/simulation/src/npc-ntr-week.ts-235-        .replaceAll('{name}', npc.character.name).replaceAll('{venue}', venueName(session, npc, ntr.planned.venue)) });
+packages/simulation/src/npc-ntr-week.ts-236-    }
+packages/simulation/src/npc-ntr-week.ts-237-  }
+--
+packages/core/src/ntr/rules.ts-23-}
+packages/core/src/ntr/rules.ts-24-// Callers own this NPC before changing its pending state.
+packages/core/src/ntr/rules.ts-25-export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {
+packages/core/src/ntr/rules.ts-26-  if (onRoute(session, npc)) return;
+packages/core/src/ntr/rules.ts:27:  npc.ntr.planned = null;
+packages/core/src/ntr/rules.ts-28-  npc.ntr.choice = null;
+packages/core/src/ntr/rules.ts-29-}
+packages/core/src/ntr/rules.ts:30:export function ntrPostAbsent(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, workWeek: number, seed: number): boolean {
+packages/core/src/ntr/rules.ts-31-  if (!onRoute(session, npc)) return false;
+packages/core/src/ntr/rules.ts-32-  if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;
+packages/core/src/ntr/rules.ts-33-  const percent = npc.ntr.letGo ? NPC_NTR.letGo.skipPercent
+packages/core/src/ntr/rules.ts-34-    : npcLevel(npc.ntr).tier === 'corrupted' ? NPC_NTR.tierBehaviour.corrupted.skipPercent : 0;
+--
+packages/core/src/ntr/rules.ts-90-
+packages/core/src/ntr/rules.ts-91-// Both post readers pass opening city/week/seed and already-equipped skills.
+packages/core/src/ntr/rules.ts-92-// Prepared ItemWeekContext maps pass through their consumer unchanged.
+packages/core/src/ntr/rules.ts-93-export function ntrPostSkills(city: TileTrialState, npc: WorldNpc, skills: Skills): Skills | undefined {
+packages/core/src/ntr/rules.ts:94:  if (ntrPostAbsent({ city }, npc, city.world.week, city.world.worldMetadata.worldSeed)) return undefined;
+packages/core/src/ntr/rules.ts-95-  if (!npc.ntr.letGo || !onRoute({ city }, npc)) return skills;
+packages/core/src/ntr/rules.ts-96-  return Object.fromEntries(Object.entries(skills).map(([key, value]) =>
+packages/core/src/ntr/rules.ts-97-    [key, Math.floor(value * NPC_NTR.letGo.distractedBonusPercent / 100)])) as Skills;
+packages/core/src/ntr/rules.ts-98-}
+--
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-64-    n.ntr.lanes.push({ id: ids[index], live, core: floor });
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-65-  });
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-66-}
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-67-function due(s: S, kind: core.NtrEventKind = 'harassment', part: core.SexPart = 'mouth', laneId: core.LaneId = 'strangers') {
+packages/simulation/src/__tests__/npc-ntr-week.test.ts:68:  npc(s).ntr.planned = { week: s.city.world.week, kind, laneId, venue: kind === 'harassment' ? 'post' : 'slum', part, absent: kind === 'encounter' };
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-69-}
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-70-function body(part: string, act: string, partner: string, how: 'cheating' | 'shared' = 'cheating', extra?: string) {
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-71-  return { [part]: { acts: { [act]: { [partner]: 1 }, ...(extra ? { [extra]: { [partner]: 1 } } : {}) },
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-72-    how: { together: 0, cheating: how === 'cheating' ? extra ? 2 : 1 : 0, shared: how === 'shared' ? extra ? 2 : 1 : 0 } } };
+--
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-117-});
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-118-it('E2A_CLOSED expired bond cancels the pending plan and choice without a gain', () => {
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-119-  const s = fixture(); due(s); npc(s).ntr.choice = 'peek'; npc(s).ntr.lanes[0] = { id: 'strangers', live: 35, core: 8 };
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-120-  const r = step(s, closing => Object.assign(npc(closing).character.relationshipToPlayer, { affection: 38, attraction: 40 }));
+packages/simulation/src/__tests__/npc-ntr-week.test.ts:121:  expect(npc(r.session).ntr).toStrictEqual({ ...npc(s).ntr, lanes: [{ id: 'strangers', live: 33, core: 8 }], planned: null, choice: null });
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-122-  expect(npc(r.session).body).toStrictEqual({}); expect(npc(r.session).life.history).toStrictEqual(npc(s).life.history); expect(r.lines).toStrictEqual([]);
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-123-});
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-124-it('E2A_SETTLE no event settles every lane by two without lowering Core', () => {
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-125-  const s = fixture(); npc(s).ntr.lanes[0] = { id: 'strangers', live: 5, core: 4 }; regulars(npc(s), [[20, 2], [8, 8]]);
+--
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-214-    expect(n.life.sexExp[part]).toStrictEqual({ level: 'novice', exp: 10 }); expect(n.body).toStrictEqual(body(part, act, 'strangers', 'cheating', yes ? extra : undefined));
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-215-    expect(n.life.history.counters).toStrictEqual({ ['sex.' + part + '.outsider']: 1 });
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-216-  });
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-217-it('E2A_DARK four encounters cap city corruption gain at three per week', () => {
+packages/simulation/src/__tests__/npc-ntr-week.test.ts:218:  const s = fixture(4); for (const n of s.npcs) { n.life.mind = 100; n.character.emotions.shame = 0; n.ntr.planned = { week: s.city.world.week, kind: 'encounter', laneId: 'strangers', venue: 'slum', part: 'hand', absent: true }; }
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-219-  s.city.society!.corruption = 0; rolls({}); const r = step(s);
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-220-  expect(r.session.city.society!.corruption).toBe(3); expect(r.session.npcs.map(n => n.character.emotions.shame)).toStrictEqual([0, 0, 0, 0]);
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-221-});
+packages/simulation/src/__tests__/npc-ntr-week.test.ts-222-it.each(['harassment', 'encounter'] as const)('E2A_SHARED approved %s raises Sharing and the shared body bucket', kind => {
+--
+packages/simulation/src/npc-body-week.ts-59-  const bothered: string[] = [], rows: NonNullable<InteractionReport['body']> = [];
+packages/simulation/src/npc-body-week.ts-60-  for (const npc of ordered) runHornyRule(session, npc, week, input, tally);
+packages/simulation/src/npc-body-week.ts-61-  for (const npc of ordered) {
+packages/simulation/src/npc-body-week.ts-62-    const { id, name } = npc.character;
+packages/simulation/src/npc-body-week.ts:63:    let harassed = tally.harassed.get(id);
+packages/simulation/src/npc-body-week.ts:64:    if (harassed) {
+packages/simulation/src/npc-body-week.ts-65-      const draw = npcLifeRandom(input.seed, `mark:${week}:${id}`), marked = draw() < chance, kind = draw(), weeks = draw();
+packages/simulation/src/npc-body-week.ts:66:      if (marked) markNpc(npc, markRegion(harassed), week, kind, weeks);
+packages/simulation/src/npc-body-week.ts-67-    } else if (input.worked?.has(id) && npc.household.home !== 'estate-1') {
+packages/simulation/src/npc-body-week.ts-68-      const draw = npcLifeRandom(input.seed, `harass:${week}:${id}`);
+packages/simulation/src/npc-body-week.ts-69-      const happens = draw(), part = draw(), mark = draw(), _region = draw(), kind = draw(), weeks = draw();
+packages/simulation/src/npc-body-week.ts-70-      if (happens < harassmentPercent(session, npc) / 100) {
+packages/simulation/src/npc-body-week.ts:71:        harassed = pick(HARASSED, part);
+packages/simulation/src/npc-body-week.ts:72:        const { stress, darkStress } = NPC_CONDITION.harassment, key = 'harassed-' + harassed, { counters } = npc.life.history;
+packages/simulation/src/npc-body-week.ts-73-        npc.life.stress = Math.min(100, npc.life.stress + (npc.life.mind >= NPC_BONDS.arcs.road.darkMin ? darkStress : stress));
+packages/simulation/src/npc-body-week.ts-74-        npc.life.history.counters = { ...counters, [key]: trialSafe((counters[key] ?? 0) + 1) };
+packages/simulation/src/npc-body-week.ts:75:        if (mark < chance) markNpc(npc, markRegion(harassed), week, kind, weeks);
+packages/simulation/src/npc-body-week.ts-76-        bothered.push(name);
+packages/simulation/src/npc-body-week.ts-77-      }
+packages/simulation/src/npc-body-week.ts-78-    }
+packages/simulation/src/npc-body-week.ts-79-    const parts = { ...npc.condition.parts };
+packages/simulation/src/npc-body-week.ts-80-    for (const key of PARTS) {
+packages/simulation/src/npc-body-week.ts:81:      const before = parts[key], after = parts[key] = applyWearWeek(before, key === harassed ? 1 : 0, harassed === undefined);
+packages/simulation/src/npc-body-week.ts-82-      const line = after.permanent && !before.permanent ? 'permanent' : after.worn === NPC_CONDITION.wear.warnAt ? 'warn' : null;
+packages/simulation/src/npc-body-week.ts-83-      if (line) rows.push({ npcId: id, line, text: NPC_CONDITION.text[line].replaceAll('{name}', name).replaceAll('{part}', key) });
+packages/simulation/src/npc-body-week.ts-84-    }
+packages/simulation/src/npc-body-week.ts-85-    const state = settleOutfit(session, npc);
+
+STDERR:
+rg: packages/simulation/src/__tests__/npc-ntr-fixture.ts: The system cannot find the file specified. (os error 2)
+rg: packages/simulation/src/npc-acquisition-command.ts: The system cannot find the file specified. (os error 2)
+rg: packages/simulation/src/npc-item-command.ts: The system cannot find the file specified. (os error 2)
+
+Exit code: 2
+UTC end: 2026-12-23T03:07:21.474Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: rg -n -C 4 planned =|planned:|RELEASE_NPC|harassed|ntrPostAbsent|surgeryWeek packages/simulation/src/__tests__/npc-ntr-week.test.ts packages/simulation/src/__tests__/npc-ntr-fixture.ts packages/simulation/src/npc-ntr-week.ts packages/simulation/src/npc-body-week.ts packages/core/src/ntr/rules.ts packages/simulation/src/npc-acquisition-command.ts packages/simulation/src/npc-item-command.ts
+
+2 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-23T03:07:21.477Z

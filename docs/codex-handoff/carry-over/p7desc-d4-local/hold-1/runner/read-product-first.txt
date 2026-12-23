@@ -1,0 +1,203 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-product-first
+UTC start: 2026-12-23T03:07:08.271Z
+
+UTC start: 2026-12-23T03:07:08.281Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/d4-product.patch 1 185
+STDOUT:
+1:diff --git a/packages/core/src/condition/rules.ts b/packages/core/src/condition/rules.ts
+2:index d0e46f38..ef7db367 100644
+3:--- a/packages/core/src/condition/rules.ts
+4:+++ b/packages/core/src/condition/rules.ts
+5:@@ -48,6 +48,12 @@ export function applyWearWeek(part: PartCondition, harassments: number, restWeek
+6:   const permanent = part.permanent || worn >= rules.permanentWeeks;
+7:   return { ...part, wear, worn: permanent ? 0 : worn, permanent, load: 0 };
+8: }
+9:+// Below the last level there is no count of worn weeks to continue.
+10:+export function treatPart(part: PartCondition, amount: number, clearsPermanent: boolean): PartCondition {
+11:+  const high = NPC_CONDITION.wear.levels[2], permanent = part.permanent && !clearsPermanent;
+12:+  const wear = Math.max(permanent ? high : 0, part.wear - amount);
+13:+  return { ...part, wear, permanent, worn: wear < high ? 0 : part.worn };
+14:+}
+15: // Callers own the condition; the marks array is replaced, never edited in place.
+16: export function addMark(condition: NpcCondition, mark: NpcMark): void {
+17:   condition.marks = [...condition.marks, mark].slice(-NPC_CONDITION.marks.max);
+18:diff --git a/packages/core/src/data/items.json b/packages/core/src/data/items.json
+19:index e969ca6d..33b6e6aa 100644
+20:--- a/packages/core/src/data/items.json
+21:+++ b/packages/core/src/data/items.json
+22:@@ -1031,7 +1031,7 @@
+23:       "style": "lewd",
+24:       "exposure": 3,
+25:       "comfort": 0,
+26:-      "beauty": 0,
+27:+      "beauty": 2,
+28:       "basePriceMilli": 15000
+29:     },
+30:     "rare-lewd-set": {
+31:@@ -1043,7 +1043,7 @@
+32:       "style": "lewd",
+33:       "exposure": 3,
+34:       "comfort": 0,
+35:-      "beauty": 0,
+36:+      "beauty": 5,
+37:       "basePriceMilli": 45000
+38:     },
+39:     "epic-lewd-set": {
+40:@@ -1055,8 +1055,38 @@
+41:       "style": "lewd",
+42:       "exposure": 3,
+43:       "comfort": 0,
+44:-      "beauty": 0,
+45:+      "beauty": 10,
+46:       "basePriceMilli": 120000
+47:+    },
+48:+    "ointment-1": {
+49:+      "name": "Ointment I",
+50:+      "category": "consumable",
+51:+      "rarity": "common",
+52:+      "basePriceMilli": 3000
+53:+    },
+54:+    "ointment-2": {
+55:+      "name": "Ointment II",
+56:+      "category": "consumable",
+57:+      "rarity": "rare",
+58:+      "basePriceMilli": 8000
+59:+    },
+60:+    "ointment-3": {
+61:+      "name": "Ointment III",
+62:+      "category": "consumable",
+63:+      "rarity": "epic",
+64:+      "basePriceMilli": 15000
+65:+    },
+66:+    "fresh-perfume": {
+67:+      "name": "Fresh Perfume",
+68:+      "category": "consumable",
+69:+      "rarity": "common",
+70:+      "basePriceMilli": 5000
+71:+    },
+72:+    "rose-perfume": {
+73:+      "name": "Rose Perfume",
+74:+      "category": "consumable",
+75:+      "rarity": "rare",
+76:+      "basePriceMilli": 8000
+77:     }
+78:   },
+79:   "ITEM_TRIAL": {
+80:diff --git a/packages/core/src/data/recipes.json b/packages/core/src/data/recipes.json
+81:index 3faa196b..424ae80b 100644
+82:--- a/packages/core/src/data/recipes.json
+83:+++ b/packages/core/src/data/recipes.json
+84:@@ -1030,6 +1030,59 @@
+85:       ],
+86:       "output": "epic-lewd-set",
+87:       "feeMilli": 8000
+88:+    },
+89:+    "upgrade-ointment-2": {
+90:+      "kind": "upgrade",
+91:+      "workshops": [
+92:+        "hospital",
+93:+        "drug-store"
+94:+      ],
+95:+      "inputs": [
+96:+        {
+97:+          "defId": "ointment-1",
+98:+          "count": 1
+99:+        },
+100:+        {
+101:+          "defId": "red-leaf",
+102:+          "count": 1
+103:+        }
+104:+      ],
+105:+      "output": "ointment-2",
+106:+      "feeMilli": 2000
+107:+    },
+108:+    "upgrade-ointment-3": {
+109:+      "kind": "upgrade",
+110:+      "workshops": [
+111:+        "hospital",
+112:+        "drug-store"
+113:+      ],
+114:+      "inputs": [
+115:+        {
+116:+          "defId": "ointment-2",
+117:+          "count": 1
+118:+        },
+119:+        {
+120:+          "defId": "purple-leaf",
+121:+          "count": 1
+122:+        }
+123:+      ],
+124:+      "output": "ointment-3",
+125:+      "feeMilli": 4000
+126:+    },
+127:+    "brew-ointment-1": {
+128:+      "kind": "fixed",
+129:+      "workshops": [
+130:+        "hospital",
+131:+        "drug-store"
+132:+      ],
+133:+      "inputs": [
+134:+        {
+135:+          "defId": "green-leaf",
+136:+          "count": 2
+137:+        }
+138:+      ],
+139:+      "output": "ointment-1",
+140:+      "feeMilli": 1000
+141:     }
+142:   },
+143:   "CRAFT_TRIAL": {
+144:diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+145:index 868e87ec..616aea2d 100644
+146:--- a/packages/core/src/data/validate.ts
+147:+++ b/packages/core/src/data/validate.ts
+148:@@ -1014,7 +1014,8 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
+149:         if(recipe.kind==='upgrade'){
+150:             if(inputs.length!==2||recipe.inputs.some(input=>input.count!==1)||inputs[0].category==='material'||inputs[1].category!=='material')fail(ref,'inputs','upgrade requires 1 item and 1 material');
+151:             const item=inputs[0],material=inputs[1];
+152:-            const potions=item.category==='consumable'&&output.category==='consumable';
+153:+            const line=(id:string)=>id.replace(/-\d$/,'');
+154:+            const potions=item.category==='consumable'&&output.category==='consumable'&&line(recipe.inputs[0].defId)===line(recipe.output);
+155:             if(!potions&&(!item.slot||item.slot!==output.slot||item.kind!==output.kind))fail(ref,'output','upgrade must preserve slot and kind');
+156:             if(material.family!==outputFamily)fail(ref,'inputs',`material family must be ${outputFamily}`);
+157:             if(material.rarity!==output.rarity)fail(ref,'inputs','material rarity must equal output rarity');
+158:@@ -1026,7 +1027,7 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
+159:         if(!allowed.length||recipe.workshops.some(workshop=>!allowed.includes(workshop)))fail(ref,'workshops',`${outputFamily} recipes require ${allowed.join(' or ')}`);
+160:         let expectedFee:number|undefined;
+161:         if(output.category==='consumable'){
+162:-            const tier=/^heal-potion-([123])$/.exec(recipe.output)?.[1] as '1'|'2'|'3'|undefined;
+163:+            const tier=/^(?:heal-potion|ointment)-([123])$/.exec(recipe.output)?.[1] as '1'|'2'|'3'|undefined;
+164:             if(tier)expectedFee=trial.fees.potion[tier];
+165:         } else if(recipe.kind!=='fixed')expectedFee=trial.fees[recipe.kind][output.rarity as 'rare'|'epic'];
+166:         if(expectedFee===undefined)fail(ref,'feeMilli','no TRIAL fee for output');
+167:diff --git a/packages/core/src/ntr/rules.ts b/packages/core/src/ntr/rules.ts
+168:index 29bbf39e..4823d6fc 100644
+169:--- a/packages/core/src/ntr/rules.ts
+170:+++ b/packages/core/src/ntr/rules.ts
+171:@@ -28,6 +28,8 @@ export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc
+172:   npc.ntr.choice = null;
+173: }
+174: export function ntrPostAbsent(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, workWeek: number, seed: number): boolean {
+175:+  // A patient keeps her bed for the whole week, on the route or not.
+176:+  if (npc.condition.surgeryWeek === workWeek) return true;
+177:   if (!onRoute(session, npc)) return false;
+178:   if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;
+179:   const percent = npc.ntr.letGo ? NPC_NTR.letGo.skipPercent
+180:diff --git a/packages/core/src/world/npc-price.ts b/packages/core/src/world/npc-price.ts
+181:index c12ce793..c3e4d753 100644
+182:--- a/packages/core/src/world/npc-price.ts
+183:+++ b/packages/core/src/world/npc-price.ts
+184:@@ -1,3 +1,5 @@
+185:+import { NPC_CONDITION } from '../condition/catalog.js';
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:07:08.578Z
+
+Phase completed: read-product-first
+UTC end: 2026-12-23T03:07:08.583Z

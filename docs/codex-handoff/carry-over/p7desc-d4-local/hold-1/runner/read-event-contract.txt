@@ -1,0 +1,95 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-event-contract
+UTC start: 2026-12-23T03:09:49.505Z
+
+UTC start: 2026-12-23T03:09:49.511Z
+Command: rg -n -C 2 function stopped|boundaries|NpcBody|NtrBoundar|function onRoute packages/simulation/src/npc-ntr-week.ts packages/core/src/ntr/types.ts packages/core/src/ntr/rules.ts packages/core/src/ntr/body.ts packages/core/src/ntr/invariants.ts
+STDOUT:
+packages/core/src/ntr/invariants.ts-2-import { readDenseArray } from '../world/arrays.js';
+packages/core/src/ntr/invariants.ts-3-import { NPC_NTR } from './catalog.js';
+packages/core/src/ntr/invariants.ts:4:import type { NpcBody, NpcNtr } from './types.js';
+packages/core/src/ntr/invariants.ts-5-import type { SexPart } from '../world/npc-life.js';
+packages/core/src/ntr/invariants.ts-6-
+--
+packages/core/src/ntr/invariants.ts-23-  try {
+packages/core/src/ntr/invariants.ts-24-    if (!count(week) || week < 1 || !hasWeeklyKeys(raw, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView',
+packages/core/src/ntr/invariants.ts:25:      'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier', 'strayed']) ||
+packages/core/src/ntr/invariants.ts-26-      !meter(raw.sharing) || !count(raw.pleas) || !count(raw.caught) || raw.caught > NPC_NTR.peek.caughtMax ||
+packages/core/src/ntr/invariants.ts-27-      !(raw.lastView === null || typeof raw.lastView === 'string' && Object.hasOwn(NPC_NTR.peek.views, raw.lastView)) ||
+--
+packages/core/src/ntr/invariants.ts-57-      cardIds.add(card.id);
+packages/core/src/ntr/invariants.ts-58-    }
+packages/core/src/ntr/invariants.ts:59:    if (!map(raw.boundaries)) return false;
+packages/core/src/ntr/invariants.ts:60:    return Object.entries(raw.boundaries).every(([id, boundary]) => ordered.includes(id) &&
+packages/core/src/ntr/invariants.ts-61-      hasWeeklyKeys(boundary, ['harassment', 'encounter']) && typeof boundary.harassment === 'boolean' && typeof boundary.encounter === 'boolean');
+packages/core/src/ntr/invariants.ts-62-  } catch { return false; }
+packages/core/src/ntr/invariants.ts-63-}
+packages/core/src/ntr/invariants.ts-64-
+packages/core/src/ntr/invariants.ts:65:export function isNpcBody(raw: unknown): raw is NpcBody {
+packages/core/src/ntr/invariants.ts-66-  try {
+packages/core/src/ntr/invariants.ts-67-    if (!map(raw)) return false;
+--
+packages/core/src/ntr/types.ts-15-  caught: number; lastView: string | null; planned: NtrPlanned | null; choice: 'intervene' | 'peek' | null;
+packages/core/src/ntr/types.ts-16-  discovered: LaneId[]; confrontations: NtrConfrontation[]; letGo: boolean;
+packages/core/src/ntr/types.ts:17:  boundaries: Partial<Record<LaneId, { harassment: boolean; encounter: boolean }>>; lastTier: NtrTier; strayed: boolean;
+packages/core/src/ntr/types.ts-18-}
+packages/core/src/ntr/types.ts-19-export type BodyHow = 'together' | 'cheating' | 'shared';
+packages/core/src/ntr/types.ts:20:export type NpcBody = Partial<Record<string, {
+packages/core/src/ntr/types.ts-21-  acts: Partial<Record<string, Partial<Record<string, number>>>>;
+packages/core/src/ntr/types.ts-22-  how: { together: number; cheating: number; shared: number };
+--
+packages/core/src/ntr/body.ts-1-import type { SexPart } from '../world/npc-life.js';
+packages/core/src/ntr/body.ts-2-import { NPC_NTR } from './catalog.js';
+packages/core/src/ntr/body.ts:3:import type { BodyHow, NpcBody, NpcNtr } from './types.js';
+packages/core/src/ntr/body.ts-4-
+packages/core/src/ntr/body.ts-5-export function emptyNtr(): NpcNtr {
+packages/core/src/ntr/body.ts-6-  return { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
+packages/core/src/ntr/body.ts-7-    pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [],
+packages/core/src/ntr/body.ts:8:    confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure', strayed: false };
+packages/core/src/ntr/body.ts-9-}
+packages/core/src/ntr/body.ts-10-
+packages/core/src/ntr/body.ts:11:export function bodyFromCounters(counters: Record<string, number>): NpcBody {
+packages/core/src/ntr/body.ts:12:  const body: NpcBody = {};
+packages/core/src/ntr/body.ts-13-  for (const part of Object.keys(NPC_NTR.body.parts)) {
+packages/core/src/ntr/body.ts-14-    const outsiders = counters['sex.' + part + '.outsider'] ?? 0;
+--
+packages/core/src/ntr/body.ts-25-
+packages/core/src/ntr/body.ts-26-// Callers own the NPC record. Build fresh maps before committing the finished part once.
+packages/core/src/ntr/body.ts:27:export function addBody(body: NpcBody, part: SexPart, act: string, partner: string, how: BodyHow): void {
+packages/core/src/ntr/body.ts-28-  if (!Object.hasOwn(NPC_NTR.body.parts, part) || ![...NPC_NTR.body.parts[part], 'earlier'].includes(act) ||
+packages/core/src/ntr/body.ts-29-      !['player', 'strangers', 'r1', 'r2', 'r3'].includes(partner) || !['together', 'cheating', 'shared'].includes(how))
+--
+packages/simulation/src/npc-ntr-week.ts-57-  npc.life.sexExp = { ...npc.life.sexExp, [event.part]: entry };
+packages/simulation/src/npc-ntr-week.ts-58-}
+packages/simulation/src/npc-ntr-week.ts:59:function stopped(npc: WorldNpc, event: NtrPlanned, seed: number): boolean {
+packages/simulation/src/npc-ntr-week.ts-60-  if (npc.ntr.choice !== 'intervene') return false;
+packages/simulation/src/npc-ntr-week.ts-61-  const tiers: NtrTier[] = ['pure', 'curious', 'willing', 'corrupted'], rules = NPC_NTR.intervene;
+--
+packages/simulation/src/npc-ntr-week.ts-100-  const tier = npcLevel(npc.ntr).tier;
+packages/simulation/src/npc-ntr-week.ts-101-  const laneId = regularLane(session, npc, event, seed), lane = npc.ntr.lanes.find(row => row.id === laneId)!;
+packages/simulation/src/npc-ntr-week.ts:102:  const approved = !npc.ntr.letGo && npc.ntr.boundaries[event.laneId]?.[event.kind] === true;
+packages/simulation/src/npc-ntr-week.ts-103-  if (approved) npc.ntr.sharing = { ...npc.ntr.sharing };
+packages/simulation/src/npc-ntr-week.ts-104-  const meter = approved ? npc.ntr.sharing : lane;
+--
+packages/core/src/ntr/rules.ts-17-}
+packages/core/src/ntr/rules.ts-18-// Her bond opens the route; so does having strayed, at any bond.
+packages/core/src/ntr/rules.ts:19:export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
+packages/core/src/ntr/rules.ts-20-  const home = session.city.tiles.find(tile => tile.id === npc.household.home);
+packages/core/src/ntr/rules.ts-21-  const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
+--
+packages/core/src/ntr/rules.ts-56-  const lane = weighted(npc.ntr.lanes.map(value => ({ value, weight: value.live + NPC_NTR.plan.laneWeightBonus })), draws[2])!;
+packages/core/src/ntr/rules.ts-57-  // A loyal NPC only meets a man in private when the Player allowed that lane.
+packages/core/src/ntr/rules.ts:58:  const kind = draws[1] < NPC_NTR.plan.encounterPercent[tier] / 100 && (!loyal || npc.ntr.boundaries[lane.id]?.encounter === true) ? 'encounter' : 'harassment';
+packages/core/src/ntr/rules.ts-59-  const venues = ntrVenues(session);
+packages/core/src/ntr/rules.ts-60-  const venue = kind === 'harassment' ? 'post' : venues[Math.floor(draws[3] * venues.length)];
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:09:49.605Z
+
+Phase completed: read-event-contract
+UTC end: 2026-12-23T03:09:49.637Z

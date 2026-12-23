@@ -1,0 +1,58 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-spec-care
+UTC start: 2026-12-23T03:07:56.638Z
+
+UTC start: 2026-12-23T03:07:56.643Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/spec.md 207 246
+STDOUT:
+207:## 10. Medicine and surgery
+208:
+209:| Item (consumable) | Effect | Price, Money (TRIAL) |
+210:|---|---|---|
+211:| Ointment I | one part: wear −10 | 3 |
+212:| Ointment II | one part: wear −20 | 8 |
+213:| Ointment III | one part: wear −35, and clears permanent | 15 |
+214:| Fresh perfume | Pleasant for 4 weeks | 5 |
+215:| Rose perfume | Alluring for 4 weeks | 8 |
+216:
+217:- Sold at the Drug Store and an operating Hospital, under the same conditions as Heal Potions. Ointments are also crafted there from green, red and purple leaves, like Heal Potions.
+218:- One ointment per part per week. Applying one costs no action point.
+219:- **Surgery:** at an operating Hospital, one patient per Hospital per week, 20 Money (TRIAL). One part returns to wear 0 and loses permanent. She misses her post in the next week and gains Stress 10.
+220:
+221:## 11. Sale value
+222:
+223:`conditionFactor` becomes live for **selling only**: 1.00 at mean wear 0–24, 0.95 at 25–49, 0.88 at 50–74, 0.80 at 75–100, then × 1.05 for Pleasant or × 0.95 for Heavy (TRIAL). Never below 0.76.
+224:- Buying prices and auction lots do not change. Healing a cheap NPC to resell her is then no trick, and stock and lots in older saves stay valid.
+225:- The sale uses her own Beauty. Outfit beauty never counts, because the clothes come back to the Player.
+226:
+227:## 12. Descriptions
+228:
+229:- One small function per section, one short text per section: Figure, Face, Hair and skin, Outfit, Scent, and one per body region. No section text is longer than two sentences.
+230:- Text lives in a data file as templates chosen by her stored appearance, condition level, marks, outfit and scent. A seeded pick from her id keeps two NPCs in the same state from reading alike, and keeps the same NPC's text stable.
+231:- The Outfit section names what she really wears. Today it names a job outfit whatever she has on.
+232:- Intimate parts use restrained words about condition only, for example "Well rested. Her skin is smooth and evenly coloured." No act is described.
+233:- The generator may roll every value the character catalog already has: 7 skin tones (3 today), 8 hair colours (3), 6 builds (2), and the full eye, hair, face and feature lists. Owned NPCs keep their looks.
+234:- UI text is English.
+235:
+236:## 13. Screens (PC first)
+237:
+238:The **Body history** tab becomes **Body**. The map replaces the five-card grid from E4b, and the details page stays.
+239:
+240:```
+241:┌ Body ───────────────────────────────────────────┐
+242:│ [Braless]  Scent: Pleasant                      │
+243:│                              ┌ Breast ────────┐ │
+244:│        (o)                   │  [ image ]     │ │
+245:│    (o) NPC (●)──────────────>│ Normal · 31    │ │
+246:│    (o)     (o)               │ One or two     │ │
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:07:57.008Z
+
+Phase completed: read-spec-care
+UTC end: 2026-12-23T03:07:57.009Z

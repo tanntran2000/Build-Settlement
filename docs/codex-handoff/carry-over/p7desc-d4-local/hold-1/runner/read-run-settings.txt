@@ -1,0 +1,57 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-run-settings
+UTC start: 2026-12-23T03:10:46.746Z
+
+UTC start: 2026-12-23T03:10:46.754Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs package.json 1 95
+STDOUT:
+1:{
+2:  "name": "build-settlement",
+3:  "version": "0.1.0",
+4:  "private": true,
+5:  "description": "Post-apocalyptic settlement & society management simulation game",
+6:  "type": "module",
+7:  "workspaces": [
+8:    "packages/*"
+9:  ],
+10:  "scripts": {
+11:    "dev": "npm run dev --workspace=@haven/ui",
+12:    "typecheck:core": "tsc -p packages/core/tsconfig.json --noEmit",
+13:    "typecheck:simulation": "tsc -p packages/simulation/tsconfig.json --noEmit",
+14:    "typecheck:persistence": "tsc -p packages/persistence/tsconfig.json --noEmit",
+15:    "typecheck:content": "tsc -p packages/content/tsconfig.json --noEmit",
+16:    "typecheck:ui": "npm run check --workspace=@haven/ui",
+17:    "typecheck": "npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui",
+18:    "build": "npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui",
+19:    "lint": "eslint . --max-warnings=0",
+20:    "test": "vitest run",
+21:    "test:watch": "vitest",
+22:    "pretest:smoke": "npm run build:regression --workspace=@haven/ui",
+23:    "test:smoke": "playwright test",
+24:    "check:architecture": "node tools/check-architecture.mjs",
+25:    "test:architecture": "node --test tools/architecture.test.mjs"
+26:  },
+27:  "devDependencies": {
+28:    "@playwright/test": "^1.65.1",
+29:    "@types/node": "^26.6.11",
+30:    "@typescript-eslint/parser": "8.74.0",
+31:    "eslint": "10.16.0",
+32:    "eslint-plugin-svelte": "3.24.1",
+33:    "svelte-check": "^4.7.8",
+34:    "typescript": "^5.7.2",
+35:    "vitest": "4.1.12",
+36:    "yaml": "^2.4.2"
+37:  }
+38:}
+39:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:10:47.020Z
+
+Phase completed: read-run-settings
+UTC end: 2026-12-23T03:10:47.051Z

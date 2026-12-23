@@ -1,0 +1,64 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-clinic-home
+UTC start: 2026-12-23T03:08:11.539Z
+
+UTC start: 2026-12-23T03:08:11.545Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/__tests__/acquisition-fixture.ts 1 50
+STDOUT:
+1:import { acquisitionNpc, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, P7A_TRIAL, type CharacterLifeSessionState } from '@haven/core';
+2:import { executeCharacterLifeCommand } from '../character-life-command.js';
+3:import { seedFixtureMansionBeds } from '@haven/core/testing/npcs';
+4:
+5:export function town(seed = 42): CharacterLifeSessionState {
+6:  const made = createCharacterLifeSession(seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Market Keeper' });
+7:  if (!made.success) throw Error(made.error.message);
+8:  stock(made.value).gold = 1_000_000;
+9:  seedFixtureMansionBeds(made.value.city);
+10:  return made.value;
+11:}
+12:export function stock(s: CharacterLifeSessionState) {
+13:  return s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
+14:}
+15:export function command(s: CharacterLifeSessionState, type: string, fields: Record<string, unknown> = {}) {
+16:  return executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields });
+17:}
+18:export function succeeded(s: CharacterLifeSessionState, type: string, fields: Record<string, unknown> = {}) {
+19:  const result = command(s, type, fields);
+20:  if (!result.success) throw Error(type + ': ' + result.error.code + ': ' + result.error.message);
+21:  return result;
+22:}
+23:export function market() {
+24:  return succeeded(succeeded(succeeded(town(), 'BUILD', { tileId: 'service-1', typeId: 'guild' }).next,
+25:    'BUILD', { tileId: 'spec-2', typeId: 'auction-house' }).next, 'BUILD', { tileId: 'slum-1', typeId: 'slave-market' }).next;
+26:}
+27:export function populate(s: CharacterLifeSessionState, homes: readonly string[]) {
+28:  s.city.society!.wallRing = 2;
+29:  s.city.world.week = homes.length + 1;
+30:  for (const [id, typeId, level] of [['estate-1', 'mansion', 3], ['estate-2', 'retainers-hall', 2], ['house-5', 'retainers-hall', 2]] as const) {
+31:    s.city.tiles.find(t => t.id === id)!.building = { typeId, level, workers: 0, enabled: true };
+32:  }
+33:  const names = new Set<string>();
+34:  const roomIds = seedFixtureMansionBeds(s.city, homes.filter(home => home === 'estate-1').length);
+35:  for (const [index, home] of homes.entries()) {
+36:    let salt = 0;
+37:    let { npc, profile } = acquisitionNpc(s.outside.seed, index + 1, 'guild', 0, salt);
+38:    while (names.has(npc.character.name)) ({ npc, profile } = acquisitionNpc(s.outside.seed, index + 1, 'guild', 0, ++salt));
+39:    names.add(npc.character.name);
+40:    npc.household.home = home;
+41:    if (home === 'estate-1') npc.household.room = roomIds.shift()!;
+42:    npc.life.history.recent = Array.from({ length: P7A_TRIAL.recentCap }, () => ({ week: index + 1, kind: 'birthday' }));
+43:    s.npcs.push(npc); s.profiles.push(profile);
+44:  }
+45:}
+46:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:08:11.654Z
+
+Phase completed: read-clinic-home
+UTC end: 2026-12-23T03:08:11.655Z

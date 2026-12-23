@@ -1,0 +1,138 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-fixture
+UTC start: 2026-12-23T03:07:56.686Z
+
+UTC start: 2026-12-23T03:07:56.690Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/__tests__/npc-ntr-week.test.ts 1 120
+STDOUT:
+1:import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+2:import * as core from '@haven/core';
+3:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+4:import { executeCharacterLifeCommand } from '../character-life-command.js';
+5:import { BASELINE_KINDS, captureMainBaseline, compareMainScenario, mainFixture } from './fixtures/p7e-e2-path-diff.js';
+6:
+7:// Only the seeded stream primitive is doubled. State, rules, codecs and the dispatcher stay real.
+8:const original = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
+9:vi.mock('../../../core/src/world/npc-life.js', async load => {
+10:  const real = await load<typeof import('@haven/core')>();
+11:  original.random = real.npcLifeRandom;
+12:  return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
+13:});
+14:// The replay pins here predate the D3 outfits; the older Market pool keeps their bytes.
+15:vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
+16:vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
+17:const modules = import.meta.glob('../npc-ntr-week.ts', { eager: true });
+18:const weekModule = Object.values(modules)[0] ?? {};
+19:type S = core.CharacterLifeSessionState;
+20:type N = S['npcs'][number];
+21:type Line = { npcId: string; line: string; text: string };
+22:type NtrStep = (session: S, input: { week: number; seed: number }) => Line[] | undefined;
+23:const npc = (s: S, index = 0) => s.npcs[index];
+24:const input = (s: S) => ({ week: s.city.world.week, seed: s.city.world.worldMetadata.worldSeed });
+25:function api<T>(name: string, ...args: unknown[]): T {
+26:  const fn = Reflect.get(core, name);
+27:  expect(typeof fn, 'E2A target: public core rule ' + name).toBe('function');
+28:  return (fn as (...values: unknown[]) => T)(...args);
+29:}
+30:function fixture(count = 1): S {
+31:  const s = mainFixture('hall-39', count);
+32:  for (const n of s.npcs) {
+33:    Object.assign(n.character.relationshipToPlayer, { affection: 80, attraction: 80 });
+34:    n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
+35:    n.interaction = core.createNpcInteraction(); n.life.history = { counters: {}, recent: [] }; n.body = {};
+36:    for (const part of Object.keys(n.life.sexExp) as core.SexPart[]) n.life.sexExp[part] = { level: 'novice', exp: 0 };
+37:    n.ntr = core.emptyNtr();
+38:  }
+39:  return s;
+40:}
+41:function step(source: S, change?: (closing: S) => void) {
+42:  expect(core.isLiveCharacterLifeSessionState(source), 'Complete valid Planning fixture before the NTR step').toBe(true);
+43:  const before = JSON.stringify(source), session = structuredClone(source);
+44:  session.npcs = session.npcs.map(n => structuredClone(n));
+45:  session.city.world.week++; session.city.phase = 'report'; change?.(session);
+46:  const fn = Reflect.get(weekModule, 'runNtrStep');
+47:  expect(typeof fn, 'E2A target: runNtrStep export').toBe('function');
+48:  const lines = (fn as NtrStep)(session, input(session)) ?? [];
+49:  expect(JSON.stringify(source)).toBe(before);
+50:  return { session, lines };
+51:}
+52:function rolls(values: Partial<Record<'plan' | 'regular' | 'extra' | 'skip', number[]>>, onDraw?: (key: string, position: number, value: number) => void) {
+53:  vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => {
+54:    const key = (['plan', 'regular', 'extra', 'skip'] as const).find(prefix => salt.startsWith('ntr-' + prefix + ':'));
+55:    if (!key) return original.random!(seed, salt);
+56:    const row = values[key] ?? (key === 'extra' ? [0, 0.999999] : [0.999999]); let index = 0;
+57:    return () => { const value = row[index++] ?? 0.999999; onDraw?.(key, index, value); return value; };
+58:  });
+59:}
+60:function regulars(n: N, values: [number, number][]) {
+61:  const ids = ['r1', 'r2', 'r3'] as const, names = ['Aldric', 'Bram', 'Corwin'];
+62:  values.forEach(([live, floor], index) => {
+63:    n.ntr.regulars.push({ id: ids[index], name: names[index], socialClass: 'makers' });
+64:    n.ntr.lanes.push({ id: ids[index], live, core: floor });
+65:  });
+66:}
+67:function due(s: S, kind: core.NtrEventKind = 'harassment', part: core.SexPart = 'mouth', laneId: core.LaneId = 'strangers') {
+68:  npc(s).ntr.planned = { week: s.city.world.week, kind, laneId, venue: kind === 'harassment' ? 'post' : 'slum', part, absent: kind === 'encounter' };
+69:}
+70:function body(part: string, act: string, partner: string, how: 'cheating' | 'shared' = 'cheating', extra?: string) {
+71:  return { [part]: { acts: { [act]: { [partner]: 1 }, ...(extra ? { [extra]: { [partner]: 1 } } : {}) },
+72:    how: { together: 0, cheating: how === 'cheating' ? extra ? 2 : 1 : 0, shared: how === 'shared' ? extra ? 2 : 1 : 0 } } };
+73:}
+74:function reloaded(s: S): S {
+75:  const encoded = serializeCharacterLifeSave(s); expect(encoded.success).toBe(true);
+76:  if (!encoded.success) throw Error(encoded.error.message);
+77:  const decoded = deserializeCharacterLifeSave(encoded.text); expect(decoded.success).toBe(true);
+78:  if (!decoded.success) throw Error(decoded.error.message);
+79:  expect(decoded.state).toStrictEqual(s); return decoded.state;
+80:}
+81:beforeEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(original.random!); });
+82:afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(original.random!); });
+83:
+84:if (process.env.P7E_E2_CAPTURE_MAIN === '1') it('E2A_BASELINE_CAPTURE freezes complete pinned-main bytes once', () => {
+85:  const result = captureMainBaseline(); expect(result.scenarios).toBe(4); expect(result.steps).toBe(28);
+86:  process.stdout.write('E2A_MAIN_BASELINE ' + JSON.stringify(result) + '\n');
+87:});
+88:it.each(BASELINE_KINDS)('E2A_BASELINE %s gives complete main result bytes', id => {
+89:  expect(compareMainScenario(id)).toBe(({ zero: 8, mansion: 7, 'hall-39': 7, mixed: 6 })[id]);
+90:});
+91:it.each([[0, 'pure'], [24, 'pure'], [25, 'curious'], [49, 'curious'], [50, 'willing'], [74, 'willing'], [75, 'corrupted'], [100, 'corrupted']] as const)(
+92:  'E2A_TIER Live %i is %s', (live, tier) => { expect(api('ntrTier', live)).toBe(tier); });
+93:it('E2A_LEVEL uses the highest lane and ordinal lane order for ties', () => {
+94:  const s = fixture(); regulars(npc(s), [[10, 0], [75, 0], [75, 0]]);
+95:  expect(api('npcLevel', npc(s).ntr)).toStrictEqual({ tier: 'corrupted', laneId: 'r2' });
+96:});
+97:it.each([[39, 39, false], [39, 40, false], [40, 40, true], [40, 41, true]] as const)(
+98:  'E2A_GATE Hall bond %i/%i gives %s', (affection, attraction, want) => {
+99:    const s = fixture(); Object.assign(npc(s).character.relationshipToPlayer, { affection, attraction });
+100:    expect(api('onRoute', s, npc(s))).toBe(want);
+101:  });
+102:it('E2A_GATE Mansion closes even at bond 100', () => {
+103:  const s = mainFixture('mansion'); Object.assign(npc(s).character.relationshipToPlayer, { affection: 100, attraction: 100 });
+104:  expect(api('onRoute', s, npc(s))).toBe(false);
+105:});
+106:it.each([[0, 2, 30, 40, 21], [25, 3, 35, 75, 36.25], [75, 20, 100, 100, 70]] as const)(
+107:  'E2A_CHANCE tier Live %i uses exact arithmetic and cap', (live, neglected, corruption, arousal, want) => {
+108:    const s = fixture(); npc(s).ntr.lanes[0].live = live; npc(s).interaction.weeksNeglected = neglected;
+109:    s.city.society!.corruption = corruption; npc(s).life.arousal = arousal;
+110:    expect(api('planChancePercent', s, npc(s))).toBe(want);
+111:  });
+112:it('E2A_CLOSED gate settles only Live and leaves full legacy body and report bytes', () => {
+113:  const s = mainFixture('hall-39', 1); npc(s).ntr.lanes[0] = { id: 'strangers', live: 10, core: 4 };
+114:  const expected = structuredClone(s); expected.city.world.week++; expected.city.phase = 'report'; expected.npcs[0].ntr.lanes[0].live = 8;
+115:  rolls({ plan: [0, 0, 0, 0, 0] }); const result = step(s);
+116:  expect(result).toStrictEqual({ session: expected, lines: [] });
+117:});
+118:it('E2A_CLOSED expired bond cancels the pending plan and choice without a gain', () => {
+119:  const s = fixture(); due(s); npc(s).ntr.choice = 'peek'; npc(s).ntr.lanes[0] = { id: 'strangers', live: 35, core: 8 };
+120:  const r = step(s, closing => Object.assign(npc(closing).character.relationshipToPlayer, { affection: 38, attraction: 40 }));
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:07:57.026Z
+
+Phase completed: read-fixture
+UTC end: 2026-12-23T03:07:57.028Z

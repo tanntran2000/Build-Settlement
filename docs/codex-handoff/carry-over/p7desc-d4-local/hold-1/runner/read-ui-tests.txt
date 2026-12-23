@@ -1,0 +1,111 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-ui-tests
+UTC start: 2026-12-23T03:07:10.358Z
+
+UTC start: 2026-12-23T03:07:10.376Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/d4-tests.patch 486 610
+STDOUT:
+486:diff --git a/packages/ui/src/__tests__/care-items.test.ts b/packages/ui/src/__tests__/care-items.test.ts
+487:new file mode 100644
+488:index 00000000..b962b67b
+489:--- /dev/null
+490:+++ b/packages/ui/src/__tests__/care-items.test.ts
+491:@@ -0,0 +1,51 @@
+492:+import { readFileSync } from 'node:fs';
+493:+import { createRequire } from 'node:module';
+494:+import { compile } from 'svelte/compiler';
+495:+import { transpileModule, ModuleKind, ScriptTarget } from 'typescript';
+496:+import type { Component } from 'svelte';
+497:+import { expect, it } from 'vitest';
+498:+import * as core from '@haven/core';
+499:+import { populate, stock, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+500:+import * as itemsView from '../items-view.js';
+501:+import * as purseView from '../purse-view.js';
+502:+import * as milliFormat from '../milli-format.js';
+503:+
+504:+const nativeRequire = createRequire(import.meta.url), render = nativeRequire('svelte/server').render as typeof import('svelte/server').render;
+505:+function panel(): Component<Record<string, unknown>> {
+506:+  const { js } = compile(readFileSync(new URL('../PotionPanel.svelte', import.meta.url), 'utf8'), { filename: 'PotionPanel.svelte', generate: 'server' });
+507:+  const compiled = transpileModule(js.code, { compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022 } }), module = { exports: {} as { default: Component<Record<string, unknown>> } };
+508:+  const known: Record<string, unknown> = { '@haven/core': core, './items-view.js': itemsView, './purse-view.js': purseView, './milli-format.js': milliFormat, './lazy-panel.js': { WorkshopPanel: null }, './LazyPanel.svelte': { default: () => {} } };
+509:+  new Function('require', 'module', 'exports', compiled.outputText)((id: string) => known[id] ?? nativeRequire(id), module, module.exports);
+510:+  return module.exports.default;
+511:+}
+512:+const text = (html: string) => html.replace(/<!--.*?-->/gs, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+513:+function shop(defIds: string[]) {
+514:+  const s = town(42); populate(s, ['estate-2']); s.player.purse.moneyMilli = 100_000; const { items } = s.city.society!;
+515:+  s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
+516:+  items.consumables = defIds.map(defId => ({ id: items.nextItemId++, defId })); return s;
+517:+}
+518:+function sections(defIds: string[], held = false) {
+519:+  const s = shop(defIds); if (held) { s.player.purse.moneyMilli = 4_999; s.player.purse.robbery = { id: 'home-robbery-w1', week: 1, excessMilli: 4_000 }; }
+520:+  const html = render(panel(), { props: { session: s, state: s.city, npcs: s.npcs, tileId: 'slum-1', purse: s.player.purse, locked: false, managementError: null, oncommand: () => true } }).body;
+521:+  return Object.fromEntries([...html.matchAll(/<section aria-label="(Potion shop|Care for NPCs|Potion inventory|Care items)"[^>]*>(.*?)<\/section>/gs)].map(([, name, body]) => [name, { text: text(body), blocked: body.match(/<button[^>]*aria-disabled="true"[^>]*aria-describedby="potion-robbery-hold"/g)?.length ?? 0, buttons: [...body.matchAll(/<button\b[^>]*>(.*?)<\/button>/gs)].map(row => text(row[1])) }]));
+522:+}
+523:+it('D4_V01 names what each care item does', () => {
+524:+  expect([...itemsView.CARE_ITEMS, 'heal-potion-1', 'iron', 'toString'].map(itemsView.careLine)).toEqual(['One body part: wear −10', 'One body part: wear −20', 'One body part: wear −35, and clears permanent wear',
+525:+    'Scent Pleasant for 4 weeks', 'Scent Alluring for 4 weeks', null, null, null]);
+526:+});
+527:+it('D4_V02 sells care items apart from potions and offers the Player no Use for them', () => {
+528:+  const view = sections(['heal-potion-1', 'ointment-2', 'rose-perfume']);
+529:+  expect(view['Potion shop'].buttons).toEqual(['Buy Heal Potion I', 'Buy Heal Potion II', 'Buy Heal Potion III']);
+530:+  expect(view['Care for NPCs'].buttons).toEqual(['Buy Ointment I', 'Buy Ointment II', 'Buy Ointment III', 'Buy Fresh Perfume', 'Buy Rose Perfume']);
+531:+  expect(view['Care for NPCs'].text).toContain('Care for NPCs Ointment I One body part: wear −10 · 3 Money');
+532:+  expect(view['Potion inventory'].buttons).toEqual(['Use Heal Potion I']); expect(view['Potion inventory'].text).toContain('3 / 50'); expect(view['Potion inventory'].text).not.toMatch(/Ointment|Perfume/);
+533:+  expect(view['Care items'].buttons).toEqual([]); expect(view['Care items'].text).toContain('Ointment II One body part: wear −20'); expect(view['Care items'].text).toContain('Rose Perfume Scent Alluring for 4 weeks');
+534:+  expect(Object.keys(sections(['ointment-1']))).toEqual(['Potion shop', 'Care for NPCs', 'Care items']); expect(Object.keys(sections(['heal-potion-1']))).toEqual(['Potion shop', 'Care for NPCs', 'Potion inventory']);
+535:+  expect(view['Care for NPCs'].blocked).toBe(0); expect(sections([], true)['Care for NPCs'].blocked).toBe(5); // Money held by an open robbery
+536:+});
+537:+it('D4_V03 the workshop forecast leaves out a manager who is in surgery this week', () => {
+538:+  const s = shop([]), npc = s.npcs[0]; stock(s).gold = 1_000_000; npc.character.skills.medical = 85; npc.postTileId = 'slum-1'; npc.life.working = true;
+539:+  const forecast = () => itemsView.workshopForecast(s.city, s.npcs, 'slum-1')!.capacity;
+540:+  expect(forecast()).toBe(3); npc.condition.surgeryWeek = s.city.world.week; expect(forecast()).toBe(1);
+541:+  s.city.world.week++; expect(forecast()).toBe(3);
+542:+});
+543:diff --git a/packages/ui/src/__tests__/items-view.test.ts b/packages/ui/src/__tests__/items-view.test.ts
+544:index a66886d4..aa6603e0 100644
+545:--- a/packages/ui/src/__tests__/items-view.test.ts
+546:+++ b/packages/ui/src/__tests__/items-view.test.ts
+547:@@ -141,7 +141,7 @@ it('describes NPC outfits on the card and nothing on other items', async () => {
+548:   const v = await view(), lines = (id: string) => v.outfitLines(ITEM_CATALOG[id]);
+549:   expect(lines('epic-top-npc')).toEqual(['Casual outfit', 'Exposure 1 · Comfort 3 · Beauty 10']);
+550:   expect(lines('rare-craft-set')).toEqual(['Work outfit · Craft posts only', 'Exposure 0 · Comfort 0 · Beauty 0']);
+551:-  expect(lines('rare-lewd-set')).toEqual(['Lewd outfit', 'Exposure 3 · Comfort 0 · Beauty 0']);
+552:+  expect(lines('rare-lewd-set')).toEqual(['Lewd outfit', 'Exposure 3 · Comfort 0 · Beauty 5']);
+553:   for (const id of ['common-top', 'common-set', 'common-weapon-npc', 'iron']) expect(lines(id)).toEqual([]);
+554: });
+555: it('lists the basic set of an NPC with her exposure and state', async () => { // D3_V02
+556:diff --git a/tests/e2e/items.spec.ts b/tests/e2e/items.spec.ts
+557:index 97cbfb0a..eaae6613 100644
+558:--- a/tests/e2e/items.spec.ts
+559:+++ b/tests/e2e/items.spec.ts
+560:@@ -117,6 +117,17 @@ test('C2 operating Hospital and worker-free Drug Store sell potions; inventory U
+561:   expect(await exportLife(page)).toEqual(s);await go(page,'city');await page.getByRole('button',{name:'Select slum-1',exact:true}).click();shop=page.getByRole('region',{name:'Potion shop',exact:true});
+562:   await shop.getByRole('button',{name:'Buy Heal Potion III',exact:true}).click();expect(await exportLife(page)).toEqual(act(s,'BUY_POTION',{tileId:'slum-1',potion:3}));
+563: });
+564:+test('D4 Drug Store sells care items for NPCs, lists them apart and explains a refused purchase',async({page})=>{
+565:+  let s=funded();s.player.purse.moneyMilli=8000;s=act(s,'BUILD',{tileId:'slum-1',typeId:'drug-store'});
+566:+  await importLife(page,s);await go(page,'city');await page.getByRole('button',{name:'Select slum-1',exact:true}).click();
+567:+  const shop=page.getByRole('region',{name:'Care for NPCs',exact:true}),care=page.getByRole('region',{name:'Care items',exact:true});await expect(care).toHaveCount(0);
+568:+  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).focus();await page.keyboard.press('Enter');s=act(s,'BUY_CARE',{tileId:'slum-1',defId:'ointment-1'});
+569:+  await shop.getByRole('button',{name:'Buy Fresh Perfume',exact:true}).click();s=act(s,'BUY_CARE',{tileId:'slum-1',defId:'fresh-perfume'});
+570:+  await expect(care.getByRole('listitem')).toHaveText([/^Ointment I\s*One body part: wear −10$/,/^Fresh Perfume\s*Scent Pleasant for 4 weeks$/]);await expect(care.getByRole('button')).toHaveCount(0);
+571:+  await expect(page.getByRole('region',{name:'Potion inventory',exact:true})).toHaveCount(0);
+572:+  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).click();await expect(page.getByText('Not enough Money.',{exact:true})).toBeVisible();
+573:+  expect(await exportLife(page)).toEqual(s);
+574:+});
+575: function crowdedReport(){
+576:   let seed=1;while(seed<200&&(!drawItemRarity(ITEM_TRIAL.materialOddsBps,itemRandom(seed,1,'material'))||!drawItemRarity(ITEM_TRIAL.findOddsBps,itemRandom(seed,1,'find'))))seed++;
+577:   if(seed===200)throw Error('No seeded item report');let s=funded(seed);s.player.purse.moneyMilli=12000;s.npcs[0].character.skills.management=40;s.npcs[0].character.skills.combat=30;s=act(s,'BUILD',{tileId:'ore-1',typeId:'mine'});s=act(s,'ASSIGN_NPC',{npcId:s.npcs[0].character.id,tileId:'ore-1'});
+578:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:07:10.729Z
+
+Phase completed: read-ui-tests
+UTC end: 2026-12-23T03:07:10.731Z

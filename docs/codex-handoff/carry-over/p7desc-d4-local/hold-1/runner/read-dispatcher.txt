@@ -1,0 +1,198 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: read-dispatcher
+UTC start: 2026-12-23T03:08:38.301Z
+
+UTC start: 2026-12-23T03:08:38.309Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/character-life-command.ts 1 180
+STDOUT:
+1:import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+2:import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+3:import { executeWorldNpcCommand } from './world-npc.js';
+4:import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
+5:import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
+6:import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';
+7:import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAcquisitionCommand, type AcquisitionCommandType } from './npc-acquisition.js';
+8:
+9:import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
+10:import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
+11:import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
+12:import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+13:import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+14:import { answerSecret } from './npc-secret-command.js';
+15:import { setBasic } from './npc-basics-command.js';
+16:import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+17:import { runInteractionWeek } from './npc-interaction-week.js';
+18:import { dropNpcBonds } from './npc-bonds-week.js';
+19:
+20:export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
+21:  | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+22:  | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+23:export type CharacterLifeCommandResult =
+24:  | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
+25:  | { success: false; error: { code: string; message: string } };
+26:
+27:const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+28:
+29:export function executeCharacterLifeCommand(session: unknown, raw: unknown): CharacterLifeCommandResult {
+30:  const live = isLiveCharacterLifeSessionState(session);
+31:  if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
+32:  let type: unknown;
+33:  try {
+34:    if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
+35:      return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+36:    }
+37:    type = Object.getOwnPropertyDescriptor(raw, 'type')?.value;
+38:  } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
+39:  if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+40:  if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+41:  if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
+42:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+43:    return type === 'SET_BASIC' ? setBasic(session, raw) : answerSecret(session, raw);
+44:  }
+45:  if (type === 'NPC_ACTION' || type === 'ANSWER_REFUSAL') {
+46:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+47:    return type === 'ANSWER_REFUSAL' ? answerRefusal(session, raw as Record<string, unknown>)
+48:      : executeNpcInteractionCommand(session, raw as Record<string, unknown>);
+49:  }
+50:  if (NTR_COMMAND_TYPES.includes(type as NtrCommandType)) {
+51:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+52:    return executeNtrCommand(session, raw as Record<string, unknown>);
+53:  }
+54:  if (ITEM_COMMAND_TYPES.includes(type as ItemCommandType)) {
+55:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+56:    return executeItemCommand(session,raw);
+57:  }
+58:  if (PURSE_COMMAND_TYPES.includes(type as PurseCommandType)) {
+59:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+60:    return executePurseCommand(session, type as PurseCommandType, raw);
+61:  }
+62:  if (MANSION_COMMAND_TYPES.includes(type as MansionCommandType) &&
+63:      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
+64:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+65:    return executeMansionCommand(session, type as MansionCommandType, raw);
+66:  }
+67:  if (isAcquisitionCommand(type)) {
+68:    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+69:    return executeAcquisitionCommand(session, type, raw);
+70:  }
+71:  const societyAction = ['ENACT_LAW', 'REPEAL_LAW', 'CHOOSE_CARD_OPTION', 'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT'].includes(type) &&
+72:    live && !!session.city.society;
+73:  if (!['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE'].includes(type) && !societyAction) {
+74:    return fail('UNSUPPORTED_ACTION', 'This action is not supported in Character Life.');
+75:  }
+76:  if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+77:
+78:  if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
+79:  if (type === 'REPLACE' && session.player.actions.pending &&
+80:      hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&
+81:      session.npcs.some(npc => npc.character.id === session.player.actions.pending!.npcId && npc.postTileId !== null && npc.postTileId === raw.tileId))
+82:    return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+83:  if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
+84:    return fail('CARD_PENDING', session.city.society?.pendingCard ? 'Answer the crisis first.' : 'Answer the robbery first.');
+85:  }
+86:
+87:  try {
+88:    const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+89:      ? payNpcWages(session) : undefined;
+90:    const opening = wages?.session ?? session;
+91:    const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
+92:    const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
+93:    const mansion: MansionWeekCharge | undefined = terms
+94:      ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+95:      : undefined;
+96:    const context = type === 'END_WEEK' ? buildItemWeekContext(opening) : undefined;
+97:    // Who worked is an opening fact: this End Week can exhaust, rest or unpost her later.
+98:    const worked = context && new Set(opening.npcs.filter(npc => npc.postTileId !== null && npcCityPostActive(npc) && npc.life.working &&
+99:      Object.hasOwn(context.postSkills, npc.postTileId) && opening.city.tiles.some(tile => tile.id === npc.postTileId && tile.building?.enabled))
+100:      .map(npc => npc.character.id));
+101:    const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
+102:      ? (session.player.actions.pending
+103:        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
+104:        : executeWorldNpcCommand(world, raw))
+105:      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
+106:        levySatisfactionCost(opening.player.purse.levyPercent,
+107:          donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
+108:      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
+109:    if (!result.success) return result;
+110:
+111:    const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
+112:      player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
+113:    const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
+114:    for (const npc of next.npcs) {
+115:      const previous = posts.get(npc.character.id);
+116:      if (previous !== undefined && previous !== npc.postTileId) {
+117:        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared');
+118:        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned');
+119:      }
+120:    }
+121:    let report=(result as {report?:Readonly<TileTrialReport>}).report;
+122:    const lordHealthLoss=report?.crimeEvent?.lordHealthLoss??0;
+123:    if(type==='END_WEEK'){
+124:      if(!report)throw Error('End Week did not produce a report.');
+125:      const wifeSaved = report.crimeEvent?.wifeSaved;
+126:      const health=next.player.character.health-lordHealthLoss;
+127:      const householdOpening = wifeSaved ? session.npcs.filter(npc => npc.character.id !== wifeSaved.id) : session.npcs;
+128:      if(wifeSaved){
+129:        next.player.character.health = Math.min(100, health + MANSION_CATALOG.wifeSaveHealth);
+130:        report.items.regen = 0;
+131:        const index = next.npcs.findIndex(npc => npc.character.id === wifeSaved.id);
+132:        if (index < 0) throw Error('The Wife was absent from the roster.');
+133:        next.npcs.splice(index, 1);
+134:        dropNpcBonds(next, wifeSaved.id);
+135:        next.profiles.splice(index, 1);
+136:        settleDepartingEquipment(next, new Set([wifeSaved.id]));
+137:      }else if(health<=0){
+138:        next.player.character.health=0;
+139:        next.city.society!.crisis.stage='fallen';next.city.society!.crisis.fallCause='wounds';next.city.society!.pendingCard=null;
+140:        report.items.regen=0;
+141:      }else{
+142:        if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+143:        next.player.character.health=Math.min(100,health+report.items.regen);
+144:      }
+145:      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
+146:      next.npcs = lifeWeek.npcs;
+147:      if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
+148:        Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
+149:        report = Object.freeze({ ...report, npcLife: Object.freeze(lifeWeek.report) });
+150:      }
+151:      const { week, worldMetadata: { worldSeed } } = next.city.world;
+152:      const householdWeek = runHouseholdWeek(next.npcs, { week, opening: householdOpening });
+153:      next.npcs = householdWeek.npcs;
+154:      if (householdWeek.leftIds.size) {
+155:        for (const id of householdWeek.leftIds) dropNpcBonds(next, id);
+156:        next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
+157:        settleDepartingEquipment(next, householdWeek.leftIds);
+158:      }
+159:      const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked });
+160:      if (interactionWeek.recovered.length) {
+161:        const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
+162:          recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
+163:        Object.freeze(npcLife.exhausted); Object.freeze(npcLife.recovered); Object.freeze(npcLife.birthdays);
+164:        report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
+165:      }
+166:      if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
+167:      const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
+168:      const { left, notices } = householdWeek.report;
+169:      const { wagesPaidMilli, unpaid } = wages!.report;
+170:      if (wagesPaidMilli || unpaid.length || notices.length || left.length) {
+171:        Object.freeze(left); Object.freeze(notices); Object.freeze(unpaid);
+172:        const before = wagesPaidMilli
+173:          ? Object.freeze({ ...report.before, gold: report.before.gold + wagesPaidMilli }) : report.before;
+174:        report = Object.freeze({ ...report, before, household: Object.freeze({
+175:          ...(market ?? emptyHouseholdReport()), left, wagesPaidMilli, unpaid, notices,
+176:        }) });
+177:        Object.freeze(report.household!.bought); Object.freeze(report.household!.sold);
+178:        Object.freeze(report.household!.released); Object.freeze(report.household!.lotsToRivals);
+179:      } else if (market) report = Object.freeze({ ...report, household: market });
+180:      const rosterChanged = wifeSaved || householdWeek.leftIds.size > 0 ||
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:08:38.557Z
+
+Phase completed: read-dispatcher
+UTC end: 2026-12-23T03:08:38.589Z
