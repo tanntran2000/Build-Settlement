@@ -1,0 +1,43 @@
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+index b743353e..24d04d2d 100644
+--- a/packages/ui/src/NpcBodyMap.svelte
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -19,7 +19,7 @@
+   const care = $derived(oncommand && pinned && card?.level ? careActions(session, npcId, card.id as SexPart) : []);
+   const perfumes = $derived(oncommand ? careActions(session, npcId, null) : []);
+   const dots: Partial<Record<BodyRegion, HTMLButtonElement>> = {};
+-  let cardElement = $state<HTMLElement>(), scentElement = $state<HTMLElement>();
++  let mapElement = $state<HTMLElement>(), cardElement = $state<HTMLElement>(), scentElement = $state<HTMLElement>();
+   let quiet = false;
+ 
+   // Focus goes back to the dot without opening its card again.
+@@ -32,8 +32,12 @@
+     if (again) return;
+     pinned = region; await tick(); cardElement?.focus();
+   }
+-  function release() { const region = shown; if (!region) return; dismiss(); focusDot(region); }
+-  function onkeydown(event: KeyboardEvent) { if (event.key === 'Escape' && shown) { event.stopPropagation(); release(); } }
++  // The pointer can show a card while the focus is anywhere on the page, so Escape is heard everywhere, but not in a dialog or on a hidden view.
++  function onkeydown(event: KeyboardEvent) {
++    if (event.key !== 'Escape' || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
++    const region = shown, inside = cardElement?.contains(document.activeElement);
++    dismiss(); if (inside) focusDot(region);
++  }
+   async function back() { const region = details!; details = null; dismiss(); await tick(); focusDot(region); }
+   // The used button can disappear with the last item, so focus stays on a part of the page that remains.
+   async function run(action: CareAction, stay: () => HTMLElement | undefined) {
+@@ -53,11 +57,12 @@
+   {/each}
+ {/snippet}
+ 
++<svelte:window {onkeydown} />
++
+ {#if details}
+   <NpcBodyHistory {npc} part={details} onback={back} onpart={part => { details = part; }} />
+ {:else}
+-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+-  <section class="body-map" aria-label={'Body of ' + npc.character.name} {onkeydown}>
++  <section class="body-map" aria-label={'Body of ' + npc.character.name} bind:this={mapElement}>
+     <p tabindex="-1" bind:this={scentElement}>Scent: {view.scent}</p>
+     {@render actions(perfumes, () => scentElement)}
+     <div class="layout">
