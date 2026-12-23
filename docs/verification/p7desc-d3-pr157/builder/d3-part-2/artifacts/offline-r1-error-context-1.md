@@ -1,0 +1,170 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: tile-local-checkpoint.spec.ts >> saves a multiweek plan locally, continues after reload and resumes the same economics
+- Location: tests\e2e\tile-local-checkpoint.spec.ts:23:1
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- main [ref=f1e3]:
+  - complementary "Life status and navigation" [ref=f1e4]:
+    - navigation "Main" [ref=f1e5]:
+      - generic [ref=f1e6]:
+        - heading "Character Life" [level=1] [ref=f1e7]
+        - paragraph [ref=f1e8]: Week 4 · Year 1 · Report
+        - paragraph [ref=f1e9]: Health 100 / 100 · Regen +1/week
+        - generic [ref=f1e10]:
+          - generic [ref=f1e11]: Gold 175.515
+          - generic [ref=f1e12]: Money 0
+        - button "Report open — Plan next week in Report" [disabled] [ref=f1e13]
+        - paragraph [ref=f1e14]: Week 3 · Year 1 report open. Choose Plan next week in Report before changing the plan.
+        - status [ref=f1e15]: Week 3 · Year 1 report ready.
+        - button "Information" [ref=f1e16] [cursor=pointer]
+      - generic [ref=f1e17]:
+        - button "Player" [ref=f1e18] [cursor=pointer]
+        - button "Population" [ref=f1e19] [cursor=pointer]
+      - generic [ref=f1e20]:
+        - button "Session" [ref=f1e21] [cursor=pointer]
+        - button "Help" [ref=f1e22] [cursor=pointer]
+        - button "Options" [ref=f1e23] [cursor=pointer]
+        - button "Main menu" [disabled] [ref=f1e24]
+        - paragraph [ref=f1e25]: Plan next week first.
+  - generic [ref=f1e26]:
+    - generic [ref=f1e27]:
+      - heading "Report" [level=2] [ref=f1e28]
+      - navigation "Views" [ref=f1e29]:
+        - button "City" [ref=f1e30] [cursor=pointer]
+        - button "Characters" [ref=f1e31] [cursor=pointer]
+        - button "Report" [ref=f1e32] [cursor=pointer]:
+          - text: Report
+          - generic [aria-hidden] [ref=f1e33]: New
+    - region "Report" [ref=f1e34]:
+      - region "Weekly city report" [ref=f1e35]:
+        - generic [ref=f1e36]:
+          - generic [ref=f1e37]:
+            - heading "Week 3 · Year 1 report" [level=2] [ref=f1e38]
+            - paragraph [aria-hidden] [ref=f1e39]: To the Lord of Haven
+          - generic [ref=f1e40]:
+            - generic [ref=f1e41]: Food 100%
+            - generic [ref=f1e42]: Goods 100%
+            - generic [ref=f1e43]: Happiness +2
+        - generic [ref=f1e44]:
+          - region "Your steward" [ref=f1e45]:
+            - paragraph [ref=f1e46]: Your steward
+            - generic [ref=f1e48]: News
+            - heading "The treasury grew" [level=3] [ref=f1e49]
+            - generic [ref=f1e50]:
+              - generic [ref=f1e51]:
+                - term [ref=f1e52]: Upkeep paid
+                - definition [ref=f1e53]: −11
+              - generic [ref=f1e54]:
+                - term [ref=f1e55]: Household upkeep
+                - definition [ref=f1e56]: 3 Gold paid
+              - generic [ref=f1e57]:
+                - term [ref=f1e58]: Mansion
+                - definition [ref=f1e59]: Comfort 0 / 0 · Upkeep 2 Gold paid · Authority +0
+              - generic [ref=f1e60]:
+                - term [ref=f1e61]: Needs
+                - definition [ref=f1e62]: Stress 18 → 17 · Arousal 0 → 0 · Lust 0 · Points 0 / 1 · Grace active
+            - group [ref=f1e63]:
+              - generic "Details" [active] [ref=f1e64] [cursor=pointer]
+          - region "Quartermaster" [ref=f1e65]:
+            - paragraph [ref=f1e66]: Quartermaster
+            - generic [ref=f1e68]: News
+            - heading "The stores are full" [level=3] [ref=f1e69]
+            - generic [ref=f1e70]:
+              - generic [ref=f1e71]:
+                - term [ref=f1e72]: Food eaten
+                - definition [ref=f1e73]: 4 of 4
+              - generic [ref=f1e74]:
+                - term [ref=f1e75]: Goods served
+                - definition [ref=f1e76]: 1.45 of 1.45
+              - generic [ref=f1e77]:
+                - term [ref=f1e78]: Materials produced
+                - definition [ref=f1e79]: Iron +1
+            - group [ref=f1e80]:
+              - generic "Details" [ref=f1e81] [cursor=pointer]
+          - region "Census clerk" [ref=f1e82]:
+            - paragraph [ref=f1e83]: Census clerk
+            - generic [ref=f1e85]: News
+            - heading "The census is unchanged" [level=3] [ref=f1e86]
+            - generic [ref=f1e87]:
+              - generic [ref=f1e88]:
+                - term [ref=f1e89]: Free residents
+                - definition [ref=f1e90]: 84 → 86
+              - generic [ref=f1e91]:
+                - term [ref=f1e92]: Makers
+                - definition [ref=f1e93]: 84 → 86
+              - generic [ref=f1e94]:
+                - term [ref=f1e95]: Luminaries
+                - definition [ref=f1e96]: 84 → 86
+              - generic [ref=f1e97]:
+                - term [ref=f1e98]: Merchants
+                - definition [ref=f1e99]: 84 → 86
+            - group [ref=f1e100]:
+              - generic "Details" [ref=f1e101] [cursor=pointer]
+          - region "Captain of the watch" [ref=f1e102]:
+            - paragraph [ref=f1e103]: Captain of the watch
+            - generic [ref=f1e105]: Watch
+            - heading "Crime is creeping up" [level=3] [ref=f1e106]
+            - generic [ref=f1e107]:
+              - generic [ref=f1e108]:
+                - term [ref=f1e109]: Security
+                - definition [ref=f1e110]: 20 → 15
+              - generic [ref=f1e111]:
+                - term [ref=f1e112]: Crime
+                - definition [ref=f1e113]: 0 → 3
+              - generic [ref=f1e114]:
+                - term [ref=f1e115]: Authority
+                - definition [ref=f1e116]: 44 → 41
+              - term [ref=f1e118]: "Authority 44: taxes −2.4%."
+            - group [ref=f1e119]:
+              - generic "Details" [ref=f1e120] [cursor=pointer]
+          - region "Word from the streets" [ref=f1e121]:
+            - paragraph [ref=f1e122]: Word from the streets
+            - generic [ref=f1e124]: News
+            - heading "The streets are calm" [level=3] [ref=f1e125]
+            - generic [ref=f1e126]:
+              - generic [ref=f1e127]:
+                - term [ref=f1e128]: Tension
+                - definition [ref=f1e129]: 0 → 0
+              - generic [ref=f1e130]:
+                - term [ref=f1e131]: Desperation
+                - definition [ref=f1e132]: 0 → 0
+            - group [ref=f1e133]:
+              - generic "Details" [ref=f1e134] [cursor=pointer]
+        - region "Household activity" [ref=f1e135]:
+          - heading "Household activity" [level=3] [ref=f1e136]
+          - list [ref=f1e137]:
+            - listitem [ref=f1e138]:
+              - text: Wages paid ·
+              - strong [ref=f1e139]: 3 Gold
+        - region "With your household" [ref=f1e140]:
+          - heading "With your household" [level=3] [ref=f1e141]
+          - generic [ref=f1e142]:
+            - heading "Luriel Saffronpath" [level=4] [ref=f1e143]
+            - list [ref=f1e144]:
+              - listitem [ref=f1e145]: "Pursued a hobby — Cooking: low Stress, high Arousal, a venue is open."
+          - generic [ref=f1e146]:
+            - heading "Bressa Willowfen" [level=4] [ref=f1e147]
+            - list [ref=f1e148]:
+              - listitem [ref=f1e149]: "Pursued a hobby — Gardening: low Stress, high Arousal, a venue is open."
+          - generic [ref=f1e150]:
+            - heading "Elsara Emberloom" [level=4] [ref=f1e151]
+            - list [ref=f1e152]:
+              - listitem [ref=f1e153]: "Pursued a hobby — Gardening: low Stress, high Arousal, a venue is open."
+        - paragraph [aria-hidden] [ref=f1e154]: Your steward
+      - button "Plan next week" [ref=f1e155] [cursor=pointer]
+```
