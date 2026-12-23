@@ -9,7 +9,10 @@
   const id = $props.id();
   const npcId = $derived(npc.character.id);
   const view = $derived(npcBodyMapView(session, npcId)!);
-  let hinted = $state<BodyRegion | null>(null), pinned = $state<BodyRegion | null>(null), details = $state<SexPart | null>(null);
+  // The pointer and the focus each point at a dot. The newer one shows; when it leaves, the other one shows again.
+  let hovered = $state<BodyRegion | null>(null), focused = $state<BodyRegion | null>(null), pointerIsNewer = $state(false);
+  const hinted = $derived(pointerIsNewer ? hovered ?? focused : focused ?? hovered);
+  let pinned = $state<BodyRegion | null>(null), details = $state<SexPart | null>(null);
   const shown = $derived(pinned ?? hinted);
   const card = $derived(view.regions.find(region => region.id === shown));
   // A preview closes when the pointer or the focus leaves its dot, so only a pinned card has buttons.
@@ -21,15 +24,17 @@
 
   // Focus goes back to the dot without opening its card again.
   function focusDot(region: BodyRegion) { quiet = true; dots[region]?.focus(); quiet = false; }
-  function hint(region: BodyRegion | null) { if (!quiet) hinted = region; }
+  function hover(region: BodyRegion) { hovered = region; pointerIsNewer = true; }
+  function focusOn(region: BodyRegion) { if (!quiet) { focused = region; pointerIsNewer = false; } }
+  function dismiss() { pinned = null; hovered = null; focused = null; }
   async function press(region: BodyRegion) {
-    hinted = null;
-    if (pinned === region) { pinned = null; return; }
+    const again = pinned === region; dismiss();
+    if (again) return;
     pinned = region; await tick(); cardElement?.focus();
   }
-  function release() { const region = shown; if (!region) return; pinned = null; hinted = null; focusDot(region); }
+  function release() { const region = shown; if (!region) return; dismiss(); focusDot(region); }
   function onkeydown(event: KeyboardEvent) { if (event.key === 'Escape' && shown) { event.stopPropagation(); release(); } }
-  async function back() { const region = details!; details = null; pinned = null; hinted = null; await tick(); focusDot(region); }
+  async function back() { const region = details!; details = null; dismiss(); await tick(); focusDot(region); }
   // The used button can disappear with the last item, so focus stays on a part of the page that remains.
   async function run(action: CareAction, stay: () => HTMLElement | undefined) {
     if (action.reason || !oncommand?.(action.type, action.fields)) return;
@@ -61,8 +66,8 @@
         {#each view.regions as region (region.id)}
           <button type="button" class="dot" data-region={region.id} data-level={region.level?.index ?? 0} style:left={`${region.x}%`} style:top={`${region.y}%`}
             aria-label={dotName(region)} aria-expanded={shown === region.id} aria-controls={shown === region.id ? `${id}-card` : undefined} bind:this={dots[region.id]}
-            onpointerenter={event => { if (event.pointerType === 'mouse') hint(region.id); }} onpointerleave={() => hint(null)}
-            onfocus={() => hint(region.id)} onblur={() => hint(null)} onclick={() => press(region.id)}><span aria-hidden="true"><b>{region.level?.index ?? ''}</b></span></button>
+            onpointerenter={event => { if (event.pointerType === 'mouse') hover(region.id); }} onpointerleave={() => { hovered = null; }}
+            onfocus={() => focusOn(region.id)} onblur={() => { focused = null; }} onclick={() => press(region.id)}><span aria-hidden="true"><b>{region.level?.index ?? ''}</b></span></button>
         {/each}
       </div>
       {#if card}

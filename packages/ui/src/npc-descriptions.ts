@@ -38,13 +38,15 @@ export function describeSections(session: Pick<CharacterLifeSessionState, 'city'
   };
   const section = (id: SectionId, title: string, variants: readonly string[], more = ''): Section =>
     ({ id, title, text: pick(npc, id, variants).replace(/\{(\w+)\}/g, (_, key: string) => values[key]) + (more && ' ' + more) });
-  const dress = outfit.naked ? 'nothing' : worn.endsWith('rags') ? 'rags' : outfit.style!, scent = condition.perfume?.kind ?? npcScent(npc, outfit.style === 'lewd');
+  const dress = worn === 'nothing' ? 'nothing' : worn.startsWith('only ') ? 'bare' : worn.endsWith('rags') ? 'rags' : outfit.style!, scent = condition.perfume?.kind ?? npcScent(npc, outfit.style === 'lewd');
   const region = ({ id }: { id: string }): Section => {
     const key = id as BodyRegion, part = Object.hasOwn(condition.parts, key) ? condition.parts[key as SexPart] : null;
     const kinds = condition.marks.filter(mark => mark.region === key).map(mark => mark.kind);
     const marks = !kinds.length ? '' : kinds.length === 1 ? texts.marks[kinds[0]] : kinds.length === 2 && kinds[0] !== kinds[1] ? texts.marks.both : texts.marks.several;
-    const variants = part ? partTexts[key as SexPart][part.permanent ? 'permanent' : wearLevel(part.wear)]
-      : texts.plain[key as Exclude<BodyRegion, SexPart>][texts.builds[look.build as keyof typeof texts.builds] as 'slight' | 'even' | 'full'];
+    // A mark breaks smooth, even skin, so the marked texts do not claim it.
+    const level = part && (part.permanent ? 'permanent' : wearLevel(part.wear));
+    const variants = level ? partTexts[key as SexPart][level === 1 && marks ? 'marked' : level]
+      : (marks ? texts.plainMarked : texts.plain)[key as Exclude<BodyRegion, SexPart>][texts.builds[look.build as keyof typeof texts.builds] as 'slight' | 'even' | 'full'];
     return section(key, REGION_NAMES[key], variants, marks);
   };
   return [

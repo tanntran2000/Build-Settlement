@@ -37,6 +37,9 @@
   let activeWindow: LifeWindow = null;
   let lifeShell: CharacterLifeShell;
   let lifeStatus = openingNotice;
+  // Every window repeats the status line, so the notice about an old save ends when the first window opens.
+  let oldSaveNotice = openingNotice;
+  $: if (activeWindow && lifeStatus === oldSaveNotice) lifeStatus = '';
   let lifeCity: CharacterLifeCity;
   let lifeCharacters: CharacterLifeCharacters;
   let uiEpoch = 0;
@@ -225,7 +228,7 @@
     if (invalidateReads) importRead++;
     report = null; workers = nextWorkers;
     if (lifeMode) {
-      uiEpoch++; postDrafts = []; destination = 'city'; lifeStatus = upgrade;
+      uiEpoch++; postDrafts = []; destination = 'city'; oldSaveNotice = lifeStatus = upgrade;
       lifeShell?.closeWindow();
       void focusLifeCityNavigation();
     }

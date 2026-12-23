@@ -41,6 +41,7 @@ for (const width of [1280, 1600]) test.describe('D5 Body map at ' + width + 'px'
       if (index) await page.keyboard.press('Tab');
       const dot = bodyPanel(page).getByRole('group', { name: 'Body map', exact: true }).getByRole('button', { name, exact: true });
       await expect(dot).toBeFocused(); await expect(cards(page)).toHaveCount(1); await expect(cards(page)).toHaveAccessibleName(name.split(':')[0] + ' card');
+      await expect(cards(page).getByRole('img', { name: name.startsWith('Vagina') ? 'Cover image slot' : name.split(':')[0] + ' image slot', exact: true })).toHaveText('No image');
       const level = /level (\d)/.exec(name)?.[1] ?? ''; await expect(dot).toHaveText(level);
       looks.set(level, await dot.locator('span').evaluate(node => { const css = getComputedStyle(node); return [css.borderRadius, css.transform, css.borderStyle, css.width].join(); }));
     }
@@ -129,4 +130,17 @@ test('D5_E09 an NPC in the window keeps her pinned card only for herself', async
   const s = await openNtr(page, fixture()); await openBody(page); await bodyDot(page, 'Mouth').click(); await expect(bodyCard(page, 'Mouth')).toBeVisible();
   await selectPerson(page, 'player'); await selectPerson(page, s.npcs[0].character.id); await selectArea(page, 'Description'); await ntrSheet(page).getByRole('tab', { name: 'Body', exact: true }).click();
   await expect(cards(page)).toHaveCount(0); await same(page, s);
+});
+test('D5_E11 the pointer and the focus keep their own preview, and the newer one shows', async ({ page }) => {
+  const s = await openNtr(page, fixture()); await openBody(page); const away = () => bodyPanel(page).getByText('Scent: ').hover();
+  const only = async (name: string) => { await expect(cards(page)).toHaveCount(1); await expect(bodyCard(page, name)).toBeVisible(); await expect(bodyDot(page, name)).toHaveAttribute('aria-expanded', 'true'); };
+  await tabTo(page, bodyDot(page, 'Mouth')); await only('Mouth');
+  await bodyDot(page, 'Hand').hover(); await only('Hand'); await away(); await expect(bodyDot(page, 'Mouth')).toBeFocused(); await only('Mouth');
+  await bodyDot(page, 'Hand').hover(); await page.keyboard.press('Tab'); await expect(bodyDot(page, 'Armpit')).toBeFocused(); await only('Armpit'); await away(); await only('Armpit');
+  await bodyDot(page, 'Hand').hover(); await only('Hand'); await page.keyboard.press('Escape'); await expect(cards(page)).toHaveCount(0); await away(); await expect(cards(page)).toHaveCount(0); await same(page, s);
+});
+test('D5_E12 the notice about an old save is not repeated in a window', async ({ page }) => {
+  const old = { name: 'v18.json', mimeType: 'application/json', buffer: readFileSync(new URL('../../packages/persistence/src/__tests__/fixtures/society-v18/life-5-weeks.json', import.meta.url)) };
+  await page.goto('/?mode=world-life'); await page.getByLabel('Import checkpoint', { exact: true }).setInputFiles(old); await expect(page.locator('aside p[aria-atomic="true"]')).toHaveText(NOTICE);
+  await page.locator('#life-nav-information').click(); await expect(page.locator('#life-modal-status')).toHaveText(''); await expect(page.getByText(NOTICE)).toHaveCount(0);
 });

@@ -36,7 +36,7 @@ it('D5_T02 fills every template for every catalog value', () => {
 });
 it('D5_T03 has two texts or more for each level of the five wear parts', () => {
   for (const [part, levels] of Object.entries(NPC_TEXTS.parts)) {
-    expect(Object.keys(levels), part).toStrictEqual(['1', '2', '3', '4', 'permanent']);
+    expect(Object.keys(levels), part).toStrictEqual(['1', '2', '3', '4', 'marked', 'permanent']);
     for (const variants of Object.values(levels)) expect(new Set(variants).size, part).toBeGreaterThanOrEqual(2);
   }
   const { npc, text } = game(), part = npc.condition.parts.hand, { hand } = NPC_TEXTS.parts, skin = /\{skin\}/;
@@ -52,11 +52,15 @@ it('D5_T04 separates two people in the same state and keeps each text stable', (
 it('D5_T05 names what she really wears', () => {
   const { session, npc, wear, text } = game(), items = session.city.society!.items;
   expect(text('outfit')).toContain('rags'); expect(core.wornOutfitPhrase(session, npc)).toBe('rags');
-  npc.condition.basics.rags = false; expect(core.wornOutfitPhrase(session, npc)).toBe('nothing'); expect(text('outfit')).toContain('She wears nothing');
-  wear('shoes', 'common-shoes-npc'); expect(core.wornOutfitPhrase(session, npc)).toBe("only the Retainer's Plain Shoes"); expect(NPC_TEXTS.outfit.nothing.map(variant => variant.replace('{outfit}', "only the Retainer's Plain Shoes"))).toContain(text('outfit'));
-  items.equipped = {}; wear('top', 'common-top-npc'); expect(core.wornOutfitPhrase(session, npc)).toBe("only the Retainer's Plain Top");
-  expect(NPC_TEXTS.outfit.casual.map(variant => variant.replace('{outfit}', "only the Retainer's Plain Top"))).toContain(text('outfit'));
-  npc.condition.basics.rags = true; expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top and rags"); expect(text('outfit')).toMatch(/rags\. The cloth|rags, and they do/);
+  // Without rags the basic pieces that no other piece covers are in sight. "Nothing" is only for nothing at all.
+  const { basics } = npc.condition, bare = (phrase: string) => {
+    expect(core.wornOutfitPhrase(session, npc)).toBe(phrase); expect(NPC_TEXTS.outfit[phrase === 'nothing' ? 'nothing' : 'bare'].map(variant => variant.replace('{outfit}', phrase))).toContain(text('outfit'));
+  };
+  basics.rags = false; bare('only a bra and panties'); basics.bra = false; bare('only panties'); basics.panties = false; bare('nothing'); basics.bra = true; bare('only a bra');
+  basics.panties = true; wear('shoes', 'common-shoes-npc'); bare("only a bra, panties and the Retainer's Plain Shoes");
+  items.equipped = {}; wear('top', 'common-top-npc'); bare("only the Retainer's Plain Top and panties"); basics.panties = false; bare("only the Retainer's Plain Top");
+  items.equipped = {}; wear('bottom', 'common-bottom-npc'); bare("only a bra and the Retainer's Plain Bottom"); basics.panties = true; items.equipped = {}; wear('top', 'common-top-npc');
+  basics.rags = true; expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top and rags"); expect(text('outfit')).toMatch(/rags\. The cloth|rags, and they do/);
   wear('bottom', 'common-bottom-npc'); wear('shoes', 'common-shoes-npc');
   expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top, the Retainer's Plain Bottom and the Retainer's Plain Shoes");
   for (const [defId, style] of [['common-guard-set', 'work'], ['epic-lewd-set', 'lewd']] as const) for (const reader of EVERY.slice(0, 8)) {
@@ -72,9 +76,9 @@ it('D5_T06 puts the perfume before her own scent', () => {
   expect(NPC_TEXTS.scent[core.npcScent(npc, false)]).toContain(text('scent')); expect(Object.keys(NPC_TEXTS.scent).sort()).toStrictEqual(['alluring', 'fresh', 'heavy', 'neutral', 'pleasant', 'rose']);
 });
 it('D5_T07 adds one sentence for marks, in that region only', () => {
-  const { npc, all, text } = game(), before = all(), mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
+  const { npc, profile, all, text } = game(), before = all(), skin = core.SKIN_TONES.find(row => row.id === profile.appearance.skinTone)!.word, mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
   for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
-    npc.condition.marks = kinds.map(mark); expect(text('leg')).toBe(before.at(-1)!.text + ' ' + NPC_TEXTS.marks[more]); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
+    npc.condition.marks = kinds.map(mark); expect(Object.values(NPC_TEXTS.plainMarked.leg).flat().map(variant => variant.replace('{skin}', skin) + ' ' + NPC_TEXTS.marks[more])).toContain(text('leg')); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
   }
 });
 it('D5_T08 reads the figure back from her numbers', () => {
@@ -118,5 +122,18 @@ it('D5_T11 fills every scent and outfit state without changing the session', () 
       else if (piece) wear(piece, 'common-' + piece + '-npc');
       check();
     }
+  }
+});
+it('D5_T12 never calls marked skin smooth or even, at any level, for any region and build', () => {
+  const { npc, profile, all, text } = game(), regions = ['mouth', 'armpit', 'breast', 'belly', 'hand', 'ass', 'leg'] as const;
+  for (const { id } of core.BUILDS) for (const wear of [0, 24, 25, 50, 75]) for (const reader of EVERY.slice(0, 12)) {
+    profile.appearance.build = id; npc.character.id = reader; for (const part of Object.values(npc.condition.parts)) part.wear = wear;
+    for (const region of regions) {
+      npc.condition.marks = [{ region, kind: 'bruise', untilWeek: 9 }]; expect(text(region), region).toMatch(/A bruise is fading here\.$/); expect(text(region), region).not.toMatch(/smooth|evenly|coloured/); clean(all(), 3);
+    }
+  }
+  for (const part of ['hand', 'mouth', 'breast', 'ass'] as const) {
+    npc.condition.parts[part].wear = 0; npc.condition.marks = [{ region: part, kind: 'scratch', untilWeek: 9 }];
+    const seen = new Set(EVERY.map(reader => { npc.character.id = reader; return text(part); })); expect(seen.size, part).toBe(2);
   }
 });

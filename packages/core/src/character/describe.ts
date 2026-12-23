@@ -53,14 +53,16 @@ const placeName = (id: string) => PLACES.find(p => p.id === id)?.name ?? id;
 const profession = (c: NamedCharacter) => c.occupation === 'unassigned' ? null : PROFESSION_LABELS[c.occupation];
 const hairWords = (p: CharacterProfile) => [word(HAIR_LENGTHS, p.appearance.hair.length), word(HAIR_TEXTURES, p.appearance.hair.texture), word(HAIR_COLORS, p.appearance.hair.color)].filter(Boolean).join(' ');
 
-// What she really has on, as the end of "she wears …". Rags stay hidden under a full outfit.
+// What others can see on her, as the end of "she wears …". Rags stay hidden under a full outfit, underwear under rags or clothes.
 export function wornOutfitPhrase(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): string {
   const { equipped } = session.city.society!.items, { id } = npc.character;
   const worn: Partial<Record<Slot, { defId: string }>> = Object.hasOwn(equipped, id) ? equipped[id] : {};
-  const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`] : []);
-  const covered = !!worn.set || (!!worn.top && !!worn.bottom);
-  if (!covered && npc.condition.basics.rags) names.push('rags');
-  return names.length ? (covered || npc.condition.basics.rags ? '' : 'only ') + joinList(names) : 'nothing';
+  const { rags, bra, panties } = npc.condition.basics, dressed = !!worn.set || (!!worn.top && !!worn.bottom) || rags;
+  const under = { top: bra && 'a bra', bottom: panties && 'panties' };
+  const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`]
+    : !dressed && (slot === 'top' || slot === 'bottom') ? under[slot] || [] : []);
+  if (rags && !worn.set && !(worn.top && worn.bottom)) names.push('rags');
+  return names.length ? (dressed ? '' : 'only ') + joinList(names) : 'nothing';
 }
 function outfitPhrase(view: CharacterView): string {
   if (view.wornOutfit !== undefined) return view.wornOutfit;
