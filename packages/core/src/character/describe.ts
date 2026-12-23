@@ -1,13 +1,15 @@
 import type { NamedCharacter } from '../domain/character.js';
 import { TRIAL_BUILDINGS } from '../trial/catalog.js';
+import { ITEM_CATALOG, type Slot } from '../trial/items.js';
+import type { WorldNpc } from '../world/npc.js';
 import {
   BUILDS, EYE_COLORS, FACE_FEATURES, FACE_SHAPES, HAIR_COLORS, HAIR_LENGTHS, HAIR_STYLES, HAIR_TEXTURES, OUTFITS, PLACES,
   PROFESSION_LABELS, PROFESSION_OUTFITS, REGIONS, ROLE_OUTFITS, SKIN_TONES, UPBRINGINGS, type Word,
 } from './catalog.js';
-import type { CharacterProfile } from './types.js';
+import type { CharacterLifeSessionState, CharacterProfile } from './types.js';
 
 // English renderer (spec §5, §6.3, §12, Addendum B). Text is derived from data only and never stored.
-export interface CharacterView { character: NamedCharacter; profile: CharacterProfile; role: 'player' | 'npc'; postBuildingName: string | null }
+export interface CharacterView { character: NamedCharacter; profile: CharacterProfile; role: 'player' | 'npc'; postBuildingName: string | null; wornOutfit?: string }
 export type Axis = 'attractiveness' | 'learningAptitude' | 'warmth';
 type Band = { short: string; long: string };
 
@@ -51,7 +53,17 @@ const placeName = (id: string) => PLACES.find(p => p.id === id)?.name ?? id;
 const profession = (c: NamedCharacter) => c.occupation === 'unassigned' ? null : PROFESSION_LABELS[c.occupation];
 const hairWords = (p: CharacterProfile) => [word(HAIR_LENGTHS, p.appearance.hair.length), word(HAIR_TEXTURES, p.appearance.hair.texture), word(HAIR_COLORS, p.appearance.hair.color)].filter(Boolean).join(' ');
 
+// What she really has on, as the end of "she wears …". Rags stay hidden under a full outfit.
+export function wornOutfitPhrase(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): string {
+  const { equipped } = session.city.society!.items, { id } = npc.character;
+  const worn: Partial<Record<Slot, { defId: string }>> = Object.hasOwn(equipped, id) ? equipped[id] : {};
+  const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`] : []);
+  const covered = !!worn.set || (!!worn.top && !!worn.bottom);
+  if (!covered && npc.condition.basics.rags) names.push('rags');
+  return names.length ? (covered || npc.condition.basics.rags ? '' : 'only ') + joinList(names) : 'nothing';
+}
 function outfitPhrase(view: CharacterView): string {
+  if (view.wornOutfit !== undefined) return view.wornOutfit;
   const { outfit } = view.profile.appearance;
   const typeId = Object.keys(TRIAL_BUILDINGS).find(id => TRIAL_BUILDINGS[id].name === view.postBuildingName);
   const id = outfit !== 'role_default' ? outfit : (typeId && ROLE_OUTFITS[typeId]) || PROFESSION_OUTFITS[view.character.occupation];

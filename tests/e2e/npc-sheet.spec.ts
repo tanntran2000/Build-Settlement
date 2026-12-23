@@ -6,7 +6,7 @@ import {
   characterWindow, expectReport, exportLife, go, importLife, makeLifeWithNpcs, reportRegion, selectArea, selectPerson, tabTo,
 } from './character-life-navigation.helpers.ts';
 
-const names = ['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History'] as const;
+const names = ['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History'] as const;
 type SheetTab = typeof names[number];
 const desktops = [{ width: 1280, height: 900 }, { width: 1600, height: 1000 }];
 const narrow = [{ width: 320, height: 812 }, { width: 375, height: 812 }];

@@ -6,6 +6,14 @@ export const CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY = 'haven.character-life-sessi
 export const OLD_CHECKPOINT_MESSAGE = 'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.';
 export const SESSION_ONLY_CHECKPOINT_MESSAGE = 'Saved for this session only. Use Export checkpoint to keep your progress.';
 export const DAMAGED_CHECKPOINT_MESSAGE = 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.';
+// Outfits have a style since ruleset 19. The upgraded state does not say that it was upgraded, so the readers remember it.
+const BEFORE_STYLES: readonly string[] = [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET];
+const readBeforeStyles = new WeakSet<CharacterLifeSessionState>();
+// The one-time notice for a state just opened from local storage, or from the text of an imported file.
+export function upgradeNotice(state: CharacterLifeSessionState, text?: string): string {
+  const old = text === undefined ? readBeforeStyles.has(state) : BEFORE_STYLES.includes(JSON.parse(text).cityRulesetId);
+  return old ? 'Loose clothes are now Casual and no longer raise skills.' : '';
+}
 export function isPlayableCheckpoint(state: CharacterLifeSessionState): boolean { return state.city.society?.rulesetId === SOCIETY_RULESET; }
 type Failure = { success: false; message: string };
 const fail = (message: string): Failure => ({ success: false,message });
@@ -82,7 +90,10 @@ function readStoredCheckpoint(rows: StoredRecord[]): { success: true; state: Cha
   try {
     const state = recordsToSession(rows);
     if (!isPlayableCheckpoint(state)) return fail(OLD);
-    if (isCharacterLifeSessionState(state)) return { success: true, state };
+    if (isCharacterLifeSessionState(state)) {
+      if (BEFORE_STYLES.some(id => identifiesRuleset(rows, id))) readBeforeStyles.add(state);
+      return { success: true, state };
+    }
   } catch { /* Classify the failure from the surviving version fields. */ }
   return fail(identifiesRuleset(rows, V14_RULESET) ? OLD : DAMAGED_CHECKPOINT_MESSAGE);
 }
@@ -109,6 +120,7 @@ export function readLocalCharacterLife(deps?: CheckpointDeps): Promise<{ success
           const loaded = deserializeCharacterLifeSave(text);
           if ([V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET].includes(raw?.cityRulesetId) || [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET].includes(savedCityRuleset(raw?.state) as string)) {
             if (!loaded.success) return fail(OLD);
+            readBeforeStyles.add(loaded.state);
             return warnings.delete(d) ? { ...loaded, warning: BLOCKED } : loaded;
           }
           if (loaded.success) candidate = sessionToRecords('main',loaded.state);

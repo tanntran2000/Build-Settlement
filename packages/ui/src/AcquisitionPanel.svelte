@@ -42,6 +42,7 @@
   <p>{card.source} · {card.status}</p>
   <p>{card.skills.map(skill => `${skill.label} ${skill.value}`).join(' · ')}</p>
   <p>Beauty {card.beauty} · Mind {card.mind} · Obedience {card.obedience}</p>
+  <p>Condition {card.condition} · Scent {card.scent}</p>
 {/snippet}
 
 {#snippet homePicker(key: string, label: string, homeTileId: string)}

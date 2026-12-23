@@ -4,7 +4,7 @@
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
-  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS,
+  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
@@ -33,7 +33,7 @@
   $: view = (npc ? {
     character: { ...npc.character, age: npcAge(npc.life, session.city.world.week) },
     profile: session.profiles.find(profile => profile.id === npc.character.id)!,
-    role: 'npc', postBuildingName: npc.postTileId ? buildingName(npc.postTileId) : null,
+    role: 'npc', postBuildingName: npc.postTileId ? buildingName(npc.postTileId) : null, wornOutfit: wornOutfitPhrase(session, npc),
   } : { character: session.player.character, profile: session.player.profile, role: 'player', postBuildingName: null }) satisfies CharacterView;
   $: displayedPost = drafts[selectedCharacterId] ?? freeSlots[0] ?? '';
   $: npcHome = npc ? session.city.tiles.find(tile => tile.id === npc.household.home) : undefined;

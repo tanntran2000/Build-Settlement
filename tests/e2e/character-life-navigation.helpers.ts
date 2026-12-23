@@ -134,7 +134,7 @@ export async function expectOneCharacterWindow(page: Page) {
   await expect(characters.getByRole('tablist')).toHaveCount(hasSheet ? 2 : 1);
   await expect(characters.getByRole('tabpanel')).toHaveCount(hasSheet ? 2 : 1);
   expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 7 : 1);
-  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']);
+  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History']);
 }
 
 export async function go(page: Page, destination: LifeDestination): Promise<void> {

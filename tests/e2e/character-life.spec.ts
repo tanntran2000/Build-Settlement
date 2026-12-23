@@ -256,7 +256,7 @@ test('assigning a Hall resident to field-1 changes its long text to "currently m
   await assignFarm(page, BROWSER_NPC_IDS[0]);
   await selectArea(page, 'Description');
   await expect(long).toContainText('currently manages the Farm.');
-  await expect(long).toContainText('wide-brimmed hat and work clothes');
+  await expect(long).toContainText('she wears rags.');
 });
 
 test('Private section is collapsed by default', async ({ page }) => {
