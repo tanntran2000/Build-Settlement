@@ -1,0 +1,131 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: fix1-red
+UTC start: 2026-12-23T04:15:31.451Z
+
+UTC start: 2026-12-23T04:15:31.453Z
+Command: npm test -- packages/simulation/src/__tests__/npc-care-command.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/fix1/RED-results.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/npc-care-command.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/fix1/RED-results.json
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts (38 tests | 6 failed) 1794ms
+   ✓ D4_B01 buys ointment-1 for 3000 at the Hospital and the Drug Store with the Player's Money 58ms
+   ✓ D4_B01 buys ointment-2 for 8000 at the Hospital and the Drug Store with the Player's Money 36ms
+   ✓ D4_B01 buys ointment-3 for 15000 at the Hospital and the Drug Store with the Player's Money 30ms
+   ✓ D4_B01 buys fresh-perfume for 5000 at the Hospital and the Drug Store with the Player's Money 32ms
+   ✓ D4_B01 buys rose-perfume for 8000 at the Hospital and the Drug Store with the Player's Money 28ms
+   ✓ D4_B02 refuses a care purchase and keeps the Money, the shelf and the state 85ms
+   ✓ D4_B03 a Hospital closed sells no care and operates on nobody 15ms
+   ✓ D4_B03 a Hospital short of staff sells no care and operates on nobody 15ms
+   × D4_B03 a Hospital out of Herbs sells no care and operates on nobody 18ms
+   ✓ D4_B03 a Hospital out of Gold sells no care and operates on nobody 16ms
+   ✓ D4_A01 ointment-1 takes wear 80 to 70, once, on one part 18ms
+   ✓ D4_A01 ointment-2 takes wear 80 to 60, once, on one part 18ms
+   ✓ D4_A01 ointment-3 takes wear 80 to 45, once, on one part 19ms
+   ✓ D4_A02 ointment-1 on a permanent part at 90 leaves 80, permanent true 19ms
+   ✓ D4_A02 ointment-1 on a permanent part at 78 leaves 75, permanent true 18ms
+   ✓ D4_A02 ointment-2 on a permanent part at 90 leaves 75, permanent true 16ms
+   ✓ D4_A02 ointment-3 on a permanent part at 100 leaves 65, permanent false 19ms
+   ✓ D4_A02 ointment-3 on a permanent part at 75 leaves 40, permanent false 20ms
+   ✓ D4_A03 one ointment for each part a week: another part works now, the same part works next week 85ms
+   ✓ D4_A04 fresh-perfume lasts four weeks, and the fifth week shows her natural scent 82ms
+   ✓ D4_A04 rose-perfume lasts four weeks, and the fifth week shows her natural scent 88ms
+   ✓ D4_A05 every refused treatment keeps the item, the Money and the state 125ms
+   ✓ D4_S01 surgery heals one part for 20 Money and Stress 10 53ms
+   ✓ D4_S02 the patient misses her post for that week only: no bonus, no everyday harassment 64ms
+   ✓ D4_S03 one patient for each operating Hospital a week, and a place for one operation only 70ms
+   ✓ D4_S04 every refused operation keeps the Money and the state 35ms
+   ✓ D4_S05 a patient with items and perfume leaves cleanly and frees the Hospital place (Review Focus 2) 87ms
+   ✓ D4_P04 shop offers, lots and rivals stay as they were for 50 seeds  302ms
+   ✓ D4_S06 surgery keeps and resolves an already planned harassment that week (Correction 4.7) 35ms
+   ✓ D4_S06 surgery keeps and resolves an already planned encounter that week (Correction 4.7) 33ms
+   ✓ D4_S07 releasing a perfumed patient returns equipment and frees the next week Hospital place (Review Focus 2) 53ms
+   × D4_S08 with 999 Herbs and a first Hospital of level 1, surgery is done only at []; the others fail for lack of Herbs 18ms
+   × D4_S08 with 1000 Herbs and a first Hospital of level 1, surgery is done only at ["service-1"]; the others fail for lack of Herbs 22ms
+   × D4_S08 with 1999 Herbs and a first Hospital of level 1, surgery is done only at ["service-1"]; the others fail for lack of Herbs 22ms
+   ✓ D4_S08 with 2000 Herbs and a first Hospital of level 1, surgery is done only at ["service-1","service-2"]; the others fail for lack of Herbs 47ms
+   × D4_S08 with 2000 Herbs and a first Hospital of level 2, surgery is done only at ["service-1"]; the others fail for lack of Herbs 23ms
+   × D4_S08 with 2999 Herbs and a first Hospital of level 2, surgery is done only at ["service-1"]; the others fail for lack of Herbs 19ms
+   ✓ D4_S08 with 3000 Herbs and a first Hospital of level 2, surgery is done only at ["service-1","service-2"]; the others fail for lack of Herbs 50ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 32 passed (38)
+   Start at  11:15:32
+   Duration  3.07s (transform 853ms, setup 0ms, import 1.10s, tests 1.79s, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/fix1/RED-results.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_B03 a Hospital out of Herbs sells no care and operates on nobody
+AssertionError: SURGERY{"tileId":"service-1","npcId":"npc_w1_guild_0","part":"hand"}: expected 'NO_SHOP' to be 'NO_HERBS' // Object.is equality
+
+Expected: "NO_HERBS"
+Received: "NO_SHOP"
+
+ ❯ refused packages/simulation/src/__tests__/npc-care-command.test.ts:38:79
+     36| function refused(s: S, type: string, fields: Record<string, unknown>, …
+     37|   const before = JSON.stringify(s), r = command(s, type, fields);
+     38|   expect(r.success ? 'success' : r.error.code, type + JSON.stringify(f…
+       |                                                                               ^
+     39|   if (!r.success) expect(r.error.message).toMatch(/^[A-Z].* .*\.$/);
+     40| }
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts:68:86
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S08 with 999 Herbs and a first Hospital of level 1, surgery is done only at []; the others fail for lack of Herbs
+AssertionError: SURGERY{"tileId":"service-2","npcId":"npc_w1_guild_0","part":"hand"}: expected 'NO_SHOP' to be 'NO_HERBS' // Object.is equality
+
+Expected: "NO_HERBS"
+Received: "NO_SHOP"
+
+ ❯ refused packages/simulation/src/__tests__/npc-care-command.test.ts:38:79
+     36| function refused(s: S, type: string, fields: Record<string, unknown>, …
+     37|   const before = JSON.stringify(s), r = command(s, type, fields);
+     38|   expect(r.success ? 'success' : r.error.code, type + JSON.stringify(f…
+       |                                                                               ^
+     39|   if (!r.success) expect(r.error.message).toMatch(/^[A-Z].* .*\.$/);
+     40| }
+ ❯ failed packages/simulation/src/__tests__/npc-care-command.test.ts:221:112
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts:222:105
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S08 with 1000 Herbs and a first Hospital of level 1, surgery is done only at ["service-1"]; the others fail for lack of Herbs
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S08 with 1999 Herbs and a first Hospital of level 1, surgery is done only at ["service-1"]; the others fail for lack of Herbs
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S08 with 2000 Herbs and a first Hospital of level 2, surgery is done only at ["service-1"]; the others fail for lack of Herbs
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S08 with 2999 Herbs and a first Hospital of level 2, surgery is done only at ["service-1"]; the others fail for lack of Herbs
+AssertionError: SURGERY{"tileId":"service-2","npcId":"npc_w1_guild_0","part":"hand"}: expected 'success' to be 'NO_HERBS' // Object.is equality
+
+Expected: "NO_HERBS"
+Received: "success"
+
+ ❯ refused packages/simulation/src/__tests__/npc-care-command.test.ts:38:79
+     36| function refused(s: S, type: string, fields: Record<string, unknown>, …
+     37|   const before = JSON.stringify(s), r = command(s, type, fields);
+     38|   expect(r.success ? 'success' : r.error.code, type + JSON.stringify(f…
+       |                                                                               ^
+     39|   if (!r.success) expect(r.error.message).toMatch(/^[A-Z].* .*\.$/);
+     40| }
+ ❯ failed packages/simulation/src/__tests__/npc-care-command.test.ts:221:112
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts:222:105
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-23T04:15:35.412Z
+PASS: RED: command exits non-zero
+
+Phase completed: fix1-red
+UTC end: 2026-12-23T04:15:35.413Z

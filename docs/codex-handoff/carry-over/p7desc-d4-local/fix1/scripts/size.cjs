@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict'),{gzipSync}=require('node:zlib');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/fix1',t=JSON.parse(fs.readFileSync(root+'/runner/tested-head.json','utf8')),remote=JSON.parse(fs.readFileSync(root+'/REMOTE-PUSHED.json','utf8'));
+const git=(...a)=>cp.execFileSync('git',a,{encoding:'utf8',windowsHide:true}).trim();assert.equal(git('rev-parse','HEAD'),t.head);assert.equal(git('rev-parse','HEAD^{tree}'),t.tree);assert.equal(git('status','--porcelain=v1'),'');assert.equal(remote.remoteHead,t.head);
+const dist='packages/ui/dist',html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+const files=(html.match(/<(script|link)\b[^>]*>/g)||[]).flatMap(tag=>{const file=/\s(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/.exec(tag)?.[1];if(!file)return [];return tag.startsWith('<script')?/\stype="module"/.test(tag)?[file]:[]:/\srel="(?:modulepreload|stylesheet)"/.test(tag)?[file]:[];}).sort();assert(files.length>0);
+const rows=files.map(file=>{const bytes=fs.readFileSync(path.join(dist,file));return {file,bytes:bytes.length,gzipBytes:gzipSync(bytes).length};}),gzipBytes=rows.reduce((sum,row)=>sum+row.gzipBytes,0);
+const result={head:t.head,tree:t.tree,utc:new Date().toISOString(),method:'Existing first-download.spec.ts eager module/modulepreload/CSS inclusion and gzipSync defaults.',capBytes:250000,gzipBytes,baselineD4Bytes:219814,deltaBytes:gzipBytes-219814,met:gzipBytes<250000,files:rows};
+fs.writeFileSync(root+'/first-download.json',JSON.stringify(result,null,2));fs.writeFileSync(root+'/production-index.html',html);assert(result.met);
+fs.appendFileSync(root+'/progress.md','\nFirst-download size: '+gzipBytes+' B gzip < 250000, exit 0. Full smoke and End Week timing intentionally not run on TUF for fix-1 per release; cloud Tester and required CI own exact-head smoke.');console.log(JSON.stringify(result,null,2));

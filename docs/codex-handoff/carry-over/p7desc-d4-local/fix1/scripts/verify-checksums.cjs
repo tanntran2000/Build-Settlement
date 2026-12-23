@@ -1,0 +1,2 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');const root=process.argv[2];let count=0;for(const line of fs.readFileSync(path.join(root,'SHA256SUMS.txt'),'utf8').split(/\r?\n/).filter(Boolean)){const m=/^([a-f0-9]{64})  (.+)$/.exec(line);assert(m);assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,m[2]))).digest('hex'),m[1],m[2]);count++;}console.log('SHA256 read-back verified: '+count+' files.');

@@ -1,0 +1,248 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: review-fix1-tests-c
+UTC start: 2026-12-23T04:17:38.231Z
+
+UTC start: 2026-12-23T04:17:38.234Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/__tests__/npc-care-command.test.ts 1 280
+STDOUT:
+1:import { createHash } from 'node:crypto';
+2:import { afterEach, expect, it, vi } from 'vitest';
+3:import * as core from '@haven/core';
+4:import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+5:import { command, populate, stock, succeeded, town } from './acquisition-fixture.js';
+6:
+7:const original = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
+8:vi.mock('../../../core/src/world/npc-life.js', async load => {
+9:  const real = await load<typeof import('@haven/core')>(); original.random = real.npcLifeRandom;
+10:  return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
+11:});
+12:type S = core.CharacterLifeSessionState;
+13:const PARTS = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
+14:const CARE = [['ointment-1', 3000], ['ointment-2', 8000], ['ointment-3', 15000], ['fresh-perfume', 5000], ['rose-perfume', 8000]] as const;
+15:const items = (s: S) => s.city.society!.items, id = (s: S, index = 0) => s.npcs[index].character.id;
+16:const tile = (s: S, tileId: string) => s.city.tiles.find(row => row.id === tileId)!;
+17:function reload(s: S): S {
+18:  const text = serializeCharacterLifeSave(s); if (!text.success) throw Error(text.error.message);
+19:  const loaded = deserializeCharacterLifeSave(text.text); expect(loaded).toStrictEqual({ success: true, state: s });
+20:  if (!loaded.success) throw Error(); return loaded.state;
+21:}
+22:function clinic(count = 1, hospitals = ['service-1'], drugStore = true): S {
+23:  const s = town(42); populate(s, Array<string>(count).fill('estate-2')); const { classes, stocksMilli } = s.city.society!;
+24:  Object.assign(stock(s), { gold: 1_000_000, food: 1_000_000, wheat: 1_000_000 });
+25:  // Each Hospital needs 20 luminaries; the head count of the town stays the same.
+26:  const staff = 20 * hospitals.length; classes.free -= staff - classes.luminaries.common; classes.luminaries.common = staff; stocksMilli.herbs = 1_000_000; s.player.purse.moneyMilli = 100_000;
+27:  for (const tileId of hospitals) tile(s, tileId).building = { typeId: 'hospital', level: 1, workers: 2, enabled: true };
+28:  if (drugStore) tile(s, 'slum-1').building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
+29:  s.player.actions = core.createPlayerActionLog(s.city.world.week, false);
+30:  for (const npc of s.npcs) { npc.condition = core.freshCondition(); npc.household.notice = null; npc.life.mind = 20; npc.life.stress = 30; npc.life.arousal = 0; }
+31:  return reload(s);
+32:}
+33:function hold(s: S, ...defIds: string[]): number[] { return defIds.map(defId => { const item = { id: items(s).nextItemId++, defId }; items(s).consumables.push(item); return item.id; }); }
+34:function part(s: S, key: core.SexPart, wear: number, permanent = false, worn = 0, index = 0) { Object.assign(s.npcs[index].condition.parts[key], { wear, permanent, worn }); }
+35:function ok(s: S, type: string, fields: Record<string, unknown>): S { const before = JSON.stringify(s), r = succeeded(s, type, fields); expect(JSON.stringify(s)).toBe(before); return reload(r.next); }
+36:function refused(s: S, type: string, fields: Record<string, unknown>, code: string) {
+37:  const before = JSON.stringify(s), r = command(s, type, fields);
+38:  expect(r.success ? 'success' : r.error.code, type + JSON.stringify(fields)).toBe(code); expect(JSON.stringify(s)).toBe(before);
+39:  if (!r.success) expect(r.error.message).toMatch(/^[A-Z].* .*\.$/);
+40:}
+41:function endWeek(s: S) { const r = succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }); return { report: r.report!, next: ok(r.next, 'NEXT_WEEK', {}) }; }
+42:afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(original.random!); });
+43:
+44:it.each(CARE)('D4_B01 buys %s for %i at the Hospital and the Drug Store with the Player\'s Money', (defId, price) => {
+45:  for (const tileId of ['service-1', 'slum-1']) {
+46:    const s = clinic(), want = structuredClone(s); want.player.purse.moneyMilli -= price; want.city.revision++;
+47:    items(want).consumables.push({ id: items(want).nextItemId++, defId });
+48:    expect(ok(s, 'BUY_CARE', { tileId, defId })).toStrictEqual(want);
+49:  }
+50:});
+51:it('D4_B02 refuses a care purchase and keeps the Money, the shelf and the state', () => {
+52:  const s = clinic(), buy = { tileId: 'service-1', defId: 'ointment-1' };
+53:  for (const defId of ['heal-potion-1', 'common-ring', 'missing', 'toString', '__proto__', 7, null]) refused(s, 'BUY_CARE', { ...buy, defId }, 'ITEM_UNKNOWN');
+54:  for (const fields of [{ tileId: 'service-1' }, { ...buy, count: 2 }]) refused(s, 'BUY_CARE', fields, 'INVALID_COMMAND');
+55:  refused(s, 'BUY_CARE', { ...buy, expectedRevision: s.city.revision + 1 }, 'STALE_COMMAND');
+56:  for (const tileId of ['field-1', 'estate-1', 'missing', 7]) refused(s, 'BUY_CARE', { ...buy, tileId }, 'NO_SHOP');
+57:  const edit = (change: (next: S) => void) => { const next = structuredClone(s); change(next); return reload(next); };
+58:  refused(edit(next => { next.player.purse.moneyMilli = 2999; }), 'BUY_CARE', buy, 'NOT_ENOUGH_MONEY');
+59:  ok(edit(next => { next.player.purse.moneyMilli = 3000; }), 'BUY_CARE', buy);
+60:  refused(edit(next => { while (items(next).consumables.length < core.ITEM_TRIAL.consumableCap) hold(next, 'heal-potion-1'); }), 'BUY_CARE', buy, 'INVENTORY_FULL');
+61:  refused(edit(next => { Object.assign(tile(next, 'slum-1').building!, { enabled: false }); }), 'BUY_CARE', { ...buy, tileId: 'slum-1' }, 'NO_SHOP');
+62:  const ended = succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next; refused(ended, 'BUY_CARE', buy, 'FORBIDDEN');
+63:});
+64:const idle: [string, (s: S) => void, string?][] = [['closed', s => Object.assign(tile(s, 'service-1').building!, { enabled: false, workers: 0 })],
+65:  ['short of staff', s => { tile(s, 'service-1').building!.workers = 1; }], ['out of Herbs', s => { s.city.society!.stocksMilli.herbs = 0; }, 'NO_HERBS'], ['out of Gold', s => { stock(s).gold = 0; }]];
+66:it.each(idle)('D4_B03 a Hospital %s sells no care and operates on nobody', (_name, change, surgery = 'NO_SHOP') => {
+67:  const s = clinic(); part(s, 'hand', 80); change(s); const now = reload(s);
+68:  refused(now, 'BUY_CARE', { tileId: 'service-1', defId: 'ointment-1' }, 'NO_SHOP'); refused(now, 'SURGERY', { tileId: 'service-1', npcId: id(now), part: 'hand' }, surgery);
+69:});
+70:
+71:it.each([['ointment-1', 70], ['ointment-2', 60], ['ointment-3', 45]] as const)('D4_A01 %s takes wear 80 to %i, once, on one part', (defId, wear) => {
+72:  const s = clinic(); for (const key of PARTS) part(s, key, 80, false, 2); const [itemId, spare] = hold(s, defId, defId), week = s.city.world.week;
+73:  const now = reload(s), want = structuredClone(now); want.city.revision++; items(want).consumables = [{ id: spare, defId }];
+74:  Object.assign(want.npcs[0].condition.parts.breast, { wear, worn: 0, careWeek: week });
+75:  const next = ok(now, 'APPLY_CARE', { itemId, npcId: id(now), part: 'breast' });
+76:  expect(next).toStrictEqual(want); expect(core.actionPointsLeft(next)).toBe(core.actionPointsLeft(now));
+77:});
+78:it.each([['ointment-1', 90, 80, true], ['ointment-1', 78, 75, true], ['ointment-2', 90, 75, true], ['ointment-3', 100, 65, false], ['ointment-3', 75, 40, false]] as const)(
+79:  'D4_A02 %s on a permanent part at %i leaves %i, permanent %s', (defId, before, after, permanent) => {
+80:    const s = clinic(); part(s, 'vagina', before, true); const [itemId] = hold(s, defId), now = reload(s);
+81:    expect(ok(now, 'APPLY_CARE', { itemId, npcId: id(now), part: 'vagina' }).npcs[0].condition.parts.vagina).toStrictEqual({ wear: after, worn: 0, permanent, load: 0, careWeek: now.city.world.week });
+82:  });
+83:it('D4_A03 one ointment for each part a week: another part works now, the same part works next week', () => {
+84:  const s = clinic(); part(s, 'hand', 80); part(s, 'mouth', 5); part(s, 'ass', 90, false, 3); const [first, second, third] = hold(s, 'ointment-1', 'ointment-2', 'ointment-1'), npcId = id(s);
+85:  let now = ok(reload(s), 'APPLY_CARE', { itemId: first, npcId, part: 'hand' });
+86:  refused(now, 'APPLY_CARE', { itemId: second, npcId, part: 'hand' }, 'CARE_USED');
+87:  now = ok(now, 'APPLY_CARE', { itemId: second, npcId, part: 'mouth' }); expect(now.npcs[0].condition.parts.mouth.wear).toBe(0);
+88:  now = endWeek(now).next; const { wear } = now.npcs[0].condition.parts.hand;
+89:  expect(ok(now, 'APPLY_CARE', { itemId: third, npcId, part: 'hand' }).npcs[0].condition.parts.hand.wear).toBe(wear - 10);
+90:  const kept = clinic(); part(kept, 'ass', 90, false, 3); const [weak] = hold(kept, 'ointment-1'), held = reload(kept);
+91:  expect(ok(held, 'APPLY_CARE', { itemId: weak, npcId, part: 'ass' }).npcs[0].condition.parts.ass).toMatchObject({ wear: 80, worn: 3 });
+92:  const edge = clinic(); part(edge, 'ass', 95, false, 3); const [edgeItem] = hold(edge, 'ointment-2');
+93:  expect(ok(reload(edge), 'APPLY_CARE', { itemId: edgeItem, npcId: id(edge), part: 'ass' }).npcs[0].condition.parts.ass).toMatchObject({ wear: 75, worn: 3 });
+94:});
+95:it.each([['fresh-perfume', 'pleasant'], ['rose-perfume', 'alluring']] as const)('D4_A04 %s lasts four weeks, and the fifth week shows her natural scent', (defId, scent) => {
+96:  const s = clinic(); for (const key of PARTS) part(s, key, 95); s.player.purse.moneyMilli = 0; const [itemId, other] = hold(s, defId, defId === 'fresh-perfume' ? 'rose-perfume' : 'fresh-perfume'), npcId = id(s);
+97:  let now = reload(s); expect(core.npcScent(now.npcs[0], false)).toBe('heavy');
+98:  now = ok(now, 'APPLY_CARE', { itemId, npcId, part: null }); const week = now.city.world.week;
+99:  expect(now.npcs[0].condition.perfume).toStrictEqual({ kind: defId.split('-')[0], untilWeek: week + 3 });
+100:  const swapped = ok(now, 'APPLY_CARE', { itemId: other, npcId, part: null }); expect(core.npcScent(swapped.npcs[0], false)).toBe(scent === 'pleasant' ? 'alluring' : 'pleasant'); expect(items(swapped).consumables).toStrictEqual([]);
+101:  for (const at of [0, 1, 2, 3, 4]) { expect([now.city.world.week, core.npcScent(now.npcs[0], false)]).toStrictEqual([week + at, at < 4 ? scent : 'heavy']); if (at < 4) now = endWeek(now).next; }
+102:  expect(now.npcs[0].condition.perfume).toBeNull();
+103:});
+104:it('D4_A05 every refused treatment keeps the item, the Money and the state', () => {
+105:  const s = clinic(2); part(s, 'hand', 80); part(s, 'hand', 80, false, 0, 1); part(s, 'ass', 75, true); const [ointment, strong, perfume, potion, weakII] = hold(s, 'ointment-1', 'ointment-3', 'fresh-perfume', 'heal-potion-1', 'ointment-2');
+106:  const now = reload(s), npcId = id(now), apply = { itemId: ointment, npcId, part: 'hand' };
+107:  for (const fields of [{ itemId: ointment, npcId }, { ...apply, extra: 1 }, { ...apply, part: 'leg' }, { ...apply, part: 7 }, { ...apply, part: undefined }, { ...apply, part: null }, { itemId: perfume, npcId, part: 'hand' }]) refused(now, 'APPLY_CARE', fields, 'INVALID_COMMAND');
+108:  refused(now, 'APPLY_CARE', { ...apply, expectedRevision: now.city.revision - 1 }, 'STALE_COMMAND');
+109:  for (const npc of ['nobody', 'player', 7, null]) refused(now, 'APPLY_CARE', { ...apply, npcId: npc }, 'UNKNOWN_NPC');
+110:  for (const itemId of [potion, 999, '1', null]) refused(now, 'APPLY_CARE', { ...apply, itemId }, 'ITEM_UNKNOWN');
+111:  refused(now, 'APPLY_CARE', { ...apply, part: 'mouth' }, 'NO_NEED'); refused(now, 'APPLY_CARE', { ...apply, part: 'ass' }, 'NO_NEED');
+112:  refused(now, 'APPLY_CARE', { ...apply, itemId: weakII, part: 'ass' }, 'NO_NEED');
+113:  expect(ok(now, 'APPLY_CARE', { itemId: strong, npcId, part: 'ass' }).npcs[0].condition.parts.ass).toMatchObject({ wear: 40, permanent: false });
+114:  for (const itemId of [ointment, perfume]) refusedUse(now, itemId);
+115:  const open = structuredClone(now); open.player.actions.entries = [{ seq: 0, action: 'date', npcId, outcome: 'refused' }]; open.player.actions.pending = { seq: 0, action: 'date', npcId, part: null };
+116:  const pending = reload(open);
+117:  refused(pending, 'APPLY_CARE', apply, 'REFUSAL_OPEN'); refused(pending, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' }, 'REFUSAL_OPEN');
+118:  ok(pending, 'APPLY_CARE', { itemId: perfume, npcId: id(pending, 1), part: null }); ok(pending, 'BUY_CARE', { tileId: 'service-1', defId: 'ointment-1' });
+119:  ok(pending, 'SURGERY', { tileId: 'service-1', npcId: id(pending, 1), part: 'hand' });
+120:  const ended = succeeded(now, 'END_WEEK', { expectedWeek: now.city.world.week }).next;
+121:  refused(ended, 'APPLY_CARE', apply, 'FORBIDDEN'); refused(ended, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' }, 'FORBIDDEN');
+122:});
+123:function refusedUse(s: S, itemId: number) { const before = JSON.stringify(s), r = command(s, 'USE_CONSUMABLE', { itemId }); expect(r.success ? '' : r.error.code).toBe('ITEM_UNKNOWN'); expect(JSON.stringify(s)).toBe(before); }
+124:
+125:it('D4_S01 surgery heals one part for 20 Money and Stress 10', () => {
+126:  for (const [wear, permanent, worn, stress, after] of [[100, true, 0, 30, 40], [80, false, 3, 95, 100], [1, false, 0, 0, 10]] as const) {
+127:    const s = clinic(); for (const key of PARTS) part(s, key, wear, permanent, worn); s.npcs[0].condition.parts.ass.load = 4; s.npcs[0].life.stress = stress;
+128:    const now = reload(s), want = structuredClone(now), npc = want.npcs[0]; want.city.revision++; want.player.purse.moneyMilli -= 20_000; npc.life.stress = after;
+129:    npc.condition.surgeryWeek = now.city.world.week; Object.assign(npc.condition.parts.ass, { wear: 0, permanent: false, worn: 0 });
+130:    expect(ok(now, 'SURGERY', { tileId: 'service-1', npcId: id(now), part: 'ass' })).toStrictEqual(want);
+131:  }
+132:});
+133:it('D4_S02 the patient misses her post for that week only: no bonus, no everyday harassment', () => {
+134:  const s = clinic(), npcId = id(s); tile(s, 'field-1').building = { typeId: 'farm', level: 1, workers: 1, enabled: true };
+135:  s.npcs[0].character.skills.management = 80; stock(s).wheat = 0; stock(s).food = 100_000; s.player.purse.moneyMilli = 20_000; part(s, 'hand', 100, true);
+136:  const rolled: string[] = []; vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => { rolled.push(salt); return original.random!(seed, salt); });
+137:  const posted = ok(reload(s), 'ASSIGN_NPC', { npcId, tileId: 'field-1' }), week = posted.city.world.week, bonus = (now: S) => core.buildItemWeekContext(now).postSkills['field-1']?.management;
+138:  const patient = ok(posted, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' });
+139:  expect([bonus(posted), bonus(patient)]).toStrictEqual([80, undefined]);
+140:  const harassed = (now: S) => { rolled.length = 0; const r = endWeek(now); return { ...r, count: rolled.filter(salt => salt === `harass:${now.city.world.week}:${npcId}`).length }; };
+141:  const working = harassed(posted), away = harassed(patient); expect([working.count, away.count]).toStrictEqual([1, 0]);
+142:  expect(away.report.after.wheat).toBeLessThan(working.report.after.wheat);
+143:  expect([away.next.city.world.week, away.next.npcs[0].postTileId, away.next.npcs[0].condition.surgeryWeek, bonus(away.next)]).toStrictEqual([week + 1, 'field-1', week, 80]);
+144:  expect(harassed(away.next).count).toBe(1);
+145:});
+146:it('D4_S03 one patient for each operating Hospital a week, and a place for one operation only', () => {
+147:  const s = clinic(3, ['service-1', 'service-2']); for (const index of [0, 1, 2]) for (const key of PARTS) part(s, key, 80, false, 0, index);
+148:  const two = reload(s), cut = (now: S, index: number, tileId = 'service-1', key = 'hand') => ({ tileId, npcId: id(now, index), part: key });
+149:  const first = ok(two, 'SURGERY', cut(two, 0)); refused(first, 'SURGERY', cut(first, 0, 'service-2', 'ass'), 'CARE_USED');
+150:  const second = ok(first, 'SURGERY', cut(first, 1)); refused(second, 'SURGERY', cut(second, 2, 'service-2'), 'HOSPITAL_FULL');
+151:  ok(endWeek(second).next, 'SURGERY', cut(second, 2, 'service-2'));
+152:  const one = structuredClone(first); Object.assign(tile(one, 'service-2').building!, { enabled: false, workers: 0 }); refused(reload(one), 'SURGERY', cut(one, 1), 'HOSPITAL_FULL');
+153:});
+154:it('D4_S04 every refused operation keeps the Money and the state', () => {
+155:  const s = clinic(); part(s, 'hand', 80); const now = reload(s), npcId = id(now), cut = { tileId: 'service-1', npcId, part: 'hand' };
+156:  for (const fields of [{ npcId, part: 'hand' }, { ...cut, part: null }, { ...cut, part: 'leg' }, { ...cut, extra: 1 }]) refused(now, 'SURGERY', fields, 'INVALID_COMMAND');
+157:  refused(now, 'SURGERY', { ...cut, expectedRevision: -1 }, 'STALE_COMMAND'); refused(now, 'SURGERY', { ...cut, npcId: 'nobody' }, 'UNKNOWN_NPC');
+158:  for (const tileId of ['slum-1', 'field-1', 'missing']) refused(now, 'SURGERY', { ...cut, tileId }, 'NO_SHOP');
+159:  refused(now, 'SURGERY', { ...cut, part: 'mouth' }, 'NO_NEED');
+160:  const poor = structuredClone(now); poor.player.purse.moneyMilli = 19_999; refused(reload(poor), 'SURGERY', cut, 'NOT_ENOUGH_MONEY');
+161:});
+162:it('D4_S05 a patient with items and perfume leaves cleanly and frees the Hospital place (Review Focus 2)', () => {
+163:  const s = clinic(2, ['service-1'], false); Object.assign(stock(s), { wood: 1_000_000, iron: 1_000_000 });
+164:  const made = core.generateNpc(42, 1, 'slave-market', 0); made.npc.household.home = 'estate-2'; made.npc.condition = core.freshCondition(); s.npcs[0] = made.npc; s.profiles[0] = made.profile;
+165:  for (const index of [0, 1]) part(s, 'hand', 80, false, 0, index);
+166:  const [perfume] = hold(s, 'fresh-perfume'), npcId = id(s), other = id(s, 1); items(s).equipped[npcId] = { ring: { id: items(s).nextItemId++, defId: 'common-ring-npc' } };
+167:  let now = ok(reload(s), 'BUILD', { tileId: 'slum-1', typeId: 'slave-market' }); now = ok(now, 'APPLY_CARE', { itemId: perfume, npcId, part: null }); now = ok(now, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' });
+168:  refused(now, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' }, 'HOSPITAL_FULL');
+169:  const price = core.npcSellMilli(now.npcs[0]), gold = stock(now).gold, sold = ok(now, 'SELL_NPC', { npcId });
+170:  expect(stock(sold).gold - gold).toBe(price); expect(sold.npcs.map(npc => npc.character.id)).toStrictEqual([other]);
+171:  expect(items(sold).equipped).toStrictEqual({}); expect(items(sold).storage.map(row => row.item.defId)).toStrictEqual(['common-ring-npc']);
+172:  ok(endWeek(sold).next, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' }); ok(sold, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' });
+173:});
+174:it('D4_P04 shop offers, lots and rivals stay as they were for 50 seeds', () => {
+175:  const rows = Array.from({ length: 50 }, (_, seed) => { const { stock: shop, lots } = drawn(seed); return [shop, lots]; });
+176:  expect(rows.flat(2).length).toBeGreaterThan(300); expect(createHash('sha256').update(JSON.stringify(rows)).digest('hex')).toBe('08c22150fc542a1b5cba0b62c7a8d309cdef4f0d04686f92e36a27bcf2819b78');
+177:});
+178:function drawn(seed: number) {
+179:  const s = town(seed); for (const [tileId, typeId] of [['service-1', 'guild'], ['spec-2', 'auction-house'], ['slum-1', 'slave-market']] as const) tile(s, tileId).building = { typeId, level: 1, workers: 0, enabled: true };
+180:  return succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next.city.society!.acquisition;
+181:}
+182:it.each(['harassment', 'encounter'] as const)('D4_S06 surgery keeps and resolves an already planned %s that week (Correction 4.7)', kind => {
+183:  const s = clinic(), npc = s.npcs[0], npcId = id(s), week = s.city.world.week;
+184:  Object.assign(npc.character.relationshipToPlayer, { affection: 80, attraction: 80 });
+185:  npc.body = {}; npc.ntr = core.emptyNtr(); npc.ntr.boundaries.strangers = { harassment: true, encounter: true };
+186:  npc.ntr.planned = { week, kind, laneId: 'strangers', venue: kind === 'harassment' ? 'post' : 'slum', part: 'mouth', absent: kind === 'encounter' };
+187:  part(s, 'hand', 100, true); tile(s, 'field-1').building = { typeId: 'farm', level: 1, workers: 1, enabled: true };
+188:  npc.postTileId = 'field-1'; npc.life.working = true;
+189:  const now = reload(s), planned = structuredClone(now.npcs[0].ntr.planned);
+190:  const patient = ok(now, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' });
+191:  expect(patient.npcs[0].ntr.planned).toStrictEqual(planned);
+192:  expect(core.buildItemWeekContext(patient).postSkills['field-1']).toBeUndefined();
+193:  const rolled: string[] = [];
+194:  vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => { rolled.push(salt); return salt.startsWith('ntr-plan:') || salt.startsWith('ntr-extra:') ? () => 0.999999 : original.random!(seed, salt); });
+195:  const after = endWeek(patient).next.npcs[0], act = kind === 'harassment' ? core.NPC_NTR.body.harassmentParts.mouth : core.NPC_NTR.body.intimacyAct.mouth;
+196:  expect(after.body.mouth?.acts[act]?.strangers).toBe(1);
+197:  expect(after.body.mouth?.how).toStrictEqual({ together: 0, cheating: 0, shared: 1 });
+198:  expect(after.ntr.planned).toBeNull();
+199:  expect(rolled).not.toContain('harass:' + week + ':' + npcId);
+200:});
+201:it('D4_S07 releasing a perfumed patient returns equipment and frees the next week Hospital place (Review Focus 2)', () => {
+202:  const s = clinic(2, ['service-1'], false), npcId = id(s), other = id(s, 1);
+203:  for (const index of [0, 1]) part(s, 'hand', 80, false, 0, index);
+204:  s.npcs[0].condition.perfume = { kind: 'rose', untilWeek: s.city.world.week + 3 };
+205:  items(s).equipped[npcId] = { ring: { id: items(s).nextItemId++, defId: 'common-ring-npc' } };
+206:  const now = ok(reload(s), 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' });
+207:  const gold = stock(now).gold, released = ok(now, 'RELEASE_NPC', { npcId });
+208:  expect(stock(released).gold).toBe(gold);
+209:  expect(released.npcs.map(npc => npc.character.id)).toStrictEqual([other]);
+210:  expect(released.profiles.some(profile => profile.id === npcId)).toBe(false);
+211:  expect(items(released).equipped).toStrictEqual({});
+212:  expect(items(released).storage.map(row => row.item.defId)).toStrictEqual(['common-ring-npc']);
+213:  expect(released.npcs.every(npc => npc.condition.perfume === null && npc.condition.surgeryWeek === null)).toBe(true);
+214:  ok(endWeek(released).next, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' });
+215:});
+216:it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [2000, 1, ['service-1', 'service-2']], [2000, 2, ['service-1']], [2999, 2, ['service-1']], [3000, 2, ['service-1', 'service-2']]] as const)(
+217:  'D4_S08 with %i Herbs and a first Hospital of level %i, surgery is done only at %j; the others fail for lack of Herbs', (herbs, level, open) => {
+218:    const s = clinic(3, ['service-1', 'service-2']); s.city.society!.stocksMilli.herbs = herbs; for (const index of [0, 1, 2]) part(s, 'hand', 80, false, 0, index);
+219:    if (level === 2) { const { classes } = s.city.society!; classes.free -= 20; classes.luminaries.common += 20; for (const tileId of ['field-1', 'plain-1']) Object.assign(tile(s, tileId).building!, { enabled: false, workers: 0 }); Object.assign(tile(s, 'service-1').building!, { level, workers: core.buildingWorkerCap('hospital', level) }); }
+220:    let now = reload(s); const cut = (tileId: string, index: number) => ({ tileId, npcId: id(now, index), part: 'hand' });
+221:    const failed = (tileId: string, index: number) => { const r = command(now, 'SURGERY', cut(tileId, index)); refused(now, 'SURGERY', cut(tileId, index), 'NO_HERBS'); expect(!r.success && r.error.message).toBe('Surgery failed: this Hospital is short of Herbs.'); };
+222:    for (const tileId of ['service-2', 'service-1']) if (!(open as readonly string[]).includes(tileId)) failed(tileId, 0);
+223:    open.forEach((tileId, index) => { now = ok(now, 'SURGERY', cut(tileId, index)); });
+224:    expect(now.player.purse.moneyMilli).toBe(100_000 - 20_000 * open.length); expect(now.city.society!.stocksMilli.herbs).toBe(herbs);
+225:    if (open.length) refused(now, 'SURGERY', cut('service-1', 2), 'HOSPITAL_FULL');
+226:    if (open.length === 1) failed('service-2', 1);
+227:    // The report of the week names the same Hospitals as idle.
+228:    expect(endWeek(now).report.outside!.hospitalsIdle).toStrictEqual(['service-1', 'service-2'].filter(tileId => !(open as readonly string[]).includes(tileId)));
+229:  });
+230:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:17:38.324Z
+
+Phase completed: review-fix1-tests-c
+UTC end: 2026-12-23T04:17:38.325Z

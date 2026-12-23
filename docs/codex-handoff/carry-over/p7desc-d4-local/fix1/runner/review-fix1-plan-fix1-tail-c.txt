@@ -1,0 +1,53 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: review-fix1-plan-fix1-tail-c
+UTC start: 2026-12-23T04:17:38.227Z
+
+UTC start: 2026-12-23T04:17:38.229Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/fix1/plan.md 370 560
+STDOUT:
+370:- **Stray stream:** `stray:<week>:<npcId>` takes a fourth and last draw for the Sex-exp amount. The stream is new, so no existing draw moves, and the `ntr-extra` stream is never opened for a stray.
+371:- **Rest week:** a week in which no part of the NPC was harassed, by an NTR event or at work.
+372:
+373:### Correction 4 (2026-12-23): D4 at its Step 0, and the beauty of the lewd sets
+374:
+375:1. **Lewd sets get beauty 2 / 5 / 10** (common / rare / epic) in place of 0, the same as casual clothes of the same tier. The owner (Tân) decided this on 2026-12-23, verbatim: "Tăng đẹp bộ Lewd". This changes the last row of the table in Decision 9. A Date with her in a rare or epic lewd set gives 1 or 2 more affection. Exposure 3, comfort 0 and every other lewd rule stay. The three values ship in D4, with no new rule.
+376:
+377:Details that Decision 10 leaves open, set by the Orchestrator:
+378:
+379:2. **`REFUSAL_OPEN`** concerns the NPC who refused, as for `SET_BASIC`. Other NPCs can be treated, and care items can be bought.
+380:3. **`NO_NEED`** also covers an ointment that would change nothing: Ointment I or II on a permanent part that is already at 75. The item is kept.
+381:4. **One operation a week for each NPC.** A patient cannot have a second operation in another Hospital that week: `CARE_USED`. Without this rule one patient could use every operating Hospital while counting once.
+382:5. **The count of worn weeks** goes back to 0 when treatment brings a part below 75, because only a part at the last level counts weeks (spec §5.4). At 75 or more the count stays.
+383:6. **Perfume** used in week W is stored with `untilWeek` = W + 3.
+384:7. **A planned NTR event** of the surgery week is not cancelled. Surgery removes the post bonus and everyday harassment only.
+385:
+386:### Correction 5 (2026-12-23): two rules of D4 written out after TASK-31
+387:
+388:Neither item changes a rule. TASK-31 read the first one differently and asked for the second one in writing.
+389:
+390:1. **Perfume counts in the sale.** Spec §6 puts perfume first in the scent order, and gives Pleasant +5 % and Heavy −5 % on the sale value; §11 uses that scent. Point 5 above leaves out clothes only. So Fresh perfume sells as Pleasant, and Rose as Alluring (no change), also when her natural scent is Heavy. The best sale is still 63 % of her value.
+391:2. **An operating Hospital, for surgery, is judged alone.** Decision 10 uses the `BUY_POTION` conditions, and those test each shop against the whole stock of Gold and Herbs at that moment. Two staffed Hospitals therefore count as two, also when the Herbs would last for only one of them at End Week. Every operation still costs 20 Money. Workshops keep their own weekly supply order.
+392:
+393:### Correction 6 (2026-12-23): Hospitals share the Herbs, owner decision
+394:
+395:Owner Tân, verbatim, asked whether two Hospitals may each operate when the Herbs are enough for one: "Khi chỉ đủ 1 nơi thì nên chỉ chọn 1 trong 2 nơi sau đó nơi còn lại ko nhận sẽ đc report là fail do thiếu thuốc".
+396:
+397:This **replaces Correction 5.2** and, for surgery, the Herbs condition of Decision 10.
+398:
+399:1. For surgery, the enabled, fully staffed Hospitals that can pay their upkeep share the Herbs in stock. They are supplied in town order, 1 Herbs for each level, and a Hospital that does not get its full amount is passed over. This is the order of End Week, so the Hospital that may operate is the one the week supplies.
+400:2. A Hospital left without Herbs refuses the operation with `NO_HERBS`: "Surgery failed: this Hospital is short of Herbs." Nothing is spent. With no Herbs at all the answer is the same, no longer `NO_SHOP`.
+401:3. The week allows one patient for each supplied Hospital. `HOSPITAL_FULL` now reads "Every Hospital with Herbs has a patient this week."
+402:4. The week report already names a Hospital without Herbs ("Hospital idle, no Herbs."). D5 shows the refusal beside the surgery button.
+403:5. Buying (`BUY_CARE`, `BUY_POTION`) does not change: each shop is still judged alone. Planning still reserves nothing: Herbs are spent at End Week only.
+404:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:17:38.319Z
+
+Phase completed: review-fix1-plan-fix1-tail-c
+UTC end: 2026-12-23T04:17:38.320Z

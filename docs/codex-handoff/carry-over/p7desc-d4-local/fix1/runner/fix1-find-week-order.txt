@@ -1,0 +1,51 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: fix1-find-week-order
+UTC start: 2026-12-23T04:15:02.408Z
+
+UTC start: 2026-12-23T04:15:02.411Z
+Command: rg -n -C 3 hospitalHerbs|Hospital idle|herbs|hospital packages/simulation/src/outside-week.ts packages/simulation/src/tile-trial-week.ts
+STDOUT:
+packages/simulation/src/outside-week.ts-47-  report.spoiledMilli[good]=amount-capacity;return capacity;
+packages/simulation/src/outside-week.ts-48- };
+packages/simulation/src/outside-week.ts-49- for(const good of ['food','wheat','wood','iron'] as const)stocks[good]=cap(good,stocks[good]);
+packages/simulation/src/outside-week.ts:50: for(const good of ['stone','wool','cloth','herbs'] as const)society.stocksMilli[good]=cap(good,society.stocksMilli[good]);
+packages/simulation/src/outside-week.ts-51- s.goodsStock!.amountMilli=cap('goods',s.goodsStock!.amountMilli);
+packages/simulation/src/outside-week.ts-52- society.luxuryStockMilli=cap('luxury',society.luxuryStockMilli);
+packages/simulation/src/outside-week.ts-53-}
+--
+packages/simulation/src/tile-trial-week.ts-29-  const add=(key:WeeklyResource,amount:number)=>{stocks[key]=trialSafe(stocks[key]+amount);};
+packages/simulation/src/tile-trial-week.ts-30-  let marketCapacity=0,processorBatches=0;
+packages/simulation/src/tile-trial-week.ts-31-  // Capture operation before land cleanup can remove exhausted buildings or release workers.
+packages/simulation/src/tile-trial-week.ts:32:  const hospitalOperated=s.tiles.some(t=>t.building?.typeId==='hospital'&&operation.byTile[t.id].operating);
+packages/simulation/src/tile-trial-week.ts-33-  const craftTiles=s.society.items.workshops?s.tiles.map(t=>({...t,building:t.building?{...t.building}:null})):[];
+packages/simulation/src/tile-trial-week.ts-34-  const materialPosts=s.tiles.flatMap(tile=>tile.building&&ctx?.postSkills[tile.id]?[{tileId:tile.id,typeId:tile.building.typeId}]:[]);
+packages/simulation/src/tile-trial-week.ts-35-  const facilities = societyFacilities(s, operatingIds);
+--
+packages/simulation/src/tile-trial-week.ts-141-  const crimeEvent=resolveCrimeWeek(s,operatingIds,undefined,ctx,fatalReduction,preparedCrime,mansion?.terms.wife);
+packages/simulation/src/tile-trial-week.ts-142-  if(immigration&&crimeEvent.event?.soldiersKilled)immigration=Object.freeze({...immigration,populationAfter:societyPopulation(s.society)});
+packages/simulation/src/tile-trial-week.ts-143-  const crisis=s.society.crisis.fallCause==='assassination'?undefined:resolveCrisisWeek(s,{foodDemandMilli,foodConsumedMilli});
+packages/simulation/src/tile-trial-week.ts:144:  const items=resolveItemWeek(s,ctx,hospitalOperated,crisis?.stageBefore==='rebellion',materialPosts);
+packages/simulation/src/tile-trial-week.ts-145-  const crafting=completeCraftOrders(s.society.items,{tiles:craftTiles,operatingIds,week:s.world.week-1,ctx});
+packages/simulation/src/tile-trial-week.ts-146-  if(crafting.crafted.length)items.crafted=crafting.crafted;
+packages/simulation/src/tile-trial-week.ts-147-  if(crafting.workshopsIdle.length)items.workshopsIdle=crafting.workshopsIdle;
+--
+packages/simulation/src/tile-trial-week.ts-171-  return Object.freeze({ items, laws, crimeEvent, ...(crisis ? {crisis} : {}), order, outside, week: s.world.week - 1, before: Object.freeze(before), after: Object.freeze({ ...stocks }), taxMilli, farmBatchGoldMilli, farmExtraUpkeepMilli, upkeepPaidMilli, unpaidUpkeepMilli, foodDemandMilli, foodConsumedMilli, happinessBefore, happinessAfter: s.happiness, goods, ...(goodsStock ? { goodsStock } : {}), ...(societyReport ? { society:societyReport,luxuryImportedMilli,trainingGoldMilli } : {}), activities: Object.freeze(activities), ...(immigration ? { immigration } : {}), ...(householdUpkeep ? { householdUpkeep: Object.freeze(householdUpkeep) } : {}) });
+packages/simulation/src/tile-trial-week.ts-172-}
+packages/simulation/src/tile-trial-week.ts-173-
+packages/simulation/src/tile-trial-week.ts:174:function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospitalOperated:boolean,wasRebellion:boolean,materialPosts:readonly {tileId:string;typeId:string}[]):ItemWeekReport {
+packages/simulation/src/tile-trial-week.ts-175-  const society=s.society!,items=society.items,week=s.world.week-1,seed=s.world.worldMetadata.worldSeed;
+packages/simulation/src/tile-trial-week.ts:176:  const report:ItemWeekReport={materials:[],found:null,expired:[],legendary:null,hospitalOperated,regen:1+Number(hospitalOperated)+(ctx?.playerRegen??0)};
+packages/simulation/src/tile-trial-week.ts-177-  const materialRng=itemRandom(seed,week,'material');
+packages/simulation/src/tile-trial-week.ts-178-  for(const post of materialPosts){
+packages/simulation/src/tile-trial-week.ts-179-    const pool=Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].category==='material'&&ITEM_CATALOG[id].building!.includes(post.typeId));
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:15:02.452Z
+
+Phase completed: fix1-find-week-order
+UTC end: 2026-12-23T04:15:02.453Z

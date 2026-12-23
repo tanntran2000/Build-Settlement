@@ -1,0 +1,32 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: fix1-red-summary
+UTC start: 2026-12-23T04:15:44.902Z
+
+UTC start: 2026-12-23T04:15:44.904Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-fix1-check.cjs red
+STDOUT:
+{
+  "phase": "red",
+  "total": 38,
+  "passed": 32,
+  "failed": 6,
+  "failures": [
+    "D4_B03 a Hospital out of Herbs sells no care and operates on nobody",
+    "D4_S08 with 999 Herbs and a first Hospital of level 1, surgery is done only at []; the others fail for lack of Herbs",
+    "D4_S08 with 1000 Herbs and a first Hospital of level 1, surgery is done only at [\"service-1\"]; the others fail for lack of Herbs",
+    "D4_S08 with 1999 Herbs and a first Hospital of level 1, surgery is done only at [\"service-1\"]; the others fail for lack of Herbs",
+    "D4_S08 with 2000 Herbs and a first Hospital of level 2, surgery is done only at [\"service-1\"]; the others fail for lack of Herbs",
+    "D4_S08 with 2999 Herbs and a first Hospital of level 2, surgery is done only at [\"service-1\"]; the others fail for lack of Herbs"
+  ]
+}
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:15:45.082Z
+
+Phase completed: fix1-red-summary
+UTC end: 2026-12-23T04:15:45.083Z

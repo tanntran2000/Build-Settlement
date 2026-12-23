@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/fix1',cfg=JSON.parse(fs.readFileSync('C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-fix1-config.json','utf8'));
+const git=(...a)=>cp.execFileSync('git',a,{windowsHide:true});
+assert.equal(git('rev-parse','HEAD').toString().trim(),cfg.base);assert.equal(git('branch','--show-current').toString().trim(),cfg.branch);assert.equal(git('status','--porcelain=v1').toString(),'');
+const remote=git('ls-remote','--heads','origin','refs/heads/'+cfg.branch).toString().trim().split(/\s+/)[0];assert.equal(remote,cfg.base);
+git('merge-base','--is-ancestor','dc9680a9','origin/docs/codex-handoff');git('merge-base','--is-ancestor','77d30abbfc1db5546a195fb263f716e1bab2c418','origin/docs/p7-npc-design');
+for(const name of ['d4-fix1-tests.patch','d4-fix1-product.patch'])fs.writeFileSync(root+'/'+name,git('show','dc9680a9:docs/codex-handoff/carry-over/p7desc-d4-local/'+name));
+fs.writeFileSync(root+'/brief-fix1.md',git('show','dc9680a9:docs/codex-handoff/carry-over/briefs/p7desc-d4-fix1-tuf.md'));
+fs.writeFileSync(root+'/plan.md',git('show','77d30abbfc1db5546a195fb263f716e1bab2c418:docs/superpowers/plans/2026-12-22-p7desc-body-outfits.md'));
+fs.writeFileSync(root+'/SOURCE.json',JSON.stringify({base:cfg.base,baseTree:git('rev-parse','HEAD^{tree}').toString().trim(),remoteHead:remote,branch:cfg.branch,release:'dc9680a9',plan:'77d30abbfc1db5546a195fb263f716e1bab2c418',mailbox:git('rev-parse','origin/docs/codex-handoff').toString().trim(),worktree:cfg.worktree,pr:'https://github.com/tanntran2000/Build-Settlement/pull/158',utc:new Date().toISOString()},null,2));
+fs.writeFileSync(root+'/progress.md','# SDD ledger — plan: docs/superpowers/plans/2026-12-22-p7desc-body-outfits.md\nScope: D4 fix-1, Correction 6 only. Base '+cfg.base+'.\nStep 1: base, clean existing worktree and remote verified; inputs exported byte-exact.\nRuling: use the owner-assigned existing worktree and delivery folder/shared runner in place of skill shell workspace scripts; no new worktree or deletion, per the binding release.\nRuling: final whole-PR independent review remains with the established Orchestrator/Cloud reviewer; this Builder critically reviews the two-file fix and supplies exact-head evidence, per the released roles.\nPre-flight: surgery allocation consumes the same town-order Hospital Herbs supply as End Week; buying retains independent shop checks. Inspect both before applying product.');
+console.log('1178bfef clean; remote equals HEAD; release/plan ancestry verified; two-file patch inputs exported byte-exact.');

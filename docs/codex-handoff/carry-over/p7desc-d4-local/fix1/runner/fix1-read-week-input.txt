@@ -1,0 +1,83 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: fix1-read-week-input
+UTC start: 2026-12-23T04:15:44.906Z
+
+UTC start: 2026-12-23T04:15:44.908Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/tile-trial-week.ts 1 65
+STDOUT:
+1:import { resolveWorkshopOperation, trialSafe, scaled, itemOutput } from './workshop-operation.js';
+2:export { trialSafe } from './workshop-operation.js';
+3:import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawItemMarket, drawItemRarity, isWearable, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
+4:import { completeCraftOrders } from './craft-week.js';
+5:import { resolveLawGold, resolveLawPromiseWeek } from './law-week.js';
+6:import { prepareCrimeWeek, resolveCrimeWeek } from './crime-week.js';
+7:import { resolveCrisisWeek } from './crisis-week.js';
+8:import { authorityArrivals, resolveOrderWeek } from './order-week.js';
+9:import { applyDifficulty,difficultyProfile,crimeRandom,GOODS_STOCK_TRIAL as G,OUTSIDE_TRIAL as O,societyPopulation,buildingWorkerCap,npcBeds,trialBuilding,type TileTrialReport,type TileTrialState,type WeeklyResource } from '@haven/core';
+10:import { releaseSocietyWorkers,societyEmployment,societyFacilities } from './society-facilities.js';
+11:import { allocateRequirements,resolveSocietyWeek,cityHappiness,societyCounts } from './society-week.js';
+12:import { finishOutsideLand,spoilOutsideStocks } from './outside-week.js';
+13:import { resolveTrialImmigration } from "./tile-trial-immigration.js";
+14:import { PROCESSOR_FOOD_PER_BATCH_MILLI,PROCESSOR_MAX_BATCHES,PROCESSOR_WHEAT_PER_BATCH_MILLI } from "./weekly.js";
+15:import { homeUpkeepMilli, mansionUpkeepFunded, MANSION_TILE_ID } from '@haven/core';
+16:import type { MansionWeekCharge } from './mansion-week.js';
+17:
+18:export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): Readonly<TileTrialReport> {
+19:  if (!s.society || !s.goodsStock) throw Error('Invalid society city.');
+20:  const profile=difficultyProfile(s.society.difficulty);
+21:  const operation=resolveWorkshopOperation(s,ctx);
+22:  const {before,orderBefore,activities,outside,population,baseTaxMilli,taxModifierBps,creditedTaxMilli,lawIncomeMilli,
+23:    farmBatchGoldMilli,farmExtraUpkeepMilli,upkeepPaidMilli,unpaidUpkeepMilli,farmBatches,
+24:    woodProducedMilli,ironProducedMilli,operatingDebitMilli,fundedTileIds,operatingIds}=operation;
+25:  const settlement=s.world.settlements[s.world.activeSettlementId!],stocks=settlement.inventory,newStocks=s.society.stocksMilli;
+26:  Object.assign(stocks,operation.stocks);Object.assign(newStocks,operation.stocksMilli);
+27:  for(const [id,plot] of Object.entries(operation.outsidePlots))Object.assign(s.society.outside[id],plot);
+28:  const funded=s.tiles.filter(tile=>operation.fundedNonFarmTileIds.includes(tile.id));
+29:  const add=(key:WeeklyResource,amount:number)=>{stocks[key]=trialSafe(stocks[key]+amount);};
+30:  let marketCapacity=0,processorBatches=0;
+31:  // Capture operation before land cleanup can remove exhausted buildings or release workers.
+32:  const hospitalOperated=s.tiles.some(t=>t.building?.typeId==='hospital'&&operation.byTile[t.id].operating);
+33:  const craftTiles=s.society.items.workshops?s.tiles.map(t=>({...t,building:t.building?{...t.building}:null})):[];
+34:  const materialPosts=s.tiles.flatMap(tile=>tile.building&&ctx?.postSkills[tile.id]?[{tileId:tile.id,typeId:tile.building.typeId}]:[]);
+35:  const facilities = societyFacilities(s, operatingIds);
+36:  if (mansion) mansion.tavernOperated = facilities.tavernLevels.length > 0;
+37:  const withCHTaxMilli=scaled(baseTaxMilli,100+10*facilities.countingHouseLevels,100);
+38:  const taxMilli=applyDifficulty(scaled(withCHTaxMilli,10000+taxModifierBps,10000),profile.taxBps);
+39:  const taxDeltaMilli=taxMilli-applyDifficulty(withCHTaxMilli,profile.taxBps);
+40:  // The final spec tax must cover the guaranteed credit; reject a negative top-up.
+41:  add('gold',trialSafe(taxMilli-creditedTaxMilli));
+42:  const lawGold=resolveLawGold(s,stocks),terms=lawTerms(lawGold.applied);
+43:  let arrivalsBudgetBefore=0,arrivalsBudgetAfter=0;
+44:  let luxuryImportedMilli = 0;
+45:  for (const tile of funded) {
+46:    const b = tile.building!;
+47:    if (b.typeId !== 'trading-post' || b.workers !== buildingWorkerCap(b.typeId,b.level)) continue;
+48:    const cost = scaled(3000, b.level);
+49:    if (stocks.gold < cost) continue;
+50:    stocks.gold -= cost; luxuryImportedMilli = trialSafe(luxuryImportedMilli + scaled(2000, b.level));
+51:  }
+52:  // Every extraction completes before any processing, independent of placement order.
+53:  for (const tile of funded) {
+54:    const b = tile.building!; const d = trialBuilding(b.typeId)!;
+55:    if (d.operation === "market" && (b.typeId === 'town-market' && b.workers === buildingWorkerCap(b.typeId,b.level))) marketCapacity = trialSafe(marketCapacity + scaled(b.level, G.capacityPerLevelMilli));
+56:  }
+57:  for (const tile of funded) {
+58:    const b = tile.building!; if (trialBuilding(b.typeId)!.operation !== "processor") continue;
+59:    const batches = Math.min(b.workers, PROCESSOR_MAX_BATCHES, Math.floor(stocks.wheat / PROCESSOR_WHEAT_PER_BATCH_MILLI));
+60:    processorBatches += batches;
+61:    stocks.wheat -= batches * PROCESSOR_WHEAT_PER_BATCH_MILLI; add("food", itemOutput(batches * PROCESSOR_FOOD_PER_BATCH_MILLI,tile.id,'management',ctx));
+62:    activities.push(`${tile.id}: Food Processor ${batches} batches.`);
+63:  }
+64:  for(const tile of funded){
+65:    const b=tile.building!,d=trialBuilding(b.typeId)!;if(d.operation!=='cloth'||b.workers!==buildingWorkerCap(b.typeId,b.level))continue;
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:15:44.980Z
+
+Phase completed: fix1-read-week-input
+UTC end: 2026-12-23T04:15:44.981Z

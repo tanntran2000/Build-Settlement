@@ -1,0 +1,52 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: fix1-read-operation-order
+UTC start: 2026-12-23T04:15:56.954Z
+
+UTC start: 2026-12-23T04:15:56.956Z
+Command: rg -n -C 5 hospitalHerbs|hospitalsIdle|hospital|stocksMilli.herbs|typeId.*herb packages/simulation/src/workshop-operation.ts
+STDOUT:
+47-    outside:Object.fromEntries(Object.entries(input.society.outside).map(([id,plot])=>[id,{...plot}]))}};
+48-  const ctx=postContext(s,context);
+49-  const settlement = s.world.settlements[s.world.activeSettlementId!]; const stocks = { ...settlement.inventory };
+50-  const orderBefore = {...s.society.order};
+51-  const before = { ...stocks }; const activities: string[] = [];
+52:  const outside: NonNullable<TileTrialReport['outside']> = {producedMilli:{wood:0,iron:0,stone:0,wool:0,herbs:0,cloth:0},stocksBefore:{...s.society.stocksMilli},stocksAfter:{...s.society.stocksMilli},hospitalsIdle:[],cleared:[],researchCompleted:[],exhausted:[],spoiledMilli:{}};
+53-  const newStocks=s.society.stocksMilli;
+54-  const add = (key: WeeklyResource, amount: number) => { stocks[key] = trialSafe(stocks[key] + amount); };
+55-  const population = settlement.cohorts.reduce((n, c) => trialSafe(n + c.count), 0);
+56-  const profile = difficultyProfile(s.society.difficulty);
+57-  const baseTaxMilli=scaled(population,B.taxGoldPerResident);
+--
+106-      newStocks[good]=trialSafe(newStocks[good]+output);outside.producedMilli[good]=trialSafe(outside.producedMilli[good]+output);
+107-    }
+108-  }
+109-  const operatingIds=new Set(fundedTileIds);
+110-  for(const tile of funded){
+111:    const b=tile.building!;if(b.typeId!=='hospital'||b.workers!==buildingWorkerCap(b.typeId,b.level))continue;
+112:    const due=scaled(b.level,O.hospitalHerbsPerLevelMilli);
+113:    if(newStocks.herbs<due){operatingIds.delete(tile.id);outside.hospitalsIdle.push(tile.id);}else newStocks.herbs-=due;
+114-  }
+115-
+116-  const byTile:Record<string,WorkshopTileOperation>={};
+117-  for(const tile of s.tiles){
+118-    const b=tile.building;
+119-    if(b&&npcBeds(b.typeId,b.level)>0) continue;
+120-    byTile[tile.id]=!b?.enabled?{operating:false,reason:'disabled'}:
+121-      !fundedTileIds.includes(tile.id)?{operating:false,reason:'upkeep'}:
+122:      (b.typeId==='hospital'&&b.workers!==buildingWorkerCap(b.typeId,b.level))||(b.typeId==='smithy'&&b.workers===0)?{operating:false,reason:'staff'}:
+123-      !operatingIds.has(tile.id)?{operating:false,reason:'herbs'}:{operating:true};
+124-  }
+125-  // Keep the legacy funded service set: its consumers apply their own staffing
+126-  // gates. byTile also includes the stricter Smithy/Hospital crafting gates.
+127-  return {byTile,operatingIds,fundedTileIds,fundedNonFarmTileIds:funded.map(tile=>tile.id),
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:15:56.981Z
+
+Phase completed: fix1-read-operation-order
+UTC end: 2026-12-23T04:15:56.981Z

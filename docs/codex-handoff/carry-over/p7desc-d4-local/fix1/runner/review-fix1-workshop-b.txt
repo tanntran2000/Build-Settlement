@@ -1,0 +1,150 @@
+HEAD: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Tree: 673a6444a08356176082abdb60d4d208529118a3
+Base: 1178bfef180ea08cff769d62b10ebd4f2aca35d5
+Branch: feat/p7desc-d4
+Phase: review-fix1-workshop-b
+UTC start: 2026-12-23T04:17:27.383Z
+
+UTC start: 2026-12-23T04:17:27.386Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs packages/simulation/src/workshop-operation.ts 1 170
+STDOUT:
+1:import { npcCityPostActive, ntrPostSkills, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
+2:  applyDifficulty, difficultyProfile, TILE_TRIAL_BALANCE as B, OUTSIDE_TRIAL as O, buildingWorkerCap, npcBeds, trialBuilding,
+3:  type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
+4:import { authorityTaxBps } from './order-week.js';
+5:import { FARM_GOLD_PER_BATCH_MILLI, FARM_MAX_BATCHES, FARM_WHEAT_PER_BATCH_MILLI } from './weekly.js';
+6:
+7:type PostContext=Pick<ItemWeekContext,'postSkills'|'postTraits'>;
+8:export type WorkshopTileOperation={operating:boolean;reason?:'upkeep'|'herbs'|'disabled'|'staff'};
+9:
+10:// The panel has posted NPCs; End Week already has their effective item context.
+11:// Both forms feed the same allocation below, without a Player dependency.
+12:function postContext(state:TileTrialState,context:ItemWeekContext|readonly WorldNpc[]|undefined):PostContext|undefined {
+13:  if(!context||'postSkills' in context)return context;
+14:  const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
+15:  for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+16:    const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
+17:    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+18:    if(!skills)continue;
+19:    postSkills[npc.postTileId]=skills;
+20:    postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
+21:  }
+22:  return {postSkills,postTraits};
+23:}
+24:
+25:export function trialSafe(n: number): number {
+26:  if (!Number.isSafeInteger(n) || n < 0) throw Error("Trial arithmetic exceeds safe nonnegative integer bounds.");
+27:  return n;
+28:}
+29:export function scaled(a: number, b: number, divisor = 1): number {
+30:  const result = BigInt(a) * BigInt(b) / BigInt(divisor);
+31:  if (result > BigInt(Number.MAX_SAFE_INTEGER)) throw Error("Trial arithmetic overflow.");
+32:  return Number(result);
+33:}
+34:export function itemOutput(amount:number,tileId:string,skill:'management'|'technical',ctx?:PostContext):number {
+35:  const skills=ctx?.postSkills[tileId];if(!skills)return amount;
+36:  const effects=ITEM_TRIAL.effects;
+37:  const skillPercent=Math.min(effects.outputCapPercent,Math.floor(Math.max(0,skills[skill]-effects.threshold)/effects.outputStep)*effects.outputPercent);
+38:  const ledgerPercent=ctx?.postTraits[tileId]?.includes('ledger')?effects.ledgerOutputPercent:0;
+39:  return scaled(amount,100+skillPercent+ledgerPercent,100);
+40:}
+41:
+42:// Pure End Week prelude. Only local stocks and plot copies are changed. The
+43:// returned effects are applied by End Week; UI callers only read tile statuses.
+44:export function resolveWorkshopOperation(input:TileTrialState,context?:ItemWeekContext|readonly WorldNpc[]) {
+45:  if(!input.society||!input.goodsStock)throw Error('Invalid society city.');
+46:  const s={...input,society:{...input.society,stocksMilli:{...input.society.stocksMilli},
+47:    outside:Object.fromEntries(Object.entries(input.society.outside).map(([id,plot])=>[id,{...plot}]))}};
+48:  const ctx=postContext(s,context);
+49:  const settlement = s.world.settlements[s.world.activeSettlementId!]; const stocks = { ...settlement.inventory };
+50:  const orderBefore = {...s.society.order};
+51:  const before = { ...stocks }; const activities: string[] = [];
+52:  const outside: NonNullable<TileTrialReport['outside']> = {producedMilli:{wood:0,iron:0,stone:0,wool:0,herbs:0,cloth:0},stocksBefore:{...s.society.stocksMilli},stocksAfter:{...s.society.stocksMilli},hospitalsIdle:[],cleared:[],researchCompleted:[],exhausted:[],spoiledMilli:{}};
+53:  const newStocks=s.society.stocksMilli;
+54:  const add = (key: WeeklyResource, amount: number) => { stocks[key] = trialSafe(stocks[key] + amount); };
+55:  const population = settlement.cohorts.reduce((n, c) => trialSafe(n + c.count), 0);
+56:  const profile = difficultyProfile(s.society.difficulty);
+57:  const baseTaxMilli=scaled(population,B.taxGoldPerResident);
+58:  const taxModifierBps=authorityTaxBps(orderBefore.authority)+lawTerms(s.society.laws.active).taxBps;
+59:  const guaranteedTaxMilli=taxModifierBps<0?scaled(baseTaxMilli,10000+taxModifierBps,10000):baseTaxMilli;
+60:  const creditedTaxMilli=applyDifficulty(guaranteedTaxMilli,profile.taxBps);
+61:  add('gold',creditedTaxMilli);
+62:  const baseLawIncomeMilli = s.society.laws.active.reduce((total,id) =>
+63:    trialSafe(total + (LAW_CATALOG[id].effect.incomeMilli ?? 0)), 0);
+64:  const lawIncomeMilli = applyDifficulty(baseLawIncomeMilli,profile.lawPayBps);
+65:  add('gold',lawIncomeMilli);
+66:  let farmBatchGoldMilli = 0, farmExtraUpkeepMilli = 0, upkeepPaidMilli = 0, unpaidUpkeepMilli = 0;
+67:  const funded: typeof s.tiles = [];
+68:  const fundedTileIds: string[] = [];
+69:  let farmBatches = 0, woodProducedMilli = 0, ironProducedMilli = 0, operatingDebitMilli = 0;
+70:  for (const tile of s.tiles) {
+71:    const b = tile.building; if (!b || !b.enabled || npcBeds(b.typeId,b.level)>0) continue;
+72:    const d = trialBuilding(b.typeId)!; const due = applyDifficulty(scaled(d.upkeepMilli, b.level),profile.upkeepBps);
+73:    const batches = d.operation === "farm" ? Math.min(b.workers, FARM_MAX_BATCHES, Math.floor(stocks.gold / FARM_GOLD_PER_BATCH_MILLI)) : 0;
+74:    const batchGold = batches * FARM_GOLD_PER_BATCH_MILLI;
+75:    const extra = Math.max(0, due - batchGold); const debit = trialSafe(batchGold + extra);
+76:    if (stocks.gold < debit) {
+77:      unpaidUpkeepMilli = trialSafe(unpaidUpkeepMilli + due);
+78:      activities.push(`${tile.id}: ${d.name} idle; upkeep unfunded.`); continue;
+79:    }
+80:    stocks.gold -= debit; upkeepPaidMilli = trialSafe(upkeepPaidMilli + due);
+81:    fundedTileIds.push(tile.id); operatingDebitMilli = trialSafe(operatingDebitMilli + debit);
+82:    if (d.operation === "farm") {
+83:      farmBatches += batches;
+84:      farmBatchGoldMilli = trialSafe(farmBatchGoldMilli + batchGold); farmExtraUpkeepMilli = trialSafe(farmExtraUpkeepMilli + extra);
+85:      add("wheat", itemOutput(batches * FARM_WHEAT_PER_BATCH_MILLI,tile.id,'management',ctx));
+86:      activities.push(`${tile.id}: Farm ${batches} batches; batch Gold credited against this Farm upkeep.`);
+87:    } else funded.push(tile);
+88:  }
+89:  // Extraction precedes Hospital inputs and processing, independent of placement order.
+90:  for(const tile of funded){
+91:    const b=tile.building!,d=trialBuilding(b.typeId)!,plot=s.society.outside[tile.id];
+92:    if(d.operation==='logging'||d.operation==='mine'||d.operation==='stone'){
+93:      if(d.operation==='stone'&&b.workers!==buildingWorkerCap(b.typeId,b.level))continue;
+94:      const good=d.operation==='logging'?'wood':d.operation==='mine'?'iron':'stone';
+95:      const rate=good==='wood'?B.loggingWoodPerWorker:good==='iron'?B.mineIronPerWorker:O.perWorker.stone;
+96:      const wanted=itemOutput(scaled(scaled(b.workers,rate),plot.deepShaft?O.deepShaft.outputBps:10000,10000),tile.id,'technical',ctx);
+97:      const output=Math.min(wanted,plot.depositMilli!);plot.depositMilli!-=output;
+98:      if(good==='stone')newStocks.stone=trialSafe(newStocks.stone+output);else add(good,output);
+99:      outside.producedMilli[good]=trialSafe(outside.producedMilli[good]+output);
+100:      if(good==='wood')woodProducedMilli=trialSafe(woodProducedMilli+output);
+101:      if(good==='iron')ironProducedMilli=trialSafe(ironProducedMilli+output);
+102:      activities.push(`${tile.id}: extracted ${good==='wood'?'Wood':good==='iron'?'Iron':'Stone'}.`);
+103:    }
+104:    if((d.operation==='wool'||d.operation==='herbs')&&b.workers===buildingWorkerCap(b.typeId,b.level)){
+105:      const good=d.operation,output=itemOutput(scaled(b.workers,O.perWorker[good]),tile.id,'management',ctx);
+106:      newStocks[good]=trialSafe(newStocks[good]+output);outside.producedMilli[good]=trialSafe(outside.producedMilli[good]+output);
+107:    }
+108:  }
+109:  const operatingIds=new Set(fundedTileIds);
+110:  for(const tile of funded){
+111:    const b=tile.building!;if(b.typeId!=='hospital'||b.workers!==buildingWorkerCap(b.typeId,b.level))continue;
+112:    const due=scaled(b.level,O.hospitalHerbsPerLevelMilli);
+113:    if(newStocks.herbs<due){operatingIds.delete(tile.id);outside.hospitalsIdle.push(tile.id);}else newStocks.herbs-=due;
+114:  }
+115:
+116:  const byTile:Record<string,WorkshopTileOperation>={};
+117:  for(const tile of s.tiles){
+118:    const b=tile.building;
+119:    if(b&&npcBeds(b.typeId,b.level)>0) continue;
+120:    byTile[tile.id]=!b?.enabled?{operating:false,reason:'disabled'}:
+121:      !fundedTileIds.includes(tile.id)?{operating:false,reason:'upkeep'}:
+122:      (b.typeId==='hospital'&&b.workers!==buildingWorkerCap(b.typeId,b.level))||(b.typeId==='smithy'&&b.workers===0)?{operating:false,reason:'staff'}:
+123:      !operatingIds.has(tile.id)?{operating:false,reason:'herbs'}:{operating:true};
+124:  }
+125:  // Keep the legacy funded service set: its consumers apply their own staffing
+126:  // gates. byTile also includes the stricter Smithy/Hospital crafting gates.
+127:  return {byTile,operatingIds,fundedTileIds,fundedNonFarmTileIds:funded.map(tile=>tile.id),
+128:    stocks,stocksMilli:newStocks,outsidePlots:s.society.outside,before,orderBefore,activities,outside,
+129:    population,baseTaxMilli,taxModifierBps,creditedTaxMilli,lawIncomeMilli,farmBatchGoldMilli,farmExtraUpkeepMilli,
+130:    upkeepPaidMilli,unpaidUpkeepMilli,farmBatches,woodProducedMilli,ironProducedMilli,operatingDebitMilli};
+131:}
+132:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T04:17:27.460Z
+
+Phase completed: review-fix1-workshop-b
+UTC end: 2026-12-23T04:17:27.461Z
