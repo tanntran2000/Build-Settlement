@@ -369,3 +369,16 @@ Contract details, set by the Orchestrator:
 - **Marks:** `untilWeek` = the week of the mark + the drawn weeks − 1. The End Week that closes week W keeps the marks with `untilWeek` ≥ W + 1.
 - **Stray stream:** `stray:<week>:<npcId>` takes a fourth and last draw for the Sex-exp amount. The stream is new, so no existing draw moves, and the `ntr-extra` stream is never opened for a stray.
 - **Rest week:** a week in which no part of the NPC was harassed, by an NTR event or at work.
+
+### Correction 4 (2026-12-23): D4 at its Step 0, and the beauty of the lewd sets
+
+1. **Lewd sets get beauty 2 / 5 / 10** (common / rare / epic) in place of 0, the same as casual clothes of the same tier. The owner (Tân) decided this on 2026-12-23, verbatim: "Tăng đẹp bộ Lewd". This changes the last row of the table in Decision 9. A Date with her in a rare or epic lewd set gives 1 or 2 more affection. Exposure 3, comfort 0 and every other lewd rule stay. The three values ship in D4, with no new rule.
+
+Details that Decision 10 leaves open, set by the Orchestrator:
+
+2. **`REFUSAL_OPEN`** concerns the NPC who refused, as for `SET_BASIC`. Other NPCs can be treated, and care items can be bought.
+3. **`NO_NEED`** also covers an ointment that would change nothing: Ointment I or II on a permanent part that is already at 75. The item is kept.
+4. **One operation a week for each NPC.** A patient cannot have a second operation in another Hospital that week: `CARE_USED`. Without this rule one patient could use every operating Hospital while counting once.
+5. **The count of worn weeks** goes back to 0 when treatment brings a part below 75, because only a part at the last level counts weeks (spec §5.4). At 75 or more the count stays.
+6. **Perfume** used in week W is stored with `untilWeek` = W + 3.
+7. **A planned NTR event** of the surgery week is not cancelled. Surgery removes the post bonus and everyday harassment only.
