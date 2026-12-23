@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d5',t=JSON.parse(fs.readFileSync(root+'/runner/tested-head.json','utf8'));
+const git=(...args)=>cp.execFileSync('git',args,{encoding:'utf8',windowsHide:true}).trim();
+assert.equal(git('rev-parse','HEAD'),t.head);assert.equal(git('rev-parse','HEAD^{tree}'),t.tree);assert.equal(git('status','--porcelain=v1'),'');
+const full=fs.readFileSync(root+'/runner/smoke.txt','utf8').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');assert(full.includes('632 passed'));assert(full.includes('Phase completed: smoke\n'));
+assert(fs.existsSync('node_modules/@playwright/test/cli.js'));assert(!fs.existsSync('C:/Users/ADMIN/.t3/local-drafts/p7desc-d5-focus-artifacts'));
+console.log('Evidence-only replay of unchanged D5_E10 after full smoke: persist body-only attachments that the list reporter does not retain. No source, fixture, threshold, timeout or worker change.');
+const r=cp.spawnSync(process.execPath,['node_modules/@playwright/test/cli.js','test','tests/e2e/npc-body.spec.ts','--grep=D5_E10','--reporter=C:/Users/ADMIN/.t3/local-drafts/p7desc-d5-focus-reporter.cjs','--output=C:/Users/ADMIN/.t3/local-drafts/p7desc-d5-focus-artifacts'],{env:{...process.env,CI:'1'},encoding:'utf8',windowsHide:true,maxBuffer:64*1024*1024});
+if(r.error)throw r.error;process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');if(r.status!==0)process.exit(r.status??1);
+assert.equal(git('rev-parse','HEAD'),t.head);assert.equal(git('status','--porcelain=v1'),'');
+const captured=JSON.parse(fs.readFileSync(root+'/FOCUS-CAPTURE.json','utf8'));assert.equal(captured.status,'passed');assert.equal(captured.cases.length,2);

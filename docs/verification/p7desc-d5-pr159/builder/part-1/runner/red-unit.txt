@@ -1,0 +1,190 @@
+HEAD: 89fe94f86ff8a074f2e4f21164c1aca559af3141
+Tree: 9b4c46b38304236a1f3019ef24b2f31ea28650c5
+Base: 89fe94f86ff8a074f2e4f21164c1aca559af3141
+Branch: feat/p7desc-d5
+Phase: red-unit
+UTC start: 2026-12-23T06:06:03.118Z
+
+UTC start: 2026-12-23T06:06:03.119Z
+Command: npm test
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+MAINT01_TIMINGS [{"name":"site 1 ANSWER_REFUSAL accept > owns distinct nested objects","milliseconds":218.09809999999993},{"name":"site 1 ANSWER_REFUSAL accept > isolates a write and preserves the frozen input","milliseconds":119.39989999999989},{"name":"site 1 ANSWER_REFUSAL force > owns distinct nested objects","milliseconds":150.68139999999994},{"name":"site 1 ANSWER_REFUSAL force > isolates a write and preserves the frozen input","milliseconds":107.71879999999987},{"name":"site 2 NPC_ACTION talk > owns distinct nested objects","milliseconds":97.66830000000004},{"name":"site 2 NPC_ACTION talk > isolates a write and preserves the frozen input","milliseconds":110.89519999999993},{"name":"site 3 direct ASSIGN_NPC > owns distinct nested objects","milliseconds":94.41339999999991},{"name":"site 3 direct ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":85.64690000000019},{"name":"site 3 UNASSIGN_NPC > owns distinct nested objects","milliseconds":142.6205},{"name":"site 3 UNASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":131.79250000000002},{"name":"site 3 MOVE_NPC_HOME room > owns distinct nested objects","milliseconds":109.0576000000001},{"name":"site 3 MOVE_NPC_HOME room > isolates a write and preserves the frozen input","milliseconds":93.75979999999981},{"name":"site 4 UPGRADE_ROOM > owns distinct nested objects","milliseconds":86.87279999999964},{"name":"site 4 UPGRADE_ROOM > isolates a write and preserves the frozen input","milliseconds":95.5915},{"name":"site 4 SET_TRAINING > owns distinct nested objects","milliseconds":125.23739999999998},{"name":"site 4 SET_TRAINING > isolates a write and preserves the frozen input","milliseconds":107.13169999999991},{"name":"site 5 BUY_NPC > owns distinct nested objects","milliseconds":95.34569999999985},{"name":"site 5 BUY_NPC > isolates a write and preserves the frozen input","milliseconds":105.9980999999998},{"name":"site 5 SELL_NPC > owns distinct nested objects","milliseconds":101.24239999999963},{"name":"site 5 SELL_NPC > isolates a write and preserves the frozen input","milliseconds":140.56539999999995},{"name":"site 5 RELEASE_NPC > owns distinct nested objects","milliseconds":103.52739999999994},{"name":"site 5 RELEASE_NPC > isolates a write and preserves the frozen input","milliseconds":103.71119999999974},{"name":"site 6 DESTROY_ITEM > owns distinct nested objects","milliseconds":111.1863999999996},{"name":"site 6 DESTROY_ITEM > isolates a write and preserves the frozen input","milliseconds":115.02700000000004},{"name":"site 6 EQUIP_ITEM > owns distinct nested objects","milliseconds":104.11589999999978},{"name":"site 6 EQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":87.67779999999948},{"name":"site 6 UNEQUIP_ITEM > owns distinct nested objects","milliseconds":100.29740000000038},{"name":"site 6 UNEQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":133.83320000000003},{"name":"site 7 SET_LEVY > owns distinct nested objects","milliseconds":84.40970000000016},{"name":"site 7 SET_LEVY > isolates a write and preserves the frozen input","milliseconds":96.58519999999953},{"name":"site 8 direct world-city SET_ENABLED > owns distinct nested objects","milliseconds":86.73640000000069},{"name":"site 8 direct world-city SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":80.97999999999956},{"name":"site 9 Character Life SET_ENABLED > owns distinct nested objects","milliseconds":78.18199999999979},{"name":"site 9 Character Life SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":95.03710000000046},{"name":"site 9 Character Life ASSIGN_NPC > owns distinct nested objects","milliseconds":79.65639999999985},{"name":"site 9 Character Life ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":102.64499999999953},{"name":"site 9 Character Life NEXT_WEEK > owns distinct nested objects","milliseconds":139.20300000000043},{"name":"site 9 Character Life NEXT_WEEK > isolates a write and preserves the frozen input","milliseconds":112.15149999999994},{"name":"protected END_WEEK > owns distinct nested objects","milliseconds":90.1186000000007},{"name":"protected END_WEEK > isolates a write and preserves the frozen input","milliseconds":99.40330000000085},{"name":"protected ANSWER_NOTICE request accept > owns distinct nested objects","milliseconds":89.52139999999963},{"name":"protected ANSWER_NOTICE request accept > isolates a write and preserves the frozen input","milliseconds":79.11470000000008},{"name":"protected ANSWER_NOTICE request decline > owns distinct nested objects","milliseconds":86.08929999999964},{"name":"protected ANSWER_NOTICE request decline > isolates a write and preserves the frozen input","milliseconds":101.72699999999986},{"name":"protected ANSWER_NOTICE renewal > owns distinct nested objects","milliseconds":82.57750000000033},{"name":"protected ANSWER_NOTICE renewal > isolates a write and preserves the frozen input","milliseconds":82.16110000000026},{"name":"protected ANSWER_SECRET > owns distinct nested objects","milliseconds":87.57549999999992},{"name":"protected ANSWER_SECRET > isolates a write and preserves the frozen input","milliseconds":86.60910000000058},{"name":"option A Praise changes only the target Mind with a shared life","milliseconds":96.03490000000056},{"name":"option A post assignment records history only for the target with a shared life","milliseconds":94.60450000000037},{"name":"refused SET_LEVY leaves the entire frozen input and its original alias untouched","milliseconds":79.9992000000002}]
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":26217.9949,"baselineRuns":4,"testTimes":[{"name":"fixed-1-normal","milliseconds":6613.4565999999995},{"name":"fixed-1-easy","milliseconds":5895.936900000001},{"name":"fixed-2-normal","milliseconds":5186.5911},{"name":"fixed-2-easy","milliseconds":5526.226000000002},{"name":"determinism-1","milliseconds":2956.5565000000024},{"name":"coverage","milliseconds":4.9245000000009895},{"name":"committed-replays","milliseconds":0.12130000000252039}],"coverage":{"BUILD":{"tried":26,"accepted":14},"REPLACE":{"tried":17,"accepted":13},"UPGRADE":{"tried":16,"accepted":2},"NPC_ACTION":{"tried":12,"accepted":2},"ANSWER_REFUSAL":{"tried":9,"accepted":0},"ANSWER_SECRET":{"tried":4,"accepted":0},"SET_BASIC":{"tried":10,"accepted":1},"NTR_CHOOSE":{"tried":4,"accepted":0},"NTR_CONFRONT":{"tried":5,"accepted":0},"NTR_BOUNDARY":{"tried":6,"accepted":0},"NTR_LET_GO":{"tried":10,"accepted":0},"SET_WORKERS":{"tried":19,"accepted":18},"SET_ENABLED":{"tried":7,"accepted":6},"END_WEEK":{"tried":49,"accepted":48},"NEXT_WEEK":{"tried":46,"accepted":44},"ENACT_LAW":{"tried":2,"accepted":0},"REPEAL_LAW":{"tried":3,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":4,"accepted":0},"ASSIGN_NPC":{"tried":5,"accepted":2},"UNASSIGN_NPC":{"tried":6,"accepted":1},"MOVE_NPC_HOME":{"tried":3,"accepted":1},"ANSWER_NOTICE":{"tried":5,"accepted":0},"EXTEND_WALL":{"tried":3,"accepted":0},"SET_TRAINING":{"tried":14,"accepted":10},"CLEAR":{"tried":3,"accepted":0},"SET_RESEARCH":{"tried":8,"accepted":8},"BUILD_DEEP_SHAFT":{"tried":4,"accepted":0},"BUY_ITEM":{"tried":13,"accepted":1},"SELL_ITEM":{"tried":9,"accepted":4},"SELL_MATERIAL":{"tried":6,"accepted":1},"DESTROY_ITEM":{"tried":8,"accepted":7},"EQUIP_ITEM":{"tried":8,"accepted":1},"UNEQUIP_ITEM":{"tried":7,"accepted":0},"USE_CONSUMABLE":{"tried":4,"accepted":0},"BUY_POTION":{"tried":2,"accepted":0},"BUY_CARE":{"tried":5,"accepted":0},"APPLY_CARE":{"tried":4,"accepted":0},"SURGERY":{"tried":8,"accepted":0},"CLAIM_STORED_ITEM":{"tried":9,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":7,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":7,"accepted":0},"BUY_NPC":{"tried":7,"accepted":4},"BID_NPC":{"tried":7,"accepted":2},"WITHDRAW_BID":{"tried":8,"accepted":2},"SELL_NPC":{"tried":10,"accepted":2},"RELEASE_NPC":{"tried":7,"accepted":2},"SET_LEVY":{"tried":9,"accepted":9},"DONATE_MONEY":{"tried":16,"accepted":9},"ANSWER_ROBBERY":{"tried":3,"accepted":0},"BUILD_ROOM":{"tried":14,"accepted":9},"UPGRADE_ROOM":{"tried":18,"accepted":8},"MOVE_TO_ROOM":{"tried":3,"accepted":0},"SET_ROLE":{"tried":6,"accepted":0},"BUY_FURNITURE":{"tried":5,"accepted":3},"MOVE_FURNITURE":{"tried":9,"accepted":3},"SELL_FURNITURE":{"tried":8,"accepted":2},"MALFORMED":{"tried":27,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":3512.7337999999995,"steps":142,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":3092.625900000001,"steps":142,"weeksPlayed":12,"fallen":false,"reloadAt":82,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":2997.4043,"steps":132,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":2897.6581000000006,"steps":132,"weeksPlayed":12,"fallen":false,"reloadAt":76,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":2587.948699999999,"steps":138,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":2597.041400000002,"steps":138,"weeksPlayed":12,"fallen":false,"reloadAt":25,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":2820.7191999999995,"steps":142,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":2704.4278000000013,"steps":142,"weeksPlayed":12,"fallen":false,"reloadAt":26,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":2955.4052999999985,"steps":142,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":66,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":7,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":91,"message":"This law is not in force."}}},"EXTEND_WALL":{"STALE_COMMAND":{"count":4,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":96,"message":"The plan changed. Refresh the action before retrying."}},"PREREQUISITE_MISSING":{"count":2,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":74,"message":"An operating prerequisite building is required."}}},"CLEAR":{"LOCKED_PLOT":{"count":7,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":139,"message":"Extend the wall first."}}},"BUILD_DEEP_SHAFT":{"RESEARCH_REQUIRED":{"count":6,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":40,"message":"Complete Deep Mining first."}},"STALE_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":105,"message":"The plan changed. Refresh the action before retrying."}}},"PLACE_CRAFT_ORDER":{"RECIPE_UNKNOWN":{"count":14,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":109,"message":"RECIPE_UNKNOWN"}}},"CANCEL_CRAFT_ORDER":{"FORBIDDEN":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":11,"message":"FORBIDDEN"}},"ORDER_UNKNOWN":{"count":12,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":34,"message":"ORDER_UNKNOWN"}}},"MOVE_TO_ROOM":{"NOT_A_HOME":{"count":6,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":118,"message":"Choose a Mansion resident."}},"UNKNOWN_NPC":{"count":2,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":137,"message":"Select a known NPC."}}},"SET_ROLE":{"STALE_COMMAND":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":24,"message":"The plan changed. Refresh the action before retrying."}},"UNKNOWN_NPC":{"count":9,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":108,"message":"Select a known NPC."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	26	14
+REPLACE	17	13
+UPGRADE	16	2
+NPC_ACTION	12	2
+ANSWER_REFUSAL	9	0
+ANSWER_SECRET	4	0
+SET_BASIC	10	1
+NTR_CHOOSE	4	0
+NTR_CONFRONT	5	0
+NTR_BOUNDARY	6	0
+NTR_LET_GO	10	0
+SET_WORKERS	19	18
+SET_ENABLED	7	6
+END_WEEK	49	48
+NEXT_WEEK	46	44
+ENACT_LAW	2	0
+REPEAL_LAW	3	0
+CHOOSE_CARD_OPTION	4	0
+ASSIGN_NPC	5	2
+UNASSIGN_NPC	6	1
+MOVE_NPC_HOME	3	1
+ANSWER_NOTICE	5	0
+EXTEND_WALL	3	0
+SET_TRAINING	14	10
+CLEAR	3	0
+SET_RESEARCH	8	8
+BUILD_DEEP_SHAFT	4	0
+BUY_ITEM	13	1
+SELL_ITEM	9	4
+SELL_MATERIAL	6	1
+DESTROY_ITEM	8	7
+EQUIP_ITEM	8	1
+UNEQUIP_ITEM	7	0
+USE_CONSUMABLE	4	0
+BUY_POTION	2	0
+BUY_CARE	5	0
+APPLY_CARE	4	0
+SURGERY	8	0
+CLAIM_STORED_ITEM	9	0
+PLACE_CRAFT_ORDER	7	0
+CANCEL_CRAFT_ORDER	7	0
+BUY_NPC	7	4
+BID_NPC	7	2
+WITHDRAW_BID	8	2
+SELL_NPC	10	2
+RELEASE_NPC	7	2
+SET_LEVY	9	9
+DONATE_MONEY	16	9
+ANSWER_ROBBERY	3	0
+BUILD_ROOM	14	9
+UPGRADE_ROOM	18	8
+MOVE_TO_ROOM	3	0
+SET_ROLE	6	0
+BUY_FURNITURE	5	3
+MOVE_FURNITURE	9	3
+SELL_FURNITURE	8	2
+MALFORMED	27	0
+ ❯ packages/ui/src/__tests__/v18-load.test.ts (10 tests | 1 failed) 413ms
+   × D5_L01 reports the Casual clothes for an older save once, and not after it is saved again 20ms
+ ❯ packages/ui/src/__tests__/items-view.test.ts (18 tests | 1 failed) 277ms
+   × D5_V01 states what her clothes change each week, beside the missing pieces 17ms
+ ❯ packages/ui/src/__tests__/npc-body-map-view.test.ts (0 test)
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts (0 test)
+ ❯ packages/core/src/character/__tests__/describe.test.ts (19 tests | 1 failed) 147ms
+     × D5_C01 names what she really wears when the view carries it, and nothing else changes 15ms
+ ❯ packages/ui/src/__tests__/acquisition-view.test.ts (0 test)
+
+ Test Files  6 failed | 224 passed (230)
+      Tests  3 failed | 5363 passed (5366)
+   Start at  13:06:03
+   Duration  105.36s (transform 20.30s, setup 0ms, import 134.97s, tests 403.01s, environment 51ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/acquisition-view.test.ts [ packages/ui/src/__tests__/acquisition-view.test.ts ]
+Error: Cannot find module '../npc-descriptions.js' imported from C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/acquisition-view.test.ts
+ ❯ packages/ui/src/__tests__/acquisition-view.test.ts:4:1
+      2| import { acquisitionNpc, npcValueMilli, type TileTrialReport } from '@…
+      3| import { cardFor, CONDITION_LEVELS, recruitReason } from '../acquisiti…
+      4| import { NPC_TEXTS } from '../npc-descriptions.js';
+       | ^
+      5| import { householdReportRows } from '../report-letters.js';
+      6|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-body-map-view.test.ts [ packages/ui/src/__tests__/npc-body-map-view.test.ts ]
+Error: Cannot find module '../npc-body-map-view.js' imported from C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/npc-body-map-view.test.ts
+ ❯ packages/ui/src/__tests__/npc-body-map-view.test.ts:4:1
+      2| import * as core from '@haven/core';
+      3| import { populate, stock, town } from '../../../simulation/src/__tests…
+      4| import { careActions, npcBodyMapView } from '../npc-body-map-view.js';
+       | ^
+      5|
+      6| type S = core.CharacterLifeSessionState;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts [ packages/ui/src/__tests__/npc-descriptions.test.ts ]
+Error: Cannot find module '../npc-descriptions.js' imported from C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/npc-descriptions.test.ts
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:4:1
+      2| import * as core from '@haven/core';
+      3| import { populate, town } from '../../../simulation/src/__tests__/acqu…
+      4| import { describeSections, figureSize, NPC_TEXTS, type SectionId } fro…
+       | ^
+      5|
+      6| const ORDER: SectionId[] = ['figure', 'face', 'hairSkin', 'outfit', 's…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/items-view.test.ts > D5_V01 states what her clothes change each week, beside the missing pieces
+AssertionError: expected undefined to be null
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/items-view.test.ts:157:137
+    155| it('D5_V01 states what her clothes change each week, beside the missin…
+    156|   const v = await view(), s = session(), npc = s.npcs[0], id = npc.cha…
+    157|   npc.life.mind = 20; npc.household.status = 'servant'; npc.condition.…
+       |                                                                                                                                         ^
+    158|   npc.household.status = 'lifelong'; npc.condition.basics.panties = fa…
+    159|   const change = outfitWeek(npc, npcOutfit(s, npc)); expect(change).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D5_L01 reports the Casual clothes for an older save once, and not after it is saved again
+TypeError: upgradeNotice is not a function
+ ❯ packages/ui/src/__tests__/v18-load.test.ts:79:10
+     77|   const notice = 'Loose clothes are now Casual and no longer raise ski…
+     78|     const result = await readLocalCharacterLife({ store, legacy: { get…
+     79|   expect(upgradeNotice(await read(text(source())))).toBe(notice);
+       |          ^
+     80|   await store.replaceSlot('main', rows(source())); const opened = awai…
+     81|   await store.replaceSlot('main', persistence.sessionToRecords('main',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  packages/core/src/character/__tests__/describe.test.ts > describeShort / describeLong > D5_C01 names what she really wears when the view carries it, and nothing else changes
+AssertionError: expected 'Ruth, 31, grew up in a port town in S…' to be 'Ruth, 31, grew up in a port town in S…' // Object.is equality
+
+Expected: "Ruth, 31, grew up in a port town in Saltmere. She is tall with an average build, deep brown skin and short black hair. Her heart-shaped face is framed by glasses; she wears rags. She is friendly toward most people. Trained as a doctor, she currently holds no post."
+Received: "Ruth, 31, grew up in a port town in Saltmere. She is tall with an average build, deep brown skin and short black hair. Her heart-shaped face is framed by glasses; she wears a long buttoned coat over practical clothes. She is friendly toward most people. Trained as a doctor, she currently holds no post."
+
+ ❯ packages/core/src/character/__tests__/describe.test.ts:52:109
+     50|   });
+     51|   it('D5_C01 names what she really wears when the view carries it, and…
+     52|     const view = ruth(), before = describeLong(view); expect(describeL…
+       |                                                                                                             ^
+     53|     expect(describeLong({ ...view, wornOutfit: 'rags' })).toContain('f…
+     54|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-23T06:07:49.394Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-unit
+UTC end: 2026-12-23T06:07:49.395Z

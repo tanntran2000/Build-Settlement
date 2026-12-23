@@ -1,0 +1,84 @@
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+index b743353e..24d04d2d 100644
+--- a/packages/ui/src/NpcBodyMap.svelte
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -19,7 +19,7 @@
+   const care = $derived(oncommand && pinned && card?.level ? careActions(session, npcId, card.id as SexPart) : []);
+   const perfumes = $derived(oncommand ? careActions(session, npcId, null) : []);
+   const dots: Partial<Record<BodyRegion, HTMLButtonElement>> = {};
+-  let cardElement = $state<HTMLElement>(), scentElement = $state<HTMLElement>();
++  let mapElement = $state<HTMLElement>(), cardElement = $state<HTMLElement>(), scentElement = $state<HTMLElement>();
+   let quiet = false;
+ 
+   // Focus goes back to the dot without opening its card again.
+@@ -32,8 +32,12 @@
+     if (again) return;
+     pinned = region; await tick(); cardElement?.focus();
+   }
+-  function release() { const region = shown; if (!region) return; dismiss(); focusDot(region); }
+-  function onkeydown(event: KeyboardEvent) { if (event.key === 'Escape' && shown) { event.stopPropagation(); release(); } }
++  // The pointer can show a card while the focus is anywhere on the page, so Escape is heard everywhere, but not in a dialog or on a hidden view.
++  function onkeydown(event: KeyboardEvent) {
++    if (event.key !== 'Escape' || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
++    const region = shown, inside = cardElement?.contains(document.activeElement);
++    dismiss(); if (inside) focusDot(region);
++  }
+   async function back() { const region = details!; details = null; dismiss(); await tick(); focusDot(region); }
+   // The used button can disappear with the last item, so focus stays on a part of the page that remains.
+   async function run(action: CareAction, stay: () => HTMLElement | undefined) {
+@@ -53,11 +57,12 @@
+   {/each}
+ {/snippet}
+ 
++<svelte:window {onkeydown} />
++
+ {#if details}
+   <NpcBodyHistory {npc} part={details} onback={back} onpart={part => { details = part; }} />
+ {:else}
+-  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
+-  <section class="body-map" aria-label={'Body of ' + npc.character.name} {onkeydown}>
++  <section class="body-map" aria-label={'Body of ' + npc.character.name} bind:this={mapElement}>
+     <p tabindex="-1" bind:this={scentElement}>Scent: {view.scent}</p>
+     {@render actions(perfumes, () => scentElement)}
+     <div class="layout">
+diff --git a/packages/ui/src/__tests__/npc-descriptions.test.ts b/packages/ui/src/__tests__/npc-descriptions.test.ts
+index d78aa048..79ba4330 100644
+--- a/packages/ui/src/__tests__/npc-descriptions.test.ts
++++ b/packages/ui/src/__tests__/npc-descriptions.test.ts
+@@ -76,9 +76,11 @@ it('D5_T06 puts the perfume before her own scent', () => {
+   expect(NPC_TEXTS.scent[core.npcScent(npc, false)]).toContain(text('scent')); expect(Object.keys(NPC_TEXTS.scent).sort()).toStrictEqual(['alluring', 'fresh', 'heavy', 'neutral', 'pleasant', 'rose']);
+ });
+ it('D5_T07 adds one sentence for marks, in that region only', () => {
+-  const { npc, profile, all, text } = game(), before = all(), skin = core.SKIN_TONES.find(row => row.id === profile.appearance.skinTone)!.word, mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
+-  for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
+-    npc.condition.marks = kinds.map(mark); expect(Object.values(NPC_TEXTS.plainMarked.leg).flat().map(variant => variant.replace('{skin}', skin) + ' ' + NPC_TEXTS.marks[more])).toContain(text('leg')); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
++  const { npc, profile, all, text } = game(), skin = core.SKIN_TONES.find(row => row.id === profile.appearance.skinTone)!.word, mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
++  const leg = NPC_TEXTS.plainMarked.leg, at = Math.floor(core.npcLifeRandom(0, 'text:' + npc.character.id + ':leg')() * 2);
++  for (const [build, group] of [['slim', 'slight'], ['average', 'even'], ['heavy_set', 'full']] as const) for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
++    profile.appearance.build = build; npc.condition.marks = []; const before = all(); npc.condition.marks = kinds.map(mark);
++    expect(text('leg')).toBe(leg[group][at].replace('{skin}', skin) + ' ' + NPC_TEXTS.marks[more]); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
+   }
+ });
+ it('D5_T08 reads the figure back from her numbers', () => {
+diff --git a/tests/e2e/npc-body.spec.ts b/tests/e2e/npc-body.spec.ts
+index 2abfd419..23639d83 100644
+--- a/tests/e2e/npc-body.spec.ts
++++ b/tests/e2e/npc-body.spec.ts
+@@ -139,6 +139,17 @@ test('D5_E11 the pointer and the focus keep their own preview, and the newer one
+   await bodyDot(page, 'Hand').hover(); await page.keyboard.press('Tab'); await expect(bodyDot(page, 'Armpit')).toBeFocused(); await only('Armpit'); await away(); await only('Armpit');
+   await bodyDot(page, 'Hand').hover(); await only('Hand'); await page.keyboard.press('Escape'); await expect(cards(page)).toHaveCount(0); await away(); await expect(cards(page)).toHaveCount(0); await same(page, s);
+ });
++test('D5_E13 Escape closes the card when the focus is outside the map, and leaves the focus there', async ({ page }) => {
++  const s = await openNtr(page, fixture()); await openBody(page); const tab = ntrSheet(page).getByRole('tab', { name: 'Body', exact: true });
++  const none = async () => { await expect(cards(page)).toHaveCount(0); await expect(bodyPanel(page).locator('[data-region][aria-expanded="true"]')).toHaveCount(0); };
++  const closed = async () => { await page.keyboard.press('Escape'); await none(); await expect(tab).toBeFocused(); await bodyPanel(page).getByText('Scent: ').hover(); await none(); };
++  await bodyDot(page, 'Hand').hover(); await expect(bodyCard(page, 'Hand')).toBeVisible(); await expect(tab).toBeFocused(); await closed();
++  await tabTo(page, bodyDot(page, 'Mouth')); await bodyDot(page, 'Hand').hover(); await page.keyboard.press('Shift+Tab'); await expect(tab).toBeFocused(); await expect(bodyCard(page, 'Hand')).toBeVisible(); await closed();
++  await keyActivate(page, bodyDot(page, 'Mouth')); await tabTo(page, tab); await expect(bodyCard(page, 'Mouth')).toBeVisible(); await closed();
++  // A dialog in front takes its own Escape.
++  await keyActivate(page, bodyDot(page, 'Mouth')); await page.getByRole('button', { name: 'Options', exact: true }).click(); const options = page.getByRole('dialog', { name: 'Options', exact: true });
++  await expect(options).toBeVisible(); await page.keyboard.press('Escape'); await expect(options).toBeHidden(); await expect(bodyCard(page, 'Mouth')).toBeVisible(); await same(page, s);
++});
+ test('D5_E12 the notice about an old save is not repeated in a window', async ({ page }) => {
+   const old = { name: 'v18.json', mimeType: 'application/json', buffer: readFileSync(new URL('../../packages/persistence/src/__tests__/fixtures/society-v18/life-5-weeks.json', import.meta.url)) };
+   await page.goto('/?mode=world-life'); await page.getByLabel('Import checkpoint', { exact: true }).setInputFiles(old); await expect(page.locator('aside p[aria-atomic="true"]')).toHaveText(NOTICE);

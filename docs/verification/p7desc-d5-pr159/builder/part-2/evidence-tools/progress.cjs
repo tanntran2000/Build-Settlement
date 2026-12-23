@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path');
+const raw='C:/Users/ADMIN/.t3/local-drafts/p7desc-d5-smoke-artifacts';
+const read=dir=>{try{return fs.readdirSync(dir,{withFileTypes:true});}catch(error){if(error.code==='ENOENT')return [];throw error;}};
+const stat=file=>{try{return fs.statSync(file);}catch(error){if(error.code==='ENOENT')return null;throw error;}};
+const walk=dir=>read(dir).filter(e=>!e.name.startsWith('.')).flatMap(e=>e.isDirectory()?walk(path.join(dir,e.name)):[path.join(dir,e.name)]);
+const files=walk(raw),errors=files.filter(p=>p.endsWith('error-context.md'));
+const recent=files.flatMap(p=>{const s=stat(p);return s?[{name:path.relative(raw,p).replace(/\\/g,'/'),at:s.mtime.toISOString()}]:[];}).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,3);
+const groups=read(raw).filter(e=>e.isDirectory()&&!e.name.startsWith('.')).flatMap(e=>{const s=stat(path.join(raw,e.name));return s?[{name:e.name,at:s.mtime.toISOString()}]:[];}).sort((a,b)=>b.at.localeCompare(a.at)).slice(0,3);
+const focusEvidence=files.filter(p=>/npc-bonds-.*keyboard-contrast/.test(p)&&p.endsWith('.json')).flatMap(p=>{const s=stat(p);return s?[{name:path.relative(raw,p).replace(/\\/g,'/'),bytes:s.size}]:[];});
+const allControlsEvidence=files.filter(p=>/all-controls/i.test(p)).map(p=>path.relative(raw,p).replace(/\\/g,'/'));
+const traceActivity=stat(raw+'/.playwright-artifacts-0/traces')?.mtime.toISOString()??null,lastRunWritten=!!stat(raw+'/.last-run.json');
+console.log(JSON.stringify({utc:new Date().toISOString(),traceActivity,lastRunWritten,artifactFiles:files.length,errorContexts:errors.length,groups,recent,focusEvidence,allControlsEvidence},null,2));
