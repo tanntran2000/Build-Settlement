@@ -1,0 +1,290 @@
+diff --git a/packages/core/src/character/describe.ts b/packages/core/src/character/describe.ts
+index 0e56a647..79f60d0a 100644
+--- a/packages/core/src/character/describe.ts
++++ b/packages/core/src/character/describe.ts
+@@ -53,14 +53,16 @@ const placeName = (id: string) => PLACES.find(p => p.id === id)?.name ?? id;
+ const profession = (c: NamedCharacter) => c.occupation === 'unassigned' ? null : PROFESSION_LABELS[c.occupation];
+ const hairWords = (p: CharacterProfile) => [word(HAIR_LENGTHS, p.appearance.hair.length), word(HAIR_TEXTURES, p.appearance.hair.texture), word(HAIR_COLORS, p.appearance.hair.color)].filter(Boolean).join(' ');
+ 
+-// What she really has on, as the end of "she wears …". Rags stay hidden under a full outfit.
++// What others can see on her, as the end of "she wears …". Rags stay hidden under a full outfit, underwear under rags or clothes.
+ export function wornOutfitPhrase(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): string {
+   const { equipped } = session.city.society!.items, { id } = npc.character;
+   const worn: Partial<Record<Slot, { defId: string }>> = Object.hasOwn(equipped, id) ? equipped[id] : {};
+-  const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`] : []);
+-  const covered = !!worn.set || (!!worn.top && !!worn.bottom);
+-  if (!covered && npc.condition.basics.rags) names.push('rags');
+-  return names.length ? (covered || npc.condition.basics.rags ? '' : 'only ') + joinList(names) : 'nothing';
++  const { rags, bra, panties } = npc.condition.basics, dressed = !!worn.set || (!!worn.top && !!worn.bottom) || rags;
++  const under = { top: bra && 'a bra', bottom: panties && 'panties' };
++  const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`]
++    : !dressed && (slot === 'top' || slot === 'bottom') ? under[slot] || [] : []);
++  if (rags && !worn.set && !(worn.top && worn.bottom)) names.push('rags');
++  return names.length ? (dressed ? '' : 'only ') + joinList(names) : 'nothing';
+ }
+ function outfitPhrase(view: CharacterView): string {
+   if (view.wornOutfit !== undefined) return view.wornOutfit;
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+index 314ac3b1..b743353e 100644
+--- a/packages/ui/src/NpcBodyMap.svelte
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -9,7 +9,10 @@
+   const id = $props.id();
+   const npcId = $derived(npc.character.id);
+   const view = $derived(npcBodyMapView(session, npcId)!);
+-  let hinted = $state<BodyRegion | null>(null), pinned = $state<BodyRegion | null>(null), details = $state<SexPart | null>(null);
++  // The pointer and the focus each point at a dot. The newer one shows; when it leaves, the other one shows again.
++  let hovered = $state<BodyRegion | null>(null), focused = $state<BodyRegion | null>(null), pointerIsNewer = $state(false);
++  const hinted = $derived(pointerIsNewer ? hovered ?? focused : focused ?? hovered);
++  let pinned = $state<BodyRegion | null>(null), details = $state<SexPart | null>(null);
+   const shown = $derived(pinned ?? hinted);
+   const card = $derived(view.regions.find(region => region.id === shown));
+   // A preview closes when the pointer or the focus leaves its dot, so only a pinned card has buttons.
+@@ -21,15 +24,17 @@
+ 
+   // Focus goes back to the dot without opening its card again.
+   function focusDot(region: BodyRegion) { quiet = true; dots[region]?.focus(); quiet = false; }
+-  function hint(region: BodyRegion | null) { if (!quiet) hinted = region; }
++  function hover(region: BodyRegion) { hovered = region; pointerIsNewer = true; }
++  function focusOn(region: BodyRegion) { if (!quiet) { focused = region; pointerIsNewer = false; } }
++  function dismiss() { pinned = null; hovered = null; focused = null; }
+   async function press(region: BodyRegion) {
+-    hinted = null;
+-    if (pinned === region) { pinned = null; return; }
++    const again = pinned === region; dismiss();
++    if (again) return;
+     pinned = region; await tick(); cardElement?.focus();
+   }
+-  function release() { const region = shown; if (!region) return; pinned = null; hinted = null; focusDot(region); }
++  function release() { const region = shown; if (!region) return; dismiss(); focusDot(region); }
+   function onkeydown(event: KeyboardEvent) { if (event.key === 'Escape' && shown) { event.stopPropagation(); release(); } }
+-  async function back() { const region = details!; details = null; pinned = null; hinted = null; await tick(); focusDot(region); }
++  async function back() { const region = details!; details = null; dismiss(); await tick(); focusDot(region); }
+   // The used button can disappear with the last item, so focus stays on a part of the page that remains.
+   async function run(action: CareAction, stay: () => HTMLElement | undefined) {
+     if (action.reason || !oncommand?.(action.type, action.fields)) return;
+@@ -61,8 +66,8 @@
+         {#each view.regions as region (region.id)}
+           <button type="button" class="dot" data-region={region.id} data-level={region.level?.index ?? 0} style:left={`${region.x}%`} style:top={`${region.y}%`}
+             aria-label={dotName(region)} aria-expanded={shown === region.id} aria-controls={shown === region.id ? `${id}-card` : undefined} bind:this={dots[region.id]}
+-            onpointerenter={event => { if (event.pointerType === 'mouse') hint(region.id); }} onpointerleave={() => hint(null)}
+-            onfocus={() => hint(region.id)} onblur={() => hint(null)} onclick={() => press(region.id)}><span aria-hidden="true"><b>{region.level?.index ?? ''}</b></span></button>
++            onpointerenter={event => { if (event.pointerType === 'mouse') hover(region.id); }} onpointerleave={() => { hovered = null; }}
++            onfocus={() => focusOn(region.id)} onblur={() => { focused = null; }} onclick={() => press(region.id)}><span aria-hidden="true"><b>{region.level?.index ?? ''}</b></span></button>
+         {/each}
+       </div>
+       {#if card}
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 00bfbe86..b0d9ecc8 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -37,6 +37,9 @@
+   let activeWindow: LifeWindow = null;
+   let lifeShell: CharacterLifeShell;
+   let lifeStatus = openingNotice;
++  // Every window repeats the status line, so the notice about an old save ends when the first window opens.
++  let oldSaveNotice = openingNotice;
++  $: if (activeWindow && lifeStatus === oldSaveNotice) lifeStatus = '';
+   let lifeCity: CharacterLifeCity;
+   let lifeCharacters: CharacterLifeCharacters;
+   let uiEpoch = 0;
+@@ -225,7 +228,7 @@
+     if (invalidateReads) importRead++;
+     report = null; workers = nextWorkers;
+     if (lifeMode) {
+-      uiEpoch++; postDrafts = []; destination = 'city'; lifeStatus = upgrade;
++      uiEpoch++; postDrafts = []; destination = 'city'; oldSaveNotice = lifeStatus = upgrade;
+       lifeShell?.closeWindow();
+       void focusLifeCityNavigation();
+     }
+diff --git a/packages/ui/src/__tests__/npc-descriptions.test.ts b/packages/ui/src/__tests__/npc-descriptions.test.ts
+index 555a5ea3..d78aa048 100644
+--- a/packages/ui/src/__tests__/npc-descriptions.test.ts
++++ b/packages/ui/src/__tests__/npc-descriptions.test.ts
+@@ -36,7 +36,7 @@ it('D5_T02 fills every template for every catalog value', () => {
+ });
+ it('D5_T03 has two texts or more for each level of the five wear parts', () => {
+   for (const [part, levels] of Object.entries(NPC_TEXTS.parts)) {
+-    expect(Object.keys(levels), part).toStrictEqual(['1', '2', '3', '4', 'permanent']);
++    expect(Object.keys(levels), part).toStrictEqual(['1', '2', '3', '4', 'marked', 'permanent']);
+     for (const variants of Object.values(levels)) expect(new Set(variants).size, part).toBeGreaterThanOrEqual(2);
+   }
+   const { npc, text } = game(), part = npc.condition.parts.hand, { hand } = NPC_TEXTS.parts, skin = /\{skin\}/;
+@@ -52,11 +52,15 @@ it('D5_T04 separates two people in the same state and keeps each text stable', (
+ it('D5_T05 names what she really wears', () => {
+   const { session, npc, wear, text } = game(), items = session.city.society!.items;
+   expect(text('outfit')).toContain('rags'); expect(core.wornOutfitPhrase(session, npc)).toBe('rags');
+-  npc.condition.basics.rags = false; expect(core.wornOutfitPhrase(session, npc)).toBe('nothing'); expect(text('outfit')).toContain('She wears nothing');
+-  wear('shoes', 'common-shoes-npc'); expect(core.wornOutfitPhrase(session, npc)).toBe("only the Retainer's Plain Shoes"); expect(NPC_TEXTS.outfit.nothing.map(variant => variant.replace('{outfit}', "only the Retainer's Plain Shoes"))).toContain(text('outfit'));
+-  items.equipped = {}; wear('top', 'common-top-npc'); expect(core.wornOutfitPhrase(session, npc)).toBe("only the Retainer's Plain Top");
+-  expect(NPC_TEXTS.outfit.casual.map(variant => variant.replace('{outfit}', "only the Retainer's Plain Top"))).toContain(text('outfit'));
+-  npc.condition.basics.rags = true; expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top and rags"); expect(text('outfit')).toMatch(/rags\. The cloth|rags, and they do/);
++  // Without rags the basic pieces that no other piece covers are in sight. "Nothing" is only for nothing at all.
++  const { basics } = npc.condition, bare = (phrase: string) => {
++    expect(core.wornOutfitPhrase(session, npc)).toBe(phrase); expect(NPC_TEXTS.outfit[phrase === 'nothing' ? 'nothing' : 'bare'].map(variant => variant.replace('{outfit}', phrase))).toContain(text('outfit'));
++  };
++  basics.rags = false; bare('only a bra and panties'); basics.bra = false; bare('only panties'); basics.panties = false; bare('nothing'); basics.bra = true; bare('only a bra');
++  basics.panties = true; wear('shoes', 'common-shoes-npc'); bare("only a bra, panties and the Retainer's Plain Shoes");
++  items.equipped = {}; wear('top', 'common-top-npc'); bare("only the Retainer's Plain Top and panties"); basics.panties = false; bare("only the Retainer's Plain Top");
++  items.equipped = {}; wear('bottom', 'common-bottom-npc'); bare("only a bra and the Retainer's Plain Bottom"); basics.panties = true; items.equipped = {}; wear('top', 'common-top-npc');
++  basics.rags = true; expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top and rags"); expect(text('outfit')).toMatch(/rags\. The cloth|rags, and they do/);
+   wear('bottom', 'common-bottom-npc'); wear('shoes', 'common-shoes-npc');
+   expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top, the Retainer's Plain Bottom and the Retainer's Plain Shoes");
+   for (const [defId, style] of [['common-guard-set', 'work'], ['epic-lewd-set', 'lewd']] as const) for (const reader of EVERY.slice(0, 8)) {
+@@ -72,9 +76,9 @@ it('D5_T06 puts the perfume before her own scent', () => {
+   expect(NPC_TEXTS.scent[core.npcScent(npc, false)]).toContain(text('scent')); expect(Object.keys(NPC_TEXTS.scent).sort()).toStrictEqual(['alluring', 'fresh', 'heavy', 'neutral', 'pleasant', 'rose']);
+ });
+ it('D5_T07 adds one sentence for marks, in that region only', () => {
+-  const { npc, all, text } = game(), before = all(), mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
++  const { npc, profile, all, text } = game(), before = all(), skin = core.SKIN_TONES.find(row => row.id === profile.appearance.skinTone)!.word, mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
+   for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
+-    npc.condition.marks = kinds.map(mark); expect(text('leg')).toBe(before.at(-1)!.text + ' ' + NPC_TEXTS.marks[more]); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
++    npc.condition.marks = kinds.map(mark); expect(Object.values(NPC_TEXTS.plainMarked.leg).flat().map(variant => variant.replace('{skin}', skin) + ' ' + NPC_TEXTS.marks[more])).toContain(text('leg')); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
+   }
+ });
+ it('D5_T08 reads the figure back from her numbers', () => {
+@@ -120,3 +124,16 @@ it('D5_T11 fills every scent and outfit state without changing the session', ()
+     }
+   }
+ });
++it('D5_T12 never calls marked skin smooth or even, at any level, for any region and build', () => {
++  const { npc, profile, all, text } = game(), regions = ['mouth', 'armpit', 'breast', 'belly', 'hand', 'ass', 'leg'] as const;
++  for (const { id } of core.BUILDS) for (const wear of [0, 24, 25, 50, 75]) for (const reader of EVERY.slice(0, 12)) {
++    profile.appearance.build = id; npc.character.id = reader; for (const part of Object.values(npc.condition.parts)) part.wear = wear;
++    for (const region of regions) {
++      npc.condition.marks = [{ region, kind: 'bruise', untilWeek: 9 }]; expect(text(region), region).toMatch(/A bruise is fading here\.$/); expect(text(region), region).not.toMatch(/smooth|evenly|coloured/); clean(all(), 3);
++    }
++  }
++  for (const part of ['hand', 'mouth', 'breast', 'ass'] as const) {
++    npc.condition.parts[part].wear = 0; npc.condition.marks = [{ region: part, kind: 'scratch', untilWeek: 9 }];
++    const seen = new Set(EVERY.map(reader => { npc.character.id = reader; return text(part); })); expect(seen.size, part).toBe(2);
++  }
++});
+diff --git a/packages/ui/src/npc-descriptions.json b/packages/ui/src/npc-descriptions.json
+index 4052a561..a4803761 100644
+--- a/packages/ui/src/npc-descriptions.json
++++ b/packages/ui/src/npc-descriptions.json
+@@ -44,6 +44,7 @@
+     "casual": ["She wears {outfit}. These clothes are easy to move in.", "She wears {outfit} and looks at ease."],
+     "lewd": ["She wears {outfit}. It shows more than it hides.", "She wears {outfit}, chosen to be looked at."],
+     "rags": ["She wears {outfit}. The cloth is thin and has been mended often.", "She wears {outfit}, and they do not keep out the cold."],
++    "bare": ["She wears {outfit}. That does not hide much.", "She wears {outfit}, which is not enough to cover her."],
+     "nothing": ["She wears {outfit}. Nothing hides her from other eyes.", "She wears {outfit}, and everyone can see it."]
+   },
+   "scent": {
+@@ -57,6 +58,7 @@
+   "parts": {
+     "hand": {
+       "1": ["Her hands are smooth and well rested.", "Her {skin} hands are soft and show no strain."],
++      "marked": ["Her hands are well rested.", "Her {skin} hands show no strain."],
+       "2": ["Her palms are slightly rough.", "Her hands show light use that rest will clear."],
+       "3": ["Her hands are dry and tired.", "The skin of her hands has lost its softness."],
+       "4": ["Her hands are rough and sore.", "Her hands are worn, and her grip is weak."],
+@@ -64,6 +66,7 @@
+     },
+     "mouth": {
+       "1": ["Her lips are soft and evenly coloured.", "Her lips are smooth and well rested."],
++      "marked": ["Her lips are soft and well rested.", "Her mouth is rested and shows no wear."],
+       "2": ["Her lips are slightly dry.", "Her lips show light use that rest will clear."],
+       "3": ["Her lips are dry and have lost some colour.", "Her lips are chapped, and her jaw is tired."],
+       "4": ["Her lips are cracked and sore.", "Her lips are pale and worn, and they need rest."],
+@@ -71,6 +74,7 @@
+     },
+     "breast": {
+       "1": ["Her {skin} skin is smooth and evenly coloured here.", "She is well rested here, and the skin is soft."],
++      "marked": ["She is well rested here, and the skin is soft.", "Her {skin} skin is soft here."],
+       "2": ["Her skin is slightly flushed here.", "There is light wear here that rest will clear."],
+       "3": ["Her skin is tender here, and its colour is uneven.", "Her skin looks dull and tired here."],
+       "4": ["She is sore here, and the skin is worn.", "Her skin is strained here and needs rest."],
+@@ -78,6 +82,7 @@
+     },
+     "vagina": {
+       "1": ["She is well rested here, and the skin is smooth.", "Her skin is soft and evenly coloured here."],
++      "marked": ["She is well rested here.", "Her {skin} skin is soft here."],
+       "2": ["There is slight tenderness here.", "There is light wear here that rest will clear."],
+       "3": ["She is tired and tender here.", "Her skin is dull here, and it needs a quiet week."],
+       "4": ["She is sore and worn here.", "Her skin is strained here and needs care."],
+@@ -85,6 +90,7 @@
+     },
+     "ass": {
+       "1": ["Her {skin} skin is smooth and firm here.", "She is well rested here, with no sign of strain."],
++      "marked": ["She is well rested here.", "Her {skin} skin is firm here."],
+       "2": ["Her skin is slightly flushed here.", "There is light wear here that rest will clear."],
+       "3": ["Her skin is tender here, and sitting for long tires her.", "Her skin looks dull and tired here."],
+       "4": ["She is sore here and moves with care.", "Her skin is strained here and needs rest."],
+@@ -108,6 +114,23 @@
+       "full": ["Her legs are strong and full.", "Her thighs are full, with soft {skin} skin."]
+     }
+   },
++  "plainMarked": {
++    "armpit": {
++      "slight": ["The {skin} skin under her arms is soft.", "Her underarms are soft."],
++      "even": ["The {skin} skin under her arms is soft.", "Her underarms are soft."],
++      "full": ["The {skin} skin under her arms is soft.", "Her underarms are soft and warm."]
++    },
++    "belly": {
++      "slight": ["Her waist is slender, and her belly is flat.", "Her belly is flat, with {skin} skin."],
++      "even": ["Her belly is gently rounded.", "Her waist is even, with {skin} skin."],
++      "full": ["Her belly is soft and full.", "Her waist is broad, with {skin} skin."]
++    },
++    "leg": {
++      "slight": ["Her legs are slender.", "Her legs are lean, with {skin} skin."],
++      "even": ["Her legs are shapely and steady.", "Her legs are even, with {skin} skin."],
++      "full": ["Her legs are strong and full.", "Her thighs are full, with {skin} skin."]
++    }
++  },
+   "builds": { "very_slim": "slight", "slim": "slight", "average": "even", "sturdy": "even", "broad": "full", "heavy_set": "full" },
+   "marks": {
+     "bruise": "A bruise is fading here.",
+diff --git a/packages/ui/src/npc-descriptions.ts b/packages/ui/src/npc-descriptions.ts
+index f8a9d1ce..d2389cdd 100644
+--- a/packages/ui/src/npc-descriptions.ts
++++ b/packages/ui/src/npc-descriptions.ts
+@@ -38,13 +38,15 @@ export function describeSections(session: Pick<CharacterLifeSessionState, 'city'
+   };
+   const section = (id: SectionId, title: string, variants: readonly string[], more = ''): Section =>
+     ({ id, title, text: pick(npc, id, variants).replace(/\{(\w+)\}/g, (_, key: string) => values[key]) + (more && ' ' + more) });
+-  const dress = outfit.naked ? 'nothing' : worn.endsWith('rags') ? 'rags' : outfit.style!, scent = condition.perfume?.kind ?? npcScent(npc, outfit.style === 'lewd');
++  const dress = worn === 'nothing' ? 'nothing' : worn.startsWith('only ') ? 'bare' : worn.endsWith('rags') ? 'rags' : outfit.style!, scent = condition.perfume?.kind ?? npcScent(npc, outfit.style === 'lewd');
+   const region = ({ id }: { id: string }): Section => {
+     const key = id as BodyRegion, part = Object.hasOwn(condition.parts, key) ? condition.parts[key as SexPart] : null;
+     const kinds = condition.marks.filter(mark => mark.region === key).map(mark => mark.kind);
+     const marks = !kinds.length ? '' : kinds.length === 1 ? texts.marks[kinds[0]] : kinds.length === 2 && kinds[0] !== kinds[1] ? texts.marks.both : texts.marks.several;
+-    const variants = part ? partTexts[key as SexPart][part.permanent ? 'permanent' : wearLevel(part.wear)]
+-      : texts.plain[key as Exclude<BodyRegion, SexPart>][texts.builds[look.build as keyof typeof texts.builds] as 'slight' | 'even' | 'full'];
++    // A mark breaks smooth, even skin, so the marked texts do not claim it.
++    const level = part && (part.permanent ? 'permanent' : wearLevel(part.wear));
++    const variants = level ? partTexts[key as SexPart][level === 1 && marks ? 'marked' : level]
++      : (marks ? texts.plainMarked : texts.plain)[key as Exclude<BodyRegion, SexPart>][texts.builds[look.build as keyof typeof texts.builds] as 'slight' | 'even' | 'full'];
+     return section(key, REGION_NAMES[key], variants, marks);
+   };
+   return [
+diff --git a/tests/e2e/npc-body.spec.ts b/tests/e2e/npc-body.spec.ts
+index af3e51ed..2abfd419 100644
+--- a/tests/e2e/npc-body.spec.ts
++++ b/tests/e2e/npc-body.spec.ts
+@@ -41,6 +41,7 @@ for (const width of [1280, 1600]) test.describe('D5 Body map at ' + width + 'px'
+       if (index) await page.keyboard.press('Tab');
+       const dot = bodyPanel(page).getByRole('group', { name: 'Body map', exact: true }).getByRole('button', { name, exact: true });
+       await expect(dot).toBeFocused(); await expect(cards(page)).toHaveCount(1); await expect(cards(page)).toHaveAccessibleName(name.split(':')[0] + ' card');
++      await expect(cards(page).getByRole('img', { name: name.startsWith('Vagina') ? 'Cover image slot' : name.split(':')[0] + ' image slot', exact: true })).toHaveText('No image');
+       const level = /level (\d)/.exec(name)?.[1] ?? ''; await expect(dot).toHaveText(level);
+       looks.set(level, await dot.locator('span').evaluate(node => { const css = getComputedStyle(node); return [css.borderRadius, css.transform, css.borderStyle, css.width].join(); }));
+     }
+@@ -130,3 +131,16 @@ test('D5_E09 an NPC in the window keeps her pinned card only for herself', async
+   await selectPerson(page, 'player'); await selectPerson(page, s.npcs[0].character.id); await selectArea(page, 'Description'); await ntrSheet(page).getByRole('tab', { name: 'Body', exact: true }).click();
+   await expect(cards(page)).toHaveCount(0); await same(page, s);
+ });
++test('D5_E11 the pointer and the focus keep their own preview, and the newer one shows', async ({ page }) => {
++  const s = await openNtr(page, fixture()); await openBody(page); const away = () => bodyPanel(page).getByText('Scent: ').hover();
++  const only = async (name: string) => { await expect(cards(page)).toHaveCount(1); await expect(bodyCard(page, name)).toBeVisible(); await expect(bodyDot(page, name)).toHaveAttribute('aria-expanded', 'true'); };
++  await tabTo(page, bodyDot(page, 'Mouth')); await only('Mouth');
++  await bodyDot(page, 'Hand').hover(); await only('Hand'); await away(); await expect(bodyDot(page, 'Mouth')).toBeFocused(); await only('Mouth');
++  await bodyDot(page, 'Hand').hover(); await page.keyboard.press('Tab'); await expect(bodyDot(page, 'Armpit')).toBeFocused(); await only('Armpit'); await away(); await only('Armpit');
++  await bodyDot(page, 'Hand').hover(); await only('Hand'); await page.keyboard.press('Escape'); await expect(cards(page)).toHaveCount(0); await away(); await expect(cards(page)).toHaveCount(0); await same(page, s);
++});
++test('D5_E12 the notice about an old save is not repeated in a window', async ({ page }) => {
++  const old = { name: 'v18.json', mimeType: 'application/json', buffer: readFileSync(new URL('../../packages/persistence/src/__tests__/fixtures/society-v18/life-5-weeks.json', import.meta.url)) };
++  await page.goto('/?mode=world-life'); await page.getByLabel('Import checkpoint', { exact: true }).setInputFiles(old); await expect(page.locator('aside p[aria-atomic="true"]')).toHaveText(NOTICE);
++  await page.locator('#life-nav-information').click(); await expect(page.locator('#life-modal-status')).toHaveText(''); await expect(page.getByText(NOTICE)).toHaveCount(0);
++});

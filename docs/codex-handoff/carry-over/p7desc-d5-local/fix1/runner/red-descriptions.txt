@@ -1,0 +1,98 @@
+HEAD: bce10e6dbb77e3893feb7c399ecb62361588b2f3
+Tree: 4795dfc9ebfd1419c7c0d7b9863bf9f67126c92d
+Base: bce10e6dbb77e3893feb7c399ecb62361588b2f3
+Branch: feat/p7desc-d5
+Phase: red-descriptions
+UTC start: 2026-12-23T06:52:36.767Z
+
+UTC start: 2026-12-23T06:52:36.769Z
+Command: npm test -- npc-descriptions.test.ts
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run npc-descriptions.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts (12 tests | 4 failed) 345ms
+   × D5_T03 has two texts or more for each level of the five wear parts 7ms
+   × D5_T05 names what she really wears 5ms
+   × D5_T07 adds one sentence for marks, in that region only 3ms
+   × D5_T12 never calls marked skin smooth or even, at any level, for any region and build 3ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  13:52:37
+   Duration  1.73s (transform 789ms, setup 0ms, import 1.04s, tests 345ms, environment 0ms)
+
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts > D5_T03 has two texts or more for each level of the five wear parts
+AssertionError: hand: expected [ '1', '2', '3', '4', 'permanent' ] to strictly equal [ '1', '2', '3', '4', 'marked', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "1",
+    "2",
+    "3",
+    "4",
+-   "marked",
+    "permanent",
+  ]
+
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:39:39
+     37| it('D5_T03 has two texts or more for each level of the five wear parts…
+     38|   for (const [part, levels] of Object.entries(NPC_TEXTS.parts)) {
+     39|     expect(Object.keys(levels), part).toStrictEqual(['1', '2', '3', '4…
+       |                                       ^
+     40|     for (const variants of Object.values(levels)) expect(new Set(varia…
+     41|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts > D5_T05 names what she really wears
+AssertionError: expected 'nothing' to be 'only a bra and panties' // Object.is equality
+
+Expected: "only a bra and panties"
+Received: "nothing"
+
+ ❯ bare packages/ui/src/__tests__/npc-descriptions.test.ts:57:49
+
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:59:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts > D5_T07 adds one sentence for marks, in that region only
+TypeError: Cannot read properties of undefined (reading 'leg')
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:81:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts > D5_T12 never calls marked skin smooth or even, at any level, for any region and build
+AssertionError: mouth: expected 'Her lips are smooth and well rested. …' not to match /smooth|evenly|coloured/
+
+- Expected:
+/smooth|evenly|coloured/
+
++ Received:
+"Her lips are smooth and well rested. A bruise is fading here."
+
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:132:174
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-23T06:52:39.643Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-descriptions
+UTC end: 2026-12-23T06:52:39.644Z

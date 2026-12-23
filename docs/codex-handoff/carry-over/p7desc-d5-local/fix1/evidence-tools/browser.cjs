@@ -1,0 +1,13 @@
+'use strict';
+const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d5/fix1',t=JSON.parse(fs.readFileSync(root+'/runner/tested-head.json','utf8'));
+const git=(...a)=>cp.execFileSync('git',a,{encoding:'utf8',windowsHide:true}).trim();
+assert.equal(git('rev-parse','HEAD'),t.head);assert.equal(git('rev-parse','HEAD^{tree}'),t.tree);assert.equal(git('status','--porcelain=v1'),'');
+const output='C:/Users/ADMIN/.t3/local-drafts/p7desc-d5-fix1-browser-artifacts';assert(!fs.existsSync(output),'New artifact directory required');
+console.log('Only npc-body.spec.ts, once; CI=1, one worker, retries 0, original timeouts. List plus raw-focus attachment reporter.');
+const r=cp.spawnSync('cmd.exe',['/d','/s','/c','npm run test:smoke -- tests/e2e/npc-body.spec.ts --reporter=list,C:/Users/ADMIN/.t3/local-drafts/p7desc-d5-fix1-reporter.cjs --output='+output],{env:{...process.env,CI:'1'},encoding:'utf8',windowsHide:true,maxBuffer:128*1024*1024});
+if(r.error)throw r.error;process.stdout.write(r.stdout||'');process.stderr.write(r.stderr||'');if(r.status!==0)process.exit(r.status??1);
+const text=(r.stdout||'').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');assert(/Running 19 tests using 1 worker/.test(text));assert(/\b19 passed\b/.test(text));assert(!/\b[1-9]\d* (?:failed|skipped|did not run)\b/.test(text));
+assert.equal(git('rev-parse','HEAD'),t.head);assert.equal(git('status','--porcelain=v1'),'');
+const focus=JSON.parse(fs.readFileSync(root+'/FOCUS-SUMMARY.json','utf8'));assert.equal(focus.status,'passed');assert.equal(focus.cases.length,2);assert(focus.cases.every(row=>row.records===24&&row.minContrast>=3));
+fs.writeFileSync(root+'/BROWSER-SUMMARY.json',JSON.stringify({head:t.head,tree:t.tree,file:'tests/e2e/npc-body.spec.ts',passed:19,total:19,ci:'1',workers:1,retries:0,runs:1,exit:r.status,fullSmokeRun:false,fixtureRepairs:0,evidenceScriptRepairs:0,artifactDirectory:output,utc:new Date().toISOString()},null,2));
