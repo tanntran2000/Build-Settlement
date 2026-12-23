@@ -1,0 +1,96 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: r2-additional-red
+UTC start: 2026-12-23T03:24:29.761Z
+
+UTC start: 2026-12-23T03:24:29.763Z
+Command: npm test -- packages/simulation/src/__tests__/npc-care-command.test.ts -t D4_S0[67] --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/r2/ADDITIONAL-RED-results.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/npc-care-command.test.ts -t D4_S0[67] --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/r2/ADDITIONAL-RED-results.json
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts (31 tests | 3 failed | 28 skipped) 64ms
+   ↓ D4_B01 buys ointment-1 for 3000 at the Hospital and the Drug Store with the Player's Money
+   ↓ D4_B01 buys ointment-2 for 8000 at the Hospital and the Drug Store with the Player's Money
+   ↓ D4_B01 buys ointment-3 for 15000 at the Hospital and the Drug Store with the Player's Money
+   ↓ D4_B01 buys fresh-perfume for 5000 at the Hospital and the Drug Store with the Player's Money
+   ↓ D4_B01 buys rose-perfume for 8000 at the Hospital and the Drug Store with the Player's Money
+   ↓ D4_B02 refuses a care purchase and keeps the Money, the shelf and the state
+   ↓ D4_B03 a Hospital closed sells no care and operates on nobody
+   ↓ D4_B03 a Hospital short of staff sells no care and operates on nobody
+   ↓ D4_B03 a Hospital out of Herbs sells no care and operates on nobody
+   ↓ D4_B03 a Hospital out of Gold sells no care and operates on nobody
+   ↓ D4_A01 ointment-1 takes wear 80 to 70, once, on one part
+   ↓ D4_A01 ointment-2 takes wear 80 to 60, once, on one part
+   ↓ D4_A01 ointment-3 takes wear 80 to 45, once, on one part
+   ↓ D4_A02 ointment-1 on a permanent part at 90 leaves 80, permanent true
+   ↓ D4_A02 ointment-1 on a permanent part at 78 leaves 75, permanent true
+   ↓ D4_A02 ointment-2 on a permanent part at 90 leaves 75, permanent true
+   ↓ D4_A02 ointment-3 on a permanent part at 100 leaves 65, permanent false
+   ↓ D4_A02 ointment-3 on a permanent part at 75 leaves 40, permanent false
+   ↓ D4_A03 one ointment for each part a week: another part works now, the same part works next week
+   ↓ D4_A04 fresh-perfume lasts four weeks, and the fifth week shows her natural scent
+   ↓ D4_A04 rose-perfume lasts four weeks, and the fifth week shows her natural scent
+   ↓ D4_A05 every refused treatment keeps the item, the Money and the state
+   ↓ D4_S01 surgery heals one part for 20 Money and Stress 10
+   ↓ D4_S02 the patient misses her post for that week only: no bonus, no everyday harassment
+   ↓ D4_S03 one patient for each operating Hospital a week, and a place for one operation only
+   ↓ D4_S04 every refused operation keeps the Money and the state
+   ↓ D4_S05 a patient with items and perfume leaves cleanly and frees the Hospital place (Review Focus 2)
+   ↓ D4_P04 shop offers, lots and rivals stay as they were for 50 seeds
+   × D4_S06 surgery keeps and resolves an already planned harassment that week (Correction 4.7) 36ms
+   × D4_S06 surgery keeps and resolves an already planned encounter that week (Correction 4.7) 17ms
+   × D4_S07 releasing a perfumed patient returns equipment and frees the next week Hospital place (Review Focus 2) 10ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 28 skipped (31)
+   Start at  10:24:30
+   Duration  1.31s (transform 811ms, setup 0ms, import 1.05s, tests 64ms, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/r2/ADDITIONAL-RED-results.json
+
+STDERR:
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S06 surgery keeps and resolves an already planned harassment that week (Correction 4.7)
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S06 surgery keeps and resolves an already planned encounter that week (Correction 4.7)
+Error: SURGERY: UNSUPPORTED_ACTION: This action is not supported in Character Life.
+ ❯ Module.succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ ok packages/simulation/src/__tests__/npc-care-command.test.ts:35:109
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts:190:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S07 releasing a perfumed patient returns equipment and frees the next week Hospital place (Review Focus 2)
+Error: Checkpoint must contain a valid complete Character Life session in Planning.
+ ❯ reload packages/simulation/src/__tests__/npc-care-command.test.ts:18:72
+     16| const tile = (s: S, tileId: string) => s.city.tiles.find(row => row.id…
+     17| function reload(s: S): S {
+     18|   const text = serializeCharacterLifeSave(s); if (!text.success) throw…
+       |                                                                        ^
+     19|   const loaded = deserializeCharacterLifeSave(text.text); expect(loade…
+     20|   if (!loaded.success) throw Error(); return loaded.state;
+ ❯ packages/simulation/src/__tests__/npc-care-command.test.ts:205:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+Exit code: 1
+UTC end: 2026-12-23T03:24:32.003Z
+PASS: RED: command exits non-zero
+
+Phase completed: r2-additional-red
+UTC end: 2026-12-23T03:24:32.005Z

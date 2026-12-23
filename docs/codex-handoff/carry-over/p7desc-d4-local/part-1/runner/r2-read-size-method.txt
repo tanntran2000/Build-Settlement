@@ -1,0 +1,168 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: r2-read-size-method
+UTC start: 2026-12-23T03:26:44.290Z
+
+UTC start: 2026-12-23T03:26:44.294Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs tests/e2e/first-download.spec.ts 1 150
+STDOUT:
+1:import { readdir, readFile } from 'node:fs/promises';
+2:import { gzipSync } from 'node:zlib';
+3:import { expect, test, type Page } from '@playwright/test';
+4:import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
+5:import { exportLife, go, importLife, keyActivate, makeLifeWithNpcs } from './character-life-navigation.helpers.ts';
+6:
+7:// R-033: the 250 KB budget counts the first download (owner: "Lần tải đầu").
+8:const BUDGET = 250_000;
+9:const failed = 'Could not load this panel.';
+10:// The eight panels load when opened; HEADROOM-01 keeps the next-week control eager.
+11:const PANELS = ['MansionPanel', 'MarketPanel', 'WorkshopPanel', 'NpcSheet', 'EquipmentView', 'RolePicker', 'AcquisitionPanel', 'SoloWeekReport'];
+12:// CharacterCreation and CityFallen retain their eager recovery controls (R-033 Correction 3).
+13:const EAGER = ['CharacterCreation', 'CityFallen'];
+14:const chunk = (component: string) => new RegExp(`^assets/${component}-[^/]+[.]js$`);
+15:
+16:async function firstDownload() {
+17:  const html = await readFile('packages/ui/dist/index.html', 'utf8');
+18:  const tags = html.match(/<(script|link)\b[^>]*>/g) ?? [];
+19:  const files = tags.flatMap(tag => {
+20:    const url = /\s(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/.exec(tag)?.[1];
+21:    if (!url) return [];
+22:    if (tag.startsWith('<script')) return /\stype="module"/.test(tag) ? [url] : [];
+23:    return /\srel="(?:modulepreload|stylesheet)"/.test(tag) ? [url] : [];
+24:  });
+25:  let gzip = 0;
+26:  for (const file of files) gzip += gzipSync(await readFile(`packages/ui/dist/${file}`)).length;
+27:  return { files: files.sort(), gzip };
+28:}
+29:
+30:function watchAssets(page: Page) {
+31:  const requested = new Set<string>();
+32:  page.on('request', request => {
+33:    const path = new URL(request.url()).pathname.slice(1);
+34:    if (/^assets\/[^/]+\.(?:js|css)$/.test(path)) requested.add(path);
+35:  });
+36:  return requested;
+37:}
+38:
+39:const loaded = (requested: Set<string>, component: string) => [...requested].some(path => chunk(component).test(path));
+40:
+41:async function startGame(page: Page) {
+42:  const requested = watchAssets(page);
+43:  await page.goto('/');
+44:  await importLife(page, makeLifeWithNpcs());
+45:  await page.waitForLoadState('networkidle');
+46:  return requested;
+47:}
+48:
+49:test('the first download is under 250,000 B gzip', async () => {
+50:  const { files, gzip } = await firstDownload();
+51:  test.info().annotations.push({ type: 'first-download', description: `${gzip} B gzip: ${files.join(', ')}` });
+52:  expect(files.length).toBeGreaterThan(0);
+53:  const assets = (await readdir('packages/ui/dist/assets')).map(name => `assets/${name}`);
+54:  for (const component of PANELS) {
+55:    expect.soft(assets.some(path => chunk(component).test(path)), `${component} has its own file`).toBe(true);
+56:    expect(files.some(path => chunk(component).test(path)), `${component} is not in the first download`).toBe(false);
+57:  }
+58:  for (const component of EAGER) expect(assets.some(path => chunk(component).test(path)), `${component} has no file of its own`).toBe(false);
+59:  expect.soft(gzip).toBeLessThan(BUDGET);
+60:});
+61:
+62:test('the game screen requests no file beyond the first download until a panel opens', async ({ page }) => {
+63:  const requested = await startGame(page);
+64:  expect([...requested].sort()).toEqual((await firstDownload()).files);
+65:  for (const component of PANELS) expect(loaded(requested, component), `${component} requested at start-up`).toBe(false);
+66:});
+67:
+68:test('opening a panel loads its own file', async ({ page }) => {
+69:  const requested = await startGame(page);
+70:  await go(page, 'city');
+71:  expect(loaded(requested, 'MansionPanel')).toBe(false);
+72:  await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+73:  await expect(page.getByRole('region', { name: 'Mansion rooms' })).toBeVisible();
+74:  expect(loaded(requested, 'MansionPanel')).toBe(true);
+75:  await go(page, 'session');
+76:  await page.getByRole('button', { name: 'Options', exact: true }).click();
+77:  await expect(page.getByRole('region', { name: 'Error log', exact: true })).toBeVisible();
+78:  await expect(page.getByText(failed)).toHaveCount(0);
+79:  expect(loaded(requested, 'SoloWeekReport')).toBe(false);
+80:  await go(page, 'reports');
+81:  await expect(page.getByRole('region', { name: 'Weekly city report', exact: true }).getByText('No resolved week yet', { exact: true })).toBeVisible();
+82:  expect(loaded(requested, 'SoloWeekReport')).toBe(true);
+83:});
+84:
+85:test('a panel that fails to load shows a message, logs once and the game keeps working', async ({ page }) => {
+86:  await page.route('**/assets/MansionPanel-*.js', route => route.abort());
+87:  await startGame(page);
+88:  await go(page, 'city');
+89:  await keyActivate(page, page.getByTestId('trial-tile-estate-1'));
+90:  await expect(page.getByText(failed)).toBeVisible();
+91:  await go(page, 'session');
+92:  await page.getByRole('button', { name: 'Options', exact: true }).click();
+93:  const log = page.getByRole('region', { name: 'Error log', exact: true });
+94:  const entry = log.getByRole('listitem').filter({ hasText: 'PANEL_LOAD_FAILED' });
+95:  await expect(entry).toHaveCount(1);
+96:  await expect(entry).toContainText(/Occurrences: 1 ·/);
+97:  await go(page, 'reports');
+98:  await page.getByTestId('life-end-week').click();
+99:  await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+100:  await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+101:  await expect(page.getByTestId('life-end-week')).toHaveText('End Week');
+102:});
+103:
+104:test('a report file that fails to load logs once and leaves next week saving and End Week usable', async ({ page }) => {
+105:  let reportRequests = 0;
+106:  await page.route('**/assets/SoloWeekReport-*.js', async route => {
+107:    reportRequests++;
+108:    await route.abort();
+109:  });
+110:  await startGame(page);
+111:  await go(page, 'session');
+112:  await page.getByRole('button', { name: 'Options', exact: true }).click();
+113:  const options = page.getByRole('dialog', { name: 'Options', exact: true });
+114:  await options.getByLabel('Autosave', { exact: true }).uncheck();
+115:  await expect(options.getByLabel('Autosave', { exact: true })).not.toBeChecked();
+116:  await options.getByRole('button', { name: 'Close', exact: true }).click();
+117:  const initial = await exportLife(page);
+118:  const ended = executeCharacterLifeCommand(initial, {
+119:    type: 'END_WEEK', expectedRevision: initial.city.revision, expectedWeek: initial.city.world.week,
+120:  });
+121:  expect(ended.success).toBe(true);
+122:  if (!ended.success) throw Error(ended.error.message);
+123:  await go(page, 'city');
+124:  await keyActivate(page, page.getByTestId('life-end-week'));
+125:  const reports = page.locator('[data-life-view="reports"]');
+126:  await expect(reports).toBeVisible();
+127:  await expect(reports.getByRole('alert')).toHaveText(failed);
+128:  const firstLoadRequests = reportRequests;
+129:  expect(firstLoadRequests).toBeGreaterThan(0);
+130:  await expect(page.locator('#life-reports-heading')).toBeFocused();
+131:  const nextWeek = reports.getByRole('button', { name: 'Plan next week', exact: true });
+132:  await expect(nextWeek).toHaveAttribute('aria-disabled', 'false');
+133:  const planned = executeCharacterLifeCommand(ended.next, {
+134:    type: 'NEXT_WEEK', expectedRevision: ended.next.city.revision,
+135:  });
+136:  expect(planned.success).toBe(true);
+137:  if (!planned.success) throw Error(planned.error.message);
+138:  await keyActivate(page, nextWeek);
+139:  await page.keyboard.press('Enter');
+140:  await expect(nextWeek).toBeFocused();
+141:  await expect(nextWeek).toHaveAttribute('aria-disabled', 'true');
+142:  await expect(page.getByTestId('life-end-week')).toHaveText('End Week');
+143:  expect(await exportLife(page)).toStrictEqual(planned.next);
+144:  const checkpoints = page.getByRole('region', { name: 'Planning checkpoints', exact: true });
+145:  const save = checkpoints.getByRole('button', { name: 'Save locally', exact: true });
+146:  await expect(save).toBeEnabled();
+147:  await save.click();
+148:  await expect(checkpoints.getByRole('status')).toHaveText('Saved in this browser.');
+149:  expect(await exportLife(page)).toStrictEqual(planned.next);
+150:  const { version } = JSON.parse(await readFile('packages/ui/package.json', 'utf8'));
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:26:44.517Z
+
+Phase completed: r2-read-size-method
+UTC end: 2026-12-23T03:26:44.520Z

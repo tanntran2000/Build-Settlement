@@ -1,0 +1,79 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: r2-read-timing
+UTC start: 2026-12-23T03:26:44.290Z
+
+UTC start: 2026-12-23T03:26:44.293Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-read.cjs C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/r2/end-week-timing.mjs 1 220
+STDOUT:
+1:// Evidence script: full END_WEEK time with 100 NPCs. It never enters the repository.
+2:// Usage: node end-week-timing.mjs <worktree> <output.json>
+3:// The entry below is bundled in memory with the worktree's own esbuild, so no TypeScript loader is needed.
+4:import { createRequire } from 'node:module';
+5:import { execFileSync } from 'node:child_process';
+6:import { mkdtempSync, writeFileSync } from 'node:fs';
+7:import { tmpdir } from 'node:os';
+8:import { join, resolve } from 'node:path';
+9:import { pathToFileURL } from 'node:url';
+10:
+11:const [worktree, output] = process.argv.slice(2).map(path => resolve(path));
+12:const git = (...args) => execFileSync('git', args, { cwd: worktree, encoding: 'utf8' }).trim();
+13:const entry = `
+14:import { createHash } from 'node:crypto';
+15:import * as core from '@haven/core';
+16:import { serializeCharacterLifeSave } from '@haven/persistence';
+17:import { command, populate, stock, town } from './acquisition-fixture.js';
+18:const NPCS = 100, WARMUPS = 32, SAMPLES = 200;
+19:const sha = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+20:function session(label: string) {
+21:  const s = town(42); populate(s, Array.from({ length: NPCS }, (_, i) => i < 50 ? 'estate-2' : 'house-5'));
+22:  Object.assign(stock(s), { gold: 1_000_000_000, food: 1_000_000, wheat: 1_000_000, wood: 1_000_000, iron: 1_000_000 });
+23:  s.city.society!.stocksMilli = { stone: 1_000_000, wool: 1_000_000, cloth: 1_000_000, herbs: 1_000_000 };
+24:  s.player.actions = core.createPlayerActionLog(s.city.world.week, false); s.player.purse.moneyMilli = 1_000_000;
+25:  for (const n of s.npcs) {
+26:    n.household.contract = { weeksLeft: 1000, wageMilli: 1000, unpaidWeeks: 0, stressHits: 0 };
+27:    n.household.notice = null; n.condition = core.freshCondition(); n.interaction = core.createNpcInteraction(); n.ntr = core.emptyNtr();
+28:    const horny = label === 'all-horny-neglected';
+29:    Object.assign(n.character.relationshipToPlayer, { affection: horny ? 60 : 80, attraction: 80, trust: 80, resentment: 0, fear: 0 });
+30:    Object.assign(n.life, { stress: 0, arousal: horny ? 100 : 20 }); n.interaction.weeksNeglected = horny ? 20 : 0;
+31:  }
+32:  if (!core.isLiveCharacterLifeSessionState(s)) throw Error(label + ': invalid Planning checkpoint');
+33:  const saved = serializeCharacterLifeSave(s); if (!saved.success) throw Error(saved.error.message);
+34:  return s;
+35:}
+36:export function measure() {
+37:  return ['ordinary', 'all-horny-neglected'].map(label => {
+38:    const input = session(label), before = sha(input), times: number[] = []; let result = '', strayed: number | null = null;
+39:    for (let i = 0; i < 1 + WARMUPS + SAMPLES; i++) {
+40:      const s = structuredClone(input), start = performance.now(), r = command(s, 'END_WEEK', { expectedWeek: s.city.world.week }), ms = performance.now() - start;
+41:      if (!r.success) throw Error(label + ': ' + r.error.code + ' ' + r.error.message);
+42:      const hash = sha([r.next, r.report]); if (result && result !== hash) throw Error(label + ': result changed between samples'); result = hash;
+43:      strayed = r.next.npcs.filter(n => n.ntr.strayed).length; times.push(ms);
+44:    }
+45:    if (sha(input) !== before) throw Error(label + ': input changed');
+46:    const samples = times.slice(1 + WARMUPS), sorted = [...samples].sort((a, b) => a - b);
+47:    return { label, npcs: input.npcs.length, strayed, cold: times[0], warmups: WARMUPS, count: SAMPLES, median: (sorted[99] + sorted[100]) / 2, p95: sorted[189], max: sorted[199], resultSha256: result, samples };
+48:  });
+49:}
+50:`;
+51:const esbuild = createRequire(join(worktree, 'package.json'))('esbuild');
+52:const file = join(mkdtempSync(join(tmpdir(), 'end-week-timing-')), 'bundle.mjs');
+53:esbuild.buildSync({ stdin: { contents: entry, loader: 'ts', resolveDir: join(worktree, 'packages/simulation/src/__tests__') }, bundle: true, platform: 'node', format: 'esm', outfile: file, logLevel: 'error' });
+54:const { cpus, release, totalmem } = await import('node:os'), utcStart = new Date().toISOString();
+55:const rows = (await import(pathToFileURL(file).href)).measure(), met = rows.every(row => row.median < 50);
+56:writeFileSync(output, JSON.stringify({ head: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), status: git('status', '--porcelain'), utcStart, utcEnd: new Date().toISOString(),
+57:  machine: { cpu: cpus()[0].model, logical: cpus().length, memory: totalmem(), os: process.platform + ' ' + release(), node: process.version },
+58:  method: 'Full END_WEEK command on a fresh clone per sample; clone, validation and hashing outside the timer.', capMedianMs: 50, met, rows }, null, 2) + '\n');
+59:for (const { samples, ...row } of rows) console.log(JSON.stringify(row));
+60:console.log('met ' + met); if (!met) process.exitCode = 1;
+61:
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T03:26:44.517Z
+
+Phase completed: r2-read-timing
+UTC end: 2026-12-23T03:26:44.518Z

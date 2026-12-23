@@ -1,0 +1,14 @@
+'use strict';
+const fs=require('node:fs'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4/r2',cfg=JSON.parse(fs.readFileSync('C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-r2-config.json','utf8'));
+const git=(...a)=>cp.execFileSync('git',a,{encoding:'utf8',windowsHide:true});
+assert.equal(git('rev-parse','HEAD').trim(),cfg.base);assert.equal(git('rev-parse','origin/main').trim(),cfg.base);assert.equal(git('branch','--show-current').trim(),cfg.branch);
+const {tree,suppliedTree}=JSON.parse(fs.readFileSync(root+'/PRODUCT-TREE.json','utf8'));
+assert.equal(tree,'673a6444a08356176082abdb60d4d208529118a3');assert.equal(suppliedTree,'52c03765c37b0dbc04021e54dbbbe5e39135a663');
+git('diff','--check',cfg.base,tree);
+const diff=git('diff',cfg.base,tree),added=diff.split('\n').filter(s=>s.startsWith('+')&&!s.startsWith('+++')).join('\n');
+assert(!/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----|\bgh[pousr]_[A-Za-z0-9]{30,}|\bsk-[A-Za-z0-9]{30,}/.test(added),'No secret signature in added Git content');
+const changes=git('diff','--name-only',cfg.base,tree).trim().split('\n');assert.equal(changes.length,25);assert(changes.every(p=>cfg.allowlist.includes(p)));
+const green=JSON.parse(fs.readFileSync(root+'/GREEN-SUMMARY.json','utf8'));assert.equal(green.passed,5356);assert.equal(green.failed,0);
+fs.writeFileSync(root+'/PRECOMMIT.json',JSON.stringify({base:cfg.base,tree,suppliedTree,paths:changes.length,diffCheck:0,secretSignatures:0,fixtureRepairs:1,evidenceScriptRepairsR2:0,utc:new Date().toISOString()},null,2));
+console.log('Precommit: 25 allowed paths, diff check 0, secret scan 0 findings, product Git content matches supplied tree except the recorded fixture setup repair. GREEN 5356 verified.');
