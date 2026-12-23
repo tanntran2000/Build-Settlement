@@ -949,6 +949,7 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
             if(npcOutfit&&(d.slot==='set')!==(d.style!=='casual'))fail(ref,'style','casual outfits are single pieces; work and lewd outfits are sets');
             if(npcOutfit&&!plain)text(d.group,ref,'group');
             if(d.rarity!=='common'&&!plain)skill(d.secondaryStat,ref,'secondaryStat');
+            if(npcOutfit&&d.rarity==='common'&&d.secondaryStat!==undefined)fail(ref,'secondaryStat','rare or better work outfits only');
             if(d.kind==='npc'&&d.regen!==undefined)fail(ref,'regen','Player only');
             if(d.kind==='player')nonnegative(d.regen,ref,'regen');
             if(d.rarity==='legendary')text(d.trait,ref,'trait');

@@ -49,6 +49,8 @@ it.each([
   ['a casual item with a group', 'rare-top', { group: 'field' }],
   ['a work item without a group', 'rare-craft-set', { group: undefined }],
   ['a work item without a skill', 'rare-craft-set', { mainStat: undefined }],
+  ['a common work item with a secondary skill', 'common-craft-set', { secondaryStat: 'medical' }],
+  ['an old common work item with a secondary skill', 'common-set-npc', { secondaryStat: 'negotiation' }],
   ['an unknown group', 'rare-craft-set', { group: 'sea' }],
   ['an NPC outfit without a style', 'rare-top', { style: undefined }],
   ['a Player outfit with a style', 'common-top', { style: 'casual' }],

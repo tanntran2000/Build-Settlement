@@ -26,7 +26,9 @@ it('preserves 18 historical non-Legendary and four Legendary definitions byte fo
   // P7-DESC D3 gives the four NPC outfits a style: rare-top, rare-bottom and rare-shoes lose their skills, rare-set keeps them.
   const restyled=['rare-top','rare-bottom','rare-shoes','rare-set'];
   expect(hash(Object.fromEntries(originalIds.filter(id=>!restyled.includes(id)).map(id=>[id,core.ITEM_CATALOG[id]])))).toBe('7324ee5afb959ca5ad135dfe46307d9ab43c975479941b9cdc72ac44b5857dd5');
-  expect(restyled.map(id=>[core.ITEM_CATALOG[id].style,core.ITEM_CATALOG[id].mainStat])).toEqual([['casual',undefined],['casual',undefined],['casual',undefined],['work','management']]);
+  const piece=(slot:string,name:string)=>({name,category:'outfit',rarity:'rare',kind:'npc',slot,style:'casual',exposure:0,comfort:2,beauty:5,basePriceMilli:15000});
+  expect(restyled.map(id=>core.ITEM_CATALOG[id])).toStrictEqual([piece('top','Fine Top'),piece('bottom','Fine Bottom'),piece('shoes','Fine Shoes'),
+    {name:'Steward Set',category:'outfit',rarity:'rare',kind:'npc',slot:'set',mainStat:'management',secondaryStat:'negotiation',style:'work',group:'field',exposure:0,comfort:0,beauty:0,basePriceMilli:45000}]);
 });
 it('gives each new definition the approved id, stats, name, regen and price', () => {
   const newDefinitions=Object.entries(core.ITEM_CATALOG).filter(([id])=>/-(player|npc)$/.test(id));
