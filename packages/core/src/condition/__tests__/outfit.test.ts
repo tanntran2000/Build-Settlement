@@ -38,7 +38,7 @@ it('D3_O03 style, comfort and beauty come from top, bottom and shoes divided by 
   expect(outfit(fixture(['epic-top-npc', 'epic-bottom-npc', 'epic-shoes-npc']))).toMatchObject({ style: 'casual', comfort: 3, beauty: 10 });
   expect(outfit(fixture(['rare-top', 'rare-bottom', 'rare-shoes']))).toMatchObject({ style: 'casual', comfort: 2, beauty: 5 });
   expect(outfit(fixture(['epic-top-npc', 'common-bottom-npc']))).toMatchObject({ style: 'casual', comfort: 1, beauty: 4 });
-  expect(outfit(fixture(['rare-lewd-set']))).toMatchObject({ style: 'lewd', comfort: 0, beauty: 0 });
+  expect(outfit(fixture(['rare-lewd-set']))).toMatchObject({ style: 'lewd', comfort: 0, beauty: 5 });
   expect(outfit(fixture(['rare-set']))).toMatchObject({ style: 'work', comfort: 0, beauty: 0 });
 });
 it.each([

@@ -13,12 +13,13 @@ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
 import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
 import { answerSecret } from './npc-secret-command.js';
 import { setBasic } from './npc-basics-command.js';
+import { executeCareCommand, CARE_COMMAND_TYPES, type CareCommandType } from './npc-care-command.js';
 import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
-  | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | CareCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
@@ -46,6 +47,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return type === 'ANSWER_REFUSAL' ? answerRefusal(session, raw as Record<string, unknown>)
       : executeNpcInteractionCommand(session, raw as Record<string, unknown>);
+  }
+  if (CARE_COMMAND_TYPES.includes(type as CareCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeCareCommand(session, type as CareCommandType, raw);
   }
   if (NTR_COMMAND_TYPES.includes(type as NtrCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');

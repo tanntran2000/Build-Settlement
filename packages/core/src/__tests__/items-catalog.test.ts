@@ -10,12 +10,12 @@ it('validates every definition and freezes the catalog and TRIAL values', async 
   const frozen = (v: unknown) => { if(v && typeof v==='object'){expect(Object.isFrozen(v)).toBe(true);Object.values(v).forEach(frozen);} };
   frozen(ITEM_CATALOG); frozen(ITEM_TRIAL);
 });
-it('contains 76 wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 3 potions and 15 materials', async () => {
+it('contains 76 wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 3 potions, 5 care items and 15 materials', async () => {
   const defs=Object.values((await api()).ITEM_CATALOG);
   const worn=defs.filter(d=>!['material','consumable'].includes(d.category));
   expect(worn).toHaveLength(76);
   for(const [r,n] of Object.entries({common:24,rare:24,epic:24,legendary:4}))expect(worn.filter(d=>d.rarity===r)).toHaveLength(n);
-  expect(defs.filter(d=>d.category==='consumable').map(d=>d.name)).toEqual(['Heal Potion I','Heal Potion II','Heal Potion III']);
+  expect(defs.filter(d=>d.category==='consumable').map(d=>d.name)).toEqual(['Heal Potion I','Heal Potion II','Heal Potion III','Ointment I','Ointment II','Ointment III','Fresh Perfume','Rose Perfume']);
   expect(defs.filter(d=>d.category==='material')).toHaveLength(15);
   expect(defs.filter(d=>d.category==='material').map(d=>d.name)).toEqual(expect.arrayContaining(['Green Leaf','Red Leaf','Purple Leaf']));
 });

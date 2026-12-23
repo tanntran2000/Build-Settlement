@@ -159,7 +159,7 @@ it('detects a changed value in a cloned catalog using the pinned catalog hash', 
 
 it('pins ITEM_CATALOG for P6-A', async () => {
   const { ITEM_CATALOG }=await import('../trial/items.js');
-  expect(catalogHash(ITEM_CATALOG)).toBe('4ff42325c553d5c3a0ac30ef665a7e765d7c4a9d6c76957fc2be7954c133e68f');
+  expect(catalogHash(ITEM_CATALOG)).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
 });
 it('pins ITEM_TRIAL for P6-A', async () => {
   const { ITEM_TRIAL }=await import('../trial/items.js');

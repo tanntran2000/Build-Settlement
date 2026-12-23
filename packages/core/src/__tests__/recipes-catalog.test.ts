@@ -69,9 +69,9 @@ it.each([
   const copy=loadItems();copy.definitions[id].family=family;
   expect(()=>validation.validateItems(copy)).toThrow(message);
 });
-it('validates all 59 recipes and recursively freezes both public views', () => {
+it('validates all 62 recipes and recursively freezes both public views', () => {
   const copy=load();expect(validation.validateRecipes(copy)).toEqual({recipes:core.RECIPES,CRAFT_TRIAL:core.CRAFT_TRIAL});
-  expect(Object.keys(core.RECIPES)).toHaveLength(59);
+  expect(Object.keys(core.RECIPES)).toHaveLength(62);
   const frozen=(value:unknown)=>{if(value&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);Object.values(value).forEach(frozen);}};
   frozen(core.RECIPES);frozen(core.CRAFT_TRIAL);
 });
@@ -86,8 +86,8 @@ it('contains eight 2-to-1 same-family one-tier refinements and no Legendary outp
     expect(r.feeMilli).toBe(output.rarity==='rare'?1000:3000);
   }
 });
-it('contains 50 upgrades keeping slot and wearer with one matching material', () => {
-  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(50);
+it('contains 52 upgrades keeping slot and wearer with one matching material', () => {
+  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(52);
   for(const [id,r] of upgrade){
     expect(id).toBe(`upgrade-${r.output}`);expect(r.inputs).toHaveLength(2);expect(r.inputs.map(i=>i.count)).toEqual([1,1]);
     const item=core.ITEM_CATALOG[r.inputs[0].defId],material=core.ITEM_CATALOG[r.inputs[1].defId],output=core.ITEM_CATALOG[r.output];
@@ -98,8 +98,9 @@ it('contains 50 upgrades keeping slot and wearer with one matching material', ()
     expect(r.feeMilli).toBe(output.category==='consumable'?(output.rarity==='rare'?2000:4000):(output.rarity==='rare'?3000:8000));
   }
 });
-it('brews exactly one fixed Heal Potion I from two Green Leaves', () => {
-  load();expect(Object.entries(core.RECIPES).filter(([,r])=>r.kind==='fixed')).toEqual([['brew-heal-potion-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'heal-potion-1',feeMilli:1000}]]);
+it('brews exactly one fixed Heal Potion I and one fixed Ointment I, each from two Green Leaves', () => {
+  load();expect(Object.entries(core.RECIPES).filter(([,r])=>r.kind==='fixed')).toEqual([['brew-heal-potion-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'heal-potion-1',feeMilli:1000}],
+    ['brew-ointment-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'ointment-1',feeMilli:1000}]]);
 });
 it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store', () => {
   load();for(const r of Object.values(core.RECIPES)){
@@ -109,7 +110,7 @@ it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store', 
   }
 });
 it('pins RECIPES and the exact CRAFT_TRIAL decision', () => {
-  load();expect(hash(core.RECIPES)).toBe('01bcbd1f161613006bc4374f0e91e228d8bf7a4c3b99a783e8803270734918d8');
+  load();expect(hash(core.RECIPES)).toBe('8c14ae1a6025a0bf54b43fb2065f04ee1ee07069c796ed8dd2de5b8d1ba2bcd5');
   expect(hash(core.CRAFT_TRIAL)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
   expect(core.CRAFT_TRIAL).toEqual({marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}});
 });
@@ -120,6 +121,10 @@ it('looks up the output rarity of each recipe and refuses an unknown id', () => 
 });
 const malformed: {name:string;id:string;change:(r:any)=>void;field:string;rule:string}[] = [
   {name:'wrong upgrade family',id:'upgrade-rare-ring-player',change:r=>r.inputs[1].defId='silver',field:'inputs',rule:'material family must be mineral'},
+  {name:'ointment from a potion',id:'upgrade-ointment-2',change:r=>r.inputs[0].defId='heal-potion-1',field:'output',rule:'upgrade must preserve slot and kind'},
+  {name:'potion from an ointment',id:'upgrade-heal-potion-3',change:r=>r.inputs[0].defId='ointment-2',field:'output',rule:'upgrade must preserve slot and kind'},
+  {name:'wrong ointment fee',id:'upgrade-ointment-3',change:r=>r.feeMilli=8000,field:'feeMilli',rule:'must equal TRIAL fee 4000'},
+  {name:'perfume without a fee',id:'brew-ointment-1',change:r=>r.output='fresh-perfume',field:'feeMilli',rule:'no TRIAL fee for output'},
   {name:'unknown input',id:'upgrade-rare-ring-player',change:r=>r.inputs[0].defId='missing',field:'inputs.0.defId',rule:'unknown item id'},
   {name:'unknown output',id:'upgrade-rare-ring-player',change:r=>r.output='missing',field:'output',rule:'unknown item id'},
   {name:'Legendary output',id:'upgrade-rare-ring-player',change:r=>r.output='crown-of-embers',field:'output',rule:'Legendary output is forbidden'},

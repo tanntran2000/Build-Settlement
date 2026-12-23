@@ -1014,7 +1014,8 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
         if(recipe.kind==='upgrade'){
             if(inputs.length!==2||recipe.inputs.some(input=>input.count!==1)||inputs[0].category==='material'||inputs[1].category!=='material')fail(ref,'inputs','upgrade requires 1 item and 1 material');
             const item=inputs[0],material=inputs[1];
-            const potions=item.category==='consumable'&&output.category==='consumable';
+            const line=(id:string)=>id.replace(/-\d$/,'');
+            const potions=item.category==='consumable'&&output.category==='consumable'&&line(recipe.inputs[0].defId)===line(recipe.output);
             if(!potions&&(!item.slot||item.slot!==output.slot||item.kind!==output.kind))fail(ref,'output','upgrade must preserve slot and kind');
             if(material.family!==outputFamily)fail(ref,'inputs',`material family must be ${outputFamily}`);
             if(material.rarity!==output.rarity)fail(ref,'inputs','material rarity must equal output rarity');
@@ -1026,7 +1027,7 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
         if(!allowed.length||recipe.workshops.some(workshop=>!allowed.includes(workshop)))fail(ref,'workshops',`${outputFamily} recipes require ${allowed.join(' or ')}`);
         let expectedFee:number|undefined;
         if(output.category==='consumable'){
-            const tier=/^heal-potion-([123])$/.exec(recipe.output)?.[1] as '1'|'2'|'3'|undefined;
+            const tier=/^(?:heal-potion|ointment)-([123])$/.exec(recipe.output)?.[1] as '1'|'2'|'3'|undefined;
             if(tier)expectedFee=trial.fees.potion[tier];
         } else if(recipe.kind!=='fixed')expectedFee=trial.fees[recipe.kind][output.rarity as 'rare'|'epic'];
         if(expectedFee===undefined)fail(ref,'feeMilli','no TRIAL fee for output');

@@ -61,6 +61,13 @@ export function parseItemCount(text:string,available:number):number|null {
   if(!/^\d+$/.test(text))return null;const count=Number(text);
   return Number.isSafeInteger(count)&&count>0&&count<=available?count:null;
 }
+// Care items are for NPCs only, so the Player gets no Use button for them.
+export function careLine(defId:string):string|null {
+  const {ointment,perfume,perfumeWeeks,clearsPermanent}=NPC_CONDITION.care;
+  if(Object.hasOwn(ointment,defId))return `One body part: wear −${ointment[defId as keyof typeof ointment]}${clearsPermanent.some(id=>id===defId)?', and clears permanent wear':''}`;
+  return Object.hasOwn(perfume,defId)?`Scent ${perfume[defId as keyof typeof perfume]==='rose'?'Alluring':'Pleasant'} for ${perfumeWeeks} weeks`:null;
+}
+export const CARE_ITEMS=[...Object.keys(NPC_CONDITION.care.ointment),...Object.keys(NPC_CONDITION.care.perfume)];
 export function potionShop(state:TileTrialState,tileId:string):boolean {
   const b=state.tiles.find(t=>t.id===tileId)?.building;if(!b?.enabled)return false;
   if(b.typeId==='drug-store')return true;
@@ -128,7 +135,8 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
 }
 
 function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
-  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working),equipped=state.society!.items.equipped;
+  // A patient misses her post for the week of her surgery.
+  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working&&n.condition.surgeryWeek!==state.world.week),equipped=state.society!.items.equipped;
   const worn=npc?Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]):[];
   return {npc,worn};
 }

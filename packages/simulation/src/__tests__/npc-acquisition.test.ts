@@ -70,7 +70,7 @@ describe('P7-B weekly acquisition', () => {
     refuse(capped, 'BUY_NPC', { ...guild, homeTileId: 'house-5' }, 'NPC_CAP');
   });
 
-  it('refuses a posted slave with two items and storage at 9/10, then sells with one item at 60 percent', () => {
+  it('refuses a posted slave with two items and storage at 9/10, then sells with one item at 60 percent of her value, less her condition', () => {
     const bought = succeeded(market(), 'BUY_NPC', { source: 'slave-market', slot: 0, homeTileId: 'estate-2' }).next;
     const npcId = bought.npcs[0].character.id;
     const posted = succeeded(bought, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
@@ -82,7 +82,7 @@ describe('P7-B weekly acquisition', () => {
     refuse(posted, 'RELEASE_NPC', { npcId }, 'STORAGE_FULL');
     delete items.equipped[npcId].necklace;
     const sold = succeeded(posted, 'SELL_NPC', { npcId }).next;
-    expect(stock(sold).gold - stock(posted).gold).toBe(Math.round(npcValueMilli(posted.npcs[0], 'slave-market', false) * 0.6));
+    expect(stock(sold).gold - stock(posted).gold).toBe(Math.round(npcValueMilli(posted.npcs[0], 'slave-market', false) * 0.6 * 0.95));
     expect(stock(sold).gold - stock(posted).gold).toBe(npcSellMilli(posted.npcs[0]));
     expect([sold.npcs, sold.profiles, sold.city.society!.items.equipped]).toStrictEqual([[], [], {}]);
     expect(sold.city.society!.items.storage).toStrictEqual([...items.storage, {

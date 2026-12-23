@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as core from '../../index.js';
 import { CatalogError, type NpcGeneratorCatalog } from '../../data/validate.js';
 import type { AcquisitionSource } from '../npc-generator.js';
+import { freshCondition } from '../../condition/rules.js';
 
 const api = core as typeof core & Pick<typeof import('../../index.js'),
   'generateNpc' | 'isNpcHousehold' | 'npcValueMilli' | 'npcSellMilli' | 'validateNpcGenerator' | 'NPC_GENERATOR_CATALOG' | 'P7B_TRIAL'>;
@@ -166,7 +167,7 @@ describe('seeded NPC generation', () => {
     expect(market).toBeGreaterThan(auction);
   });
 
-  it('prices skills, Beauty and experience monotonically with whole-Gold rounding and 60 percent sale', () => {
+  it('prices skills, Beauty and experience monotonically with whole-Gold rounding and a sale near 60 percent', () => {
     const { npc } = generator()(0, 1, 'auction-house', 0);
     npc.character.skills = { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 };
     npc.life.beauty = 0;
@@ -178,7 +179,7 @@ describe('seeded NPC generation', () => {
     expect(api.npcValueMilli(npc, 'slave-market', false)).toBe(10000);
     expect(api.npcValueMilli(npc, 'guild', false)).toBe(6000);
     expect(api.npcValueMilli(npc, 'auction-house', true)).toBe(40000);
-    expect(api.npcSellMilli(npc)).toBe(7200);
+    expect(api.npcSellMilli(npc)).toBe(7560);
     const skills = structuredClone(npc);
     skills.character.skills.technical = 70;
     const beauty = structuredClone(npc);
@@ -191,6 +192,40 @@ describe('seeded NPC generation', () => {
     skills.character.skills.technical += 1;
     expect(value(skills)).toBeGreaterThanOrEqual(13000);
     expect(api.NPC_GENERATOR_CATALOG.price.conditionFactor).toBe(1);
+  });
+});
+
+function worth12000() {
+  const { npc } = generator()(0, 1, 'auction-house', 0);
+  npc.character.skills = { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 }; npc.life.beauty = 0; npc.life.mind = 0;
+  for (const key of Object.keys(npc.life.sexExp) as (keyof typeof npc.life.sexExp)[]) npc.life.sexExp[key] = { level: 'novice', exp: 0 };
+  npc.condition = freshCondition(); return npc;
+}
+const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
+describe('sale value by condition', () => {
+  it.each([
+    [[0, 0, 0, 0, 0], 7560], [[24, 24, 24, 24, 24], 7560], [[25, 25, 25, 25, 24], 7560], [[25, 25, 25, 25, 25], 6840], [[30, 30, 30, 30, 30], 6840], [[0, 0, 0, 50, 100], 6840],
+    [[49, 49, 49, 49, 49], 6840], [[50, 50, 50, 50, 50], 6019], [[60, 60, 60, 60, 60], 6019], [[74, 74, 74, 74, 74], 6019], [[75, 75, 75, 75, 75], 5472], [[80, 80, 80, 80, 80], 5472], [[100, 100, 100, 100, 100], 5472],
+  ])('D4_P01 an NPC worth 12,000 with wear %j sells for %i', (wear, milli) => {
+    const npc = worth12000(); parts.forEach((part, index) => { npc.condition.parts[part].wear = wear[index]; });
+    expect([api.npcValueMilli(npc, 'auction-house', false), api.npcSellMilli(npc)]).toStrictEqual([12000, milli]);
+  });
+  it('D4_P02 scent alone moves the price: rose is neutral, fresh is Pleasant, a permanent part is Heavy, a high Mind is Alluring', () => {
+    const sell = (edit: (npc: ReturnType<typeof worth12000>) => void) => { const npc = worth12000(); edit(npc); return api.npcSellMilli(npc); };
+    expect(sell(npc => { npc.condition.perfume = { kind: 'rose', untilWeek: 9 }; })).toBe(7200);
+    expect(sell(npc => { npc.life.mind = 80; })).toBe(7200);
+    expect(sell(npc => { Object.assign(npc.condition.parts.ass, { wear: 80, permanent: true }); })).toBe(6840);
+    expect(sell(npc => { parts.forEach(part => { npc.condition.parts[part].wear = 60; }); npc.condition.perfume = { kind: 'fresh', untilWeek: 9 }; })).toBe(6653);
+  });
+  it('D4_P03 buying prices ignore condition, and buying then selling loses Gold for 50 seeds', () => {
+    const rows: number[] = [];
+    for (let seed = 0; seed < 50; seed++) for (const source of ['guild', 'slave-market', 'auction-house'] as const) {
+      const { npc } = generator()(seed, 1, source, 0), value = api.npcValueMilli(npc, source, false);
+      rows.push(value, api.npcValueMilli(npc, source, true));
+      npc.condition = freshCondition(); expect(api.npcValueMilli(npc, source, false)).toBe(value);
+      npc.condition.perfume = { kind: 'fresh', untilWeek: 9 }; expect(api.npcSellMilli(npc)).toBeLessThan(value);
+    }
+    expect(sha(rows)).toBe('81b970c62b240babd0e7679a449508a8f6fefe75903dacdeb40fea61c23cf57c');
   });
 });
 
