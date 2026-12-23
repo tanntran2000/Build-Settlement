@@ -32,7 +32,7 @@ it('D3_I01 gives all 30 NPC outfits the approved style and values', () => {
       expect(d.secondaryStat).toBe(rarity === 'common' ? undefined : secondary);
     }
     const lewd = ITEM_CATALOG[`${rarity}-lewd-set`];
-    expect(lewd).toMatchObject({ category: 'outfit', kind: 'npc', slot: 'set', rarity, style: 'lewd', exposure: 3, comfort: 0, beauty: 0,
+    expect(lewd).toMatchObject({ category: 'outfit', kind: 'npc', slot: 'set', rarity, style: 'lewd', exposure: 3, comfort: 0, beauty: [2, 5, 10][index],
       basePriceMilli: [15000, 45000, 120000][index] });
     for (const key of ['mainStat', 'secondaryStat', 'group']) expect(Object.hasOwn(lewd, key)).toBe(false);
   }

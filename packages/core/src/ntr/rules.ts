@@ -28,6 +28,8 @@ export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc
   npc.ntr.choice = null;
 }
 export function ntrPostAbsent(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, workWeek: number, seed: number): boolean {
+  // A patient keeps her bed for the whole week, on the route or not.
+  if (npc.condition.surgeryWeek === workWeek) return true;
   if (!onRoute(session, npc)) return false;
   if (npc.ntr.planned?.week === workWeek && npc.ntr.planned.kind === 'encounter') return true;
   const percent = npc.ntr.letGo ? NPC_NTR.letGo.skipPercent

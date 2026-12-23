@@ -141,7 +141,7 @@ it('describes NPC outfits on the card and nothing on other items', async () => {
   const v = await view(), lines = (id: string) => v.outfitLines(ITEM_CATALOG[id]);
   expect(lines('epic-top-npc')).toEqual(['Casual outfit', 'Exposure 1 · Comfort 3 · Beauty 10']);
   expect(lines('rare-craft-set')).toEqual(['Work outfit · Craft posts only', 'Exposure 0 · Comfort 0 · Beauty 0']);
-  expect(lines('rare-lewd-set')).toEqual(['Lewd outfit', 'Exposure 3 · Comfort 0 · Beauty 0']);
+  expect(lines('rare-lewd-set')).toEqual(['Lewd outfit', 'Exposure 3 · Comfort 0 · Beauty 5']);
   for (const id of ['common-top', 'common-set', 'common-weapon-npc', 'iron']) expect(lines(id)).toEqual([]);
 });
 it('lists the basic set of an NPC with her exposure and state', async () => { // D3_V02

@@ -117,6 +117,17 @@ test('C2 operating Hospital and worker-free Drug Store sell potions; inventory U
   expect(await exportLife(page)).toEqual(s);await go(page,'city');await page.getByRole('button',{name:'Select slum-1',exact:true}).click();shop=page.getByRole('region',{name:'Potion shop',exact:true});
   await shop.getByRole('button',{name:'Buy Heal Potion III',exact:true}).click();expect(await exportLife(page)).toEqual(act(s,'BUY_POTION',{tileId:'slum-1',potion:3}));
 });
+test('D4 Drug Store sells care items for NPCs, lists them apart and explains a refused purchase',async({page})=>{
+  let s=funded();s.player.purse.moneyMilli=8000;s=act(s,'BUILD',{tileId:'slum-1',typeId:'drug-store'});
+  await importLife(page,s);await go(page,'city');await page.getByRole('button',{name:'Select slum-1',exact:true}).click();
+  const shop=page.getByRole('region',{name:'Care for NPCs',exact:true}),care=page.getByRole('region',{name:'Care items',exact:true});await expect(care).toHaveCount(0);
+  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).focus();await page.keyboard.press('Enter');s=act(s,'BUY_CARE',{tileId:'slum-1',defId:'ointment-1'});
+  await shop.getByRole('button',{name:'Buy Fresh Perfume',exact:true}).click();s=act(s,'BUY_CARE',{tileId:'slum-1',defId:'fresh-perfume'});
+  await expect(care.getByRole('listitem')).toHaveText([/^Ointment I\s*One body part: wear −10$/,/^Fresh Perfume\s*Scent Pleasant for 4 weeks$/]);await expect(care.getByRole('button')).toHaveCount(0);
+  await expect(page.getByRole('region',{name:'Potion inventory',exact:true})).toHaveCount(0);
+  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).click();await expect(page.getByText('Not enough Money.',{exact:true})).toBeVisible();
+  expect(await exportLife(page)).toEqual(s);
+});
 function crowdedReport(){
   let seed=1;while(seed<200&&(!drawItemRarity(ITEM_TRIAL.materialOddsBps,itemRandom(seed,1,'material'))||!drawItemRarity(ITEM_TRIAL.findOddsBps,itemRandom(seed,1,'find'))))seed++;
   if(seed===200)throw Error('No seeded item report');let s=funded(seed);s.player.purse.moneyMilli=12000;s.npcs[0].character.skills.management=40;s.npcs[0].character.skills.combat=30;s=act(s,'BUILD',{tileId:'ore-1',typeId:'mine'});s=act(s,'ASSIGN_NPC',{npcId:s.npcs[0].character.id,tileId:'ore-1'});

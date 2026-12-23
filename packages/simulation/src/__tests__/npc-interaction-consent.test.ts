@@ -362,6 +362,7 @@ it('a Date gains affection from outfit beauty', () => { // D3_K02
   const bare = gain([]);
   expect(gain(['epic-top-npc', 'epic-bottom-npc', 'epic-shoes-npc'])).toBe(bare + 2); expect(gain(['rare-top', 'rare-bottom', 'rare-shoes'])).toBe(bare + 1);
   expect(gain(['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'])).toBe(bare); expect(gain(['common-lewd-set'])).toBe(bare);
+  expect(gain(['rare-lewd-set'])).toBe(bare + 1); expect(gain(['epic-lewd-set'])).toBe(bare + 2); // Owner, 2026-12-23: lewd sets are as beautiful as casual ones.
 });
 it('an alluring NPC gains affection 2 from accepted Intimacy, not from forced', () => { // D3_K03
   const affection = (s: S) => npc(s).character.relationshipToPlayer.affection;

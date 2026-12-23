@@ -1030,6 +1030,59 @@
       ],
       "output": "epic-lewd-set",
       "feeMilli": 8000
+    },
+    "upgrade-ointment-2": {
+      "kind": "upgrade",
+      "workshops": [
+        "hospital",
+        "drug-store"
+      ],
+      "inputs": [
+        {
+          "defId": "ointment-1",
+          "count": 1
+        },
+        {
+          "defId": "red-leaf",
+          "count": 1
+        }
+      ],
+      "output": "ointment-2",
+      "feeMilli": 2000
+    },
+    "upgrade-ointment-3": {
+      "kind": "upgrade",
+      "workshops": [
+        "hospital",
+        "drug-store"
+      ],
+      "inputs": [
+        {
+          "defId": "ointment-2",
+          "count": 1
+        },
+        {
+          "defId": "purple-leaf",
+          "count": 1
+        }
+      ],
+      "output": "ointment-3",
+      "feeMilli": 4000
+    },
+    "brew-ointment-1": {
+      "kind": "fixed",
+      "workshops": [
+        "hospital",
+        "drug-store"
+      ],
+      "inputs": [
+        {
+          "defId": "green-leaf",
+          "count": 2
+        }
+      ],
+      "output": "ointment-1",
+      "feeMilli": 1000
     }
   },
   "CRAFT_TRIAL": {

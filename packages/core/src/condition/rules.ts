@@ -48,6 +48,12 @@ export function applyWearWeek(part: PartCondition, harassments: number, restWeek
   const permanent = part.permanent || worn >= rules.permanentWeeks;
   return { ...part, wear, worn: permanent ? 0 : worn, permanent, load: 0 };
 }
+// Below the last level there is no count of worn weeks to continue.
+export function treatPart(part: PartCondition, amount: number, clearsPermanent: boolean): PartCondition {
+  const high = NPC_CONDITION.wear.levels[2], permanent = part.permanent && !clearsPermanent;
+  const wear = Math.max(permanent ? high : 0, part.wear - amount);
+  return { ...part, wear, permanent, worn: wear < high ? 0 : part.worn };
+}
 // Callers own the condition; the marks array is replaced, never edited in place.
 export function addMark(condition: NpcCondition, mark: NpcMark): void {
   condition.marks = [...condition.marks, mark].slice(-NPC_CONDITION.marks.max);
