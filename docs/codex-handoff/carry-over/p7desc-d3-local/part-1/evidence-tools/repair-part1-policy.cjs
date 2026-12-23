@@ -1,0 +1,15 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const root=__dirname,delivery=path.join(root,'delivery'),packet=path.join(delivery,'part-1'),backup=path.join(delivery,'part-1-before-policy-repair');assert(!fs.existsSync(backup));fs.cpSync(packet,backup,{recursive:true,force:false,errorOnExist:true});
+const write=(name,text)=>fs.writeFileSync(path.join(packet,name),text.replace(/(?:\r?\n)+$/,'')+'\n','utf8');
+const status=JSON.parse(fs.readFileSync(path.join(packet,'STATUS.json'),'utf8'));status.evidenceScriptRepairsUsed=1;status.evidenceScriptRepair='PowerShell -File was blocked by local execution policy. Retry uses -ExecutionPolicy Bypass for this read-only verifier process only; persistent system policy and checks are unchanged.';write('STATUS.json',JSON.stringify(status,null,2));
+let report=fs.readFileSync(path.join(packet,'REPORT.md'),'utf8');report=report.replace('evidence/packaging-script 0/1.','evidence/packaging-script 1/1. '+status.evidenceScriptRepair+' The pre-repair packet is preserved in part-1-before-policy-repair.');write('REPORT.md',report);
+let matrix=fs.readFileSync(path.join(packet,'BULLET-TO-TEST.md'),'utf8');matrix+='\nPart 1 correction: evidence/packaging repair 1/1 is now used for the PowerShell invocation policy, not for either machine-offline cut-off. Product/test patches remain unchanged.\n';write('BULLET-TO-TEST.md',matrix);
+let readme=fs.readFileSync(path.join(packet,'README.md'),'utf8');readme+='\nPowerShell invocation on this machine: powershell.exe -NoProfile -ExecutionPolicy Bypass -File evidence-tools/verify-manifest.ps1. This setting applies only to that verifier process. Node manifest readback also passes. One allowed evidence invocation repair was used; offline cut-offs consume none.\n';write('README.md',readme);
+fs.copyFileSync(path.join(delivery,'remaining-order-runner/part1-powershell-readback.txt'),path.join(packet,'runner/part1-powershell-readback-initial.txt'));
+fs.copyFileSync(__filename,path.join(packet,'evidence-tools/repair-part1-policy.cjs'));
+const walk=dir=>fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>{const file=path.join(dir,e.name);return e.isDirectory()?walk(file):[file];});const files=walk(packet).filter(f=>path.basename(f)!=='SHA256SUMS.txt').sort();const email=/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;
+for(const file of files){assert(fs.statSync(file).size<5000000);assert(!/trace\.zip$/i.test(file));assert(!email.test(fs.readFileSync(file).toString('utf8')),file);}
+const sha=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');write('SHA256SUMS.txt',files.map(f=>sha(f)+'  '+path.relative(packet,f).replaceAll('\\','/')).join('\n'));
+for(const line of fs.readFileSync(path.join(packet,'SHA256SUMS.txt'),'utf8').trimEnd().split('\n'))assert.equal(sha(path.resolve(packet,line.slice(66))),line.slice(0,64));
+console.log(JSON.stringify({part:1,packet,backup,hashes:files.length,nodeReadback:true,evidenceScriptRepairsUsed:1,offlineCutoffsUseRepairs:false}));

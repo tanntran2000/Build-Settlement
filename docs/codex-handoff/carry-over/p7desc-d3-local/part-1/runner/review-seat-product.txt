@@ -1,0 +1,517 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-product
+UTC start: 2026-12-22T16:17:25.580Z
+
+UTC start: 2026-12-22T16:17:25.583Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa -- packages/core/src/condition/outfit.ts packages/core/src/condition/rules.ts packages/core/src/data/validate.ts packages/core/src/index.ts packages/core/src/interaction/rules.ts packages/core/src/trial/items.ts packages/simulation/src/character-life-command.ts packages/simulation/src/npc-basics-command.ts packages/simulation/src/npc-body-week.ts packages/simulation/src/npc-interaction-command.ts packages/simulation/src/workshop-operation.ts packages/ui/src/EquipmentView.svelte packages/ui/src/ItemCard.svelte packages/ui/src/items-view.ts
+STDOUT:
+diff --git a/packages/core/src/condition/outfit.ts b/packages/core/src/condition/outfit.ts
+new file mode 100644
+index 00000000..bbb51af2
+--- /dev/null
++++ b/packages/core/src/condition/outfit.ts
+@@ -0,0 +1,40 @@
++import { NPC_BONDS } from '../bonds/catalog.js';
++import type { CharacterLifeSessionState } from '../character/types.js';
++import { ITEM_CATALOG, type OutfitStyle, type Slot } from '../trial/items.js';
++import type { WorldNpc } from '../world/npc.js';
++import { NPC_CONDITION } from './catalog.js';
++import type { NpcCondition } from './types.js';
++
++export interface NpcOutfit {
++  style: OutfitStyle | null; exposure: number; comfort: number; beauty: number;
++  naked: boolean; braless: boolean; pantieless: boolean;
++}
++export type BasicPiece = keyof NpcCondition['basics'];
++export const BASIC_PIECES = ['rags', 'bra', 'panties'] as const satisfies readonly BasicPiece[];
++
++// What she wears right now. Rags are hidden under a full outfit, but still cover a partial one.
++export function npcOutfit(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): NpcOutfit {
++  const { equipped } = session.city.society!.items, { id } = npc.character, rules = NPC_CONDITION.exposure;
++  const worn = Object.hasOwn(equipped, id) ? equipped[id] : {}, { rags, bra, panties } = npc.condition.basics;
++  const pieces = (['set', 'top', 'bottom', 'shoes'] satisfies Slot[]).flatMap(slot => worn[slot] ? [ITEM_CATALOG[worn[slot].defId]] : []);
++  const covered = !!worn.set || (!!worn.top && !!worn.bottom), partial = !!worn.top || !!worn.bottom;
++  const naked = !covered && !rags && !partial;
++  const base = covered ? Math.max(...pieces.map(piece => piece.exposure ?? 0)) : rags ? rules.rags : partial ? rules.partial : rules.naked;
++  // A set covers all three places; single pieces share the score of a full outfit.
++  const score = (key: 'comfort' | 'beauty') => Math.floor(pieces.reduce((sum, piece) => sum + (piece[key] ?? 0), 0) / (worn.set ? 1 : 3));
++  return { style: pieces[0]?.style ?? null, exposure: Math.min(rules.cap, base + (bra ? 0 : rules.braless)),
++    comfort: score('comfort'), beauty: score('beauty'), naked, braless: !bra, pantieless: !panties };
++}
++export interface OutfitWeek { stress: number; obedience: number; arousal: number; trust: number; affection: number }
++// One closed week in what she wears at End Week. Naked replaces the two missing pieces.
++export function outfitWeek(npc: WorldNpc, outfit: NpcOutfit): OutfitWeek {
++  const { missing, lewd } = NPC_CONDITION, { lightMax, darkMin } = NPC_BONDS.arcs.road, { mind } = npc.life;
++  const road = mind < lightMax ? 'light' : mind < darkMin ? 'middle' : 'dark';
++  const total: OutfitWeek = { stress: -outfit.comfort, obedience: 0, arousal: 0, trust: 0, affection: 0 };
++  const states: Partial<Record<'light' | 'middle' | 'dark', Partial<OutfitWeek>>>[] = outfit.naked ? [missing.naked]
++    : [...(outfit.braless ? [missing.braless] : []), ...(outfit.pantieless ? [missing.pantieless] : [])];
++  const effects: (Partial<OutfitWeek> | undefined)[] = [...states.map(state => state[road]), outfit.style === 'lewd' && road === 'light' ? lewd.light : undefined,
++    states.length && npc.household.status === 'lifelong' ? missing.lifelong : undefined];
++  for (const effect of effects) for (const key of Object.keys(effect ?? {}) as (keyof OutfitWeek)[]) total[key] += effect![key]!;
++  return total;
++}
+diff --git a/packages/core/src/condition/rules.ts b/packages/core/src/condition/rules.ts
+index a4e60eab..d0e46f38 100644
+--- a/packages/core/src/condition/rules.ts
++++ b/packages/core/src/condition/rules.ts
+@@ -1,8 +1,10 @@
+ import { NPC_CONDITION } from './catalog.js';
++import { NPC_BONDS } from '../bonds/catalog.js';
+ import type { CharacterLifeSessionState } from '../character/types.js';
+ import type { NpcBody } from '../ntr/types.js';
+ import type { WorldNpc } from '../world/npc.js';
+-import type { NpcCondition, NpcMark, PartCondition } from './types.js';
++import { npcOutfit } from './outfit.js';
++import type { NpcCondition, NpcMark, PartCondition, Scent } from './types.js';
+ 
+ export function freshCondition(): NpcCondition {
+   const part = () => ({ wear: 0, worn: 0, permanent: false, load: 0, careWeek: null });
+@@ -27,6 +29,14 @@ export function meanWear(condition: NpcCondition): number {
+   const parts = Object.values(condition.parts);
+   return parts.reduce((sum, part) => sum + part.wear, 0) / parts.length;
+ }
++// The first match wins. lewd says whether she wears a lewd outfit.
++export function npcScent(npc: WorldNpc, lewd: boolean): Scent {
++  const { perfume } = npc.condition, rules = NPC_CONDITION.scent, mean = meanWear(npc.condition), { mind } = npc.life;
++  if (perfume) return perfume.kind === 'rose' ? 'alluring' : 'pleasant';
++  if (mean >= rules.heavyMean || Object.values(npc.condition.parts).some(part => part.permanent)) return 'heavy';
++  if (mind >= rules.alluringMind || (lewd && mind >= NPC_BONDS.arcs.road.darkMin)) return 'alluring';
++  return mean < rules.pleasantBelow ? 'pleasant' : 'neutral';
++}
+ // One closed week for one part. restWeek means that no part of this NPC was harassed.
+ export function applyWearWeek(part: PartCondition, harassments: number, restWeek: boolean): PartCondition {
+   const rules = NPC_CONDITION.wear, high = rules.levels[2], touched = part.load > 0 || harassments > 0;
+@@ -42,9 +52,10 @@ export function applyWearWeek(part: PartCondition, harassments: number, restWeek
+ export function addMark(condition: NpcCondition, mark: NpcMark): void {
+   condition.marks = [...condition.marks, mark].slice(-NPC_CONDITION.marks.max);
+ }
+-export function harassmentPercent(session: CharacterLifeSessionState, _npc: WorldNpc): number {
+-  const rules = NPC_CONDITION.harassment;
+-  return Math.min(rules.capPercent, rules.basePercent + session.city.society!.corruption / rules.corruptionDivisor);
++export function harassmentPercent(session: CharacterLifeSessionState, npc: WorldNpc): number {
++  const rules = NPC_CONDITION.harassment, outfit = npcOutfit(session, npc);
++  const scent = npcScent(npc, outfit.style === 'lewd') === 'alluring' ? NPC_CONDITION.scent.alluring.harassmentPercent : 0;
++  return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor);
+ }
+ export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
+   const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;
+diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+index 986f13a6..fc7b5d31 100644
+--- a/packages/core/src/data/validate.ts
++++ b/packages/core/src/data/validate.ts
+@@ -919,6 +919,8 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
+     if (!Object.keys(definitions).length) fail('items.json#catalog','definitions','expected nonempty object');
+     const rarity: Rule = (v,r,f) => { if(!['common','rare','epic','legendary'].includes(v as string)) fail(r,f,'expected one of common|rare|epic|legendary'); };
+     const skill = oneOf('management','technical','medical','combat','negotiation');
++    const upTo = (max:number):Rule => (v,r,f) => { nonnegative(v,r,f); if((v as number)>max)fail(r,f,`expected <= ${max}`); };
++    const outfitKeys = {style:oneOf('work','casual','lewd'),exposure:upTo(4),comfort:upTo(3),beauty:upTo(10)};
+     for (const [id,value] of Object.entries(definitions)) {
+         const ref = `items.json#${id}`;
+         if(!/^[a-z][a-z0-9-]*$/.test(id))fail(ref,'id','expected stable lowercase id');
+@@ -927,15 +929,26 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
+             kind:optional(oneOf('player','npc')),slot:optional(text),mainStat:optional(skill),secondaryStat:optional(skill),
+             regen:optional(nonnegative),exclusiveClass:optional(text),trait:optional(text),basePriceMilli:nonnegative,
+             building:optional(list(oneOf('mine','quarry','logging','weaver','sheep-pasture','herb-garden'))),
+-            family:optional(oneOf('metal','mineral','cloth','herb','paper'))})(d,ref,'');
++            family:optional(oneOf('metal','mineral','cloth','herb','paper')),
++            style:optional(outfitKeys.style),group:optional(oneOf('field','labour','craft','trade','guard','care')),
++            exposure:optional(outfitKeys.exposure),comfort:optional(outfitKeys.comfort),beauty:optional(outfitKeys.beauty)})(d,ref,'');
+         if(d.category==='material')oneOf('metal','mineral','cloth','herb','paper')(d.family,ref,'family');
+         else if(d.family!==undefined)fail(ref,'family','material only');
+         const wearable=['equipment','accessory','outfit'].includes(d.category as string);
++        const npcOutfit=d.category==='outfit'&&d.kind==='npc',plain=npcOutfit&&d.style!=='work';
++        for(const [key,rule] of Object.entries(outfitKeys)){
++            if(npcOutfit)rule(d[key],ref,key);
++            else if(d[key]!==undefined)fail(ref,key,'NPC outfits only');
++        }
++        if(d.group!==undefined&&(!npcOutfit||plain))fail(ref,'group','work outfits only');
++        if(plain)for(const key of ['mainStat','secondaryStat'])if(d[key]!==undefined)fail(ref,key,'work outfits only');
+         if(wearable){
+-            oneOf('player','npc')(d.kind,ref,'kind'); skill(d.mainStat,ref,'mainStat');
++            oneOf('player','npc')(d.kind,ref,'kind'); if(!plain)skill(d.mainStat,ref,'mainStat');
+             const slots=d.category==='equipment'?['weapon']:d.category==='accessory'?['earrings','necklace','ring','hand']:['top','bottom','shoes','set'];
+             oneOf(...slots)(d.slot,ref,'slot');
+-            if(d.rarity!=='common')skill(d.secondaryStat,ref,'secondaryStat');
++            if(npcOutfit&&(d.slot==='set')!==(d.style!=='casual'))fail(ref,'style','casual outfits are single pieces; work and lewd outfits are sets');
++            if(npcOutfit&&!plain)text(d.group,ref,'group');
++            if(d.rarity!=='common'&&!plain)skill(d.secondaryStat,ref,'secondaryStat');
+             if(d.kind==='npc'&&d.regen!==undefined)fail(ref,'regen','Player only');
+             if(d.kind==='player')nonnegative(d.regen,ref,'regen');
+             if(d.rarity==='legendary')text(d.trait,ref,'trait');
+diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
+index c24a992b..841910c4 100644
+--- a/packages/core/src/index.ts
++++ b/packages/core/src/index.ts
+@@ -74,6 +74,7 @@ export * from './ntr/rules.js';
+ 
+ export * from './condition/types.js';
+ export * from './condition/catalog.js';
++export * from './condition/outfit.js';
+ export { validateNpcCondition } from './data/validate.js';
+ export * from './condition/invariants.js';
+ export * from './condition/rules.js';
+diff --git a/packages/core/src/interaction/rules.ts b/packages/core/src/interaction/rules.ts
+index 0ff73fd5..91b25db8 100644
+--- a/packages/core/src/interaction/rules.ts
++++ b/packages/core/src/interaction/rules.ts
+@@ -3,6 +3,9 @@ import type { WorldNpc } from '../world/npc.js';
+ import { npcLifeRandom } from '../world/npc-life.js';
+ import { MANSION_TILE_ID } from '../mansion/rules.js';
+ import { NPC_BONDS } from '../bonds/catalog.js';
++import { NPC_CONDITION } from '../condition/catalog.js';
++import { npcOutfit } from '../condition/outfit.js';
++import { npcScent } from '../condition/rules.js';
+ import { lordTraitTier } from '../bonds/rules.js';
+ import { NPC_INTERACTION } from './catalog.js';
+ import { NPC_NTR } from '../ntr/catalog.js';
+@@ -71,12 +74,15 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
+   }
+   const tier = npcLevel(npc.ntr).tier;
+   const outside = !npc.ntr.letGo && onRoute(session, npc) && tier !== 'pure' ? NPC_NTR.tierBehaviour[tier].consent : 0;
++  const lewd = npcOutfit(session, npc).style === 'lewd', alluring = npcScent(npc, lewd) === 'alluring';
++  const scent = alluring ? NPC_CONDITION.scent.alluring.consent * (lewd ? NPC_CONDITION.lewd.alluringConsentMultiplier : 1) : 0;
+   return chance([
+     ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
+     ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
+     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
+     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
+     ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
++    ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
+   ], rules.consent.clamp);
+ }
+ 
+diff --git a/packages/core/src/trial/items.ts b/packages/core/src/trial/items.ts
+index caa8f727..2a535108 100644
+--- a/packages/core/src/trial/items.ts
++++ b/packages/core/src/trial/items.ts
+@@ -1,3 +1,4 @@
++import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
+ import { npcCityPostActive } from '../mansion/rules.js';
+ import { ntrPostSkills } from '../ntr/rules.js';
+ import json from '../data/items.json' with { type: 'json' };
+@@ -15,10 +16,14 @@ export type Category = 'material' | 'equipment' | 'accessory' | 'outfit' | 'cons
+ export type Slot = 'weapon' | 'earrings' | 'necklace' | 'ring' | 'hand' | 'top' | 'bottom' | 'shoes' | 'set' | 'nipple' | 'vagina' | 'anus';
+ export type Skill = 'management' | 'technical' | 'medical' | 'combat' | 'negotiation';
+ export type Skills = Record<Skill, number>;
++export type OutfitStyle = 'work' | 'casual' | 'lewd';
++export type WorkGroup = keyof NpcConditionCatalog['workGroups'];
+ export interface ItemDefinition {
+   name: string; category: Category; rarity: Rarity; kind?: 'player' | 'npc'; slot?: Slot;
+   mainStat?: Skill; secondaryStat?: Skill; regen?: number; exclusiveClass?: string;
+   trait?: string; basePriceMilli: number; building?: string[]; family?: MaterialFamily;
++  // NPC outfits only; a group belongs to work outfits only.
++  style?: OutfitStyle; group?: WorkGroup; exposure?: number; comfort?: number; beauty?: number;
+ }
+ export interface ItemTrial {
+   marker: 'TRIAL'; bonuses: Record<Rarity,{main:number;secondary:number;regen:number}>;
+@@ -175,9 +180,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is
+   } catch {return false;}
+ }
+ function applies(d:ItemDefinition,socialClass:string|null):boolean {return isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===socialClass);}
+-export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null):Skills {
++// A work outfit helps only at a post of its own group.
++export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null,postTypeId?:string):Skills {
+   const result={...base};
+-  for(const d of worn)if(applies(d,socialClass)){
++  for(const d of worn)if(applies(d,socialClass)&&(!d.group||postTypeId!==undefined&&NPC_CONDITION.workGroups[d.group].includes(postTypeId))){
+     const bonus=ITEM_TRIAL.bonuses[d.rarity],m=d.slot==='set'?ITEM_TRIAL.setMultiplier:1;
+     if(d.mainStat)result[d.mainStat]+=bonus.main*m;
+     if(d.secondaryStat)result[d.secondaryStat]+=bonus.secondary*m;
+@@ -192,7 +198,7 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
+   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
+   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
+-    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass));
++    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+     if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
+   }
+   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 622b59fb..e76cfaa8 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -12,11 +12,12 @@ import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment }
+ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+ import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+ import { answerSecret } from './npc-secret-command.js';
++import { setBasic } from './npc-basics-command.js';
+ import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+ import { runInteractionWeek } from './npc-interaction-week.js';
+ import { dropNpcBonds } from './npc-bonds-week.js';
+ 
+-export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET'
++export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
+   | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+ export type CharacterLifeCommandResult =
+@@ -37,9 +38,9 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+   } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
+   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+-  if (type === 'ANSWER_SECRET') {
++  if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+-    return answerSecret(session, raw);
++    return type === 'SET_BASIC' ? setBasic(session, raw) : answerSecret(session, raw);
+   }
+   if (type === 'NPC_ACTION' || type === 'ANSWER_REFUSAL') {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+diff --git a/packages/simulation/src/npc-basics-command.ts b/packages/simulation/src/npc-basics-command.ts
+new file mode 100644
+index 00000000..55e89564
+--- /dev/null
++++ b/packages/simulation/src/npc-basics-command.ts
+@@ -0,0 +1,31 @@
++import {
++  BASIC_PIECES, hasWeeklyKeys, isLiveCharacterLifeSessionState, type BasicPiece, type CharacterLifeSessionState,
++} from '@haven/core';
++import type { CharacterLifeCommandResult } from './character-life-command.js';
++import { trialSafe } from './tile-trial-week.js';
++
++const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
++
++// Rags, bra and panties belong to the NPC: free, no consent roll, no inventory space.
++export function setBasic(state: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
++  try {
++    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', 'piece', 'on']))
++      return fail('INVALID_COMMAND', 'Choose rags, bra or panties, on or off.');
++    const { npcId, piece, on, expectedRevision } = raw;
++    if (typeof npcId !== 'string' || !BASIC_PIECES.includes(piece as BasicPiece) || typeof on !== 'boolean')
++      return fail('INVALID_COMMAND', 'Choose rags, bra or panties, on or off.');
++    if (expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
++    if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
++    const index = state.npcs.findIndex(npc => npc.character.id === npcId);
++    if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
++    if (state.player.actions.pending?.npcId === npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
++    if (state.npcs[index].condition.basics[piece as BasicPiece] === on) return fail('NO_CHANGE', on ? 'She already wears it.' : 'She already goes without it.');
++
++    const next = structuredClone(state);
++    next.npcs = next.npcs.map(npc => structuredClone(npc));
++    next.npcs[index].condition.basics[piece as BasicPiece] = on;
++    next.city.revision = trialSafe(next.city.revision + 1);
++    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
++  } catch { /* validation or overflow preserves the original session */ }
++  return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++}
+diff --git a/packages/simulation/src/npc-body-week.ts b/packages/simulation/src/npc-body-week.ts
+index 45f5889f..8770d02a 100644
+--- a/packages/simulation/src/npc-body-week.ts
++++ b/packages/simulation/src/npc-body-week.ts
+@@ -1,6 +1,6 @@
+ import {
+-  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom,
+-  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type SexPart, type WorldNpc,
++  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom, npcOutfit, outfitWeek,
++  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type NpcOutfit, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import { runStray, type NtrWeekTally } from './npc-ntr-week.js';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -21,6 +21,21 @@ export function markForcedAction(npc: WorldNpc, week: number, seq: number, seed:
+   markNpc(npc, pick(NPC_CONDITION.marks.regions, draw()), week, draw(), draw());
+ }
+ 
++function exposedState(outfit: NpcOutfit): string | null {
++  if (outfit.naked) return 'naked';
++  return outfit.braless ? outfit.pantieless ? 'without a bra or panties' : 'without a bra' : outfit.pantieless ? 'without panties' : null;
++}
++// What she wears when the week closes counts for the whole week.
++function settleOutfit(session: CharacterLifeSessionState, npc: WorldNpc): string | null {
++  const outfit = npcOutfit(session, npc), effect = outfitWeek(npc, outfit), relationship = npc.character.relationshipToPlayer;
++  const add = (value: number, delta: number) => delta ? Math.min(100, Math.max(0, Math.trunc(value + delta))) : value;
++  npc.life.stress = add(npc.life.stress, effect.stress);
++  npc.life.arousal = add(npc.life.arousal, effect.arousal);
++  npc.household.obedience = add(npc.household.obedience, effect.obedience);
++  relationship.trust = add(relationship.trust, effect.trust);
++  relationship.affection = add(relationship.affection, effect.affection);
++  return exposedState(outfit);
++}
+ export interface BodyWeekInput { week: number; seed: number; worked?: ReadonlySet<string>; attended?: ReadonlySet<string> }
+ // Settled for every NPC before any harassment, on the values the NTR step left.
+ function runHornyRule(session: CharacterLifeSessionState, npc: WorldNpc, week: number, input: BodyWeekInput, tally: NtrWeekTally): void {
+@@ -67,6 +82,8 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
+       const line = after.permanent && !before.permanent ? 'permanent' : after.worn === NPC_CONDITION.wear.warnAt ? 'warn' : null;
+       if (line) rows.push({ npcId: id, line, text: NPC_CONDITION.text[line].replaceAll('{name}', name).replaceAll('{part}', key) });
+     }
++    const state = settleOutfit(session, npc);
++    if (state) rows.push({ npcId: id, line: 'exposed', text: NPC_CONDITION.text.exposed.replaceAll('{name}', name).replaceAll('{state}', state) });
+     const { perfume, marks } = npc.condition;
+     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
+       perfume: perfume && perfume.untilWeek >= input.week ? perfume : null };
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index aa40d937..78c58fb8 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -1,6 +1,6 @@
+ import {
+   actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL,
++  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL,
+   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+@@ -46,15 +46,19 @@ function history(npc: WorldNpc, action: InteractionAction, week: number, venue:
+ export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
+   action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern'): void {
+   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
++  const outfit = npcOutfit(session, npc);
+   if (action === 'date') {
+     const date = rules.actions.date;
+     const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
+     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
+-    relationship.affection = clamp(relationship.affection + delta);
++    relationship.affection = clamp(relationship.affection + delta + Math.floor(outfit.beauty / NPC_CONDITION.dateBeautyDivisor));
+     npc.life.stress = clamp(npc.life.stress + date.stress);
+     npc.life.mind = clamp(npc.life.mind + date.mind);
+   } else {
+     if (part === null) throw Error('Intimacy completion requires a part.');
++    // Her scent before the act counts, and only when she agreed.
++    if (!forced && npcScent(npc, outfit.style === 'lewd') === 'alluring')
++      relationship.affection = clamp(relationship.affection + NPC_CONDITION.scent.alluring.intimacyAffection);
+     const intimacy = rules.actions.intimacy, [min, max] = intimacy.sexExp;
+     const gain = min + Math.floor(npcLifeRandom(session.city.world.worldMetadata.worldSeed, `act:${week}:${seq}:sexExp`)() * (max - min + 1));
+     const entry = npc.life.sexExp[part], tiers = ['novice', 'professional', 'expert'] as const;
+diff --git a/packages/simulation/src/workshop-operation.ts b/packages/simulation/src/workshop-operation.ts
+index c2f7fc2c..6e88f343 100644
+--- a/packages/simulation/src/workshop-operation.ts
++++ b/packages/simulation/src/workshop-operation.ts
+@@ -14,7 +14,7 @@ function postContext(state:TileTrialState,context:ItemWeekContext|readonly World
+   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
+   for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
+-    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass));
++    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+     if(!skills)continue;
+     postSkills[npc.postTileId]=skills;
+     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
+diff --git a/packages/ui/src/EquipmentView.svelte b/packages/ui/src/EquipmentView.svelte
+index cbc8ea54..6c157a41 100644
+--- a/packages/ui/src/EquipmentView.svelte
++++ b/packages/ui/src/EquipmentView.svelte
+@@ -3,7 +3,7 @@
+  import { ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type ItemInstance, type Slot } from '@haven/core';
+  import { executeCharacterLifeCommand } from '@haven/simulation';
+  import ItemCard from './ItemCard.svelte';
+- import { equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
++ import { basicSet, equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
+  export let session:CharacterLifeSessionState;
+  export let characterId:string;
+  export let locked:boolean;
+@@ -15,6 +15,7 @@
+  $: kind=characterId===session.player.character.id?'player' as const:'npc' as const;
+  $: totals=characterTotals(session,characterId);
+  $: worn=items.equipped[characterId]??{};
++ $: basics=basicSet(session,characterId);
+  function run(type:string,fields:Record<string,unknown>) {
+    const r=executeCharacterLifeCommand(session,{type,expectedRevision:session.city.revision,...fields});
+    error=r.success?'':itemError(r.error.code);if(r.success)onapply(r.next);return r.success;
+@@ -56,6 +57,9 @@
+    {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{/each}
+   </section>
+  </div>
++ {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p><p>Rags, bra and panties are her own. They take no inventory space.</p>
++  <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
++ </section>{/if}
+  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>
+  {#if view==='Inventory'}
+   <h5>Inventory {items.inventory.length} / {ITEM_TRIAL.inventoryCap}</h5>
+diff --git a/packages/ui/src/ItemCard.svelte b/packages/ui/src/ItemCard.svelte
+index 75f550c7..eb20a51b 100644
+--- a/packages/ui/src/ItemCard.svelte
++++ b/packages/ui/src/ItemCard.svelte
+@@ -1,6 +1,6 @@
+ <script lang="ts">
+   import { ITEM_TRIAL, type ItemDefinition } from '@haven/core';
+-  import { itemPresentation, itemTitle, craftingHint } from './items-view.js';
++  import { itemPresentation, itemTitle, craftingHint, outfitLines } from './items-view.js';
+   import { formatMilli } from './milli-format.js';
+   export let definition:ItemDefinition;
+   export let preview:{skill:string;before:number;after:number}[]=[];
+@@ -20,6 +20,7 @@
+   {#if definition.kind}<p>{itemTitle(definition.kind)} · {itemTitle(definition.slot??'')}</p>{/if}
+   {#if look.exclusive}<p>{look.exclusive}</p>{/if}
+   {#if definition.mainStat}<p>{itemTitle(definition.mainStat)} +{ITEM_TRIAL.bonuses[definition.rarity].main*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{#if definition.secondaryStat} · {itemTitle(definition.secondaryStat)} +{ITEM_TRIAL.bonuses[definition.rarity].secondary*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{/if}</p>{/if}
++  {#each outfitLines(definition) as line}<p>{line}</p>{/each}
+   {#if definition.regen}<p>Regen +{definition.regen*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}/week</p>{/if}
+   {#if definition.slot==='set'}<p>Covers Top, Bottom and Shoes.</p>{/if}
+   {#if hint}<p>{hint}</p>{/if}
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index af14448c..b0865a95 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,7 +1,7 @@
+ import {payNpcWages} from '../../simulation/src/household-week.js';
+ import {buildItemWeekContext} from '@haven/core';
+ import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+-import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
++import { BASIC_PIECES, NPC_CONDITION, npcOutfit, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+ import { projectMansionWeek } from './mansion-projection.js';
+@@ -19,18 +19,34 @@ function character(s: CharacterLifeSessionState,id:string) {
+   return id===s.player.character.id?s.player.character:s.npcs.find(n=>n.character.id===id)!.character;
+ }
+ function worn(s:CharacterLifeSessionState,id:string) { return Object.values(s.city.society!.items.equipped[id]??{}).map(i=>ITEM_CATALOG[i.defId]); }
++// Work outfits help at her current post only.
++function postType(s:CharacterLifeSessionState,id:string):string|undefined {
++  const tileId=s.npcs.find(n=>n.character.id===id)?.postTileId;
++  return tileId?s.city.tiles.find(t=>t.id===tileId)?.building?.typeId:undefined;
++}
+ export function characterTotals(s:CharacterLifeSessionState,id:string) {
+-  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass);
++  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass,postType(s,id));
+   return {skills:(Object.keys(effective) as Skill[]).map(skill=>({skill,base:c.skills[skill],value:effective[skill],bonus:effective[skill]-c.skills[skill]})),
+     regen:player?1+defs.reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0):null};
+ }
+ export function itemPreview(s:CharacterLifeSessionState,id:string,d:ItemDefinition) {
+   const c=character(s,id), social=id===s.player.character.id?null:c.socialClass;
+-  const before=effectiveSkills(c.skills,worn(s,id),social);
++  const before=effectiveSkills(c.skills,worn(s,id),social,postType(s,id));
+   const removed=d.slot==='set'?['set','top','bottom','shoes']:['top','bottom','shoes'].includes(d.slot??'')?[d.slot,'set']:[d.slot];
+-  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social);
++  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social,postType(s,id));
+   return (Object.keys(before) as Skill[]).map(skill=>({skill,before:before[skill],after:after[skill]}));
+ }
++export function outfitLines(d:ItemDefinition):string[] {
++  if(!d.style)return [];
++  const kind=d.style==='work'?`Work outfit · ${itemTitle(d.group!)} posts only`:`${itemTitle(d.style)} outfit`;
++  return [kind,`Exposure ${d.exposure} · Comfort ${d.comfort} · Beauty ${d.beauty}`];
++}
++export function basicSet(s:CharacterLifeSessionState,id:string) {
++  const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
++  const outfit=npcOutfit(s,npc),state=outfit.naked?['Naked']:[...(outfit.braless?['Braless']:[]),...(outfit.pantieless?['Pantieless']:[])];
++  return {pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
++    line:[`Exposure ${outfit.exposure} of ${NPC_CONDITION.exposure.cap}`,...state].join(' · ')};
++}
+ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean {
+   if(filter==='Player'||filter==='NPC')return d.kind===filter.toLowerCase();
+   if(filter==='This slot')return d.slot===slot||(d.slot==='set'&&['top','bottom','shoes'].includes(slot));
+@@ -39,7 +55,7 @@ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean
+ export function materialRows(items:ItemsState) {
+   return Object.entries(items.materials).map(([id,count])=>({id,name:ITEM_CATALOG[id].name,rarity:itemTitle(ITEM_CATALOG[id].rarity),count})).sort((a,b)=>a.name.localeCompare(b.name));
+ }
+-export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
++export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
+ 
+ export function parseItemCount(text:string,available:number):number|null {
+   if(!/^\d+$/.test(text))return null;const count=Number(text);
+@@ -132,7 +148,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
+       return {capacity:0,reason};
+     }
+     const {npc,worn}=postedEquipment(city,roster,tileId);
+-    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
++    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass,b.typeId)[b.typeId==='smithy'?'technical':'medical']:0;
+     return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+   } catch {
+     // Imported checkpoints can exceed safe arithmetic in the weekly projection.
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:17:25.643Z
+
+Phase completed: review-seat-product
+UTC end: 2026-12-22T16:17:25.643Z

@@ -1,0 +1,65 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-stat
+UTC start: 2026-12-22T16:17:16.046Z
+
+UTC start: 2026-12-22T16:17:16.048Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa --stat
+STDOUT:
+ packages/core/src/__tests__/catalog-data.test.ts   |   2 +-
+ packages/core/src/__tests__/items-catalog.test.ts  |   8 +-
+ .../core/src/__tests__/recipes-catalog.test.ts     |  29 +-
+ .../core/src/condition/__tests__/outfit.test.ts    |  63 ++++
+ packages/core/src/condition/outfit.ts              |  40 +++
+ packages/core/src/condition/rules.ts               |  19 +-
+ packages/core/src/data/items.json                  | 322 ++++++++++++++++++++-
+ packages/core/src/data/recipes.json                | 216 ++++++++++++++
+ packages/core/src/data/validate.ts                 |  19 +-
+ packages/core/src/index.ts                         |   1 +
+ packages/core/src/interaction/rules.ts             |   6 +
+ packages/core/src/trial/__tests__/items.test.ts    |   2 +-
+ packages/core/src/trial/__tests__/outfits.test.ts  |  83 ++++++
+ packages/core/src/trial/__tests__/society.test.ts  |  24 +-
+ packages/core/src/trial/items.ts                   |  12 +-
+ packages/core/src/world/__tests__/session.test.ts  |  26 +-
+ .../fixtures/society-v19/life-5-weeks.json         |   2 +-
+ .../fixtures/society-v19/life-demand-card.json     |   2 +-
+ .../__tests__/fixtures/society-v19/life-laws.json  |   2 +-
+ .../fixtures/society-v19/life-new-game.json        |   2 +-
+ .../society-v19/life-rebellion-last-week.json      |   2 +-
+ .../__tests__/fixtures/society-v19/new-game.json   |   2 +-
+ .../src/__tests__/catalog-golden.test.ts           |   3 +
+ .../src/__tests__/craft-week-replay.test.ts        |  45 +++
+ .../simulation/src/__tests__/craft-week.test.ts    |  35 +--
+ .../src/__tests__/fixtures/legacy-outfits.ts       |  13 +
+ .../src/__tests__/guard-bot-self.test.ts           |   4 +-
+ .../simulation/src/__tests__/guard-bot.test.ts     |   4 +-
+ .../simulation/src/__tests__/guard-bot/commands.ts |   8 +-
+ packages/simulation/src/__tests__/law-week.test.ts |   3 +
+ .../src/__tests__/npc-basics-command.test.ts       |  72 +++++
+ .../src/__tests__/npc-body-balance.test.ts         |  23 ++
+ .../simulation/src/__tests__/npc-body-week.test.ts |  73 ++++-
+ .../src/__tests__/npc-horny-week.test.ts           |   1 +
+ .../src/__tests__/npc-interaction-consent.test.ts  |  29 ++
+ .../simulation/src/__tests__/npc-ntr-week.test.ts  |   3 +
+ packages/simulation/src/character-life-command.ts  |   7 +-
+ packages/simulation/src/npc-basics-command.ts      |  31 ++
+ packages/simulation/src/npc-body-week.ts           |  21 +-
+ packages/simulation/src/npc-interaction-command.ts |   8 +-
+ packages/simulation/src/workshop-operation.ts      |   2 +-
+ packages/ui/src/EquipmentView.svelte               |   6 +-
+ packages/ui/src/ItemCard.svelte                    |   3 +-
+ packages/ui/src/__tests__/items-view.test.ts       |  22 ++
+ packages/ui/src/items-view.ts                      |  28 +-
+ tests/e2e/items.spec.ts                            |  21 +-
+ 46 files changed, 1210 insertions(+), 139 deletions(-)
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:17:16.111Z
+
+Phase completed: review-seat-stat
+UTC end: 2026-12-22T16:17:16.112Z

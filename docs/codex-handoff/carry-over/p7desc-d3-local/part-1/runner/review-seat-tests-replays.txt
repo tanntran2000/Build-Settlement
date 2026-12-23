@@ -1,0 +1,345 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-tests-replays
+UTC start: 2026-12-22T16:18:00.398Z
+
+UTC start: 2026-12-22T16:18:00.400Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa -- packages/core/src/trial/__tests__/society.test.ts packages/core/src/world/__tests__/session.test.ts packages/simulation/src/__tests__/catalog-golden.test.ts packages/simulation/src/__tests__/craft-week-replay.test.ts packages/simulation/src/__tests__/craft-week.test.ts packages/simulation/src/__tests__/fixtures/legacy-outfits.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/guard-bot/commands.ts packages/simulation/src/__tests__/law-week.test.ts packages/simulation/src/__tests__/npc-ntr-week.test.ts
+STDOUT:
+diff --git a/packages/core/src/trial/__tests__/society.test.ts b/packages/core/src/trial/__tests__/society.test.ts
+index 51975685..18e7d358 100644
+--- a/packages/core/src/trial/__tests__/society.test.ts
++++ b/packages/core/src/trial/__tests__/society.test.ts
+@@ -11,14 +11,14 @@ it('creates the spec section 3 new game', () => {
+     items: {
+       nextItemId: 1, inventory: [], consumables: [], materials: {}, storage: [], equipped: {},
+       market: [
+-        { defId: 'common-bottom', priceMilli: 5000 },
+-        { defId: 'common-earrings-npc', priceMilli: 5000 },
++        { defId: 'common-set', priceMilli: 5000 },
+         { defId: 'common-hand-npc', priceMilli: 5000 },
+-        { defId: 'common-shoes', priceMilli: 5000 },
+-        { defId: 'rare-shoes-player', priceMilli: 15000 },
++        { defId: 'common-labour-set', priceMilli: 5000 },
++        { defId: 'common-weapon-npc', priceMilli: 5000 },
++        { defId: 'rare-guard-set', priceMilli: 15000 },
+         { defId: 'rare-weapon', priceMilli: 15000 },
+-        { defId: 'epic-ring-npc', priceMilli: 40000 },
+-        { defId: 'epic-set-npc', priceMilli: 40000 },
++        { defId: 'epic-bottom-player', priceMilli: 40000 },
++        { defId: 'epic-care-set', priceMilli: 40000 },
+       ],
+       goals: { calm: false, authority: false, week52: false, research: false, rebellionSeen: false, authorityStreak: 0 },
+     },
+@@ -73,14 +73,14 @@ it('creates a society world session', () => {
+   expect(result.value.city.society).toEqual({ ...createSocietyState().society, items: {
+     nextItemId: 1, inventory: [], consumables: [], materials: {}, storage: [], equipped: {},
+     market: [
++      { defId: 'common-craft-set', priceMilli: 5000 },
++      { defId: 'common-bottom', priceMilli: 5000 },
+       { defId: 'common-top-npc', priceMilli: 5000 },
+-      { defId: 'common-top', priceMilli: 5000 },
+-      { defId: 'common-earrings-npc', priceMilli: 5000 },
+-      { defId: 'common-shoes', priceMilli: 5000 },
+-      { defId: 'rare-bottom-player', priceMilli: 15000 },
+-      { defId: 'rare-necklace', priceMilli: 15000 },
++      { defId: 'common-weapon-npc', priceMilli: 5000 },
++      { defId: 'rare-trade-set', priceMilli: 15000 },
++      { defId: 'rare-ring', priceMilli: 15000 },
++      { defId: 'epic-top-npc', priceMilli: 40000 },
+       { defId: 'epic-ring-player', priceMilli: 40000 },
+-      { defId: 'epic-earrings-npc', priceMilli: 40000 },
+     ],
+     goals: { calm: false, authority: false, week52: false, research: false, rebellionSeen: false, authorityStreak: 0 },
+   } });
+diff --git a/packages/core/src/world/__tests__/session.test.ts b/packages/core/src/world/__tests__/session.test.ts
+index 1efaeb96..e1a08aca 100644
+--- a/packages/core/src/world/__tests__/session.test.ts
++++ b/packages/core/src/world/__tests__/session.test.ts
+@@ -12,23 +12,23 @@ it.each([
+   [4294967295, [['o30', 'iron'], ['o41', 'iron'], ['o52', 'wood'], ['o68', 'wood'], ['o48', 'wood'], ['o86', 'wood']], 'o11 o13 o15 o18 o27 o29 o36 o54 o57 o62 o63 o67'],
+ ] as const)('matches all 90 scenario tiles for seed %s', (seed, deposits, loot) => {
+   const s = session(seed); const expectedCity=createSocietyState();expectedCity.world.worldMetadata.worldSeed=seed;expect(s.city).toEqual({ ...expectedCity, society: { ...expectedCity.society!, items: { ...expectedCity.society!.items, market: seed === 0 ? [
+-    { defId: 'common-bottom', priceMilli: 5000 },
+-    { defId: 'common-hand-npc', priceMilli: 5000 },
+-    { defId: 'common-hand', priceMilli: 5000 },
+     { defId: 'common-weapon-npc', priceMilli: 5000 },
+-    { defId: 'rare-hand', priceMilli: 15000 },
+-    { defId: 'rare-hand-player', priceMilli: 15000 },
+-    { defId: 'epic-ring-npc', priceMilli: 40000 },
+-    { defId: 'epic-shoes-npc', priceMilli: 40000 },
++    { defId: 'common-set-npc', priceMilli: 5000 },
++    { defId: 'common-bottom', priceMilli: 5000 },
++    { defId: 'common-ring-npc', priceMilli: 5000 },
++    { defId: 'rare-bottom', priceMilli: 15000 },
++    { defId: 'rare-set-player', priceMilli: 15000 },
++    { defId: 'epic-bottom-player', priceMilli: 40000 },
++    { defId: 'epic-trade-set', priceMilli: 40000 },
+   ] : [
+     { defId: 'common-earrings', priceMilli: 5000 },
++    { defId: 'common-bottom-npc', priceMilli: 5000 },
+     { defId: 'common-necklace-npc', priceMilli: 5000 },
+-    { defId: 'common-set', priceMilli: 5000 },
+-    { defId: 'common-ring', priceMilli: 5000 },
+-    { defId: 'rare-top', priceMilli: 15000 },
+-    { defId: 'rare-set', priceMilli: 15000 },
+-    { defId: 'epic-ring-npc', priceMilli: 40000 },
+-    { defId: 'epic-shoes-npc', priceMilli: 40000 },
++    { defId: 'common-top', priceMilli: 5000 },
++    { defId: 'rare-bottom', priceMilli: 15000 },
++    { defId: 'rare-necklace-player', priceMilli: 15000 },
++    { defId: 'epic-bottom-player', priceMilli: 40000 },
++    { defId: 'epic-guard-set', priceMilli: 40000 },
+   ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-19');
+   expect(s.outside.actors).toEqual(['player', 'ai-1', 'ai-2']);
+   const lootIds = loot.split(' ');
+diff --git a/packages/simulation/src/__tests__/catalog-golden.test.ts b/packages/simulation/src/__tests__/catalog-golden.test.ts
+index c193f8c3..6d14340b 100644
+--- a/packages/simulation/src/__tests__/catalog-golden.test.ts
++++ b/packages/simulation/src/__tests__/catalog-golden.test.ts
+@@ -2,6 +2,9 @@ import { readFileSync } from 'node:fs';
+ import { expect, it, vi } from 'vitest';
+ import { CATALOG_SEEDS, runCatalogScenario } from './fixtures/make-catalog-golden.js';
+ 
++// These replay pins predate the D3 outfits; the older Market pool keeps their bytes.
++vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
++vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
+ const golden = JSON.parse(readFileSync(new URL('./fixtures/catalog-golden.json', import.meta.url), 'utf8')) as ReturnType<typeof runCatalogScenario>[];
+ 
+ it.each(CATALOG_SEEDS)('keeps seed %i byte-identical through 60 weeks of catalog commands', seed => {
+diff --git a/packages/simulation/src/__tests__/craft-week-replay.test.ts b/packages/simulation/src/__tests__/craft-week-replay.test.ts
+new file mode 100644
+index 00000000..726b70e2
+--- /dev/null
++++ b/packages/simulation/src/__tests__/craft-week-replay.test.ts
+@@ -0,0 +1,45 @@
++import { createHash } from 'node:crypto';
++import { expect, it, vi } from 'vitest';
++import { createSocietyState, isItemsState } from '@haven/core';
++import { runTileTrialWeek } from '../tile-trial-week.js';
++
++// Sixty-week replay digests: they keep the original balance inputs and the item pool from before the D3 outfits.
++vi.mock('../../../core/src/data/tuning.json', async load => {
++  const { legacyEconomyTuning } = await import('./fixtures/legacy-economy.js');
++  return legacyEconomyTuning(load);
++});
++vi.mock('../../../core/src/data/buildings.json', async load => {
++  const { legacyExtractionUpkeep } = await import('./fixtures/legacy-economy.js');
++  return legacyExtractionUpkeep(load);
++});
++vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
++vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
++
++const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
++// Captured from untouched 0de2d1f before the first PR B product edit.
++const noOrderBaseline: Record<number, {reports:string;items:string;city:string;priorCity:string}> = {
++  0: {reports:'9393b71033175e5dc6c1da65ed116a574521672d2c1a3631141ba57e654d8a45',items:'cddabceee23c2746d4dd3408d05e71ee624dd800d8a0f761cb88f130122deb65',city:'e3b100fb8c08944508cf7b5c11370bb1633c0cb0bb4f046e7317475c64f547c4',priorCity:'cb607d6b5265d7785f66cc110ef489bf616c242efac0b965be55a09b75708693'},
++  42: {reports:'6238af7420c55fcf75acef911011bb4b50138231397853150d5433cf76fbb319',items:'283da6a1e4fed8fdc3a419e72e00827020ab1ace63f68277db0c1d7cee5616e8',city:'d78cc71ec051368389518846e3ed4af72cce714217f55cc690df89f61b943762',priorCity:'e648285ab2b75d05498b2a3fb6bf72c362a0c8a63b5beeef0ced78b4360e0577'},
++  20261028: {reports:'e7c96f5378373cc7108072dbda1dbb123d60dfd623c49c8a1f0f69368da7275d',items:'3ad4de4ea7c6a0687ac6d8481778a2513e841dd061e1712429d8bb2dacc31515',city:'37b386c5040d73d91181cfa9fd0e7725a8a7a53d2984b24a1c0593e2f05cb17a',priorCity:'a2bf676b0d60745f0350eb54ce1884b35151d541bf30d54b6deb3f2fb4e28af5'},
++};
++it.each([0, 42, 20261028])('preserves all no-order reports and item states for sixty weeks at seed %i', seed => {
++  const city = createSocietyState();
++  city.world.worldMetadata.worldSeed = seed;
++  const stocks = city.world.settlements[city.world.activeSettlementId!].inventory;
++  for (const key of ['gold', 'food', 'wood', 'iron'] as const) stocks[key] = 1_000_000;
++  city.goodsStock!.amountMilli = 1_000_000;
++  const reports = [], itemStates = [];
++  for (let i = 0; i < 60; i++) {
++    reports.push(runTileTrialWeek(city));
++    itemStates.push(structuredClone(city.society!.items));
++    city.phase = 'planning';
++  }
++  expect(city.society!.rulesetId).toBe('tile-society-19');
++  const { priorCity, ...expected } = noOrderBaseline[seed];
++  expect({ reports:hash(reports),items:hash(itemStates),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15' } }) }).toEqual(expected);
++  expect(city.society!.acquisition).toStrictEqual({ week: 0, stock: [], lots: [], departures: [] });
++  const { acquisition, difficulty, mansion, ...v12Society } = city.society!;
++  expect(hash({ ...city, society: { ...v12Society, rulesetId: 'tile-society-12' } })).toBe(priorCity);
++  expect(city.world.week).toBe(61);
++  expect(isItemsState(city.society!.items, ['player'])).toBe(true);
++});
+diff --git a/packages/simulation/src/__tests__/craft-week.test.ts b/packages/simulation/src/__tests__/craft-week.test.ts
+index 412aa3cd..8351b4bc 100644
+--- a/packages/simulation/src/__tests__/craft-week.test.ts
++++ b/packages/simulation/src/__tests__/craft-week.test.ts
+@@ -1,14 +1,12 @@
+-import { createHash } from 'node:crypto';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { afterEach, describe, expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+-import { createSocietyState, createItemsState, isItemsState, RECIPES, ITEM_CATALOG, buildItemWeekContext,
++import { createItemsState, isItemsState, RECIPES, ITEM_CATALOG, buildItemWeekContext,
+   createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type ItemsState, type CraftOrder, type ItemWeekContext, type TileTrialState } from '@haven/core';
+-import { runTileTrialWeek } from '../tile-trial-week.js';
+ import { executeCharacterLifeCommand } from '../character-life-command.js';
+ import { completeCraftOrders as complete } from '../craft-week.js';
+ 
+-// Keep the original balance inputs for sixty-week replay digests and the Hospital nonpayment branch.
++// Keep the original balance inputs for the Hospital nonpayment branch.
+ vi.mock('../../../core/src/data/tuning.json', async load => {
+   const { legacyEconomyTuning } = await import('./fixtures/legacy-economy.js');
+   return legacyEconomyTuning(load);
+@@ -18,35 +16,6 @@ vi.mock('../../../core/src/data/buildings.json', async load => {
+   return legacyExtractionUpkeep(load);
+ });
+ 
+-const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+-// Captured from untouched 0de2d1f before the first PR B product edit.
+-const noOrderBaseline: Record<number, {reports:string;items:string;city:string;priorCity:string}> = {
+-  0: {reports:'9393b71033175e5dc6c1da65ed116a574521672d2c1a3631141ba57e654d8a45',items:'cddabceee23c2746d4dd3408d05e71ee624dd800d8a0f761cb88f130122deb65',city:'e3b100fb8c08944508cf7b5c11370bb1633c0cb0bb4f046e7317475c64f547c4',priorCity:'cb607d6b5265d7785f66cc110ef489bf616c242efac0b965be55a09b75708693'},
+-  42: {reports:'6238af7420c55fcf75acef911011bb4b50138231397853150d5433cf76fbb319',items:'283da6a1e4fed8fdc3a419e72e00827020ab1ace63f68277db0c1d7cee5616e8',city:'d78cc71ec051368389518846e3ed4af72cce714217f55cc690df89f61b943762',priorCity:'e648285ab2b75d05498b2a3fb6bf72c362a0c8a63b5beeef0ced78b4360e0577'},
+-  20261028: {reports:'e7c96f5378373cc7108072dbda1dbb123d60dfd623c49c8a1f0f69368da7275d',items:'3ad4de4ea7c6a0687ac6d8481778a2513e841dd061e1712429d8bb2dacc31515',city:'37b386c5040d73d91181cfa9fd0e7725a8a7a53d2984b24a1c0593e2f05cb17a',priorCity:'a2bf676b0d60745f0350eb54ce1884b35151d541bf30d54b6deb3f2fb4e28af5'},
+-};
+-it.each([0, 42, 20261028])('preserves all no-order reports and item states for sixty weeks at seed %i', seed => {
+-  const city = createSocietyState();
+-  city.world.worldMetadata.worldSeed = seed;
+-  const stocks = city.world.settlements[city.world.activeSettlementId!].inventory;
+-  for (const key of ['gold', 'food', 'wood', 'iron'] as const) stocks[key] = 1_000_000;
+-  city.goodsStock!.amountMilli = 1_000_000;
+-  const reports = [], itemStates = [];
+-  for (let i = 0; i < 60; i++) {
+-    reports.push(runTileTrialWeek(city));
+-    itemStates.push(structuredClone(city.society!.items));
+-    city.phase = 'planning';
+-  }
+-  expect(city.society!.rulesetId).toBe('tile-society-19');
+-  const { priorCity, ...expected } = noOrderBaseline[seed];
+-  expect({ reports:hash(reports),items:hash(itemStates),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15' } }) }).toEqual(expected);
+-  expect(city.society!.acquisition).toStrictEqual({ week: 0, stock: [], lots: [], departures: [] });
+-  const { acquisition, difficulty, mansion, ...v12Society } = city.society!;
+-  expect(hash({ ...city, society: { ...v12Society, rulesetId: 'tile-society-12' } })).toBe(priorCity);
+-  expect(city.world.week).toBe(61);
+-  expect(isItemsState(city.society!.items, ['player'])).toBe(true);
+-});
+-
+ const skills=(value=0)=>({management:value,technical:value,medical:value,combat:value,negotiation:value});
+ function context(tileId:string,value:number):ItemWeekContext{return {postSkills:{[tileId]:skills(value)},postTraits:{},playerSkills:skills(),playerTraits:[],playerRegen:0};}
+ function tiles():TileTrialState['tiles'] {return [
+diff --git a/packages/simulation/src/__tests__/fixtures/legacy-outfits.ts b/packages/simulation/src/__tests__/fixtures/legacy-outfits.ts
+new file mode 100644
+index 00000000..9fe1a514
+--- /dev/null
++++ b/packages/simulation/src/__tests__/fixtures/legacy-outfits.ts
+@@ -0,0 +1,13 @@
++// The item catalog before P7-DESC D3 added 18 NPC sets and 12 recipes. The Market and
++// weekly finds draw from the whole catalog, so older replay pins need the older pool.
++const added = /^(common|rare|epic)-(labour|craft|trade|guard|care|lewd)-set$/;
++type Module<K extends string> = { default: Record<K, Record<string, unknown>> };
++
++export async function legacyOutfitItems(load: () => Promise<unknown>) {
++  const { default: items } = await load() as Module<'definitions'>;
++  return { default: { ...items, definitions: Object.fromEntries(Object.entries(items.definitions).filter(([id]) => !added.test(id))) } };
++}
++export async function legacyOutfitRecipes(load: () => Promise<unknown>) {
++  const { default: recipes } = await load() as Module<'recipes'>;
++  return { default: { ...recipes, recipes: Object.fromEntries(Object.entries(recipes.recipes).filter(([id]) => !added.test(id.replace('upgrade-', '')))) } };
++}
+diff --git a/packages/simulation/src/__tests__/guard-bot-self.test.ts b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+index de40e41f..902a9389 100644
+--- a/packages/simulation/src/__tests__/guard-bot-self.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+@@ -485,7 +485,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () =>
+   expect(out.commands.length).toBeGreaterThan(0);
+   for (const command of out.commands) expect(command).toEqual(JSON.parse(snapshot(command)));
+   expect(out.hashes).toHaveLength(out.commands.length);
+-  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET',
++  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC',
+     'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
+     'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
+     'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+@@ -496,7 +496,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () =>
+     'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
+     'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
+   expect(commands.ALL_COMMAND_TYPES).toEqual(all);
+-  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(52);
++  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(53);
+   expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
+   for (const count of Object.values(out.coverage)) {
+     expect(Number.isSafeInteger(count.tried)).toBe(true);
+diff --git a/packages/simulation/src/__tests__/guard-bot.test.ts b/packages/simulation/src/__tests__/guard-bot.test.ts
+index 33e0c6b1..fe306481 100644
+--- a/packages/simulation/src/__tests__/guard-bot.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot.test.ts
+@@ -225,9 +225,9 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
+         expect(difference).toBeNull();
+       });
+     }, FIXED_TIMEOUTS[`determinism-${seed}`]);
+-    it('tries all 52 command types across the four fixed baselines', () => {
++    it('tries all 53 command types across the four fixed baselines', () => {
+       measure('coverage', () => {
+-        expect(ALL_COMMAND_TYPES).toHaveLength(52);
++        expect(ALL_COMMAND_TYPES).toHaveLength(53);
+         expect(cache.size).toBe(4);
+         expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
+         for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);
+diff --git a/packages/simulation/src/__tests__/guard-bot/commands.ts b/packages/simulation/src/__tests__/guard-bot/commands.ts
+index bc43e243..b29d34f5 100644
+--- a/packages/simulation/src/__tests__/guard-bot/commands.ts
++++ b/packages/simulation/src/__tests__/guard-bot/commands.ts
+@@ -8,7 +8,7 @@ import {
+ import type { CharacterLifeActionType } from '../../character-life-command.js';
+ 
+ export const ALL_COMMAND_TYPES = [
+-  'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET',
++  'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC',
+   'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
+   'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
+   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+@@ -415,6 +415,10 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
+       const item = pick(c.items.inventory, random, c.items.inventory[0]);
+       return { itemId: item?.id ?? 0, characterId: item && ITEM_CATALOG[item.defId].kind === 'npc' ? npcId : 'player' };
+     }
++    case 'SET_BASIC': {
++      const piece = pick(['rags', 'bra', 'panties'] as const, random, 'rags');
++      return { npcId, piece, on: !(s.npcs.find(npc => npc.character.id === npcId)?.condition.basics[piece] ?? false) };
++    }
+     case 'UNEQUIP_ITEM': return pick(c.worn, random, { characterId: 'player', slot: 'weapon' });
+     case 'USE_CONSUMABLE': return { itemId: pick(c.items.consumables, random, c.items.consumables[0])?.id ?? 0 };
+     case 'BUY_POTION': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, potion: pick([1, 2, 3], random, 1) };
+@@ -441,7 +445,7 @@ function ready(s: S, c: Context, type: CommandType): boolean {
+     case 'NTR_LET_GO': return s.npcs.some(n => !n.ntr.letGo && npcLevel(n.ntr).tier === 'corrupted' && s.player.actions.pending?.npcId !== n.character.id);
+     case 'ANSWER_NOTICE': return s.npcs.some(n => n.household.notice !== null);
+     case 'ASSIGN_NPC': return c.slots.length > 0 && s.npcs.some(n => n.household.home !== 'estate-1' && n.postTileId === null);
+-    case 'NPC_ACTION': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;
++    case 'NPC_ACTION': case 'SET_BASIC': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;
+     case 'MOVE_NPC_HOME': return mansionMoves(s, c, false).length > 0;
+     case 'SELL_NPC': return s.npcs.some(n => n.household.status === 'slave') && c.buildings.some(t => t.building?.typeId === 'slave-market' && t.building.enabled);
+     case 'BUY_NPC': return c.society.acquisition.stock.some(row => row.status === 'open') && c.homes.length > 0 && c.stock.gold > 0;
+diff --git a/packages/simulation/src/__tests__/law-week.test.ts b/packages/simulation/src/__tests__/law-week.test.ts
+index f5d30803..c33ca135 100644
+--- a/packages/simulation/src/__tests__/law-week.test.ts
++++ b/packages/simulation/src/__tests__/law-week.test.ts
+@@ -12,6 +12,9 @@ vi.mock('../../../core/src/data/tuning.json', async load => {
+   const { legacyEconomyTuning } = await import('./fixtures/legacy-economy.js');
+   return legacyEconomyTuning(load);
+ });
++// The replay pins here predate the D3 outfits; the older Market pool keeps their bytes.
++vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
++vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
+ 
+ it.each(LAW_IDS)('applies %s during End Week',id=>{
+  const control=createSocietyState(),s=structuredClone(control);
+diff --git a/packages/simulation/src/__tests__/npc-ntr-week.test.ts b/packages/simulation/src/__tests__/npc-ntr-week.test.ts
+index a3c21191..338733c8 100644
+--- a/packages/simulation/src/__tests__/npc-ntr-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-ntr-week.test.ts
+@@ -11,6 +11,9 @@ vi.mock('../../../core/src/world/npc-life.js', async load => {
+   original.random = real.npcLifeRandom;
+   return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
+ });
++// The replay pins here predate the D3 outfits; the older Market pool keeps their bytes.
++vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
++vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
+ const modules = import.meta.glob('../npc-ntr-week.ts', { eager: true });
+ const weekModule = Object.values(modules)[0] ?? {};
+ type S = core.CharacterLifeSessionState;
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:18:00.456Z
+
+Phase completed: review-seat-tests-replays
+UTC end: 2026-12-22T16:18:00.457Z

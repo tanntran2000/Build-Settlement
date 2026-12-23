@@ -1,0 +1,204 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-ui
+UTC start: 2026-12-22T16:17:35.489Z
+
+UTC start: 2026-12-22T16:17:35.491Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa -- packages/ui/src/EquipmentView.svelte packages/ui/src/ItemCard.svelte packages/ui/src/items-view.ts packages/ui/src/__tests__/items-view.test.ts tests/e2e/items.spec.ts
+STDOUT:
+diff --git a/packages/ui/src/EquipmentView.svelte b/packages/ui/src/EquipmentView.svelte
+index cbc8ea54..6c157a41 100644
+--- a/packages/ui/src/EquipmentView.svelte
++++ b/packages/ui/src/EquipmentView.svelte
+@@ -3,7 +3,7 @@
+  import { ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type ItemInstance, type Slot } from '@haven/core';
+  import { executeCharacterLifeCommand } from '@haven/simulation';
+  import ItemCard from './ItemCard.svelte';
+- import { equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
++ import { basicSet, equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
+  export let session:CharacterLifeSessionState;
+  export let characterId:string;
+  export let locked:boolean;
+@@ -15,6 +15,7 @@
+  $: kind=characterId===session.player.character.id?'player' as const:'npc' as const;
+  $: totals=characterTotals(session,characterId);
+  $: worn=items.equipped[characterId]??{};
++ $: basics=basicSet(session,characterId);
+  function run(type:string,fields:Record<string,unknown>) {
+    const r=executeCharacterLifeCommand(session,{type,expectedRevision:session.city.revision,...fields});
+    error=r.success?'':itemError(r.error.code);if(r.success)onapply(r.next);return r.success;
+@@ -56,6 +57,9 @@
+    {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{/each}
+   </section>
+  </div>
++ {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p><p>Rags, bra and panties are her own. They take no inventory space.</p>
++  <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
++ </section>{/if}
+  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>
+  {#if view==='Inventory'}
+   <h5>Inventory {items.inventory.length} / {ITEM_TRIAL.inventoryCap}</h5>
+diff --git a/packages/ui/src/ItemCard.svelte b/packages/ui/src/ItemCard.svelte
+index 75f550c7..eb20a51b 100644
+--- a/packages/ui/src/ItemCard.svelte
++++ b/packages/ui/src/ItemCard.svelte
+@@ -1,6 +1,6 @@
+ <script lang="ts">
+   import { ITEM_TRIAL, type ItemDefinition } from '@haven/core';
+-  import { itemPresentation, itemTitle, craftingHint } from './items-view.js';
++  import { itemPresentation, itemTitle, craftingHint, outfitLines } from './items-view.js';
+   import { formatMilli } from './milli-format.js';
+   export let definition:ItemDefinition;
+   export let preview:{skill:string;before:number;after:number}[]=[];
+@@ -20,6 +20,7 @@
+   {#if definition.kind}<p>{itemTitle(definition.kind)} · {itemTitle(definition.slot??'')}</p>{/if}
+   {#if look.exclusive}<p>{look.exclusive}</p>{/if}
+   {#if definition.mainStat}<p>{itemTitle(definition.mainStat)} +{ITEM_TRIAL.bonuses[definition.rarity].main*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{#if definition.secondaryStat} · {itemTitle(definition.secondaryStat)} +{ITEM_TRIAL.bonuses[definition.rarity].secondary*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{/if}</p>{/if}
++  {#each outfitLines(definition) as line}<p>{line}</p>{/each}
+   {#if definition.regen}<p>Regen +{definition.regen*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}/week</p>{/if}
+   {#if definition.slot==='set'}<p>Covers Top, Bottom and Shoes.</p>{/if}
+   {#if hint}<p>{hint}</p>{/if}
+diff --git a/packages/ui/src/__tests__/items-view.test.ts b/packages/ui/src/__tests__/items-view.test.ts
+index dfeb0d29..a66886d4 100644
+--- a/packages/ui/src/__tests__/items-view.test.ts
++++ b/packages/ui/src/__tests__/items-view.test.ts
+@@ -137,3 +137,25 @@ it.each([['easy', 2], ['normal', 1]] as const)('forecasts %s Hospital recovery u
+   expect(v.healthLine(session)).toBe('Health 50 / 100 · Regen +' + regen + '/week');
+   expect(session).toStrictEqual(before);
+ });
++it('describes NPC outfits on the card and nothing on other items', async () => { // D3_V01
++  const v = await view(), lines = (id: string) => v.outfitLines(ITEM_CATALOG[id]);
++  expect(lines('epic-top-npc')).toEqual(['Casual outfit', 'Exposure 1 · Comfort 3 · Beauty 10']);
++  expect(lines('rare-craft-set')).toEqual(['Work outfit · Craft posts only', 'Exposure 0 · Comfort 0 · Beauty 0']);
++  expect(lines('rare-lewd-set')).toEqual(['Lewd outfit', 'Exposure 3 · Comfort 0 · Beauty 0']);
++  for (const id of ['common-top', 'common-set', 'common-weapon-npc', 'iron']) expect(lines(id)).toEqual([]);
++});
++it('lists the basic set of an NPC with her exposure and state', async () => { // D3_V02
++  const v = await view(), s = session(), npc = s.npcs[0], line = (rags: boolean, bra: boolean, panties: boolean) => {
++    npc.condition.basics = { rags, bra, panties }; return v.basicSet(s, npc.character.id)!.line; };
++  expect(v.basicSet(s, 'player')).toBeNull();
++  expect(line(true, true, true)).toBe('Exposure 2 of 4');
++  expect(v.basicSet(s, npc.character.id)!.pieces).toEqual([{ piece: 'rags', on: true }, { piece: 'bra', on: true }, { piece: 'panties', on: true }]);
++  expect(line(true, false, false)).toBe('Exposure 3 of 4 · Braless · Pantieless'); expect(line(false, false, false)).toBe('Exposure 4 of 4 · Naked');
++});
++it('previews a work set only at a post of its group', async () => { // D3_V03
++  const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id;
++  const gain = (defId: string) => v.itemPreview(s, id, ITEM_CATALOG[defId]).find(row => row.skill === ITEM_CATALOG[defId].mainStat)!;
++  npc.postTileId = null; expect(gain('rare-set').after).toBe(gain('rare-set').before);
++  const tile = s.city.tiles.find(row => row.id === 'field-1')!; expect(tile.building!.typeId).toBe('farm'); npc.postTileId = 'field-1';
++  expect(gain('rare-set').after).toBe(Math.min(100, gain('rare-set').before + 12)); expect(gain('rare-craft-set').after).toBe(gain('rare-craft-set').before);
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index af14448c..b0865a95 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,7 +1,7 @@
+ import {payNpcWages} from '../../simulation/src/household-week.js';
+ import {buildItemWeekContext} from '@haven/core';
+ import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+-import { CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
++import { BASIC_PIECES, NPC_CONDITION, npcOutfit, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+ import { projectMansionWeek } from './mansion-projection.js';
+@@ -19,18 +19,34 @@ function character(s: CharacterLifeSessionState,id:string) {
+   return id===s.player.character.id?s.player.character:s.npcs.find(n=>n.character.id===id)!.character;
+ }
+ function worn(s:CharacterLifeSessionState,id:string) { return Object.values(s.city.society!.items.equipped[id]??{}).map(i=>ITEM_CATALOG[i.defId]); }
++// Work outfits help at her current post only.
++function postType(s:CharacterLifeSessionState,id:string):string|undefined {
++  const tileId=s.npcs.find(n=>n.character.id===id)?.postTileId;
++  return tileId?s.city.tiles.find(t=>t.id===tileId)?.building?.typeId:undefined;
++}
+ export function characterTotals(s:CharacterLifeSessionState,id:string) {
+-  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass);
++  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass,postType(s,id));
+   return {skills:(Object.keys(effective) as Skill[]).map(skill=>({skill,base:c.skills[skill],value:effective[skill],bonus:effective[skill]-c.skills[skill]})),
+     regen:player?1+defs.reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0):null};
+ }
+ export function itemPreview(s:CharacterLifeSessionState,id:string,d:ItemDefinition) {
+   const c=character(s,id), social=id===s.player.character.id?null:c.socialClass;
+-  const before=effectiveSkills(c.skills,worn(s,id),social);
++  const before=effectiveSkills(c.skills,worn(s,id),social,postType(s,id));
+   const removed=d.slot==='set'?['set','top','bottom','shoes']:['top','bottom','shoes'].includes(d.slot??'')?[d.slot,'set']:[d.slot];
+-  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social);
++  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social,postType(s,id));
+   return (Object.keys(before) as Skill[]).map(skill=>({skill,before:before[skill],after:after[skill]}));
+ }
++export function outfitLines(d:ItemDefinition):string[] {
++  if(!d.style)return [];
++  const kind=d.style==='work'?`Work outfit · ${itemTitle(d.group!)} posts only`:`${itemTitle(d.style)} outfit`;
++  return [kind,`Exposure ${d.exposure} · Comfort ${d.comfort} · Beauty ${d.beauty}`];
++}
++export function basicSet(s:CharacterLifeSessionState,id:string) {
++  const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
++  const outfit=npcOutfit(s,npc),state=outfit.naked?['Naked']:[...(outfit.braless?['Braless']:[]),...(outfit.pantieless?['Pantieless']:[])];
++  return {pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
++    line:[`Exposure ${outfit.exposure} of ${NPC_CONDITION.exposure.cap}`,...state].join(' · ')};
++}
+ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean {
+   if(filter==='Player'||filter==='NPC')return d.kind===filter.toLowerCase();
+   if(filter==='This slot')return d.slot===slot||(d.slot==='set'&&['top','bottom','shoes'].includes(slot));
+@@ -39,7 +55,7 @@ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean
+ export function materialRows(items:ItemsState) {
+   return Object.entries(items.materials).map(([id,count])=>({id,name:ITEM_CATALOG[id].name,rarity:itemTitle(ITEM_CATALOG[id].rarity),count})).sort((a,b)=>a.name.localeCompare(b.name));
+ }
+-export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
++export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
+ 
+ export function parseItemCount(text:string,available:number):number|null {
+   if(!/^\d+$/.test(text))return null;const count=Number(text);
+@@ -132,7 +148,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
+       return {capacity:0,reason};
+     }
+     const {npc,worn}=postedEquipment(city,roster,tileId);
+-    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass)[b.typeId==='smithy'?'technical':'medical']:0;
++    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass,b.typeId)[b.typeId==='smithy'?'technical':'medical']:0;
+     return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+   } catch {
+     // Imported checkpoints can exceed safe arithmetic in the weekly projection.
+diff --git a/tests/e2e/items.spec.ts b/tests/e2e/items.spec.ts
+index c56cee1f..97cbfb0a 100644
+--- a/tests/e2e/items.spec.ts
++++ b/tests/e2e/items.spec.ts
+@@ -72,7 +72,7 @@ test('C3 Player and NPC silhouettes have their distinct accessible labels',async
+ });
+ 
+ test('C2 UI buy, keyboard equip and next Farm report show the post effect',async({page})=>{
+-  let s=funded();s.npcs[0].character.skills.management=49;
++  let s=funded(84);s.npcs[0].character.skills.management=49;
+   s=act(s,'ASSIGN_NPC',{npcId:s.npcs[0].character.id,tileId:'field-1'});
+   const index=s.city.society!.items.market.findIndex(o=>o.defId==='rare-set');expect(index).toBeGreaterThanOrEqual(0);
+   const expectedBuy=act(s,'BUY_ITEM',{offerIndex:index});
+@@ -246,3 +246,22 @@ test('Review F1 Destroy restores keyboard focus after removal, Cancel and Escape
+   })).toEqual({connected:true,visible:true,insideEquipment:true});
+   expect(await exportLife(page)).toEqual(act(s,'DESTROY_ITEM',{itemId:item.id}));
+ });
++
++test('D3_E01 basic set, outfit card and exposure at 1280px',async({page})=>{
++  const s=funded(),npc=s.npcs[0],id=npc.character.id,{items}=s.city.society!;
++  items.inventory=[{id:1,defId:'epic-top-npc'},{id:2,defId:'rare-craft-set'}];items.nextItemId=3;
++  await importLife(page,s);let panel=await inventory(page,id);let basic=panel.getByRole('region',{name:'Basic set',exact:true});
++  await expect(basic.getByText('Exposure 2 of 4',{exact:true})).toBeVisible();
++  await expect(panel.getByRole('article',{name:'Fine Craft Set',exact:true}).getByText('Work outfit · Craft posts only',{exact:true})).toBeVisible();
++  await expect(panel.getByRole('article',{name:ITEM_CATALOG['epic-top-npc'].name,exact:true}).getByText('Exposure 1 · Comfort 3 · Beauty 10',{exact:true})).toBeVisible();
++  let expected=s;
++  for(const piece of ['rags','bra','panties']){
++    const off=basic.getByRole('button',{name:`Take off ${piece}`,exact:true});await off.focus();await page.keyboard.press('Enter');
++    expected=act(expected,'SET_BASIC',{npcId:id,piece,on:false});
++    await expect(basic.getByRole('button',{name:`Put on ${piece}`,exact:true})).toBeVisible();
++  }
++  await expect(basic.getByText('Exposure 4 of 4 · Naked',{exact:true})).toBeVisible();
++  expect(await panel.evaluate(node=>node.scrollWidth<=node.clientWidth)).toBe(true);
++  expect(await exportLife(page)).toEqual(expected);
++  panel=await inventory(page);basic=panel.getByRole('region',{name:'Basic set',exact:true});await expect(basic).toHaveCount(0);
++});
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:17:35.543Z
+
+Phase completed: review-seat-ui
+UTC end: 2026-12-22T16:17:35.544Z

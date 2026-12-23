@@ -1,0 +1,655 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-catalog
+UTC start: 2026-12-22T16:17:25.579Z
+
+UTC start: 2026-12-22T16:17:25.582Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa -- packages/core/src/data/items.json packages/core/src/data/recipes.json
+STDOUT:
+diff --git a/packages/core/src/data/items.json b/packages/core/src/data/items.json
+index 9475ff3d..e969ca6d 100644
+--- a/packages/core/src/data/items.json
++++ b/packages/core/src/data/items.json
+@@ -116,8 +116,10 @@
+       "rarity": "rare",
+       "kind": "npc",
+       "slot": "top",
+-      "mainStat": "combat",
+-      "secondaryStat": "negotiation",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 2,
++      "beauty": 5,
+       "basePriceMilli": 15000
+     },
+     "common-bottom": {
+@@ -136,8 +138,10 @@
+       "rarity": "rare",
+       "kind": "npc",
+       "slot": "bottom",
+-      "mainStat": "negotiation",
+-      "secondaryStat": "management",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 2,
++      "beauty": 5,
+       "basePriceMilli": 15000
+     },
+     "common-shoes": {
+@@ -156,8 +160,10 @@
+       "rarity": "rare",
+       "kind": "npc",
+       "slot": "shoes",
+-      "mainStat": "management",
+-      "secondaryStat": "medical",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 2,
++      "beauty": 5,
+       "basePriceMilli": 15000
+     },
+     "epic-weapon": {
+@@ -266,6 +272,11 @@
+       "slot": "set",
+       "mainStat": "management",
+       "secondaryStat": "negotiation",
++      "style": "work",
++      "group": "field",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
+       "basePriceMilli": 45000
+     },
+     "heal-potion-1": {
+@@ -619,7 +630,10 @@
+       "rarity": "common",
+       "kind": "npc",
+       "slot": "top",
+-      "mainStat": "combat",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 1,
++      "beauty": 2,
+       "basePriceMilli": 5000
+     },
+     "rare-top-player": {
+@@ -639,8 +653,10 @@
+       "rarity": "epic",
+       "kind": "npc",
+       "slot": "top",
+-      "mainStat": "combat",
+-      "secondaryStat": "negotiation",
++      "style": "casual",
++      "exposure": 1,
++      "comfort": 3,
++      "beauty": 10,
+       "basePriceMilli": 40000
+     },
+     "common-bottom-npc": {
+@@ -649,7 +665,10 @@
+       "rarity": "common",
+       "kind": "npc",
+       "slot": "bottom",
+-      "mainStat": "negotiation",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 1,
++      "beauty": 2,
+       "basePriceMilli": 5000
+     },
+     "rare-bottom-player": {
+@@ -680,8 +699,10 @@
+       "rarity": "epic",
+       "kind": "npc",
+       "slot": "bottom",
+-      "mainStat": "negotiation",
+-      "secondaryStat": "management",
++      "style": "casual",
++      "exposure": 1,
++      "comfort": 3,
++      "beauty": 10,
+       "basePriceMilli": 40000
+     },
+     "common-shoes-npc": {
+@@ -690,7 +711,10 @@
+       "rarity": "common",
+       "kind": "npc",
+       "slot": "shoes",
+-      "mainStat": "management",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 1,
++      "beauty": 2,
+       "basePriceMilli": 5000
+     },
+     "rare-shoes-player": {
+@@ -721,8 +745,10 @@
+       "rarity": "epic",
+       "kind": "npc",
+       "slot": "shoes",
+-      "mainStat": "management",
+-      "secondaryStat": "medical",
++      "style": "casual",
++      "exposure": 0,
++      "comfort": 3,
++      "beauty": 10,
+       "basePriceMilli": 40000
+     },
+     "common-set-npc": {
+@@ -732,6 +758,11 @@
+       "kind": "npc",
+       "slot": "set",
+       "mainStat": "management",
++      "style": "work",
++      "group": "field",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
+       "basePriceMilli": 15000
+     },
+     "rare-set-player": {
+@@ -764,6 +795,267 @@
+       "slot": "set",
+       "mainStat": "management",
+       "secondaryStat": "negotiation",
++      "style": "work",
++      "group": "field",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 120000
++    },
++    "common-labour-set": {
++      "name": "Plain Labour Set",
++      "category": "outfit",
++      "rarity": "common",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "technical",
++      "style": "work",
++      "group": "labour",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 15000
++    },
++    "rare-labour-set": {
++      "name": "Fine Labour Set",
++      "category": "outfit",
++      "rarity": "rare",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "technical",
++      "secondaryStat": "management",
++      "style": "work",
++      "group": "labour",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 45000
++    },
++    "epic-labour-set": {
++      "name": "Masterwork Labour Set",
++      "category": "outfit",
++      "rarity": "epic",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "technical",
++      "secondaryStat": "management",
++      "style": "work",
++      "group": "labour",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 120000
++    },
++    "common-craft-set": {
++      "name": "Plain Craft Set",
++      "category": "outfit",
++      "rarity": "common",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "technical",
++      "style": "work",
++      "group": "craft",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 15000
++    },
++    "rare-craft-set": {
++      "name": "Fine Craft Set",
++      "category": "outfit",
++      "rarity": "rare",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "technical",
++      "secondaryStat": "negotiation",
++      "style": "work",
++      "group": "craft",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 45000
++    },
++    "epic-craft-set": {
++      "name": "Masterwork Craft Set",
++      "category": "outfit",
++      "rarity": "epic",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "technical",
++      "secondaryStat": "negotiation",
++      "style": "work",
++      "group": "craft",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 120000
++    },
++    "common-trade-set": {
++      "name": "Plain Trade Set",
++      "category": "outfit",
++      "rarity": "common",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "negotiation",
++      "style": "work",
++      "group": "trade",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 15000
++    },
++    "rare-trade-set": {
++      "name": "Fine Trade Set",
++      "category": "outfit",
++      "rarity": "rare",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "negotiation",
++      "secondaryStat": "management",
++      "style": "work",
++      "group": "trade",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 45000
++    },
++    "epic-trade-set": {
++      "name": "Masterwork Trade Set",
++      "category": "outfit",
++      "rarity": "epic",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "negotiation",
++      "secondaryStat": "management",
++      "style": "work",
++      "group": "trade",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 120000
++    },
++    "common-guard-set": {
++      "name": "Plain Guard Set",
++      "category": "outfit",
++      "rarity": "common",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "combat",
++      "style": "work",
++      "group": "guard",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 15000
++    },
++    "rare-guard-set": {
++      "name": "Fine Guard Set",
++      "category": "outfit",
++      "rarity": "rare",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "combat",
++      "secondaryStat": "technical",
++      "style": "work",
++      "group": "guard",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 45000
++    },
++    "epic-guard-set": {
++      "name": "Masterwork Guard Set",
++      "category": "outfit",
++      "rarity": "epic",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "combat",
++      "secondaryStat": "technical",
++      "style": "work",
++      "group": "guard",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 120000
++    },
++    "common-care-set": {
++      "name": "Plain Care Set",
++      "category": "outfit",
++      "rarity": "common",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "medical",
++      "style": "work",
++      "group": "care",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 15000
++    },
++    "rare-care-set": {
++      "name": "Fine Care Set",
++      "category": "outfit",
++      "rarity": "rare",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "medical",
++      "secondaryStat": "management",
++      "style": "work",
++      "group": "care",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 45000
++    },
++    "epic-care-set": {
++      "name": "Masterwork Care Set",
++      "category": "outfit",
++      "rarity": "epic",
++      "kind": "npc",
++      "slot": "set",
++      "mainStat": "medical",
++      "secondaryStat": "management",
++      "style": "work",
++      "group": "care",
++      "exposure": 0,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 120000
++    },
++    "common-lewd-set": {
++      "name": "Plain Lewd Set",
++      "category": "outfit",
++      "rarity": "common",
++      "kind": "npc",
++      "slot": "set",
++      "style": "lewd",
++      "exposure": 3,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 15000
++    },
++    "rare-lewd-set": {
++      "name": "Fine Lewd Set",
++      "category": "outfit",
++      "rarity": "rare",
++      "kind": "npc",
++      "slot": "set",
++      "style": "lewd",
++      "exposure": 3,
++      "comfort": 0,
++      "beauty": 0,
++      "basePriceMilli": 45000
++    },
++    "epic-lewd-set": {
++      "name": "Masterwork Lewd Set",
++      "category": "outfit",
++      "rarity": "epic",
++      "kind": "npc",
++      "slot": "set",
++      "style": "lewd",
++      "exposure": 3,
++      "comfort": 0,
++      "beauty": 0,
+       "basePriceMilli": 120000
+     }
+   },
+diff --git a/packages/core/src/data/recipes.json b/packages/core/src/data/recipes.json
+index c47f6d63..3faa196b 100644
+--- a/packages/core/src/data/recipes.json
++++ b/packages/core/src/data/recipes.json
+@@ -814,6 +814,222 @@
+       ],
+       "output": "heal-potion-1",
+       "feeMilli": 1000
++    },
++    "upgrade-rare-labour-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "common-labour-set",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "rare-labour-set",
++      "feeMilli": 3000
++    },
++    "upgrade-epic-labour-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rare-labour-set",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "epic-labour-set",
++      "feeMilli": 8000
++    },
++    "upgrade-rare-craft-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "common-craft-set",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "rare-craft-set",
++      "feeMilli": 3000
++    },
++    "upgrade-epic-craft-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rare-craft-set",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "epic-craft-set",
++      "feeMilli": 8000
++    },
++    "upgrade-rare-trade-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "common-trade-set",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "rare-trade-set",
++      "feeMilli": 3000
++    },
++    "upgrade-epic-trade-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rare-trade-set",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "epic-trade-set",
++      "feeMilli": 8000
++    },
++    "upgrade-rare-guard-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "common-guard-set",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "rare-guard-set",
++      "feeMilli": 3000
++    },
++    "upgrade-epic-guard-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rare-guard-set",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "epic-guard-set",
++      "feeMilli": 8000
++    },
++    "upgrade-rare-care-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "common-care-set",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "rare-care-set",
++      "feeMilli": 3000
++    },
++    "upgrade-epic-care-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rare-care-set",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "epic-care-set",
++      "feeMilli": 8000
++    },
++    "upgrade-rare-lewd-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "common-lewd-set",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "rare-lewd-set",
++      "feeMilli": 3000
++    },
++    "upgrade-epic-lewd-set": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rare-lewd-set",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "epic-lewd-set",
++      "feeMilli": 8000
+     }
+   },
+   "CRAFT_TRIAL": {
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:17:25.636Z
+
+Phase completed: review-seat-catalog
+UTC end: 2026-12-22T16:17:25.637Z

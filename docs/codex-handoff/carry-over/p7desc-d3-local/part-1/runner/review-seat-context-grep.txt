@@ -1,0 +1,38 @@
+HEAD: 05352b2b1365ad6ae1a0426a5416c96447a9879c
+Tree: 8ca5866e667464f442f28464d43aa5975064affd
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-context-grep
+UTC start: 2026-12-22T16:18:42.114Z
+
+UTC start: 2026-12-22T16:18:42.117Z
+Command: git grep -n -e effectiveSkills -e INVENTORY_FULL -- packages/core/src/trial/items.ts packages/core/src/condition packages/core/src/interaction/rules.ts packages/simulation/src/npc-body-week.ts packages/simulation/src/npc-interaction-command.ts packages/simulation/src/workshop-operation.ts packages/ui/src/items-view.ts packages/simulation/src/item-command.ts packages/simulation/src/__tests__/item-command.test.ts packages/ui/src/__tests__/items-view.test.ts
+STDOUT:
+packages/core/src/trial/items.ts:184:export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null,postTypeId?:string):Skills {
+packages/core/src/trial/items.ts:201:    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+packages/core/src/trial/items.ts:204:  return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+packages/simulation/src/__tests__/item-command.test.ts:31: reject(s,'EQUIP_ITEM',{itemId:set,characterId:'player'},'INVENTORY_FULL');
+packages/simulation/src/__tests__/item-command.test.ts:50: while(items(s).inventory.length<50)add(s,'common-ring');reject(s,'CLAIM_STORED_ITEM',{itemId:id},'INVENTORY_FULL');
+packages/simulation/src/__tests__/item-command.test.ts:70: const s=life();s.player.purse.moneyMilli=items(s).market[0].priceMilli;while(items(s).inventory.length<50)add(s,'common-ring');reject(s,'BUY_ITEM',{offerIndex:0},'INVENTORY_FULL');
+packages/simulation/src/item-command.ts:43:    if(!receive({id:s.nextItemId,defId}))return fail('INVENTORY_FULL');
+packages/simulation/src/item-command.ts:78:    for(const item of order.items)if(!receive(item))return fail('INVENTORY_FULL');
+packages/simulation/src/item-command.ts:80:      const total=safe((s.materials[id]??0)+n);if(total>ITEM_TRIAL.stackCap)return fail('INVENTORY_FULL');s.materials[id]=total;
+packages/simulation/src/item-command.ts:103:    if(!receive(s.storage[index].item))return fail('INVENTORY_FULL');s.storage.splice(index,1);
+packages/simulation/src/item-command.ts:108:    if(!receive(item))return fail('INVENTORY_FULL');delete worn[raw.slot];if(!Object.keys(worn).length)delete s.equipped[raw.characterId];
+packages/simulation/src/item-command.ts:127:      if(s.inventory.length-1+displaced.length>ITEM_TRIAL.inventoryCap)return fail('INVENTORY_FULL');
+packages/simulation/src/workshop-operation.ts:1:import { npcCityPostActive, ntrPostSkills, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
+packages/simulation/src/workshop-operation.ts:17:    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+packages/ui/src/items-view.ts:3:import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+packages/ui/src/items-view.ts:28:  const c=character(s,id), player=id===s.player.character.id, defs=worn(s,id), effective=effectiveSkills(c.skills,defs,player?null:c.socialClass,postType(s,id));
+packages/ui/src/items-view.ts:34:  const before=effectiveSkills(c.skills,worn(s,id),social,postType(s,id));
+packages/ui/src/items-view.ts:36:  const after=effectiveSkills(c.skills,[...worn(s,id).filter(old=>!removed.includes(old.slot)),d],social,postType(s,id));
+packages/ui/src/items-view.ts:58:export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
+packages/ui/src/items-view.ts:151:    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass,b.typeId)[b.typeId==='smithy'?'technical':'medical']:0;
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:18:42.170Z
+
+Phase completed: review-seat-context-grep
+UTC end: 2026-12-22T16:18:42.170Z

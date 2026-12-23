@@ -1,0 +1,302 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-tests-core
+UTC start: 2026-12-22T16:17:50.424Z
+
+UTC start: 2026-12-22T16:17:50.426Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa -- packages/core/src/condition/__tests__/outfit.test.ts packages/core/src/trial/__tests__/outfits.test.ts packages/core/src/__tests__/catalog-data.test.ts packages/core/src/__tests__/items-catalog.test.ts packages/core/src/__tests__/recipes-catalog.test.ts packages/core/src/trial/__tests__/items.test.ts
+STDOUT:
+diff --git a/packages/core/src/__tests__/catalog-data.test.ts b/packages/core/src/__tests__/catalog-data.test.ts
+index c1b058a5..ef20b5a8 100644
+--- a/packages/core/src/__tests__/catalog-data.test.ts
++++ b/packages/core/src/__tests__/catalog-data.test.ts
+@@ -159,7 +159,7 @@ it('detects a changed value in a cloned catalog using the pinned catalog hash',
+ 
+ it('pins ITEM_CATALOG for P6-A', async () => {
+   const { ITEM_CATALOG }=await import('../trial/items.js');
+-  expect(catalogHash(ITEM_CATALOG)).toBe('7fdeadb141aba95586555f531e044fcdc8a5eccd2c2766fab94c48714793f96d');
++  expect(catalogHash(ITEM_CATALOG)).toBe('4ff42325c553d5c3a0ac30ef665a7e765d7c4a9d6c76957fc2be7954c133e68f');
+ });
+ it('pins ITEM_TRIAL for P6-A', async () => {
+   const { ITEM_TRIAL }=await import('../trial/items.js');
+diff --git a/packages/core/src/__tests__/items-catalog.test.ts b/packages/core/src/__tests__/items-catalog.test.ts
+index c6b49992..4e3b246b 100644
+--- a/packages/core/src/__tests__/items-catalog.test.ts
++++ b/packages/core/src/__tests__/items-catalog.test.ts
+@@ -10,11 +10,11 @@ it('validates every definition and freezes the catalog and TRIAL values', async
+   const frozen = (v: unknown) => { if(v && typeof v==='object'){expect(Object.isFrozen(v)).toBe(true);Object.values(v).forEach(frozen);} };
+   frozen(ITEM_CATALOG); frozen(ITEM_TRIAL);
+ });
+-it('contains 58 wearables: 18 Common, 18 Rare, 18 Epic, 4 Legendary; 3 potions and 15 materials', async () => {
++it('contains 76 wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 3 potions and 15 materials', async () => {
+   const defs=Object.values((await api()).ITEM_CATALOG);
+   const worn=defs.filter(d=>!['material','consumable'].includes(d.category));
+-  expect(worn).toHaveLength(58);
+-  for(const [r,n] of Object.entries({common:18,rare:18,epic:18,legendary:4}))expect(worn.filter(d=>d.rarity===r)).toHaveLength(n);
++  expect(worn).toHaveLength(76);
++  for(const [r,n] of Object.entries({common:24,rare:24,epic:24,legendary:4}))expect(worn.filter(d=>d.rarity===r)).toHaveLength(n);
+   expect(defs.filter(d=>d.category==='consumable').map(d=>d.name)).toEqual(['Heal Potion I','Heal Potion II','Heal Potion III']);
+   expect(defs.filter(d=>d.category==='material')).toHaveLength(15);
+   expect(defs.filter(d=>d.category==='material').map(d=>d.name)).toEqual(expect.arrayContaining(['Green Leaf','Red Leaf','Purple Leaf']));
+@@ -25,7 +25,7 @@ it('covers every everyday slot with Common and Rare and both kinds, plus sets',
+     for(const rarity of ['common','rare'])expect(defs.some(d=>d.slot===slot&&d.rarity===rarity)).toBe(true);
+     for(const kind of ['player','npc'])expect(defs.some(d=>d.slot===slot&&d.kind===kind)).toBe(true);
+   }
+-  expect(defs.filter(d=>d.slot==='set').map(d=>d.rarity)).toEqual(['common','rare','common','rare','epic','epic']);
++  expect(defs.filter(d=>d.slot==='set').map(d=>d.rarity)).toEqual(['common','rare','common','rare','epic','epic',...Array.from({length:6},()=>['common','rare','epic']).flat()]);
+ });
+ it('restricts category slots, kinds, building pools and Legendary traits', async () => {
+   const slots={equipment:['weapon'],accessory:['earrings','necklace','ring','hand'],outfit:['top','bottom','shoes','set']};
+diff --git a/packages/core/src/__tests__/recipes-catalog.test.ts b/packages/core/src/__tests__/recipes-catalog.test.ts
+index d5d07431..5b793339 100644
+--- a/packages/core/src/__tests__/recipes-catalog.test.ts
++++ b/packages/core/src/__tests__/recipes-catalog.test.ts
+@@ -15,14 +15,18 @@ const load = () => {
+   expect(validation.validateRecipes).toBeTypeOf('function');
+   return JSON.parse(readFileSync(new URL('../data/recipes.json',import.meta.url),'utf8'));
+ };
+-it('has exactly one non-Legendary wearable per slot, tier and wearer', () => {
++it('has exactly one non-Legendary wearable per slot, tier and wearer, except the seven NPC sets per tier', () => {
+   const wearables=Object.values(core.ITEM_CATALOG).filter(d=>d.slot&&d.rarity!=='legendary');
+-  expect(wearables).toHaveLength(54);
+-  for(const slot of slots)for(const rarity of tiers)for(const kind of ['player','npc'])expect(wearables.filter(d=>d.slot===slot&&d.rarity===rarity&&d.kind===kind)).toHaveLength(1);
++  expect(wearables).toHaveLength(72);
++  // NPC sets: one per work group plus one lewd set, in every tier.
++  for(const slot of slots)for(const rarity of tiers)for(const kind of ['player','npc'])expect(wearables.filter(d=>d.slot===slot&&d.rarity===rarity&&d.kind===kind)).toHaveLength(slot==='set'&&kind==='npc'?7:1);
+ });
+-it('preserves all 22 historical non-Legendary and four Legendary definitions byte for byte', () => {
++it('preserves 18 historical non-Legendary and four Legendary definitions byte for byte and restyles four', () => {
+   const originalIds=['common-weapon','rare-weapon','common-earrings','rare-earrings','common-necklace','rare-necklace','common-ring','rare-ring','common-hand','rare-hand','common-top','rare-top','common-bottom','rare-bottom','common-shoes','rare-shoes','epic-weapon','epic-top','epic-hand','epic-necklace','wardens-oath','crown-of-embers','ironhide-gloves','ledger-of-plenty','common-set','rare-set'];
+-  expect(hash(Object.fromEntries(originalIds.map(id=>[id,core.ITEM_CATALOG[id]])))).toBe('1413b93d1dbd2392ed64fa8b847cc6ad6a69cc57371b0c7d8b459580d9b72b25');
++  // P7-DESC D3 gives the four NPC outfits a style: rare-top, rare-bottom and rare-shoes lose their skills, rare-set keeps them.
++  const restyled=['rare-top','rare-bottom','rare-shoes','rare-set'];
++  expect(hash(Object.fromEntries(originalIds.filter(id=>!restyled.includes(id)).map(id=>[id,core.ITEM_CATALOG[id]])))).toBe('7324ee5afb959ca5ad135dfe46307d9ab43c975479941b9cdc72ac44b5857dd5');
++  expect(restyled.map(id=>[core.ITEM_CATALOG[id].style,core.ITEM_CATALOG[id].mainStat])).toEqual([['casual',undefined],['casual',undefined],['casual',undefined],['work','management']]);
+ });
+ it('gives each new definition the approved id, stats, name, regen and price', () => {
+   const newDefinitions=Object.entries(core.ITEM_CATALOG).filter(([id])=>/-(player|npc)$/.test(id));
+@@ -30,8 +34,9 @@ it('gives each new definition the approved id, stats, name, regen and price', ()
+   for(const [id,d] of newDefinitions){
+     const slot=d.slot!,rarity=d.rarity as typeof tiers[number];
+     expect(id).toBe(`${rarity}-${slot}-${d.kind}`);
+-    expect(d.mainStat).toBe(core.ITEM_CATALOG[`common-${slot}`].mainStat);
+-    expect(d.secondaryStat).toBe(rarity==='common'?undefined:core.ITEM_CATALOG[`rare-${slot}`].secondaryStat);
++    const casual=d.kind==='npc'&&['top','bottom','shoes'].includes(slot),player=core.ITEM_CATALOG[slot==='set'?'rare-set-player':`rare-${slot}-player`]??core.ITEM_CATALOG[`rare-${slot}`];
++    expect(d.mainStat).toBe(casual?undefined:core.ITEM_CATALOG[`common-${slot}`].mainStat);
++    expect(d.secondaryStat).toBe(casual||rarity==='common'?undefined:player.secondaryStat);
+     expect(d.regen).toBe(d.kind==='player'?{common:1,rare:2,epic:3}[rarity]:undefined);
+     const name=slot==='set'?{common:'Travelling Set',rare:'Steward Set',epic:'Noble Set'}[rarity]:`${{common:'Plain',rare:'Fine',epic:'Masterwork'}[rarity]} ${slot[0].toUpperCase()+slot.slice(1)}`;
+     expect(d.name).toBe((d.kind==='player'?"Lord's ":"Retainer's ")+name);
+@@ -62,9 +67,9 @@ it.each([
+   const copy=loadItems();copy.definitions[id].family=family;
+   expect(()=>validation.validateItems(copy)).toThrow(message);
+ });
+-it('validates all 47 recipes and recursively freezes both public views', () => {
++it('validates all 59 recipes and recursively freezes both public views', () => {
+   const copy=load();expect(validation.validateRecipes(copy)).toEqual({recipes:core.RECIPES,CRAFT_TRIAL:core.CRAFT_TRIAL});
+-  expect(Object.keys(core.RECIPES)).toHaveLength(47);
++  expect(Object.keys(core.RECIPES)).toHaveLength(59);
+   const frozen=(value:unknown)=>{if(value&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);Object.values(value).forEach(frozen);}};
+   frozen(core.RECIPES);frozen(core.CRAFT_TRIAL);
+ });
+@@ -79,8 +84,8 @@ it('contains eight 2-to-1 same-family one-tier refinements and no Legendary outp
+     expect(r.feeMilli).toBe(output.rarity==='rare'?1000:3000);
+   }
+ });
+-it('contains 38 upgrades keeping slot and wearer with one matching material', () => {
+-  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(38);
++it('contains 50 upgrades keeping slot and wearer with one matching material', () => {
++  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(50);
+   for(const [id,r] of upgrade){
+     expect(id).toBe(`upgrade-${r.output}`);expect(r.inputs).toHaveLength(2);expect(r.inputs.map(i=>i.count)).toEqual([1,1]);
+     const item=core.ITEM_CATALOG[r.inputs[0].defId],material=core.ITEM_CATALOG[r.inputs[1].defId],output=core.ITEM_CATALOG[r.output];
+@@ -102,7 +107,7 @@ it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store',
+   }
+ });
+ it('pins RECIPES and the exact CRAFT_TRIAL decision', () => {
+-  load();expect(hash(core.RECIPES)).toBe('7ccddfc8953ff24d17edf085224ffa8d9937a93080f6021d6379a38e11cc8065');
++  load();expect(hash(core.RECIPES)).toBe('01bcbd1f161613006bc4374f0e91e228d8bf7a4c3b99a783e8803270734918d8');
+   expect(hash(core.CRAFT_TRIAL)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
+   expect(core.CRAFT_TRIAL).toEqual({marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}});
+ });
+diff --git a/packages/core/src/condition/__tests__/outfit.test.ts b/packages/core/src/condition/__tests__/outfit.test.ts
+new file mode 100644
+index 00000000..d8de4c51
+--- /dev/null
++++ b/packages/core/src/condition/__tests__/outfit.test.ts
+@@ -0,0 +1,63 @@
++import { expect, it } from 'vitest';
++import * as core from '../../index.js';
++import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
++
++type S = core.CharacterLifeSessionState;
++function fixture(ids: readonly string[] = [], basics = { rags: true, bra: true, panties: true }): S {
++  const made = core.createCharacterLifeSession(42, { ...structuredClone(core.DEFAULT_PLAYER_DRAFT), currentName: 'Synthetic Keeper' });
++  if (!made.success) throw Error(made.error.message);
++  const s = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1)), npc = s.npcs[0], items = s.city.society!.items;
++  if (ids.length) items.equipped[npc.character.id] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
++  npc.condition = { ...core.freshCondition(), basics };
++  expect(core.isLiveCharacterLifeSessionState(s), 'valid fixture').toBe(true);
++  return s;
++}
++const outfit = (s: S) => core.npcOutfit(s, s.npcs[0]);
++const full = ['common-top-npc', 'common-bottom-npc'];
++
++it.each([
++  ['work set', ['common-labour-set'], true, true, 0], ['plain top and bottom', full, true, true, 0],
++  ['epic bottom and plain top', ['common-top-npc', 'epic-bottom-npc'], true, true, 1], ['rags', [], true, true, 2],
++  ['only a top without rags', ['common-top-npc'], false, true, 3], ['only a bottom without rags', ['common-bottom-npc'], false, true, 3],
++  ['lewd set', ['rare-lewd-set'], true, true, 3], ['nothing', [], false, true, 4], ['only shoes', ['common-shoes-npc'], false, true, 4],
++  ['only a top over rags', ['common-top-npc'], true, true, 2],
++  ['braless in a work set', ['common-labour-set'], true, false, 1], ['braless in rags', [], true, false, 3],
++  ['braless in a lewd set', ['rare-lewd-set'], true, false, 4], ['braless and naked', [], false, false, 4],
++] as const)('D3_O01 %s: exposure', (_name, ids, rags, bra, exposure) => {
++  const result = outfit(fixture(ids, { rags, bra, panties: true }));
++  expect(result.exposure).toBe(exposure); expect(result.braless).toBe(!bra); expect(result.pantieless).toBe(false);
++});
++it('D3_O02 naked means no set, top, bottom or rags; bra and panties do not count', () => {
++  for (const [ids, rags, naked] of [[[], false, true], [['common-shoes-npc'], false, true], [['common-top-npc'], false, false],
++    [['common-top-npc'], true, false], [[], true, false], [['common-set-npc'], false, false]] as const)
++    for (const bra of [false, true]) for (const panties of [false, true])
++      expect(outfit(fixture(ids, { rags, bra, panties })), JSON.stringify([ids, rags, bra, panties])).toMatchObject({ naked, braless: !bra, pantieless: !panties });
++});
++it('D3_O03 style, comfort and beauty come from top, bottom and shoes divided by 3, or from the set', () => {
++  expect(outfit(fixture())).toMatchObject({ style: null, comfort: 0, beauty: 0 });
++  expect(outfit(fixture(['epic-top-npc', 'epic-bottom-npc', 'epic-shoes-npc']))).toMatchObject({ style: 'casual', comfort: 3, beauty: 10 });
++  expect(outfit(fixture(['rare-top', 'rare-bottom', 'rare-shoes']))).toMatchObject({ style: 'casual', comfort: 2, beauty: 5 });
++  expect(outfit(fixture(['epic-top-npc', 'common-bottom-npc']))).toMatchObject({ style: 'casual', comfort: 1, beauty: 4 });
++  expect(outfit(fixture(['rare-lewd-set']))).toMatchObject({ style: 'lewd', comfort: 0, beauty: 0 });
++  expect(outfit(fixture(['rare-set']))).toMatchObject({ style: 'work', comfort: 0, beauty: 0 });
++});
++it.each([
++  ['rose perfume on a permanent part', 'rose', true, 80, 0, false, 'alluring'], ['fresh perfume on a permanent part', 'fresh', true, 80, 90, true, 'pleasant'],
++  ['a permanent part', null, true, 0, 90, true, 'heavy'], ['mean 50', null, false, 50, 80, true, 'heavy'],
++  ['Mind 80', null, false, 49, 80, false, 'alluring'], ['Mind 60 in a lewd set', null, false, 30, 60, true, 'alluring'],
++  ['Mind 60 without one', null, false, 30, 60, false, 'neutral'], ['Mind 59 in a lewd set', null, false, 30, 59, true, 'neutral'],
++  ['mean 25', null, false, 25, 0, false, 'neutral'], ['mean 24', null, false, 24, 0, false, 'pleasant'],
++] as const)('D3_O04 scent, first match wins: %s', (_name, perfume, permanent, wear, mind, lewd, scent) => {
++  const npc = fixture().npcs[0]; npc.life.mind = mind;
++  for (const part of Object.values(npc.condition.parts)) part.wear = wear;
++  npc.condition.parts.ass.permanent = permanent; npc.condition.perfume = perfume && { kind: perfume, untilWeek: 99 };
++  expect(core.npcScent(npc, lewd)).toBe(scent);
++});
++it.each([
++  ['rags', [], true, true, 50, 0, 20], ['work set', ['common-set-npc'], true, true, 50, 0, 10], ['lewd and alluring', ['common-lewd-set'], true, true, 60, 0, 35],
++  ['lewd, not alluring', ['common-lewd-set'], true, true, 59, 0, 25], ['naked, alluring, Corruption 100', [], false, true, 80, 100, 50],
++  ['naked, Corruption 0', [], false, false, 50, 0, 30],
++] as const)('D3_O05 harassment chance: %s', (_name, ids, rags, bra, mind, corruption, percent) => {
++  const s = fixture(ids, { rags, bra, panties: true }); s.npcs[0].life.mind = mind; s.city.society!.corruption = corruption;
++  expect(core.harassmentPercent(s, s.npcs[0])).toBe(percent);
++});
+diff --git a/packages/core/src/trial/__tests__/items.test.ts b/packages/core/src/trial/__tests__/items.test.ts
+index e1e84b91..3f53120f 100644
+--- a/packages/core/src/trial/__tests__/items.test.ts
++++ b/packages/core/src/trial/__tests__/items.test.ts
+@@ -20,7 +20,7 @@ it('applies Exclusive bonuses only to the matching class and ignores closed slot
+  expect(api.effectiveSkills(base,[{...d,slot:'nipple'}],'makers')).toEqual(base);
+ });
+ it('multiplies set main, secondary and Player regen by three',()=>{
+- expect(api.effectiveSkills(base,[api.ITEM_CATALOG['rare-set']],null)).toEqual({...base,management:62,negotiation:53});
++ expect(api.effectiveSkills(base,[api.ITEM_CATALOG['rare-set']],null,'farm')).toEqual({...base,management:62,negotiation:53});
+  const r=createCharacterLifeSession(0,{...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Ana'});if(!r.success)throw Error();const s=r.value;
+  s.city.society!.items.equipped.player={set:{id:1,defId:'common-set'}};s.city.society!.items.nextItemId=2;
+  const ctx=api.buildItemWeekContext(s);expect(ctx.playerRegen).toBe(3);expect(ctx.playerSkills.management).toBe(s.player.character.skills.management+6);
+diff --git a/packages/core/src/trial/__tests__/outfits.test.ts b/packages/core/src/trial/__tests__/outfits.test.ts
+new file mode 100644
+index 00000000..9f2ef761
+--- /dev/null
++++ b/packages/core/src/trial/__tests__/outfits.test.ts
+@@ -0,0 +1,83 @@
++import { readFileSync } from 'node:fs';
++import { expect, it } from 'vitest';
++import { validateItems, validateRecipes } from '../../data/validate.js';
++import { effectiveSkills, ITEM_CATALOG, type ItemDefinition, type Skill } from '../items.js';
++import { RECIPES } from '../recipes.js';
++
++const read = (name: string) => JSON.parse(readFileSync(new URL(`../../data/${name}.json`, import.meta.url), 'utf8'));
++const tiers = ['common', 'rare', 'epic'] as const;
++const base = { management: 10, technical: 20, medical: 30, combat: 40, negotiation: 50 };
++const groups: [string, Skill, Skill][] = [
++  ['labour', 'technical', 'management'], ['craft', 'technical', 'negotiation'], ['trade', 'negotiation', 'management'],
++  ['guard', 'combat', 'technical'], ['care', 'medical', 'management'],
++];
++const npcOutfits = Object.entries(ITEM_CATALOG).filter(([, d]) => d.category === 'outfit' && d.kind === 'npc');
++const worn = (...ids: string[]): ItemDefinition[] => ids.map(id => ITEM_CATALOG[id]);
++
++it('D3_I01 gives all 30 NPC outfits the approved style and values', () => {
++  expect(npcOutfits).toHaveLength(30);
++  for (const [index, rarity] of tiers.entries()) {
++    const id = (slot: string) => rarity === 'rare' ? `rare-${slot}` : `${rarity}-${slot}-npc`;
++    for (const slot of ['top', 'bottom', 'shoes']) {
++      const d = ITEM_CATALOG[id(slot)];
++      expect(d, id(slot)).toMatchObject({ kind: 'npc', slot, style: 'casual', comfort: [1, 2, 3][index], beauty: [2, 5, 10][index],
++        exposure: rarity === 'epic' && slot !== 'shoes' ? 1 : 0 });
++      for (const key of ['mainStat', 'secondaryStat', 'group']) expect(Object.hasOwn(d, key), id(slot) + key).toBe(false);
++    }
++    expect(ITEM_CATALOG[id('set')]).toMatchObject({ kind: 'npc', style: 'work', group: 'field', mainStat: 'management', exposure: 0 });
++    for (const [group, main, secondary] of groups) {
++      const d = ITEM_CATALOG[`${rarity}-${group}-set`];
++      expect(d).toMatchObject({ category: 'outfit', kind: 'npc', slot: 'set', rarity, style: 'work', group, mainStat: main,
++        exposure: 0, comfort: 0, beauty: 0, basePriceMilli: [15000, 45000, 120000][index] });
++      expect(d.secondaryStat).toBe(rarity === 'common' ? undefined : secondary);
++    }
++    const lewd = ITEM_CATALOG[`${rarity}-lewd-set`];
++    expect(lewd).toMatchObject({ category: 'outfit', kind: 'npc', slot: 'set', rarity, style: 'lewd', exposure: 3, comfort: 0, beauty: 0,
++      basePriceMilli: [15000, 45000, 120000][index] });
++    for (const key of ['mainStat', 'secondaryStat', 'group']) expect(Object.hasOwn(lewd, key)).toBe(false);
++  }
++});
++it('D3_I02 adds 12 Smithy upgrades with wool and silk', () => {
++  for (const group of [...groups.map(([name]) => name), 'lewd']) for (const [rarity, from, material] of [['rare', 'common', 'wool'], ['epic', 'rare', 'silk']])
++    expect(RECIPES[`upgrade-${rarity}-${group}-set`]).toMatchObject({ kind: 'upgrade', workshops: ['smithy'], output: `${rarity}-${group}-set`,
++      inputs: [{ defId: `${from}-${group}-set`, count: 1 }, { defId: material, count: 1 }] });
++  expect(() => validateRecipes(read('recipes'))).not.toThrow();
++});
++it.each([
++  ['a casual item with a skill', 'rare-top', { mainStat: 'management' }],
++  ['a lewd item with a skill', 'rare-lewd-set', { mainStat: 'management' }],
++  ['a casual item with a group', 'rare-top', { group: 'field' }],
++  ['a work item without a group', 'rare-craft-set', { group: undefined }],
++  ['a work item without a skill', 'rare-craft-set', { mainStat: undefined }],
++  ['an unknown group', 'rare-craft-set', { group: 'sea' }],
++  ['an NPC outfit without a style', 'rare-top', { style: undefined }],
++  ['a Player outfit with a style', 'common-top', { style: 'casual' }],
++  ['a weapon with comfort', 'common-weapon', { comfort: 1 }],
++  ['a casual set', 'rare-lewd-set', { style: 'casual' }],
++  ['exposure above 4', 'rare-lewd-set', { exposure: 5 }],
++  ['comfort above 3', 'rare-top', { comfort: 4 }],
++  ['beauty above 10', 'rare-top', { beauty: 11 }],
++  ['a fractional comfort', 'rare-top', { comfort: 1.5 }],
++] as const)('D3_I03 refuses %s', (_name, id, change) => {
++  const json = read('items'); expect(() => validateItems(json)).not.toThrow();
++  for (const [key, value] of Object.entries(change)) if (value === undefined) delete json.definitions[id][key]; else json.definitions[id][key] = value;
++  expect(() => validateItems(json)).toThrow(`items.json#${id}`);
++});
++it('D3_I04 a work set helps only at a post of its group', () => {
++  const posts: Record<string, string[]> = { field: ['farm', 'processor', 'sheep-pasture', 'herb-garden'], labour: ['logging', 'mine', 'quarry'],
++    craft: ['workshop', 'weaver', 'smithy'], trade: ['town-market', 'town-hall'], guard: ['watch-house', 'military-barracks'], care: ['hospital', 'drug-store'] };
++  const all = Object.values(posts).flat();
++  for (const [group, own] of Object.entries(posts)) {
++    const set = ITEM_CATALOG[group === 'field' ? 'rare-set' : `rare-${group}-set`];
++    const dressed = { ...base }; dressed[set.mainStat!] += 12; dressed[set.secondaryStat!] += 3;
++    for (const post of all) expect(effectiveSkills(base, [set], null, post), group + ' at ' + post).toStrictEqual(own.includes(post) ? dressed : base);
++    expect(effectiveSkills(base, [set], null)).toStrictEqual(base);
++  }
++});
++it('D3_I05 casual and lewd outfits give no skill, and Player outfits are unchanged', () => {
++  for (const post of [undefined, 'farm', 'weaver', 'town-hall']) {
++    expect(effectiveSkills(base, worn('common-top-npc', 'common-bottom-npc', 'common-shoes-npc'), null, post)).toStrictEqual(base);
++    expect(effectiveSkills(base, worn('epic-lewd-set'), null, post)).toStrictEqual(base);
++    expect(effectiveSkills(base, worn('common-set'), null, post)).toStrictEqual({ ...base, management: 16 });
++  }
++});
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:17:50.493Z
+
+Phase completed: review-seat-tests-core
+UTC end: 2026-12-22T16:17:50.494Z

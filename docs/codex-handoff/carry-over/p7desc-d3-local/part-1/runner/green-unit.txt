@@ -1,0 +1,80 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: green-unit
+UTC start: 2026-12-22T16:16:15.672Z
+
+UTC start: 2026-12-22T16:16:15.673Z
+Command: npm test -- --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d3/delivery/GREEN-results.json
+STDOUT:
+
+> build-settlement@0.1.0 test
+> vitest run --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/p7desc-d3/delivery/GREEN-results.json
+
+MAINT01_TIMINGS [{"name":"site 1 ANSWER_REFUSAL accept > owns distinct nested objects","milliseconds":298.4993999999999},{"name":"site 1 ANSWER_REFUSAL accept > isolates a write and preserves the frozen input","milliseconds":207.9306999999999},{"name":"site 1 ANSWER_REFUSAL force > owns distinct nested objects","milliseconds":124.28870000000006},{"name":"site 1 ANSWER_REFUSAL force > isolates a write and preserves the frozen input","milliseconds":130.61030000000028},{"name":"site 2 NPC_ACTION talk > owns distinct nested objects","milliseconds":91.99319999999989},{"name":"site 2 NPC_ACTION talk > isolates a write and preserves the frozen input","milliseconds":96.02959999999985},{"name":"site 3 direct ASSIGN_NPC > owns distinct nested objects","milliseconds":95.38650000000007},{"name":"site 3 direct ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":95.59389999999985},{"name":"site 3 UNASSIGN_NPC > owns distinct nested objects","milliseconds":130.69740000000002},{"name":"site 3 UNASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":120.8693000000003},{"name":"site 3 MOVE_NPC_HOME room > owns distinct nested objects","milliseconds":111.24739999999974},{"name":"site 3 MOVE_NPC_HOME room > isolates a write and preserves the frozen input","milliseconds":90.39010000000007},{"name":"site 4 UPGRADE_ROOM > owns distinct nested objects","milliseconds":107.57459999999992},{"name":"site 4 UPGRADE_ROOM > isolates a write and preserves the frozen input","milliseconds":102.03470000000016},{"name":"site 4 SET_TRAINING > owns distinct nested objects","milliseconds":114.72370000000001},{"name":"site 4 SET_TRAINING > isolates a write and preserves the frozen input","milliseconds":102.06989999999996},{"name":"site 5 BUY_NPC > owns distinct nested objects","milliseconds":92.33239999999978},{"name":"site 5 BUY_NPC > isolates a write and preserves the frozen input","milliseconds":100.30660000000034},{"name":"site 5 SELL_NPC > owns distinct nested objects","milliseconds":109.22330000000011},{"name":"site 5 SELL_NPC > isolates a write and preserves the frozen input","milliseconds":103.02239999999983},{"name":"site 5 RELEASE_NPC > owns distinct nested objects","milliseconds":121.47740000000022},{"name":"site 5 RELEASE_NPC > isolates a write and preserves the frozen input","milliseconds":103.09470000000056},{"name":"site 6 DESTROY_ITEM > owns distinct nested objects","milliseconds":103.90859999999975},{"name":"site 6 DESTROY_ITEM > isolates a write and preserves the frozen input","milliseconds":89.94760000000042},{"name":"site 6 EQUIP_ITEM > owns distinct nested objects","milliseconds":96.27620000000024},{"name":"site 6 EQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":98.74020000000019},{"name":"site 6 UNEQUIP_ITEM > owns distinct nested objects","milliseconds":127.79889999999978},{"name":"site 6 UNEQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":115.36020000000008},{"name":"site 7 SET_LEVY > owns distinct nested objects","milliseconds":108.41479999999956},{"name":"site 7 SET_LEVY > isolates a write and preserves the frozen input","milliseconds":106.78920000000016},{"name":"site 8 direct world-city SET_ENABLED > owns distinct nested objects","milliseconds":101.8076000000001},{"name":"site 8 direct world-city SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":99.61790000000019},{"name":"site 9 Character Life SET_ENABLED > owns distinct nested objects","milliseconds":93.07979999999952},{"name":"site 9 Character Life SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":92.23209999999926},{"name":"site 9 Character Life ASSIGN_NPC > owns distinct nested objects","milliseconds":114.96590000000015},{"name":"site 9 Character Life ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":84.91179999999986},{"name":"site 9 Character Life NEXT_WEEK > owns distinct nested objects","milliseconds":140.9318000000003},{"name":"site 9 Character Life NEXT_WEEK > isolates a write and preserves the frozen input","milliseconds":106.7515999999996},{"name":"protected END_WEEK > owns distinct nested objects","milliseconds":117.34150000000045},{"name":"protected END_WEEK > isolates a write and preserves the frozen input","milliseconds":109.54250000000047},{"name":"protected ANSWER_NOTICE request accept > owns distinct nested objects","milliseconds":105.88159999999971},{"name":"protected ANSWER_NOTICE request accept > isolates a write and preserves the frozen input","milliseconds":131.8234999999995},{"name":"protected ANSWER_NOTICE request decline > owns distinct nested objects","milliseconds":100.9382999999998},{"name":"protected ANSWER_NOTICE request decline > isolates a write and preserves the frozen input","milliseconds":84.32530000000042},{"name":"protected ANSWER_NOTICE renewal > owns distinct nested objects","milliseconds":85.73779999999988},{"name":"protected ANSWER_NOTICE renewal > isolates a write and preserves the frozen input","milliseconds":120.36949999999979},{"name":"protected ANSWER_SECRET > owns distinct nested objects","milliseconds":162.0644999999995},{"name":"protected ANSWER_SECRET > isolates a write and preserves the frozen input","milliseconds":108.5597000000007},{"name":"option A Praise changes only the target Mind with a shared life","milliseconds":89.19930000000022},{"name":"option A post assignment records history only for the target with a shared life","milliseconds":87.70640000000003},{"name":"refused SET_LEVY leaves the entire frozen input and its original alias untouched","milliseconds":98.33629999999994}]
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":34925.1653,"baselineRuns":4,"testTimes":[{"name":"fixed-1-normal","milliseconds":7442.3908},{"name":"fixed-1-easy","milliseconds":7643.7893},{"name":"fixed-2-normal","milliseconds":5692.190100000002},{"name":"fixed-2-easy","milliseconds":10751.697800000002},{"name":"determinism-1","milliseconds":3365.9804000000004},{"name":"coverage","milliseconds":4.812799999999697},{"name":"committed-replays","milliseconds":0.25200000000040745}],"coverage":{"BUILD":{"tried":31,"accepted":14},"REPLACE":{"tried":26,"accepted":22},"UPGRADE":{"tried":14,"accepted":4},"NPC_ACTION":{"tried":13,"accepted":9},"ANSWER_REFUSAL":{"tried":3,"accepted":1},"ANSWER_SECRET":{"tried":5,"accepted":0},"SET_BASIC":{"tried":7,"accepted":2},"NTR_CHOOSE":{"tried":2,"accepted":0},"NTR_CONFRONT":{"tried":1,"accepted":0},"NTR_BOUNDARY":{"tried":6,"accepted":3},"NTR_LET_GO":{"tried":6,"accepted":0},"SET_WORKERS":{"tried":11,"accepted":9},"SET_ENABLED":{"tried":13,"accepted":10},"END_WEEK":{"tried":52,"accepted":48},"NEXT_WEEK":{"tried":47,"accepted":44},"ENACT_LAW":{"tried":1,"accepted":0},"REPEAL_LAW":{"tried":2,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":4,"accepted":0},"ASSIGN_NPC":{"tried":4,"accepted":1},"UNASSIGN_NPC":{"tried":3,"accepted":2},"MOVE_NPC_HOME":{"tried":13,"accepted":6},"ANSWER_NOTICE":{"tried":3,"accepted":0},"EXTEND_WALL":{"tried":12,"accepted":0},"SET_TRAINING":{"tried":3,"accepted":2},"CLEAR":{"tried":7,"accepted":0},"SET_RESEARCH":{"tried":20,"accepted":18},"BUILD_DEEP_SHAFT":{"tried":9,"accepted":0},"BUY_ITEM":{"tried":8,"accepted":0},"SELL_ITEM":{"tried":11,"accepted":2},"SELL_MATERIAL":{"tried":4,"accepted":0},"DESTROY_ITEM":{"tried":13,"accepted":8},"EQUIP_ITEM":{"tried":7,"accepted":5},"UNEQUIP_ITEM":{"tried":12,"accepted":4},"USE_CONSUMABLE":{"tried":8,"accepted":0},"BUY_POTION":{"tried":11,"accepted":0},"CLAIM_STORED_ITEM":{"tried":5,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":7,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":11,"accepted":0},"BUY_NPC":{"tried":12,"accepted":8},"BID_NPC":{"tried":15,"accepted":5},"WITHDRAW_BID":{"tried":12,"accepted":4},"SELL_NPC":{"tried":3,"accepted":0},"RELEASE_NPC":{"tried":6,"accepted":3},"SET_LEVY":{"tried":17,"accepted":15},"DONATE_MONEY":{"tried":8,"accepted":5},"ANSWER_ROBBERY":{"tried":11,"accepted":0},"BUILD_ROOM":{"tried":17,"accepted":13},"UPGRADE_ROOM":{"tried":11,"accepted":5},"MOVE_TO_ROOM":{"tried":6,"accepted":0},"SET_ROLE":{"tried":2,"accepted":0},"BUY_FURNITURE":{"tried":9,"accepted":4},"MOVE_FURNITURE":{"tried":4,"accepted":2},"SELL_FURNITURE":{"tried":8,"accepted":3},"MALFORMED":{"tried":25,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":3714.6133999999997,"steps":143,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":3724.9569,"steps":143,"weeksPlayed":12,"fallen":false,"reloadAt":81,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":3891.2122,"steps":158,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":3751.5715999999993,"steps":158,"weeksPlayed":12,"fallen":false,"reloadAt":89,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":2912.723100000001,"steps":129,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":2778.670399999999,"steps":129,"weeksPlayed":12,"fallen":false,"reloadAt":22,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":3574.545900000001,"steps":151,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":3751.488799999999,"steps":151,"weeksPlayed":12,"fallen":false,"reloadAt":26,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-open-refusal","milliseconds":3424.2628000000004,"steps":151,"weeksPlayed":12,"fallen":false,"reloadAt":116,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":3364.942600000002,"steps":143,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":3,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":114,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":37,"message":"This law is not in force."}}},"EXTEND_WALL":{"PREREQUISITE_MISSING":{"count":30,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":7,"message":"An operating prerequisite building is required."}}},"CLEAR":{"LOCKED_PLOT":{"count":12,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":127,"message":"Extend the wall first."}},"INVALID_COMMAND":{"count":5,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":19,"message":"Unknown command or fields."}}},"BUILD_DEEP_SHAFT":{"STALE_COMMAND":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":66,"message":"The plan changed. Refresh the action before retrying."}},"RESEARCH_REQUIRED":{"count":17,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":8,"message":"Complete Deep Mining first."}}},"PLACE_CRAFT_ORDER":{"FORBIDDEN":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":16,"message":"FORBIDDEN"}},"RECIPE_UNKNOWN":{"count":13,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":142,"message":"RECIPE_UNKNOWN"}}},"CANCEL_CRAFT_ORDER":{"FORBIDDEN":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":11,"message":"FORBIDDEN"}},"ORDER_UNKNOWN":{"count":22,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":41,"message":"ORDER_UNKNOWN"}}},"MOVE_TO_ROOM":{"UNKNOWN_NPC":{"count":13,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":40,"message":"Select a known NPC."}},"NOT_A_HOME":{"count":3,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":130,"message":"Choose a Mansion resident."}}},"SET_ROLE":{"UNKNOWN_NPC":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":57,"message":"Select a known NPC."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	31	14
+REPLACE	26	22
+UPGRADE	14	4
+NPC_ACTION	13	9
+ANSWER_REFUSAL	3	1
+ANSWER_SECRET	5	0
+SET_BASIC	7	2
+NTR_CHOOSE	2	0
+NTR_CONFRONT	1	0
+NTR_BOUNDARY	6	3
+NTR_LET_GO	6	0
+SET_WORKERS	11	9
+SET_ENABLED	13	10
+END_WEEK	52	48
+NEXT_WEEK	47	44
+ENACT_LAW	1	0
+REPEAL_LAW	2	0
+CHOOSE_CARD_OPTION	4	0
+ASSIGN_NPC	4	1
+UNASSIGN_NPC	3	2
+MOVE_NPC_HOME	13	6
+ANSWER_NOTICE	3	0
+EXTEND_WALL	12	0
+SET_TRAINING	3	2
+CLEAR	7	0
+SET_RESEARCH	20	18
+BUILD_DEEP_SHAFT	9	0
+BUY_ITEM	8	0
+SELL_ITEM	11	2
+SELL_MATERIAL	4	0
+DESTROY_ITEM	13	8
+EQUIP_ITEM	7	5
+UNEQUIP_ITEM	12	4
+USE_CONSUMABLE	8	0
+BUY_POTION	11	0
+CLAIM_STORED_ITEM	5	0
+PLACE_CRAFT_ORDER	7	0
+CANCEL_CRAFT_ORDER	11	0
+BUY_NPC	12	8
+BID_NPC	15	5
+WITHDRAW_BID	12	4
+SELL_NPC	3	0
+RELEASE_NPC	6	3
+SET_LEVY	17	15
+DONATE_MONEY	8	5
+ANSWER_ROBBERY	11	0
+BUILD_ROOM	17	13
+UPGRADE_ROOM	11	5
+MOVE_TO_ROOM	6	0
+SET_ROLE	2	0
+BUY_FURNITURE	9	4
+MOVE_FURNITURE	4	2
+SELL_FURNITURE	8	3
+MALFORMED	25	0
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/p7desc-d3/delivery/GREEN-results.json
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:18:04.692Z
+
+Phase completed: green-unit
+UTC end: 2026-12-22T16:18:04.692Z

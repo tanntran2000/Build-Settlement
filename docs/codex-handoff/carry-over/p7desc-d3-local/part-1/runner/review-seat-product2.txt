@@ -1,0 +1,251 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: review-seat-product2
+UTC start: 2026-12-22T16:17:35.489Z
+
+UTC start: 2026-12-22T16:17:35.491Z
+Command: git diff --cached 9b821f2b10ff5bc981df5609d19ffb99906e62fa -- packages/core/src/interaction/rules.ts packages/core/src/trial/items.ts packages/simulation/src/character-life-command.ts packages/simulation/src/npc-basics-command.ts packages/simulation/src/npc-body-week.ts packages/simulation/src/npc-interaction-command.ts packages/simulation/src/workshop-operation.ts
+STDOUT:
+diff --git a/packages/core/src/interaction/rules.ts b/packages/core/src/interaction/rules.ts
+index 0ff73fd5..91b25db8 100644
+--- a/packages/core/src/interaction/rules.ts
++++ b/packages/core/src/interaction/rules.ts
+@@ -3,6 +3,9 @@ import type { WorldNpc } from '../world/npc.js';
+ import { npcLifeRandom } from '../world/npc-life.js';
+ import { MANSION_TILE_ID } from '../mansion/rules.js';
+ import { NPC_BONDS } from '../bonds/catalog.js';
++import { NPC_CONDITION } from '../condition/catalog.js';
++import { npcOutfit } from '../condition/outfit.js';
++import { npcScent } from '../condition/rules.js';
+ import { lordTraitTier } from '../bonds/rules.js';
+ import { NPC_INTERACTION } from './catalog.js';
+ import { NPC_NTR } from '../ntr/catalog.js';
+@@ -71,12 +74,15 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
+   }
+   const tier = npcLevel(npc.ntr).tier;
+   const outside = !npc.ntr.letGo && onRoute(session, npc) && tier !== 'pure' ? NPC_NTR.tierBehaviour[tier].consent : 0;
++  const lewd = npcOutfit(session, npc).style === 'lewd', alluring = npcScent(npc, lewd) === 'alluring';
++  const scent = alluring ? NPC_CONDITION.scent.alluring.consent * (lewd ? NPC_CONDITION.lewd.alluringConsentMultiplier : 1) : 0;
+   return chance([
+     ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
+     ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
+     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
+     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
+     ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
++    ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
+   ], rules.consent.clamp);
+ }
+ 
+diff --git a/packages/core/src/trial/items.ts b/packages/core/src/trial/items.ts
+index caa8f727..2a535108 100644
+--- a/packages/core/src/trial/items.ts
++++ b/packages/core/src/trial/items.ts
+@@ -1,3 +1,4 @@
++import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
+ import { npcCityPostActive } from '../mansion/rules.js';
+ import { ntrPostSkills } from '../ntr/rules.js';
+ import json from '../data/items.json' with { type: 'json' };
+@@ -15,10 +16,14 @@ export type Category = 'material' | 'equipment' | 'accessory' | 'outfit' | 'cons
+ export type Slot = 'weapon' | 'earrings' | 'necklace' | 'ring' | 'hand' | 'top' | 'bottom' | 'shoes' | 'set' | 'nipple' | 'vagina' | 'anus';
+ export type Skill = 'management' | 'technical' | 'medical' | 'combat' | 'negotiation';
+ export type Skills = Record<Skill, number>;
++export type OutfitStyle = 'work' | 'casual' | 'lewd';
++export type WorkGroup = keyof NpcConditionCatalog['workGroups'];
+ export interface ItemDefinition {
+   name: string; category: Category; rarity: Rarity; kind?: 'player' | 'npc'; slot?: Slot;
+   mainStat?: Skill; secondaryStat?: Skill; regen?: number; exclusiveClass?: string;
+   trait?: string; basePriceMilli: number; building?: string[]; family?: MaterialFamily;
++  // NPC outfits only; a group belongs to work outfits only.
++  style?: OutfitStyle; group?: WorkGroup; exposure?: number; comfort?: number; beauty?: number;
+ }
+ export interface ItemTrial {
+   marker: 'TRIAL'; bonuses: Record<Rarity,{main:number;secondary:number;regen:number}>;
+@@ -175,9 +180,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is
+   } catch {return false;}
+ }
+ function applies(d:ItemDefinition,socialClass:string|null):boolean {return isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===socialClass);}
+-export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null):Skills {
++// A work outfit helps only at a post of its own group.
++export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socialClass:string|null,postTypeId?:string):Skills {
+   const result={...base};
+-  for(const d of worn)if(applies(d,socialClass)){
++  for(const d of worn)if(applies(d,socialClass)&&(!d.group||postTypeId!==undefined&&NPC_CONDITION.workGroups[d.group].includes(postTypeId))){
+     const bonus=ITEM_TRIAL.bonuses[d.rarity],m=d.slot==='set'?ITEM_TRIAL.setMultiplier:1;
+     if(d.mainStat)result[d.mainStat]+=bonus.main*m;
+     if(d.secondaryStat)result[d.secondaryStat]+=bonus.secondary*m;
+@@ -192,7 +198,7 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
+   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
+   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
+-    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass));
++    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+     if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
+   }
+   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 622b59fb..e76cfaa8 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -12,11 +12,12 @@ import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment }
+ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+ import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+ import { answerSecret } from './npc-secret-command.js';
++import { setBasic } from './npc-basics-command.js';
+ import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+ import { runInteractionWeek } from './npc-interaction-week.js';
+ import { dropNpcBonds } from './npc-bonds-week.js';
+ 
+-export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET'
++export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
+   | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+ export type CharacterLifeCommandResult =
+@@ -37,9 +38,9 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+   } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
+   if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+-  if (type === 'ANSWER_SECRET') {
++  if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+-    return answerSecret(session, raw);
++    return type === 'SET_BASIC' ? setBasic(session, raw) : answerSecret(session, raw);
+   }
+   if (type === 'NPC_ACTION' || type === 'ANSWER_REFUSAL') {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+diff --git a/packages/simulation/src/npc-basics-command.ts b/packages/simulation/src/npc-basics-command.ts
+new file mode 100644
+index 00000000..55e89564
+--- /dev/null
++++ b/packages/simulation/src/npc-basics-command.ts
+@@ -0,0 +1,31 @@
++import {
++  BASIC_PIECES, hasWeeklyKeys, isLiveCharacterLifeSessionState, type BasicPiece, type CharacterLifeSessionState,
++} from '@haven/core';
++import type { CharacterLifeCommandResult } from './character-life-command.js';
++import { trialSafe } from './tile-trial-week.js';
++
++const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
++
++// Rags, bra and panties belong to the NPC: free, no consent roll, no inventory space.
++export function setBasic(state: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
++  try {
++    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', 'piece', 'on']))
++      return fail('INVALID_COMMAND', 'Choose rags, bra or panties, on or off.');
++    const { npcId, piece, on, expectedRevision } = raw;
++    if (typeof npcId !== 'string' || !BASIC_PIECES.includes(piece as BasicPiece) || typeof on !== 'boolean')
++      return fail('INVALID_COMMAND', 'Choose rags, bra or panties, on or off.');
++    if (expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
++    if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
++    const index = state.npcs.findIndex(npc => npc.character.id === npcId);
++    if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
++    if (state.player.actions.pending?.npcId === npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
++    if (state.npcs[index].condition.basics[piece as BasicPiece] === on) return fail('NO_CHANGE', on ? 'She already wears it.' : 'She already goes without it.');
++
++    const next = structuredClone(state);
++    next.npcs = next.npcs.map(npc => structuredClone(npc));
++    next.npcs[index].condition.basics[piece as BasicPiece] = on;
++    next.city.revision = trialSafe(next.city.revision + 1);
++    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
++  } catch { /* validation or overflow preserves the original session */ }
++  return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++}
+diff --git a/packages/simulation/src/npc-body-week.ts b/packages/simulation/src/npc-body-week.ts
+index 45f5889f..8770d02a 100644
+--- a/packages/simulation/src/npc-body-week.ts
++++ b/packages/simulation/src/npc-body-week.ts
+@@ -1,6 +1,6 @@
+ import {
+-  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom,
+-  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type SexPart, type WorldNpc,
++  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom, npcOutfit, outfitWeek,
++  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type NpcOutfit, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import { runStray, type NtrWeekTally } from './npc-ntr-week.js';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -21,6 +21,21 @@ export function markForcedAction(npc: WorldNpc, week: number, seq: number, seed:
+   markNpc(npc, pick(NPC_CONDITION.marks.regions, draw()), week, draw(), draw());
+ }
+ 
++function exposedState(outfit: NpcOutfit): string | null {
++  if (outfit.naked) return 'naked';
++  return outfit.braless ? outfit.pantieless ? 'without a bra or panties' : 'without a bra' : outfit.pantieless ? 'without panties' : null;
++}
++// What she wears when the week closes counts for the whole week.
++function settleOutfit(session: CharacterLifeSessionState, npc: WorldNpc): string | null {
++  const outfit = npcOutfit(session, npc), effect = outfitWeek(npc, outfit), relationship = npc.character.relationshipToPlayer;
++  const add = (value: number, delta: number) => delta ? Math.min(100, Math.max(0, Math.trunc(value + delta))) : value;
++  npc.life.stress = add(npc.life.stress, effect.stress);
++  npc.life.arousal = add(npc.life.arousal, effect.arousal);
++  npc.household.obedience = add(npc.household.obedience, effect.obedience);
++  relationship.trust = add(relationship.trust, effect.trust);
++  relationship.affection = add(relationship.affection, effect.affection);
++  return exposedState(outfit);
++}
+ export interface BodyWeekInput { week: number; seed: number; worked?: ReadonlySet<string>; attended?: ReadonlySet<string> }
+ // Settled for every NPC before any harassment, on the values the NTR step left.
+ function runHornyRule(session: CharacterLifeSessionState, npc: WorldNpc, week: number, input: BodyWeekInput, tally: NtrWeekTally): void {
+@@ -67,6 +82,8 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
+       const line = after.permanent && !before.permanent ? 'permanent' : after.worn === NPC_CONDITION.wear.warnAt ? 'warn' : null;
+       if (line) rows.push({ npcId: id, line, text: NPC_CONDITION.text[line].replaceAll('{name}', name).replaceAll('{part}', key) });
+     }
++    const state = settleOutfit(session, npc);
++    if (state) rows.push({ npcId: id, line: 'exposed', text: NPC_CONDITION.text.exposed.replaceAll('{name}', name).replaceAll('{state}', state) });
+     const { perfume, marks } = npc.condition;
+     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
+       perfume: perfume && perfume.untilWeek >= input.week ? perfume : null };
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index aa40d937..78c58fb8 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -1,6 +1,6 @@
+ import {
+   actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, onRoute, P7A_TRIAL,
++  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL,
+   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+@@ -46,15 +46,19 @@ function history(npc: WorldNpc, action: InteractionAction, week: number, venue:
+ export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
+   action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern'): void {
+   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
++  const outfit = npcOutfit(session, npc);
+   if (action === 'date') {
+     const date = rules.actions.date;
+     const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
+     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
+-    relationship.affection = clamp(relationship.affection + delta);
++    relationship.affection = clamp(relationship.affection + delta + Math.floor(outfit.beauty / NPC_CONDITION.dateBeautyDivisor));
+     npc.life.stress = clamp(npc.life.stress + date.stress);
+     npc.life.mind = clamp(npc.life.mind + date.mind);
+   } else {
+     if (part === null) throw Error('Intimacy completion requires a part.');
++    // Her scent before the act counts, and only when she agreed.
++    if (!forced && npcScent(npc, outfit.style === 'lewd') === 'alluring')
++      relationship.affection = clamp(relationship.affection + NPC_CONDITION.scent.alluring.intimacyAffection);
+     const intimacy = rules.actions.intimacy, [min, max] = intimacy.sexExp;
+     const gain = min + Math.floor(npcLifeRandom(session.city.world.worldMetadata.worldSeed, `act:${week}:${seq}:sexExp`)() * (max - min + 1));
+     const entry = npc.life.sexExp[part], tiers = ['novice', 'professional', 'expert'] as const;
+diff --git a/packages/simulation/src/workshop-operation.ts b/packages/simulation/src/workshop-operation.ts
+index c2f7fc2c..6e88f343 100644
+--- a/packages/simulation/src/workshop-operation.ts
++++ b/packages/simulation/src/workshop-operation.ts
+@@ -14,7 +14,7 @@ function postContext(state:TileTrialState,context:ItemWeekContext|readonly World
+   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
+   for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
+-    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass));
++    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+     if(!skills)continue;
+     postSkills[npc.postTileId]=skills;
+     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-22T16:17:35.543Z
+
+Phase completed: review-seat-product2
+UTC end: 2026-12-22T16:17:35.544Z

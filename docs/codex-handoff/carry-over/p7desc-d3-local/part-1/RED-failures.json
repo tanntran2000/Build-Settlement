@@ -1,0 +1,968 @@
+{
+  "failed": 142,
+  "passed": 5091,
+  "total": 5233,
+  "failedFiles": 18,
+  "failures": [
+    {
+      "file": "packages/persistence/src/__tests__/item-records.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "loads every v17 Character Life fixture as current and round-trips exact bytes",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/item-records.test.ts:36:145\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/persistence/src/__tests__/npc-life-records.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/npc-life-records.test.ts:69:29\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/persistence/src/__tests__/session-records.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "round trips fixture society-v19/life-5-weeks.json",
+          "messages": [
+            "StoreRecordError: Invalid store record: items:item:1\n    at bad (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:112:51)\n    at recordsToSession (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:176:62)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/session-records.test.ts:15:23\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "round trips fixture society-v19/life-demand-card.json",
+          "messages": [
+            "StoreRecordError: Invalid store record: city:city\n    at recordsToSession (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:178:48)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/session-records.test.ts:15:23\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "round trips fixture society-v19/life-laws.json",
+          "messages": [
+            "StoreRecordError: Invalid store record: items:item:1\n    at bad (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:112:51)\n    at recordsToSession (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:176:62)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/session-records.test.ts:15:23\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "round trips fixture society-v19/life-new-game.json",
+          "messages": [
+            "StoreRecordError: Invalid store record: city:city\n    at recordsToSession (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:178:48)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/session-records.test.ts:15:23\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "round trips fixture society-v19/life-rebellion-last-week.json",
+          "messages": [
+            "StoreRecordError: Invalid store record: city:city\n    at recordsToSession (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/session-records.ts:178:48)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/session-records.test.ts:15:23\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/persistence/src/__tests__/society-new-game-fixture.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "pins the society new-game tile save bytes",
+          "messages": [
+            "AssertionError: expected { world: { week: 1, …(3) }, …(6) } to deeply equal { world: { week: 1, …(3) }, …(6) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:11:16\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "pins the society new-game Character Life save bytes",
+          "messages": [
+            "AssertionError: expected '{\"format\":\"haven.character-life-sessi…' to be '{\"format\":\"haven.character-life-sessi…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:27:23\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "round-trips the pinned v16 Character Life checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:32:76\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "refuses edited v16 high without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "refuses edited v16 negative without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "refuses edited v16 fractional without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "refuses edited v16 missing score without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "refuses edited v16 extra score without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "refuses edited v16 missing research without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "refuses edited v16 unknown completed without changing the checkpoint",
+          "messages": [
+            "AssertionError: expected false to be true // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/persistence/src/__tests__/society-new-game-fixture.test.ts:51:54\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/__tests__/catalog-data.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "pins ITEM_CATALOG for P6-A",
+          "messages": [
+            "AssertionError: expected '7fdeadb141aba95586555f531e044fcdc8a5e…' to be '4ff42325c553d5c3a0ac30ef665a7e765d7c4…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/catalog-data.test.ts:162:37\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/__tests__/items-catalog.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "contains 76 wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 3 potions and 15 materials",
+          "messages": [
+            "AssertionError: expected [ …(58) ] to have a length of 76 but got 58\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1389:20)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/items-catalog.test.ts:16:16\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "covers every everyday slot with Common and Rare and both kinds, plus sets",
+          "messages": [
+            "AssertionError: expected [ 'common', 'rare', 'common', …(3) ] to deeply equal [ 'common', 'rare', 'common', …(21) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/items-catalog.test.ts:28:59\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/__tests__/recipes-catalog.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "has exactly one non-Legendary wearable per slot, tier and wearer, except the seven NPC sets per tier",
+          "messages": [
+            "AssertionError: expected [ …(54) ] to have a length of 72 but got 54\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1389:20)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/recipes-catalog.test.ts:20:21\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20"
+          ]
+        },
+        {
+          "name": "preserves 18 historical non-Legendary and four Legendary definitions byte for byte and restyles four",
+          "messages": [
+            "AssertionError: expected [ [ undefined, 'combat' ], …(3) ] to deeply equal [ [ 'casual', undefined ], …(3) ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/recipes-catalog.test.ts:29:90\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "gives each new definition the approved id, stats, name, regen and price",
+          "messages": [
+            "AssertionError: expected 'combat' to be undefined // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/recipes-catalog.test.ts:38:24\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "validates all 59 recipes and recursively freezes both public views",
+          "messages": [
+            "AssertionError: expected [ 'refine-silver', …(46) ] to have a length of 59 but got 47\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1389:20)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/recipes-catalog.test.ts:72:37\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20"
+          ]
+        },
+        {
+          "name": "contains 50 upgrades keeping slot and wearer with one matching material",
+          "messages": [
+            "AssertionError: expected [ [ …(2) ], …(37) ] to have a length of 50 but got 38\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1389:20)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/recipes-catalog.test.ts:88:104\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20"
+          ]
+        },
+        {
+          "name": "pins RECIPES and the exact CRAFT_TRIAL decision",
+          "messages": [
+            "AssertionError: expected '7ccddfc8953ff24d17edf085224ffa8d9937a…' to be '01bcbd1f161613006bc4374f0e91e228d8bf7…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/__tests__/recipes-catalog.test.ts:110:37\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/ui/src/__tests__/items-view.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "describes NPC outfits on the card and nothing on other items",
+          "messages": [
+            "TypeError: v.outfitLines is not a function\n    at lines (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/items-view.test.ts:141:53)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/items-view.test.ts:142:10\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "lists the basic set of an NPC with her exposure and state",
+          "messages": [
+            "TypeError: v.basicSet is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/items-view.test.ts:150:12\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "previews a work set only at a post of its group",
+          "messages": [
+            "AssertionError: expected 35 to be 23 // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/ui/src/__tests__/items-view.test.ts:158:57\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/crisis-fixtures.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "pins production-generated life-5-weeks bytes",
+          "messages": [
+            "AssertionError: expected '{\"format\":\"haven.character-life-sessi…' to be '{\"format\":\"haven.character-life-sessi…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/crisis-fixtures.test.ts:10:35\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "pins production-generated life-demand-card bytes",
+          "messages": [
+            "AssertionError: expected '{\"format\":\"haven.character-life-sessi…' to be '{\"format\":\"haven.character-life-sessi…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/crisis-fixtures.test.ts:10:35\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "pins production-generated life-rebellion-last-week bytes",
+          "messages": [
+            "AssertionError: expected '{\"format\":\"haven.character-life-sessi…' to be '{\"format\":\"haven.character-life-sessi…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/crisis-fixtures.test.ts:10:35\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/law-fixture.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "pins the production-command Week 4 laws checkpoint and round-trips it",
+          "messages": [
+            "AssertionError: expected '{\"format\":\"haven.character-life-sessi…' to be '{\"format\":\"haven.character-life-sessi…' // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:34:53\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'curfew' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'curfew' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'curfew' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'curfew' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'watch-levy' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'watch-levy' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'watch-levy' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'watch-levy' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'guild-charters' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'guild-charters' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'guild-charters' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'guild-charters' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'war-tithe' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'war-tithe' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'war-tithe' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'war-tithe' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'poor-relief' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'poor-relief' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'poor-relief' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'poor-relief' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'free-assembly' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'free-assembly' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'free-assembly' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'free-assembly' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'public-punishments' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'public-punishments' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'public-punishments' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'public-punishments' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'licensed-vice' with Free undefined and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'licensed-vice' with Free 'pay' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'licensed-vice' with Free 'promise' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches preview on life-laws for 'licensed-vice' with Free 'force' and every remaining lobby combination",
+          "messages": [
+            "Error: Checkpoint must contain a valid complete Character Life session in Planning.\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/law-fixture.test.ts:40:97\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-basics-command.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "D3_C01 a slave takes each basic piece off and on for free, and only its flag changes",
+          "messages": [
+            "Error: UNSUPPORTED_ACTION\n    at set (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:27:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:37:17\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_C01 a servant takes each basic piece off and on for free, and only its flag changes",
+          "messages": [
+            "Error: UNSUPPORTED_ACTION\n    at set (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:27:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:37:17\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_C01 a lifelong takes each basic piece off and on for free, and only its flag changes",
+          "messages": [
+            "Error: UNSUPPORTED_ACTION\n    at set (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:27:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:37:17\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2027:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_C02 every refusal leaves the session byte-identical",
+          "messages": [
+            "AssertionError: expected 'UNSUPPORTED_ACTION' to be 'INVALID_COMMAND' // Object.is equality\n    at refused (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:31:48)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:44:119\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_C03 a full inventory stops an item but not rags, bra or panties (Review Focus 3)",
+          "messages": [
+            "Error: UNSUPPORTED_ACTION\n    at set (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:27:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-basics-command.test.ts:61:35\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-body-balance.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01)",
+          "messages": [
+            "TypeError: __vi_import_0__.npcOutfit is not a function\n    at share (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-balance.test.ts:37:131)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-balance.test.ts:46:74\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-body-week.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "D3_U01 naked at Mind 39, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 8, obedience: -2, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 naked at Mind 40, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 4, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 naked at Mind 59, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 4, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 naked at Mind 60, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: +0, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 braless at Mind 39, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 2, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 braless at Mind 40, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected [] to strictly equal [ { npcId: 'npc_w1_guild_0', …(2) } ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:348:18\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 braless at Mind 59, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected [] to strictly equal [ { npcId: 'npc_w1_guild_0', …(2) } ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:348:18\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 braless at Mind 60, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected [] to strictly equal [ { npcId: 'npc_w1_guild_0', …(2) } ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:348:18\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 pantieless at Mind 39, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 3, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 pantieless at Mind 40, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 2, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 pantieless at Mind 59, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 2, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 pantieless at Mind 60, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: +0, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 both at Mind 39, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 5, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 both at Mind 40, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 2, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U01 both at Mind 60, and a lifelong servant pays trust 2 and affection 1 once",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: +0, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:347:23\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U02 a lewd outfit at Mind 39",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:114\n    at Array.map (<anonymous>)\n    at outfitted (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:75)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:354:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_U02 a lewd outfit at Mind 40",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:114\n    at Array.map (<anonymous>)\n    at outfitted (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:75)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:354:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_U02 a lewd outfit at Mind 59",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:114\n    at Array.map (<anonymous>)\n    at outfitted (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:75)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:354:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_U02 a lewd outfit at Mind 60",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:114\n    at Array.map (<anonymous>)\n    at outfitted (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:328:75)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:354:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_U03 a dressed NPC has no row and no effect; comfort lowers Stress",
+          "messages": [
+            "AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: -1, obedience: +0, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:361:97\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20"
+          ]
+        },
+        {
+          "name": "D3_U04 a piece taken off and put on again before End Week changes nothing",
+          "messages": [
+            "AssertionError: SET_BASIC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality\n    at ok (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:64:104)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-body-week.test.ts:369:93\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "scent and a lewd outfit add the exact consent bonuses",
+          "messages": [
+            "AssertionError: 80: expected [ 45, 30 ] to strictly equal [ 50, 35 ]\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts:355:124\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "a Date gains affection from outfit beauty",
+          "messages": [
+            "AssertionError: expected 5 to be 7 // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts:363:71\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "an alluring NPC gains affection 2 from accepted Intimacy, not from forced",
+          "messages": [
+            "AssertionError: expected +0 to be 2 // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts:370:39\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/condition/__tests__/outfit.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "D3_O01 work set: exposure",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:116\n    at Array.map (<anonymous>)\n    at fixture (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:77)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:25\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_O01 plain top and bottom: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 epic bottom and plain top: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 rags: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 only a top without rags: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 only a bottom without rags: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 lewd set: exposure",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:116\n    at Array.map (<anonymous>)\n    at fixture (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:77)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:25\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_O01 nothing: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 only shoes: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 only a top over rags: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 braless in a work set: exposure",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:116\n    at Array.map (<anonymous>)\n    at fixture (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:77)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:25\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_O01 braless in rags: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O01 braless in a lewd set: exposure",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:116\n    at Array.map (<anonymous>)\n    at fixture (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:77)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:25\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_O01 braless and naked: exposure",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:27:18\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)"
+          ]
+        },
+        {
+          "name": "D3_O02 naked means no set, top, bottom or rags; bra and panties do not count",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:34:14\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O03 style, comfort and beauty come from top, bottom and shoes divided by 3, or from the set",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcOutfit is not a function\n    at outfit (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:15:31)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:37:10\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: rose perfume on a permanent part",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: fresh perfume on a permanent part",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: a permanent part",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: mean 50",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: Mind 80",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: Mind 60 in a lewd set",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: Mind 60 without one",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: Mind 59 in a lewd set",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: mean 25",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O04 scent, first match wins: mean 24",
+          "messages": [
+            "TypeError: __vite_ssr_import_1__.npcScent is not a function\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:54:15\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O05 harassment chance: rags",
+          "messages": [
+            "AssertionError: expected 10 to be 20 // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:62:48\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O05 harassment chance: lewd and alluring",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:116\n    at Array.map (<anonymous>)\n    at fixture (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:77)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:61:13\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_O05 harassment chance: lewd, not alluring",
+          "messages": [
+            "TypeError: Cannot read properties of undefined (reading 'slot')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:116\n    at Array.map (<anonymous>)\n    at fixture (C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:10:77)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:61:13\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_O05 harassment chance: naked, alluring, Corruption 100",
+          "messages": [
+            "AssertionError: expected 20 to be 50 // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:62:48\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_O05 harassment chance: naked, Corruption 0",
+          "messages": [
+            "AssertionError: expected 10 to be 30 // Object.is equality\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/condition/__tests__/outfit.test.ts:62:48\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/outfits.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "D3_I01 gives all 30 NPC outfits the approved style and values",
+          "messages": [
+            "AssertionError: expected [ [ 'rare-top', …(1) ], …(11) ] to have a length of 30 but got 12\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1389:20)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:18:22\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20"
+          ]
+        },
+        {
+          "name": "D3_I02 adds 12 Smithy upgrades with wool and silk",
+          "messages": [
+            "AssertionError: expected undefined to match object { kind: 'upgrade', …(3) }\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1283:10)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:42:55\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses a casual item with a skill",
+          "messages": [
+            "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1552:16)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:64:37\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses a lewd item with a skill",
+          "messages": [
+            "TypeError: Cannot set properties of undefined (setting 'mainStat')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:63:142\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses a work item without a group",
+          "messages": [
+            "TypeError: Cannot convert undefined or null to object\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:63:107\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses a work item without a skill",
+          "messages": [
+            "TypeError: Cannot convert undefined or null to object\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:63:107\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses an unknown group",
+          "messages": [
+            "TypeError: Cannot set properties of undefined (setting 'group')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:63:142\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses an NPC outfit without a style",
+          "messages": [
+            "AssertionError: expected [Function] to throw an error\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1552:16)\n    at Proxy.<anonymous> (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/expect/dist/index.js:1156:15)\n    at Proxy.methodWrapper (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/chai/index.js:1737:25)\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:64:37\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses a casual set",
+          "messages": [
+            "TypeError: Cannot set properties of undefined (setting 'style')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:63:142\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_I03 refuses exposure above 4",
+          "messages": [
+            "TypeError: Cannot set properties of undefined (setting 'exposure')\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:63:142\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "D3_I04 a work set helps only at a post of its group",
+          "messages": [
+            "AssertionError: field at logging: expected { management: 22, technical: 20, …(3) } to strictly equal { management: 10, technical: 20, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:73:101\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "D3_I05 casual and lewd outfits give no skill, and Player outfits are unchanged",
+          "messages": [
+            "AssertionError: expected { management: 12, technical: 20, …(3) } to strictly equal { management: 10, technical: 20, …(3) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/outfits.test.ts:79:112\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/trial/__tests__/society.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "creates the spec section 3 new game",
+          "messages": [
+            "AssertionError: expected { rulesetId: 'tile-society-19', …(21) } to deeply equal { rulesetId: 'tile-society-19', …(21) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/society.test.ts:7:21\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        },
+        {
+          "name": "creates a society world session",
+          "messages": [
+            "AssertionError: expected { rulesetId: 'tile-society-19', …(21) } to deeply equal { rulesetId: 'tile-society-19', …(21) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/trial/__tests__/society.test.ts:73:37\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2956:64"
+          ]
+        }
+      ]
+    },
+    {
+      "file": "packages/core/src/world/__tests__/session.test.ts",
+      "message": "",
+      "tests": [
+        {
+          "name": "matches all 90 scenario tiles for seed 0",
+          "messages": [
+            "AssertionError: expected { world: { week: 1, …(3) }, …(6) } to deeply equal { world: { week: 1, …(3) }, …(6) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/world/__tests__/session.test.ts:14:131\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        },
+        {
+          "name": "matches all 90 scenario tiles for seed 4294967295",
+          "messages": [
+            "AssertionError: expected { world: { week: 1, …(3) }, …(6) } to deeply equal { world: { week: 1, …(3) }, …(6) }\n    at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/world/__tests__/session.test.ts:14:131\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2025:60\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)\n    at file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)"
+          ]
+        }
+      ]
+    }
+  ]
+}

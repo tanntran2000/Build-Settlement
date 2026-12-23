@@ -1,0 +1,35 @@
+HEAD: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Tree: d416b77031a0d9967ad5642798bb8e6cf267e396
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: red-typecheck
+UTC start: 2026-12-22T16:15:33.289Z
+
+UTC start: 2026-12-22T16:15:33.291Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/__tests__/recipes-catalog.test.ts(29,50): error TS2339: Property 'style' does not exist on type 'ItemDefinition'.
+packages/core/src/condition/__tests__/outfit.test.ts(15,31): error TS2339: Property 'npcOutfit' does not exist on type 'typeof import("C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/index")'.
+packages/core/src/condition/__tests__/outfit.test.ts(54,15): error TS2339: Property 'npcScent' does not exist on type 'typeof import("C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b/packages/core/src/index")'.
+packages/core/src/trial/__tests__/items.test.ts(23,70): error TS2554: Expected 3 arguments, but got 4.
+packages/core/src/trial/__tests__/outfits.test.ts(73,71): error TS2554: Expected 3 arguments, but got 4.
+packages/core/src/trial/__tests__/outfits.test.ts(79,105): error TS2554: Expected 3 arguments, but got 4.
+packages/core/src/trial/__tests__/outfits.test.ts(80,63): error TS2554: Expected 3 arguments, but got 4.
+packages/core/src/trial/__tests__/outfits.test.ts(81,60): error TS2554: Expected 3 arguments, but got 4.
+
+STDERR:
+
+Exit code: 2
+UTC end: 2026-12-22T16:15:36.655Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-typecheck
+UTC end: 2026-12-22T16:15:36.656Z
