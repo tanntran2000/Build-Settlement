@@ -389,3 +389,15 @@ Neither item changes a rule. TASK-31 read the first one differently and asked fo
 
 1. **Perfume counts in the sale.** Spec §6 puts perfume first in the scent order, and gives Pleasant +5 % and Heavy −5 % on the sale value; §11 uses that scent. Point 5 above leaves out clothes only. So Fresh perfume sells as Pleasant, and Rose as Alluring (no change), also when her natural scent is Heavy. The best sale is still 63 % of her value.
 2. **An operating Hospital, for surgery, is judged alone.** Decision 10 uses the `BUY_POTION` conditions, and those test each shop against the whole stock of Gold and Herbs at that moment. Two staffed Hospitals therefore count as two, also when the Herbs would last for only one of them at End Week. Every operation still costs 20 Money. Workshops keep their own weekly supply order.
+
+### Correction 6 (2026-12-23): Hospitals share the Herbs, owner decision
+
+Owner Tân, verbatim, asked whether two Hospitals may each operate when the Herbs are enough for one: "Khi chỉ đủ 1 nơi thì nên chỉ chọn 1 trong 2 nơi sau đó nơi còn lại ko nhận sẽ đc report là fail do thiếu thuốc".
+
+This **replaces Correction 5.2** and, for surgery, the Herbs condition of Decision 10.
+
+1. For surgery, the enabled, fully staffed Hospitals that can pay their upkeep share the Herbs in stock. They are supplied in town order, 1 Herbs for each level, and a Hospital that does not get its full amount is passed over. This is the order of End Week, so the Hospital that may operate is the one the week supplies.
+2. A Hospital left without Herbs refuses the operation with `NO_HERBS`: "Surgery failed: this Hospital is short of Herbs." Nothing is spent. With no Herbs at all the answer is the same, no longer `NO_SHOP`.
+3. The week allows one patient for each supplied Hospital. `HOSPITAL_FULL` now reads "Every Hospital with Herbs has a patient this week."
+4. The week report already names a Hospital without Herbs ("Hospital idle, no Herbs."). D5 shows the refusal beside the surgery button.
+5. Buying (`BUY_CARE`, `BUY_POTION`) does not change: each shop is still judged alone. Planning still reserves nothing: Herbs are spent at End Week only.
