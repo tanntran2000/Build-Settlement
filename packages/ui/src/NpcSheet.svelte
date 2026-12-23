@@ -7,7 +7,9 @@
   import NpcActionsPanel from './NpcActionsPanel.svelte';
   import NpcBondsPanel from './NpcBondsPanel.svelte';
   import NpcRelationshipTab from './NpcRelationshipTab.svelte';
-  import NpcBodyHistory from './NpcBodyHistory.svelte';
+  import NpcBodyMap from './NpcBodyMap.svelte';
+  import { undressedBadges } from './npc-body-map-view.js';
+  import { describeSections } from './npc-descriptions.js';
   import type { NtrUiContext } from './npc-ntr-view.js';
 
   interface Props {
@@ -22,11 +24,14 @@
 
   let { npc, session, ntrContext = null, oncommand, description, notice }: Props = $props();
   const id = $props.id();
-  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History'] as const;
+  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History'] as const;
   const buttons: HTMLButtonElement[] = [];
   let selected = $state(0);
   const sheet = $derived(buildNpcSheetView(npc));
-  const bodyKey = $derived(JSON.stringify([npc.character.id, npc.character.name, npc.body, npc.life.sexExp, npc.ntr.discovered, npc.ntr.regulars]));
+  const profile = $derived(session?.profiles.find(row => row.id === npc.character.id));
+  // The five sections about her as a whole; the body map shows the others.
+  const looks = $derived(session && profile ? describeSections(session, npc, profile).slice(0, 5) : []);
+  const undressed = $derived(session ? undressedBadges(session, npc) : []);
 
   function onTabKey(event: KeyboardEvent, index: number) {
     let next: number;
@@ -45,6 +50,7 @@
 
 <div class="npc-sheet ledger-parchment" data-testid="npc-sheet">
   {#if notice}{@render notice()}{/if}
+  {#if undressed.length}<ul class="badges" aria-label="Missing clothes">{#each undressed as badge (badge)}<li>{badge}</li>{/each}</ul>{/if}
   <div class="tabs" role="tablist" aria-label="NPC sheet">
     {#each tabs as name, index}
       <button
@@ -89,6 +95,9 @@
           </dl>
           <p>Weeks without your attention: {sheet.weeksNeglected}</p>
           {#if session}<NpcBondsPanel {session} npcId={npc.character.id} {oncommand} />{/if}
+          {#if looks.length}<section aria-label="Appearance">
+            {#each looks as section (section.id)}<h4>{section.title}</h4><p>{section.text}</p>{/each}
+          </section>{/if}
           {@render description()}
         {:else if name === 'Skills'}
           <dl class="rows">
@@ -147,8 +156,8 @@
         {:else if name === 'Relationship'}
           {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
           {:else}<p>Relationship data unavailable.</p>{/if}
-        {:else if name === 'Body history'}
-          {#key bodyKey}<NpcBodyHistory {npc} />{/key}
+        {:else if name === 'Body'}
+          {#if session}<NpcBodyMap {npc} {session} {oncommand} />{:else}<p>Body data unavailable.</p>{/if}
         {:else}
           <div class="history-groups">
             {#each sheet.history.groups as group}
@@ -190,6 +199,8 @@
   .tabs [aria-selected="true"] { font-weight: 700; }
   .panel { min-width: 0; padding: 8px; }
   .panel[hidden] { display: none; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
+  .badges li { padding: 2px 8px; border: 1px solid var(--ink-loss); color: var(--ink-loss); font-weight: bold; }
   h4 { margin: 12px 0 6px; }
   p { margin: 8px 0; }
   .rows { margin: 8px 0; }

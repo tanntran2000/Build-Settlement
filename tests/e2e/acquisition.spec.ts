@@ -89,13 +89,13 @@ for (const width of [1280, 1600]) {
     ]);
     await expect(guild.getByRole('article').locator('p')).toHaveText([
       'Age 34 · Mature · Frontier', 'Guild · Servant', 'Medical 39 · Management 36',
-      'Beauty 62 · Mind 70 · Obedience 63', '8 Gold · 2 Gold/week',
+      'Beauty 62 · Mind 70 · Obedience 63', 'Condition Fresh · Scent Pleasant', '8 Gold · 2 Gold/week',
       'Age 26 · Young Adult · Scholar District', 'Guild · Servant', 'Combat 41 · Negotiation 32',
-      'Beauty 65 · Mind 47 · Obedience 59', '8 Gold · 2 Gold/week',
+      'Beauty 65 · Mind 47 · Obedience 59', 'Condition Fresh · Scent Pleasant', '8 Gold · 2 Gold/week',
       'Age 35 · Mature · Port Town', 'Guild · Servant', 'Negotiation 42 · Management 41',
-      'Beauty 54 · Mind 36 · Obedience 60', '8 Gold · 2 Gold/week',
+      'Beauty 54 · Mind 36 · Obedience 60', 'Condition Fresh · Scent Pleasant', '8 Gold · 2 Gold/week',
       'Age 42 · Mature · Caravan', 'Guild · Servant', 'Combat 30 · Technical 26',
-      'Beauty 40 · Mind 35 · Obedience 56', '7 Gold · 2 Gold/week',
+      'Beauty 40 · Mind 35 · Obedience 56', 'Condition Fresh · Scent Pleasant', '7 Gold · 2 Gold/week',
     ]);
     await expect(first.getByRole('combobox')).toHaveValue('estate-1');
     await keyActivate(page, first.getByRole('button', { name: 'Hire' }));
@@ -116,7 +116,7 @@ for (const width of [1280, 1600]) {
     await expect(lot.getByRole('heading', { name: 'Fennel Oatbridge', exact: true })).toBeVisible();
     await expect(lot.locator(':scope > p')).toHaveText([
       'Age 39 · Mature · Farming Village', 'Auction House · Slave', 'Negotiation 78 · Medical 72',
-      'Beauty 72 · Mind 7 · Obedience 65', 'Opening 45 Gold · Current 45 Gold · Leader No bidder', 'No bids yet.',
+      'Beauty 72 · Mind 7 · Obedience 65', 'Condition Fresh · Scent Pleasant', 'Opening 45 Gold · Current 45 Gold · Leader No bidder', 'No bids yet.',
     ]);
     const rivals = auction.getByRole('list', { name: 'Rival bidders' });
     await expect(rivals.getByRole('listitem')).toHaveText([

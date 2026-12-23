@@ -57,7 +57,7 @@
    {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{/each}
   </section>
  </div>
- {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p><p>Rags, bra and panties are her own. They take no inventory space.</p>
+ {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p>{#if basics.week}<p>{basics.week}</p>{/if}<p>Rags, bra and panties are her own. They take no inventory space.</p>
   <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
  </section>{/if}
  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>

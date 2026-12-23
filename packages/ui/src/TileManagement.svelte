@@ -19,12 +19,13 @@
   import { errorLog } from './error-log.js';
   import { formatFulfillment, formatMilli as units } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
-  import { clearFallenCharacterLifeCheckpoint, prepareCharacterLifeLoad, readLocalCharacterLife, saveLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
+  import { clearFallenCharacterLifeCheckpoint, prepareCharacterLifeLoad, readLocalCharacterLife, saveLocalCharacterLife, isPlayableCheckpoint, upgradeNotice, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
 
   export let onnewgame:()=>void;
   export let onexit:(volatile: boolean)=>void;
   export let lifeMode = true;
   export let initialLife: CharacterLifeSessionState;
+  export let openingNotice = '';
   let state = initialLife.city;
   let selectedId = 'forest-1';
   let typeId = 'logging';
@@ -35,7 +36,10 @@
   let destination: LifeDestination = 'city';
   let activeWindow: LifeWindow = null;
   let lifeShell: CharacterLifeShell;
-  let lifeStatus = '';
+  let lifeStatus = openingNotice;
+  // Every window repeats the status line, so the notice about an old save ends when the first window opens.
+  let oldSaveNotice = openingNotice;
+  $: if (activeWindow && lifeStatus === oldSaveNotice) lifeStatus = '';
   let lifeCity: CharacterLifeCity;
   let lifeCharacters: CharacterLifeCharacters;
   let uiEpoch = 0;
@@ -209,7 +213,7 @@
     } catch { checkpointError('Could not download the checkpoint. Your game was preserved.'); }
     finally { anchor?.remove(); if (url) URL.revokeObjectURL(url); }
   }
-  function loadWorldSession(loaded: unknown, expectedRevision: number, notice: string, invalidateReads = false) {
+  function loadWorldSession(loaded: unknown, expectedRevision: number, notice: string, upgrade: string, invalidateReads = false) {
     if (!(outside && npcs && player && profiles)) { checkpointError('A world session is not available. Reload to try New Game again.'); return false; }
     const prepared = prepareCharacterLifeLoad({ city: state, outside, npcs, bonds, player, profiles }, loaded, expectedRevision);
     if (!prepared.success) { checkpointError(prepared.message); return false; }
@@ -224,7 +228,7 @@
     if (invalidateReads) importRead++;
     report = null; workers = nextWorkers;
     if (lifeMode) {
-      uiEpoch++; postDrafts = []; destination = 'city'; lifeStatus = '';
+      uiEpoch++; postDrafts = []; destination = 'city'; oldSaveNotice = lifeStatus = upgrade;
       lifeShell?.closeWindow();
       void focusLifeCityNavigation();
     }
@@ -248,7 +252,7 @@
         return;
       }
       if (!isPlayableCheckpoint(result.state)) { checkpointError(OLD_CHECKPOINT_MESSAGE); return; }
-      loadWorldSession(result.state, expectedRevision, 'Checkpoint imported. Planning restored.');
+      loadWorldSession(result.state, expectedRevision, 'Checkpoint imported. Planning restored.', upgradeNotice(result.state, text));
     } catch { if (ticket === importRead) checkpointError('Could not read the checkpoint file. Your game was preserved.'); }
   }
   async function saveLocally() {
@@ -269,7 +273,7 @@
         : result.message);
       return;
     }
-    if (loadWorldSession(result.state, expectedRevision, 'Local checkpoint loaded. Planning restored.', true) && result.warning) error = result.warning;
+    if (loadWorldSession(result.state, expectedRevision, 'Local checkpoint loaded. Planning restored.', upgradeNotice(result.state), true) && result.warning) error = result.warning;
   }
   async function mainMenu() {
     if (checkpointLocked) return;

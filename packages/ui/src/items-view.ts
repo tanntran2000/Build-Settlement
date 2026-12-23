@@ -1,7 +1,7 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { BASIC_PIECES, NPC_CONDITION, npcOutfit, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { BASIC_PIECES, NPC_CONDITION, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
@@ -44,7 +44,8 @@ export function outfitLines(d:ItemDefinition):string[] {
 export function basicSet(s:CharacterLifeSessionState,id:string) {
   const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
   const outfit=npcOutfit(s,npc),state=outfit.naked?['Naked']:[...(outfit.braless?['Braless']:[]),...(outfit.pantieless?['Pantieless']:[])];
-  return {pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
+  const week=(Object.entries(outfitWeek(npc,outfit)) as [string,number][]).filter(([,change])=>change).map(([key,change])=>`${itemTitle(key)} ${change>0?'+':'−'}${Math.abs(change)}`);
+  return {week:week.length?`Each week in these clothes: ${week.join(', ')}.`:null,pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
     line:[`Exposure ${outfit.exposure} of ${NPC_CONDITION.exposure.cap}`,...state].join(' · ')};
 }
 export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean {

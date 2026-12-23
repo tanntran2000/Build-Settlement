@@ -5,7 +5,7 @@
   import CharacterCreation from './CharacterCreation.svelte';
   import TitleScreen from './TitleScreen.svelte';
   import TileManagement from './TileManagement.svelte';
-  import { readLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
+  import { readLocalCharacterLife, isPlayableCheckpoint, upgradeNotice, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
 
   let screen: 'start' | 'create' = 'start';
   let session: CharacterLifeSessionState | null = null;
@@ -14,6 +14,7 @@
   let checkpointReady = false;
   let volatileCheckpoint = false;
   let error = '';
+  let openingNotice = '';
   // Any later choice invalidates a file read still pending.
   let importRead = 0;
 
@@ -37,7 +38,7 @@
     if (session || screen !== 'create') return;
     try {
       const result = createCharacterLifeSession(crypto.getRandomValues(new Uint32Array(1))[0], draft, difficulty);
-      if (result.success) { session = result.value; return; }
+      if (result.success) { openingNotice = ''; session = result.value; return; }
       error = result.error.message;
     } catch { error = 'Could not start a Character Life session. Choose New Game to try again.'; }
     screen = 'start';
@@ -45,7 +46,7 @@
   function continueLocally() {
     if (session || screen !== 'start' || !cachedCheckpoint) return;
     importRead++;
-    session = cachedCheckpoint;
+    openingNotice = upgradeNotice(cachedCheckpoint); session = cachedCheckpoint;
   }
   async function importCheckpoint(file: File) {
     const ticket = ++importRead; error = '';
@@ -54,14 +55,14 @@
       const text = await file.text();
       if (ticket !== importRead || session) return;
       const result = deserializeCharacterLifeSave(text);
-      if (result.success && isPlayableCheckpoint(result.state)) session = result.state;
+      if (result.success && isPlayableCheckpoint(result.state)) { openingNotice = upgradeNotice(result.state, text); session = result.state; }
       else error = result.success || result.error.code === 'INCOMPATIBLE_SAVE' ? OLD_CHECKPOINT_MESSAGE : DAMAGED_CHECKPOINT_MESSAGE;
     } catch { if (ticket === importRead) error = 'Could not read the checkpoint file.'; }
   }
 </script>
 
 {#if session}
-  <TileManagement lifeMode initialLife={session} onnewgame={() => { session = null; readSlot(); newGame(); }} onexit={volatile => { importRead++; volatileCheckpoint = volatile; session = null; screen = 'start'; error = ''; readSlot(); }} />
+  <TileManagement lifeMode initialLife={session} {openingNotice} onnewgame={() => { session = null; readSlot(); newGame(); }} onexit={volatile => { importRead++; volatileCheckpoint = volatile; session = null; screen = 'start'; error = ''; readSlot(); }} />
 {:else if screen === 'create'}
   <main lang="en">
     <header class="card"><h1>Character Life</h1></header>

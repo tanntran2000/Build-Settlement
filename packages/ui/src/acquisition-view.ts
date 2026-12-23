@@ -1,11 +1,14 @@
 import {
   acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, ITEM_TRIAL, mansionRecruitment, MANSION_TILE_ID,
-  npcAgeTitle, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS,
+  npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
   type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { ACQUISITION_MESSAGES, auctionTranscript } from '@haven/simulation';
 import { formatMilli } from './milli-format.js';
 
+// The same words as the body map (npc-descriptions.json), which loads later with the NPC sheet.
+export const CONDITION_LEVELS = ['Fresh', 'Normal', 'Faded', 'Worn'] as const;
+const titleCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 export const goldLabel = (amount: number) => `${formatMilli(amount)} Gold`;
 export const sourceLabel = (source: AcquisitionSource) => TRIAL_BUILDINGS[source].name;
 
@@ -15,10 +18,13 @@ export function cardFor(npc: WorldNpc, priceMilli: number) {
     name: character.name, age: character.age, title: npcAgeTitle(character.age),
     origin: NPC_ORIGINS[life.origin].name, source: sourceLabel(household.source),
     status: household.status === 'slave' ? 'Slave' : household.status === 'servant' ? 'Servant' : 'Lifelong servant',
-    skills: REQUIRED_SKILLS.map(key => ({ label: key.charAt(0).toUpperCase() + key.slice(1), value: character.skills[key] }))
+    skills: REQUIRED_SKILLS.map(key => ({ label: titleCase(key), value: character.skills[key] }))
       .sort((a, b) => b.value - a.value).slice(0, CARD_TRIAL.topSkillCount),
     beauty: life.beauty, mind: life.mind, obedience: household.obedience, priceMilli,
     wageMilli: household.contract?.wageMilli,
+    // Her weakest part, and the scent the sale value uses: clothes do not count.
+    condition: CONDITION_LEVELS[wearLevel(Math.max(...Object.values(npc.condition.parts).map(part => part.wear))) - 1],
+    scent: titleCase(npcScent(npc, false)),
   };
 }
 

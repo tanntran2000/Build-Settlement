@@ -133,7 +133,7 @@ describe('explicit nested allowlist and disclosure', () => {
     expect(o.player.adult).toEqual({ intimacyKnowledge: null, intimateHistory: 'Not recorded' });
     o.npcs.forEach((n, i) => {
       const source = s.npcs[i];
-      rendered(n, { character: source.character, profile: s.profiles[i], role: 'npc', postBuildingName: null });
+      rendered(n, { character: source.character, profile: s.profiles[i], role: 'npc', postBuildingName: null, wornOutfit: 'rags' });
       expect(n.relationship).toEqual(source.character.relationshipToPlayer);
       expect(n.traits).toEqual(source.traits.map(id => WORLD_TRAITS.find(t => t.id === id)));
       expect([n.age, n.occupation, n.socialClass, n.legalStatus]).toEqual([
@@ -251,7 +251,7 @@ describe('actionable catalogues and phase controls', () => {
     expect(assigned.freeManagerSlots).toEqual([{ tileId: 'field-1', label: 'Manager — Farm (field-1)' }]);
     expect(assigned.npcs[0].postLabel).toBe('Manager — Food Processor (plain-1)');
     expect(assigned.npcs[0].postTileId).toBe('plain-1');
-    rendered(assigned.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: 'Food Processor' });
+    rendered(assigned.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: 'Food Processor', wornOutfit: 'rags' });
     expect(assigned.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => !s.npcs.some(n => n.postTileId === id)));
     s = act(s, { type: 'REPLACE', tileId: 'plain-1', typeId: 'processor' }).next;
     const replaced = observeCharacterLife(s, null);
@@ -261,7 +261,7 @@ describe('actionable catalogues and phase controls', () => {
       { tileId: 'field-1', label: 'Manager — Farm (field-1)' }, { tileId: 'plain-1', label: 'Manager — Food Processor (plain-1)' },
     ]);
     expect(replaced.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => !s.npcs.some(n => n.postTileId === id)));
-    rendered(replaced.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: null });
+    rendered(replaced.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: null, wornOutfit: 'rags' });
     contract(assigned); contract(replaced);
   });
 

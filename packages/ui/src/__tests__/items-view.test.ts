@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { withNpcs } from '../../../core/src/__tests__/helpers/npcs.js';
-import { ITEM_CATALOG, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type ItemWeekReport, type TileTrialReport } from '@haven/core';
+import { ITEM_CATALOG, npcOutfit, outfitWeek, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type ItemWeekReport, type TileTrialReport } from '@haven/core';
 import { executeCharacterLifeCommand } from '@haven/simulation';
 import { reportLetters } from '../report-letters.js';
 
@@ -151,6 +151,15 @@ it('lists the basic set of an NPC with her exposure and state', async () => { //
   expect(line(true, true, true)).toBe('Exposure 2 of 4');
   expect(v.basicSet(s, npc.character.id)!.pieces).toEqual([{ piece: 'rags', on: true }, { piece: 'bra', on: true }, { piece: 'panties', on: true }]);
   expect(line(true, false, false)).toBe('Exposure 3 of 4 · Braless · Pantieless'); expect(line(false, false, false)).toBe('Exposure 4 of 4 · Naked');
+});
+it('D5_V01 states what her clothes change each week, beside the missing pieces', async () => {
+  const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id, week = () => v.basicSet(s, id)!.week;
+  npc.life.mind = 20; npc.household.status = 'servant'; npc.condition.basics = { rags: true, bra: true, panties: true }; expect(week()).toBeNull();
+  npc.household.status = 'lifelong'; npc.condition.basics.panties = false;
+  const change = outfitWeek(npc, npcOutfit(s, npc)); expect(change).toEqual({ stress: 3, obedience: 0, arousal: 0, trust: -2, affection: -1 });
+  expect(week()).toBe('Each week in these clothes: Stress +3, Trust −2, Affection −1.');
+  s.city.society!.items.equipped[id] = { top: { id: 900, defId: 'epic-top-npc' }, bottom: { id: 901, defId: 'epic-bottom-npc' }, shoes: { id: 902, defId: 'epic-shoes-npc' } };
+  npc.condition.basics.panties = true; expect(week()).toBe('Each week in these clothes: Stress −3.');
 });
 it('previews a work set only at a post of its group', async () => { // D3_V03
   const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id;

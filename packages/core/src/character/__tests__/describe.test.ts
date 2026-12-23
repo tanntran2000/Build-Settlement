@@ -48,6 +48,10 @@ describe('describeShort / describeLong', () => {
     expect(describeShort(ruth())).toBe('Ruth · 31 · Doctor from Saltmere · tall, average build · deep brown skin · short black hair · brown eyes · friendly');
     expect(describeLong(ruth())).toBe('Ruth, 31, grew up in a port town in Saltmere. She is tall with an average build, deep brown skin and short black hair. Her heart-shaped face is framed by glasses; she wears a long buttoned coat over practical clothes. She is friendly toward most people. Trained as a doctor, she currently holds no post.');
   });
+  it('D5_C01 names what she really wears when the view carries it, and nothing else changes', () => {
+    const view = ruth(), before = describeLong(view); expect(describeLong({ ...view, wornOutfit: 'rags' })).toBe(before.replace(/she wears [^.;]*\./, 'she wears rags.'));
+    expect(describeLong({ ...view, wornOutfit: 'rags' })).toContain('framed by glasses; she wears rags. '); expect(describeShort({ ...view, wornOutfit: 'rags' })).toBe(describeShort(view));
+  });
   it('they pronouns read "They are" and "Their"', () => {
     const view = clara(); view.profile.identity.pronouns = 'they';
     expect(describeLong(view)).toBe('Clara, 27, grew up on the frontier in Northreach. They are of average height with a slim build, light olive skin and shoulder-length brown hair tied back. Their oval face is lightly freckled; they wear a canvas work jacket and heavy trousers. They are attractive, a quick learner and reserved with strangers. Trained as a technician, they currently manage the Food Processor.');

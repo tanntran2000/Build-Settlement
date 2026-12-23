@@ -1,13 +1,13 @@
 import { expect, test } from '@playwright/test';
 import * as core from '@haven/core';
 import { exportLife, go, keyActivate, keyPost, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
-import { bodyDetails, bodyPanel, bodyPartNames, bodyScreenshot, chooseDateVenue, ntrBodyFixture, ntrDateFixture, boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openBody, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
+import { bodyDetails, bodyDot, bodyPanel, bodyPartNames, bodyScreenshot, chooseDateVenue, ntrBodyFixture, ntrDateFixture, boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openBody, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
 
 for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', () => {
   test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
   test('E4A_E01 cards have labels, Core marks and a complete keyboard path', async ({ page }, info) => {
     const s = await openNtr(page); const panel = await openRelationship(page);
-    await expect(ntrSheet(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']);
+    await expect(ntrSheet(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History']);
     await expect(panel.getByText('Core: not tracked', { exact: true })).toBeVisible();
     await expect(panel.getByText('Style: public', { exact: true })).toBeVisible();
     await expect(panel.getByRole('meter', { name: 'Aldric', exact: true })).toHaveAttribute('aria-valuetext', 'Live 75, Core 50, Corrupted');
@@ -153,21 +153,18 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
   });
 });
 
-for (const width of [1280, 1600]) test.describe('E4b Body history and Date at ' + width + 'px', () => {
+for (const width of [1280, 1600]) test.describe('E4b Body details and Date at ' + width + 'px', () => {
   test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
-  test('E4B_E01 keyboard opens all five cards and returns focus to their grid buttons', async ({ page }, info) => {
+  test('E4B_E01 keyboard opens the details of all five parts and returns focus to their dots on the map', async ({ page }, info) => {
     const s = await openNtr(page, ntrBodyFixture()), panel = await openBody(page);
-    await expect(panel.getByRole('group', { name: 'Body history grid', exact: true })).toBeVisible();
+    await expect(panel.getByRole('group', { name: 'Body map', exact: true })).toBeVisible();
     const expected = [['Hand', 'Novice', 2], ['Mouth', 'Professional', 11], ['Breast', 'Expert', 2], ['Vagina', 'Novice', 4], ['Ass', 'Professional', 0]] as const;
-    for (const [name, tier, count] of expected) {
-      const card = panel.getByRole('group', { name, exact: true }); await expect(card).toContainText(tier); await expect(card).toContainText('Recorded: ' + count);
-      await expect(card.getByRole('img', { name: name + ' image slot', exact: true })).toHaveText('No image');
-    }
     await bodyScreenshot(page, info, width, 'history');
-    for (const name of bodyPartNames) {
-      const detail = await bodyDetails(page, name); await expect(detail.getByRole('button', { name: 'Back to grid', exact: true })).toBeFocused();
-      await keyActivate(page, detail.getByRole('button', { name: 'Back to grid', exact: true }));
-      await expect(panel.getByRole('button', { name: 'Open details: ' + name, exact: true })).toBeFocused();
+    for (const [name, tier, count] of expected) {
+      const detail = await bodyDetails(page, name); await expect(detail).toContainText(tier); await expect(detail).toContainText('Recorded: ' + count);
+      await expect(detail.getByRole('img', { name: name + ' image slot', exact: true })).toHaveText('No image'); await expect(detail.getByRole('button', { name: 'Back to map', exact: true })).toBeFocused();
+      await keyActivate(page, detail.getByRole('button', { name: 'Back to map', exact: true }));
+      await expect(bodyDot(page, name)).toBeFocused(); await expect(panel.getByRole('article')).toHaveCount(0);
     }
     await expect(panel.locator('img,canvas,svg')).toHaveCount(0); expect(await exportLife(page)).toStrictEqual(s);
   });
@@ -292,7 +289,7 @@ for (const width of [1280, 1600]) test.describe('E4b Body history and Date at ' 
   });
   test('E4B_E05 History removes per-part counters while preserving general past and recent20', async ({ page }) => {
     const s = await openNtr(page, ntrBodyFixture());
-    await expect(ntrSheet(page).getByRole('tab', { name: 'Body history', exact: true }), 'E4B_TARGET: Body history tab is available').toBeVisible();
+    await expect(ntrSheet(page).getByRole('tab', { name: 'Body', exact: true }), 'E4B_TARGET: Body tab is available').toBeVisible();
     await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('End');
     await expect(ntrSheet(page).getByRole('tab', { name: 'History', exact: true })).toBeFocused();
     const history = ntrSheet(page).getByRole('tabpanel', { name: 'History', exact: true }); await expect(history).toBeVisible();
@@ -368,12 +365,12 @@ for (const width of [1280, 1600]) test.describe('E4b Body history and Date at ' 
   });
 });
 
-for (const width of [320, 375]) test('E4B_REFLOW Body grid details and Date at ' + width + 'px', async ({ page }, info) => {
+for (const width of [320, 375]) test('E4B_REFLOW Body map details and Date at ' + width + 'px', async ({ page }, info) => {
   await page.setViewportSize({ width, height: 812 }); const input = ntrBodyFixture(); input.npcs[0].character.name = 'W'.repeat(64);
   const s = await openNtr(page, ntrCodec(input)); await openBody(page);
-  await tabTo(page, bodyPanel(page).getByRole('button', { name: 'Open details: Mouth', exact: true })); await ntrMetrics(page, ntrSheet(page), info);
+  await tabTo(page, bodyDot(page, 'Mouth')); await ntrMetrics(page, ntrSheet(page), info);
   const details = await bodyDetails(page, 'Mouth');
-  for (const name of ['Back to grid', 'Previous part', 'Next part']) { await tabTo(page, details.getByRole('button', { name, exact: true })); await ntrMetrics(page, ntrSheet(page), info); }
+  for (const name of ['Back to map', 'Previous part', 'Next part']) { await tabTo(page, details.getByRole('button', { name, exact: true })); await ntrMetrics(page, ntrSheet(page), info); }
   expect(await exportLife(page)).toStrictEqual(s);
   const date = await openNtr(page, ntrDateFixture(true)); await chooseDateVenue(page, 'brothel');
   for (const control of [ntrSheet(page).getByLabel('Date venue', { exact: true }), ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })]) { await tabTo(page, control); await ntrMetrics(page, ntrSheet(page), info); }

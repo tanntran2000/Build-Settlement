@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
 import * as persistence from '@haven/persistence';
-import { prepareCharacterLifeLoad, readLocalCharacterLife } from '../character-life-session.js';
+import { prepareCharacterLifeLoad, readLocalCharacterLife, upgradeNotice } from '../character-life-session.js';
 import { prepareNpcWorldSessionLoad } from '../world-npc-session.js';
 import { prepareWorldSessionLoad } from '../world-session.js';
 
@@ -72,4 +72,13 @@ it('D310 revision conflict and corrupt current condition preserve live state and
   await store.replaceSlot('main', persistence.sessionToRecords('main', bad)); const badStored = JSON.stringify(await store.read('main'));
   expect(await readLocalCharacterLife({ store, legacy: null })).toStrictEqual({ success: false, message: 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.' });
   expect(JSON.stringify(await store.read('main'))).toBe(badStored); expect(await store.getSystem(marker)).toBeNull();
+});
+it('D5_L01 reports the Casual clothes for an older save once, and not after it is saved again', async () => {
+  const notice = 'Loose clothes are now Casual and no longer raise skills.', store = persistence.createMemoryGameStore(), read = async (legacy: string | null = null) => {
+    const result = await readLocalCharacterLife({ store, legacy: { getItem: () => legacy, removeItem: () => {} } }); if (!result.success) throw Error(result.message); return result.state; };
+  expect(upgradeNotice(await read(text(source())))).toBe(notice);
+  await store.replaceSlot('main', rows(source())); const opened = await read(); expect(upgradeNotice(opened)).toBe(notice);
+  await store.replaceSlot('main', persistence.sessionToRecords('main', opened)); expect(upgradeNotice(await read())).toBe('');
+  for (const version of [14, 15, 16, 17, 18]) expect(upgradeNotice(opened, text({}, version))).toBe(notice);
+  expect(upgradeNotice(opened, text({}, 19))).toBe('');
 });

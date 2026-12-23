@@ -1,7 +1,7 @@
 import {
   acquisitionEnabled, describeLong, describeShort, managerSlotTileIds, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS,
   REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, summarizeOutside, TRIAL_BUILDINGS, WEEKLY_RESOURCE_KEYS,
-  weeklyWorkforceMilli, WORLD_TRAITS,
+  weeklyWorkforceMilli, WORLD_TRAITS, wornOutfitPhrase,
   type CharacterLifeSessionState, type CharacterView, type NamedCharacter, type Relationship8D,
   type TileTrialReport, type TileTrialState, type WeeklyStocks,
 } from '@haven/core';
@@ -139,7 +139,7 @@ export function observeCharacterLife(session: CharacterLifeSessionState, lastRep
       role: 'player', postBuildingName: null }, []),
     npcs: session.npcs.map((n, i) => ({
       ...visibleCharacter({ character: n.character, profile: session.profiles[i], role: 'npc',
-        postBuildingName: n.postTileId === null ? null : postName(n.postTileId) }, n.traits),
+        postBuildingName: n.postTileId === null ? null : postName(n.postTileId), wornOutfit: wornOutfitPhrase(session, n) }, n.traits),
       age: n.character.age, occupation: n.character.occupation, socialClass: n.character.socialClass,
       legalStatus: n.character.legalStatus, postTileId: n.postTileId,
       postLabel: n.postTileId === null ? 'Unassigned' : slotLabel(n.postTileId),

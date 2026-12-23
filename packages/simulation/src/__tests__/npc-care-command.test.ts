@@ -213,7 +213,7 @@ it('D4_S07 releasing a perfumed patient returns equipment and frees the next wee
   expect(released.npcs.every(npc => npc.condition.perfume === null && npc.condition.surgeryWeek === null)).toBe(true);
   ok(endWeek(released).next, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' });
 });
-it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [2000, 1, ['service-1', 'service-2']], [2000, 2, ['service-1']], [2999, 2, ['service-1']], [3000, 2, ['service-1', 'service-2']]] as const)(
+it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [999, 2, []], [1000, 2, ['service-2']], [1999, 2, ['service-2']], [2000, 1, ['service-1', 'service-2']], [2000, 2, ['service-1']], [2999, 2, ['service-1']], [3000, 2, ['service-1', 'service-2']]] as const)(
   'D4_S08 with %i Herbs and a first Hospital of level %i, surgery is done only at %j; the others fail for lack of Herbs', (herbs, level, open) => {
     const s = clinic(3, ['service-1', 'service-2']); s.city.society!.stocksMilli.herbs = herbs; for (const index of [0, 1, 2]) part(s, 'hand', 80, false, 0, index);
     if (level === 2) { const { classes } = s.city.society!; classes.free -= 20; classes.luminaries.common += 20; for (const tileId of ['field-1', 'plain-1']) Object.assign(tile(s, tileId).building!, { enabled: false, workers: 0 }); Object.assign(tile(s, 'service-1').building!, { level, workers: core.buildingWorkerCap('hospital', level) }); }
@@ -222,8 +222,8 @@ it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [2000
     for (const tileId of ['service-2', 'service-1']) if (!(open as readonly string[]).includes(tileId)) failed(tileId, 0);
     open.forEach((tileId, index) => { now = ok(now, 'SURGERY', cut(tileId, index)); });
     expect(now.player.purse.moneyMilli).toBe(100_000 - 20_000 * open.length); expect(now.city.society!.stocksMilli.herbs).toBe(herbs);
-    if (open.length) refused(now, 'SURGERY', cut('service-1', 2), 'HOSPITAL_FULL');
-    if (open.length === 1) failed('service-2', 1);
+    if (open.length) refused(now, 'SURGERY', cut(open[0]!, 2), 'HOSPITAL_FULL');
+    if (open.length === 1) failed(open[0] === 'service-1' ? 'service-2' : 'service-1', 1);
     // The report of the week names the same Hospitals as idle.
     expect(endWeek(now).report.outside!.hospitalsIdle).toStrictEqual(['service-1', 'service-2'].filter(tileId => !(open as readonly string[]).includes(tileId)));
   });

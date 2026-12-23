@@ -141,7 +141,7 @@ export async function endNtrWeek(page: Page) {
   await expect(page.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
 }
 
-export const bodyPanel = (page: Page) => ntrSheet(page).getByRole('tabpanel', { name: 'Body history', exact: true });
+export const bodyPanel = (page: Page) => ntrSheet(page).getByRole('tabpanel', { name: 'Body', exact: true });
 export const bodyPartNames = ['Hand', 'Mouth', 'Breast', 'Vagina', 'Ass'] as const;
 export function ntrBodyFixture(): NtrSession {
   const s = ntrFixture(), n = s.npcs[0];
@@ -162,15 +162,18 @@ export function ntrBodyFixture(): NtrSession {
   return ntrCodec(s);
 }
 export async function openBody(page: Page) {
-  const tab = ntrSheet(page).getByRole('tab', { name: 'Body history', exact: true });
-  await expect(tab, 'E4B_TARGET: Body history tab is available').toBeVisible();
+  const tab = ntrSheet(page).getByRole('tab', { name: 'Body', exact: true });
+  await expect(tab, 'E4B_TARGET: Body tab is available').toBeVisible();
   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('Home');
   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
+  await page.mouse.move(0, 0); // A pointer left over the map would show a card.
   await expect(tab).toBeFocused(); await expect(bodyPanel(page)).toBeVisible(); return bodyPanel(page);
 }
+export const bodyDot = (page: Page, name: string) => bodyPanel(page).getByRole('group', { name: 'Body map', exact: true }).locator(`[data-region="${name.toLowerCase()}"]`);
+export const bodyCard = (page: Page, name: string) => bodyPanel(page).getByRole('article', { name: name + ' card', exact: true });
 export async function bodyDetails(page: Page, name: string) {
-  const button = bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true });
-  await keyActivate(page, button); const details = bodyPanel(page).getByRole('region', { name: name + ' details', exact: true });
+  await keyActivate(page, bodyDot(page, name)); await expect(bodyCard(page, name)).toBeFocused();
+  await keyActivate(page, bodyCard(page, name).getByRole('button', { name: 'Open details', exact: true })); const details = bodyPanel(page).getByRole('region', { name: name + ' details', exact: true });
   await expect(details).toBeVisible(); return details;
 }
 export async function bodyScreenshot(page: Page, info: TestInfo, width: number, name: string) {
@@ -220,18 +223,18 @@ export async function chooseDateVenue(page: Page, value: 'tavern' | 'brothel') {
 }
 export async function auditBodyDateControls(page: Page, inspect: (root: Locator) => Promise<void>) {
   const s = await openNtr(page, ntrBodyFixture()); await openBody(page); await inspect(ntrSheet(page));
-  for (const name of bodyPartNames) { await tabTo(page, bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true })); await inspect(ntrSheet(page)); }
+  for (const name of bodyPartNames) { await tabTo(page, bodyDot(page, name)); await inspect(ntrSheet(page)); }
   for (const [index, name] of bodyPartNames.entries()) {
     const details = await bodyDetails(page, name);
-    for (const control of ['Back to grid', 'Previous part', 'Next part']) {
+    for (const control of ['Back to map', 'Previous part', 'Next part']) {
       const button = details.getByRole('button', { name: control, exact: true }); await tabTo(page, button); await expect(button).toBeFocused();
       const edge = control === 'Previous part' && index === 0 ? 'This is the first part.' : control === 'Next part' && index === 4 ? 'This is the last part.' : null;
-      if (control !== 'Back to grid') await expect(button).toHaveAttribute('aria-disabled', edge ? 'true' : 'false');
+      if (control !== 'Back to map') await expect(button).toHaveAttribute('aria-disabled', edge ? 'true' : 'false');
       if (edge) { await expect(button).toHaveAccessibleDescription(edge); await page.keyboard.press('Enter'); await expect(details).toBeVisible(); }
       await inspect(ntrSheet(page));
     }
-    await keyActivate(page, details.getByRole('button', { name: 'Back to grid', exact: true }));
-    await expect(bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true })).toBeFocused();
+    await keyActivate(page, details.getByRole('button', { name: 'Back to map', exact: true }));
+    await expect(bodyDot(page, name)).toBeFocused();
   }
   expect(await exportLife(page)).toStrictEqual(s);
   const date = await openNtr(page, ntrDateFixture(true)); await chooseDateVenue(page, 'brothel');
