@@ -16,6 +16,19 @@
 
 This answers Claude's question "weekly effect (A) or only during Intimacy (B)" in favour of a weekly effect.
 
+2026-12-23, asked whether a Dark NPC may take off Work clothes while she has a post:
+
+> ko cởi đồ work nhưng bị debuff giảm tinh thần và gây khó chịu
+
+## Claude's proposals shown to the owner, not yet approved
+
+- High obedience lowers the chance that a Light NPC takes an item off. A full inventory uses the existing temporary storage (3 weeks). The weekly Letters say who took off what, and why.
+- Pheromone: looks at how much Lust rose in the week.
+- Toys (buttplug, vibrator, dildo) work from the first week; piercings (ring, barbell) grow with the weeks worn.
+- Worn too long: the part wears, but an item alone never makes the wear permanent; it recovers with rest.
+- Middle Mind: slightly more Arousal, never takes items off.
+- Told him: Arousal of 80 or more feeds the existing rule that a neglected NPC may look for another man. Kept on purpose.
+
 ## Earlier decisions that still hold
 
 - Three intimate slots (Nipple, Vagina, Anus), NPC only (2026-11-11).
