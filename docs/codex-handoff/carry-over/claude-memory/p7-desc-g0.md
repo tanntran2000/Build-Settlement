@@ -99,3 +99,7 @@ Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông
 **D2a MERGED 2026-12-22**: PR #155 → `main` `3e628b3e` (TASK-26 PASS first time; evidence `a8d4ac53`). D2b: briefs `briefs/p7desc-d2b-tuf.md` and `briefs/p7desc-d2b-r1-tuf.md` (`0be91bda`), branch `feat/p7desc-d2b-horny-rule`, thread "P7-DESC D2b". Question for him in D5: should Letters show how much Stress a harassment caused?
 
 **D2b MERGED 2026-12-22**: PR #156 → `main` `9b821f2b` (TASK-27 FAIL, fix-1, TASK-28 PASS; evidence `51ba4d6a`; main CI 51098806609 green). D3: brief `briefs/p7desc-d3-tuf.md` (`3288b078`), branch `feat/p7desc-d3`, thread "P7-DESC D3"; tests and product both drafted in the cloud, target tree `8ca5866e`. Exhaustion check: 4.27 points at a new game's Corruption 50 (limit 5), but 5.10 at Corruption 100: tell him with the D3 merge request. Questions for him in D5: show the Stress of a harassment in Letters? A way out of lasting `strayed`?
+
+**D3 MERGED 2026-12-23**: PR #157 → `main` `238da0e7` (TASK-29 FAIL 1 P2, fix-1, TASK-30 PASS; evidence `674df071`; main CI 51228830520 green).
+
+**Lewd sets get beauty 2 / 5 / 10**, Tân 2026-12-23 verbatim: "Tăng đẹp bộ Lewd" (plan Correction 4, `d9f5373d`), shipped with D4. D4: brief `briefs/p7desc-d4-tuf.md` (`b2fedd67`), branch `feat/p7desc-d4`, thread "P7-DESC D4", target tree `d48f51a0`. Next review task: TASK-31. For D5: treatment buttons in the Body tab, the weekly cost beside missing basic pieces, the Casual notice.
