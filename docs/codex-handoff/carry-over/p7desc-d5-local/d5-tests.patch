@@ -1,0 +1,660 @@
+diff --git a/packages/core/src/character/__tests__/describe.test.ts b/packages/core/src/character/__tests__/describe.test.ts
+index 7b6dc088..b9c202cf 100644
+--- a/packages/core/src/character/__tests__/describe.test.ts
++++ b/packages/core/src/character/__tests__/describe.test.ts
+@@ -48,6 +48,10 @@ describe('describeShort / describeLong', () => {
+     expect(describeShort(ruth())).toBe('Ruth · 31 · Doctor from Saltmere · tall, average build · deep brown skin · short black hair · brown eyes · friendly');
+     expect(describeLong(ruth())).toBe('Ruth, 31, grew up in a port town in Saltmere. She is tall with an average build, deep brown skin and short black hair. Her heart-shaped face is framed by glasses; she wears a long buttoned coat over practical clothes. She is friendly toward most people. Trained as a doctor, she currently holds no post.');
+   });
++  it('D5_C01 names what she really wears when the view carries it, and nothing else changes', () => {
++    const view = ruth(), before = describeLong(view); expect(describeLong({ ...view, wornOutfit: 'rags' })).toBe(before.replace(/she wears [^.;]*\./, 'she wears rags.'));
++    expect(describeLong({ ...view, wornOutfit: 'rags' })).toContain('framed by glasses; she wears rags. '); expect(describeShort({ ...view, wornOutfit: 'rags' })).toBe(describeShort(view));
++  });
+   it('they pronouns read "They are" and "Their"', () => {
+     const view = clara(); view.profile.identity.pronouns = 'they';
+     expect(describeLong(view)).toBe('Clara, 27, grew up on the frontier in Northreach. They are of average height with a slim build, light olive skin and shoulder-length brown hair tied back. Their oval face is lightly freckled; they wear a canvas work jacket and heavy trousers. They are attractive, a quick learner and reserved with strangers. Trained as a technician, they currently manage the Food Processor.');
+diff --git a/packages/simulation/src/__tests__/character-life-observation.test.ts b/packages/simulation/src/__tests__/character-life-observation.test.ts
+index 90254d41..b48f5c68 100644
+--- a/packages/simulation/src/__tests__/character-life-observation.test.ts
++++ b/packages/simulation/src/__tests__/character-life-observation.test.ts
+@@ -133,7 +133,7 @@ describe('explicit nested allowlist and disclosure', () => {
+     expect(o.player.adult).toEqual({ intimacyKnowledge: null, intimateHistory: 'Not recorded' });
+     o.npcs.forEach((n, i) => {
+       const source = s.npcs[i];
+-      rendered(n, { character: source.character, profile: s.profiles[i], role: 'npc', postBuildingName: null });
++      rendered(n, { character: source.character, profile: s.profiles[i], role: 'npc', postBuildingName: null, wornOutfit: 'rags' });
+       expect(n.relationship).toEqual(source.character.relationshipToPlayer);
+       expect(n.traits).toEqual(source.traits.map(id => WORLD_TRAITS.find(t => t.id === id)));
+       expect([n.age, n.occupation, n.socialClass, n.legalStatus]).toEqual([
+@@ -251,7 +251,7 @@ describe('actionable catalogues and phase controls', () => {
+     expect(assigned.freeManagerSlots).toEqual([{ tileId: 'field-1', label: 'Manager — Farm (field-1)' }]);
+     expect(assigned.npcs[0].postLabel).toBe('Manager — Food Processor (plain-1)');
+     expect(assigned.npcs[0].postTileId).toBe('plain-1');
+-    rendered(assigned.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: 'Food Processor' });
++    rendered(assigned.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: 'Food Processor', wornOutfit: 'rags' });
+     expect(assigned.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => !s.npcs.some(n => n.postTileId === id)));
+     s = act(s, { type: 'REPLACE', tileId: 'plain-1', typeId: 'processor' }).next;
+     const replaced = observeCharacterLife(s, null);
+@@ -261,7 +261,7 @@ describe('actionable catalogues and phase controls', () => {
+       { tileId: 'field-1', label: 'Manager — Farm (field-1)' }, { tileId: 'plain-1', label: 'Manager — Food Processor (plain-1)' },
+     ]);
+     expect(replaced.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => !s.npcs.some(n => n.postTileId === id)));
+-    rendered(replaced.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: null });
++    rendered(replaced.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: null, wornOutfit: 'rags' });
+     contract(assigned); contract(replaced);
+   });
+ 
+diff --git a/packages/simulation/src/__tests__/npc-care-command.test.ts b/packages/simulation/src/__tests__/npc-care-command.test.ts
+index 424ae92c..59aa698f 100644
+--- a/packages/simulation/src/__tests__/npc-care-command.test.ts
++++ b/packages/simulation/src/__tests__/npc-care-command.test.ts
+@@ -213,7 +213,7 @@ it('D4_S07 releasing a perfumed patient returns equipment and frees the next wee
+   expect(released.npcs.every(npc => npc.condition.perfume === null && npc.condition.surgeryWeek === null)).toBe(true);
+   ok(endWeek(released).next, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' });
+ });
+-it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [2000, 1, ['service-1', 'service-2']], [2000, 2, ['service-1']], [2999, 2, ['service-1']], [3000, 2, ['service-1', 'service-2']]] as const)(
++it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [999, 2, []], [1000, 2, ['service-2']], [1999, 2, ['service-2']], [2000, 1, ['service-1', 'service-2']], [2000, 2, ['service-1']], [2999, 2, ['service-1']], [3000, 2, ['service-1', 'service-2']]] as const)(
+   'D4_S08 with %i Herbs and a first Hospital of level %i, surgery is done only at %j; the others fail for lack of Herbs', (herbs, level, open) => {
+     const s = clinic(3, ['service-1', 'service-2']); s.city.society!.stocksMilli.herbs = herbs; for (const index of [0, 1, 2]) part(s, 'hand', 80, false, 0, index);
+     if (level === 2) { const { classes } = s.city.society!; classes.free -= 20; classes.luminaries.common += 20; for (const tileId of ['field-1', 'plain-1']) Object.assign(tile(s, tileId).building!, { enabled: false, workers: 0 }); Object.assign(tile(s, 'service-1').building!, { level, workers: core.buildingWorkerCap('hospital', level) }); }
+@@ -222,8 +222,8 @@ it.each([[999, 1, []], [1000, 1, ['service-1']], [1999, 1, ['service-1']], [2000
+     for (const tileId of ['service-2', 'service-1']) if (!(open as readonly string[]).includes(tileId)) failed(tileId, 0);
+     open.forEach((tileId, index) => { now = ok(now, 'SURGERY', cut(tileId, index)); });
+     expect(now.player.purse.moneyMilli).toBe(100_000 - 20_000 * open.length); expect(now.city.society!.stocksMilli.herbs).toBe(herbs);
+-    if (open.length) refused(now, 'SURGERY', cut('service-1', 2), 'HOSPITAL_FULL');
+-    if (open.length === 1) failed('service-2', 1);
++    if (open.length) refused(now, 'SURGERY', cut(open[0]!, 2), 'HOSPITAL_FULL');
++    if (open.length === 1) failed(open[0] === 'service-1' ? 'service-2' : 'service-1', 1);
+     // The report of the week names the same Hospitals as idle.
+     expect(endWeek(now).report.outside!.hospitalsIdle).toStrictEqual(['service-1', 'service-2'].filter(tileId => !(open as readonly string[]).includes(tileId)));
+   });
+diff --git a/packages/ui/src/__tests__/acquisition-view.test.ts b/packages/ui/src/__tests__/acquisition-view.test.ts
+index c595c744..d12e86f1 100644
+--- a/packages/ui/src/__tests__/acquisition-view.test.ts
++++ b/packages/ui/src/__tests__/acquisition-view.test.ts
+@@ -1,6 +1,7 @@
+ import { expect, it } from 'vitest';
+ import { acquisitionNpc, npcValueMilli, type TileTrialReport } from '@haven/core';
+-import { cardFor, recruitReason } from '../acquisition-view.js';
++import { cardFor, CONDITION_LEVELS, recruitReason } from '../acquisition-view.js';
++import { NPC_TEXTS } from '../npc-descriptions.js';
+ import { householdReportRows } from '../report-letters.js';
+ 
+ it('renders age, origin, source, status, skills, Beauty, Mind, obedience and price from the seeded card', () => {
+@@ -9,7 +10,7 @@ it('renders age, origin, source, status, skills, Beauty, Mind, obedience and pri
+   expect(view).toStrictEqual({
+     name: 'Ardis Frostmere', age: 34, title: 'Mature', origin: 'Frontier', source: 'Guild', status: 'Servant',
+     skills: [{ label: 'Medical', value: 39 }, { label: 'Management', value: 36 }],
+-    beauty: 62, mind: 70, obedience: 63, priceMilli: 8000, wageMilli: 2000,
++    beauty: 62, mind: 70, obedience: 63, priceMilli: 8000, wageMilli: 2000, condition: 'Fresh', scent: 'Pleasant',
+   });
+   expect(view.skills).toHaveLength(2);
+   expect(view.skills.map(skill => skill.value)).toStrictEqual(Object.values(npc.character.skills).sort((a, b) => b - a).slice(0, 2));
+@@ -42,3 +43,10 @@ it('renders named acquisition rows and a 55 Gold lot by source', () => {
+     { kind: 'left', label: 'Left', value: 'F' },
+   ]);
+ });
++it('D5_P01 shows the level of her weakest part and the scent that the sale value uses', () => {
++  const { npc } = acquisitionNpc(42, 1, 'guild', 0, 0), shown = () => { const { condition, scent } = cardFor(npc, 0); return [condition, scent]; };
++  for (const [wear, level] of [[24, 'Fresh'], [25, 'Normal'], [50, 'Faded'], [75, 'Worn']] as const) { npc.condition.parts.vagina.wear = wear; expect(shown()[0]).toBe(level); }
++  for (const part of Object.values(npc.condition.parts)) part.wear = 100;
++  expect(shown()).toStrictEqual(['Worn', 'Heavy']); npc.condition.perfume = { kind: 'rose', untilWeek: 9 }; expect(shown()[1]).toBe('Alluring');
++  expect([...CONDITION_LEVELS]).toStrictEqual(NPC_TEXTS.levels);
++});
+diff --git a/packages/ui/src/__tests__/items-view.test.ts b/packages/ui/src/__tests__/items-view.test.ts
+index aa6603e0..7d4f6476 100644
+--- a/packages/ui/src/__tests__/items-view.test.ts
++++ b/packages/ui/src/__tests__/items-view.test.ts
+@@ -1,6 +1,6 @@
+ import { describe, expect, it } from 'vitest';
+ import { withNpcs } from '../../../core/src/__tests__/helpers/npcs.js';
+-import { ITEM_CATALOG, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type ItemWeekReport, type TileTrialReport } from '@haven/core';
++import { ITEM_CATALOG, npcOutfit, outfitWeek, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type ItemWeekReport, type TileTrialReport } from '@haven/core';
+ import { executeCharacterLifeCommand } from '@haven/simulation';
+ import { reportLetters } from '../report-letters.js';
+ 
+@@ -152,6 +152,15 @@ it('lists the basic set of an NPC with her exposure and state', async () => { //
+   expect(v.basicSet(s, npc.character.id)!.pieces).toEqual([{ piece: 'rags', on: true }, { piece: 'bra', on: true }, { piece: 'panties', on: true }]);
+   expect(line(true, false, false)).toBe('Exposure 3 of 4 · Braless · Pantieless'); expect(line(false, false, false)).toBe('Exposure 4 of 4 · Naked');
+ });
++it('D5_V01 states what her clothes change each week, beside the missing pieces', async () => {
++  const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id, week = () => v.basicSet(s, id)!.week;
++  npc.life.mind = 20; npc.household.status = 'servant'; npc.condition.basics = { rags: true, bra: true, panties: true }; expect(week()).toBeNull();
++  npc.household.status = 'lifelong'; npc.condition.basics.panties = false;
++  const change = outfitWeek(npc, npcOutfit(s, npc)); expect(change).toEqual({ stress: 3, obedience: 0, arousal: 0, trust: -2, affection: -1 });
++  expect(week()).toBe('Each week in these clothes: Stress +3, Trust −2, Affection −1.');
++  s.city.society!.items.equipped[id] = { top: { id: 900, defId: 'epic-top-npc' }, bottom: { id: 901, defId: 'epic-bottom-npc' }, shoes: { id: 902, defId: 'epic-shoes-npc' } };
++  npc.condition.basics.panties = true; expect(week()).toBe('Each week in these clothes: Stress −3.');
++});
+ it('previews a work set only at a post of its group', async () => { // D3_V03
+   const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id;
+   const gain = (defId: string) => v.itemPreview(s, id, ITEM_CATALOG[defId]).find(row => row.skill === ITEM_CATALOG[defId].mainStat)!;
+diff --git a/packages/ui/src/__tests__/npc-body-map-view.test.ts b/packages/ui/src/__tests__/npc-body-map-view.test.ts
+new file mode 100644
+index 00000000..36ab77d3
+--- /dev/null
++++ b/packages/ui/src/__tests__/npc-body-map-view.test.ts
+@@ -0,0 +1,58 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { populate, stock, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import { careActions, npcBodyMapView } from '../npc-body-map-view.js';
++
++type S = core.CharacterLifeSessionState;
++const ids = ['mouth', 'armpit', 'breast', 'belly', 'hand', 'ass', 'vagina', 'leg'];
++function game(hospitals: string[] = []): S {
++  const s = town(42); populate(s, ['estate-2', 'estate-2']); const society = s.city.society!, staff = 20 * hospitals.length;
++  Object.assign(stock(s), { gold: 1_000_000, food: 1_000_000 }); society.stocksMilli.herbs = 1_000_000; s.player.purse.moneyMilli = 100_000;
++  society.classes.free -= staff - society.classes.luminaries.common; society.classes.luminaries.common = staff;
++  for (const id of hospitals) s.city.tiles.find(tile => tile.id === id)!.building = { typeId: 'hospital', level: 1, workers: 2, enabled: true };
++  s.player.actions = core.createPlayerActionLog(s.city.world.week, false); for (const npc of s.npcs) npc.condition = core.freshCondition();
++  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true); return s;
++}
++const who = (s: S) => s.npcs[0].character.id, view = (s: S) => npcBodyMapView(s, who(s))!, region = (s: S, id: string) => view(s).regions.find(row => row.id === id)!;
++const hold = (s: S, ...defIds: string[]) => { const { items } = s.city.society!; for (const defId of defIds) items.consumables.push({ id: items.nextItemId++, defId }); };
++const shown = (s: S, part: core.SexPart | null) => careActions(s, who(s), part).map(({ label, reason }) => [label, reason]);
++
++it('D5_M01 has eight regions; only the five wear parts have a level', () => {
++  const s = game(); expect(view(s).regions.map(row => row.id)).toStrictEqual(ids); expect(npcBodyMapView(s, 'nobody')).toBeNull();
++  for (const row of view(s).regions) {
++    expect(row.level, row.id).toStrictEqual(['armpit', 'belly', 'leg'].includes(row.id) ? null : { index: 1, label: 'Fresh', wear: 0 });
++    // A 44 px target stays inside the 240 × 420 frame.
++    expect(row.x * 2.4 - 22).toBeGreaterThanOrEqual(0); expect(row.x * 2.4 + 22).toBeLessThanOrEqual(240); expect(row.y * 4.2 - 22).toBeGreaterThanOrEqual(0); expect(row.y * 4.2 + 22).toBeLessThanOrEqual(420);
++  }
++  const { regions } = view(s); for (const a of regions) for (const b of regions) if (a !== b) expect(Math.max(Math.abs(a.x - b.x) * 2.4, Math.abs(a.y - b.y) * 4.2), a.id + ' ' + b.id).toBeGreaterThanOrEqual(44);
++});
++it('D5_M02 counts down the weeks and says when rest no longer helps', () => {
++  const s = game(), { hand } = s.npcs[0].condition.parts; expect(region(s, 'hand').warning).toBeNull(); hand.wear = 80;
++  for (const [worn, text] of [[0, null], [1, '3 more weeks without rest will make this permanent.'], [2, '2 more weeks without rest will make this permanent.'], [3, '1 more week without rest will make this permanent.']] as const) { hand.worn = worn; expect(region(s, 'hand').warning).toBe(text); }
++  Object.assign(hand, { worn: 0, permanent: true }); expect(region(s, 'hand')).toMatchObject({ warning: 'Rest will not heal this. It needs Ointment III or surgery.', level: { index: 4, label: 'Worn', wear: 80 } });
++});
++it('D5_M03 lists marks, scent, perfume and missing clothes', () => {
++  const s = game(), npc = s.npcs[0]; expect(view(s)).toMatchObject({ badges: [], scent: 'Pleasant' });
++  npc.condition.marks = [{ region: 'leg', kind: 'bruise', untilWeek: 5 }, { region: 'leg', kind: 'scratch', untilWeek: 6 }]; expect(region(s, 'leg').marks).toStrictEqual(['Bruise, through week 5', 'Scratch, through week 6']); expect(region(s, 'hand').marks).toStrictEqual([]);
++  npc.condition.perfume = { kind: 'rose', untilWeek: 7 }; npc.condition.basics = { rags: false, bra: false, panties: false };
++  expect(view(s)).toMatchObject({ badges: ['Naked'], scent: 'Alluring (Rose perfume, through week 7)' });
++  npc.condition.basics.rags = true; expect(view(s).badges).toStrictEqual(['Braless', 'Pantieless']); npc.condition.basics.bra = true; expect(view(s).badges).toStrictEqual(['Pantieless']);
++});
++it('D5_M04 offers owned ointments with the reason that the game gives', () => {
++  const s = game(); expect(shown(s, 'hand')).toStrictEqual([]); hold(s, 'ointment-1', 'ointment-1', 'ointment-3', 'rose-perfume');
++  expect(shown(s, 'hand')).toStrictEqual([['Use Ointment I (2)', 'This ointment would not help here.'], ['Use Ointment III (1)', 'This ointment would not help here.']]);
++  s.npcs[0].condition.parts.hand.wear = 60; expect(shown(s, 'hand')).toStrictEqual([['Use Ointment I (2)', null], ['Use Ointment III (1)', null]]);
++  s.npcs[0].condition.parts.hand.careWeek = s.city.world.week; expect(shown(s, 'hand')[0][1]).toBe('This part was already treated this week.');
++  expect(shown(s, null)).toStrictEqual([['Use Rose Perfume (1)', null]]);
++});
++it('D5_M05 lets each Hospital answer for itself, so the one short of Herbs says so', () => {
++  const s = game(['service-1', 'service-2']), rows = () => shown(s, 'mouth').map(row => row[1]); s.npcs[0].condition.parts.mouth.wear = 90;
++  expect(shown(s, 'mouth').map(row => row[0])).toStrictEqual(['Surgery at service-1 · 20 Money', 'Surgery at service-2 · 20 Money']); expect(rows()).toStrictEqual([null, null]);
++  s.city.society!.stocksMilli.herbs = 1000; expect(rows()).toStrictEqual([null, 'Surgery failed: this Hospital is short of Herbs.']);
++  s.city.society!.stocksMilli.herbs = 1_000_000; s.player.purse.moneyMilli = 19_999; expect(rows()).toStrictEqual(['Not enough Money.', 'Not enough Money.']);
++  expect(shown(s, null)).toStrictEqual([]);
++});
++it('D5_M06 reading the map changes nothing', () => {
++  const s = game(['service-1']); hold(s, 'ointment-2', 'fresh-perfume'); s.npcs[0].condition.parts.ass.wear = 70; const before = JSON.stringify(s);
++  view(s); careActions(s, who(s), 'ass'); careActions(s, who(s), null); expect(JSON.stringify(s)).toBe(before);
++});
+diff --git a/packages/ui/src/__tests__/npc-descriptions.test.ts b/packages/ui/src/__tests__/npc-descriptions.test.ts
+new file mode 100644
+index 00000000..98929138
+--- /dev/null
++++ b/packages/ui/src/__tests__/npc-descriptions.test.ts
+@@ -0,0 +1,90 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { populate, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import { describeSections, figureSize, NPC_TEXTS, type SectionId } from '../npc-descriptions.js';
++
++const ORDER: SectionId[] = ['figure', 'face', 'hairSkin', 'outfit', 'scent', 'mouth', 'armpit', 'breast', 'belly', 'hand', 'ass', 'vagina', 'leg'];
++function game() {
++  const session = town(7); populate(session, ['estate-2']);
++  const npc = session.npcs[0], profile = session.profiles.find(row => row.id === npc.character.id)!;
++  npc.condition = core.freshCondition(); delete session.city.society!.items.equipped[npc.character.id];
++  const wear = (slot: string, defId: string) => { session.city.society!.items.equipped[npc.character.id] = { ...session.city.society!.items.equipped[npc.character.id], [slot]: { id: 900 + slot.length, defId } }; };
++  const all = () => describeSections(session, npc, profile), text = (id: SectionId) => all().find(section => section.id === id)!.text;
++  return { session, npc, profile, wear, all, text };
++}
++const sentences = (text: string) => text.split(/(?<=\.)\s/).length;
++function clean(sections: readonly { id: string; text: string }[], max = 2) {
++  for (const { id, text } of sections) {
++    expect(text, id).not.toMatch(/[{}]|undefined|\s\s|\s[.,]|_/); expect(text, id).toMatch(/^[A-Z].*\.$/); expect(sentences(text), id + ': ' + text).toBeLessThanOrEqual(max);
++  }
++}
++const EVERY = [...Array(40).keys()].map(i => 'reader-' + i);
++
++it('D5_T01 gives the 13 sections in a fixed order, the same on every render', () => {
++  const { all } = game(), first = all();
++  expect(first.map(section => section.id)).toStrictEqual(ORDER); clean(first); expect(all()).toStrictEqual(first);
++  expect(first.map(section => section.title)).toStrictEqual(['Figure', 'Face', 'Hair and skin', 'Outfit', 'Scent', 'Mouth', 'Armpit', 'Breast', 'Belly', 'Hand', 'Ass', 'Vagina', 'Leg']);
++});
++it('D5_T02 fills every template for every catalog value', () => {
++  const { npc, profile, all } = game(), look = profile.appearance;
++  const every = (list: readonly { id: string }[], set: (id: string) => void) => { for (const { id } of list) for (const reader of EVERY.slice(0, 8)) { npc.character.id = reader; set(id); clean(all()); } };
++  every(core.SKIN_TONES, id => { look.skinTone = id; }); every(core.EYE_COLORS, id => { look.eyeColor = id; }); every(core.BUILDS, id => { look.build = id; });
++  every(core.HAIR_COLORS, id => { look.hair.color = id; }); every(core.HAIR_LENGTHS, id => { look.hair.length = id; });
++  every(core.HAIR_TEXTURES, id => { look.hair.texture = id; }); every(core.HAIR_STYLES, id => { look.hair.style = id; }); every(core.FACE_SHAPES, id => { look.face.shape = id; });
++  every(core.FACE_FEATURES, id => { look.face.features = [id]; }); every(core.FACE_FEATURES.slice(1), id => { look.face.features = [core.FACE_FEATURES[0].id, id]; });
++  look.face.features = []; for (const reader of EVERY) { npc.character.id = reader; clean(all()); }
++});
++it('D5_T03 has two texts or more for each level of the five wear parts', () => {
++  for (const [part, levels] of Object.entries(NPC_TEXTS.parts)) {
++    expect(Object.keys(levels), part).toStrictEqual(['1', '2', '3', '4', 'permanent']);
++    for (const variants of Object.values(levels)) expect(new Set(variants).size, part).toBeGreaterThanOrEqual(2);
++  }
++  const { npc, text } = game(), part = npc.condition.parts.hand, { hand } = NPC_TEXTS.parts, skin = /\{skin\}/;
++  for (const [wear, level] of [[0, '1'], [24, '1'], [25, '2'], [49, '2'], [50, '3'], [74, '3'], [75, '4'], [100, '4']] as const) {
++    part.wear = wear; const shown = text('hand'); expect(hand[level].some(variant => variant === shown || skin.test(variant) && level === '1'), `${wear}: ${shown}`).toBe(true);
++  }
++  part.permanent = true; expect(hand.permanent).toContain(text('hand'));
++});
++it('D5_T04 separates two people in the same state and keeps each text stable', () => {
++  const { npc, all } = game(), seen = new Set(EVERY.slice(0, 20).map(reader => { npc.character.id = reader; return JSON.stringify(all()); }));
++  expect(seen.size).toBeGreaterThan(10);
++});
++it('D5_T05 names what she really wears', () => {
++  const { session, npc, wear, text } = game(), items = session.city.society!.items;
++  expect(text('outfit')).toContain('rags'); expect(core.wornOutfitPhrase(session, npc)).toBe('rags');
++  npc.condition.basics.rags = false; expect(core.wornOutfitPhrase(session, npc)).toBe('nothing'); expect(text('outfit')).toContain('She wears nothing');
++  wear('shoes', 'common-shoes-npc'); expect(core.wornOutfitPhrase(session, npc)).toBe("only the Retainer's Plain Shoes"); expect(NPC_TEXTS.outfit.nothing.map(variant => variant.replace('{outfit}', "only the Retainer's Plain Shoes"))).toContain(text('outfit'));
++  items.equipped = {}; wear('top', 'common-top-npc'); expect(core.wornOutfitPhrase(session, npc)).toBe("only the Retainer's Plain Top");
++  expect(NPC_TEXTS.outfit.casual.map(variant => variant.replace('{outfit}', "only the Retainer's Plain Top"))).toContain(text('outfit'));
++  npc.condition.basics.rags = true; expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top and rags"); expect(text('outfit')).toMatch(/rags\. The cloth|rags, and they do/);
++  wear('bottom', 'common-bottom-npc'); wear('shoes', 'common-shoes-npc');
++  expect(core.wornOutfitPhrase(session, npc)).toBe("the Retainer's Plain Top, the Retainer's Plain Bottom and the Retainer's Plain Shoes");
++  for (const [defId, style] of [['common-guard-set', 'work'], ['epic-lewd-set', 'lewd']] as const) for (const reader of EVERY.slice(0, 8)) {
++    npc.character.id = reader; items.equipped = {}; wear('set', defId);
++    expect(core.wornOutfitPhrase(session, npc)).toBe('the ' + core.ITEM_CATALOG[defId].name);
++    expect(NPC_TEXTS.outfit[style].map(variant => variant.replace('{outfit}', core.wornOutfitPhrase(session, npc)))).toContain(text('outfit')); clean([{ id: 'outfit', text: text('outfit') }]);
++  }
++});
++it('D5_T06 puts the perfume before her own scent', () => {
++  const { npc, text } = game();
++  for (const kind of ['fresh', 'rose'] as const) { npc.condition.perfume = { kind, untilWeek: 9 }; expect(NPC_TEXTS.scent[kind]).toContain(text('scent')); }
++  npc.condition.perfume = null; for (const part of Object.values(npc.condition.parts)) part.wear = 100;
++  expect(NPC_TEXTS.scent[core.npcScent(npc, false)]).toContain(text('scent')); expect(Object.keys(NPC_TEXTS.scent).sort()).toStrictEqual(['alluring', 'fresh', 'heavy', 'neutral', 'pleasant', 'rose']);
++});
++it('D5_T07 adds one sentence for marks, in that region only', () => {
++  const { npc, all, text } = game(), before = all(), mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
++  for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
++    npc.condition.marks = kinds.map(mark); expect(text('leg')).toBe(before.at(-1)!.text + ' ' + NPC_TEXTS.marks[more]); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
++  }
++});
++it('D5_T08 reads the figure back from her numbers', () => {
++  const body = (chest: number, hips: number) => ({ chestCm: 60 + chest, waistCm: 60, hipsCm: 60 + hips, disclosure: 'unknown' as const });
++  expect([17, 18, 24, 25].map(over => figureSize(body(over, 0), 'bust'))).toStrictEqual([0, 1, 1, 2]);
++  expect([24, 25, 31, 32].map(over => figureSize(body(0, over), 'hips'))).toStrictEqual([0, 1, 1, 2]);
++  expect([figureSize(undefined, 'bust'), figureSize(undefined, 'hips')]).toStrictEqual([1, 1]);
++});
++it('D5_T09 has no graphic and no youth words', () => {
++  const words = JSON.stringify(NPC_TEXTS).toLowerCase().match(/[a-z]+/g)!;
++  for (const banned of ['girl', 'girls', 'girlish', 'child', 'childlike', 'young', 'youthful', 'teen', 'teenage', 'schoolgirl', 'little', 'tiny', 'innocent', 'virgin', 'petite', 'doll', 'baby',
++    'cum', 'semen', 'sperm', 'penis', 'cock', 'pussy', 'cunt', 'tits', 'nipple', 'nipples', 'labia', 'clitoris', 'anus', 'wet', 'moist', 'dripping', 'gaping', 'loose', 'tight', 'stretched', 'orgasm', 'sex', 'fuck', 'fucked', 'penetrated', 'swollen']) expect(words, banned).not.toContain(banned);
++});
+diff --git a/packages/ui/src/__tests__/v18-load.test.ts b/packages/ui/src/__tests__/v18-load.test.ts
+index 266e5916..28511542 100644
+--- a/packages/ui/src/__tests__/v18-load.test.ts
++++ b/packages/ui/src/__tests__/v18-load.test.ts
+@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
+ import { expect, it } from 'vitest';
+ import * as core from '@haven/core';
+ import * as persistence from '@haven/persistence';
+-import { prepareCharacterLifeLoad, readLocalCharacterLife } from '../character-life-session.js';
++import { prepareCharacterLifeLoad, readLocalCharacterLife, upgradeNotice } from '../character-life-session.js';
+ import { prepareNpcWorldSessionLoad } from '../world-npc-session.js';
+ import { prepareWorldSessionLoad } from '../world-session.js';
+ 
+@@ -73,3 +73,12 @@ it('D310 revision conflict and corrupt current condition preserve live state and
+   expect(await readLocalCharacterLife({ store, legacy: null })).toStrictEqual({ success: false, message: 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.' });
+   expect(JSON.stringify(await store.read('main'))).toBe(badStored); expect(await store.getSystem(marker)).toBeNull();
+ });
++it('D5_L01 reports the Casual clothes for an older save once, and not after it is saved again', async () => {
++  const notice = 'Loose clothes are now Casual and no longer raise skills.', store = persistence.createMemoryGameStore(), read = async (legacy: string | null = null) => {
++    const result = await readLocalCharacterLife({ store, legacy: { getItem: () => legacy, removeItem: () => {} } }); if (!result.success) throw Error(result.message); return result.state; };
++  expect(upgradeNotice(await read(text(source())))).toBe(notice);
++  await store.replaceSlot('main', rows(source())); const opened = await read(); expect(upgradeNotice(opened)).toBe(notice);
++  await store.replaceSlot('main', persistence.sessionToRecords('main', opened)); expect(upgradeNotice(await read())).toBe('');
++  for (const version of [14, 15, 16, 17, 18]) expect(upgradeNotice(opened, text({}, version))).toBe(notice);
++  expect(upgradeNotice(opened, text({}, 19))).toBe('');
++});
+diff --git a/tests/e2e/acquisition.spec.ts b/tests/e2e/acquisition.spec.ts
+index 14237adf..eebc41fe 100644
+--- a/tests/e2e/acquisition.spec.ts
++++ b/tests/e2e/acquisition.spec.ts
+@@ -89,13 +89,13 @@ for (const width of [1280, 1600]) {
+     ]);
+     await expect(guild.getByRole('article').locator('p')).toHaveText([
+       'Age 34 · Mature · Frontier', 'Guild · Servant', 'Medical 39 · Management 36',
+-      'Beauty 62 · Mind 70 · Obedience 63', '8 Gold · 2 Gold/week',
++      'Beauty 62 · Mind 70 · Obedience 63', 'Condition Fresh · Scent Pleasant', '8 Gold · 2 Gold/week',
+       'Age 26 · Young Adult · Scholar District', 'Guild · Servant', 'Combat 41 · Negotiation 32',
+-      'Beauty 65 · Mind 47 · Obedience 59', '8 Gold · 2 Gold/week',
++      'Beauty 65 · Mind 47 · Obedience 59', 'Condition Fresh · Scent Pleasant', '8 Gold · 2 Gold/week',
+       'Age 35 · Mature · Port Town', 'Guild · Servant', 'Negotiation 42 · Management 41',
+-      'Beauty 54 · Mind 36 · Obedience 60', '8 Gold · 2 Gold/week',
++      'Beauty 54 · Mind 36 · Obedience 60', 'Condition Fresh · Scent Pleasant', '8 Gold · 2 Gold/week',
+       'Age 42 · Mature · Caravan', 'Guild · Servant', 'Combat 30 · Technical 26',
+-      'Beauty 40 · Mind 35 · Obedience 56', '7 Gold · 2 Gold/week',
++      'Beauty 40 · Mind 35 · Obedience 56', 'Condition Fresh · Scent Pleasant', '7 Gold · 2 Gold/week',
+     ]);
+     await expect(first.getByRole('combobox')).toHaveValue('estate-1');
+     await keyActivate(page, first.getByRole('button', { name: 'Hire' }));
+@@ -116,7 +116,7 @@ for (const width of [1280, 1600]) {
+     await expect(lot.getByRole('heading', { name: 'Fennel Oatbridge', exact: true })).toBeVisible();
+     await expect(lot.locator(':scope > p')).toHaveText([
+       'Age 39 · Mature · Farming Village', 'Auction House · Slave', 'Negotiation 78 · Medical 72',
+-      'Beauty 72 · Mind 7 · Obedience 65', 'Opening 45 Gold · Current 45 Gold · Leader No bidder', 'No bids yet.',
++      'Beauty 72 · Mind 7 · Obedience 65', 'Condition Fresh · Scent Pleasant', 'Opening 45 Gold · Current 45 Gold · Leader No bidder', 'No bids yet.',
+     ]);
+     const rivals = auction.getByRole('list', { name: 'Rival bidders' });
+     await expect(rivals.getByRole('listitem')).toHaveText([
+diff --git a/tests/e2e/character-life-navigation.helpers.ts b/tests/e2e/character-life-navigation.helpers.ts
+index 59a80f66..77aed663 100644
+--- a/tests/e2e/character-life-navigation.helpers.ts
++++ b/tests/e2e/character-life-navigation.helpers.ts
+@@ -134,7 +134,7 @@ export async function expectOneCharacterWindow(page: Page) {
+   await expect(characters.getByRole('tablist')).toHaveCount(hasSheet ? 2 : 1);
+   await expect(characters.getByRole('tabpanel')).toHaveCount(hasSheet ? 2 : 1);
+   expect(await characters.locator('[role=tabpanel]').count()).toBe(hasSheet ? 7 : 1);
+-  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']);
++  if (hasSheet) await expect(npcSheetTabs(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History']);
+ }
+ 
+ export async function go(page: Page, destination: LifeDestination): Promise<void> {
+diff --git a/tests/e2e/character-life.spec.ts b/tests/e2e/character-life.spec.ts
+index 76334c36..730e4a55 100644
+--- a/tests/e2e/character-life.spec.ts
++++ b/tests/e2e/character-life.spec.ts
+@@ -256,7 +256,7 @@ test('assigning a Hall resident to field-1 changes its long text to "currently m
+   await assignFarm(page, BROWSER_NPC_IDS[0]);
+   await selectArea(page, 'Description');
+   await expect(long).toContainText('currently manages the Farm.');
+-  await expect(long).toContainText('wide-brimmed hat and work clothes');
++  await expect(long).toContainText('she wears rags.');
+ });
+ 
+ test('Private section is collapsed by default', async ({ page }) => {
+diff --git a/tests/e2e/npc-actions.spec.ts b/tests/e2e/npc-actions.spec.ts
+index 82c212f7..20b6ad32 100644
+--- a/tests/e2e/npc-actions.spec.ts
++++ b/tests/e2e/npc-actions.spec.ts
+@@ -116,7 +116,7 @@ for (const width of [1280, 1600]) {
+       const reportPart = notice(page, opening).getByLabel('Part', { exact: true }); await expect(reportPart).toHaveAttribute('aria-disabled', 'true'); expect(await reportPart.evaluate(n => (n as HTMLSelectElement).disabled)).toBe(false); await expect(reportPart).toHaveAccessibleDescription('Plan next week to answer notices.'); await tabTo(page, reportPart); await expect(reportPart).toBeFocused();
+     });
+     test('shows jealousy bands and exact weeks without attention at ' + width + 'px', async ({ page }) => { // E09
+-      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']); }
++      for (const [value, band] of [[45, 'Moderate'], [70, 'High'], [0, 'Low']] as const) { const s = fixture(); npc(s).character.emotions.jealousy = value; npc(s).interaction.weeksNeglected = 3; await open(page, imported(s)); const profile = sheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }); const row = profile.locator(':scope > dl > div').filter({ has: page.getByText('Jealousy', { exact: true }) }); await expect(row.locator('dd')).toHaveText(value + ' · ' + band); await expect(profile.getByText('Weeks without your attention: 3', { exact: true })).toBeVisible(); await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History']); }
+     });
+     test('does not steal focus when a held NPC sheet load finishes at ' + width + 'px', async ({ page }) => { // E10
+       for (const result of ['success', 'failure'] as const) {
+diff --git a/tests/e2e/npc-body.spec.ts b/tests/e2e/npc-body.spec.ts
+new file mode 100644
+index 00000000..b9f9b307
+--- /dev/null
++++ b/tests/e2e/npc-body.spec.ts
+@@ -0,0 +1,106 @@
++import { readFileSync } from 'node:fs';
++import { expect, test, type Page } from '@playwright/test';
++import * as core from '@haven/core';
++import { characterPanel, exportLife, importLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
++import { bodyCard, bodyDetails, bodyDot, bodyPanel, ntrAct, ntrBodyFixture, ntrCodec, ntrMetrics, ntrSheet, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
++
++const NOTICE = 'Loose clothes are now Casual and no longer raise skills.';
++const DOTS = ['Mouth: Worn, level 4', 'Armpit', 'Breast: Fresh, level 1, marked', 'Belly', 'Hand: Normal, level 2', 'Ass: Faded, level 3', 'Vagina: Fresh, level 1', 'Leg'];
++function fixture(change: (s: NtrSession, npc: core.WorldNpc) => void = () => {}): NtrSession {
++  const s = ntrBodyFixture(), npc = s.npcs[0], { parts } = npc.condition;
++  Object.assign(parts.mouth, { wear: 80, worn: 1 }); parts.hand.wear = 30; parts.ass.wear = 60;
++  npc.condition.marks = [{ region: 'breast', kind: 'bruise', untilWeek: s.city.world.week + 1 }]; change(s, npc); return ntrCodec(s);
++}
++const hold = (s: NtrSession, ...defIds: string[]) => { const { items } = s.city.society!; for (const defId of defIds) items.consumables.push({ id: items.nextItemId++, defId }); };
++function hospitals(s: NtrSession, ...ids: string[]) {
++  const { classes } = s.city.society!, staff = 20 * ids.length; classes.free -= staff - classes.luminaries.common; classes.luminaries.common = staff;
++  for (const id of ids) s.city.tiles.find(tile => tile.id === id)!.building = { typeId: 'hospital', level: 1, workers: 2, enabled: true };
++  s.player.purse.moneyMilli = 100_000;
++}
++const cards = (page: Page) => bodyPanel(page).getByRole('article');
++// Exporting leaves the character window, so a test that goes on opens the map again.
++async function same(page: Page, s: NtrSession) { expect(await exportLife(page)).toStrictEqual(s); }
++
++for (const width of [1280, 1600]) test.describe('D5 Body map at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
++  test('D5_E01 hover shows one card, a click pins it, and Escape or a second click releases it', async ({ page }) => {
++    const s = await openNtr(page, fixture()); await openBody(page); await expect(cards(page)).toHaveCount(0);
++    await bodyDot(page, 'Mouth').hover(); await expect(cards(page)).toHaveCount(1); await expect(bodyCard(page, 'Mouth')).toContainText('3 more weeks without rest will make this permanent.');
++    await bodyDot(page, 'Hand').hover(); await expect(cards(page)).toHaveCount(1); await expect(bodyCard(page, 'Hand')).toContainText('Normal · Wear 30 / 100'); await expect(bodyCard(page, 'Hand').getByRole('button')).toHaveCount(0);
++    await bodyPanel(page).getByText('Scent: ').hover(); await expect(cards(page)).toHaveCount(0);
++    await bodyDot(page, 'Breast').click(); await expect(bodyCard(page, 'Breast')).toBeFocused(); await expect(bodyDot(page, 'Breast')).toHaveAttribute('aria-expanded', 'true');
++    await expect(bodyCard(page, 'Breast').getByRole('list', { name: 'Marks', exact: true })).toHaveText('Bruise, through week ' + (s.city.world.week + 1));
++    await bodyDot(page, 'Leg').hover(); await expect(cards(page)).toHaveCount(1); await expect(bodyCard(page, 'Breast')).toBeVisible();
++    await page.keyboard.press('Escape'); await expect(bodyDot(page, 'Breast')).toBeFocused(); await expect(bodyCard(page, 'Breast')).toHaveCount(0);
++    await bodyDot(page, 'Ass').click(); await expect(bodyCard(page, 'Ass')).toBeVisible(); await bodyDot(page, 'Ass').click(); await bodyPanel(page).getByText('Scent: ').hover();
++    await expect(cards(page)).toHaveCount(0); await same(page, s);
++  });
++  test('D5_E02 Tab reaches the eight dots in order; each has its level as a number and a shape', async ({ page }) => {
++    const s = await openNtr(page, fixture()); await openBody(page); await tabTo(page, bodyDot(page, 'Mouth')); const looks = new Map<string, string>();
++    for (const [index, name] of DOTS.entries()) {
++      if (index) await page.keyboard.press('Tab');
++      const dot = bodyPanel(page).getByRole('group', { name: 'Body map', exact: true }).getByRole('button', { name, exact: true });
++      await expect(dot).toBeFocused(); await expect(cards(page)).toHaveCount(1); await expect(cards(page)).toHaveAccessibleName(name.split(':')[0] + ' card');
++      const level = /level (\d)/.exec(name)?.[1] ?? ''; await expect(dot).toHaveText(level);
++      looks.set(level, await dot.locator('span').evaluate(node => { const css = getComputedStyle(node); return [css.borderRadius, css.transform, css.borderStyle, css.width].join(); }));
++    }
++    expect(looks.size).toBe(5); expect(new Set(looks.values()).size).toBe(5); await same(page, s);
++  });
++  test('D5_E03 Enter pins the card, and the details page returns to the map', async ({ page }) => {
++    const s = await openNtr(page, fixture()); await openBody(page); await keyActivate(page, bodyDot(page, 'Vagina')); const card = bodyCard(page, 'Vagina');
++    await expect(card).toBeFocused(); await expect(card.getByRole('img', { name: 'Cover image slot', exact: true })).toHaveText('No image'); await expect(card.getByRole('img')).toHaveCount(1);
++    await page.keyboard.press('Escape'); await expect(bodyDot(page, 'Vagina')).toBeFocused(); await expect(cards(page)).toHaveCount(0);
++    await keyActivate(page, bodyDot(page, 'Belly')); await expect(bodyCard(page, 'Belly').getByRole('button')).toHaveCount(0); await page.keyboard.press('Escape');
++    const details = await bodyDetails(page, 'Mouth'); await expect(details.getByRole('button', { name: 'Back to map', exact: true })).toBeFocused(); await page.keyboard.press('Enter');
++    await expect(bodyDot(page, 'Mouth')).toBeFocused(); await expect(cards(page)).toHaveCount(0); await same(page, s);
++  });
++  test('D5_E04 an ointment updates the open card and the last one leaves the list', async ({ page }, info) => {
++    const s = await openNtr(page, fixture(state => hold(state, 'ointment-2'))), itemId = s.city.society!.items.consumables[0].id, npcId = s.npcs[0].character.id; await openBody(page);
++    const card = bodyCard(page, 'Mouth'), use = card.getByRole('button', { name: 'Use Ointment II (1)', exact: true });
++    await keyActivate(page, bodyDot(page, 'Mouth')); await tabTo(page, use); await ntrMetrics(page, ntrSheet(page), info); await page.keyboard.press('Enter');
++    const next = ntrAct(s, 'APPLY_CARE', { itemId, npcId, part: 'mouth' }).next, { wear } = next.npcs[0].condition.parts.mouth; expect(wear).toBeLessThan(75);
++    await expect(card).toContainText(`Wear ${wear} / 100`); await expect(card).toBeFocused(); await expect(use).toHaveCount(0); await expect(card).not.toContainText('permanent'); await same(page, next);
++  });
++  test('D5_E05 the Hospital without Herbs gives its reason and the other one operates', async ({ page }, info) => {
++    const s = await openNtr(page, fixture(state => { hospitals(state, 'service-1', 'service-2'); state.city.society!.stocksMilli.herbs = 1000; })); await openBody(page); await keyActivate(page, bodyDot(page, 'Mouth'));
++    const card = bodyCard(page, 'Mouth'), first = card.getByRole('button', { name: 'Surgery at service-1 · 20 Money', exact: true }), second = card.getByRole('button', { name: 'Surgery at service-2 · 20 Money', exact: true });
++    await expect(second).toHaveAttribute('aria-disabled', 'true'); await expect(second).toHaveAccessibleDescription('Surgery failed: this Hospital is short of Herbs.'); await keyActivate(page, second); await ntrMetrics(page, ntrSheet(page), info);
++    await expect(card).toContainText('Wear 80 / 100'); await expect(first).toHaveAttribute('aria-disabled', 'false'); await keyActivate(page, first); await expect(card).toContainText('Fresh · Wear 0 / 100');
++    await expect(first).toHaveAccessibleDescription('She already had surgery this week.'); await same(page, ntrAct(s, 'SURGERY', { tileId: 'service-1', npcId: s.npcs[0].character.id, part: 'mouth' }).next);
++  });
++  test('D5_E06 perfume, missing clothes and the five sections about her', async ({ page }, info) => {
++    const s = await openNtr(page, fixture((state, npc) => { hold(state, 'rose-perfume'); npc.condition.basics = { rags: false, bra: false, panties: false }; }));
++    await expect(ntrSheet(page).getByRole('list', { name: 'Missing clothes', exact: true }).getByRole('listitem')).toHaveText(['Naked']);
++    const looks = ntrSheet(page).getByRole('tabpanel', { name: 'Profile', exact: true }).getByRole('region', { name: 'Appearance', exact: true });
++    await expect(looks.getByRole('heading')).toHaveText(['Figure', 'Face', 'Hair and skin', 'Outfit', 'Scent']); await expect(looks).toContainText('She wears nothing');
++    await expect(characterPanel(page).locator('[data-testid$="-long"]')).toContainText('she wears nothing.');
++    await openBody(page); const use = bodyPanel(page).getByRole('button', { name: 'Use Rose Perfume (1)', exact: true }); await tabTo(page, use); await ntrMetrics(page, ntrSheet(page), info); await page.keyboard.press('Enter');
++    const next = ntrAct(s, 'APPLY_CARE', { itemId: s.city.society!.items.consumables[0].id, npcId: s.npcs[0].character.id, part: null }).next;
++    await expect(bodyPanel(page).getByText(`(Rose perfume, through week ${next.npcs[0].condition.perfume!.untilWeek})`)).toBeFocused(); await expect(use).toHaveCount(0); await same(page, next);
++  });
++});
++
++test.describe('D5 Body map by touch', () => {
++  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
++  test('D5_E07 a tap pins and a second tap releases at 375px', async ({ page }) => {
++    const s = await openNtr(page, fixture()); await ntrSheet(page).getByRole('tab', { name: 'Body', exact: true }).tap();
++    await bodyDot(page, 'Hand').tap(); await expect(bodyCard(page, 'Hand')).toBeFocused(); await bodyDot(page, 'Ass').tap(); await expect(cards(page)).toHaveCount(1); await expect(bodyCard(page, 'Ass')).toBeFocused();
++    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
++    await bodyDot(page, 'Ass').tap(); await expect(cards(page)).toHaveCount(0); await same(page, s);
++  });
++});
++
++test('D5_E08 a save from ruleset 18 shows the Casual notice once, from the title and in the game', async ({ page }) => {
++  const old = { name: 'v18.json', mimeType: 'application/json', buffer: readFileSync(new URL('../../packages/persistence/src/__tests__/fixtures/society-v18/life-5-weeks.json', import.meta.url)) };
++  const status = page.locator('aside p[aria-atomic="true"]'), load = page.getByLabel('Import checkpoint', { exact: true });
++  await page.goto('/?mode=world-life'); await load.setInputFiles(old); await expect(status).toHaveText(NOTICE);
++  const upgraded = await exportLife(page); expect(upgraded.city.society!.rulesetId).toBe(core.SOCIETY_RULESET);
++  await importLife(page, upgraded); await expect(status).not.toHaveText(NOTICE);
++  await page.locator('#life-nav-session').click(); await load.setInputFiles(old); await expect(status).toHaveText(NOTICE);
++  await page.goto('/?mode=world-life'); await importLife(page, upgraded); await expect(status).not.toHaveText(NOTICE);
++});
++test('D5_E09 an NPC in the window keeps her pinned card only for herself', async ({ page }) => {
++  const s = await openNtr(page, fixture()); await openBody(page); await bodyDot(page, 'Mouth').click(); await expect(bodyCard(page, 'Mouth')).toBeVisible();
++  await selectPerson(page, 'player'); await selectPerson(page, s.npcs[0].character.id); await selectArea(page, 'Description'); await ntrSheet(page).getByRole('tab', { name: 'Body', exact: true }).click();
++  await expect(cards(page)).toHaveCount(0); await same(page, s);
++});
+diff --git a/tests/e2e/npc-bonds.spec.ts b/tests/e2e/npc-bonds.spec.ts
+index e9c58403..13a60abc 100644
+--- a/tests/e2e/npc-bonds.spec.ts
++++ b/tests/e2e/npc-bonds.spec.ts
+@@ -128,7 +128,7 @@ for (const width of [1280, 1600]) test.describe('NPC bonds at ' + width + 'px',
+     await expect(bonds(page).locator('[data-intent-factors] li')).toHaveText(['low Stress', 'a venue is open', 'high Arousal']);
+     await expect(bonds(page).getByText('Bond arc: Retainer — Stranger (1/5) · Road: None', { exact: true })).toBeVisible();
+     await expect(bonds(page).getByText('Next: trust 30 or obedience 40; 1 more week', { exact: true })).toBeVisible();
+-    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']); expect(await exportLife(page)).toStrictEqual(s);
++    await expect(sheet(page).getByRole('tablist', { name: 'NPC sheet', exact: true }).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History']); expect(await exportLife(page)).toStrictEqual(s);
+   });
+   test('shows all five bond bands with exact numbers and id order at ' + width + 'px', async ({ page }) => { // E02
+     const s = await open(page, sheetFixture()), rows = bonds(page).locator('[data-npc-bond]'); expect(await rows.count()).toBe(5);
+diff --git a/tests/e2e/npc-ntr.helpers.ts b/tests/e2e/npc-ntr.helpers.ts
+index 5c1784b9..c5a92cd5 100644
+--- a/tests/e2e/npc-ntr.helpers.ts
++++ b/tests/e2e/npc-ntr.helpers.ts
+@@ -141,7 +141,7 @@ export async function endNtrWeek(page: Page) {
+   await expect(page.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+ }
+ 
+-export const bodyPanel = (page: Page) => ntrSheet(page).getByRole('tabpanel', { name: 'Body history', exact: true });
++export const bodyPanel = (page: Page) => ntrSheet(page).getByRole('tabpanel', { name: 'Body', exact: true });
+ export const bodyPartNames = ['Hand', 'Mouth', 'Breast', 'Vagina', 'Ass'] as const;
+ export function ntrBodyFixture(): NtrSession {
+   const s = ntrFixture(), n = s.npcs[0];
+@@ -162,15 +162,18 @@ export function ntrBodyFixture(): NtrSession {
+   return ntrCodec(s);
+ }
+ export async function openBody(page: Page) {
+-  const tab = ntrSheet(page).getByRole('tab', { name: 'Body history', exact: true });
+-  await expect(tab, 'E4B_TARGET: Body history tab is available').toBeVisible();
++  const tab = ntrSheet(page).getByRole('tab', { name: 'Body', exact: true });
++  await expect(tab, 'E4B_TARGET: Body tab is available').toBeVisible();
+   await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('Home');
+   for (let i = 0; i < 4; i++) await page.keyboard.press('ArrowRight');
++  await page.mouse.move(0, 0); // A pointer left over the map would show a card.
+   await expect(tab).toBeFocused(); await expect(bodyPanel(page)).toBeVisible(); return bodyPanel(page);
+ }
++export const bodyDot = (page: Page, name: string) => bodyPanel(page).getByRole('group', { name: 'Body map', exact: true }).locator(`[data-region="${name.toLowerCase()}"]`);
++export const bodyCard = (page: Page, name: string) => bodyPanel(page).getByRole('article', { name: name + ' card', exact: true });
+ export async function bodyDetails(page: Page, name: string) {
+-  const button = bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true });
+-  await keyActivate(page, button); const details = bodyPanel(page).getByRole('region', { name: name + ' details', exact: true });
++  await keyActivate(page, bodyDot(page, name)); await expect(bodyCard(page, name)).toBeFocused();
++  await keyActivate(page, bodyCard(page, name).getByRole('button', { name: 'Open details', exact: true })); const details = bodyPanel(page).getByRole('region', { name: name + ' details', exact: true });
+   await expect(details).toBeVisible(); return details;
+ }
+ export async function bodyScreenshot(page: Page, info: TestInfo, width: number, name: string) {
+@@ -220,18 +223,18 @@ export async function chooseDateVenue(page: Page, value: 'tavern' | 'brothel') {
+ }
+ export async function auditBodyDateControls(page: Page, inspect: (root: Locator) => Promise<void>) {
+   const s = await openNtr(page, ntrBodyFixture()); await openBody(page); await inspect(ntrSheet(page));
+-  for (const name of bodyPartNames) { await tabTo(page, bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true })); await inspect(ntrSheet(page)); }
++  for (const name of bodyPartNames) { await tabTo(page, bodyDot(page, name)); await inspect(ntrSheet(page)); }
+   for (const [index, name] of bodyPartNames.entries()) {
+     const details = await bodyDetails(page, name);
+-    for (const control of ['Back to grid', 'Previous part', 'Next part']) {
++    for (const control of ['Back to map', 'Previous part', 'Next part']) {
+       const button = details.getByRole('button', { name: control, exact: true }); await tabTo(page, button); await expect(button).toBeFocused();
+       const edge = control === 'Previous part' && index === 0 ? 'This is the first part.' : control === 'Next part' && index === 4 ? 'This is the last part.' : null;
+-      if (control !== 'Back to grid') await expect(button).toHaveAttribute('aria-disabled', edge ? 'true' : 'false');
++      if (control !== 'Back to map') await expect(button).toHaveAttribute('aria-disabled', edge ? 'true' : 'false');
+       if (edge) { await expect(button).toHaveAccessibleDescription(edge); await page.keyboard.press('Enter'); await expect(details).toBeVisible(); }
+       await inspect(ntrSheet(page));
+     }
+-    await keyActivate(page, details.getByRole('button', { name: 'Back to grid', exact: true }));
+-    await expect(bodyPanel(page).getByRole('button', { name: 'Open details: ' + name, exact: true })).toBeFocused();
++    await keyActivate(page, details.getByRole('button', { name: 'Back to map', exact: true }));
++    await expect(bodyDot(page, name)).toBeFocused();
+   }
+   expect(await exportLife(page)).toStrictEqual(s);
+   const date = await openNtr(page, ntrDateFixture(true)); await chooseDateVenue(page, 'brothel');
+diff --git a/tests/e2e/npc-ntr.spec.ts b/tests/e2e/npc-ntr.spec.ts
+index 67b874b1..bf6298ee 100644
+--- a/tests/e2e/npc-ntr.spec.ts
++++ b/tests/e2e/npc-ntr.spec.ts
+@@ -1,13 +1,13 @@
+ import { expect, test } from '@playwright/test';
+ import * as core from '@haven/core';
+ import { exportLife, go, keyActivate, keyPost, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
+-import { bodyDetails, bodyPanel, bodyPartNames, bodyScreenshot, chooseDateVenue, ntrBodyFixture, ntrDateFixture, boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openBody, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
++import { bodyDetails, bodyDot, bodyPanel, bodyPartNames, bodyScreenshot, chooseDateVenue, ntrBodyFixture, ntrDateFixture, boundaryTable, endNtrWeek, ntrAct, ntrCodec, ntrFixture, ntrMetrics, ntrReturn, ntrScreenshot, ntrSheet, openBody, openNtr, openRelationship, relationship } from './npc-ntr.helpers.js';
+ 
+ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', () => {
+   test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
+   test('E4A_E01 cards have labels, Core marks and a complete keyboard path', async ({ page }, info) => {
+     const s = await openNtr(page); const panel = await openRelationship(page);
+-    await expect(ntrSheet(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History']);
++    await expect(ntrSheet(page).getByRole('tab')).toHaveText(['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History']);
+     await expect(panel.getByText('Core: not tracked', { exact: true })).toBeVisible();
+     await expect(panel.getByText('Style: public', { exact: true })).toBeVisible();
+     await expect(panel.getByRole('meter', { name: 'Aldric', exact: true })).toHaveAttribute('aria-valuetext', 'Live 75, Core 50, Corrupted');
+@@ -153,21 +153,18 @@ for (const width of [1280, 1600]) test.describe('E4a NTR at ' + width + 'px', ()
+   });
+ });
+ 
+-for (const width of [1280, 1600]) test.describe('E4b Body history and Date at ' + width + 'px', () => {
++for (const width of [1280, 1600]) test.describe('E4b Body details and Date at ' + width + 'px', () => {
+   test.use({ viewport: { width, height: width === 1600 ? 1000 : 900 } });
+-  test('E4B_E01 keyboard opens all five cards and returns focus to their grid buttons', async ({ page }, info) => {
++  test('E4B_E01 keyboard opens the details of all five parts and returns focus to their dots on the map', async ({ page }, info) => {
+     const s = await openNtr(page, ntrBodyFixture()), panel = await openBody(page);
+-    await expect(panel.getByRole('group', { name: 'Body history grid', exact: true })).toBeVisible();
++    await expect(panel.getByRole('group', { name: 'Body map', exact: true })).toBeVisible();
+     const expected = [['Hand', 'Novice', 2], ['Mouth', 'Professional', 11], ['Breast', 'Expert', 2], ['Vagina', 'Novice', 4], ['Ass', 'Professional', 0]] as const;
+-    for (const [name, tier, count] of expected) {
+-      const card = panel.getByRole('group', { name, exact: true }); await expect(card).toContainText(tier); await expect(card).toContainText('Recorded: ' + count);
+-      await expect(card.getByRole('img', { name: name + ' image slot', exact: true })).toHaveText('No image');
+-    }
+     await bodyScreenshot(page, info, width, 'history');
+-    for (const name of bodyPartNames) {
+-      const detail = await bodyDetails(page, name); await expect(detail.getByRole('button', { name: 'Back to grid', exact: true })).toBeFocused();
+-      await keyActivate(page, detail.getByRole('button', { name: 'Back to grid', exact: true }));
+-      await expect(panel.getByRole('button', { name: 'Open details: ' + name, exact: true })).toBeFocused();
++    for (const [name, tier, count] of expected) {
++      const detail = await bodyDetails(page, name); await expect(detail).toContainText(tier); await expect(detail).toContainText('Recorded: ' + count);
++      await expect(detail.getByRole('img', { name: name + ' image slot', exact: true })).toHaveText('No image'); await expect(detail.getByRole('button', { name: 'Back to map', exact: true })).toBeFocused();
++      await keyActivate(page, detail.getByRole('button', { name: 'Back to map', exact: true }));
++      await expect(bodyDot(page, name)).toBeFocused(); await expect(panel.getByRole('article')).toHaveCount(0);
+     }
+     await expect(panel.locator('img,canvas,svg')).toHaveCount(0); expect(await exportLife(page)).toStrictEqual(s);
+   });
+@@ -292,7 +289,7 @@ for (const width of [1280, 1600]) test.describe('E4b Body history and Date at '
+   });
+   test('E4B_E05 History removes per-part counters while preserving general past and recent20', async ({ page }) => {
+     const s = await openNtr(page, ntrBodyFixture());
+-    await expect(ntrSheet(page).getByRole('tab', { name: 'Body history', exact: true }), 'E4B_TARGET: Body history tab is available').toBeVisible();
++    await expect(ntrSheet(page).getByRole('tab', { name: 'Body', exact: true }), 'E4B_TARGET: Body tab is available').toBeVisible();
+     await tabTo(page, ntrSheet(page).getByRole('tab', { selected: true })); await page.keyboard.press('End');
+     await expect(ntrSheet(page).getByRole('tab', { name: 'History', exact: true })).toBeFocused();
+     const history = ntrSheet(page).getByRole('tabpanel', { name: 'History', exact: true }); await expect(history).toBeVisible();
+@@ -368,12 +365,12 @@ for (const width of [1280, 1600]) test.describe('E4b Body history and Date at '
+   });
+ });
+ 
+-for (const width of [320, 375]) test('E4B_REFLOW Body grid details and Date at ' + width + 'px', async ({ page }, info) => {
++for (const width of [320, 375]) test('E4B_REFLOW Body map details and Date at ' + width + 'px', async ({ page }, info) => {
+   await page.setViewportSize({ width, height: 812 }); const input = ntrBodyFixture(); input.npcs[0].character.name = 'W'.repeat(64);
+   const s = await openNtr(page, ntrCodec(input)); await openBody(page);
+-  await tabTo(page, bodyPanel(page).getByRole('button', { name: 'Open details: Mouth', exact: true })); await ntrMetrics(page, ntrSheet(page), info);
++  await tabTo(page, bodyDot(page, 'Mouth')); await ntrMetrics(page, ntrSheet(page), info);
+   const details = await bodyDetails(page, 'Mouth');
+-  for (const name of ['Back to grid', 'Previous part', 'Next part']) { await tabTo(page, details.getByRole('button', { name, exact: true })); await ntrMetrics(page, ntrSheet(page), info); }
++  for (const name of ['Back to map', 'Previous part', 'Next part']) { await tabTo(page, details.getByRole('button', { name, exact: true })); await ntrMetrics(page, ntrSheet(page), info); }
+   expect(await exportLife(page)).toStrictEqual(s);
+   const date = await openNtr(page, ntrDateFixture(true)); await chooseDateVenue(page, 'brothel');
+   for (const control of [ntrSheet(page).getByLabel('Date venue', { exact: true }), ntrSheet(page).getByRole('button', { name: 'Date (1 action)', exact: true })]) { await tabTo(page, control); await ntrMetrics(page, ntrSheet(page), info); }
+diff --git a/tests/e2e/npc-sheet.spec.ts b/tests/e2e/npc-sheet.spec.ts
+index 816b9753..a90b1e13 100644
+--- a/tests/e2e/npc-sheet.spec.ts
++++ b/tests/e2e/npc-sheet.spec.ts
+@@ -6,7 +6,7 @@ import {
+   characterWindow, expectReport, exportLife, go, importLife, makeLifeWithNpcs, reportRegion, selectArea, selectPerson, tabTo,
+ } from './character-life-navigation.helpers.ts';
+ 
+-const names = ['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History'] as const;
++const names = ['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History'] as const;
+ type SheetTab = typeof names[number];
+ const desktops = [{ width: 1280, height: 900 }, { width: 1600, height: 1000 }];
+ const narrow = [{ width: 320, height: 812 }, { width: 375, height: 812 }];

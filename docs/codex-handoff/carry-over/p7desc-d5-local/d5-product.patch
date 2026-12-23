@@ -1,0 +1,893 @@
+diff --git a/packages/core/src/character/describe.ts b/packages/core/src/character/describe.ts
+index d1b90468..0e56a647 100644
+--- a/packages/core/src/character/describe.ts
++++ b/packages/core/src/character/describe.ts
+@@ -1,13 +1,15 @@
+ import type { NamedCharacter } from '../domain/character.js';
+ import { TRIAL_BUILDINGS } from '../trial/catalog.js';
++import { ITEM_CATALOG, type Slot } from '../trial/items.js';
++import type { WorldNpc } from '../world/npc.js';
+ import {
+   BUILDS, EYE_COLORS, FACE_FEATURES, FACE_SHAPES, HAIR_COLORS, HAIR_LENGTHS, HAIR_STYLES, HAIR_TEXTURES, OUTFITS, PLACES,
+   PROFESSION_LABELS, PROFESSION_OUTFITS, REGIONS, ROLE_OUTFITS, SKIN_TONES, UPBRINGINGS, type Word,
+ } from './catalog.js';
+-import type { CharacterProfile } from './types.js';
++import type { CharacterLifeSessionState, CharacterProfile } from './types.js';
+ 
+ // English renderer (spec §5, §6.3, §12, Addendum B). Text is derived from data only and never stored.
+-export interface CharacterView { character: NamedCharacter; profile: CharacterProfile; role: 'player' | 'npc'; postBuildingName: string | null }
++export interface CharacterView { character: NamedCharacter; profile: CharacterProfile; role: 'player' | 'npc'; postBuildingName: string | null; wornOutfit?: string }
+ export type Axis = 'attractiveness' | 'learningAptitude' | 'warmth';
+ type Band = { short: string; long: string };
+ 
+@@ -51,7 +53,17 @@ const placeName = (id: string) => PLACES.find(p => p.id === id)?.name ?? id;
+ const profession = (c: NamedCharacter) => c.occupation === 'unassigned' ? null : PROFESSION_LABELS[c.occupation];
+ const hairWords = (p: CharacterProfile) => [word(HAIR_LENGTHS, p.appearance.hair.length), word(HAIR_TEXTURES, p.appearance.hair.texture), word(HAIR_COLORS, p.appearance.hair.color)].filter(Boolean).join(' ');
+ 
++// What she really has on, as the end of "she wears …". Rags stay hidden under a full outfit.
++export function wornOutfitPhrase(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): string {
++  const { equipped } = session.city.society!.items, { id } = npc.character;
++  const worn: Partial<Record<Slot, { defId: string }>> = Object.hasOwn(equipped, id) ? equipped[id] : {};
++  const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`] : []);
++  const covered = !!worn.set || (!!worn.top && !!worn.bottom);
++  if (!covered && npc.condition.basics.rags) names.push('rags');
++  return names.length ? (covered || npc.condition.basics.rags ? '' : 'only ') + joinList(names) : 'nothing';
++}
+ function outfitPhrase(view: CharacterView): string {
++  if (view.wornOutfit !== undefined) return view.wornOutfit;
+   const { outfit } = view.profile.appearance;
+   const typeId = Object.keys(TRIAL_BUILDINGS).find(id => TRIAL_BUILDINGS[id].name === view.postBuildingName);
+   const id = outfit !== 'role_default' ? outfit : (typeId && ROLE_OUTFITS[typeId]) || PROFESSION_OUTFITS[view.character.occupation];
+diff --git a/packages/simulation/src/character-life-observation.ts b/packages/simulation/src/character-life-observation.ts
+index ee834081..d24d011e 100644
+--- a/packages/simulation/src/character-life-observation.ts
++++ b/packages/simulation/src/character-life-observation.ts
+@@ -1,7 +1,7 @@
+ import {
+   acquisitionEnabled, describeLong, describeShort, managerSlotTileIds, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS,
+   REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, summarizeOutside, TRIAL_BUILDINGS, WEEKLY_RESOURCE_KEYS,
+-  weeklyWorkforceMilli, WORLD_TRAITS,
++  weeklyWorkforceMilli, WORLD_TRAITS, wornOutfitPhrase,
+   type CharacterLifeSessionState, type CharacterView, type NamedCharacter, type Relationship8D,
+   type TileTrialReport, type TileTrialState, type WeeklyStocks,
+ } from '@haven/core';
+@@ -139,7 +139,7 @@ export function observeCharacterLife(session: CharacterLifeSessionState, lastRep
+       role: 'player', postBuildingName: null }, []),
+     npcs: session.npcs.map((n, i) => ({
+       ...visibleCharacter({ character: n.character, profile: session.profiles[i], role: 'npc',
+-        postBuildingName: n.postTileId === null ? null : postName(n.postTileId) }, n.traits),
++        postBuildingName: n.postTileId === null ? null : postName(n.postTileId), wornOutfit: wornOutfitPhrase(session, n) }, n.traits),
+       age: n.character.age, occupation: n.character.occupation, socialClass: n.character.socialClass,
+       legalStatus: n.character.legalStatus, postTileId: n.postTileId,
+       postLabel: n.postTileId === null ? 'Unassigned' : slotLabel(n.postTileId),
+diff --git a/packages/ui/src/AcquisitionPanel.svelte b/packages/ui/src/AcquisitionPanel.svelte
+index f43cc164..b5444122 100644
+--- a/packages/ui/src/AcquisitionPanel.svelte
++++ b/packages/ui/src/AcquisitionPanel.svelte
+@@ -42,6 +42,7 @@
+   <p>{card.source} · {card.status}</p>
+   <p>{card.skills.map(skill => `${skill.label} ${skill.value}`).join(' · ')}</p>
+   <p>Beauty {card.beauty} · Mind {card.mind} · Obedience {card.obedience}</p>
++  <p>Condition {card.condition} · Scent {card.scent}</p>
+ {/snippet}
+ 
+ {#snippet homePicker(key: string, label: string, homeTileId: string)}
+diff --git a/packages/ui/src/CharacterLifeApp.svelte b/packages/ui/src/CharacterLifeApp.svelte
+index b175c3d2..8c244375 100644
+--- a/packages/ui/src/CharacterLifeApp.svelte
++++ b/packages/ui/src/CharacterLifeApp.svelte
+@@ -5,7 +5,7 @@
+   import CharacterCreation from './CharacterCreation.svelte';
+   import TitleScreen from './TitleScreen.svelte';
+   import TileManagement from './TileManagement.svelte';
+-  import { readLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
++  import { readLocalCharacterLife, isPlayableCheckpoint, upgradeNotice, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE } from './character-life-session.js';
+ 
+   let screen: 'start' | 'create' = 'start';
+   let session: CharacterLifeSessionState | null = null;
+@@ -14,6 +14,7 @@
+   let checkpointReady = false;
+   let volatileCheckpoint = false;
+   let error = '';
++  let openingNotice = '';
+   // Any later choice invalidates a file read still pending.
+   let importRead = 0;
+ 
+@@ -37,7 +38,7 @@
+     if (session || screen !== 'create') return;
+     try {
+       const result = createCharacterLifeSession(crypto.getRandomValues(new Uint32Array(1))[0], draft, difficulty);
+-      if (result.success) { session = result.value; return; }
++      if (result.success) { openingNotice = ''; session = result.value; return; }
+       error = result.error.message;
+     } catch { error = 'Could not start a Character Life session. Choose New Game to try again.'; }
+     screen = 'start';
+@@ -45,7 +46,7 @@
+   function continueLocally() {
+     if (session || screen !== 'start' || !cachedCheckpoint) return;
+     importRead++;
+-    session = cachedCheckpoint;
++    openingNotice = upgradeNotice(cachedCheckpoint); session = cachedCheckpoint;
+   }
+   async function importCheckpoint(file: File) {
+     const ticket = ++importRead; error = '';
+@@ -54,14 +55,14 @@
+       const text = await file.text();
+       if (ticket !== importRead || session) return;
+       const result = deserializeCharacterLifeSave(text);
+-      if (result.success && isPlayableCheckpoint(result.state)) session = result.state;
++      if (result.success && isPlayableCheckpoint(result.state)) { openingNotice = upgradeNotice(result.state, text); session = result.state; }
+       else error = result.success || result.error.code === 'INCOMPATIBLE_SAVE' ? OLD_CHECKPOINT_MESSAGE : DAMAGED_CHECKPOINT_MESSAGE;
+     } catch { if (ticket === importRead) error = 'Could not read the checkpoint file.'; }
+   }
+ </script>
+ 
+ {#if session}
+-  <TileManagement lifeMode initialLife={session} onnewgame={() => { session = null; readSlot(); newGame(); }} onexit={volatile => { importRead++; volatileCheckpoint = volatile; session = null; screen = 'start'; error = ''; readSlot(); }} />
++  <TileManagement lifeMode initialLife={session} {openingNotice} onnewgame={() => { session = null; readSlot(); newGame(); }} onexit={volatile => { importRead++; volatileCheckpoint = volatile; session = null; screen = 'start'; error = ''; readSlot(); }} />
+ {:else if screen === 'create'}
+   <main lang="en">
+     <header class="card"><h1>Character Life</h1></header>
+diff --git a/packages/ui/src/CharacterLifeCharacters.svelte b/packages/ui/src/CharacterLifeCharacters.svelte
+index 03f490db..61317be7 100644
+--- a/packages/ui/src/CharacterLifeCharacters.svelte
++++ b/packages/ui/src/CharacterLifeCharacters.svelte
+@@ -4,7 +4,7 @@
+   import HouseholdNotice from './HouseholdNotice.svelte';
+   import { tick } from 'svelte';
+   import { departureReason } from './acquisition-view.js';
+-  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS,
++  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
+     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
+   import { executeCharacterLifeCommand } from '@haven/simulation';
+   import CharacterProfile from './CharacterProfile.svelte';
+@@ -33,7 +33,7 @@
+   $: view = (npc ? {
+     character: { ...npc.character, age: npcAge(npc.life, session.city.world.week) },
+     profile: session.profiles.find(profile => profile.id === npc.character.id)!,
+-    role: 'npc', postBuildingName: npc.postTileId ? buildingName(npc.postTileId) : null,
++    role: 'npc', postBuildingName: npc.postTileId ? buildingName(npc.postTileId) : null, wornOutfit: wornOutfitPhrase(session, npc),
+   } : { character: session.player.character, profile: session.player.profile, role: 'player', postBuildingName: null }) satisfies CharacterView;
+   $: displayedPost = drafts[selectedCharacterId] ?? freeSlots[0] ?? '';
+   $: npcHome = npc ? session.city.tiles.find(tile => tile.id === npc.household.home) : undefined;
+diff --git a/packages/ui/src/EquipmentView.svelte b/packages/ui/src/EquipmentView.svelte
+index 6c157a41..0ff48b8b 100644
+--- a/packages/ui/src/EquipmentView.svelte
++++ b/packages/ui/src/EquipmentView.svelte
+@@ -57,7 +57,7 @@
+    {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{/each}
+   </section>
+  </div>
+- {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p><p>Rags, bra and panties are her own. They take no inventory space.</p>
++ {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p>{#if basics.week}<p>{basics.week}</p>{/if}<p>Rags, bra and panties are her own. They take no inventory space.</p>
+   <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
+  </section>{/if}
+  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>
+diff --git a/packages/ui/src/NpcBodyHistory.svelte b/packages/ui/src/NpcBodyHistory.svelte
+index c70832ed..2d34c995 100644
+--- a/packages/ui/src/NpcBodyHistory.svelte
++++ b/packages/ui/src/NpcBodyHistory.svelte
+@@ -1,87 +1,65 @@
+ <script lang="ts">
+-  import { tick } from 'svelte';
+-  import type { WorldNpc } from '@haven/core';
++  import { onMount } from 'svelte';
++  import type { SexPart, WorldNpc } from '@haven/core';
+   import { npcBodyView } from './npc-ntr-view.js';
+ 
+-  let { npc }: { npc: WorldNpc } = $props();
++  // The details page of one part. The body map opens it and owns the way back.
++  interface Props { npc: WorldNpc; part: SexPart; onback: () => void; onpart: (part: SexPart) => void }
++  let { npc, part: selected, onback, onpart }: Props = $props();
+   const id = $props.id();
+-  const view = $derived(npcBodyView({ npcs: [npc] }, npc.character.id)!);
+-  let selected = $state<number | null>(null);
+-  let openerIndex = 0;
+-  const part = $derived(selected === null ? null : view.parts[selected]);
+-  const buttons: HTMLButtonElement[] = [];
++  const { parts } = $derived(npcBodyView({ npcs: [npc] }, npc.character.id)!);
++  const index = $derived(parts.findIndex(row => row.id === selected));
++  const part = $derived(parts[index]);
+   let backButton = $state<HTMLButtonElement>();
+   const howLabels = { together: 'Together', cheating: 'Cheating', shared: 'Shared' } as const;
++  onMount(() => { backButton?.focus(); });
+ 
+-  async function open(index: number) {
+-    openerIndex = index; selected = index; await tick(); backButton?.focus();
+-  }
+-  async function back() {
+-    selected = null; await tick();
+-    buttons[openerIndex]?.focus();
+-  }
+   function move(direction: number) {
+-    if (selected === null) return;
+-    const next = selected + direction;
+-    if (next >= 0 && next < view.parts.length) selected = next;
++    const next = parts[index + direction];
++    if (next) onpart(next.id as SexPart);
+   }
+ </script>
+ 
+ <section class="body-history" aria-label={'Body history for ' + npc.character.name}>
+-  {#if part && selected !== null}
+-    <section aria-label={part.name + ' details'}>
+-      <div class="navigation">
+-        <button type="button" bind:this={backButton} onclick={back}>Back to grid</button>
+-        <button type="button" aria-disabled={selected === 0}
+-          aria-describedby={selected === 0 ? `${id}-first` : undefined} onclick={() => move(-1)}>Previous part</button>
+-        <button type="button" aria-disabled={selected === view.parts.length - 1}
+-          aria-describedby={selected === view.parts.length - 1 ? `${id}-last` : undefined} onclick={() => move(1)}>Next part</button>
++  <section aria-label={part.name + ' details'}>
++    <div class="navigation">
++      <button type="button" bind:this={backButton} onclick={onback}>Back to map</button>
++      <button type="button" aria-disabled={index === 0}
++        aria-describedby={index === 0 ? `${id}-first` : undefined} onclick={() => move(-1)}>Previous part</button>
++      <button type="button" aria-disabled={index === parts.length - 1}
++        aria-describedby={index === parts.length - 1 ? `${id}-last` : undefined} onclick={() => move(1)}>Next part</button>
++    </div>
++    {#if index === 0}<p id={`${id}-first`}>This is the first part.</p>{/if}
++    {#if index === parts.length - 1}<p id={`${id}-last`}>This is the last part.</p>{/if}
++    <h4>{part.name}</h4>
++    <p>{part.tier} · Recorded: {part.recorded}</p>
++    <div class="art-frame" role="img" aria-label={part.name + ' image slot'}>No image</div>
++    <div class="how" role="group" aria-label="How it happened">
++      <h5>How it happened</h5>
++      <div class="how-labels">
++        {#each Object.entries(howLabels) as [key, label]}
++          <p>{label}: {part.how[key as keyof typeof howLabels]}</p>
++        {/each}
+       </div>
+-      {#if selected === 0}<p id={`${id}-first`}>This is the first part.</p>{/if}
+-      {#if selected === view.parts.length - 1}<p id={`${id}-last`}>This is the last part.</p>{/if}
+-      <h4>{part.name}</h4>
+-      <p>{part.tier} · Recorded: {part.recorded}</p>
+-      <div class="art-frame" role="img" aria-label={part.name + ' image slot'}>No image</div>
+-      <div class="how" role="group" aria-label="How it happened">
+-        <h5>How it happened</h5>
+-        <div class="how-labels">
+-          {#each Object.entries(howLabels) as [key, label]}
+-            <p>{label}: {part.how[key as keyof typeof howLabels]}</p>
+-          {/each}
+-        </div>
+-        <div class="segments">
+-          {#each Object.entries(howLabels) as [key, label]}
+-            {@const count = part.how[key as keyof typeof howLabels]}
+-            <span class={key} role="meter" aria-label={label} aria-valuemin="0"
+-              aria-valuemax={Math.max(1, part.recorded)} aria-valuenow={count} aria-valuetext={`${count} of ${part.recorded}`}
+-              style:width={`${part.recorded === 0 ? 0 : count / part.recorded * 100}%`}></span>
+-          {/each}
+-        </div>
++      <div class="segments">
++        {#each Object.entries(howLabels) as [key, label]}
++          {@const count = part.how[key as keyof typeof howLabels]}
++          <span class={key} role="meter" aria-label={label} aria-valuemin="0"
++            aria-valuemax={Math.max(1, part.recorded)} aria-valuenow={count} aria-valuetext={`${count} of ${part.recorded}`}
++            style:width={`${part.recorded === 0 ? 0 : count / part.recorded * 100}%`}></span>
++        {/each}
+       </div>
+-      <table aria-label={part.name + ' acts'}>
+-        <thead><tr><th scope="col">Act</th><th scope="col">Count</th><th scope="col">Partners</th></tr></thead>
+-        <tbody>{#each part.acts as act (act.label)}<tr><th scope="row">{act.label}</th><td>{act.count}</td><td>{act.partners.length ? act.partners.join(' · ') : 'No recorded partners'}</td></tr>{/each}</tbody>
+-      </table>
+-    </section>
+-  {:else}
+-    <h4>Body history</h4>
+-    <div class="grid" role="group" aria-label="Body history grid">
+-      {#each view.parts as card, index (card.id)}
+-        <div class="part-card" role="group" aria-label={card.name}>
+-          <div class="art-frame" role="img" aria-label={card.name + ' image slot'}>No image</div>
+-          <h5>{card.name}</h5><p>{card.tier}</p><p>Recorded: {card.recorded}</p>
+-          <button type="button" aria-label={'Open details: ' + card.name} bind:this={buttons[index]} onclick={() => open(index)}>Open details</button>
+-        </div>
+-      {/each}
+     </div>
+-  {/if}
++    <table aria-label={part.name + ' acts'}>
++      <thead><tr><th scope="col">Act</th><th scope="col">Count</th><th scope="col">Partners</th></tr></thead>
++      <tbody>{#each part.acts as act (act.label)}<tr><th scope="row">{act.label}</th><td>{act.count}</td><td>{act.partners.length ? act.partners.join(' · ') : 'No recorded partners'}</td></tr>{/each}</tbody>
++    </table>
++  </section>
+ </section>
+ 
+ <style>
+   .body-history { padding: 6px; }
+-  section, .grid, .part-card, .how { min-width: 0; overflow-wrap: anywhere; }
+-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 12px; padding: 6px; }
+-  .part-card { padding: 10px; border: 1px solid var(--ink-muted); }
++  section, .how { min-width: 0; overflow-wrap: anywhere; }
+   .navigation, .how-labels { display: flex; flex-wrap: wrap; gap: 12px; }
+   .navigation { padding: 6px; }
+   button { min-width: 44px; min-height: 44px; max-width: 100%; padding: 8px 12px; margin-block: 6px; font: inherit; cursor: pointer; border: 1px solid var(--life-control-border); color: var(--text-main); background: var(--bg-tertiary); }
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+new file mode 100644
+index 00000000..314ac3b1
+--- /dev/null
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -0,0 +1,108 @@
++<script lang="ts">
++  import { tick } from 'svelte';
++  import { NPC_CONDITION, type BodyRegion, type CharacterLifeSessionState, type SexPart, type WorldNpc } from '@haven/core';
++  import { careActions, npcBodyMapView, type BodyMapRegion, type CareAction } from './npc-body-map-view.js';
++  import NpcBodyHistory from './NpcBodyHistory.svelte';
++
++  interface Props { npc: WorldNpc; session: CharacterLifeSessionState; oncommand?: (type: string, fields?: Record<string, unknown>) => boolean }
++  let { npc, session, oncommand }: Props = $props();
++  const id = $props.id();
++  const npcId = $derived(npc.character.id);
++  const view = $derived(npcBodyMapView(session, npcId)!);
++  let hinted = $state<BodyRegion | null>(null), pinned = $state<BodyRegion | null>(null), details = $state<SexPart | null>(null);
++  const shown = $derived(pinned ?? hinted);
++  const card = $derived(view.regions.find(region => region.id === shown));
++  // A preview closes when the pointer or the focus leaves its dot, so only a pinned card has buttons.
++  const care = $derived(oncommand && pinned && card?.level ? careActions(session, npcId, card.id as SexPart) : []);
++  const perfumes = $derived(oncommand ? careActions(session, npcId, null) : []);
++  const dots: Partial<Record<BodyRegion, HTMLButtonElement>> = {};
++  let cardElement = $state<HTMLElement>(), scentElement = $state<HTMLElement>();
++  let quiet = false;
++
++  // Focus goes back to the dot without opening its card again.
++  function focusDot(region: BodyRegion) { quiet = true; dots[region]?.focus(); quiet = false; }
++  function hint(region: BodyRegion | null) { if (!quiet) hinted = region; }
++  async function press(region: BodyRegion) {
++    hinted = null;
++    if (pinned === region) { pinned = null; return; }
++    pinned = region; await tick(); cardElement?.focus();
++  }
++  function release() { const region = shown; if (!region) return; pinned = null; hinted = null; focusDot(region); }
++  function onkeydown(event: KeyboardEvent) { if (event.key === 'Escape' && shown) { event.stopPropagation(); release(); } }
++  async function back() { const region = details!; details = null; pinned = null; hinted = null; await tick(); focusDot(region); }
++  // The used button can disappear with the last item, so focus stays on a part of the page that remains.
++  async function run(action: CareAction, stay: () => HTMLElement | undefined) {
++    if (action.reason || !oncommand?.(action.type, action.fields)) return;
++    await tick(); stay()?.focus();
++  }
++  const dotName = ({ name, level, marks }: BodyMapRegion) => name + (level ? `: ${level.label}, level ${level.index}` : '') + (marks.length ? ', marked' : '');
++</script>
++
++{#snippet actions(list: CareAction[], stay: () => HTMLElement | undefined)}
++  {#each list as action (action.key)}
++    <div>
++      <button type="button" aria-disabled={!!action.reason} aria-describedby={action.reason ? `${id}-${action.key}` : undefined}
++        onclick={() => run(action, stay)}>{action.label}</button>
++      {#if action.reason}<p class="reason" id={`${id}-${action.key}`}>{action.reason}</p>{/if}
++    </div>
++  {/each}
++{/snippet}
++
++{#if details}
++  <NpcBodyHistory {npc} part={details} onback={back} onpart={part => { details = part; }} />
++{:else}
++  <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
++  <section class="body-map" aria-label={'Body of ' + npc.character.name} {onkeydown}>
++    <p tabindex="-1" bind:this={scentElement}>Scent: {view.scent}</p>
++    {@render actions(perfumes, () => scentElement)}
++    <div class="layout">
++      <div class="frame" role="group" aria-label="Body map">
++        <div class="art" role="img" aria-label="Full body image slot"></div>
++        {#each view.regions as region (region.id)}
++          <button type="button" class="dot" data-region={region.id} data-level={region.level?.index ?? 0} style:left={`${region.x}%`} style:top={`${region.y}%`}
++            aria-label={dotName(region)} aria-expanded={shown === region.id} aria-controls={shown === region.id ? `${id}-card` : undefined} bind:this={dots[region.id]}
++            onpointerenter={event => { if (event.pointerType === 'mouse') hint(region.id); }} onpointerleave={() => hint(null)}
++            onfocus={() => hint(region.id)} onblur={() => hint(null)} onclick={() => press(region.id)}><span aria-hidden="true"><b>{region.level?.index ?? ''}</b></span></button>
++        {/each}
++      </div>
++      {#if card}
++        <article class="part" id={`${id}-card`} tabindex="-1" aria-label={card.name + ' card'} bind:this={cardElement}>
++          <h4>{card.name}</h4>
++          <div class="slot" role="img" aria-label={card.id === 'vagina' ? 'Cover image slot' : card.name + ' image slot'}>No image</div>
++          {#if card.level}<p>{card.level.label} · Wear {card.level.wear} / 100</p>{/if}
++          {#if card.warning}<p class="warning">{card.warning}</p>{/if}
++          <p>{card.text}</p>
++          {#if card.marks.length}<ul aria-label="Marks">{#each card.marks as mark, index (index)}<li>{mark}</li>{/each}</ul>{/if}
++          {#if !pinned}<p>Select the mark to keep this card open.</p>{/if}
++          {@render actions(care, () => cardElement)}
++          {#if care.some(action => action.type === 'SURGERY')}<p>Surgery heals this part fully. She misses her post this week and gains {NPC_CONDITION.care.surgery.stress} Stress.</p>{/if}
++          {#if oncommand && pinned && card.level && !care.length}<p>No ointment in the inventory and no Hospital in the city.</p>{/if}
++          {#if pinned && card.level}<button type="button" onclick={() => { details = card.id as SexPart; }}>Open details</button>{/if}
++        </article>
++      {:else}<p class="part">Point at a mark on the body, or select it, to see that part.</p>{/if}
++    </div>
++  </section>
++{/if}
++
++<style>
++  .body-map, .layout, .part { min-width: 0; overflow-wrap: anywhere; }
++  .body-map { padding: 6px; }
++  .layout { display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start; }
++  .frame { position: relative; flex: 0 1 240px; height: 420px; }
++  .art { position: absolute; inset: 0; border: 1px dashed var(--ink-muted); }
++  .part { flex: 1 1 200px; min-height: 420px; box-sizing: border-box; margin: 0; padding: 10px; }
++  article.part { border: 1px solid var(--ink-muted); }
++  .slot { border: 1px dashed var(--ink-muted); min-height: 80px; padding: 16px; text-align: center; }
++  h4 { margin: 0 0 8px; } p { margin-block: 8px; } .warning { font-weight: bold; color: var(--ink-loss); }
++  button { min-width: 44px; min-height: 44px; max-width: 100%; padding: 8px 12px; margin-block: 6px; font: inherit; cursor: pointer; border: 1px solid var(--life-control-border); color: var(--text-main); background: var(--bg-tertiary); }
++  button[aria-disabled='true'] { cursor: not-allowed; }
++  .dot { position: absolute; width: 44px; height: 44px; margin: 0; padding: 0; transform: translate(-50%, -50%); display: grid; place-items: center; border-radius: 50%; }
++  /* The level is a shape and a number as well as a colour: circle, square, diamond, framed square. */
++  .dot span { display: grid; place-items: center; width: 26px; height: 26px; box-sizing: border-box; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); }
++  .dot[data-level='0'] span { width: 12px; height: 12px; border-radius: 50%; }
++  .dot[data-level='1'] span { border-radius: 50%; border-color: var(--ink-gain); }
++  .dot[data-level='3'] span { width: 24px; height: 24px; transform: rotate(45deg); } .dot[data-level='3'] b { transform: rotate(-45deg); }
++  .dot[data-level='4'] span { border: 5px double var(--ink-loss); width: 30px; height: 30px; }
++  .dot[aria-expanded='true'] span { background: var(--ink); color: var(--paper); }
++  :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
++</style>
+diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
+index bcc64297..bae0ae00 100644
+--- a/packages/ui/src/NpcSheet.svelte
++++ b/packages/ui/src/NpcSheet.svelte
+@@ -7,7 +7,9 @@
+   import NpcActionsPanel from './NpcActionsPanel.svelte';
+   import NpcBondsPanel from './NpcBondsPanel.svelte';
+   import NpcRelationshipTab from './NpcRelationshipTab.svelte';
+-  import NpcBodyHistory from './NpcBodyHistory.svelte';
++  import NpcBodyMap from './NpcBodyMap.svelte';
++  import { undressedBadges } from './npc-body-map-view.js';
++  import { describeSections } from './npc-descriptions.js';
+   import type { NtrUiContext } from './npc-ntr-view.js';
+ 
+   interface Props {
+@@ -22,11 +24,14 @@
+ 
+   let { npc, session, ntrContext = null, oncommand, description, notice }: Props = $props();
+   const id = $props.id();
+-  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body history', 'History'] as const;
++  const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History'] as const;
+   const buttons: HTMLButtonElement[] = [];
+   let selected = $state(0);
+   const sheet = $derived(buildNpcSheetView(npc));
+-  const bodyKey = $derived(JSON.stringify([npc.character.id, npc.character.name, npc.body, npc.life.sexExp, npc.ntr.discovered, npc.ntr.regulars]));
++  const profile = $derived(session?.profiles.find(row => row.id === npc.character.id));
++  // The five sections about her as a whole; the body map shows the others.
++  const looks = $derived(session && profile ? describeSections(session, npc, profile).slice(0, 5) : []);
++  const undressed = $derived(session ? undressedBadges(session, npc) : []);
+ 
+   function onTabKey(event: KeyboardEvent, index: number) {
+     let next: number;
+@@ -45,6 +50,7 @@
+ 
+ <div class="npc-sheet ledger-parchment" data-testid="npc-sheet">
+   {#if notice}{@render notice()}{/if}
++  {#if undressed.length}<ul class="badges" aria-label="Missing clothes">{#each undressed as badge (badge)}<li>{badge}</li>{/each}</ul>{/if}
+   <div class="tabs" role="tablist" aria-label="NPC sheet">
+     {#each tabs as name, index}
+       <button
+@@ -89,6 +95,9 @@
+           </dl>
+           <p>Weeks without your attention: {sheet.weeksNeglected}</p>
+           {#if session}<NpcBondsPanel {session} npcId={npc.character.id} {oncommand} />{/if}
++          {#if looks.length}<section aria-label="Appearance">
++            {#each looks as section (section.id)}<h4>{section.title}</h4><p>{section.text}</p>{/each}
++          </section>{/if}
+           {@render description()}
+         {:else if name === 'Skills'}
+           <dl class="rows">
+@@ -147,8 +156,8 @@
+         {:else if name === 'Relationship'}
+           {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
+           {:else}<p>Relationship data unavailable.</p>{/if}
+-        {:else if name === 'Body history'}
+-          {#key bodyKey}<NpcBodyHistory {npc} />{/key}
++        {:else if name === 'Body'}
++          {#if session}<NpcBodyMap {npc} {session} {oncommand} />{:else}<p>Body data unavailable.</p>{/if}
+         {:else}
+           <div class="history-groups">
+             {#each sheet.history.groups as group}
+@@ -190,6 +199,8 @@
+   .tabs [aria-selected="true"] { font-weight: 700; }
+   .panel { min-width: 0; padding: 8px; }
+   .panel[hidden] { display: none; }
++  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; padding: 0; list-style: none; }
++  .badges li { padding: 2px 8px; border: 1px solid var(--ink-loss); color: var(--ink-loss); font-weight: bold; }
+   h4 { margin: 12px 0 6px; }
+   p { margin: 8px 0; }
+   .rows { margin: 8px 0; }
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 68fbc819..00bfbe86 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -19,12 +19,13 @@
+   import { errorLog } from './error-log.js';
+   import { formatFulfillment, formatMilli as units } from './milli-format.js';
+   import { formatLifeWeek } from './life-calendar.js';
+-  import { clearFallenCharacterLifeCheckpoint, prepareCharacterLifeLoad, readLocalCharacterLife, saveLocalCharacterLife, isPlayableCheckpoint, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
++  import { clearFallenCharacterLifeCheckpoint, prepareCharacterLifeLoad, readLocalCharacterLife, saveLocalCharacterLife, isPlayableCheckpoint, upgradeNotice, OLD_CHECKPOINT_MESSAGE, DAMAGED_CHECKPOINT_MESSAGE, SESSION_ONLY_CHECKPOINT_MESSAGE } from './character-life-session.js';
+ 
+   export let onnewgame:()=>void;
+   export let onexit:(volatile: boolean)=>void;
+   export let lifeMode = true;
+   export let initialLife: CharacterLifeSessionState;
++  export let openingNotice = '';
+   let state = initialLife.city;
+   let selectedId = 'forest-1';
+   let typeId = 'logging';
+@@ -35,7 +36,7 @@
+   let destination: LifeDestination = 'city';
+   let activeWindow: LifeWindow = null;
+   let lifeShell: CharacterLifeShell;
+-  let lifeStatus = '';
++  let lifeStatus = openingNotice;
+   let lifeCity: CharacterLifeCity;
+   let lifeCharacters: CharacterLifeCharacters;
+   let uiEpoch = 0;
+@@ -209,7 +210,7 @@
+     } catch { checkpointError('Could not download the checkpoint. Your game was preserved.'); }
+     finally { anchor?.remove(); if (url) URL.revokeObjectURL(url); }
+   }
+-  function loadWorldSession(loaded: unknown, expectedRevision: number, notice: string, invalidateReads = false) {
++  function loadWorldSession(loaded: unknown, expectedRevision: number, notice: string, upgrade: string, invalidateReads = false) {
+     if (!(outside && npcs && player && profiles)) { checkpointError('A world session is not available. Reload to try New Game again.'); return false; }
+     const prepared = prepareCharacterLifeLoad({ city: state, outside, npcs, bonds, player, profiles }, loaded, expectedRevision);
+     if (!prepared.success) { checkpointError(prepared.message); return false; }
+@@ -224,7 +225,7 @@
+     if (invalidateReads) importRead++;
+     report = null; workers = nextWorkers;
+     if (lifeMode) {
+-      uiEpoch++; postDrafts = []; destination = 'city'; lifeStatus = '';
++      uiEpoch++; postDrafts = []; destination = 'city'; lifeStatus = upgrade;
+       lifeShell?.closeWindow();
+       void focusLifeCityNavigation();
+     }
+@@ -248,7 +249,7 @@
+         return;
+       }
+       if (!isPlayableCheckpoint(result.state)) { checkpointError(OLD_CHECKPOINT_MESSAGE); return; }
+-      loadWorldSession(result.state, expectedRevision, 'Checkpoint imported. Planning restored.');
++      loadWorldSession(result.state, expectedRevision, 'Checkpoint imported. Planning restored.', upgradeNotice(result.state, text));
+     } catch { if (ticket === importRead) checkpointError('Could not read the checkpoint file. Your game was preserved.'); }
+   }
+   async function saveLocally() {
+@@ -269,7 +270,7 @@
+         : result.message);
+       return;
+     }
+-    if (loadWorldSession(result.state, expectedRevision, 'Local checkpoint loaded. Planning restored.', true) && result.warning) error = result.warning;
++    if (loadWorldSession(result.state, expectedRevision, 'Local checkpoint loaded. Planning restored.', upgradeNotice(result.state), true) && result.warning) error = result.warning;
+   }
+   async function mainMenu() {
+     if (checkpointLocked) return;
+diff --git a/packages/ui/src/acquisition-view.ts b/packages/ui/src/acquisition-view.ts
+index 35a9334e..48fe5b24 100644
+--- a/packages/ui/src/acquisition-view.ts
++++ b/packages/ui/src/acquisition-view.ts
+@@ -1,11 +1,14 @@
+ import {
+   acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, ITEM_TRIAL, mansionRecruitment, MANSION_TILE_ID,
+-  npcAgeTitle, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS,
++  npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
+   type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
+ } from '@haven/core';
+ import { ACQUISITION_MESSAGES, auctionTranscript } from '@haven/simulation';
+ import { formatMilli } from './milli-format.js';
+ 
++// The same words as the body map (npc-descriptions.json), which loads later with the NPC sheet.
++export const CONDITION_LEVELS = ['Fresh', 'Normal', 'Faded', 'Worn'] as const;
++const titleCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+ export const goldLabel = (amount: number) => `${formatMilli(amount)} Gold`;
+ export const sourceLabel = (source: AcquisitionSource) => TRIAL_BUILDINGS[source].name;
+ 
+@@ -15,10 +18,13 @@ export function cardFor(npc: WorldNpc, priceMilli: number) {
+     name: character.name, age: character.age, title: npcAgeTitle(character.age),
+     origin: NPC_ORIGINS[life.origin].name, source: sourceLabel(household.source),
+     status: household.status === 'slave' ? 'Slave' : household.status === 'servant' ? 'Servant' : 'Lifelong servant',
+-    skills: REQUIRED_SKILLS.map(key => ({ label: key.charAt(0).toUpperCase() + key.slice(1), value: character.skills[key] }))
++    skills: REQUIRED_SKILLS.map(key => ({ label: titleCase(key), value: character.skills[key] }))
+       .sort((a, b) => b.value - a.value).slice(0, CARD_TRIAL.topSkillCount),
+     beauty: life.beauty, mind: life.mind, obedience: household.obedience, priceMilli,
+     wageMilli: household.contract?.wageMilli,
++    // Her weakest part, and the scent the sale value uses: clothes do not count.
++    condition: CONDITION_LEVELS[wearLevel(Math.max(...Object.values(npc.condition.parts).map(part => part.wear))) - 1],
++    scent: titleCase(npcScent(npc, false)),
+   };
+ }
+ 
+diff --git a/packages/ui/src/character-life-session.ts b/packages/ui/src/character-life-session.ts
+index e2ea74e4..329538ab 100644
+--- a/packages/ui/src/character-life-session.ts
++++ b/packages/ui/src/character-life-session.ts
+@@ -6,6 +6,14 @@ export const CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY = 'haven.character-life-sessi
+ export const OLD_CHECKPOINT_MESSAGE = 'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.';
+ export const SESSION_ONLY_CHECKPOINT_MESSAGE = 'Saved for this session only. Use Export checkpoint to keep your progress.';
+ export const DAMAGED_CHECKPOINT_MESSAGE = 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.';
++// Outfits have a style since ruleset 19. The upgraded state does not say that it was upgraded, so the readers remember it.
++const BEFORE_STYLES: readonly string[] = [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET];
++const readBeforeStyles = new WeakSet<CharacterLifeSessionState>();
++// The one-time notice for a state just opened from local storage, or from the text of an imported file.
++export function upgradeNotice(state: CharacterLifeSessionState, text?: string): string {
++  const old = text === undefined ? readBeforeStyles.has(state) : BEFORE_STYLES.includes(JSON.parse(text).cityRulesetId);
++  return old ? 'Loose clothes are now Casual and no longer raise skills.' : '';
++}
+ export function isPlayableCheckpoint(state: CharacterLifeSessionState): boolean { return state.city.society?.rulesetId === SOCIETY_RULESET; }
+ type Failure = { success: false; message: string };
+ const fail = (message: string): Failure => ({ success: false,message });
+@@ -82,7 +90,10 @@ function readStoredCheckpoint(rows: StoredRecord[]): { success: true; state: Cha
+   try {
+     const state = recordsToSession(rows);
+     if (!isPlayableCheckpoint(state)) return fail(OLD);
+-    if (isCharacterLifeSessionState(state)) return { success: true, state };
++    if (isCharacterLifeSessionState(state)) {
++      if (BEFORE_STYLES.some(id => identifiesRuleset(rows, id))) readBeforeStyles.add(state);
++      return { success: true, state };
++    }
+   } catch { /* Classify the failure from the surviving version fields. */ }
+   return fail(identifiesRuleset(rows, V14_RULESET) ? OLD : DAMAGED_CHECKPOINT_MESSAGE);
+ }
+@@ -109,6 +120,7 @@ export function readLocalCharacterLife(deps?: CheckpointDeps): Promise<{ success
+           const loaded = deserializeCharacterLifeSave(text);
+           if ([V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET].includes(raw?.cityRulesetId) || [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET].includes(savedCityRuleset(raw?.state) as string)) {
+             if (!loaded.success) return fail(OLD);
++            readBeforeStyles.add(loaded.state);
+             return warnings.delete(d) ? { ...loaded, warning: BLOCKED } : loaded;
+           }
+           if (loaded.success) candidate = sessionToRecords('main',loaded.state);
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 4b367da5..f2dab114 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,7 +1,7 @@
+ import {payNpcWages} from '../../simulation/src/household-week.js';
+ import {buildItemWeekContext} from '@haven/core';
+ import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+-import { BASIC_PIECES, NPC_CONDITION, npcOutfit, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
++import { BASIC_PIECES, NPC_CONDITION, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+ import { projectMansionWeek } from './mansion-projection.js';
+@@ -44,7 +44,8 @@ export function outfitLines(d:ItemDefinition):string[] {
+ export function basicSet(s:CharacterLifeSessionState,id:string) {
+   const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
+   const outfit=npcOutfit(s,npc),state=outfit.naked?['Naked']:[...(outfit.braless?['Braless']:[]),...(outfit.pantieless?['Pantieless']:[])];
+-  return {pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
++  const week=(Object.entries(outfitWeek(npc,outfit)) as [string,number][]).filter(([,change])=>change).map(([key,change])=>`${itemTitle(key)} ${change>0?'+':'−'}${Math.abs(change)}`);
++  return {week:week.length?`Each week in these clothes: ${week.join(', ')}.`:null,pieces:BASIC_PIECES.map(piece=>({piece,on:npc.condition.basics[piece]})),
+     line:[`Exposure ${outfit.exposure} of ${NPC_CONDITION.exposure.cap}`,...state].join(' · ')};
+ }
+ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean {
+diff --git a/packages/ui/src/npc-body-map-view.ts b/packages/ui/src/npc-body-map-view.ts
+new file mode 100644
+index 00000000..ab9bfbb7
+--- /dev/null
++++ b/packages/ui/src/npc-body-map-view.ts
+@@ -0,0 +1,57 @@
++import {
++  ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, type BodyRegion, type CharacterLifeSessionState, type SexPart, type WorldNpc,
++} from '@haven/core';
++import { executeCharacterLifeCommand } from '@haven/simulation';
++import { describeSections, NPC_TEXTS, REGION_NAMES } from './npc-descriptions.js';
++import { formatMilli } from './milli-format.js';
++
++const title = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
++const weeks = (count: number) => `${count} more ${count === 1 ? 'week' : 'weeks'}`;
++export interface CareAction { key: string; label: string; reason: string | null; type: 'APPLY_CARE' | 'SURGERY'; fields: Record<string, unknown> }
++
++// Naked replaces the two missing pieces, as in the rules of the week and in the Inventory tab.
++export function undressedBadges(session: CharacterLifeSessionState, npc: WorldNpc): string[] {
++  const { naked, braless, pantieless } = npcOutfit(session, npc);
++  return naked ? ['Naked'] : [...(braless ? ['Braless'] : []), ...(pantieless ? ['Pantieless'] : [])];
++}
++
++export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string) {
++  const npc = session.npcs.find(row => row.character.id === npcId), profile = session.profiles.find(row => row.id === npcId);
++  if (!npc || !profile) return null;
++  const { condition } = npc, outfit = npcOutfit(session, npc), { warning, levels, map } = NPC_TEXTS;
++  const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
++  const { perfume } = condition;
++  return {
++    badges: undressedBadges(session, npc),
++    scent: title(npcScent(npc, outfit.style === 'lewd')) + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
++    regions: map.map(({ id: key, x, y }) => {
++      const id = key as BodyRegion, part = Object.hasOwn(condition.parts, id) ? condition.parts[id as SexPart] : null;
++      const index = part && wearLevel(part.wear);
++      return {
++        id, name: REGION_NAMES[id], x, y, level: part && index ? { index, label: levels[index - 1], wear: part.wear } : null,
++        warning: !part ? null : part.permanent ? warning.permanent
++          : part.worn > 0 ? warning.count.replace('{weeks}', weeks(NPC_CONDITION.wear.permanentWeeks - part.worn)) : null,
++        marks: condition.marks.filter(mark => mark.region === id).map(mark => `${title(mark.kind)}, through week ${mark.untilWeek}`),
++        text: texts.get(id)!,
++      };
++    }),
++  };
++}
++export type BodyMapRegion = NonNullable<ReturnType<typeof npcBodyMapView>>['regions'][number];
++
++// The game itself answers whether an action works now, so the reason on screen is always the real rule.
++// part null asks about perfume, which is not used on one body part.
++export function careActions(session: CharacterLifeSessionState, npcId: string, part: SexPart | null): CareAction[] {
++  const ask = (key: string, label: string, type: CareAction['type'], fields: Record<string, unknown>): CareAction => {
++    const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
++    return { key, label, reason: result.success ? null : result.error.message, type, fields };
++  };
++  const { consumables } = session.city.society!.items, { ointment, perfume, surgery } = NPC_CONDITION.care;
++  const items = Object.keys(part ? ointment : perfume).flatMap(defId => {
++    const owned = consumables.filter(item => item.defId === defId);
++    return owned.length ? [ask(defId, `Use ${ITEM_CATALOG[defId].name} (${owned.length})`, 'APPLY_CARE', { itemId: owned[0].id, npcId, part })] : [];
++  });
++  // Every Hospital answers for itself: one that is short of Herbs says so.
++  const hospitals = part ? session.city.tiles.filter(tile => tile.building?.typeId === 'hospital') : [];
++  return [...items, ...hospitals.map(({ id }) => ask(`surgery-${id}`, `Surgery at ${id} · ${formatMilli(surgery.priceMilli)} Money`, 'SURGERY', { tileId: id, npcId, part }))];
++}
+diff --git a/packages/ui/src/npc-descriptions.json b/packages/ui/src/npc-descriptions.json
+new file mode 100644
+index 00000000..4052a561
+--- /dev/null
++++ b/packages/ui/src/npc-descriptions.json
+@@ -0,0 +1,118 @@
++{
++  "marker": "TRIAL",
++  "map": [
++    { "id": "mouth", "x": 50, "y": 11 },
++    { "id": "armpit", "x": 24, "y": 25 },
++    { "id": "breast", "x": 57, "y": 30 },
++    { "id": "belly", "x": 50, "y": 43 },
++    { "id": "hand", "x": 14, "y": 54 },
++    { "id": "ass", "x": 77, "y": 52 },
++    { "id": "vagina", "x": 48, "y": 57 },
++    { "id": "leg", "x": 38, "y": 79 }
++  ],
++  "levels": ["Fresh", "Normal", "Faded", "Worn"],
++  "warning": {
++    "count": "{weeks} without rest will make this permanent.",
++    "permanent": "Rest will not heal this. It needs Ointment III or surgery."
++  },
++  "size": {
++    "bust": { "limits": [18, 25], "words": ["a small bust", "a medium bust", "a full bust"] },
++    "hips": { "limits": [25, 32], "words": ["narrow hips", "rounded hips", "wide hips"] }
++  },
++  "figure": [
++    "{name} is {height}, with {build}. She has {bust} and {hips}.",
++    "She is {height} and has {build}. Her figure shows {bust} and {hips}.",
++    "She has {build} and is {height}, with {bust} and {hips}."
++  ],
++  "face": {
++    "features": [
++      "Her {face} face {features}. Her eyes are {eyes}.",
++      "Her eyes are {eyes}, and her {face} face {features}."
++    ],
++    "plain": [
++      "Her face is {face}, and her eyes are {eyes}.",
++      "Her eyes are {eyes}. Her face is {face} and easy to remember."
++    ]
++  },
++  "hairSkin": [
++    "Her skin is {skin}. She wears her {hair} hair {style}.",
++    "Her {hair} hair is worn {style}, against {skin} skin.",
++    "She has {skin} skin. Her {hair} hair is worn {style}."
++  ],
++  "outfit": {
++    "work": ["She wears {outfit}. It is made for long working days.", "She wears {outfit}, ready for work."],
++    "casual": ["She wears {outfit}. These clothes are easy to move in.", "She wears {outfit} and looks at ease."],
++    "lewd": ["She wears {outfit}. It shows more than it hides.", "She wears {outfit}, chosen to be looked at."],
++    "rags": ["She wears {outfit}. The cloth is thin and has been mended often.", "She wears {outfit}, and they do not keep out the cold."],
++    "nothing": ["She wears {outfit}. Nothing hides her from other eyes.", "She wears {outfit}, and everyone can see it."]
++  },
++  "scent": {
++    "fresh": ["She wears Fresh perfume, clean and light.", "Fresh perfume follows her through the room."],
++    "rose": ["She wears Rose perfume. It stays in the room after she has left.", "Rose perfume draws eyes to her before she speaks."],
++    "heavy": ["Her scent is heavy and stays in the room.", "A strong, tired scent follows her."],
++    "alluring": ["Her scent is warm and hard to ignore.", "Something in her scent makes people turn their heads."],
++    "pleasant": ["She smells clean and pleasant.", "Her scent is light and pleasant."],
++    "neutral": ["Nothing about her scent stands out.", "Her scent is faint and plain."]
++  },
++  "parts": {
++    "hand": {
++      "1": ["Her hands are smooth and well rested.", "Her {skin} hands are soft and show no strain."],
++      "2": ["Her palms are slightly rough.", "Her hands show light use that rest will clear."],
++      "3": ["Her hands are dry and tired.", "The skin of her hands has lost its softness."],
++      "4": ["Her hands are rough and sore.", "Her hands are worn, and her grip is weak."],
++      "permanent": ["Her hands stay rough, however long she rests.", "The strain in her hands no longer fades."]
++    },
++    "mouth": {
++      "1": ["Her lips are soft and evenly coloured.", "Her lips are smooth and well rested."],
++      "2": ["Her lips are slightly dry.", "Her lips show light use that rest will clear."],
++      "3": ["Her lips are dry and have lost some colour.", "Her lips are chapped, and her jaw is tired."],
++      "4": ["Her lips are cracked and sore.", "Her lips are pale and worn, and they need rest."],
++      "permanent": ["Her lips stay dry and pale, however long she rests.", "The wear on her lips no longer fades."]
++    },
++    "breast": {
++      "1": ["Her {skin} skin is smooth and evenly coloured here.", "She is well rested here, and the skin is soft."],
++      "2": ["Her skin is slightly flushed here.", "There is light wear here that rest will clear."],
++      "3": ["Her skin is tender here, and its colour is uneven.", "Her skin looks dull and tired here."],
++      "4": ["She is sore here, and the skin is worn.", "Her skin is strained here and needs rest."],
++      "permanent": ["The wear here stays, however long she rests.", "Her skin has lost its smoothness here, and rest no longer helps."]
++    },
++    "vagina": {
++      "1": ["She is well rested here, and the skin is smooth.", "Her skin is soft and evenly coloured here."],
++      "2": ["There is slight tenderness here.", "There is light wear here that rest will clear."],
++      "3": ["She is tired and tender here.", "Her skin is dull here, and it needs a quiet week."],
++      "4": ["She is sore and worn here.", "Her skin is strained here and needs care."],
++      "permanent": ["The wear here stays, however long she rests.", "Rest no longer clears the strain here."]
++    },
++    "ass": {
++      "1": ["Her {skin} skin is smooth and firm here.", "She is well rested here, with no sign of strain."],
++      "2": ["Her skin is slightly flushed here.", "There is light wear here that rest will clear."],
++      "3": ["Her skin is tender here, and sitting for long tires her.", "Her skin looks dull and tired here."],
++      "4": ["She is sore here and moves with care.", "Her skin is strained here and needs rest."],
++      "permanent": ["The soreness here stays, however long she rests.", "Rest no longer clears the strain here."]
++    }
++  },
++  "plain": {
++    "armpit": {
++      "slight": ["The {skin} skin under her arms is smooth.", "Her underarms are smooth and evenly coloured."],
++      "even": ["The {skin} skin under her arms is smooth.", "Her underarms are soft and evenly coloured."],
++      "full": ["The {skin} skin under her arms is soft.", "Her underarms are soft and warm."]
++    },
++    "belly": {
++      "slight": ["Her waist is slender, and her belly is flat.", "Her belly is flat, with smooth {skin} skin."],
++      "even": ["Her belly is smooth and gently rounded.", "Her waist is even, with smooth {skin} skin."],
++      "full": ["Her belly is soft and full.", "Her waist is broad, with soft {skin} skin."]
++    },
++    "leg": {
++      "slight": ["Her legs are slender.", "Her legs are lean, with smooth {skin} skin."],
++      "even": ["Her legs are shapely and steady.", "Her legs are even, with smooth {skin} skin."],
++      "full": ["Her legs are strong and full.", "Her thighs are full, with soft {skin} skin."]
++    }
++  },
++  "builds": { "very_slim": "slight", "slim": "slight", "average": "even", "sturdy": "even", "broad": "full", "heavy_set": "full" },
++  "marks": {
++    "bruise": "A bruise is fading here.",
++    "scratch": "A scratch is healing here.",
++    "both": "A bruise and a scratch are healing here.",
++    "several": "Several marks are healing here."
++  }
++}
+diff --git a/packages/ui/src/npc-descriptions.ts b/packages/ui/src/npc-descriptions.ts
+new file mode 100644
+index 00000000..f8a9d1ce
+--- /dev/null
++++ b/packages/ui/src/npc-descriptions.ts
+@@ -0,0 +1,55 @@
++import {
++  BUILDS, EYE_COLORS, FACE_FEATURES, FACE_SHAPES, HAIR_COLORS, HAIR_LENGTHS, HAIR_STYLES, HAIR_TEXTURES, SKIN_TONES,
++  heightBand, npcLifeRandom, npcOutfit, npcScent, wearLevel, wornOutfitPhrase,
++  type BodyRegion, type CharacterLifeSessionState, type CharacterProfile, type SexPart, type Word, type WorldNpc,
++} from '@haven/core';
++import texts from './npc-descriptions.json';
++
++export const NPC_TEXTS = texts;
++const partTexts: Readonly<Record<SexPart, Readonly<Record<string, readonly string[]>>>> = texts.parts;
++export type SectionId = 'figure' | 'face' | 'hairSkin' | 'outfit' | 'scent' | BodyRegion;
++export interface Section { id: SectionId; title: string; text: string }
++export const REGION_NAMES: Readonly<Record<BodyRegion, string>> = {
++  mouth: 'Mouth', armpit: 'Armpit', breast: 'Breast', belly: 'Belly', hand: 'Hand', ass: 'Ass', vagina: 'Vagina', leg: 'Leg',
++};
++const word = (list: readonly Word[], id: string) => list.find(entry => entry.id === id)?.word ?? id;
++
++// Read back from the stored numbers, so a picture and the text agree. No numbers count as medium.
++export function figureSize(measurements: CharacterProfile['appearance']['measurements'], part: 'bust' | 'hips'): 0 | 1 | 2 {
++  if (!measurements) return 1;
++  const over = (part === 'bust' ? measurements.chestCm : measurements.hipsCm) - measurements.waistCm, [low, high] = texts.size[part].limits;
++  return over < low ? 0 : over < high ? 1 : 2;
++}
++
++// Same person, same state, same text: the pick depends on her id and the section only.
++function pick(npc: WorldNpc, section: SectionId, variants: readonly string[]): string {
++  return variants[Math.floor(npcLifeRandom(0, `text:${npc.character.id}:${section}`)() * variants.length)];
++}
++
++export function describeSections(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc, profile: CharacterProfile): Section[] {
++  const look = profile.appearance, { condition } = npc, outfit = npcOutfit(session, npc), worn = wornOutfitPhrase(session, npc);
++  const features = look.face.features.map(id => word(FACE_FEATURES, id)).join(' and ');
++  const values: Record<string, string> = {
++    name: npc.character.name, height: heightBand(look.heightCm).long, build: BUILDS.find(entry => entry.id === look.build)?.long ?? look.build,
++    bust: texts.size.bust.words[figureSize(look.measurements, 'bust')], hips: texts.size.hips.words[figureSize(look.measurements, 'hips')],
++    face: word(FACE_SHAPES, look.face.shape), features, eyes: word(EYE_COLORS, look.eyeColor), skin: word(SKIN_TONES, look.skinTone),
++    hair: [word(HAIR_LENGTHS, look.hair.length), word(HAIR_TEXTURES, look.hair.texture), word(HAIR_COLORS, look.hair.color)].filter(Boolean).join(' '),
++    style: word(HAIR_STYLES, look.hair.style).trim() || 'loose', outfit: worn,
++  };
++  const section = (id: SectionId, title: string, variants: readonly string[], more = ''): Section =>
++    ({ id, title, text: pick(npc, id, variants).replace(/\{(\w+)\}/g, (_, key: string) => values[key]) + (more && ' ' + more) });
++  const dress = outfit.naked ? 'nothing' : worn.endsWith('rags') ? 'rags' : outfit.style!, scent = condition.perfume?.kind ?? npcScent(npc, outfit.style === 'lewd');
++  const region = ({ id }: { id: string }): Section => {
++    const key = id as BodyRegion, part = Object.hasOwn(condition.parts, key) ? condition.parts[key as SexPart] : null;
++    const kinds = condition.marks.filter(mark => mark.region === key).map(mark => mark.kind);
++    const marks = !kinds.length ? '' : kinds.length === 1 ? texts.marks[kinds[0]] : kinds.length === 2 && kinds[0] !== kinds[1] ? texts.marks.both : texts.marks.several;
++    const variants = part ? partTexts[key as SexPart][part.permanent ? 'permanent' : wearLevel(part.wear)]
++      : texts.plain[key as Exclude<BodyRegion, SexPart>][texts.builds[look.build as keyof typeof texts.builds] as 'slight' | 'even' | 'full'];
++    return section(key, REGION_NAMES[key], variants, marks);
++  };
++  return [
++    section('figure', 'Figure', texts.figure), section('face', 'Face', features ? texts.face.features : texts.face.plain),
++    section('hairSkin', 'Hair and skin', texts.hairSkin), section('outfit', 'Outfit', texts.outfit[dress]), section('scent', 'Scent', texts.scent[scent]),
++    ...texts.map.map(region),
++  ];
++}
