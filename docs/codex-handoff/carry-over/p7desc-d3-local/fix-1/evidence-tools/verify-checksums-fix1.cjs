@@ -1,0 +1,7 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const dir=path.resolve(process.argv[2]);const manifest=path.join(dir,'SHA256SUMS.txt');const rows=fs.readFileSync(manifest,'utf8').trimEnd().split(/\r?\n/);const listed=new Set();
+for(const line of rows){assert(/^[a-f0-9]{64}  .+$/.test(line),'Manifest row');const relative=line.slice(66);assert(!listed.has(relative),'Unique path');listed.add(relative);const file=path.resolve(dir,relative);assert(file.startsWith(dir+path.sep),'Contained path');assert.equal(createHash('sha256').update(fs.readFileSync(file)).digest('hex'),line.slice(0,64),relative);}
+function walk(root){return fs.readdirSync(root,{withFileTypes:true}).flatMap(entry=>{const file=path.join(root,entry.name);assert(!entry.isSymbolicLink());return entry.isDirectory()?walk(file):[file];});}
+const files=walk(dir);assert.equal(files.length,rows.length+1,'All files listed');const email=/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/;for(const file of files){assert(fs.statSync(file).size<5000000,'File <5 MB');assert(!/trace\.zip$/i.test(file),'No trace.zip');assert(!email.test(fs.readFileSync(file).toString('utf8')),'No email address');}
+console.log(JSON.stringify({directory:dir,hashes:rows.length,files:files.length,maxBytes:Math.max(...files.map(file=>fs.statSync(file).size)),readback:true,noEmailAddresses:true,noTraceZip:true,nodeOnly:true}));

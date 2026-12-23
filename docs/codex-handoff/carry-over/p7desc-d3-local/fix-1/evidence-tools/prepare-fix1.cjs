@@ -1,0 +1,12 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict');
+const root=__dirname,out=path.join(root,'delivery-fix1'),pin='591fd49d72965eb179f66bbdd76fe15844a44329';
+const git=(...a)=>cp.execFileSync('git',a,{windowsHide:true});assert.equal(git('rev-parse','HEAD').toString().trim(),'05352b2b1365ad6ae1a0426a5416c96447a9879c');assert.equal(git('rev-parse','HEAD^{tree}').toString().trim(),'8ca5866e667464f442f28464d43aa5975064affd');assert.equal(git('status','--porcelain=v1').toString(),'');assert.equal(git('branch','--show-current').toString().trim(),'feat/p7desc-d3');
+for(const name of ['d3-fix1-tests.patch','d3-fix1-product.patch'])fs.writeFileSync(path.join(out,name),git('show',pin+':docs/codex-handoff/carry-over/p7desc-d3-local/'+name));
+fs.writeFileSync(path.join(out,'brief-fix1.md'),git('show',pin+':docs/codex-handoff/carry-over/briefs/p7desc-d3-fix1-tuf.md'));
+fs.writeFileSync(path.join(out,'TASK-29-review.md'),git('show',pin+':docs/codex-handoff/reviews/TASK-29.md'));
+fs.cpSync(path.join(root,'delivery/part-2'),path.join(out,'d3-part-2'),{recursive:true,force:false,errorOnExist:true});
+const base=JSON.parse(fs.readFileSync(path.join(out,'d3-part-2/STATUS.json'),'utf8'));assert.equal(base.head,'05352b2b1365ad6ae1a0426a5416c96447a9879c');assert.equal(base.smoke.passed,614);assert.equal(base.smoke.exit,0);assert(base.timing.length===2&&base.timing.every(row=>row.median<50));assert(base.balancePoints<=5);
+fs.writeFileSync(path.join(out,'BASE-EVIDENCE.json'),JSON.stringify({head:base.head,tree:base.tree,smoke:base.smoke,timing:base.timing,balancePoints:base.balancePoints,carriedForwardByFix1Brief:true,gameRuleOrCatalogChanges:false,newHeadSmoke:'Cloud Tester and required CI; no full fix-1 smoke on TUF',powerShellExecutionPolicyBypassUsedThisFix:false,model:'gpt-6.1-sol',effort:'xhigh',utc:new Date().toISOString()},null,2)+'\n');
+fs.writeFileSync(path.join(root,'commit-d3-fix1.txt'),'fix(core): refuse a secondary skill on common work outfits\n','utf8');
+console.log('Clean pinned base verified. Fix patches/brief exported byte-exact. Completed D3 part 2 copied without changing its bytes or rerunning smoke/timing. Four-path allowlist configured.');

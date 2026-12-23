@@ -1,0 +1,39 @@
+HEAD: 05352b2b1365ad6ae1a0426a5416c96447a9879c
+Tree: 8ca5866e667464f442f28464d43aa5975064affd
+Base: 9b821f2b10ff5bc981df5609d19ffb99906e62fa
+Branch: feat/p7desc-d3
+Phase: balance
+UTC start: 2026-12-23T01:40:06.162Z
+
+UTC start: 2026-12-23T01:40:06.164Z
+Command: npx vitest run packages/simulation/src/__tests__/npc-body-balance.test.ts --reporter=verbose
+STDOUT:
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p7e-e4b
+
+stdout | packages/simulation/src/__tests__/npc-body-balance.test.ts > 10 percent harassment wear over 200 seeds and 104 real body steps (D2_B01)
+D2_BALANCE {"name":"D2_B01","rate":10,"seeds":[0,199],"weeks":104,"parts":800,"mean":1.0475}
+
+ ✓ packages/simulation/src/__tests__/npc-body-balance.test.ts > 10 percent harassment wear over 200 seeds and 104 real body steps (D2_B01) 756ms
+stdout | packages/simulation/src/__tests__/npc-body-balance.test.ts > 50 percent harassment wear over 200 seeds and 104 real body steps (D2_B02)
+D2_BALANCE {"name":"D2_B02","rate":50,"seeds":[0,199],"weeks":104,"parts":800,"mean":45.265}
+
+ ✓ packages/simulation/src/__tests__/npc-body-balance.test.ts > 50 percent harassment wear over 200 seeds and 104 real body steps (D2_B02) 661ms
+stdout | packages/simulation/src/__tests__/npc-body-balance.test.ts > 20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01)
+D3_BALANCE {"name":"D3_B01","npcs":20,"seeds":[0,9],"weeks":60,"on":0.6514166666666666,"without":0.60875,"points":4.266666666666663}
+
+ ✓ packages/simulation/src/__tests__/npc-body-balance.test.ts > 20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01) 726ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  08:40:10
+   Duration  3.64s (transform 776ms, setup 0ms, import 1.02s, tests 2.14s, environment 0ms)
+
+
+STDERR:
+
+Exit code: 0
+UTC end: 2026-12-23T01:40:14.239Z
+
+Phase completed: balance
+UTC end: 2026-12-23T01:40:14.240Z

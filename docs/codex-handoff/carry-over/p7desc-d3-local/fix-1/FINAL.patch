@@ -1,0 +1,52 @@
+diff --git a/packages/core/src/__tests__/recipes-catalog.test.ts b/packages/core/src/__tests__/recipes-catalog.test.ts
+index 5b793339..9d2fe9c8 100644
+--- a/packages/core/src/__tests__/recipes-catalog.test.ts
++++ b/packages/core/src/__tests__/recipes-catalog.test.ts
+@@ -26,7 +26,9 @@ it('preserves 18 historical non-Legendary and four Legendary definitions byte fo
+   // P7-DESC D3 gives the four NPC outfits a style: rare-top, rare-bottom and rare-shoes lose their skills, rare-set keeps them.
+   const restyled=['rare-top','rare-bottom','rare-shoes','rare-set'];
+   expect(hash(Object.fromEntries(originalIds.filter(id=>!restyled.includes(id)).map(id=>[id,core.ITEM_CATALOG[id]])))).toBe('7324ee5afb959ca5ad135dfe46307d9ab43c975479941b9cdc72ac44b5857dd5');
+-  expect(restyled.map(id=>[core.ITEM_CATALOG[id].style,core.ITEM_CATALOG[id].mainStat])).toEqual([['casual',undefined],['casual',undefined],['casual',undefined],['work','management']]);
++  const piece=(slot:string,name:string)=>({name,category:'outfit',rarity:'rare',kind:'npc',slot,style:'casual',exposure:0,comfort:2,beauty:5,basePriceMilli:15000});
++  expect(restyled.map(id=>core.ITEM_CATALOG[id])).toStrictEqual([piece('top','Fine Top'),piece('bottom','Fine Bottom'),piece('shoes','Fine Shoes'),
++    {name:'Steward Set',category:'outfit',rarity:'rare',kind:'npc',slot:'set',mainStat:'management',secondaryStat:'negotiation',style:'work',group:'field',exposure:0,comfort:0,beauty:0,basePriceMilli:45000}]);
+ });
+ it('gives each new definition the approved id, stats, name, regen and price', () => {
+   const newDefinitions=Object.entries(core.ITEM_CATALOG).filter(([id])=>/-(player|npc)$/.test(id));
+diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+index fc7b5d31..868e87ec 100644
+--- a/packages/core/src/data/validate.ts
++++ b/packages/core/src/data/validate.ts
+@@ -949,6 +949,7 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
+             if(npcOutfit&&(d.slot==='set')!==(d.style!=='casual'))fail(ref,'style','casual outfits are single pieces; work and lewd outfits are sets');
+             if(npcOutfit&&!plain)text(d.group,ref,'group');
+             if(d.rarity!=='common'&&!plain)skill(d.secondaryStat,ref,'secondaryStat');
++            if(npcOutfit&&d.rarity==='common'&&d.secondaryStat!==undefined)fail(ref,'secondaryStat','rare or better work outfits only');
+             if(d.kind==='npc'&&d.regen!==undefined)fail(ref,'regen','Player only');
+             if(d.kind==='player')nonnegative(d.regen,ref,'regen');
+             if(d.rarity==='legendary')text(d.trait,ref,'trait');
+diff --git a/packages/core/src/trial/__tests__/outfits.test.ts b/packages/core/src/trial/__tests__/outfits.test.ts
+index 9f2ef761..3681dfdf 100644
+--- a/packages/core/src/trial/__tests__/outfits.test.ts
++++ b/packages/core/src/trial/__tests__/outfits.test.ts
+@@ -49,6 +49,8 @@ it.each([
+   ['a casual item with a group', 'rare-top', { group: 'field' }],
+   ['a work item without a group', 'rare-craft-set', { group: undefined }],
+   ['a work item without a skill', 'rare-craft-set', { mainStat: undefined }],
++  ['a common work item with a secondary skill', 'common-craft-set', { secondaryStat: 'medical' }],
++  ['an old common work item with a secondary skill', 'common-set-npc', { secondaryStat: 'negotiation' }],
+   ['an unknown group', 'rare-craft-set', { group: 'sea' }],
+   ['an NPC outfit without a style', 'rare-top', { style: undefined }],
+   ['a Player outfit with a style', 'common-top', { style: 'casual' }],
+diff --git a/packages/simulation/src/__tests__/npc-body-balance.test.ts b/packages/simulation/src/__tests__/npc-body-balance.test.ts
+index d2ea3916..6d90bce2 100644
+--- a/packages/simulation/src/__tests__/npc-body-balance.test.ts
++++ b/packages/simulation/src/__tests__/npc-body-balance.test.ts
+@@ -31,6 +31,7 @@ it.each([[10, 'D2_B01'], [50, 'D2_B02']] as const)('%s percent harassment wear o
+ it('20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01)', () => {
+   trial.rate = 10;
+   const share = (seed: number, harassed: boolean): number => {
++    // Twenty separate workers, not a live town: they share one post, because this check only asks whether each of them has one.
+     const s = town(seed); populate(s, Array<string>(20).fill('estate-2')); let off = 0; const first = s.city.world.week;
+     // Default play: the city keeps the Corruption of a new game.
+     expect(s.city.society!.corruption).toBe(50);

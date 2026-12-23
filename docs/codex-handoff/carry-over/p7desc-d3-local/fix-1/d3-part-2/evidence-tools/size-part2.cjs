@@ -1,0 +1,16 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),os=require('node:os'),assert=require('node:assert/strict');
+const {gzipSync}=require('node:zlib'),{createHash}=require('node:crypto');
+const root=__dirname,delivery=path.join(root,'delivery'),out=path.join(delivery,'part-2');
+const git=(...a)=>cp.execFileSync('git',a,{encoding:'utf8',windowsHide:true}).trim();const head=git('rev-parse','HEAD'),tree=git('rev-parse','HEAD^{tree}');
+assert.equal(head,'05352b2b1365ad6ae1a0426a5416c96447a9879c');assert.equal(tree,'8ca5866e667464f442f28464d43aa5975064affd');assert.equal(git('status','--porcelain=v1'),'');
+const smoke=fs.readFileSync(path.join(delivery,'remaining-order-runner/smoke-r2.txt'),'utf8').replace(/\x1b\[[0-?]*[ -/]*[@-~]/g,'');
+assert(smoke.startsWith('HEAD: '+head+'\n'));assert(smoke.includes('Phase completed: smoke-r2\n'));assert.deepEqual([...smoke.matchAll(/^Exit code: (.*)$/gm)].map(m=>m[1]),['0']);assert(/\b614 passed\b/.test(smoke));
+const newCase=smoke.split(/\r?\n/).find(line=>line.includes('D3_E01 basic set'))?.trim();const updatedCase=smoke.split(/\r?\n/).find(line=>line.includes('C2 UI buy, keyboard equip'))?.trim();assert(newCase&&/\bok\s+\d+/.test(newCase));assert(updatedCase&&/\bok\s+\d+/.test(updatedCase));
+const dist='packages/ui/dist',html=fs.readFileSync(path.join(dist,'index.html'),'utf8');
+const files=(html.match(/<(script|link)\b[^>]*>/g)||[]).flatMap(tag=>{const file=/\s(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/.exec(tag)?.[1];if(!file)return [];return tag.startsWith('<script')?/\stype="module"/.test(tag)?[file]:[]:/\srel="(?:modulepreload|stylesheet)"/.test(tag)?[file]:[];}).sort();assert(files.length>0);
+const rows=files.map(file=>{const bytes=fs.readFileSync(path.join(dist,file));return {file,bytes:bytes.length,gzipBytes:gzipSync(bytes).length,sha256:createHash('sha256').update(bytes).digest('hex')};});const gzipBytes=rows.reduce((sum,row)=>sum+row.gzipBytes,0);
+fs.writeFileSync(path.join(out,'first-download.json'),JSON.stringify({head,tree,utc:new Date().toISOString(),method:'Same eager module scripts, modulepreload and stylesheet inclusion and gzipSync defaults as tests/e2e/first-download.spec.ts.',capBytes:250000,gzipBytes,baselineD2bBytes:215323,deltaBytes:gzipBytes-215323,met:gzipBytes<250000,files:rows},null,2)+'\n');
+fs.writeFileSync(path.join(out,'SMOKE-SUMMARY.json'),JSON.stringify({head,tree,label:'smoke-r2',tests:614,passed:614,exit:0,ci:'1',workers:1,retries:0,outputDirectory:path.join(root,'smoke-r2-artifacts'),outputDirectoryOnlyChange:true,newCase,updatedCase,previousArtifactsPreserved:true},null,2)+'\n');
+fs.writeFileSync(path.join(out,'machine.json'),JSON.stringify({utc:new Date().toISOString(),cpu:os.cpus()[0].model,logical:os.cpus().length,memory:os.totalmem(),os:process.platform+' '+os.release(),node:process.version},null,2)+'\n');
+fs.mkdirSync(path.join(out,'artifacts'),{recursive:true});fs.copyFileSync(path.join(dist,'index.html'),path.join(out,'artifacts/production-index.html'));assert(gzipBytes<250000);console.log(JSON.stringify({head,tree,smokePassed:614,gzipBytes,capBytes:250000,deltaBytes:gzipBytes-215323,newCase,updatedCase}));
