@@ -2128,3 +2128,27 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** Claude wrote the product draft, repaired test fixtures after two Builder HOLDs and wrote fix-1; Codex Cloud was the independent check. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Open.** An NPC neglected for very long can stay `strayed` for good: owner question for D5. Older small defect, not from this PR: the crisis report can keep a Demand card when the Lord dies of wounds in the same End Week; the fallen screen hides it.
 - **Next.** D3 (outfits, exposure, scent, basic set) is with the Builder, release `3288b078`.
+
+## P7-DESC D3 outfits, exposure, scent and the basic set — PR #157 G6 (2026-12-23 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `238da0e`.
+
+- **What changed.** Plan Tasks D3.1 to D3.4 (`995e5622`). NPC outfits are now Work, Casual or Lewd, with 18 new sets and 12 new recipes. A work set helps only at a post of its group. The Player can take off or put back the rags, bra and panties (`SET_BASIC`), with weekly effects by Corruption. Exposure and scent change everyday harassment, Dates and Intimacy. No save key and no ruleset change.
+- **Merge.** PR #157 (`feat/p7desc-d3`) merged under G5 at 2026-12-23T02:31:10Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `238da0e74dd0e2854265969c37d5a853b8b60cd7`, with parents `9b821f2` and `eb68fbe`.
+  - Accepted head: `eb68fbe756ed7bd150711fddff3d963e2adb5fdf`.
+- **Trees.** The merge tree `ff81c5c79ebddecbe87cc125e5d7486ef0f5f124` is identical to the accepted head tree `ff81c5c79ebddecbe87cc125e5d7486ef0f5f124`.
+- **Main CI.** Quality Gate run [51228830520](https://github.com/tanntran2000/Build-Settlement/actions/runs/51228830520) (push, at the merge SHA). SUCCESS:
+  - unit: 5,289/5,289 tests;
+  - smoke: 614/614 (27.6 min).
+- **Pre-merge.**
+  - Tester (cloud) at `eb68fbe7`: gates 1–7 exit 0, unit 5,289, architecture 154; full `CI=1` smoke 614/614 (Chromium override, 3 workers).
+  - At the first head `05352b2b`: guard bot 500 seeds, 1,000 runs, 1,106,075 steps, 0 failures; Builder (TUF) full smoke 614; End Week medians with 100 NPCs 31.82 and 31.59 ms; exhaustion check 4.27 points (limit 5) at Corruption 50.
+  - Builder (TUF) at `eb68fbe7`: gates 7/7; first download 217,793 B gzip.
+  - PR CI: run 51222915733 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2b20d9-acfc-83ec-babc-38d30f7f411c`. TASK-29 **FAIL** (one P2: the validator accepted a secondary skill on common work outfits, fixed in fix-1; three P3). TASK-30 **PASS** (reports `a8c2e3e4`, `c54db551`).
+- **Evidence.** [`docs/verification/p7desc-d3-pr157/`](https://github.com/tanntran2000/Build-Settlement/tree/674df0713c6d0a3b96dd472a766d17c6d7570152/docs/verification/p7desc-d3-pr157) on `docs/p7-npc-design` (`674df07`).
+- **Owner instructions** (verbatim): "outfit nên chia làm 3 loại"; "bộ cơ bản đc quyền tháo ra / Player đc toàn quyền tháo outfit của NPC"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product code, the tests and fix-1; Codex Cloud was the independent check. The exhaustion check gives 5.10 points at Corruption 100, above the limit that applies to a new game. The Builder once used the PowerShell option `-ExecutionPolicy Bypass` for a read-only script; it is now forbidden. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open.** For D5: show the weekly cost beside missing basic pieces. The owner then decided the lewd sets' beauty, verbatim: "Tăng đẹp bộ Lewd" (2 / 5 / 10, plan Correction 4), which ships in D4.
+- **Next.** D4 (ointments, perfume, surgery, sale value) is with the Builder, release `b2fedd67`.
