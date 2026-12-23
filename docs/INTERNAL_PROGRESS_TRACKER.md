@@ -2175,3 +2175,27 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** Claude wrote the product code, the tests and fix-1; Codex Cloud was the independent check. The guard bot never had an accepted operation, so two separate probes cover surgery. With very little Gold the Hospital that operates and the one End Week supplies can differ (TASK-33). This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Open.** The treatment and surgery buttons come with D5, with a test row for a level 2 Hospital before a level 1 Hospital at 1000 to 1999 Herbs.
 - **Next.** D5 (body map, descriptions, Inventory, shop card, report lines).
+
+## P7-DESC D5 body map, descriptions, badges and shop card — PR #159 G6 (2026-12-23 UTC). P7-DESC COMPLETE
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `e83a151`.
+
+- **What changed.** Plan Tasks D5.1 to D5.3 (`2df5b6fa`, Corrections 7 and 8). The Body tab shows eight dots on an empty frame, with the wear level as a number, shape and colour, one card at a time, and buttons for ointments, perfume and surgery that give the game's own refusal. Texts for figure, face, hair and skin, outfit, scent and eight body regions. The long description names what she really wears. Badges Naked, Braless and Pantieless. The Inventory shows the weekly change of missing clothes; the shop card shows condition and scent. A save from ruleset 18 or older shows the Casual notice once. No rule, number, save key or ruleset change.
+- **Merge.** PR #159 (`feat/p7desc-d5`) merged under G5 at 2026-12-23T07:55:17Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `e83a1512ce24fe08d85aaab5c0a4754d6d46a748`, with parents `89fe94f` and `e3d017a`.
+  - Accepted head: `e3d017a3af5f5d190a5c6d30b8f68bcbe6dc3351`.
+- **Trees.** The merge tree `f7d81886841cc2d31be973ce89f6d6540f5b6aeb` is identical to the accepted head tree `f7d81886841cc2d31be973ce89f6d6540f5b6aeb`.
+- **Main CI.** Quality Gate run [51280820578](https://github.com/tanntran2000/Build-Settlement/actions/runs/51280820578) (push, at the merge SHA). SUCCESS:
+  - unit: 5,388 tests;
+  - smoke: 635 passed (25.4 min).
+- **Pre-merge.**
+  - Tester (cloud) at `e3d017a3`: gates 1–7 exit 0, unit 5,388; full `CI=1` smoke 635/635 (Chromium override, 4 workers).
+  - Builder (TUF): gates 7/7 at `e3d017a3`, first download 220,631 B gzip; at the first head `bce10e6d` full smoke 632/632.
+  - PR CI: run 51274538618 success (unit 5,388, smoke 635); claude-review success.
+  - Review: Codex Cloud, thread `6b2b6aa0-ac44-83ec-b661-bdb1e1435113`. TASK-34 **FAIL** (three P2, two P3), TASK-35 **FAIL** (one P2, one P3), TASK-36 **PASS** at the final head (reports `bb6d535f`, `96b2e608`, `9810fd51`).
+- **Evidence.** [`docs/verification/p7desc-d5-pr159/`](https://github.com/tanntran2000/Build-Settlement/tree/439b3fcda43f0309a912a7183fba15b9cc702d1d/docs/verification/p7desc-d5-pr159) on `docs/p7-npc-design` (`439b3fc`).
+- **Owner instructions** (verbatim): "Duyệt thêm 3 file" (`TileManagement.svelte`, `items-view.ts`, `character-life-observation.ts`); and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product code, the tests and both fixes; Codex Cloud was the independent check and found six defects that 632 browser tests had not. No End Week timing and no guard bot run, because no rule changed. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open, later.** A check of care actions without a copy of the game (a card with five buttons takes 0.1 to 0.2 s with 100 NPCs; `npc-care-command.ts`). One Escape closes the Actions tooltip and the card together. The image frames stay empty until P7-ART.
+- **P7-DESC is complete:** D1a #152, D1b #153, D1c #154, D2a #155, D2b #156, D3 #157, D4 #158, D5 #159.
+- **Next.** P6-C (special underwear and adult items), starting with a design talk with the owner.
