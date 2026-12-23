@@ -107,3 +107,5 @@ Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông
 **D4 MERGED 2026-12-23**: PR #158 → `main` `89fe94f8` (TASK-31 FAIL, both points withdrawn in TASK-32 PASS; fix-1, TASK-33 PASS; evidence `3e016749`; main CI 51253085111 green). Owner rule in fix-1, plan Correction 6: Hospitals share the Herbs, the one without says "Surgery failed: this Hospital is short of Herbs."
 
 **D5** (last PR of P7-DESC): drafted in the cloud with tests, target tree `a3aa9b3e`. Next review task: TASK-34.
+
+**D5 MERGED 2026-12-23**: PR #159 → `main` `e83a1512` (TASK-34 FAIL, fix-1, TASK-35 FAIL, fix-2, TASK-36 PASS; evidence `439b3fcd`; main CI 51280820578 green). Tân verbatim: "Duyệt thêm 3 file". **P7-DESC IS COMPLETE.** Later, small: care buttons slow with 100 NPCs (check without a copy in `npc-care-command.ts`); one Escape closes the Actions tooltip and the card. Lesson: review the preview of a new screen with the pointer and the keyboard mixed before release. Next: P6-C, design talk with him first. Next free review task: TASK-37.
