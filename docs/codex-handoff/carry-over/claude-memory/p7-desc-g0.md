@@ -103,3 +103,7 @@ Owner comment on spec v0.1, Tân 2026-12-22, verbatim: "Tự đi tìm đàn ông
 **D3 MERGED 2026-12-23**: PR #157 → `main` `238da0e7` (TASK-29 FAIL 1 P2, fix-1, TASK-30 PASS; evidence `674df071`; main CI 51228830520 green).
 
 **Lewd sets get beauty 2 / 5 / 10**, Tân 2026-12-23 verbatim: "Tăng đẹp bộ Lewd" (plan Correction 4, `d9f5373d`), shipped with D4. D4: brief `briefs/p7desc-d4-tuf.md` (`b2fedd67`), branch `feat/p7desc-d4`, thread "P7-DESC D4", target tree `d48f51a0`. Next review task: TASK-31. For D5: treatment buttons in the Body tab, the weekly cost beside missing basic pieces, the Casual notice.
+
+**D4 MERGED 2026-12-23**: PR #158 → `main` `89fe94f8` (TASK-31 FAIL, both points withdrawn in TASK-32 PASS; fix-1, TASK-33 PASS; evidence `3e016749`; main CI 51253085111 green). Owner rule in fix-1, plan Correction 6: Hospitals share the Herbs, the one without says "Surgery failed: this Hospital is short of Herbs."
+
+**D5** (last PR of P7-DESC): drafted in the cloud with tests, target tree `a3aa9b3e`. Next review task: TASK-34.
