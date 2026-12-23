@@ -1,0 +1,30 @@
+HEAD: 89fe94f86ff8a074f2e4f21164c1aca559af3141
+Tree: 9b4c46b38304236a1f3019ef24b2f31ea28650c5
+Base: 89fe94f86ff8a074f2e4f21164c1aca559af3141
+Branch: feat/p7desc-d5
+Phase: red-typecheck
+UTC start: 2026-12-23T06:08:09.851Z
+
+UTC start: 2026-12-23T06:08:09.854Z
+Command: npm run typecheck
+STDOUT:
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/character/__tests__/describe.test.ts(52,86): error TS2353: Object literal may only specify known properties, and 'wornOutfit' does not exist in type 'CharacterView'.
+packages/core/src/character/__tests__/describe.test.ts(53,36): error TS2353: Object literal may only specify known properties, and 'wornOutfit' does not exist in type 'CharacterView'.
+packages/core/src/character/__tests__/describe.test.ts(53,141): error TS2353: Object literal may only specify known properties, and 'wornOutfit' does not exist in type 'CharacterView'.
+
+STDERR:
+
+Exit code: 2
+UTC end: 2026-12-23T06:08:13.007Z
+PASS: RED: command exits non-zero
+
+Phase completed: red-typecheck
+UTC end: 2026-12-23T06:08:13.008Z
