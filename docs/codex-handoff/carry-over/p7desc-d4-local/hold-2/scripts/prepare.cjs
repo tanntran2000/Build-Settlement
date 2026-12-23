@@ -1,0 +1,27 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),cp=require('node:child_process'),assert=require('node:assert/strict'),{createHash}=require('node:crypto');
+const root='C:/Users/ADMIN/.t3/local-drafts/p7desc-d4',out=root+'/r1',archive=root+'-hold-1',cfgPath=root+'-r1-config.json';
+const cfg=JSON.parse(fs.readFileSync(cfgPath,'utf8')),prior=JSON.parse(fs.readFileSync(root+'-config.json','utf8'));
+const git=(...a)=>cp.execFileSync('git',a,{windowsHide:true});
+assert.equal(git('rev-parse','origin/main').toString().trim(),cfg.base);
+assert.equal(git('rev-parse','HEAD').toString().trim(),cfg.base);
+assert.equal(git('branch','--show-current').toString().trim(),cfg.branch);
+git('merge-base','--is-ancestor','6e37e57d','origin/docs/codex-handoff');
+const index=root+'-r1-start.index';assert(!fs.existsSync(index));
+fs.copyFileSync(git('rev-parse','--git-path','index').toString().trim(),index);
+const env={...process.env,GIT_INDEX_FILE:index};
+const paths=git('status','--porcelain=v1','-z','--untracked-files=all').toString().split('\0').filter(Boolean).map(p=>p.slice(3));
+const testPaths=[...fs.readFileSync(root+'/d4-tests.patch','utf8').matchAll(/^diff --git a\/.* b\/(.+)$/gm)].map(m=>m[1]);
+assert.deepEqual([...paths].sort(),[...testPaths].sort());
+cp.execFileSync('git',['add','-A','--',...testPaths],{env,windowsHide:true});
+const candidate=cp.execFileSync('git',['write-tree'],{env,encoding:'utf8',windowsHide:true}).trim();
+assert.equal(candidate,'47cee9067e0dea41196213c5031e5bbf9de26507');
+assert(!fs.existsSync(archive));fs.mkdirSync(archive);
+for(const entry of fs.readdirSync(root,{withFileTypes:true}))if(entry.name!=='r1')fs.cpSync(path.join(root,entry.name),path.join(archive,entry.name),{recursive:true,errorOnExist:true,force:false});
+for(const line of fs.readFileSync(path.join(archive,'SHA256SUMS.txt'),'utf8').split('\n').filter(Boolean)){const [hash,rel]=line.split('  ');assert.equal(createHash('sha256').update(fs.readFileSync(path.join(archive,rel))).digest('hex'),hash,rel);}
+const answered=root+'/runner/HOLD-1-count-answered.txt';assert(!fs.existsSync(answered));fs.renameSync(root+'/runner/HOLD.txt',answered);
+cfg.allowlist=prior.allowlist;fs.writeFileSync(cfgPath,JSON.stringify(cfg,null,2));
+fs.writeFileSync(out+'/release-r1.md',git('show','6e37e57d:docs/codex-handoff/carry-over/briefs/p7desc-d4-r1-tuf.md'));
+for(const name of ['d4-tests.patch','d4-product.patch','end-week-timing.mjs','brief.md','plan.md','spec.md','COVERAGE.md'])fs.copyFileSync(root+'/'+name,out+'/'+name);
+fs.writeFileSync(out+'/SOURCE.json',JSON.stringify({base:cfg.base,release:'6e37e57d',mailbox:git('rev-parse','origin/docs/codex-handoff').toString().trim(),startingTree:candidate,archive,archiveChecksumsVerified:true,worktree:cfg.worktree,utc:new Date().toISOString()},null,2));
+console.log('Release r1 pinned; branch/base/tests-only tree verified; 56-file HOLD packet copied byte-exact and checksums read back at '+archive+'. Original HOLD renamed as authorized.');

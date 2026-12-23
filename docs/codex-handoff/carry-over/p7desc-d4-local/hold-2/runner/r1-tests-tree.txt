@@ -1,0 +1,57 @@
+HEAD: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Tree: ff81c5c79ebddecbe87cc125e5d7486ef0f5f124
+Base: 238da0e74dd0e2854265969c37d5a853b8b60cd7
+Branch: feat/p7desc-d4
+Phase: r1-tests-tree
+UTC start: 2026-12-23T03:20:41.654Z
+
+UTC start: 2026-12-23T03:20:41.657Z
+Command: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-r1-check.cjs tests
+STDOUT:
+
+STDERR:
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ '22e981860656cfa6b2da94942ca20341091c0f728a0fe61d7fff5fbed39c2196'
+- '7fea3232c85cb740d1bb46c7f496cc9a14188a7ecc7935ef0060902a2fd7b89d'
+
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\p7desc-d4-r1-check.cjs:8:8)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: '22e981860656cfa6b2da94942ca20341091c0f728a0fe61d7fff5fbed39c2196',
+  expected: '7fea3232c85cb740d1bb46c7f496cc9a14188a7ecc7935ef0060902a2fd7b89d',
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit code: 1
+UTC end: 2026-12-23T03:20:41.803Z
+
+HOLD: AssertionError [ERR_ASSERTION]: Command failed: node C:/Users/ADMIN/.t3/local-drafts/p7desc-d4-r1-check.cjs tests
+
+1 !== 0
+
+    at run (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:48:10)
+    at Object.<anonymous> (C:\Users\ADMIN\.t3\local-drafts\_shared\haven-run.cjs:76:5)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+UTC: 2026-12-23T03:20:41.805Z
