@@ -139,6 +139,17 @@ test('D5_E11 the pointer and the focus keep their own preview, and the newer one
   await bodyDot(page, 'Hand').hover(); await page.keyboard.press('Tab'); await expect(bodyDot(page, 'Armpit')).toBeFocused(); await only('Armpit'); await away(); await only('Armpit');
   await bodyDot(page, 'Hand').hover(); await only('Hand'); await page.keyboard.press('Escape'); await expect(cards(page)).toHaveCount(0); await away(); await expect(cards(page)).toHaveCount(0); await same(page, s);
 });
+test('D5_E13 Escape closes the card when the focus is outside the map, and leaves the focus there', async ({ page }) => {
+  const s = await openNtr(page, fixture()); await openBody(page); const tab = ntrSheet(page).getByRole('tab', { name: 'Body', exact: true });
+  const none = async () => { await expect(cards(page)).toHaveCount(0); await expect(bodyPanel(page).locator('[data-region][aria-expanded="true"]')).toHaveCount(0); };
+  const closed = async () => { await page.keyboard.press('Escape'); await none(); await expect(tab).toBeFocused(); await bodyPanel(page).getByText('Scent: ').hover(); await none(); };
+  await bodyDot(page, 'Hand').hover(); await expect(bodyCard(page, 'Hand')).toBeVisible(); await expect(tab).toBeFocused(); await closed();
+  await tabTo(page, bodyDot(page, 'Mouth')); await bodyDot(page, 'Hand').hover(); await page.keyboard.press('Shift+Tab'); await expect(tab).toBeFocused(); await expect(bodyCard(page, 'Hand')).toBeVisible(); await closed();
+  await keyActivate(page, bodyDot(page, 'Mouth')); await tabTo(page, tab); await expect(bodyCard(page, 'Mouth')).toBeVisible(); await closed();
+  // A dialog in front takes its own Escape.
+  await keyActivate(page, bodyDot(page, 'Mouth')); await page.getByRole('button', { name: 'Options', exact: true }).click(); const options = page.getByRole('dialog', { name: 'Options', exact: true });
+  await expect(options).toBeVisible(); await page.keyboard.press('Escape'); await expect(options).toBeHidden(); await expect(bodyCard(page, 'Mouth')).toBeVisible(); await same(page, s);
+});
 test('D5_E12 the notice about an old save is not repeated in a window', async ({ page }) => {
   const old = { name: 'v18.json', mimeType: 'application/json', buffer: readFileSync(new URL('../../packages/persistence/src/__tests__/fixtures/society-v18/life-5-weeks.json', import.meta.url)) };
   await page.goto('/?mode=world-life'); await page.getByLabel('Import checkpoint', { exact: true }).setInputFiles(old); await expect(page.locator('aside p[aria-atomic="true"]')).toHaveText(NOTICE);

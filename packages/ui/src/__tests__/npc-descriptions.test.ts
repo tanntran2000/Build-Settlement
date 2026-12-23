@@ -76,9 +76,11 @@ it('D5_T06 puts the perfume before her own scent', () => {
   expect(NPC_TEXTS.scent[core.npcScent(npc, false)]).toContain(text('scent')); expect(Object.keys(NPC_TEXTS.scent).sort()).toStrictEqual(['alluring', 'fresh', 'heavy', 'neutral', 'pleasant', 'rose']);
 });
 it('D5_T07 adds one sentence for marks, in that region only', () => {
-  const { npc, profile, all, text } = game(), before = all(), skin = core.SKIN_TONES.find(row => row.id === profile.appearance.skinTone)!.word, mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
-  for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
-    npc.condition.marks = kinds.map(mark); expect(Object.values(NPC_TEXTS.plainMarked.leg).flat().map(variant => variant.replace('{skin}', skin) + ' ' + NPC_TEXTS.marks[more])).toContain(text('leg')); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
+  const { npc, profile, all, text } = game(), skin = core.SKIN_TONES.find(row => row.id === profile.appearance.skinTone)!.word, mark = (kind: 'bruise' | 'scratch') => ({ region: 'leg' as const, kind, untilWeek: 9 });
+  const leg = NPC_TEXTS.plainMarked.leg, at = Math.floor(core.npcLifeRandom(0, 'text:' + npc.character.id + ':leg')() * 2);
+  for (const [build, group] of [['slim', 'slight'], ['average', 'even'], ['heavy_set', 'full']] as const) for (const [kinds, more] of [[['bruise'], 'bruise'], [['scratch'], 'scratch'], [['bruise', 'scratch'], 'both'], [['bruise', 'bruise'], 'several'], [['bruise', 'scratch', 'bruise'], 'several']] as const) {
+    profile.appearance.build = build; npc.condition.marks = []; const before = all(); npc.condition.marks = kinds.map(mark);
+    expect(text('leg')).toBe(leg[group][at].replace('{skin}', skin) + ' ' + NPC_TEXTS.marks[more]); expect(all().slice(0, -1)).toStrictEqual(before.slice(0, -1));
   }
 });
 it('D5_T08 reads the figure back from her numbers', () => {
