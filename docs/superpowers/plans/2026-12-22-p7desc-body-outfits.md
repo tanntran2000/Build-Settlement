@@ -382,3 +382,10 @@ Details that Decision 10 leaves open, set by the Orchestrator:
 5. **The count of worn weeks** goes back to 0 when treatment brings a part below 75, because only a part at the last level counts weeks (spec §5.4). At 75 or more the count stays.
 6. **Perfume** used in week W is stored with `untilWeek` = W + 3.
 7. **A planned NTR event** of the surgery week is not cancelled. Surgery removes the post bonus and everyday harassment only.
+
+### Correction 5 (2026-12-23): two rules of D4 written out after TASK-31
+
+Neither item changes a rule. TASK-31 read the first one differently and asked for the second one in writing.
+
+1. **Perfume counts in the sale.** Spec §6 puts perfume first in the scent order, and gives Pleasant +5 % and Heavy −5 % on the sale value; §11 uses that scent. Point 5 above leaves out clothes only. So Fresh perfume sells as Pleasant, and Rose as Alluring (no change), also when her natural scent is Heavy. The best sale is still 63 % of her value.
+2. **An operating Hospital, for surgery, is judged alone.** Decision 10 uses the `BUY_POTION` conditions, and those test each shop against the whole stock of Gold and Herbs at that moment. Two staffed Hospitals therefore count as two, also when the Herbs would last for only one of them at End Week. Every operation still costs 20 Money. Workshops keep their own weekly supply order.
