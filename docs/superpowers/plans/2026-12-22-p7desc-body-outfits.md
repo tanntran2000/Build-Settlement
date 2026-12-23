@@ -401,3 +401,21 @@ This **replaces Correction 5.2** and, for surgery, the Herbs condition of Decisi
 3. The week allows one patient for each supplied Hospital. `HOSPITAL_FULL` now reads "Every Hospital with Herbs has a patient this week."
 4. The week report already names a Hospital without Herbs ("Hospital idle, no Herbs."). D5 shows the refusal beside the surgery button.
 5. Buying (`BUY_CARE`, `BUY_POTION`) does not change: each shop is still judged alone. Planning still reserves nothing: Herbs are spent at End Week only.
+
+### Correction 7 (2026-12-23): D5 allowlist and details
+
+The owner (Tân) approved three more product files for D5, verbatim: "Duyệt thêm 3 file". All three change what is shown, not a rule, number or save.
+
+| File | Why |
+|---|---|
+| `packages/ui/src/TileManagement.svelte` | the Casual notice when a save is loaded during a game |
+| `packages/ui/src/items-view.ts` | the weekly change beside missing basic pieces (TASK-29) |
+| `packages/simulation/src/character-life-observation.ts` | the data view that the browser tests compare with the screen names what she really wears |
+
+Details set by the Orchestrator:
+
+1. **Care buttons** come from `careActions(session, npcId, part)`, not from `regions[].ointments` and `regions[].surgery` in `npcBodyMapView`. The game command itself is tried on a copy, so the reason on screen is always the real rule. Each Hospital has its own button, so the one without Herbs says so. `part` null gives the perfume buttons, which the plan did not name.
+2. **Only a pinned card has buttons.** A preview closes when the pointer or the focus leaves its dot, so its buttons could not be reached.
+3. **Badges:** `Naked` stands alone, because naked replaces the two missing pieces (the same as in the Inventory tab).
+4. **The five sections about her as a whole** (Figure, Face, Hair and skin, Outfit, Scent) are on the Profile tab. The eight region texts are on the cards of the map.
+5. **The shop card** shows the level of her weakest part, and the scent without clothes, as the sale value does.
