@@ -166,6 +166,7 @@ it('D2_Y07 a stray settles before harassment, so its Corruption raises that same
   for (const strays of [false, true]) {
     const s = fixture(2), [worker, dark] = s.npcs; s.city.society!.corruption = 9; worker.life.arousal = 0; dark.life.mind = 100; dark.interaction.weeksNeglected = 6;
     expect(worker.character.id < dark.character.id).toBe(true);
+    const { items } = s.city.society!; items.equipped[worker.character.id] = { set: { id: items.nextItemId++, defId: 'common-set-npc' } };
     rolls(salt => salt.startsWith('stray:') ? [strays ? 0 : 0.999999, 0, 0, 0] : salt.startsWith('harass:') ? [0.1095, 0, 0, 0, 0, 0] : undefined);
     const rows = body(s, tally(), undefined, new Set([worker.character.id]));
     expect(s.city.society!.corruption).toBe(strays ? 10 : 9); expect(rows.length).toBe(strays ? 1 : 0);

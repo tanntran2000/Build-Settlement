@@ -12,6 +12,9 @@ vi.mock('../../../core/src/data/tuning.json', async load => {
   const { legacyEconomyTuning } = await import('./fixtures/legacy-economy.js');
   return legacyEconomyTuning(load);
 });
+// The replay pins here predate the D3 outfits; the older Market pool keeps their bytes.
+vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
+vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
 
 it.each(LAW_IDS)('applies %s during End Week',id=>{
  const control=createSocietyState(),s=structuredClone(control);

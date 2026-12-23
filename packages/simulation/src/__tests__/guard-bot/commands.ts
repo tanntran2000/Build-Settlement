@@ -8,7 +8,7 @@ import {
 import type { CharacterLifeActionType } from '../../character-life-command.js';
 
 export const ALL_COMMAND_TYPES = [
-  'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET',
+  'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC',
   'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
   'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
@@ -415,6 +415,10 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       const item = pick(c.items.inventory, random, c.items.inventory[0]);
       return { itemId: item?.id ?? 0, characterId: item && ITEM_CATALOG[item.defId].kind === 'npc' ? npcId : 'player' };
     }
+    case 'SET_BASIC': {
+      const piece = pick(['rags', 'bra', 'panties'] as const, random, 'rags');
+      return { npcId, piece, on: !(s.npcs.find(npc => npc.character.id === npcId)?.condition.basics[piece] ?? false) };
+    }
     case 'UNEQUIP_ITEM': return pick(c.worn, random, { characterId: 'player', slot: 'weapon' });
     case 'USE_CONSUMABLE': return { itemId: pick(c.items.consumables, random, c.items.consumables[0])?.id ?? 0 };
     case 'BUY_POTION': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, potion: pick([1, 2, 3], random, 1) };
@@ -441,7 +445,7 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'NTR_LET_GO': return s.npcs.some(n => !n.ntr.letGo && npcLevel(n.ntr).tier === 'corrupted' && s.player.actions.pending?.npcId !== n.character.id);
     case 'ANSWER_NOTICE': return s.npcs.some(n => n.household.notice !== null);
     case 'ASSIGN_NPC': return c.slots.length > 0 && s.npcs.some(n => n.household.home !== 'estate-1' && n.postTileId === null);
-    case 'NPC_ACTION': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;
+    case 'NPC_ACTION': case 'SET_BASIC': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;
     case 'MOVE_NPC_HOME': return mansionMoves(s, c, false).length > 0;
     case 'SELL_NPC': return s.npcs.some(n => n.household.status === 'slave') && c.buildings.some(t => t.building?.typeId === 'slave-market' && t.building.enabled);
     case 'BUY_NPC': return c.society.acquisition.stock.some(row => row.status === 'open') && c.homes.length > 0 && c.stock.gold > 0;

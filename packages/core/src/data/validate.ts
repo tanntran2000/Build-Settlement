@@ -919,6 +919,8 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
     if (!Object.keys(definitions).length) fail('items.json#catalog','definitions','expected nonempty object');
     const rarity: Rule = (v,r,f) => { if(!['common','rare','epic','legendary'].includes(v as string)) fail(r,f,'expected one of common|rare|epic|legendary'); };
     const skill = oneOf('management','technical','medical','combat','negotiation');
+    const upTo = (max:number):Rule => (v,r,f) => { nonnegative(v,r,f); if((v as number)>max)fail(r,f,`expected <= ${max}`); };
+    const outfitKeys = {style:oneOf('work','casual','lewd'),exposure:upTo(4),comfort:upTo(3),beauty:upTo(10)};
     for (const [id,value] of Object.entries(definitions)) {
         const ref = `items.json#${id}`;
         if(!/^[a-z][a-z0-9-]*$/.test(id))fail(ref,'id','expected stable lowercase id');
@@ -927,15 +929,27 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
             kind:optional(oneOf('player','npc')),slot:optional(text),mainStat:optional(skill),secondaryStat:optional(skill),
             regen:optional(nonnegative),exclusiveClass:optional(text),trait:optional(text),basePriceMilli:nonnegative,
             building:optional(list(oneOf('mine','quarry','logging','weaver','sheep-pasture','herb-garden'))),
-            family:optional(oneOf('metal','mineral','cloth','herb','paper'))})(d,ref,'');
+            family:optional(oneOf('metal','mineral','cloth','herb','paper')),
+            style:optional(outfitKeys.style),group:optional(oneOf('field','labour','craft','trade','guard','care')),
+            exposure:optional(outfitKeys.exposure),comfort:optional(outfitKeys.comfort),beauty:optional(outfitKeys.beauty)})(d,ref,'');
         if(d.category==='material')oneOf('metal','mineral','cloth','herb','paper')(d.family,ref,'family');
         else if(d.family!==undefined)fail(ref,'family','material only');
         const wearable=['equipment','accessory','outfit'].includes(d.category as string);
+        const npcOutfit=d.category==='outfit'&&d.kind==='npc',plain=npcOutfit&&d.style!=='work';
+        for(const [key,rule] of Object.entries(outfitKeys)){
+            if(npcOutfit)rule(d[key],ref,key);
+            else if(d[key]!==undefined)fail(ref,key,'NPC outfits only');
+        }
+        if(d.group!==undefined&&(!npcOutfit||plain))fail(ref,'group','work outfits only');
+        if(plain)for(const key of ['mainStat','secondaryStat'])if(d[key]!==undefined)fail(ref,key,'work outfits only');
         if(wearable){
-            oneOf('player','npc')(d.kind,ref,'kind'); skill(d.mainStat,ref,'mainStat');
+            oneOf('player','npc')(d.kind,ref,'kind'); if(!plain)skill(d.mainStat,ref,'mainStat');
             const slots=d.category==='equipment'?['weapon']:d.category==='accessory'?['earrings','necklace','ring','hand']:['top','bottom','shoes','set'];
             oneOf(...slots)(d.slot,ref,'slot');
-            if(d.rarity!=='common')skill(d.secondaryStat,ref,'secondaryStat');
+            if(npcOutfit&&(d.slot==='set')!==(d.style!=='casual'))fail(ref,'style','casual outfits are single pieces; work and lewd outfits are sets');
+            if(npcOutfit&&!plain)text(d.group,ref,'group');
+            if(d.rarity!=='common'&&!plain)skill(d.secondaryStat,ref,'secondaryStat');
+            if(npcOutfit&&d.rarity==='common'&&d.secondaryStat!==undefined)fail(ref,'secondaryStat','rare or better work outfits only');
             if(d.kind==='npc'&&d.regen!==undefined)fail(ref,'regen','Player only');
             if(d.kind==='player')nonnegative(d.regen,ref,'regen');
             if(d.rarity==='legendary')text(d.trait,ref,'trait');

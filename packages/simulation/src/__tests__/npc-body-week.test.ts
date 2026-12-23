@@ -33,6 +33,13 @@ function fixture(seed = 42, count = 1): S {
   expect(core.isLiveCharacterLifeSessionState(s), 'valid adult Planning fixture').toBe(true);
   return s;
 }
+// A work set has exposure 0: only the base rate and city Corruption remain.
+function dress(s: S): S {
+  const items = s.city.society!.items;
+  for (const n of s.npcs) items.equipped[n.character.id] = { set: { id: items.nextItemId++, defId: 'common-set-npc' } };
+  expect(core.isLiveCharacterLifeSessionState(s), 'valid dressed fixture').toBe(true);
+  return s;
+}
 const input = (s: S, worked?: ReadonlySet<string>) => ({ week: s.city.world.week + 1, seed: s.city.world.worldMetadata.worldSeed, worked });
 async function body(s: S, worked?: ReadonlySet<string>, facts = tally()) {
   const { runBodyStep } = await import('../npc-body-week.js');
@@ -221,27 +228,23 @@ it('D2_W09 Mansion load clears and an empty body report stays absent', () => {
   expect(Object.hasOwn(r.report?.interactions ?? {}, 'body')).toBe(false);
 });
 
-it('D2_H01 formula ignores clothes, perfume and scent; 60% cap uses clearly artificial Corruption 500', () => {
-  const s = fixture(), n = s.npcs[0], fn = Reflect.get(core, 'harassmentPercent'); expect(typeof fn).toBe('function');
+it('D2_H01 formula in a work set; 60% cap uses clearly artificial Corruption 500', () => {
+  const s = dress(fixture()), n = s.npcs[0], fn = Reflect.get(core, 'harassmentPercent'); expect(typeof fn).toBe('function');
   for (const [corruption, expected] of [[0, 10], [50, 15], [100, 20], [500, 60], [1000, 60]]) {
     s.city.society!.corruption = corruption;
-    for (const wear of [0, 100]) for (const perfume of [null, { kind: 'rose' as const, untilWeek: s.city.world.week }]) {
-      for (const part of parts) n.condition.parts[part].wear = wear;
-      n.condition.perfume = perfume; n.condition.basics = { rags: false, bra: false, panties: false };
-      expect(fn(s, n)).toBe(expected);
-    }
+    expect(fn(s, n)).toBe(expected);
   }
 });
 it('D2_H01 exact happens threshold takes all six draws on hits and misses', async () => {
   for (const [corruption, percent] of [[0, 10], [50, 15], [100, 20]]) for (const hit of [false, true]) {
-    const s = fixture(), id = s.npcs[0].character.id; s.city.society!.corruption = corruption;
+    const s = dress(fixture()), id = s.npcs[0].character.id; s.city.society!.corruption = corruption;
     const draws = rolls(salt => salt.startsWith('harass:') ? [percent / 100 - (hit ? 0.000001 : 0), 0, 0.25, 0.9, 0, 0] : undefined);
     const rows = await body(s, new Set([id])); expect(rows.length).toBe(hit ? 1 : 0);
     expect(draws.get(`harass:${s.city.world.week}:${id}`)).toBe(6); expect(s.npcs[0].condition.marks).toStrictEqual([]);
   }
 });
 it('D2_H02 2000 independent seeded closed weeks at 20% give 340–460 hits without seed selection', async () => {
-  const s = fixture(), n = s.npcs[0]; expect(n.character.id).toBe('npc_w1_guild_0');
+  const s = dress(fixture()), n = s.npcs[0]; expect(n.character.id).toBe('npc_w1_guild_0');
   s.city.world.week = 10; s.city.society!.corruption = 100; const worked = new Set([n.character.id]); let hits = 0;
   for (let seed = 0; seed < 2000; seed++) {
     s.city.world.worldMetadata.worldSeed = seed; n.condition = core.freshCondition(); n.life.stress = 20; n.life.history.counters = {};
@@ -317,4 +320,56 @@ it.each([1, 2, 3])('D2_H05 %s names aggregate first, then stable id/part rows; r
     ...s.npcs.map(n => ({ npcId: n.character.id, line: 'warn', text: `${n.character.name}: one more week without rest and her hand will not recover by itself.` }))]);
   expect([r.report, r.report?.body, ...r.report!.body!].every(Object.isFrozen)).toBe(true);
   expect(next.npcs.map(n => n.character.id)).toStrictEqual([...worked].reverse());
+});
+type Basics = core.NpcCondition['basics'];
+const allOn: Basics = { rags: true, bra: true, panties: true };
+function outfitted(ids: readonly string[], basics: Basics, mind = 50, status: core.NpcStatus = 'servant'): S {
+  const s = fixture(), n = s.npcs[0], { items } = s.city.society!;
+  if (ids.length) items.equipped[n.character.id] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
+  n.condition.basics = { ...basics }; Object.assign(n.life, { mind, stress: 50, arousal: 20 }); n.household.obedience = 60;
+  if (status === 'lifelong') Object.assign(n.household, { status, contract: null });
+  expect(core.isLiveCharacterLifeSessionState(s), 'valid outfit fixture').toBe(true); return s;
+}
+const change = (s: S) => { const n = s.npcs[0], r = n.character.relationshipToPlayer;
+  return { stress: n.life.stress - 50, obedience: n.household.obedience - 60, arousal: n.life.arousal - 20, trust: r.trust - 80, affection: r.affection - 39 }; };
+const same = { stress: 0, obedience: 0, arousal: 0, trust: 0, affection: 0 };
+const undressed = { naked: [[], { rags: false, bra: false, panties: false }], braless: [['common-set-npc'], { ...allOn, bra: false }],
+  pantieless: [['common-set-npc'], { ...allOn, panties: false }], both: [['common-set-npc'], { ...allOn, bra: false, panties: false }] } as const;
+it.each([
+  ['naked', 39, { stress: 8, obedience: -2 }], ['naked', 40, { stress: 4 }], ['naked', 59, { stress: 4 }], ['naked', 60, { arousal: 5 }],
+  ['braless', 39, { stress: 2 }], ['braless', 40, {}], ['braless', 59, {}], ['braless', 60, {}],
+  ['pantieless', 39, { stress: 3 }], ['pantieless', 40, { stress: 2 }], ['pantieless', 59, { stress: 2 }], ['pantieless', 60, { arousal: 5 }],
+  ['both', 39, { stress: 5 }], ['both', 40, { stress: 2 }], ['both', 60, { arousal: 5 }],
+] as const)('D3_U01 %s at Mind %i, and a lifelong servant pays trust 2 and affection 1 once', async (state, mind, effect) => {
+  const text = { naked: 'naked', braless: 'without a bra', pantieless: 'without panties', both: 'without a bra or panties' }[state];
+  for (const status of ['servant', 'lifelong'] as const) {
+    const [ids, basics] = undressed[state], s = outfitted(ids, basics, mind, status), rows = await body(s), n = s.npcs[0];
+    expect(change(s)).toStrictEqual({ ...same, ...effect, ...(status === 'lifelong' ? { trust: -2, affection: -1 } : {}) });
+    expect(rows).toStrictEqual([{ npcId: n.character.id, line: 'exposed', text: `${n.character.name} spent the week ${text}.` }]);
+    expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  }
+});
+it.each([[39, { stress: 4, obedience: -1 }], [40, {}], [59, {}], [60, {}]] as const)('D3_U02 a lewd outfit at Mind %i', async (mind, effect) => {
+  for (const status of ['servant', 'lifelong'] as const) {
+    const s = outfitted(['common-lewd-set'], allOn, mind, status);
+    expect(await body(s)).toStrictEqual([]); expect(change(s)).toStrictEqual({ ...same, ...effect });
+  }
+});
+it('D3_U03 a dressed NPC has no row and no effect; comfort lowers Stress', async () => {
+  for (const [ids, stress] of [[[], 0], [['common-set-npc'], 0], [['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'], -1],
+    [['rare-top', 'rare-bottom', 'rare-shoes'], -2], [['epic-top-npc', 'epic-bottom-npc', 'epic-shoes-npc'], -3]] as const) {
+    const s = outfitted(ids, allOn); expect(await body(s)).toStrictEqual([]); expect(change(s)).toStrictEqual({ ...same, stress });
+  }
+  const low = outfitted(['epic-top-npc', 'epic-bottom-npc', 'epic-shoes-npc'], allOn); low.npcs[0].life.stress = 1; await body(low); expect(low.npcs[0].life.stress).toBe(0);
+  const high = outfitted([], undressed.naked[1], 10); Object.assign(high.npcs[0].life, { stress: 97 }); high.npcs[0].household.obedience = 1; await body(high);
+  expect([high.npcs[0].life.stress, high.npcs[0].household.obedience]).toStrictEqual([100, 0]);
+});
+it('D3_U04 a piece taken off and put on again before End Week changes nothing', () => {
+  const s = outfitted(['common-set-npc'], allOn, 39), npcId = s.npcs[0].character.id; let toggled = s;
+  for (const piece of ['rags', 'bra', 'panties']) for (const on of [false, true]) toggled = ok(toggled, 'SET_BASIC', { npcId, piece, on }).next;
+  const plain = end(s), touched = end(toggled); touched.next.city.revision -= 6;
+  expect(touched.next).toStrictEqual(plain.next); expect(touched.report).toStrictEqual(plain.report);
+  const bare = end(ok(s, 'SET_BASIC', { npcId, piece: 'bra', on: false }).next);
+  expect(bare.report!.interactions!.body).toStrictEqual([{ npcId, line: 'exposed', text: `${s.npcs[0].character.name} spent the week without a bra.` }]);
+  expect(bare.next.npcs[0].life.stress - plain.next.npcs[0].life.stress).toBe(2);
 });

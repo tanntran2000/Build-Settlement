@@ -74,6 +74,7 @@ export * from './ntr/rules.js';
 
 export * from './condition/types.js';
 export * from './condition/catalog.js';
+export * from './condition/outfit.js';
 export { validateNpcCondition } from './data/validate.js';
 export * from './condition/invariants.js';
 export * from './condition/rules.js';

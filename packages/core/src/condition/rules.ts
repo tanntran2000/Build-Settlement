@@ -1,8 +1,10 @@
 import { NPC_CONDITION } from './catalog.js';
+import { NPC_BONDS } from '../bonds/catalog.js';
 import type { CharacterLifeSessionState } from '../character/types.js';
 import type { NpcBody } from '../ntr/types.js';
 import type { WorldNpc } from '../world/npc.js';
-import type { NpcCondition, NpcMark, PartCondition } from './types.js';
+import { npcOutfit } from './outfit.js';
+import type { NpcCondition, NpcMark, PartCondition, Scent } from './types.js';
 
 export function freshCondition(): NpcCondition {
   const part = () => ({ wear: 0, worn: 0, permanent: false, load: 0, careWeek: null });
@@ -27,6 +29,14 @@ export function meanWear(condition: NpcCondition): number {
   const parts = Object.values(condition.parts);
   return parts.reduce((sum, part) => sum + part.wear, 0) / parts.length;
 }
+// The first match wins. lewd says whether she wears a lewd outfit.
+export function npcScent(npc: WorldNpc, lewd: boolean): Scent {
+  const { perfume } = npc.condition, rules = NPC_CONDITION.scent, mean = meanWear(npc.condition), { mind } = npc.life;
+  if (perfume) return perfume.kind === 'rose' ? 'alluring' : 'pleasant';
+  if (mean >= rules.heavyMean || Object.values(npc.condition.parts).some(part => part.permanent)) return 'heavy';
+  if (mind >= rules.alluringMind || (lewd && mind >= NPC_BONDS.arcs.road.darkMin)) return 'alluring';
+  return mean < rules.pleasantBelow ? 'pleasant' : 'neutral';
+}
 // One closed week for one part. restWeek means that no part of this NPC was harassed.
 export function applyWearWeek(part: PartCondition, harassments: number, restWeek: boolean): PartCondition {
   const rules = NPC_CONDITION.wear, high = rules.levels[2], touched = part.load > 0 || harassments > 0;
@@ -42,9 +52,10 @@ export function applyWearWeek(part: PartCondition, harassments: number, restWeek
 export function addMark(condition: NpcCondition, mark: NpcMark): void {
   condition.marks = [...condition.marks, mark].slice(-NPC_CONDITION.marks.max);
 }
-export function harassmentPercent(session: CharacterLifeSessionState, _npc: WorldNpc): number {
-  const rules = NPC_CONDITION.harassment;
-  return Math.min(rules.capPercent, rules.basePercent + session.city.society!.corruption / rules.corruptionDivisor);
+export function harassmentPercent(session: CharacterLifeSessionState, npc: WorldNpc): number {
+  const rules = NPC_CONDITION.harassment, outfit = npcOutfit(session, npc);
+  const scent = npcScent(npc, outfit.style === 'lewd') === 'alluring' ? NPC_CONDITION.scent.alluring.harassmentPercent : 0;
+  return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor);
 }
 export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
   const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;

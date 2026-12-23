@@ -3,6 +3,9 @@ import type { WorldNpc } from '../world/npc.js';
 import { npcLifeRandom } from '../world/npc-life.js';
 import { MANSION_TILE_ID } from '../mansion/rules.js';
 import { NPC_BONDS } from '../bonds/catalog.js';
+import { NPC_CONDITION } from '../condition/catalog.js';
+import { npcOutfit } from '../condition/outfit.js';
+import { npcScent } from '../condition/rules.js';
 import { lordTraitTier } from '../bonds/rules.js';
 import { NPC_INTERACTION } from './catalog.js';
 import { NPC_NTR } from '../ntr/catalog.js';
@@ -71,12 +74,15 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
   }
   const tier = npcLevel(npc.ntr).tier;
   const outside = !npc.ntr.letGo && onRoute(session, npc) && tier !== 'pure' ? NPC_NTR.tierBehaviour[tier].consent : 0;
+  const lewd = npcOutfit(session, npc).style === 'lewd', alluring = npcScent(npc, lewd) === 'alluring';
+  const scent = alluring ? NPC_CONDITION.scent.alluring.consent * (lewd ? NPC_CONDITION.lewd.alluringConsentMultiplier : 1) : 0;
   return chance([
     ['base chance', rules.consent.base], ['affection', relationship.affection], ['attraction', relationship.attraction / 2],
     ['Lust', npc.life.lust / 2], ['obedience', npc.household.obedience / 4], ['Stress', -npc.life.stress / 2],
     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
     ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
+    ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
   ], rules.consent.clamp);
 }
 

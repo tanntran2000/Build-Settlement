@@ -11,6 +11,9 @@ vi.mock('../../../core/src/world/npc-life.js', async load => {
   original.random = real.npcLifeRandom;
   return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
 });
+// The replay pins here predate the D3 outfits; the older Market pool keeps their bytes.
+vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
+vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
 const modules = import.meta.glob('../npc-ntr-week.ts', { eager: true });
 const weekModule = Object.values(modules)[0] ?? {};
 type S = core.CharacterLifeSessionState;

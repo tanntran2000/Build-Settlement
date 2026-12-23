@@ -1,6 +1,6 @@
 import {
-  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom,
-  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type SexPart, type WorldNpc,
+  addMark, applyWearWeek, harassmentPercent, hornyBand, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom, npcOutfit, outfitWeek,
+  type BodyRegion, type CharacterLifeSessionState, type InteractionReport, type NpcOutfit, type SexPart, type WorldNpc,
 } from '@haven/core';
 import { runStray, type NtrWeekTally } from './npc-ntr-week.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -21,6 +21,21 @@ export function markForcedAction(npc: WorldNpc, week: number, seq: number, seed:
   markNpc(npc, pick(NPC_CONDITION.marks.regions, draw()), week, draw(), draw());
 }
 
+function exposedState(outfit: NpcOutfit): string | null {
+  if (outfit.naked) return 'naked';
+  return outfit.braless ? outfit.pantieless ? 'without a bra or panties' : 'without a bra' : outfit.pantieless ? 'without panties' : null;
+}
+// What she wears when the week closes counts for the whole week.
+function settleOutfit(session: CharacterLifeSessionState, npc: WorldNpc): string | null {
+  const outfit = npcOutfit(session, npc), effect = outfitWeek(npc, outfit), relationship = npc.character.relationshipToPlayer;
+  const add = (value: number, delta: number) => delta ? Math.min(100, Math.max(0, Math.trunc(value + delta))) : value;
+  npc.life.stress = add(npc.life.stress, effect.stress);
+  npc.life.arousal = add(npc.life.arousal, effect.arousal);
+  npc.household.obedience = add(npc.household.obedience, effect.obedience);
+  relationship.trust = add(relationship.trust, effect.trust);
+  relationship.affection = add(relationship.affection, effect.affection);
+  return exposedState(outfit);
+}
 export interface BodyWeekInput { week: number; seed: number; worked?: ReadonlySet<string>; attended?: ReadonlySet<string> }
 // Settled for every NPC before any harassment, on the values the NTR step left.
 function runHornyRule(session: CharacterLifeSessionState, npc: WorldNpc, week: number, input: BodyWeekInput, tally: NtrWeekTally): void {
@@ -67,6 +82,8 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
       const line = after.permanent && !before.permanent ? 'permanent' : after.worn === NPC_CONDITION.wear.warnAt ? 'warn' : null;
       if (line) rows.push({ npcId: id, line, text: NPC_CONDITION.text[line].replaceAll('{name}', name).replaceAll('{part}', key) });
     }
+    const state = settleOutfit(session, npc);
+    if (state) rows.push({ npcId: id, line: 'exposed', text: NPC_CONDITION.text.exposed.replaceAll('{name}', name).replaceAll('{state}', state) });
     const { perfume, marks } = npc.condition;
     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
       perfume: perfume && perfume.untilWeek >= input.week ? perfume : null };
