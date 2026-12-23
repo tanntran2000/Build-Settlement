@@ -2152,3 +2152,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** Claude wrote the product code, the tests and fix-1; Codex Cloud was the independent check. The exhaustion check gives 5.10 points at Corruption 100, above the limit that applies to a new game. The Builder once used the PowerShell option `-ExecutionPolicy Bypass` for a read-only script; it is now forbidden. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Open.** For D5: show the weekly cost beside missing basic pieces. The owner then decided the lewd sets' beauty, verbatim: "Tăng đẹp bộ Lewd" (2 / 5 / 10, plan Correction 4), which ships in D4.
 - **Next.** D4 (ointments, perfume, surgery, sale value) is with the Builder, release `b2fedd67`.
+
+## P7-DESC D4 ointments, perfume, surgery and sale value — PR #158 G6 (2026-12-23 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `89fe94f`.
+
+- **What changed.** Plan Tasks D4.1 and D4.2 (`77d30abb`, Corrections 4 to 6). Three ointments and two perfumes, sold at the Hospital and the Drug Store and made from leaves (ointments). New commands `BUY_CARE`, `APPLY_CARE` and `SURGERY`. The sale value of an NPC follows her wear and scent. Lewd sets have beauty 2 / 5 / 10. For surgery the Hospitals share the Herbs in stock. No save key and no ruleset change.
+- **Merge.** PR #158 (`feat/p7desc-d4`) merged under G5 at 2026-12-23T05:06:51Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `89fe94f86ff8a074f2e4f21164c1aca559af3141`, with parents `238da0e` and `ab648d3`.
+  - Accepted head: `ab648d3953e1cbbcf6b997746324ae85041751c6`.
+- **Trees.** The merge tree `9b4c46b38304236a1f3019ef24b2f31ea28650c5` is identical to the accepted head tree `9b4c46b38304236a1f3019ef24b2f31ea28650c5`.
+- **Main CI.** Quality Gate run [51253085111](https://github.com/tanntran2000/Build-Settlement/actions/runs/51253085111) (push, at the merge SHA). SUCCESS:
+  - unit: 5,363 tests;
+  - smoke: 615 passed (28.7 min).
+- **Pre-merge.**
+  - Tester (cloud) at `ab648d39`: gates 1–7 exit 0, unit 5,363; full `CI=1` smoke 615/615 (Chromium override, 3 workers); guard bot 500 seeds, 1,000 runs, 1,133,595 steps, 0 failures; Herbs probe 120 plays, 0 failures.
+  - Builder (TUF): gates 7/7 at `ab648d39`, first download 219,857 B gzip; at the first head `1178bfef` full smoke 615, End Week medians with 100 NPCs 33.63 and 33.41 ms.
+  - PR CI: run 51246596939 success; claude-review success.
+  - Review: Codex Cloud, thread `6b2b4627-bd20-83ec-89dd-4d751c10112f`. TASK-31 **FAIL** (two P2 on rules that follow the approved plan), TASK-32 **PASS** (both withdrawn), TASK-33 **PASS** at the final head (reports `59a5f1b2`, `c349a122`, `f8bcce5c`).
+- **Evidence.** [`docs/verification/p7desc-d4-pr158/`](https://github.com/tanntran2000/Build-Settlement/tree/3e0167493fe327569c94aff88fe738d3180f163e/docs/verification/p7desc-d4-pr158) on `docs/p7-npc-design` (`3e01674`).
+- **Owner instructions** (verbatim): "Tăng đẹp bộ Lewd"; "Khi chỉ đủ 1 nơi thì nên chỉ chọn 1 trong 2 nơi sau đó nơi còn lại ko nhận sẽ đc report là fail do thiếu thuốc"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product code, the tests and fix-1; Codex Cloud was the independent check. The guard bot never had an accepted operation, so two separate probes cover surgery. With very little Gold the Hospital that operates and the one End Week supplies can differ (TASK-33). This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open.** The treatment and surgery buttons come with D5, with a test row for a level 2 Hospital before a level 1 Hospital at 1000 to 1999 Herbs.
+- **Next.** D5 (body map, descriptions, Inventory, shop card, report lines).
