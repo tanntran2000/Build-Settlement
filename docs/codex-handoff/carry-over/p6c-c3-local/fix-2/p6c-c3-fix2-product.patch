@@ -1,0 +1,143 @@
+diff --git a/packages/core/src/domain/canonical-state.ts b/packages/core/src/domain/canonical-state.ts
+index 986754d7..2b094b29 100644
+--- a/packages/core/src/domain/canonical-state.ts
++++ b/packages/core/src/domain/canonical-state.ts
+@@ -27,21 +27,11 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
+   });
+ }
+ 
+-// A plain object with exactly these keys, each an enumerable data property. Every state check runs through here,
+-// so these are plain loops. The keys are counted in a second look, so an object whose answer changes is refused.
+ // With ordered set the keys must also come in this order.
+ export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
+   try {
+-    if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+-    const prototype = Object.getPrototypeOf(value);
+-    if (prototype !== Object.prototype && prototype !== null) return false;
+-    for (const key of Reflect.ownKeys(value)) {
+-      const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
+-      if (typeof key !== "string" || !descriptor.enumerable || !("value" in descriptor)) return false;
+-    }
+-    if (Object.keys(value).length !== keys.length) return false;
+-    for (const key of keys) if (!Object.hasOwn(value, key)) return false;
+-    return !ordered || Object.keys(value).every((key, index) => key === keys[index]);
++    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
++      (!ordered || Object.keys(value).every((key, index) => key === keys[index]));
+   } catch { return false; }
+ }
+ const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+diff --git a/packages/core/src/world/npc-life.ts b/packages/core/src/world/npc-life.ts
+index 64f958e4..68bc8167 100644
+--- a/packages/core/src/world/npc-life.ts
++++ b/packages/core/src/world/npc-life.ts
+@@ -83,10 +83,11 @@ export function isNpcLife(raw: unknown): raw is NpcLife {
+   } catch { return false; }
+ }
+ 
+-// Adds a line to her recent history; the oldest goes. The book of this week stays, also through its End Week, because the week still reads it.
+-export function addRecent(life: NpcLife, week: number, kind: string): void {
++// Adds a line to her recent history; the oldest goes. The book of the open week stays, because its End Week still reads that line.
++// The first lines of an End Week already carry the next week, so they name the week that closes.
++export function addRecent(life: NpcLife, week: number, kind: string, openWeek = week): void {
+   const recent = [...life.history.recent, { week, kind }];
+-  if (recent.length > P7A_TRIAL.recentCap) recent.splice(Math.max(0, recent.findIndex(row => row.week < week - 1 || !row.kind.startsWith('Read the '))), 1);
++  if (recent.length > P7A_TRIAL.recentCap) recent.splice(recent[0].week === openWeek && recent[0].kind.startsWith('Read the ') ? 1 : 0, 1);
+   life.history.recent = recent;
+ }
+ 
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 3485043d..3162d8a3 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -13,7 +13,7 @@ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+ import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+ import { answerSecret } from './npc-secret-command.js';
+ import { setBasic } from './npc-basics-command.js';
+-import { executeCareCommand, CARE_COMMAND_TYPES, type CareCommandType } from './npc-care-command.js';
++import { executeCareCommand, CARE_COMMAND_TYPES, plainFields, type CareCommandType } from './npc-care-command.js';
+ import { executeGiftCommand, GIFT_COMMAND_TYPES, type GiftCommandType } from './npc-gift-command.js';
+ import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+ import { runInteractionWeek } from './npc-interaction-week.js';
+@@ -28,17 +28,12 @@ export type CharacterLifeCommandResult =
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ 
+-export function executeCharacterLifeCommand(session: unknown, raw: unknown): CharacterLifeCommandResult {
++export function executeCharacterLifeCommand(session: unknown, command: unknown): CharacterLifeCommandResult {
+   const live = isLiveCharacterLifeSessionState(session);
+   if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
+-  let type: unknown;
+-  try {
+-    if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
+-      return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+-    }
+-    type = Object.getOwnPropertyDescriptor(raw, 'type')?.value;
+-  } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
+-  if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
++  // A command is read once, here, and its handler gets that plain copy. The older city and post commands below still get the caller's own object.
++  const raw = plainFields(command), type = raw?.type;
++  if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+   if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+@@ -110,12 +105,12 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+       .map(npc => npc.character.id));
+     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
+       ? (session.player.actions.pending
+-        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
+-        : executeWorldNpcCommand(world, raw))
+-      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
++        ? executeWorldNpcCommand(world, command, session.player.actions.pending.npcId)
++        : executeWorldNpcCommand(world, command))
++      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, command, context,
+         levySatisfactionCost(opening.player.purse.levyPercent,
+           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
+-      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
++      : applyWorldNpcCityCommand(world, command, undefined, 0, undefined);
+     if (!result.success) return result;
+ 
+     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
+@@ -124,8 +119,8 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+     for (const npc of next.npcs) {
+       const previous = posts.get(npc.character.id);
+       if (previous !== undefined && previous !== npc.postTileId) {
+-        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared');
+-        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned');
++        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared', type === 'END_WEEK');
++        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned', type === 'END_WEEK');
+       }
+     }
+     let report=(result as {report?:Readonly<TileTrialReport>}).report;
+diff --git a/packages/simulation/src/npc-care-command.ts b/packages/simulation/src/npc-care-command.ts
+index 240d62d2..955002db 100644
+--- a/packages/simulation/src/npc-care-command.ts
++++ b/packages/simulation/src/npc-care-command.ts
+@@ -83,7 +83,7 @@ export function careAvailability(state: CharacterLifeSessionState, type: CareCom
+   const raw = plainFields(command);
+   try {
+     if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
+-    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
++    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]]) || raw.type !== type) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
+     if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+     if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
+     if (type === 'BUY_CARE') return buyRefusal(state, raw) ?? countable(state.city.revision + 1);
+diff --git a/packages/simulation/src/npc-life-week.ts b/packages/simulation/src/npc-life-week.ts
+index ebaa6ca8..927ca86e 100644
+--- a/packages/simulation/src/npc-life-week.ts
++++ b/packages/simulation/src/npc-life-week.ts
+@@ -5,12 +5,13 @@ type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' |
+ 
+ // Callers own this life object: the weekly step clones input, and command results
+ // already detach NPC records before recording a successful post transition.
+-export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind): void {
++// Only a post changes while the week is planned; the other events, and a post that End Week clears, belong to the closing week before.
++export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind, closing = kind !== 'post-assigned' && kind !== 'post-cleared'): void {
+   const previous = Object.hasOwn(life.history.counters, kind) ? life.history.counters[kind] : 0;
+   const count = previous + 1;
+   if (!Number.isSafeInteger(count)) throw Error('NPC history counter overflow.');
+   life.history.counters = { ...life.history.counters, [kind]: count };
+-  addRecent(life, week, kind);
++  addRecent(life, week, kind, closing ? week - 1 : week);
+ }
+ 
+ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {

@@ -1,0 +1,53 @@
+diff --git a/packages/core/src/domain/__tests__/canonical-state.test.ts b/packages/core/src/domain/__tests__/canonical-state.test.ts
+index ad0a32bf..e8e8fa6c 100644
+--- a/packages/core/src/domain/__tests__/canonical-state.test.ts
++++ b/packages/core/src/domain/__tests__/canonical-state.test.ts
+@@ -153,4 +153,8 @@ describe("weekly keys", () => {
+     expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
+     expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
+   });
++  it("C3_F09 answers as main did for a key that appears late and for a list with a hole", () => {
++    let turn = 0; const mark = Symbol("late"), late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
++    expect(hasWeeklyKeys(late, ["a"])).toBe(false); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  });
+ });
+diff --git a/packages/simulation/src/__tests__/npc-gift-command.test.ts b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+index 8db36f48..d044b89b 100644
+--- a/packages/simulation/src/__tests__/npc-gift-command.test.ts
++++ b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+@@ -2,7 +2,9 @@ import { afterEach, expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+ import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+ import { careAvailability } from '../npc-care-command.js';
++import { executeCharacterLifeCommand } from '../character-life-command.js';
+ import { executeGiftCommand, giftAvailability } from '../npc-gift-command.js';
++import { recordNpcLifeEvent } from '../npc-life-week.js';
+ import { runTileTrialWeek } from '../tile-trial-week.js';
+ import { command, populate, stock, succeeded, town } from './acquisition-fixture.js';
+ 
+@@ -300,3 +302,25 @@ it('C3_F07 an open refusal cannot hold a condom that does not exist yet', () =>
+   const ahead = structuredClone(open); ahead.player.actions.pending!.condom = items(ahead).nextItemId; expect(core.isLiveCharacterLifeSessionState(ahead)).toBe(false); expect(serializeCharacterLifeSave(ahead).success).toBe(false);
+   expect(core.isLiveCharacterLifeSessionState(ok(open, 'DESTROY_ITEM', { itemId: condom }))).toBe(true);
+ });
++it('C3_F08 the public dispatcher reads a command once, so it buys what the button showed', () => {
++  const s = edit(clinic(), next => { next.player.purse.moneyMilli = 1_000; }), rich = clinic();
++  const shifty = (at: S, target: Record<string, unknown>, key: string, later: unknown) => { let reads = 0; return new Proxy({ expectedRevision: at.city.revision, ...target }, { getOwnPropertyDescriptor: (raw, name) => {
++    const field = Reflect.getOwnPropertyDescriptor(raw, name); return name === key && field && ++reads > 1 ? { ...field, value: later } : field; } }); };
++  const water = { type: 'BUY_DRUG', tileId: SHOP, defId: 'water' };
++  for (const at of [s, rich]) {
++    expect(giftAvailability(at, shifty(at, water, 'defId', 'mindbreak-potion'))).toBeNull(); const r = executeCharacterLifeCommand(at, shifty(at, water, 'defId', 'mindbreak-potion'));
++    expect(r.success && [items(r.next).materials.water, items(r.next).consumables, at.player.purse.moneyMilli - r.next.player.purse.moneyMilli]).toStrictEqual([1, [], core.ITEM_CATALOG.water.basePriceMilli]);
++  }
++  const posted = executeCharacterLifeCommand(rich, shifty(rich, { type: 'ASSIGN_NPC', npcId: id(rich), tileId: SHOP }, 'tileId', HOSPITAL)); expect(posted.success && her(posted.next).postTileId).toBe(SHOP);
++  expect(careAvailability(rich, 'BUY_CARE', { type: 'BUY_DRUG', expectedRevision: rich.city.revision, tileId: SHOP, defId: 'ointment-1' })?.code).toBe('INVALID_COMMAND');
++});
++it('C3_F10 the book of last week gives way, and a new line is never the one that goes', () => {
++  const busy = (s: S) => { let now = s; for (let turn = 0; turn < 10; turn++) now = succeeded(succeeded(now, 'ASSIGN_NPC', { npcId: id(now), tileId: SHOP }).next, 'UNASSIGN_NPC', { npcId: id(now) }).next; return reload(now); };
++  const start = edit(clinic(), next => { hold(next, 'lust-book'); }), week = start.city.world.week, next = busy(end(ok(start, 'GIVE_ITEM', { itemId: items(start).consumables[0].id, npcId: id(start) })).next);
++  expect(her(next).life.history.recent).toStrictEqual(Array.from({ length: 20 }, (_, index) => ({ week: week + 1, kind: index % 2 ? 'post-cleared' : 'post-assigned' })));
++  const book = { week, kind: 'Read the Lust Book' }, full = edit(start, row => { her(row).life.history.recent = Array.from({ length: 20 }, () => ({ ...book })); });
++  const after = her(succeeded(full, 'ASSIGN_NPC', { npcId: id(full), tileId: SHOP }).next).life.history.recent; expect(after).toStrictEqual([...Array.from({ length: 19 }, () => book), { week, kind: 'post-assigned' }]);
++  // End Week itself can clear a post before it has read the book.
++  const lines = [book, ...Array.from({ length: 19 }, (_, index) => ({ week, kind: 'x' + index }))], life = (closing?: boolean) => { const own = structuredClone(her(start).life); own.history.recent = structuredClone(lines); recordNpcLifeEvent(own, week + 1, 'post-cleared', closing); return own.history.recent[0]; };
++  expect([life(true), life()]).toStrictEqual([book, { week, kind: 'x0' }]);
++});
