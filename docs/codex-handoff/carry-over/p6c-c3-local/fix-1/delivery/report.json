@@ -1,0 +1,274 @@
+{
+  "status": "BUILDER_COMPLETE",
+  "branch": "feat/p6c-c3",
+  "head": "81539a039b4e46feca0d186ae8ed136cd3dabd7c",
+  "tree": "bf41881160fa034bc040d7e4b232e91a252015ec",
+  "base": "3557d60a5d36a8edce3823d46c26b86d5dfb43a0",
+  "testCommit": "2757a6aff68b0dd6a9c957b31dc17520394b0df3",
+  "briefCommit": "e9f180347b688d53a200b5623fa4dc7051900b0a",
+  "correction6Commit": "b9a9f92d6288e3ce044dbd75e4965e95713c6951",
+  "ownerApproval": "Duyệt thêm 3 file",
+  "pr": "https://github.com/tanntran2000/Build-Settlement/pull/162",
+  "red": {
+    "head": "3557d60a5d36a8edce3823d46c26b86d5dfb43a0",
+    "tree": "891919873cd83dace44430c7b9a304f915597170",
+    "tests": {
+      "failed": 7,
+      "passed": 157,
+      "total": 164,
+      "files": 2,
+      "exit": 1
+    },
+    "typecheckExit": 2
+  },
+  "green": {
+    "headBeforeProductCommit": "2757a6aff68b0dd6a9c957b31dc17520394b0df3",
+    "tree": "bf41881160fa034bc040d7e4b232e91a252015ec",
+    "passed": 164,
+    "files": 2,
+    "exit": 0
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 2,
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 3,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 4,
+      "command": [
+        "npm",
+        "run",
+        "check:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 5,
+      "command": [
+        "npm",
+        "run",
+        "test:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 6,
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 7,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "unit": {
+    "passed": 5709,
+    "total": 5709,
+    "files": 237,
+    "exit": 0
+  },
+  "findings": [
+    {
+      "id": "F1",
+      "fix": "Love settles before wages and posts",
+      "test": "C3_F01",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "F2",
+      "fix": "Key checks repeat the original key observations",
+      "test": "C3_F02",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "F3",
+      "fix": "Commands snapshot plain data; getters remain unread",
+      "test": "C3_F03",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "F4",
+      "fix": "Buttons preflight revision, item id and duration arithmetic",
+      "test": "C3_F04",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "F5",
+      "fix": "An explicit undefined condom is refused",
+      "test": "C3_F05",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "F6",
+      "fix": "Recent-history writers retain the book through weekly settlement",
+      "test": "C3_F06",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "F7",
+      "fix": "Pending condom ids must be below nextItemId",
+      "test": "C3_F07",
+      "localRegression": "RED → GREEN"
+    }
+  ],
+  "timing": [
+    {
+      "file": "timing-1.json",
+      "head": "81539a039b4e46feca0d186ae8ed136cd3dabd7c",
+      "tree": "bf41881160fa034bc040d7e4b232e91a252015ec",
+      "met": true,
+      "rows": [
+        {
+          "case": "ordinary",
+          "medianMs": 26.65679999999975,
+          "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3"
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 27.326199999999517,
+          "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935"
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 37.31825000000026,
+          "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+        }
+      ]
+    },
+    {
+      "file": "timing-2.json",
+      "head": "81539a039b4e46feca0d186ae8ed136cd3dabd7c",
+      "tree": "bf41881160fa034bc040d7e4b232e91a252015ec",
+      "met": true,
+      "rows": [
+        {
+          "case": "ordinary",
+          "medianMs": 27.012950000000046,
+          "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3"
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 27.233949999999822,
+          "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935"
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 37.55844999999863,
+          "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+        }
+      ]
+    }
+  ],
+  "gateProvenance": {
+    "headBeforeProductCommit": "2757a6aff68b0dd6a9c957b31dc17520394b0df3",
+    "tree": "bf41881160fa034bc040d7e4b232e91a252015ec",
+    "finalCommitTreeIdentical": true,
+    "reason": "The binding brief orders gates before the product commit. Final exact-head cloud review/testing remains pending."
+  },
+  "scope": {
+    "testPaths": 2,
+    "productPaths": 10,
+    "newTests": 7,
+    "existingAssertionsChanged": false,
+    "changed": [
+      {
+        "status": "M",
+        "path": "packages/core/src/character/validate.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/domain/__tests__/canonical-state.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/domain/canonical-state.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/world/npc-life.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/npc-gift-command.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/character-life-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/household-week.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-care-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-gift-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-interaction-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-life-week.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-ntr-week.ts"
+      }
+    ]
+  },
+  "helperCorrection": "The Step 0 source reader mistakenly trimmed the blank first line of canonical-state.ts; changed it to read stdout verbatim. All base contexts matched after correction. No worktree or patch changes occurred during that correction.",
+  "environment": {
+    "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "retainedReason": "Contains the clean pushed fix-1 head and installed tooling for the Tester handoff.",
+    "newWorktrees": 0,
+    "otherWorktrees": "untouched",
+    "storageReclaimedBytes": 0
+  },
+  "notRun": [
+    "browser",
+    "full local smoke",
+    "PR creation, edits, review or merge"
+  ],
+  "pending": [
+    "Cloud Tester at final exact head",
+    "Independent G4 re-review"
+  ],
+  "utc": "2026-12-24T12:12:58.157Z"
+}
