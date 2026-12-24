@@ -52,6 +52,26 @@ export function checkHeadcount(before: CharacterLifeSessionState, raw: unknown,
     : failure('P1', `Headcount components disagree with ${type} budget.`);
 }
 
+// Independent oracle for what an NPC wears over End Week: one closed week for each piece, and no piece lost.
+export function checkGear(before: CharacterLifeSessionState, next: CharacterLifeSessionState): GuardFailure | null {
+  const slots = ['nipple', 'vagina', 'anus', 'mouth'] as const, items = next.city.society!.items;
+  const free = new Set([...items.inventory, ...items.storage.map(row => row.item)].map(item => item.id));
+  for (const npc of next.npcs) {
+    const id = npc.character.id, old = before.npcs.find(row => row.character.id === id);
+    const worn = before.city.society!.items.equipped[id] ?? {}, kept = new Set(Object.values(items.equipped[id] ?? {}).map(item => item.id));
+    if (!old) return failure('P1', 'An NPC arrived during End Week.');
+    for (const slot of slots) {
+      const item = worn[slot], record = old.condition.gear[slot], closed = npc.condition.gear[slot];
+      if (item ? closed?.itemId !== item.id || closed.weeks !== (record?.itemId === item.id ? record.weeks + 1 : 1) : closed !== null)
+        return failure('P1', 'NPC gear weeks do not follow what she wore.');
+    }
+    if (Object.values(worn).some(item => !kept.has(item.id) && !free.has(item.id)) || [...kept].some(item => !Object.values(worn).some(row => row.id === item)))
+      return failure('P1', 'An NPC lost or gained a worn piece at End Week.');
+    if (npc.condition.lustOpen !== npc.life.lust) return failure('P1', 'NPC opening Lust was not recorded at End Week.');
+  }
+  return null;
+}
+
 // This checker has no run position; the loop attaches its one-based step.
 export function checkStep(before: CharacterLifeSessionState, beforeText: string,
   result: CharacterLifeCommandResult | { thrown: unknown }, observe: boolean): GuardFailure | null {
@@ -60,6 +80,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
       return failure('P1', 'Successful command returned an invalid live session.');
     const ntrFailure = checkNtrInvariants(result.next);
     if (ntrFailure) return ntrFailure;
+    const gearFailure = result.next.city.world.week === before.city.world.week + 1 ? checkGear(before, result.next) : null;
+    if (gearFailure) return gearFailure;
     if (result.next.city.phase === 'planning') {
       try {
         const decoded = deserializeCharacterLifeSave(saveText(result.next));
