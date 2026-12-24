@@ -298,3 +298,13 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 | `recipes-catalog.test.ts`, `adult-items.test.ts` C1_I02 | 62 → 88 recipes; the 62 old ones keep their hash; the 26 new ones are listed one by one | Correction 1.1 |
 | `crafting-view.test.ts`, `mansion-review-r3.test.ts` | with 2 iron the Smithy also offers the Nipple Ring | Correction 1.1 |
 | `guard-bot.test.ts`, `guard-bot-self.test.ts` | 56 → 59 command types | C3.1, C3.2 |
+
+**Correction 6 (Orchestrator, 2026-12-24, after the review TASK-42 of PR #162).** No rule and no number of the spec changes; no existing assertion changes. Asked whether C3 may use three more product files for findings 6 and 7, the owner (Tân) answered, verbatim: "Duyệt thêm 3 file".
+
+1. **Three more product files in C3:** `simulation/src/npc-life-week.ts`, `simulation/src/npc-ntr-week.ts` (both write recent history) and `core/src/character/validate.ts`.
+2. **Love** is settled on the opening session of End Week, before wages, posts and everything else (replaces the place given in Correction 5.6).
+3. **Key check:** the keys are counted, and for an ordered check compared, in further looks again, as before C3.0. It stays one plain loop per look.
+4. **Commands** for shops, care and gifts are copied once as plain data; the button and the command read the copy. A button also refuses what could not be counted (revision, item number, last week).
+5. **A condom field without an id** is a missing condom.
+6. **Recent history:** `addRecent` in `core/src/world/npc-life.ts` keeps the book of this week until End Week has read it, and drops the oldest other line.
+7. **Saves:** the condom of an open refusal must have a number below the next item number; an older one may be gone.
