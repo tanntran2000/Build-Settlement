@@ -1,7 +1,7 @@
 import {
   ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, type BodyRegion, type CharacterLifeSessionState, type SexPart, type WorldNpc,
 } from '@haven/core';
-import { executeCharacterLifeCommand } from '@haven/simulation';
+import { careAvailability } from '@haven/simulation';
 import { describeSections, NPC_TEXTS, REGION_NAMES } from './npc-descriptions.js';
 import { formatMilli } from './milli-format.js';
 
@@ -43,8 +43,8 @@ export type BodyMapRegion = NonNullable<ReturnType<typeof npcBodyMapView>>['regi
 // part null asks about perfume, which is not used on one body part.
 export function careActions(session: CharacterLifeSessionState, npcId: string, part: SexPart | null): CareAction[] {
   const ask = (key: string, label: string, type: CareAction['type'], fields: Record<string, unknown>): CareAction => {
-    const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
-    return { key, label, reason: result.success ? null : result.error.message, type, fields };
+    const refusal = careAvailability(session, type, { type, expectedRevision: session.city.revision, ...fields });
+    return { key, label, reason: refusal?.message ?? null, type, fields };
   };
   const { consumables } = session.city.society!.items, { ointment, perfume, surgery } = NPC_CONDITION.care;
   const items = Object.keys(part ? ointment : perfume).flatMap(defId => {

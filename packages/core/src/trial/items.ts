@@ -1,6 +1,7 @@
 import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
 import { npcCityPostActive } from '../mansion/rules.js';
 import { ntrPostSkills } from '../ntr/rules.js';
+import type { WorldNpc } from '../world/npc.js';
 import json from '../data/items.json' with { type: 'json' };
 import { deepFreeze, validateItems } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
@@ -56,7 +57,7 @@ export interface ItemsState {
   workshops?:Record<string,Workshop>;
 }
 export interface ItemWeekContext { postSkills:Record<string,Skills>;postTraits:Record<string,string[]>;playerSkills:Skills;playerTraits:string[];playerRegen:number }
-export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,drug:0x49544431});
+export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,steel:0x49545331,drug:0x49544431});
 export function itemRandom(seed:number,week:number,stream:keyof typeof ITEM_STREAM_SALT):()=>number {
   return createSeededRandom(mixSeed(mixSeed(seed,week),ITEM_STREAM_SALT[stream]));
 }
@@ -129,10 +130,12 @@ export const isWearable=(d:ItemDefinition):boolean=>['equipment','accessory','ou
 // Items made for one NPC never enter the Town Market, the weekly find or the Legendary rewards.
 export const isMarketItem=(d:ItemDefinition):boolean=>isWearable(d)&&!d.intimate;
 export const NPC_ONLY_SLOTS:readonly Slot[]=Object.freeze(['nipple','vagina','anus','mouth','bra','panties'] as const);
-export const isOpenItemSlot=(slot:unknown):slot is Slot=>['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set',...NPC_ONLY_SLOTS].includes(slot as string);
+const OPEN_SLOTS:ReadonlySet<unknown>=new Set(['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set',...NPC_ONLY_SLOTS]);
+export const isOpenItemSlot=(slot:unknown):slot is Slot=>OPEN_SLOTS.has(slot);
 const count=(v:unknown):v is number=>Number.isSafeInteger(v)&&(v as number)>=0;
 const plain=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&hasWeeklyKeys(v,Object.keys(v));
-const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys)&&Object.keys(v).every((key,i)=>key===keys[i]);
+const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys,true);
+const INSTANCE_KEYS=['id','defId'] as const;
 export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is ItemsState {
   try {
     const keys=['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf'];
@@ -140,7 +143,7 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is 
     if(!orderedKeys(raw,keys)||!count(raw.nextItemId)||raw.nextItemId<1)return false;
     const nextItemId=raw.nextItemId,ids=new Set<number>();
     const instance=(v:unknown,category:'wearable'|'consumable'|'any'):v is ItemInstance=>{
-      if(!orderedKeys(v,['id','defId'])||!count(v.id)||v.id<1||v.id>=nextItemId||ids.has(v.id)||typeof v.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,v.defId))return false;
+      if(!orderedKeys(v,INSTANCE_KEYS)||!count(v.id)||v.id<1||v.id>=nextItemId||ids.has(v.id)||typeof v.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,v.defId))return false;
       const d=ITEM_CATALOG[v.defId];if(!isWearable(d)&&d.category!=='consumable')return false;
       if(category==='wearable'&&!isWearable(d)||category==='consumable'&&d.category!=='consumable')return false;
       ids.add(v.id);return true;
@@ -162,9 +165,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is 
     }
     if(!plain(raw.materials)||!Object.entries(raw.materials).every(([id,n])=>Object.hasOwn(ITEM_CATALOG,id)&&ITEM_CATALOG[id].category==='material'&&count(n)&&n>=1&&n<=ITEM_TRIAL.stackCap))return false;
     if(!plain(raw.equipped))return false;
+    const known=new Set(characterIds);
     const ownerFirstIds:[string,number][]=[];
     for(const [characterId,worn] of Object.entries(raw.equipped)){
-      if(!characterIds.includes(characterId)||!plain(worn)||!Object.keys(worn).length)return false;
+      if(!known.has(characterId)||!plain(worn)||!Object.keys(worn).length)return false;
       if(Object.hasOwn(worn,'set')&&['top','bottom','shoes'].some(s=>Object.hasOwn(worn,s)))return false;
       let previousWornId=0;
       for(const [slot,item] of Object.entries(worn)){
@@ -238,6 +242,11 @@ export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socia
   if(worn.some(d=>d.slot==='mouth')&&postTypeId!==undefined&&NPC_CONDITION.workGroups.trade.includes(postTypeId))result.negotiation=Math.max(0,result.negotiation+NPC_CONDITION.gear.gag.negotiation);
   return result;
 }
+// Her own skills, with the strength a Berserker Potion lends her while it works. Item bonuses come on top, up to 100.
+export function npcSkills(npc: WorldNpc): Skills {
+  const { skills } = npc.character;
+  return npc.condition.berserkUntil === null ? skills : { ...skills, combat: skills.combat + NPC_CONDITION.potions['berserker-potion'].combat };
+}
 export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeekContext {
   const equipped=session.city.society!.items.equipped;
   const definitions=(id:string)=>Object.values(Object.hasOwn(equipped,id)?equipped[id]:{}).map(i=>ITEM_CATALOG[i.defId]);
@@ -245,7 +254,7 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
-    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npcSkills(npc),worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
     if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
   }
   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),

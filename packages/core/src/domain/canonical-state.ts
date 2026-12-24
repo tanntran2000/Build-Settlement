@@ -27,9 +27,22 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
   });
 }
 
-export function hasWeeklyKeys(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
+// A plain object with exactly these keys, each an enumerable data property. Every state check runs through here, so it walks the keys once.
+// With ordered set they must also come in this order.
+export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
   try {
-    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+    if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+    const prototype = Object.getPrototypeOf(value);
+    if (prototype !== Object.prototype && prototype !== null) return false;
+    const own = Reflect.ownKeys(value);
+    if (own.length !== keys.length) return false;
+    for (let index = 0; index < own.length; index++) {
+      const key = own[index];
+      if (typeof key !== "string") return false;
+      const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
+      if (!descriptor.enumerable || !("value" in descriptor) || key !== keys[index] && (ordered || !Object.hasOwn(value, keys[index]))) return false;
+    }
+    return true;
   } catch { return false; }
 }
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;

@@ -83,6 +83,7 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
     ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
+    ['Love Potion', npc.condition.doses.love === session.city.world.week ? NPC_CONDITION.potions['love-potion'].consent : 0],
     ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
     ['underwear', action === 'intimacy' ? NPC_CONDITION.gear.underwearConsent * underwear(session, npc).pieces : 0],
   ], rules.consent.clamp);

@@ -5,7 +5,7 @@ import {
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
 import { trialSafe } from './tile-trial-week.js';
-import { completeConsentAction, GAGGED, isInteractionPart } from './npc-interaction-command.js';
+import { completeConsentAction, GAGGED, heldCondom, isInteractionPart, NO_CONDOM } from './npc-interaction-command.js';
 
 const rules = P7B_TRIAL.household;
 const [statMin, statMax] = P7B_TRIAL.statRange;
@@ -43,6 +43,15 @@ export function payNpcWages(session: CharacterLifeSessionState): {
   if (gold === opening) return { session: npcs === session.npcs ? session : { ...session, npcs }, report };
   const settlements = { ...world.settlements, [id]: { ...settlement, inventory: { ...settlement.inventory, gold } } };
   return { session: { ...session, city: { ...city, world: { ...world, settlements } }, npcs }, report };
+}
+
+// The affection of a Love Potion goes away before anything in End Week reads it. The caller owns these NPCs.
+export function settleLove(npcs: readonly WorldNpc[]): void {
+  for (const npc of npcs) if (npc.condition.loveGain > 0) {
+    const relationship = npc.character.relationshipToPlayer;
+    npc.character = { ...npc.character, relationshipToPlayer: { ...relationship, affection: Math.max(0, relationship.affection - npc.condition.loveGain) } };
+    npc.condition = { ...npc.condition, loveGain: 0 };
+  }
 }
 
 // Character Life owns these detached NPCs after runNpcLifeWeek. Their order still matches the opening roster.
@@ -103,7 +112,7 @@ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ s
 
 const unavailable = (code: string, message: string) => ({ code, message });
 
-export function requestAnswerAvailability(session: CharacterLifeSessionState, npcId: string, choice: string, part?: unknown, hasPart = part !== undefined): { code: string; message: string } | null {
+export function requestAnswerAvailability(session: CharacterLifeSessionState, npcId: string, choice: string, part?: unknown, hasPart = part !== undefined, condom?: unknown): { code: string; message: string } | null {
   if (session.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
   const index = session.npcs.findIndex(npc => npc.character.id === npcId);
   const notice = session.npcs[index]?.household.notice;
@@ -118,18 +127,21 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
       if (actionPointsLeft(session) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
       if (!isInteractionPart(part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
       if (part === 'mouth' && isGagged(session, session.npcs[index])) return GAGGED;
+      if (condom !== undefined && !heldCondom(session, condom)) return NO_CONDOM;
     } else if (hasPart) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
   return null;
 }
 
 export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
-  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]))
+  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'condom') ? ['condom'] : [])]))
     return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
   const npcId = raw.npcId, choice = typeof npcId === 'string' ? raw.choice : undefined;
   if (typeof npcId !== 'string' || typeof choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
   const part = raw.part;
-  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'));
+  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'), raw.condom);
+  if (!refusal && Object.hasOwn(raw, 'condom') && (choice !== 'accept' || session.npcs.find(npc => npc.character.id === npcId)!.household.notice !== 'request'))
+    return fail('INVALID_COMMAND', 'A condom is only for Intimacy.');
   if (refusal) return { success: false, error: refusal };
   const index = session.npcs.findIndex(npc => npc.character.id === npcId);
   const notice = session.npcs[index].household.notice;
@@ -140,7 +152,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
       const npc = next.npcs[index];
       if (choice === 'accept') {
         const seq = next.player.actions.entries.length;
-        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq);
+        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq, false, 'tavern', raw.condom as number | undefined);
         next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
       } else if (!npc.ntr.letGo) {
         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);

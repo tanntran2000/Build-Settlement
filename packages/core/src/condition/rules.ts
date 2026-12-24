@@ -68,6 +68,7 @@ export function harassmentPercent(session: CharacterLifeSessionState, npc: World
   const scent = npcScent(npc, outfit.style === 'lewd') === 'alluring' ? NPC_CONDITION.scent.alluring.harassmentPercent : 0;
   return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor);
 }
+export const isCondom = (defId: string): boolean => defId === 'condom' || Object.hasOwn(NPC_CONDITION.condoms, defId);
 export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
   const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;
   if (npc.life.arousal < rules.arousalMin) return null;

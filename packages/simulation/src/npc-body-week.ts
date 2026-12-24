@@ -28,7 +28,7 @@ function exposedState(outfit: NpcOutfit): string | null {
 // What she wears when the week closes counts for the whole week.
 function settleOutfit(session: CharacterLifeSessionState, npc: WorldNpc, worn: readonly WornGear[]): { state: string | null; bored: boolean } {
   const outfit = npcOutfit(session, npc), effect = outfitWeek(npc, outfit), relationship = npc.character.relationshipToPlayer;
-  const gear = gearWeek(session, npc, worn), boredom = boredomWeek(session, npc);
+  const gear = gearWeek(session, npc, worn), boredom = boredomWeek(session, npc, worn);
   const add = (value: number, delta: number) => delta ? Math.min(100, Math.max(0, Math.trunc(value + delta))) : value;
   npc.life.stress = add(npc.life.stress, effect.stress + gear.stress + boredom.stress);
   npc.life.arousal = add(npc.life.arousal, effect.arousal + gear.arousal);
@@ -48,6 +48,7 @@ function closedGear(npc: WorldNpc, worn: readonly WornGear[]): NpcCondition['gea
 function settleLust(npc: WorldNpc, worn: readonly WornGear[], gear: NpcCondition['gear'], week: number): void {
   const rules = NPC_CONDITION.lust, { life } = npc;
   const stimulated = npc.interaction.lastActionWeek.intimacy === week || npc.condition.doses.lust === week ||
+    npc.condition.bookWeek === week && npc.life.history.recent.some(row => row.week === week && row.kind === `Read the ${ITEM_CATALOG['lust-book'].name}`) ||
     worn.some(row => row.intimate.type !== 'underwear');
   if (Object.values(gear).some(row => row !== null && row.weeks >= NPC_CONDITION.gear.longWeek)) life.lust = Math.min(100, Math.trunc(life.lust + rules.longWear));
   else if (!stimulated && life.lust > life.lustBase) life.lust = Math.max(life.lustBase, Math.trunc(life.lust - rules.drift));
@@ -120,6 +121,10 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
     const smells = rise >= lust.riseMin && npcLifeRandom(input.seed, `pheromone:${week}:${id}`)() < Math.min(lust.capPercent, rise * lust.percentPerPoint) / 100;
     const off = takeOff(session, npc, worn, bored, week, input.seed);
     if (off) rows.push({ npcId: id, ...off });
+    if (npc.condition.berserkUntil !== null && npc.condition.berserkUntil < input.week) {
+      npc.life.stress = Math.min(100, npc.life.stress + NPC_CONDITION.potions['berserker-potion'].stressAfter);
+      rows.push({ npcId: id, line: 'potion', text: NPC_CONDITION.text.berserk.replaceAll('{name}', name) });
+    }
     if (smells) rows.push({ npcId: id, line: 'pheromone', text: NPC_CONDITION.text.pheromone.replaceAll('{name}', name) });
     const { perfume, marks, pheromoneUntil, berserkUntil } = npc.condition, lasting = (until: number | null) => until !== null && until >= input.week ? until : null;
     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),

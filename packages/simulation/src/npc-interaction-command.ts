@@ -1,7 +1,7 @@
 import {
-  actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isGagged, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
-  type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
+  actionPointsLeft, actionRoll, addBody, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
+  type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { markForcedAction } from './npc-body-week.js';
@@ -12,6 +12,10 @@ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ s
 export type InteractionUnavailable = { code: string; message: string };
 const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
 export const GAGGED = unavailable('GAGGED', 'She cannot answer with the gag on.');
+export const NO_CONDOM = unavailable('NO_CONDOM', 'Select a condom in the inventory.');
+export function heldCondom(session: CharacterLifeSessionState, itemId: unknown): ItemInstance | undefined {
+  return session.city.society!.items.consumables.find(item => item.id === itemId && isCondom(item.defId));
+}
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
 
 function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
@@ -32,6 +36,19 @@ function harshResentment(session: CharacterLifeSessionState, opening: CharacterL
 export function isInteractionPart(part: unknown): part is SexPart {
   return typeof part === 'string' && Object.hasOwn(NPC_INTERACTION.actions.intimacy.mindByPart, part);
 }
+// She keeps nothing of it: the used one goes to the inventory, or away when that is full.
+function useCondom(session: CharacterLifeSessionState, npc: WorldNpc, condom: ItemInstance): void {
+  const { items } = session.city.society!, effects = NPC_CONDITION.condoms;
+  items.consumables = items.consumables.filter(item => item !== condom);
+  if (Object.hasOwn(effects, condom.defId)) {
+    const effect = effects[condom.defId as keyof typeof effects];
+    npc.life.lust = clamp(npc.life.lust + effect.lust);
+    npc.life.arousal = effect.arousal;
+  }
+  if (items.inventory.length >= ITEM_TRIAL.inventoryCap) return;
+  items.inventory.push({ id: items.nextItemId, defId: 'used-condom' });
+  items.nextItemId = trialSafe(items.nextItemId + 1);
+}
 function incrementHistory(npc: WorldNpc, key: string): void {
   const counters = npc.life.history.counters;
   const previous = Object.hasOwn(counters, key) ? counters[key] : 0;
@@ -45,7 +62,7 @@ function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 
 // The caller owns a detached session. Requests and successful force use these
 // same action effects and the same experience stream as voluntary completion.
 export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
-  action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern'): void {
+  action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern', condomId?: number): void {
   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
   const outfit = npcOutfit(session, npc);
   if (action === 'date') {
@@ -62,13 +79,7 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
       relationship.affection = clamp(relationship.affection + NPC_CONDITION.scent.alluring.intimacyAffection);
     const intimacy = rules.actions.intimacy, [min, max] = intimacy.sexExp;
     const gain = min + Math.floor(npcLifeRandom(session.city.world.worldMetadata.worldSeed, `act:${week}:${seq}:sexExp`)() * (max - min + 1));
-    const entry = npc.life.sexExp[part], tiers = ['novice', 'professional', 'expert'] as const;
-    entry.exp += gain;
-    while (entry.level !== 'expert' && entry.exp >= P7A_TRIAL.sexExpCaps[entry.level]) {
-      entry.exp -= P7A_TRIAL.sexExpCaps[entry.level];
-      entry.level = tiers[tiers.indexOf(entry.level) + 1];
-    }
-    entry.exp = Math.min(entry.exp, P7A_TRIAL.sexExpCaps[entry.level]);
+    addSexExp(npc.life, part, gain);
     npc.life.arousal = 0;
     npc.life.lust = clamp(npc.life.lust + intimacy.lust);
     npc.life.mind = clamp(npc.life.mind + intimacy.mindByPart[part]);
@@ -85,7 +96,10 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
         load += wear.extraLoad;
       }
     }
-    addPartLoad(npc, part, load);
+    // A condom that is gone by now changes nothing: the act goes on without it.
+    const condom = condomId === undefined ? undefined : heldCondom(session, condomId);
+    if (condom) useCondom(session, npc, condom);
+    else addPartLoad(npc, part, load);
   }
   npc.character.needs.intimacy = 100;
   npc.interaction.lastActionWeek[action] = week;
@@ -123,7 +137,13 @@ export function refusalAnswerAvailability(state: CharacterLifeSessionState, choi
   return null;
 }
 
-export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern', part?: unknown): InteractionUnavailable | null {
+// A gift comes from the inventory or from the temporary storage.
+function giftItem(session: CharacterLifeSessionState, itemId: unknown): ItemInstance | undefined {
+  const { inventory, consumables, storage } = session.city.society!.items;
+  return [...inventory, ...consumables, ...storage.map(row => row.item)].find(item => item.id === itemId);
+}
+
+export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern', part?: unknown, condom?: unknown): InteractionUnavailable | null {
   if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
   if (state.player.actions.pending) return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
@@ -144,8 +164,8 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
     if (source.interaction.orderedRest) return unavailable('REST_USED', 'This NPC is already resting this week.');
     if (source.postTileId === null) return unavailable('NO_CITY_POST', 'This NPC has no city post.');
   }
-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
-  if (action === 'gift' && storageIndex < 0) return unavailable('NO_ITEM', 'Select an item in storage.');
+  if (condom !== undefined && !heldCondom(state, condom)) return NO_CONDOM;
+  if (action === 'gift' && !giftItem(state, itemId)) return unavailable('NO_ITEM', 'Select an item in storage.');
   return null;
 }
 
@@ -166,7 +186,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
       const force = NPC_INTERACTION.force;
       const effects = [['tenderness', NPC_INTERACTION.traits.tenderness.resentmentMultiplier]] as const;
       if (success) {
-        completeConsentAction(next, npc, pending.action, pending.part, pending.seq, true, pending.venue ?? 'tavern');
+        completeConsentAction(next, npc, pending.action, pending.part, pending.seq, true, pending.venue ?? 'tavern', pending.condom);
         relationship.fear = clamp(relationship.fear + force.success.fear);
         relationship.resentment = clamp(relationship.resentment + interactionDelta(npc, force.success.resentment, effects));
         relationship.trust = clamp(relationship.trust + force.success.trust);
@@ -195,7 +215,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
 
 export function executeNpcInteractionCommand(state: CharacterLifeSessionState, raw: Record<string, unknown>): CharacterLifeCommandResult {
   const { action } = raw;
-  const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'venue') ? ['venue'] : [])];
+  const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'venue') ? ['venue'] : []), ...(action === 'intimacy' && Object.hasOwn(raw, 'condom') ? ['condom'] : [])];
   if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
     return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
   if (Object.hasOwn(raw, 'venue') && (action !== 'date' || (raw.venue !== 'tavern' && raw.venue !== 'brothel')))
@@ -205,11 +225,10 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
   if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
-  const { npcId, itemId } = raw;
-  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart);
+  const { npcId, itemId, condom } = raw;
+  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart, condom);
   if (refusal) return { success: false, error: refusal };
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
   try {
     const next = structuredClone(state);
     next.npcs = next.npcs.map(npc => structuredClone(npc));
@@ -224,20 +243,23 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
         npcLifeRandom(next.city.world.worldMetadata.worldSeed, 'ntr-refuse:' + week + ':' + npc.character.id + ':' + seq)() < NPC_NTR.tierBehaviour.corrupted.refusePercent / 100;
       const success = !outright && actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
       next.player.actions.entries.push({ seq, action, npcId: npc.character.id, outcome: success ? 'done' : 'refused' });
-      if (success) completeConsentAction(next, npc, action, part, seq, false, venue);
-      else next.player.actions.pending = { seq, npcId: npc.character.id, action, part, ...(action === 'date' && venue === 'brothel' ? { venue } : {}) };
+      if (success) completeConsentAction(next, npc, action, part, seq, false, venue, condom as number | undefined);
+      else next.player.actions.pending = { seq, npcId: npc.character.id, action, part, ...(action === 'date' && venue === 'brothel' ? { venue } : {}), ...(condom === undefined ? {} : { condom: condom as number }) };
     } else {
       if (action === 'talk') {
         const effects = [['tenderness', kind], ['greedy', rules.traits.greedy.talkMultiplier]] as const;
         relationship.familiarity = clamp(relationship.familiarity + scale(rules.actions.talk.familiarity, effects));
         relationship.trust = clamp(relationship.trust + scale(rules.actions.talk.trust, effects));
       } else if (action === 'gift') {
-        const items = next.city.society!.items, rarity = ITEM_CATALOG[items.storage[storageIndex].item.defId].rarity;
+        const items = next.city.society!.items, { defId } = giftItem(next, itemId)!, { rarity } = ITEM_CATALOG[defId], { stones } = NPC_CONDITION;
         const affection = rules.actions.gift.affectionByRarity[rarity];
         const effects = [['greedy', rules.traits.greedy.giftMultiplier]] as const;
         relationship.affection = darkTier > 0 ? interactionStat(npc, relationship.affection, affection, effects, kindPercent)
           : clamp(relationship.affection + scale(affection, effects));
-        items.storage.splice(storageIndex, 1);
+        if (Object.hasOwn(stones, defId)) npc.life.mind = clamp(npc.life.mind + stones[defId as keyof typeof stones]);
+        items.inventory = items.inventory.filter(item => item.id !== itemId);
+        items.consumables = items.consumables.filter(item => item.id !== itemId);
+        items.storage = items.storage.filter(row => row.item.id !== itemId);
       } else if (action === 'praise') {
         const effects = [['tenderness', kind], ['proud', rules.traits.proud.praiseMultiplier]] as const;
         relationship.respect = darkTier > 0 ? interactionStat(npc, relationship.respect, rules.actions.praise.respect, effects, kindPercent)

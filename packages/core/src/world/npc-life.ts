@@ -31,6 +31,17 @@ export function npcLifeRandom(seed: number, salt: string): () => number {
   return createSeededRandom((seed ^ hash ^ 0x4e504c31) >>> 0);
 }
 
+// Adds Sex-exp to one part; a full level passes the rest on to the next one.
+export function addSexExp(life: NpcLife, part: SexPart, gain: number): void {
+  const entry = life.sexExp[part], levels = ['novice', 'professional', 'expert'] as const;
+  entry.exp += gain;
+  while (entry.level !== 'expert' && entry.exp >= P7A_TRIAL.sexExpCaps[entry.level]) {
+    entry.exp -= P7A_TRIAL.sexExpCaps[entry.level];
+    entry.level = levels[levels.indexOf(entry.level) + 1];
+  }
+  entry.exp = Math.min(entry.exp, P7A_TRIAL.sexExpCaps[entry.level]);
+}
+
 export function createNpcLife(seed: number, npcId: string, age: number): NpcLife {
   const random = npcLifeRandom(seed, npcId);
   const range = ([min, max]: readonly [number, number]) => min + Math.floor(random() * (max - min + 1));
