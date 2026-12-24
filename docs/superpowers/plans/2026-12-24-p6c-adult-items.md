@@ -319,3 +319,9 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 
 1. This relaxes Correction 4.2 for C3: the limit stays 50 ms and counts on TUF. In the cloud, the head must not be slower than `main` when both are measured alternately in the same window.
 2. A separate small PR makes End Week faster before the lipstick package, which adds weekly work. It gets its own file list and approval.
+
+**Correction 9 (one copy for every command, 2026-12-24, after the review TASK-44 of PR #162).** TASK-44 found a third variant of a command that is read more than once, so work stopped under AGENTS §4 and the owner (Tân) was asked whether C3 may be fixed at the root, including the change of one check in an old test. He answered, verbatim: "Sửa tận gốc C3".
+
+1. **This replaces Correction 7.2.** The public dispatcher copies a command once, and every step after that gets the copy, city and post commands included. The lobby inside a law vote is copied the same way, because it was read several times.
+2. **One existing assertion changes:** `character-life-command.test.ts` compares the delegated command by content (`toEqual`) and no longer by identity (`toBe`).
+3. A new test sends all 59 command types through an object that refuses a second look, and wants the same answer as for the plain command.
