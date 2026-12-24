@@ -1,0 +1,483 @@
+TESTED_HEAD=560dc75337c1ee9612b3f0593b41c92fa31bdf20
+TESTED_TREE=435cc1352bedc4a2682d2d9533696bf2fb3dec2e
+
+UTC_START=2026-12-24T10:36:57.477Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/__tests__/recipes-catalog.test.ts","packages/core/src/condition/__tests__/gear.test.ts","packages/core/src/condition/__tests__/npc-condition-data.test.ts","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/core/src/trial/__tests__/adult-items.test.ts","packages/persistence/src/__tests__/upgrade-v19.test.ts","packages/simulation/src/__tests__/guard-bot-self.test.ts","packages/simulation/src/__tests__/npc-body-week.test.ts","packages/simulation/src/__tests__/npc-gear-week.test.ts","packages/simulation/src/__tests__/npc-gift-command.test.ts","packages/simulation/src/__tests__/npc-interaction-simple.test.ts","packages/ui/src/__tests__/crafting-view.test.ts","packages/ui/src/__tests__/mansion-review-r3.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/__tests__/recipes-catalog.test.ts packages/core/src/condition/__tests__/gear.test.ts packages/core/src/condition/__tests__/npc-condition-data.test.ts packages/core/src/domain/__tests__/canonical-state.test.ts packages/core/src/trial/__tests__/adult-items.test.ts packages/persistence/src/__tests__/upgrade-v19.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/npc-body-week.test.ts packages/simulation/src/__tests__/npc-gear-week.test.ts packages/simulation/src/__tests__/npc-gift-command.test.ts packages/simulation/src/__tests__/npc-interaction-simple.test.ts packages/ui/src/__tests__/crafting-view.test.ts packages/ui/src/__tests__/mansion-review-r3.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts (112 tests | 1 failed) 29ms
+     × C3_K01 accepts exactly the given keys, in any order unless the order counts 8ms
+ ❯ packages/core/src/__tests__/recipes-catalog.test.ts (49 tests | 3 failed) 163ms
+   × validates all 88 recipes and recursively freezes both public views 17ms
+   × contains 58 upgrades keeping slot and wearer with one matching material 4ms
+   × pins RECIPES and the exact CRAFT_TRIAL decision 5ms
+ ❯ packages/core/src/trial/__tests__/adult-items.test.ts (19 tests | 1 failed) 178ms
+   × C1_I02 gives the new goods 26 recipes and fixes their fees 9ms
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts (66 tests | 1 failed) 204ms
+   × D101 catalog equals the approved Decision 1 object 25ms
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts (0 test)
+ ❯ packages/ui/src/__tests__/mansion-review-r3.test.ts (3 tests | 3 failed) 166ms
+   × 'control 1' renders the actual WorkshopPanel after portable import 85ms
+   × 'R3-1 row 2' renders the actual WorkshopPanel after portable import 50ms
+   × 'control 3' renders the actual WorkshopPanel after portable import 29ms
+ ❯ packages/core/src/condition/__tests__/gear.test.ts (22 tests | 4 failed) 1230ms
+   × C2_G07 boredom gives nothing while it is switched off 8ms
+   × C2_G08 boredom: a Work set 13ms
+   × C2_G08 boredom: a Work set and a toy 8ms
+   × C2_G08 boredom: plain Casual 11ms
+ ❯ packages/ui/src/__tests__/crafting-view.test.ts (238 tests | 1 failed) 1005ms
+     × lists only owned and affordable Smithy recipes, grouped Refine / Upgrade without mutation 20ms
+ ❯ packages/persistence/src/__tests__/upgrade-v19.test.ts (23 tests | 1 failed) 1263ms
+   × C1_P10 ends the week for a loaded save whose potion effects run out 71ms
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts (16 tests | 1 failed) 1518ms
+   × C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set 30ms
+ ❯ packages/simulation/src/__tests__/npc-body-week.test.ts (79 tests | 3 failed) 1653ms
+   × D3_U01 braless at Mind 60, and a lifelong servant pays trust 2 and affection 1 once 15ms
+   × D3_U01 pantieless at Mind 60, and a lifelong servant pays trust 2 and affection 1 once 6ms
+   × D3_U01 both at Mind 60, and a lifelong servant pays trust 2 and affection 1 once 7ms
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests | 1 failed) 81727ms
+   × Gift consumes exactly the selected single item at each shipped rarity 187ms
+
+ Test Files  12 failed | 1 passed (13)
+      Tests  20 failed | 670 passed (690)
+   Start at  17:36:58
+   Duration  83.78s (transform 9.47s, setup 0ms, import 17.29s, tests 91.35s, environment 2ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts [ packages/simulation/src/__tests__/npc-gift-command.test.ts ]
+Error: Cannot find module '/packages/simulation/src/npc-gift-command.js' imported from C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1/packages/simulation/src/__tests__/npc-gift-command.test.ts
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:5:1
+      3| import { deserializeCharacterLifeSave, serializeCharacterLifeSave } fr…
+      4| import { careAvailability } from '../npc-care-command.js';
+      5| import { giftAvailability } from '../npc-gift-command.js';
+       | ^
+      6| import { runTileTrialWeek } from '../tile-trial-week.js';
+      7| import { command, populate, stock, succeeded, town } from './acquisiti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/21]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/__tests__/recipes-catalog.test.ts > validates all 88 recipes and recursively freezes both public views
+AssertionError: expected [ 'refine-silver', …(61) ] to have a length of 88 but got 62
+
+- Expected
++ Received
+
+- 88
++ 62
+
+ ❯ packages/core/src/__tests__/recipes-catalog.test.ts:77:37
+     75| it('validates all 88 recipes and recursively freezes both public views…
+     76|   const copy=load();expect(validation.validateRecipes(copy)).toEqual({…
+     77|   expect(Object.keys(core.RECIPES)).toHaveLength(88);
+       |                                     ^
+     78|   const frozen=(value:unknown)=>{if(value&&typeof value==='object'){ex…
+     79|   frozen(core.RECIPES);frozen(core.CRAFT_TRIAL);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/21]⎯
+
+ FAIL  packages/core/src/__tests__/recipes-catalog.test.ts > contains 58 upgrades keeping slot and wearer with one matching material
+AssertionError: expected [ [ …(2) ], …(51) ] to have a length of 58 but got 52
+
+- Expected
++ Received
+
+- 58
++ 52
+
+ ❯ packages/core/src/__tests__/recipes-catalog.test.ts:93:104
+     91| });
+     92| it('contains 58 upgrades keeping slot and wearer with one matching mat…
+     93|   load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.k…
+       |                                                                                                        ^
+     94|   for(const [id,r] of upgrade){
+     95|     expect(id).toBe(`upgrade-${r.output}`);expect(r.inputs).toHaveLeng…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/21]⎯
+
+ FAIL  packages/core/src/__tests__/recipes-catalog.test.ts > pins RECIPES and the exact CRAFT_TRIAL decision
+AssertionError: expected {} to deeply equal { …(26) }
+
+- Expected
++ Received
+
+- {
+-   "make-berserker-potion": "red-leaf + green-leaf + green-leaf",
+-   "make-black-paint": "water + black-powder",
+-   "make-book": "paper + paper",
+-   "make-bullet-vibrator": "rubber + iron",
+-   "make-buttplug": "black-paint + rubber",
+-   "make-condom": "rubber + rubber",
+-   "make-dildo": "steel + rubber",
+-   "make-gem-buttplug": "buttplug + amethyst",
+-   "make-lace-bra": "linen + linen",
+-   "make-lace-panties": "linen + linen",
+-   "make-love-potion": "red-leaf + purple-leaf",
+-   "make-lust-book": "book + dildo",
+-   "make-lust-potion": "red-leaf + red-leaf",
+-   "make-magic-book": "book + amethyst",
+-   "make-magic-condom": "purple-paint + condom",
+-   "make-mindbreak-potion": "purple-leaf + purple-leaf",
+-   "make-mouth-gag": "rubber + linen",
+-   "make-nipple-ring": "iron + iron",
+-   "make-perverse-book": "book + buttplug",
+-   "make-purple-paint": "water + purple-powder",
+-   "upgrade-gem-barbell": "nipple-barbell + gold",
+-   "upgrade-nipple-barbell": "nipple-ring + silver",
+-   "upgrade-satin-bra": "lace-bra + wool",
+-   "upgrade-satin-panties": "lace-panties + wool",
+-   "upgrade-silk-bra": "satin-bra + silk",
+-   "upgrade-silk-panties": "satin-panties + silk",
+- }
++ {}
+
+ ❯ packages/core/src/__tests__/recipes-catalog.test.ts:118:95
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/21]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P10 ends the week for a loaded save whose potion effects run out
+AssertionError: expected [ …(2) ] to strictly equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -93,11 +93,11 @@
+          "recognition": 40,
+          "safety": 70,
+        },
+        "occupation": "technician",
+        "relationshipToPlayer": {
+-         "affection": 49,
++         "affection": 59,
+          "attraction": 60,
+          "dependency": 20,
+          "familiarity": 10,
+          "fear": 10,
+          "resentment": 0,
+@@ -557,11 +557,11 @@
+          "vagina": {
+            "exp": 1,
+            "level": "novice",
+          },
+        },
+-       "stress": 15,
++       "stress": 0,
+        "working": true,
+      },
+      "ntr": {
+        "boundaries": {},
+        "caught": 1,
+
+ ❯ packages/persistence/src/__tests__/upgrade-v19.test.ts:136:29
+    134|   base.next.npcs[0].character.relationshipToPlayer.affection -= 10; ba…
+    135|   const plain = (state: Session) => state.npcs.map(npc => ({ ...npc, c…
+    136|   expect(plain(ended.next)).toStrictEqual(plain(base.next));
+       |                             ^
+    137| });
+    138|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/21]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-body-week.test.ts > D3_U01 braless at Mind 60, and a lifelong servant pays trust 2 and affection 1 once
+AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 2, obedience: -1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "affection": 0,
+    "arousal": 0,
+-   "obedience": -1,
+-   "stress": 2,
++   "obedience": 0,
++   "stress": 0,
+    "trust": 0,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-body-week.test.ts:347:23
+    345|   for (const status of ['servant', 'lifelong'] as const) {
+    346|     const [ids, basics] = undressed[state], s = outfitted(ids, basics,…
+    347|     expect(change(s)).toStrictEqual({ ...same, ...effect, ...(status =…
+       |                       ^
+    348|     expect(rows).toStrictEqual([{ npcId: n.character.id, line: 'expose…
+    349|     expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/21]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-body-week.test.ts > D3_U01 pantieless at Mind 60, and a lifelong servant pays trust 2 and affection 1 once
+ FAIL  packages/simulation/src/__tests__/npc-body-week.test.ts > D3_U01 both at Mind 60, and a lifelong servant pays trust 2 and affection 1 once
+AssertionError: expected { stress: +0, obedience: +0, …(3) } to strictly equal { stress: 2, obedience: -1, …(3) }
+
+- Expected
++ Received
+
+  {
+    "affection": 0,
+    "arousal": 5,
+-   "obedience": -1,
+-   "stress": 2,
++   "obedience": 0,
++   "stress": 0,
+    "trust": 0,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-body-week.test.ts:347:23
+    345|   for (const status of ['servant', 'lifelong'] as const) {
+    346|     const [ids, basics] = undressed[state], s = outfitted(ids, basics,…
+    347|     expect(change(s)).toStrictEqual({ ...same, ...effect, ...(status =…
+       |                       ^
+    348|     expect(rows).toStrictEqual([{ npcId: n.character.id, line: 'expose…
+    349|     expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/21]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set
+AssertionError: expected [ 'common-top-npc', …(3) ] to strictly equal [ 'buttplug' ]
+
+- Expected
++ Received
+
+  [
++   "common-top-npc",
++   "common-bottom-npc",
++   "common-shoes-npc",
+    "buttplug",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:107:24
+    105| it('C2_W07 a bored NPC takes off all Casual pieces together, only over…
+    106|   const always = { bored: [0] }; rolls(always); const s = fixture([...…
+    107|   expect(worn(r.next)).toStrictEqual(['buttplug']); expect(items(r.nex…
+       |                        ^
+    108|   expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'bored', tex…
+    109|   const bare = fixture(casual, { mind: 60 }); her(bare).condition.basi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/21]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > Gift consumes exactly the selected single item at each shipped rarity
+AssertionError: NPC_ACTION gift must succeed: NO_ITEM: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/npc-interaction-simple.test.ts:55:39
+     53|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+     54|   const description = `${type}${fields.action ? ' ' + fields.action : …
+     55|   expect(result.success, description).toBe(true);
+       |                                       ^
+     56|   if (!result.success) throw Error(result.error.message);
+     57|   return result as Success;
+ ❯ act packages/simulation/src/__tests__/npc-interaction-simple.test.ts:60:10
+ ❯ packages/simulation/src/__tests__/npc-interaction-simple.test.ts:157:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/21]⎯
+
+ FAIL  packages/ui/src/__tests__/crafting-view.test.ts > C1 crafting recipe projection > lists only owned and affordable Smithy recipes, grouped Refine / Upgrade without mutation
+AssertionError: expected [ [ 'refine-silver', 'Refine' ], …(1) ] to deeply equal [ [ 'refine-silver', 'Refine' ], …(2) ]
+
+- Expected
++ Received
+
+@@ -5,10 +5,6 @@
+    ],
+    [
+      "upgrade-rare-ring-player",
+      "Upgrade",
+    ],
+-   [
+-     "make-nipple-ring",
+-     "Brew",
+-   ],
+  ]
+
+ ❯ packages/ui/src/__tests__/crafting-view.test.ts:110:50
+    108|     const before = JSON.stringify(s);
+    109|     const rows = view.craftingRecipes(s.city, 'spec-2', s.player.purse…
+    110|     expect(rows.map(r => [r.recipeId, r.group])).toEqual([['refine-sil…
+       |                                                  ^
+    111|     expect(rows[1]).toMatchObject({ before: 'common-ring', output: 'ra…
+    112|     expect(JSON.stringify(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/21]⎯
+
+ FAIL  packages/ui/src/__tests__/mansion-review-r3.test.ts > 'control 1' renders the actual WorkshopPanel after portable import
+ FAIL  packages/ui/src/__tests__/mansion-review-r3.test.ts > 'R3-1 row 2' renders the actual WorkshopPanel after portable import
+ FAIL  packages/ui/src/__tests__/mansion-review-r3.test.ts > 'control 3' renders the actual WorkshopPanel after portable import
+AssertionError: expected [ { …(2) }, …(2) ] to strictly equal [ { …(2) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -7,12 +7,8 @@
+      "disabled": false,
+      "label": "Place Silver",
+    },
+    {
+      "disabled": false,
+-     "label": "Place Nipple Ring",
+-   },
+-   {
+-     "disabled": false,
+      "label": "Cancel order 1",
+    },
+  ]
+
+ ❯ packages/ui/src/__tests__/mansion-review-r3.test.ts:61:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/21]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G07 boredom gives nothing while it is switched off
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:78:46
+     76| });
+     77| it('C2_G07 boredom gives nothing while it is switched off', () => {
+     78|   expect(core.NPC_CONDITION.boredom.enabled).toBe(true); trial.boredom…
+       |                                              ^
+     79|   for (const ids of [['common-set-npc'], casual, []]) { const s = fixt…
+     80| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/21]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom: a Work set
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom: a Work set and a toy
+AssertionError: expected { stress: +0, obedience: +0, …(1) } to strictly equal { stress: 2, obedience: -1, …(1) }
+
+- Expected
++ Received
+
+  {
+    "casual": false,
+-   "obedience": -1,
+-   "stress": 2,
++   "obedience": 0,
++   "stress": 0,
+  }
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:88:108
+     86|   ['rags', [], 60, true, [0, 0, false]], ['a Lewd set', ['common-lewd-…
+     87| ])('C2_G08 boredom: %s', (_name, ids, mind, bra, [stress, obedience, t…
+     88|   const s = fixture(ids, mind, { rags: true, bra, panties: true }); ex…
+       |                                                                                                            ^
+     89| });
+     90| it('C2_G09 the chance to take a piece off falls with obedience and nev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/21]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom: plain Casual
+AssertionError: expected { stress: +0, obedience: +0, …(1) } to strictly equal { stress: 1, obedience: +0, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "casual": true,
++   "casual": false,
+    "obedience": 0,
+-   "stress": 1,
++   "stress": 0,
+  }
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:88:108
+     86|   ['rags', [], 60, true, [0, 0, false]], ['a Lewd set', ['common-lewd-…
+     87| ])('C2_G08 boredom: %s', (_name, ids, mind, bra, [stress, obedience, t…
+     88|   const s = fixture(ids, mind, { rags: true, bra, panties: true }); ex…
+       |                                                                                                            ^
+     89| });
+     90| it('C2_G09 the chance to take a piece off falls with obedience and nev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/21]⎯
+
+ FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D101 catalog equals the approved Decision 1 object
+AssertionError: expected { marker: 'TRIAL', …(21) } to strictly equal { marker: 'TRIAL', …(21) }
+
+- Expected
++ Received
+
+@@ -17,11 +17,11 @@
+    },
+    "boredom": {
+      "casual": {
+        "stress": 1,
+      },
+-     "enabled": true,
++     "enabled": false,
+      "takeOff": {
+        "base": 30,
+        "min": 10,
+        "perObedience": 0.2,
+      },
+
+ ❯ packages/core/src/condition/__tests__/npc-condition-data.test.ts:69:37
+     67| it('D101 catalog equals the approved Decision 1 object', () => {
+     68|   const raw: unknown = JSON.parse(readFileSync(new URL('../../data/npc…
+     69|   expect(validateNpcCondition(raw)).toStrictEqual(EXPECTED);
+       |                                     ^
+     70|   expect(NPC_CONDITION).toStrictEqual(EXPECTED);
+     71|   expect(core.NPC_CONDITION).toBe(NPC_CONDITION);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/21]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_K01 accepts exactly the given keys, in any order unless the order counts
+AssertionError: expected [ true, true, true, true ] to strictly equal [ true, true, true, false ]
+
+- Expected
++ Received
+
+  [
+    true,
+    true,
+    true,
+-   false,
++   true,
+  ]
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:139:162
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/21]⎯
+
+ FAIL  packages/core/src/trial/__tests__/adult-items.test.ts > C1_I02 gives the new goods 26 recipes and fixes their fees
+AssertionError: expected [] to have a length of 26 but got +0
+
+- Expected
++ Received
+
+- 26
++ 0
+
+ ❯ packages/core/src/trial/__tests__/adult-items.test.ts:47:120
+     45| it('C1_I02 gives the new goods 26 recipes and fixes their fees', () =>…
+     46|   const ids = [...worn, ...consumables, ...materials].map(row => row[0…
+     47|   expect(Object.values(core.RECIPES).filter(r => ids.includes(r.output…
+       |                                                                                                                        ^
+     48|   expect(core.CRAFT_TRIAL.slotFamily).toMatchObject({ nipple: 'metal',…
+     49|   expect(core.CRAFT_TRIAL.fees.fixed['gem-buttplug']).toBe(10000); exp…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/21]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-24T10:38:22.012Z
+

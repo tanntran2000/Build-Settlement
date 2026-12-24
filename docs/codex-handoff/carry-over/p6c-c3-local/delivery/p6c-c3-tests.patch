@@ -1,0 +1,679 @@
+diff --git a/packages/core/src/__tests__/recipes-catalog.test.ts b/packages/core/src/__tests__/recipes-catalog.test.ts
+index 6d8dabbf..b33adfc7 100644
+--- a/packages/core/src/__tests__/recipes-catalog.test.ts
++++ b/packages/core/src/__tests__/recipes-catalog.test.ts
+@@ -9,6 +9,9 @@ const slots = ['weapon','earrings','necklace','ring','hand','top','bottom','shoe
+ const tiers = ['common','rare','epic'] as const;
+ const families = {metal:['iron','silver','gold','ruby'],mineral:['glass','nitrate','amethyst'],cloth:['linen','wool','silk'],herb:['green-leaf','red-leaf','purple-leaf'],paper:['paper','rubber']};
+ const slotFamily = {weapon:'metal',earrings:'mineral',necklace:'mineral',ring:'mineral',hand:'metal',top:'cloth',bottom:'cloth',shoes:'cloth',set:'cloth'};
++// P6-C: the slots of its upgrades and the outputs of its own recipes.
++const intimateFamily = {nipple:'metal',bra:'cloth',panties:'cloth'}, familyOf = (slot:string) => ({...slotFamily,...intimateFamily} as Record<string,string>)[slot];
++const made = (id:string) => id.startsWith('make-')||Object.hasOwn(intimateFamily,core.ITEM_CATALOG[core.RECIPES[id].output].slot??'');
+ const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value),'utf8').digest('hex');
+ const loadItems = () => JSON.parse(readFileSync(new URL('../data/items.json',import.meta.url),'utf8'));
+ const load = () => {
+@@ -69,9 +72,9 @@ it.each([
+   const copy=loadItems();copy.definitions[id].family=family;
+   expect(()=>validation.validateItems(copy)).toThrow(message);
+ });
+-it('validates all 62 recipes and recursively freezes both public views', () => {
++it('validates all 88 recipes and recursively freezes both public views', () => {
+   const copy=load();expect(validation.validateRecipes(copy)).toEqual({recipes:core.RECIPES,CRAFT_TRIAL:core.CRAFT_TRIAL});
+-  expect(Object.keys(core.RECIPES)).toHaveLength(62);
++  expect(Object.keys(core.RECIPES)).toHaveLength(88);
+   const frozen=(value:unknown)=>{if(value&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);Object.values(value).forEach(frozen);}};
+   frozen(core.RECIPES);frozen(core.CRAFT_TRIAL);
+ });
+@@ -86,31 +89,38 @@ it('contains eight 2-to-1 same-family one-tier refinements and no Legendary outp
+     expect(r.feeMilli).toBe(output.rarity==='rare'?1000:3000);
+   }
+ });
+-it('contains 52 upgrades keeping slot and wearer with one matching material', () => {
+-  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(52);
++it('contains 58 upgrades keeping slot and wearer with one matching material', () => {
++  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(58);
+   for(const [id,r] of upgrade){
+     expect(id).toBe(`upgrade-${r.output}`);expect(r.inputs).toHaveLength(2);expect(r.inputs.map(i=>i.count)).toEqual([1,1]);
+     const item=core.ITEM_CATALOG[r.inputs[0].defId],material=core.ITEM_CATALOG[r.inputs[1].defId],output=core.ITEM_CATALOG[r.output];
+     expect(output.slot).toBe(item.slot);expect(output.kind).toBe(item.kind);expect(material.category).toBe('material');
+-    expect(material.family).toBe(output.slot?slotFamily[output.slot as keyof typeof slotFamily]:'herb');
++    expect(material.family).toBe(output.slot?familyOf(output.slot):'herb');
+     expect(material.rarity).toBe(output.rarity);
+     expect(tiers.indexOf(output.rarity as typeof tiers[number])).toBe(tiers.indexOf(item.rarity as typeof tiers[number])+1);
+     expect(r.feeMilli).toBe(output.category==='consumable'?(output.rarity==='rare'?2000:4000):(output.rarity==='rare'?3000:8000));
+   }
+ });
+ it('brews exactly one fixed Heal Potion I and one fixed Ointment I, each from two Green Leaves', () => {
+-  load();expect(Object.entries(core.RECIPES).filter(([,r])=>r.kind==='fixed')).toEqual([['brew-heal-potion-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'heal-potion-1',feeMilli:1000}],
++  load();expect(Object.entries(core.RECIPES).filter(([id,r])=>r.kind==='fixed'&&!made(id))).toEqual([['brew-heal-potion-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'heal-potion-1',feeMilli:1000}],
+     ['brew-ointment-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'ointment-1',feeMilli:1000}]]);
+ });
+ it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store', () => {
+-  load();for(const r of Object.values(core.RECIPES)){
+-    const output=core.ITEM_CATALOG[r.output];const family=output.family??(output.slot?slotFamily[output.slot as keyof typeof slotFamily]:'herb');
++  load();for(const [id,r] of Object.entries(core.RECIPES)){
++    const output=core.ITEM_CATALOG[r.output];const family=id.startsWith('make-')?core.CRAFT_TRIAL.brews.includes(r.output)?'herb':'other':output.family??(output.slot?familyOf(output.slot):'herb');
+     expect(r.workshops).toEqual(family==='herb'?['hospital','drug-store']:['smithy']);
+     expect(output.rarity).not.toBe('legendary');for(const input of r.inputs)expect(core.ITEM_CATALOG[input.defId].rarity).not.toBe('legendary');
+   }
+ });
+ it('pins RECIPES and the exact CRAFT_TRIAL decision', () => {
+-  load();expect(hash(core.RECIPES)).toBe('8c14ae1a6025a0bf54b43fb2065f04ee1ee07069c796ed8dd2de5b8d1ba2bcd5');
++  load();expect(hash(Object.fromEntries(Object.entries(core.RECIPES).filter(([id])=>!made(id))))).toBe('8c14ae1a6025a0bf54b43fb2065f04ee1ee07069c796ed8dd2de5b8d1ba2bcd5');
++  const inputs=(id:string)=>core.RECIPES[id].inputs.flatMap(({defId,count})=>Array<string>(count).fill(defId)).join(' + ');
++  expect(Object.fromEntries(Object.keys(core.RECIPES).filter(made).map(id=>[id,inputs(id)]))).toEqual({
++    'make-condom':'rubber + rubber','make-purple-paint':'water + purple-powder','make-magic-condom':'purple-paint + condom','make-dildo':'steel + rubber','make-black-paint':'water + black-powder',
++    'make-buttplug':'black-paint + rubber','make-gem-buttplug':'buttplug + amethyst','make-book':'paper + paper','make-magic-book':'book + amethyst','make-lust-book':'book + dildo','make-perverse-book':'book + buttplug',
++    'make-nipple-ring':'iron + iron','upgrade-nipple-barbell':'nipple-ring + silver','upgrade-gem-barbell':'nipple-barbell + gold','make-mouth-gag':'rubber + linen','make-bullet-vibrator':'rubber + iron',
++    'make-lace-bra':'linen + linen','upgrade-satin-bra':'lace-bra + wool','upgrade-silk-bra':'satin-bra + silk','make-lace-panties':'linen + linen','upgrade-satin-panties':'lace-panties + wool','upgrade-silk-panties':'satin-panties + silk',
++    'make-lust-potion':'red-leaf + red-leaf','make-love-potion':'red-leaf + purple-leaf','make-berserker-potion':'red-leaf + green-leaf + green-leaf','make-mindbreak-potion':'purple-leaf + purple-leaf'});
+   // P6-C adds the intimate slots, the fees by output and the brews; the earlier decision keeps its hash.
+   const intimate={nipple:'metal',vagina:'paper',anus:'paper',mouth:'paper',bra:'cloth',panties:'cloth'};
+   const fixed={condom:1000,'purple-paint':1000,'magic-condom':3000,dildo:3000,'black-paint':1000,buttplug:1000,'gem-buttplug':10000,book:1000,'magic-book':8000,'lust-book':3000,'perverse-book':3000,
+diff --git a/packages/core/src/condition/__tests__/gear.test.ts b/packages/core/src/condition/__tests__/gear.test.ts
+index 2b82dea5..88b1a6f4 100644
+--- a/packages/core/src/condition/__tests__/gear.test.ts
++++ b/packages/core/src/condition/__tests__/gear.test.ts
+@@ -3,12 +3,12 @@ import * as core from '../../index.js';
+ import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
+ 
+ // Boredom ships switched off until the shop sells underwear, so these cases switch it on.
+-const trial = vi.hoisted(() => ({ boredom: false }));
++const trial = vi.hoisted(() => ({ boredom: null as boolean | null }));
+ vi.mock('../catalog.js', async load => {
+   const real = await load<{ NPC_CONDITION: core.NpcConditionCatalog }>(), { boredom } = real.NPC_CONDITION;
+-  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return trial.boredom || boredom.enabled; } } } };
++  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return trial.boredom ?? boredom.enabled; } } } };
+ });
+-beforeEach(() => { trial.boredom = false; });
++beforeEach(() => { trial.boredom = null; });
+ type S = core.CharacterLifeSessionState;
+ const none = { arousal: 0, stress: 0, obedience: 0 };
+ function fixture(ids: readonly string[] = [], mind = 50, basics = { rags: true, bra: true, panties: true }): S {
+@@ -75,7 +75,7 @@ it('C2_G06 a gag gives obedience and costs 20 negotiation at the posts of the Tr
+   expect(core.effectiveSkills({ ...skills, negotiation: 98 }, [...gag, core.ITEM_CATALOG['rare-trade-set']], null, 'town-hall').negotiation).toBe(80);
+ });
+ it('C2_G07 boredom gives nothing while it is switched off', () => {
+-  expect(core.NPC_CONDITION.boredom.enabled).toBe(false);
++  expect(core.NPC_CONDITION.boredom.enabled).toBe(true); trial.boredom = false;
+   for (const ids of [['common-set-npc'], casual, []]) { const s = fixture(ids, 100); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress: 0, obedience: 0, casual: false }); }
+ });
+ it.each<[string, readonly string[], number, boolean, [number, number, boolean]]>([
+@@ -84,8 +84,8 @@ it.each<[string, readonly string[], number, boolean, [number, number, boolean]]>
+   ['plain Casual', casual, 60, true, [1, 0, true]], ['Casual with an epic top', ['epic-top-npc', 'common-bottom-npc'], 60, true, [0, 0, false]],
+   ['only a top over rags', ['common-top-npc'], 60, true, [0, 0, false]], ['plain Casual without a bra', casual, 60, false, [0, 0, false]],
+   ['rags', [], 60, true, [0, 0, false]], ['a Lewd set', ['common-lewd-set'], 60, true, [0, 0, false]],
+-])('C2_G08 boredom switched on: %s', (_name, ids, mind, bra, [stress, obedience, takesOff]) => {
+-  trial.boredom = true; const s = fixture(ids, mind, { rags: true, bra, panties: true }); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress, obedience, casual: takesOff });
++])('C2_G08 boredom: %s', (_name, ids, mind, bra, [stress, obedience, takesOff]) => {
++  const s = fixture(ids, mind, { rags: true, bra, panties: true }); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress, obedience, casual: takesOff });
+ });
+ it('C2_G09 the chance to take a piece off falls with obedience and never goes below 10', () => {
+   const npc = fixture().npcs[0], at = (rule: 'takeOff' | 'boredom') => [0, 50, 100].map(obedience => { npc.household.obedience = obedience; return core.takeOffPercent(npc, rule); });
+diff --git a/packages/core/src/condition/__tests__/npc-condition-data.test.ts b/packages/core/src/condition/__tests__/npc-condition-data.test.ts
+index 1402f013..b2b3f03d 100644
+--- a/packages/core/src/condition/__tests__/npc-condition-data.test.ts
++++ b/packages/core/src/condition/__tests__/npc-condition-data.test.ts
+@@ -32,7 +32,7 @@ const EXPECTED = {
+     guard: ['watch-house', 'military-barracks'], care: ['hospital', 'drug-store'] },
+   gear: { arousalCap: 8, piercingEvery: 4, light: { stress: 2, stressCap: 6, underwearStress: 1 }, underwearConsent: 2,
+     gag: { obedience: 1, negotiation: -20 }, longWeek: 4, wear: 3, wearCap: 74, takeOff: { base: 40, perObedience: 0.3, min: 10 } },
+-  boredom: { enabled: false, work: { stress: 2, obedience: -1 }, casual: { stress: 1 }, takeOff: { base: 30, perObedience: 0.2, min: 10 } },
++  boredom: { enabled: true, work: { stress: 2, obedience: -1 }, casual: { stress: 1 }, takeOff: { base: 30, perObedience: 0.2, min: 10 } },
+   lust: { longWear: 1, drift: 1, riseMin: 5, percentPerPoint: 10, capPercent: 60, pheromoneWeeks: 2 },
+   potions: { 'lust-potion': { arousal: 30, lust: 5 }, 'love-potion': { affection: 10, consent: 10 },
+     'berserker-potion': { combat: 10, weeks: 2, stressAfter: 15 },
+diff --git a/packages/core/src/domain/__tests__/canonical-state.test.ts b/packages/core/src/domain/__tests__/canonical-state.test.ts
+index 7d3b2d0c..bf445b4d 100644
+--- a/packages/core/src/domain/__tests__/canonical-state.test.ts
++++ b/packages/core/src/domain/__tests__/canonical-state.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, expectTypeOf, it } from "vitest";
+-import { isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
++import { hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+ 
+ import type { PopulationCohort } from "../population.js";
+ 
+@@ -132,3 +132,19 @@ describe("canonical weekly world boundary", () => {
+     expect(isCanonicalGameState(state)).toBe(true); expect(state).toEqual(before);
+   });
+ });
++
++describe("weekly keys", () => {
++  const plain = { a: 1, b: undefined };
++  it("C3_K01 accepts exactly the given keys, in any order unless the order counts", () => {
++    expect([hasWeeklyKeys(plain, ["a", "b"]), hasWeeklyKeys(plain, ["b", "a"]), hasWeeklyKeys(plain, ["a", "b"], true), hasWeeklyKeys(plain, ["b", "a"], true)]).toStrictEqual([true, true, true, false]);
++    expect(hasWeeklyKeys(Object.assign(Object.create(null) as object, plain), ["a", "b"], true)).toBe(true); expect(hasWeeklyKeys({}, [])).toBe(true);
++    for (const keys of [[], ["a"], ["a", "c"], ["a", "b", "c"], ["a", "toString"]]) expect(hasWeeklyKeys(plain, keys), keys.join()).toBe(false);
++  });
++  it("C3_K02 refuses everything that is not a plain record of enumerable data, without running a getter", () => {
++    let read = 0;
++    const odd: unknown[] = [null, undefined, 1, "a", [1], () => 1, new Date(), Object.create({ a: 1 }), Object.assign(Object.create({}) as object, { a: 1 }), { a: 1, [Symbol("s")]: 1 }, { [Symbol("s")]: 1 },
++      Object.defineProperty({}, "a", { value: 1, enumerable: false }), Object.defineProperty({}, "a", { get: () => { read++; return 1; }, enumerable: true }), new Proxy({ a: 1 }, { ownKeys: () => { throw Error("trap"); } })];
++    for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
++    expect(read).toBe(0);
++  });
++});
+diff --git a/packages/core/src/trial/__tests__/adult-items.test.ts b/packages/core/src/trial/__tests__/adult-items.test.ts
+index e39e89b9..f8038b70 100644
+--- a/packages/core/src/trial/__tests__/adult-items.test.ts
++++ b/packages/core/src/trial/__tests__/adult-items.test.ts
+@@ -42,9 +42,9 @@ it('C1_I01 holds exactly the approved items', () => {
+   expect(Object.keys(core.ITEM_CATALOG).filter(id => core.ITEM_CATALOG[id].intimate)).toStrictEqual(expect.arrayContaining([...worn.map(row => row[0]), 'used-condom']));
+   expect(Object.values(core.ITEM_CATALOG).filter(d => d.intimate)).toHaveLength(15); expect(core.ITEM_TRIAL.storageCap).toBe(20);
+ });
+-it('C1_I02 leaves the new goods without a recipe until the shop opens, and fixes their fees', () => {
++it('C1_I02 gives the new goods 26 recipes and fixes their fees', () => {
+   const ids = [...worn, ...consumables, ...materials].map(row => row[0]);
+-  expect(Object.values(core.RECIPES).filter(r => ids.includes(r.output) || r.inputs.some(i => ids.includes(i.defId)))).toStrictEqual([]);
++  expect(Object.values(core.RECIPES).filter(r => ids.includes(r.output) || r.inputs.some(i => ids.includes(i.defId)))).toHaveLength(26);
+   expect(core.CRAFT_TRIAL.slotFamily).toMatchObject({ nipple: 'metal', bra: 'cloth', panties: 'cloth', vagina: 'paper', anus: 'paper', mouth: 'paper' });
+   expect(core.CRAFT_TRIAL.fees.fixed['gem-buttplug']).toBe(10000); expect(core.CRAFT_TRIAL.fees.fixed['mindbreak-potion']).toBe(8000);
+   expect(core.CRAFT_TRIAL.brews).toStrictEqual(expect.arrayContaining(['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion']));
+diff --git a/packages/persistence/src/__tests__/upgrade-v19.test.ts b/packages/persistence/src/__tests__/upgrade-v19.test.ts
+index 986c8fa5..9f175b03 100644
+--- a/packages/persistence/src/__tests__/upgrade-v19.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v19.test.ts
+@@ -130,7 +130,8 @@ it('C1_P10 ends the week for a loaded save whose potion effects run out', () =>
+   const ended = executeCharacterLifeCommand(loaded.state, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!ended.success) throw Error(ended.error.message);
+   const [one, two] = ended.next.npcs.map(npc => npc.condition);
+   expect([one.pheromoneUntil, one.berserkUntil, one.loveGain, one.doses.love]).toStrictEqual([null, 8, 0, 7]); expect([two.pheromoneUntil, two.berserkUntil]).toStrictEqual([8, null]);
+-  // Nothing else moves yet: the potions get their effects in a later step.
++  // The Love Potion takes its affection back and the Berserker Potion costs Stress; nothing else moves.
++  base.next.npcs[0].character.relationshipToPlayer.affection -= 10; base.next.npcs[1].life.stress += 15;
+   const plain = (state: Session) => state.npcs.map(npc => ({ ...npc, condition: { ...npc.condition, pheromoneUntil: null, berserkUntil: null, loveGain: 0, doses: null } }));
+   expect(plain(ended.next)).toStrictEqual(plain(base.next));
+ });
+diff --git a/packages/simulation/src/__tests__/guard-bot-self.test.ts b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+index 51e39566..62a6fa79 100644
+--- a/packages/simulation/src/__tests__/guard-bot-self.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+@@ -491,12 +491,12 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () =>
+     'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+     'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
+     'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
+-    'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
++    'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+     'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC',
+     'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
+     'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
+   expect(commands.ALL_COMMAND_TYPES).toEqual(all);
+-  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(56);
++  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(59);
+   expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
+   for (const count of Object.values(out.coverage)) {
+     expect(Number.isSafeInteger(count.tried)).toBe(true);
+diff --git a/packages/simulation/src/__tests__/guard-bot.test.ts b/packages/simulation/src/__tests__/guard-bot.test.ts
+index c3e899ac..3f1794ac 100644
+--- a/packages/simulation/src/__tests__/guard-bot.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot.test.ts
+@@ -225,9 +225,9 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
+         expect(difference).toBeNull();
+       });
+     }, FIXED_TIMEOUTS[`determinism-${seed}`]);
+-    it('tries all 56 command types across the four fixed baselines', () => {
++    it('tries all 59 command types across the four fixed baselines', () => {
+       measure('coverage', () => {
+-        expect(ALL_COMMAND_TYPES).toHaveLength(56);
++        expect(ALL_COMMAND_TYPES).toHaveLength(59);
+         expect(cache.size).toBe(4);
+         expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
+         for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);
+diff --git a/packages/simulation/src/__tests__/guard-bot/commands.ts b/packages/simulation/src/__tests__/guard-bot/commands.ts
+index e4327a22..c90ea95b 100644
+--- a/packages/simulation/src/__tests__/guard-bot/commands.ts
++++ b/packages/simulation/src/__tests__/guard-bot/commands.ts
+@@ -2,7 +2,7 @@ import {
+   TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
+   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
+   crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
+-  actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL,
++  actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL, NPC_CONDITION,
+   type CharacterLifeSessionState, type MansionRole,
+ } from '@haven/core';
+ import type { CharacterLifeActionType } from '../../character-life-command.js';
+@@ -14,7 +14,7 @@ export const ALL_COMMAND_TYPES = [
+   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+   'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
+   'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
+-  'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
++  'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+   'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC',
+   'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
+   'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE',
+@@ -27,6 +27,7 @@ const pick = <T>(values: readonly T[], random: Random, fallback: T): T =>
+ const skills = ['management', 'technical', 'medical', 'combat', 'negotiation'] as const;
+ const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
+ const careItems = ['ointment-1', 'ointment-2', 'ointment-3', 'fresh-perfume', 'rose-perfume'];
++const gifts = [...Object.keys(NPC_CONDITION.potions), 'lust-book', 'perverse-book', 'magic-book'];
+ 
+ function context(s: S) {
+   const city = s.city, society = city.society!, items = society.items;
+@@ -46,6 +47,7 @@ function context(s: S) {
+   return { city, society, items, stock, available, buildings, homes, rooms, slots, worn, workshops };
+ }
+ type Context = ReturnType<typeof context>;
++const condoms = (c: Context) => c.items.consumables.filter(row => row.defId.endsWith('condom'));
+ type Tile = S['city']['tiles'][number];
+ 
+ // Match tile-trial-apply's read-only cost and class-workforce checks; never simulate a state.
+@@ -350,12 +352,12 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
+         ...(c.buildings.some(t => t.building?.typeId === 'brothel') ? ['brothel'] : []),
+       ];
+       const actions = ['talk', 'praise', 'discipline', 'intimacy',
+-        ...(c.items.storage.length ? ['gift'] : []),
++        ...(c.items.storage.length || c.items.inventory.length || c.items.consumables.length ? ['gift'] : []),
+         ...(anyNpc?.postTileId !== null && anyNpc ? ['orderRest'] : []),
+         ...(venues.length ? ['date'] : [])];
+-      const action = pick(actions, random, 'talk');
+-      return { npcId, action, ...(action === 'gift' ? { itemId: pick(c.items.storage, random, c.items.storage[0])?.item.id ?? 0 } : {}),
+-        ...(action === 'intimacy' ? { part: pick(parts, random, 'hand') } : {}),
++      const action = pick(actions, random, 'talk'), present = [...c.items.storage.map(row => row.item), ...c.items.inventory, ...c.items.consumables], held = condoms(c);
++      return { npcId, action, ...(action === 'gift' ? { itemId: pick(present, random, present[0])?.id ?? 0 } : {}),
++        ...(action === 'intimacy' ? { part: pick(parts, random, 'hand'), ...(held.length ? { condom: pick(held, random, held[0]).id } : {}) } : {}),
+         ...(action === 'date' ? { venue: pick(venues, random, 'tavern') } : {}) };
+     }
+     case 'ANSWER_REFUSAL': return { choice: random() < 0.8 ? 'accept' : 'force' };
+@@ -385,8 +387,9 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
+       const target = pick(s.npcs.filter(n => n.household.notice !== null), random, anyNpc);
+       const notice = target?.household.notice;
+       const choice = notice === 'renewal' ? pick(['renew', 'release'], random, 'renew') : pick(['accept', 'decline'], random, 'accept');
++      const held = condoms(c);
+       return { npcId: target?.character.id ?? npcId, choice,
+-        ...(notice === 'request' && choice === 'accept' ? { part: pick(parts, random, 'hand') } : {}) };
++        ...(notice === 'request' && choice === 'accept' ? { part: pick(parts, random, 'hand'), ...(held.length ? { condom: pick(held, random, held[0]).id } : {}) } : {}) };
+     }
+     case 'SET_TRAINING': return random() < 0.5
+       ? { target: pick(['makers', 'luminaries', 'merchants', null], random, null) }
+@@ -429,6 +432,12 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
+       return { itemId: item?.id ?? 0, npcId, part: item?.defId.endsWith('perfume') ? null : pick(parts, random, 'hand') };
+     }
+     case 'SURGERY': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'hospital'), random, c.city.tiles[0]).id, npcId, part: pick(parts, random, 'hand') };
++    case 'BUY_DRUG': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, defId: pick(NPC_CONDITION.drugStore.always, random, 'condom') };
++    case 'BUY_SHELF': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'drug-store'), random, c.city.tiles[0]).id, offerIndex: c.items.drugShelf.length ? Math.floor(random() * c.items.drugShelf.length) : 0 };
++    case 'GIVE_ITEM': {
++      const item = pick(c.items.consumables.filter(row => gifts.includes(row.defId)), random, c.items.consumables[0]);
++      return { itemId: item?.id ?? 0, npcId, ...(item?.defId === 'magic-book' ? { skill: pick(skills, random, 'combat') } : {}) };
++    }
+     case 'CLAIM_STORED_ITEM': return { itemId: pick(c.items.storage, random, c.items.storage[0])?.item.id ?? 0 };
+     default: return remainingFields(s, c, type, random, npcId, roomId);
+   }
+@@ -465,6 +474,9 @@ function ready(s: S, c: Context, type: CommandType): boolean {
+     case 'CLAIM_STORED_ITEM': return c.items.storage.length > 0;
+     case 'CANCEL_CRAFT_ORDER': return c.workshops.length > 0;
+     case 'BUY_POTION': case 'BUY_CARE': return money >= 3000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
++    case 'BUY_DRUG': return money >= 1000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
++    case 'BUY_SHELF': return c.items.drugShelf.some(offer => offer.priceMilli <= money) && c.buildings.some(t => t.building!.typeId === 'drug-store');
++    case 'GIVE_ITEM': return npc && c.items.consumables.some(row => gifts.includes(row.defId));
+     case 'APPLY_CARE': return npc && c.items.consumables.some(row => careItems.includes(row.defId));
+     case 'SURGERY': return npc && money >= 20000 && c.buildings.some(t => t.building!.typeId === 'hospital' && t.building!.enabled);
+     case 'PLACE_CRAFT_ORDER': return craftChoices(s, c).length > 0;
+diff --git a/packages/simulation/src/__tests__/npc-body-week.test.ts b/packages/simulation/src/__tests__/npc-body-week.test.ts
+index 6cc3a133..265f0185 100644
+--- a/packages/simulation/src/__tests__/npc-body-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-body-week.test.ts
+@@ -337,9 +337,9 @@ const undressed = { naked: [[], { rags: false, bra: false, panties: false }], br
+   pantieless: [['common-set-npc'], { ...allOn, panties: false }], both: [['common-set-npc'], { ...allOn, bra: false, panties: false }] } as const;
+ it.each([
+   ['naked', 39, { stress: 8, obedience: -2 }], ['naked', 40, { stress: 4 }], ['naked', 59, { stress: 4 }], ['naked', 60, { arousal: 5 }],
+-  ['braless', 39, { stress: 2 }], ['braless', 40, {}], ['braless', 59, {}], ['braless', 60, {}],
+-  ['pantieless', 39, { stress: 3 }], ['pantieless', 40, { stress: 2 }], ['pantieless', 59, { stress: 2 }], ['pantieless', 60, { arousal: 5 }],
+-  ['both', 39, { stress: 5 }], ['both', 40, { stress: 2 }], ['both', 60, { arousal: 5 }],
++  ['braless', 39, { stress: 2 }], ['braless', 40, {}], ['braless', 59, {}], ['braless', 60, { stress: 2, obedience: -1 }],
++  ['pantieless', 39, { stress: 3 }], ['pantieless', 40, { stress: 2 }], ['pantieless', 59, { stress: 2 }], ['pantieless', 60, { stress: 2, obedience: -1, arousal: 5 }],
++  ['both', 39, { stress: 5 }], ['both', 40, { stress: 2 }], ['both', 60, { stress: 2, obedience: -1, arousal: 5 }],
+ ] as const)('D3_U01 %s at Mind %i, and a lifelong servant pays trust 2 and affection 1 once', async (state, mind, effect) => {
+   const text = { naked: 'naked', braless: 'without a bra', pantieless: 'without panties', both: 'without a bra or panties' }[state];
+   for (const status of ['servant', 'lifelong'] as const) {
+diff --git a/packages/simulation/src/__tests__/npc-gear-week.test.ts b/packages/simulation/src/__tests__/npc-gear-week.test.ts
+index 39568fde..d4f97216 100644
+--- a/packages/simulation/src/__tests__/npc-gear-week.test.ts
++++ b/packages/simulation/src/__tests__/npc-gear-week.test.ts
+@@ -5,15 +5,11 @@ import { executeCharacterLifeCommand } from '../character-life-command.js';
+ import { runBodyStep } from '../npc-body-week.js';
+ import { populate, stock, town } from './acquisition-fixture.js';
+ 
+-const mocks = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number), boredom: false }));
++const mocks = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
+ vi.mock('../../../core/src/world/npc-life.js', async load => {
+   const real = await load<typeof import('@haven/core')>(); mocks.random = real.npcLifeRandom;
+   return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
+ });
+-vi.mock('../../../core/src/condition/catalog.js', async load => {
+-  const real = await load<Pick<typeof import('@haven/core'), 'NPC_CONDITION'>>(), { boredom } = real.NPC_CONDITION;
+-  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return mocks.boredom || boredom.enabled; } } } };
+-});
+ type S = core.CharacterLifeSessionState;
+ const casual = ['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'];
+ function fixture(ids: readonly string[] = [], life: Partial<core.NpcLife> = {}, count = 1): S {
+@@ -55,7 +51,7 @@ function rolls(fixed: Record<string, readonly number[]>): string[] {
+   return seen;
+ }
+ const never = { takeoff: [0.999999], bored: [0.999999], pheromone: [0.999999] };
+-beforeEach(() => { mocks.boredom = false; vi.mocked(core.npcLifeRandom).mockReset(); vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
++beforeEach(() => { vi.mocked(core.npcLifeRandom).mockReset(); vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
+ afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
+ 
+ it('C2_W01 End Week adds what she wears: a Dark and a Light NPC against the same week without it', () => {
+@@ -107,7 +103,7 @@ it('C2_W06 at 25 % she takes a piece off in 22 to 28 % of 2,000 seeded weeks', (
+   expect(hits / 2000).toBeGreaterThan(0.22); expect(hits / 2000).toBeLessThan(0.28);
+ });
+ it('C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set', () => {
+-  mocks.boredom = true; const always = { bored: [0] }; rolls(always); const s = fixture([...casual, 'buttplug'], { mind: 60 }), r = end(s);
++  const always = { bored: [0] }; rolls(always); const s = fixture([...casual, 'buttplug'], { mind: 60 }), r = end(s);
+   expect(worn(r.next)).toStrictEqual(['buttplug']); expect(items(r.next).inventory.map(item => item.defId)).toStrictEqual(casual);
+   expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'bored', text: `${her(s).character.name} took off her Casual clothes: they bored her.` }]);
+   const bare = fixture(casual, { mind: 60 }); her(bare).condition.basics.rags = false; expect(worn(end(bare).next)).toStrictEqual(casual);
+diff --git a/packages/simulation/src/__tests__/npc-gift-command.test.ts b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+new file mode 100644
+index 00000000..cdb2e87d
+--- /dev/null
++++ b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+@@ -0,0 +1,257 @@
++import { afterEach, expect, it, vi } from 'vitest';
++import * as core from '@haven/core';
++import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
++import { careAvailability } from '../npc-care-command.js';
++import { giftAvailability } from '../npc-gift-command.js';
++import { runTileTrialWeek } from '../tile-trial-week.js';
++import { command, populate, stock, succeeded, town } from './acquisition-fixture.js';
++
++const original = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
++vi.mock('../../../core/src/world/npc-life.js', async load => {
++  const real = await load<typeof import('@haven/core')>(); original.random = real.npcLifeRandom;
++  return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
++});
++type S = core.CharacterLifeSessionState;
++const { drugStore } = core.NPC_CONDITION, SHOP = 'slum-1', HOSPITAL = 'service-1';
++const items = (s: S) => s.city.society!.items, her = (s: S, index = 0) => s.npcs[index], id = (s: S, index = 0) => her(s, index).character.id;
++const feels = (s: S) => her(s).character.relationshipToPlayer, tile = (s: S, tileId: string) => s.city.tiles.find(row => row.id === tileId)!;
++function reload(s: S): S {
++  const text = serializeCharacterLifeSave(s); if (!text.success) throw Error(text.error.message);
++  const loaded = deserializeCharacterLifeSave(text.text); expect(loaded).toStrictEqual({ success: true, state: s });
++  if (!loaded.success) throw Error(); return loaded.state;
++}
++function clinic(count = 1): S {
++  const s = town(42); populate(s, Array<string>(count).fill('estate-2')); const { classes, stocksMilli } = s.city.society!;
++  Object.assign(stock(s), { gold: 1_000_000, food: 1_000_000, wheat: 1_000_000, wood: 1_000_000, iron: 1_000_000 });
++  classes.free -= 20 - classes.luminaries.common; classes.luminaries.common = 20; stocksMilli.herbs = 1_000_000; s.player.purse.moneyMilli = 100_000;
++  tile(s, HOSPITAL).building = { typeId: 'hospital', level: 1, workers: 2, enabled: true };
++  tile(s, SHOP).building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
++  s.player.actions = core.createPlayerActionLog(s.city.world.week, false);
++  for (const n of s.npcs) {
++    n.body = {}; n.ntr = core.emptyNtr(); n.interaction = core.createNpcInteraction(); n.household.notice = null; n.household.obedience = 50; n.household.lifelongAskWeek = null;
++    if (n.household.contract) n.household.contract.weeksLeft = 1000;
++    Object.assign(n.character.relationshipToPlayer, { affection: 50, trust: 50, resentment: 0 });
++    Object.assign(n.life, { mind: 50, stress: 30, arousal: 0, lust: 40, lustBase: 30, working: true }); n.life.history = { counters: {}, recent: [] }; n.condition = core.freshCondition(40);
++  }
++  return reload(s);
++}
++const edit = (s: S, change: (next: S) => void): S => { const next = structuredClone(s); change(next); return reload(next); };
++function hold(s: S, ...defIds: string[]): number[] {
++  return defIds.map(defId => { const item = { id: items(s).nextItemId++, defId }; (core.isWearable(core.ITEM_CATALOG[defId]) ? items(s).inventory : items(s).consumables).push(item); return item.id; });
++}
++function ok(s: S, type: string, fields: Record<string, unknown>): S {
++  const before = JSON.stringify(s), raw = { type, expectedRevision: s.city.revision, ...fields };
++  if (['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'].includes(type)) expect(giftAvailability(s, raw)).toBeNull();
++  const r = succeeded(s, type, fields); expect(JSON.stringify(s)).toBe(before); return reload(r.next);
++}
++function refused(s: S, type: string, fields: Record<string, unknown>, code: string): void {
++  const before = JSON.stringify(s), r = command(s, type, fields);
++  expect(r.success ? 'success' : r.error.code, type + JSON.stringify(fields)).toBe(code); expect(JSON.stringify(s)).toBe(before);
++  if (r.success) return; expect(r.error.message).toMatch(/^[A-Z].* .*\.$/);
++  if (['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'].includes(type)) expect(giftAvailability(s, { type, expectedRevision: s.city.revision, ...fields })).toStrictEqual(r.error);
++}
++// Without Money in the purse no robbery can stop the next End Week.
++function end(rich: S) { const s = { ...rich, player: { ...rich.player, purse: { ...rich.player.purse, moneyMilli: 0 } } }, r = succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }); return { report: r.report!, closed: r.next, next: ok(r.next, 'NEXT_WEEK', {}) }; }
++const lines = (r: ReturnType<typeof end>, line: string) => (r.report.interactions?.body ?? []).filter(row => row.line === line).map(row => row.text);
++function rolls(fixed: Record<string, readonly number[]>): void {
++  vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => { const key = Object.keys(fixed).find(start => salt.startsWith(start + ':')); let index = 0; return key ? () => fixed[key][index++] ?? 0 : original.random!(seed, salt); });
++}
++function become(s: S, status: 'slave' | 'servant' | 'lifelong'): void {
++  if (status === 'lifelong') Object.assign(her(s).household, { status, contract: null });
++  if (status !== 'slave') return;
++  const { npc, profile } = core.generateNpc(s.outside.seed, 1, 'slave-market', 0); npc.household.home = 'estate-2';
++  npc.condition = core.freshCondition(npc.life.lust); npc.household.obedience = 50; s.npcs[0] = npc; s.profiles[0] = profile;
++}
++const willing = (s: S) => edit(s, next => { Object.assign(feels(next), { affection: 90, attraction: 100 }); her(next).life.lust = 90; her(next).life.stress = 0; });
++afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(original.random!); });
++
++it.each(drugStore.always)('C3_S01 the Drug Store sells %s once for its price, and only potions come from the Hospital', defId => {
++  const s = clinic(), d = core.ITEM_CATALOG[defId], want = structuredClone(s); want.city.revision++; want.player.purse.moneyMilli -= d.basePriceMilli;
++  if (d.category === 'material') items(want).materials[defId] = 1; else items(want).consumables.push({ id: items(want).nextItemId++, defId });
++  expect(ok(s, 'BUY_DRUG', { tileId: SHOP, defId })).toStrictEqual(want);
++  if (drugStore.hospital.includes(defId)) expect(ok(s, 'BUY_DRUG', { tileId: HOSPITAL, defId })).toStrictEqual(want);
++  else refused(s, 'BUY_DRUG', { tileId: HOSPITAL, defId }, 'ITEM_UNKNOWN');
++});
++it('C3_S02 every offer of the shelf can be bought once and leaves it; the Town Market does not move', () => {
++  let s = clinic(); const shelf = items(s).drugShelf, market = items(s).market; expect(shelf).toHaveLength(4);
++  for (const [index, offer] of shelf.entries()) {
++    const money = s.player.purse.moneyMilli; s = ok(s, 'BUY_SHELF', { tileId: SHOP, offerIndex: 0 });
++    expect(items(s).drugShelf).toStrictEqual(shelf.slice(index + 1)); expect(money - s.player.purse.moneyMilli).toBe(offer.priceMilli);
++    expect([...items(s).inventory, ...items(s).consumables].at(-1)!.defId || offer.defId).toBeTruthy(); expect([...items(s).inventory, ...items(s).consumables].map(item => item.defId)).toContain(offer.defId);
++  }
++  refused(s, 'BUY_SHELF', { tileId: SHOP, offerIndex: 0 }, 'ITEM_UNKNOWN'); expect(items(s).market).toStrictEqual(market);
++  const next = end(s).next; expect(items(next).drugShelf).toStrictEqual(core.drawDrugShelf(next.city.world.worldMetadata.worldSeed, next.city.world.week)); expect(items(next).drugShelf).not.toStrictEqual(shelf);
++});
++it('C3_S03 a refused purchase keeps the Money, the shelf and the state', () => {
++  const s = clinic(), drug = { tileId: SHOP, defId: 'condom' }, shelf = { tileId: SHOP, offerIndex: 0 };
++  for (const defId of ['magic-condom', 'used-condom', 'steel', 'ointment-1', 'missing', '__proto__', 7, null]) refused(s, 'BUY_DRUG', { ...drug, defId }, 'ITEM_UNKNOWN');
++  for (const offerIndex of [4, -1, 0.5, '0', null]) refused(s, 'BUY_SHELF', { ...shelf, offerIndex }, 'ITEM_UNKNOWN');
++  for (const [type, fields] of [['BUY_DRUG', drug], ['BUY_SHELF', shelf]] as const) {
++    refused(s, type, { ...fields, extra: 1 }, 'INVALID_COMMAND'); refused(s, type, { tileId: SHOP }, 'INVALID_COMMAND'); refused(s, type, { ...fields, expectedRevision: s.city.revision + 1 }, 'STALE_COMMAND');
++    for (const tileId of ['field-1', 'missing', 7]) refused(s, type, { ...fields, tileId }, 'NO_SHOP');
++    refused(edit(s, next => { tile(next, SHOP).building!.enabled = false; }), type, fields, 'NO_SHOP'); refused(edit(s, next => { next.player.purse.moneyMilli = 999; }), type, fields, 'NOT_ENOUGH_MONEY');
++    refused(succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next, type, fields, 'FORBIDDEN');
++  }
++  refused(s, 'BUY_SHELF', { ...shelf, tileId: HOSPITAL }, 'NO_SHOP');
++  refused(edit(s, next => { next.city.society!.stocksMilli.herbs = 0; }), 'BUY_DRUG', { tileId: HOSPITAL, defId: 'lust-potion' }, 'NO_SHOP');
++  const full = edit(s, next => { while (items(next).consumables.length < core.ITEM_TRIAL.consumableCap) hold(next, 'condom'); while (items(next).inventory.length < core.ITEM_TRIAL.inventoryCap) hold(next, 'common-ring'); items(next).materials.water = core.ITEM_TRIAL.stackCap; });
++  refused(full, 'BUY_DRUG', drug, 'INVENTORY_FULL'); refused(full, 'BUY_DRUG', { tileId: SHOP, defId: 'water' }, 'INVENTORY_FULL'); refused(full, 'BUY_SHELF', shelf, 'INVENTORY_FULL');
++  expect(items(ok(full, 'BUY_DRUG', { tileId: SHOP, defId: 'purple-powder' })).materials['purple-powder']).toBe(1);
++});
++it('C3_S04 Steel falls in 5 to 7 % of the weeks at a Mine with a working NPC, and Silver stays exactly as common', () => {
++  // Main's own rule for the other materials, from the stream that Steel must not touch.
++  const metal = (seed: number, week: number) => ({ common: 'iron', rare: 'silver', epic: 'gold', legendary: 'ruby' })[core.drawItemRarity(core.ITEM_TRIAL.materialOddsBps, core.itemRandom(seed, week, 'material'))!];
++  const context = { postSkills: { 'ore-1': { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 } }, postTraits: {}, playerSkills: { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 }, playerTraits: [], playerRegen: 0 };
++  const start = town(42).city; start.tiles.find(row => row.id === 'ore-1')!.building = { typeId: 'mine', level: 1, workers: 0, enabled: true }; let steel = 0;
++  for (let seed = 1; seed <= 5000; seed++) {
++    if (core.itemRandom(seed, 1, 'steel')() * 10000 < drugStore.steelBps) steel++;
++    if (seed > 200 && core.itemRandom(seed, 1, 'steel')() * 10000 >= drugStore.steelBps) continue;
++    const city = structuredClone(start); city.world.worldMetadata.worldSeed = seed; const report = runTileTrialWeek(city, context).items!.materials.map(row => row.materialId), found = metal(seed, 1);
++    expect(report, 'seed ' + seed).toStrictEqual([...(found ? [found] : []), ...(core.itemRandom(seed, 1, 'steel')() * 10000 < drugStore.steelBps ? ['steel'] : [])]);
++    if (seed <= 20) { const idle = structuredClone(start); idle.world.worldMetadata.worldSeed = seed; expect(runTileTrialWeek(idle).items!.materials).toStrictEqual([]); }
++  }
++  expect(steel / 5000).toBeGreaterThanOrEqual(0.05); expect(steel / 5000).toBeLessThanOrEqual(0.07);
++});
++
++const POTIONS: [string, core.PotionKind, (s: S) => void][] = [
++  ['lust-potion', 'lust', s => { her(s).life.arousal = 30; her(s).life.lust = 45; }],
++  ['love-potion', 'love', s => { feels(s).affection = 60; her(s).condition.loveGain = 10; }],
++  ['berserker-potion', 'berserker', s => { her(s).condition.berserkUntil = s.city.world.week + 1; }],
++  ['mindbreak-potion', 'mindbreak', s => { her(s).household.obedience = 70; her(s).life.mind = 65; her(s).life.stress = 50; Object.assign(feels(s), { trust: 35, resentment: 10 }); }],
++];
++it.each(POTIONS)('C3_P01 the %s gives exactly its numbers, once a week, without an action point', (defId, kind, change) => {
++  const s = edit(clinic(), next => { hold(next, defId, defId); }), [first, second] = items(s).consumables, want = structuredClone(s);
++  want.city.revision++; items(want).consumables = [second]; her(want).condition.doses[kind] = s.city.world.week; change(want);
++  const next = ok(s, 'GIVE_ITEM', { itemId: first.id, npcId: id(s) }); expect(next).toStrictEqual(want); expect(core.actionPointsLeft(next)).toBe(core.actionPointsLeft(s));
++  refused(next, 'GIVE_ITEM', { itemId: second.id, npcId: id(s) }, kind === 'berserker' ? 'STILL_ACTIVE' : 'DOSE_USED');
++  const later = end(next).next; if (kind !== 'berserker') { ok(later, 'GIVE_ITEM', { itemId: second.id, npcId: id(s) }); return; }
++  refused(later, 'GIVE_ITEM', { itemId: second.id, npcId: id(s) }, 'STILL_ACTIVE'); ok(end(later).next, 'GIVE_ITEM', { itemId: second.id, npcId: id(s) });
++});
++it('C3_P02 potions stop at 0 and 100', () => {
++  const s = edit(clinic(), next => { hold(next, 'lust-potion', 'mindbreak-potion'); Object.assign(her(next).life, { arousal: 90, lust: 98, mind: 95, stress: 95 }); her(next).condition.lustOpen = 98; her(next).household.obedience = 95; Object.assign(feels(next), { trust: 5, resentment: 95 }); });
++  let now = s; for (const { id: itemId } of items(s).consumables) now = ok(now, 'GIVE_ITEM', { itemId, npcId: id(s) });
++  expect(her(now).life).toMatchObject({ arousal: 100, lust: 100, mind: 100, stress: 100 }); expect([her(now).household.obedience, feels(now).trust, feels(now).resentment]).toStrictEqual([100, 0, 100]);
++});
++it('C3_P03 Love lifts the consent of this week by 10 and takes back only what it gave (Review Focus 3)', () => {
++  const dose = (affection: number) => { const s = edit(clinic(), next => { hold(next, 'love-potion'); feels(next).affection = affection; }); return { s, now: ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }) }; };
++  const { s, now } = dose(10); for (const action of ['date', 'intimacy'] as const) expect(core.consentChance(now, her(now), action).percent - core.consentChance(s, her(s), action).percent).toBe(20);
++  for (const [before, after] of [[50, 60], [95, 100], [100, 100]]) { const row = dose(before), plain = edit(row.s, next => { items(next).consumables = []; });
++    expect(feels(row.now).affection).toBe(after); expect(her(row.now).condition.loveGain).toBe(after - before); const ended = end(row.now); expect(feels(ended.closed).affection).toBe(feels(end(plain).closed).affection); expect(her(ended.closed).condition.loveGain).toBe(0); }
++  const fight = edit(now, next => { feels(next).affection = 4; }); expect(feels(end(fight).closed).affection).toBe(0);
++});
++it('C3_P04 70 with a Love Potion never raises the question of lifelong service', () => {
++  const s = edit(clinic(), next => { hold(next, 'love-potion'); feels(next).affection = 70; her(next).household.obedience = 90; });
++  const dosed = ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }); expect(feels(dosed).affection).toBe(80); expect(her(end(dosed).closed).household.notice).toBeNull();
++  expect(her(end(edit(s, next => { feels(next).affection = 80; })).closed).household.notice).toBe('lifelong');
++});
++it('C3_P05 the Berserker Potion adds 10 combat for two closed weeks, at most 100, then costs 15 Stress and one line', () => {
++  const make = (combat: number) => edit(clinic(), next => { hold(next, 'berserker-potion'); her(next).character.skills.combat = combat; tile(next, 'service-2').building = { typeId: 'watch-house', level: 1, workers: 0, enabled: true }; });
++  const post = (s: S) => core.buildItemWeekContext(s).postSkills['service-2']?.combat, drinkAt = (combat: number) => { const s = ok(make(combat), 'ASSIGN_NPC', { npcId: id(make(combat)), tileId: 'service-2' }); return ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }); };
++  expect(post(drinkAt(95))).toBe(100); const first = drinkAt(60), one = end(first), two = end(one.next);
++  expect([post(first), post(one.next), post(two.next)]).toStrictEqual([70, 70, 60]); expect([lines(one, 'potion'), lines(two, 'potion')]).toStrictEqual([[], [`${her(first).character.name}: the Berserker Potion wore off.`]]);
++  const calm = end(edit(one.next, next => { her(next).condition.berserkUntil = null; })); expect(her(two.closed).life.stress - her(calm.closed).life.stress).toBe(15); expect(her(first).character.skills.combat).toBe(60);
++});
++it('C3_P06 the Mindbreak Potion works on a Slave and a Servant and never on a lifelong servant', () => {
++  for (const status of ['slave', 'servant', 'lifelong'] as const) {
++    const s = edit(clinic(), next => { hold(next, 'mindbreak-potion'); become(next, status); }), give = { itemId: items(s).consumables[0].id, npcId: id(s) };
++    if (status === 'lifelong') refused(s, 'GIVE_ITEM', give, 'LIFELONG'); else ok(s, 'GIVE_ITEM', give);
++  }
++});
++it('C3_P07 every refused gift keeps the item and the state', () => {
++  const s = edit(clinic(2), next => { hold(next, 'lust-potion', 'magic-book', 'condom', 'heal-potion-1', 'rose-quartz'); }), [potion, book, ...other] = items(s).consumables.map(item => item.id), give = { itemId: potion, npcId: id(s) };
++  for (const fields of [{ itemId: potion }, { ...give, extra: 1 }, { ...give, skill: 'combat' }, { itemId: book, npcId: id(s) }, { itemId: book, npcId: id(s), skill: 'magic' }, { itemId: book, npcId: id(s), skill: null }]) refused(s, 'GIVE_ITEM', fields, 'INVALID_COMMAND');
++  for (const itemId of [...other, 999, '1', null]) refused(s, 'GIVE_ITEM', { ...give, itemId }, 'ITEM_UNKNOWN');
++  for (const npcId of ['nobody', 'player', 7, null]) refused(s, 'GIVE_ITEM', { ...give, npcId }, 'UNKNOWN_NPC');
++  refused(s, 'GIVE_ITEM', { ...give, expectedRevision: -1 }, 'STALE_COMMAND'); refused(succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next, 'GIVE_ITEM', give, 'FORBIDDEN');
++  const open = edit(s, next => { next.player.actions.entries = [{ seq: 0, action: 'date', npcId: id(s), outcome: 'refused' }]; next.player.actions.pending = { seq: 0, action: 'date', npcId: id(s), part: null }; });
++  refused(open, 'GIVE_ITEM', give, 'REFUSAL_OPEN'); ok(open, 'GIVE_ITEM', { ...give, npcId: id(s, 1) });
++});
++
++it('C3_B01 each book gives its numbers once a week, and a Light NPC pays 3 Stress for the first two', () => {
++  for (const [defId, mind, change] of [
++    ['lust-book', 50, (n: core.WorldNpc) => { n.life.lust = 45; n.life.sexExp.vagina.exp += 5; }], ['lust-book', 39, (n: core.WorldNpc) => { n.life.lust = 45; n.life.sexExp.vagina.exp += 5; n.life.stress = 33; }],
++    ['perverse-book', 50, (n: core.WorldNpc) => { n.life.mind = 55; n.life.sexExp.ass.exp += 5; }], ['perverse-book', 39, (n: core.WorldNpc) => { n.life.mind = 44; n.life.sexExp.ass.exp += 5; n.life.stress = 33; }],
++    ['magic-book', 39, (n: core.WorldNpc) => { n.character.skills.combat += 3; }],
++  ] as const) {
++    const s = edit(clinic(), next => { hold(next, defId, 'lust-book'); her(next).life.mind = mind; her(next).character.skills.combat = 50; }), [book, second] = items(s).consumables, want = structuredClone(s), { week } = s.city.world;
++    want.city.revision++; items(want).consumables = [second]; her(want).condition.bookWeek = week; her(want).life.history.recent = [{ week, kind: `Read the ${core.ITEM_CATALOG[defId].name}` }]; change(her(want));
++    const next = ok(s, 'GIVE_ITEM', { itemId: book.id, npcId: id(s), ...(defId === 'magic-book' ? { skill: 'combat' } : {}) }); expect(next).toStrictEqual(want); expect(Object.values(her(next).condition.parts).every(part => part.wear === 0 && part.load === 0)).toBe(true);
++    refused(next, 'GIVE_ITEM', { itemId: second.id, npcId: id(s) }, 'BOOK_USED'); ok(end(next).next, 'GIVE_ITEM', { itemId: second.id, npcId: id(s) });
++  }
++});
++it('C3_B02 the Magic Book lifts 98 to 100 and has no use at 100; Sex-exp passes the old limits', () => {
++  const at = (skill: number) => edit(clinic(), next => { hold(next, 'magic-book'); her(next).character.skills.medical = skill; }), give = (s: S) => ({ itemId: items(s).consumables[0].id, npcId: id(s), skill: 'medical' });
++  expect(her(ok(at(98), 'GIVE_ITEM', give(at(98)))).character.skills.medical).toBe(100); refused(at(100), 'GIVE_ITEM', give(at(100)), 'NO_NEED');
++  for (const [level, exp, after] of [['novice', 97, { level: 'professional', exp: 2 }], ['professional', 199, { level: 'expert', exp: 4 }], ['expert', 298, { level: 'expert', exp: 300 }]] as const) {
++    const s = edit(clinic(), next => { hold(next, 'lust-book'); her(next).life.sexExp.vagina = { level, exp }; }); expect(her(ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) })).life.sexExp.vagina).toStrictEqual(after);
++  }
++});
++it('C3_B03 only the Lust Book counts as stimulation: her Lust does not fall that week', () => {
++  const after = (defId: string | null) => { const s = edit(clinic(), next => { if (defId) hold(next, defId); }); return her(end(defId ? ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }) : s).closed).life.lust; };
++  expect([after(null), after('perverse-book'), after('lust-book'), after('lust-potion')]).toStrictEqual([39, 39, 45, 45]);
++});
++
++const act = (s: S, condom?: number, part = 'vagina') => { rolls({ act: [0], 'ntr-extra': [0.99, 0.99] }); return ok(s, 'NPC_ACTION', { npcId: id(s), action: 'intimacy', part, ...(condom === undefined ? {} : { condom }) }); };
++it('C3_C01 two acts wear 6 without a condom and 0 with one each, and each leaves a Used Condom', () => {
++  const s = willing(edit(clinic(), next => { hold(next, 'condom', 'condom'); })), [first, second] = items(s).consumables.map(item => item.id);
++  const bare = act(act(s)), safe = act(act(s, first), second), wear = (now: S) => her(end(now).closed).condition.parts.vagina.wear;
++  expect([wear(bare), wear(safe)]).toStrictEqual([6, 0]); expect(her(safe).body).toStrictEqual(her(bare).body); expect(her(safe).life).toStrictEqual(her(bare).life);
++  expect(items(safe).consumables).toStrictEqual([]); expect(items(safe).inventory.map(item => item.defId)).toStrictEqual(['used-condom', 'used-condom']); expect(items(bare).consumables).toHaveLength(2);
++});
++it('C3_C02 a full inventory drops the Used Condom; the Magic Condom gives Lust 1 and leaves Arousal 10', () => {
++  const s = willing(edit(clinic(), next => { hold(next, 'magic-condom'); while (items(next).inventory.length < core.ITEM_TRIAL.inventoryCap) hold(next, 'common-ring'); })), next = act(s, items(s).consumables[0].id), bare = act(s);
++  expect(items(next).inventory).toStrictEqual(items(s).inventory); expect(items(next).nextItemId).toBe(items(s).nextItemId); expect([her(next).life.arousal, her(next).life.lust - her(bare).life.lust]).toStrictEqual([10, 1]);
++});
++it('C3_C03 a refused act keeps the condom, a forced one uses it, and a condom that is gone changes nothing (Review Focus 2)', () => {
++  rolls({ act: [0.999] }); const s = edit(clinic(), next => { hold(next, 'condom'); become(next, 'slave'); }), condom = items(s).consumables[0].id;
++  const open = ok(s, 'NPC_ACTION', { npcId: id(s), action: 'intimacy', part: 'ass', condom }); expect(open.player.actions.pending).toStrictEqual({ seq: 0, npcId: id(s), action: 'intimacy', part: 'ass', condom }); expect(items(open)).toStrictEqual(items(s));
++  expect(items(ok(open, 'ANSWER_REFUSAL', { choice: 'accept' }))).toStrictEqual(items(s));
++  rolls({ act: [0], 'ntr-extra': [0.99, 0.99] }); const forced = ok(open, 'ANSWER_REFUSAL', { choice: 'force' }); expect(forced.player.actions.entries[0].outcome).toBe('forced');
++  expect(items(forced).consumables).toStrictEqual([]); expect(items(forced).inventory.map(item => item.defId)).toStrictEqual(['used-condom']); expect(her(forced).condition.parts.ass.load).toBe(0);
++  const gone = ok(ok(open, 'DESTROY_ITEM', { itemId: condom }), 'ANSWER_REFUSAL', { choice: 'force' }); expect(gone.player.actions.entries[0].outcome).toBe('forced'); expect(items(gone).inventory).toStrictEqual([]); expect(her(gone).condition.parts.ass.load).toBe(core.NPC_CONDITION.wear.actLoad);
++});
++it('C3_C04 a request takes a condom as well, and every wrong use is refused', () => {
++  const s = edit(clinic(), next => { hold(next, 'condom', 'lust-potion'); her(next).household.notice = 'request'; }), [condom, potion] = items(s).consumables.map(item => item.id), answer = { npcId: id(s), choice: 'accept', part: 'mouth' };
++  rolls({ act: [0], 'ntr-extra': [0.99, 0.99] }); const next = ok(s, 'ANSWER_NOTICE', { ...answer, condom }); expect(her(next).condition.parts.mouth.load).toBe(0); expect(items(next).inventory.map(item => item.defId)).toStrictEqual(['used-condom']);
++  for (const wrong of [potion, 999, null, '1']) { refused(s, 'ANSWER_NOTICE', { ...answer, condom: wrong }, 'NO_CONDOM'); refused(s, 'NPC_ACTION', { npcId: id(s), action: 'intimacy', part: 'mouth', condom: wrong }, 'NO_CONDOM'); }
++  refused(s, 'ANSWER_NOTICE', { npcId: id(s), choice: 'decline', condom }, 'INVALID_COMMAND'); refused(s, 'NPC_ACTION', { npcId: id(s), action: 'talk', condom }, 'INVALID_COMMAND');
++});
++it('C3_G01 the gift stones move Mind by 5 and count as a rare gift, from the inventory and from the storage', () => {
++  for (const [defId, mind] of [['rose-quartz', 55], ['maiden-pearl', 45]] as const) for (const stored of [false, true]) {
++    const s = edit(clinic(), next => { const [itemId] = hold(next, defId); if (stored) items(next).storage = [{ item: { id: itemId, defId }, expiresWeek: next.city.world.week + 3 }]; if (stored) items(next).consumables = []; });
++    const next = ok(s, 'NPC_ACTION', { npcId: id(s), action: 'gift', itemId: 1 }), plain = edit(s, row => { items(row).consumables = []; items(row).storage = []; items(row).inventory = [{ id: 1, defId: 'rare-necklace' }]; });
++    expect([her(next).life.mind, items(next).consumables, items(next).storage]).toStrictEqual([mind, [], []]); expect(feels(next).affection).toBe(feels(ok(plain, 'NPC_ACTION', { npcId: id(s), action: 'gift', itemId: 1 })).affection); expect(core.actionPointsLeft(next)).toBe(core.actionPointsLeft(s) - 1);
++  }
++});
++it('C3_G02 an NPC released while a potion works takes its effect along, and nobody else changes (Review Focus 4)', () => {
++  let s = edit(clinic(2), next => { hold(next, 'love-potion', 'berserker-potion'); }); const other = her(s, 1), npcId = id(s); for (const { id: itemId } of items(s).consumables) s = ok(s, 'GIVE_ITEM', { itemId, npcId });
++  const left = ok(s, 'RELEASE_NPC', { npcId }); expect(left.npcs.map(npc => npc.condition)).toStrictEqual([other.condition]); expect(lines(end(end(left).next), 'potion')).toStrictEqual([]);
++});
++
++const OWNER: [string, string[], string | null, string][] = [
++  ['condom', ['rubber', 'rubber'], null, 'spec-2'], ['purple-paint', ['water', 'purple-powder'], null, 'spec-2'], ['magic-condom', ['purple-paint'], 'condom', 'spec-2'], ['dildo', ['steel', 'rubber'], null, 'spec-2'],
++  ['black-paint', ['water', 'black-powder'], null, 'spec-2'], ['buttplug', ['black-paint', 'rubber'], null, 'spec-2'], ['gem-buttplug', ['amethyst'], 'buttplug', 'spec-2'], ['book', ['paper', 'paper'], null, 'spec-2'],
++  ['magic-book', ['book', 'amethyst'], null, 'spec-2'], ['lust-book', ['book'], 'dildo', 'spec-2'], ['perverse-book', ['book'], 'buttplug', 'spec-2'], ['mindbreak-potion', ['purple-leaf', 'purple-leaf'], null, SHOP], ['love-potion', ['red-leaf', 'purple-leaf'], null, SHOP],
++];
++it.each(OWNER)('C3_R01 the recipe of %s can be ordered and is delivered', (output, materials, held, tileId) => {
++  const s = edit(clinic(), next => { for (const defId of materials) items(next).materials[defId] = (items(next).materials[defId] ?? 0) + 1; if (held) hold(next, held); tile(next, 'plain-1').building!.workers = 0; tile(next, 'spec-2').building = { typeId: 'smithy', level: 1, workers: 1, enabled: true }; });
++  const itemId = [...items(s).inventory, ...items(s).consumables][0]?.id; let now = ok(s, 'PLACE_CRAFT_ORDER', { tileId, recipeId: 'make-' + output, ...(held ? { itemId } : {}) });
++  expect(items(now).materials).toStrictEqual({}); expect(s.player.purse.moneyMilli - now.player.purse.moneyMilli).toBe(core.CRAFT_TRIAL.fees.fixed[output]); now = end(now).next;
++  expect([...items(now).inventory, ...items(now).consumables].map(item => item.defId).concat(Object.keys(items(now).materials))).toContain(output);
++});
++it('C3_R02 no recipe sells for more than its inputs and its fee', () => {
++  const resale = (defId: string) => Math.floor(core.ITEM_CATALOG[defId].basePriceMilli * core.ITEM_TRIAL.resaleBps / 10000); expect(Object.keys(core.RECIPES).filter(key => key.startsWith('make-'))).toHaveLength(20);
++  const cost = (key: string, price: (defId: string) => number) => core.RECIPES[key].feeMilli + core.RECIPES[key].inputs.reduce((sum, input) => sum + price(input.defId) * input.count, 0);
++  for (const [key, { output }] of Object.entries(core.RECIPES)) {
++    expect(resale(output), key).toBeLessThanOrEqual(cost(key, defId => core.ITEM_CATALOG[defId].basePriceMilli));
++    // For the recipes of P6-C even inputs that were only worth their resale price give no profit.
++    if (key.startsWith('make-') || core.ITEM_CATALOG[output].intimate) expect(resale(output), key).toBeLessThanOrEqual(cost(key, resale));
++  }
++});
++it('C3_A01 five checks for a card with 100 NPCs copy nothing and take less than 5 ms', () => {
++  const s = edit(clinic(), next => { hold(next, 'ointment-1', 'ointment-2', 'ointment-3', 'lust-potion'); const one = her(next); one.condition.parts.hand.wear = 80; }), [weak, middle, strong, potion] = items(s).consumables.map(item => item.id), npcId = id(s), at = { expectedRevision: s.city.revision, npcId };
++  const many = { ...s, npcs: [...Array.from({ length: 99 }, (_, index) => ({ ...her(s), character: { ...her(s).character, id: 'x' + index } })), her(s)] }, copy = vi.spyOn(globalThis, 'structuredClone');
++  const check = () => [weak, middle, strong].map(itemId => careAvailability(many, 'APPLY_CARE', { type: 'APPLY_CARE', ...at, itemId, part: 'hand' })).concat(careAvailability(many, 'SURGERY', { type: 'SURGERY', ...at, tileId: HOSPITAL, part: 'hand' }), giftAvailability(many, { type: 'GIVE_ITEM', ...at, itemId: potion }));
++  expect(check()).toStrictEqual([null, null, null, null, null]); const times = Array.from({ length: 21 }, () => { const start = performance.now(); check(); return performance.now() - start; }).sort((a, b) => a - b);
++  expect(copy).not.toHaveBeenCalled(); copy.mockRestore(); expect(times[10]).toBeLessThan(5); console.log('C3_CHECK_MS ' + times[10].toFixed(3));
++});
+diff --git a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+index a5c56b49..701eea46 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+@@ -136,7 +136,7 @@ it('Talk spends one point and changes exactly familiarity3 trust2', () => {
+   expect(state.npcs[0].life.history.counters['player.talk']).toBe(5);
+ });
+ 
+-it('Gift consumes exactly the selected single storage item at each shipped rarity', () => {
++it('Gift consumes exactly the selected single item at each shipped rarity', () => {
+   for (const [defId, rarity, affection] of [['common-ring', 'common', 52], ['rare-necklace', 'rare', 54], ['epic-top', 'epic', 56], ['wardens-oath', 'legendary', 58]] as const) {
+     const initial = gift(fixture(), defId), before = bytes(initial);
+     expect(core.ITEM_CATALOG[defId].rarity).toBe(rarity);
+@@ -154,7 +154,10 @@ it('Gift consumes exactly the selected single storage item at each shipped rarit
+     expected.city.society!.items.storage = [multiple.city.society!.items.storage[0], multiple.city.society!.items.storage[2]];
+   }));
+   const inventoryOnly = fixture(); inventoryOnly.city.society!.items.inventory = [{ id: 1, defId: 'common-ring' }]; inventoryOnly.city.society!.items.nextItemId = 2;
+-  refuse(inventoryOnly, 'NPC_ACTION', { npcId: inventoryOnly.npcs[0].character.id, action: 'gift', itemId: 1 }, 'NO_ITEM');
++  expect(act(inventoryOnly, 'gift', { itemId: 1 })).toStrictEqual(expectedDone(inventoryOnly, 'gift', expected => {
++    expected.npcs[0].character.relationshipToPlayer.affection = 52;
++    expected.city.society!.items.inventory = [];
++  }));
+ });
+ 
+ it('Praise meets recognition and applies respect3 mind-2', () => {
+diff --git a/packages/ui/src/__tests__/crafting-view.test.ts b/packages/ui/src/__tests__/crafting-view.test.ts
+index a2296ef0..ea45b5bd 100644
+--- a/packages/ui/src/__tests__/crafting-view.test.ts
++++ b/packages/ui/src/__tests__/crafting-view.test.ts
+@@ -107,7 +107,7 @@ describe('C1 crafting recipe projection', () => {
+     const s = life(); supply(s, 'refine-silver'); supply(s, 'upgrade-rare-ring-player');
+     const before = JSON.stringify(s);
+     const rows = view.craftingRecipes(s.city, 'spec-2', s.player.purse.moneyMilli);
+-    expect(rows.map(r => [r.recipeId, r.group])).toEqual([['refine-silver', 'Refine'], ['upgrade-rare-ring-player', 'Upgrade']]);
++    expect(rows.map(r => [r.recipeId, r.group])).toEqual([['refine-silver', 'Refine'], ['upgrade-rare-ring-player', 'Upgrade'], ['make-nipple-ring', 'Brew']]);
+     expect(rows[1]).toMatchObject({ before: 'common-ring', output: 'rare-ring-player', feeMilli: 3000, inputs: RECIPES['upgrade-rare-ring-player'].inputs });
+     expect(JSON.stringify(s)).toBe(before);
+     s.player.purse.moneyMilli = 999;
+diff --git a/packages/ui/src/__tests__/mansion-review-r3.test.ts b/packages/ui/src/__tests__/mansion-review-r3.test.ts
+index 2f84c8fd..a2d8e306 100644
+--- a/packages/ui/src/__tests__/mansion-review-r3.test.ts
++++ b/packages/ui/src/__tests__/mansion-review-r3.test.ts
+@@ -58,6 +58,6 @@ it.each([
+     expect(command(s,'END_WEEK',{expectedWeek:s.city.world.week})).toStrictEqual({success:false,error:{code:'EXECUTION_ERROR',message:'The action failed validation; the original session was preserved.'}});
+   }else { expect(model.capacity).toBe('0 of 0 this week · 1 / 6 orders queued'); expect(model.reason).toBe('Idle this week: no workers.'); }
+   expect(model.orders).toStrictEqual(['Silver']);
+-  expect(model.buttons).toStrictEqual([{label:'Available recipes',disabled:false},{label:'Place Silver',disabled:false},{label:'Cancel order 1',disabled:false}]);
++  expect(model.buttons).toStrictEqual([{label:'Available recipes',disabled:false},{label:'Place Silver',disabled:false},{label:'Place Nipple Ring',disabled:false},{label:'Cancel order 1',disabled:false}]);
+   expect(JSON.stringify(s)).toBe(before);
+ });

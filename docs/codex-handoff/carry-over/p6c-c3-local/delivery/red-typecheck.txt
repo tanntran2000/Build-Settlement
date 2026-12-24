@@ -1,0 +1,19 @@
+UTC_START=2026-12-24T10:38:22.014Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","run","typecheck"]
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/domain/__tests__/canonical-state.test.ts(139,114): error TS2554: Expected 2 arguments, but got 3.
+packages/core/src/domain/__tests__/canonical-state.test.ts(139,154): error TS2554: Expected 2 arguments, but got 3.
+packages/core/src/domain/__tests__/canonical-state.test.ts(140,91): error TS2554: Expected 2 arguments, but got 3.
+packages/core/src/domain/__tests__/canonical-state.test.ts(147,121): error TS2554: Expected 2 arguments, but got 3.
+
+EXIT_CODE=2
+UTC_END=2026-12-24T10:38:25.264Z
+
