@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-24-p6c-adult-items-design.md` v0.1 on `docs/p7-npc-design`. G1 approved by the owner (Tân) on 2026-12-24, verbatim: "Duyệt spec P6-C".
 
-**Plan approval:** waiting for the owner.
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-24, verbatim: "Duyệt plan, làm C1". This includes the 4 differences from the spec below.
 
 **Base:** `main` `e83a1512`. **Branches:** `feat/p6c-c1` … `feat/p6c-c4`, each from the latest `main` after the previous PR merges.
 
@@ -38,7 +38,7 @@
 4. **An NPC sold, released or gone while a potion works or 14 pieces are worn:** her effects leave with her, her gear is returned or the sale is refused as today, and nobody else changes (C1, C3).
 5. **Taking a toy off and putting it on again within one week:** the count of weeks neither restarts nor grows, so toggling gains nothing (C2).
 
-## Points where the plan differs from the spec (for approval)
+## Points where the plan differs from the spec (approved with the plan)
 
 1. **A break is a whole week without the piece.** The count belongs to the item. Taking the same piece off and on inside one week does not restart it; a different piece, or one closed week without it, does.
 2. **Boredom is a switch in the data** (`boredom.enabled`), false in C2 and true in C3, because spec §14 wants it only when underwear can be bought.
