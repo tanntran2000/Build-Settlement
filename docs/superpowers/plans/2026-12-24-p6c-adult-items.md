@@ -314,3 +314,8 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 1. **Key check** (replaces Correction 5.3 and 6.3): `hasWeeklyKeys` is the text of `main` again, plus the order check. What stays of C3.0 are the two sets, the shared key list and the worn list that is built once.
 2. **Commands** are read once at the public dispatcher, and the handler gets that plain copy. City commands and the three post commands still pass the caller's own object on, because an existing test pins that; they behave as on `main`. A care button refuses a command of another type.
 3. **Recent history:** only the book of the week that is still open is kept, one line, and a new line is never the one that goes.
+
+**Correction 8 (End Week limit on TUF, 2026-12-24).** With the key check of `main` back (Correction 7), the case with 100 NPCs × 14 worn pieces has a median of 43.4 and 47.9 ms on TUF, but 52.7 and 50.8 ms in the two cloud runs at `e82abda4`, so Correction 4.2 ("below 50 ms in the cloud in every one of at least four runs and on TUF") is not met. In a later window, three alternating rounds in the cloud gave `main` 42.8, 43.1 and 40.4 ms and this head 41.9, 39.0 and 43.9 ms, with the same game result. Asked whether TUF becomes the reference for the 50 ms limit of C3, the owner (Tân) answered, verbatim: "Lấy TUF làm chuẩn".
+
+1. This relaxes Correction 4.2 for C3: the limit stays 50 ms and counts on TUF. In the cloud, the head must not be slower than `main` when both are measured alternately in the same window.
+2. A separate small PR makes End Week faster before the lipstick package, which adds weekly work. It gets its own file list and approval.
