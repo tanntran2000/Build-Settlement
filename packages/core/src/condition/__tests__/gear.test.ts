@@ -3,12 +3,12 @@ import * as core from '../../index.js';
 import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
 
 // Boredom ships switched off until the shop sells underwear, so these cases switch it on.
-const trial = vi.hoisted(() => ({ boredom: false }));
+const trial = vi.hoisted(() => ({ boredom: null as boolean | null }));
 vi.mock('../catalog.js', async load => {
   const real = await load<{ NPC_CONDITION: core.NpcConditionCatalog }>(), { boredom } = real.NPC_CONDITION;
-  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return trial.boredom || boredom.enabled; } } } };
+  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return trial.boredom ?? boredom.enabled; } } } };
 });
-beforeEach(() => { trial.boredom = false; });
+beforeEach(() => { trial.boredom = null; });
 type S = core.CharacterLifeSessionState;
 const none = { arousal: 0, stress: 0, obedience: 0 };
 function fixture(ids: readonly string[] = [], mind = 50, basics = { rags: true, bra: true, panties: true }): S {
@@ -75,7 +75,7 @@ it('C2_G06 a gag gives obedience and costs 20 negotiation at the posts of the Tr
   expect(core.effectiveSkills({ ...skills, negotiation: 98 }, [...gag, core.ITEM_CATALOG['rare-trade-set']], null, 'town-hall').negotiation).toBe(80);
 });
 it('C2_G07 boredom gives nothing while it is switched off', () => {
-  expect(core.NPC_CONDITION.boredom.enabled).toBe(false);
+  expect(core.NPC_CONDITION.boredom.enabled).toBe(true); trial.boredom = false;
   for (const ids of [['common-set-npc'], casual, []]) { const s = fixture(ids, 100); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress: 0, obedience: 0, casual: false }); }
 });
 it.each<[string, readonly string[], number, boolean, [number, number, boolean]]>([
@@ -84,8 +84,8 @@ it.each<[string, readonly string[], number, boolean, [number, number, boolean]]>
   ['plain Casual', casual, 60, true, [1, 0, true]], ['Casual with an epic top', ['epic-top-npc', 'common-bottom-npc'], 60, true, [0, 0, false]],
   ['only a top over rags', ['common-top-npc'], 60, true, [0, 0, false]], ['plain Casual without a bra', casual, 60, false, [0, 0, false]],
   ['rags', [], 60, true, [0, 0, false]], ['a Lewd set', ['common-lewd-set'], 60, true, [0, 0, false]],
-])('C2_G08 boredom switched on: %s', (_name, ids, mind, bra, [stress, obedience, takesOff]) => {
-  trial.boredom = true; const s = fixture(ids, mind, { rags: true, bra, panties: true }); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress, obedience, casual: takesOff });
+])('C2_G08 boredom: %s', (_name, ids, mind, bra, [stress, obedience, takesOff]) => {
+  const s = fixture(ids, mind, { rags: true, bra, panties: true }); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress, obedience, casual: takesOff });
 });
 it('C2_G09 the chance to take a piece off falls with obedience and never goes below 10', () => {
   const npc = fixture().npcs[0], at = (rule: 'takeOff' | 'boredom') => [0, 50, 100].map(obedience => { npc.household.obedience = obedience; return core.takeOffPercent(npc, rule); });

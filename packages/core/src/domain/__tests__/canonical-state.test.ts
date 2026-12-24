@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+import { hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
 
 import type { PopulationCohort } from "../population.js";
 
@@ -130,5 +130,21 @@ describe("canonical weekly world boundary", () => {
     state.settlements.haven.inventory.gold = Number.MAX_SAFE_INTEGER; state.settlements.haven.cohorts = [];
     const before = structuredClone(state); Object.freeze(state.settlements.haven.inventory); Object.freeze(state);
     expect(isCanonicalGameState(state)).toBe(true); expect(state).toEqual(before);
+  });
+});
+
+describe("weekly keys", () => {
+  const plain = { a: 1, b: undefined };
+  it("C3_K01 accepts exactly the given keys, in any order unless the order counts", () => {
+    expect([hasWeeklyKeys(plain, ["a", "b"]), hasWeeklyKeys(plain, ["b", "a"]), hasWeeklyKeys(plain, ["a", "b"], true), hasWeeklyKeys(plain, ["b", "a"], true)]).toStrictEqual([true, true, true, false]);
+    expect(hasWeeklyKeys(Object.assign(Object.create(null) as object, plain), ["a", "b"], true)).toBe(true); expect(hasWeeklyKeys({}, [])).toBe(true);
+    for (const keys of [[], ["a"], ["a", "c"], ["a", "b", "c"], ["a", "toString"]]) expect(hasWeeklyKeys(plain, keys), keys.join()).toBe(false);
+  });
+  it("C3_K02 refuses everything that is not a plain record of enumerable data, without running a getter", () => {
+    let read = 0;
+    const odd: unknown[] = [null, undefined, 1, "a", [1], () => 1, new Date(), Object.create({ a: 1 }), Object.assign(Object.create({}) as object, { a: 1 }), { a: 1, [Symbol("s")]: 1 }, { [Symbol("s")]: 1 },
+      Object.defineProperty({}, "a", { value: 1, enumerable: false }), Object.defineProperty({}, "a", { get: () => { read++; return 1; }, enumerable: true }), new Proxy({ a: 1 }, { ownKeys: () => { throw Error("trap"); } })];
+    for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
+    expect(read).toBe(0);
   });
 });

@@ -136,7 +136,7 @@ it('Talk spends one point and changes exactly familiarity3 trust2', () => {
   expect(state.npcs[0].life.history.counters['player.talk']).toBe(5);
 });
 
-it('Gift consumes exactly the selected single storage item at each shipped rarity', () => {
+it('Gift consumes exactly the selected single item at each shipped rarity', () => {
   for (const [defId, rarity, affection] of [['common-ring', 'common', 52], ['rare-necklace', 'rare', 54], ['epic-top', 'epic', 56], ['wardens-oath', 'legendary', 58]] as const) {
     const initial = gift(fixture(), defId), before = bytes(initial);
     expect(core.ITEM_CATALOG[defId].rarity).toBe(rarity);
@@ -154,7 +154,10 @@ it('Gift consumes exactly the selected single storage item at each shipped rarit
     expected.city.society!.items.storage = [multiple.city.society!.items.storage[0], multiple.city.society!.items.storage[2]];
   }));
   const inventoryOnly = fixture(); inventoryOnly.city.society!.items.inventory = [{ id: 1, defId: 'common-ring' }]; inventoryOnly.city.society!.items.nextItemId = 2;
-  refuse(inventoryOnly, 'NPC_ACTION', { npcId: inventoryOnly.npcs[0].character.id, action: 'gift', itemId: 1 }, 'NO_ITEM');
+  expect(act(inventoryOnly, 'gift', { itemId: 1 })).toStrictEqual(expectedDone(inventoryOnly, 'gift', expected => {
+    expected.npcs[0].character.relationshipToPlayer.affection = 52;
+    expected.city.society!.items.inventory = [];
+  }));
 });
 
 it('Praise meets recognition and applies respect3 mind-2', () => {

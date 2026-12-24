@@ -58,6 +58,6 @@ it.each([
     expect(command(s,'END_WEEK',{expectedWeek:s.city.world.week})).toStrictEqual({success:false,error:{code:'EXECUTION_ERROR',message:'The action failed validation; the original session was preserved.'}});
   }else { expect(model.capacity).toBe('0 of 0 this week · 1 / 6 orders queued'); expect(model.reason).toBe('Idle this week: no workers.'); }
   expect(model.orders).toStrictEqual(['Silver']);
-  expect(model.buttons).toStrictEqual([{label:'Available recipes',disabled:false},{label:'Place Silver',disabled:false},{label:'Cancel order 1',disabled:false}]);
+  expect(model.buttons).toStrictEqual([{label:'Available recipes',disabled:false},{label:'Place Silver',disabled:false},{label:'Place Nipple Ring',disabled:false},{label:'Cancel order 1',disabled:false}]);
   expect(JSON.stringify(s)).toBe(before);
 });

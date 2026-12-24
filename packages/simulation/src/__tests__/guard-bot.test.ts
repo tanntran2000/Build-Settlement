@@ -225,9 +225,9 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         expect(difference).toBeNull();
       });
     }, FIXED_TIMEOUTS[`determinism-${seed}`]);
-    it('tries all 56 command types across the four fixed baselines', () => {
+    it('tries all 59 command types across the four fixed baselines', () => {
       measure('coverage', () => {
-        expect(ALL_COMMAND_TYPES).toHaveLength(56);
+        expect(ALL_COMMAND_TYPES).toHaveLength(59);
         expect(cache.size).toBe(4);
         expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
         for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);

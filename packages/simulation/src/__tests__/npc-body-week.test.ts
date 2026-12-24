@@ -337,9 +337,9 @@ const undressed = { naked: [[], { rags: false, bra: false, panties: false }], br
   pantieless: [['common-set-npc'], { ...allOn, panties: false }], both: [['common-set-npc'], { ...allOn, bra: false, panties: false }] } as const;
 it.each([
   ['naked', 39, { stress: 8, obedience: -2 }], ['naked', 40, { stress: 4 }], ['naked', 59, { stress: 4 }], ['naked', 60, { arousal: 5 }],
-  ['braless', 39, { stress: 2 }], ['braless', 40, {}], ['braless', 59, {}], ['braless', 60, {}],
-  ['pantieless', 39, { stress: 3 }], ['pantieless', 40, { stress: 2 }], ['pantieless', 59, { stress: 2 }], ['pantieless', 60, { arousal: 5 }],
-  ['both', 39, { stress: 5 }], ['both', 40, { stress: 2 }], ['both', 60, { arousal: 5 }],
+  ['braless', 39, { stress: 2 }], ['braless', 40, {}], ['braless', 59, {}], ['braless', 60, { stress: 2, obedience: -1 }],
+  ['pantieless', 39, { stress: 3 }], ['pantieless', 40, { stress: 2 }], ['pantieless', 59, { stress: 2 }], ['pantieless', 60, { stress: 2, obedience: -1, arousal: 5 }],
+  ['both', 39, { stress: 5 }], ['both', 40, { stress: 2 }], ['both', 60, { stress: 2, obedience: -1, arousal: 5 }],
 ] as const)('D3_U01 %s at Mind %i, and a lifelong servant pays trust 2 and affection 1 once', async (state, mind, effect) => {
   const text = { naked: 'naked', braless: 'without a bra', pantieless: 'without panties', both: 'without a bra or panties' }[state];
   for (const status of ['servant', 'lifelong'] as const) {
