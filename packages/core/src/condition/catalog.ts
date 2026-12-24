@@ -1,6 +1,8 @@
 import json from '../data/npc-condition.json' with { type: 'json' };
 import { deepFreeze, validateNpcCondition } from '../data/validate.js';
+import type { SexPart } from '../world/npc-life.js';
 import type { BodyRegion, NpcMark } from './types.js';
+export interface TakeOffRule { base: number; perObedience: number; min: number }
 export interface NpcConditionCatalog {
   marker: 'TRIAL';
   wear: {
@@ -39,6 +41,25 @@ export interface NpcConditionCatalog {
   };
   sale: { levelBps: [number, number, number, number]; pleasantBps: number; heavyBps: number };
   workGroups: { field: string[]; labour: string[]; craft: string[]; trade: string[]; guard: string[]; care: string[] };
-  text: { harassment: string; warn: string; permanent: string; exposed: string; stray: string };
+  gear: {
+    arousalCap: number; piercingEvery: number; light: { stress: number; stressCap: number; underwearStress: number };
+    underwearConsent: number; gag: { obedience: number; negotiation: number };
+    longWeek: number; wear: number; wearCap: number; takeOff: TakeOffRule;
+  };
+  boredom: { enabled: boolean; work: { stress: number; obedience: number }; casual: { stress: number }; takeOff: TakeOffRule };
+  lust: { longWear: number; drift: number; riseMin: number; percentPerPoint: number; capPercent: number; pheromoneWeeks: number };
+  potions: {
+    'lust-potion': { arousal: number; lust: number }; 'love-potion': { affection: number; consent: number };
+    'berserker-potion': { combat: number; weeks: number; stressAfter: number };
+    'mindbreak-potion': { obedience: number; mind: number; trust: number; resentment: number; stress: number };
+  };
+  books: {
+    lightStress: number; 'lust-book': { lust: number; part: SexPart; sexExp: number };
+    'perverse-book': { mind: number; part: SexPart; sexExp: number }; 'magic-book': { skill: number };
+  };
+  condoms: { 'magic-condom': { lust: number; arousal: number } };
+  stones: { 'rose-quartz': number; 'maiden-pearl': number };
+  drugStore: { always: string[]; hospital: string[]; shelf: Record<'common' | 'rare' | 'epic', number>; steelBps: number };
+  text: { harassment: string; warn: string; permanent: string; exposed: string; stray: string; takeOff: string; bored: string; pheromone: string; berserk: string };
 }
 export const NPC_CONDITION: NpcConditionCatalog = deepFreeze(validateNpcCondition(json));

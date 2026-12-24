@@ -176,11 +176,132 @@
       "drug-store"
     ]
   },
+  "gear": {
+    "arousalCap": 8,
+    "piercingEvery": 4,
+    "light": {
+      "stress": 2,
+      "stressCap": 6,
+      "underwearStress": 1
+    },
+    "underwearConsent": 2,
+    "gag": {
+      "obedience": 1,
+      "negotiation": -20
+    },
+    "longWeek": 4,
+    "wear": 3,
+    "wearCap": 74,
+    "takeOff": {
+      "base": 40,
+      "perObedience": 0.3,
+      "min": 10
+    }
+  },
+  "boredom": {
+    "enabled": false,
+    "work": {
+      "stress": 2,
+      "obedience": -1
+    },
+    "casual": {
+      "stress": 1
+    },
+    "takeOff": {
+      "base": 30,
+      "perObedience": 0.2,
+      "min": 10
+    }
+  },
+  "lust": {
+    "longWear": 1,
+    "drift": 1,
+    "riseMin": 5,
+    "percentPerPoint": 10,
+    "capPercent": 60,
+    "pheromoneWeeks": 2
+  },
+  "potions": {
+    "lust-potion": {
+      "arousal": 30,
+      "lust": 5
+    },
+    "love-potion": {
+      "affection": 10,
+      "consent": 10
+    },
+    "berserker-potion": {
+      "combat": 10,
+      "weeks": 2,
+      "stressAfter": 15
+    },
+    "mindbreak-potion": {
+      "obedience": 20,
+      "mind": 15,
+      "trust": -15,
+      "resentment": 10,
+      "stress": 20
+    }
+  },
+  "books": {
+    "lightStress": 3,
+    "lust-book": {
+      "lust": 5,
+      "part": "vagina",
+      "sexExp": 5
+    },
+    "perverse-book": {
+      "mind": 5,
+      "part": "ass",
+      "sexExp": 5
+    },
+    "magic-book": {
+      "skill": 3
+    }
+  },
+  "condoms": {
+    "magic-condom": {
+      "lust": 1,
+      "arousal": 10
+    }
+  },
+  "stones": {
+    "rose-quartz": 5,
+    "maiden-pearl": -5
+  },
+  "drugStore": {
+    "always": [
+      "lust-potion",
+      "love-potion",
+      "berserker-potion",
+      "mindbreak-potion",
+      "condom",
+      "water",
+      "purple-powder",
+      "black-powder"
+    ],
+    "hospital": [
+      "lust-potion",
+      "love-potion",
+      "berserker-potion",
+      "mindbreak-potion"
+    ],
+    "shelf": {
+      "common": 2,
+      "rare": 1,
+      "epic": 1
+    },
+    "steelBps": 600
+  },
   "text": {
     "harassment": "Men bothered {names} at work this week.",
     "warn": "{name}: one more week without rest and her {part} will not recover by itself.",
     "permanent": "{name}: her {part} will not recover without strong medicine or surgery.",
     "exposed": "{name} spent the week {state}.",
-    "stray": "Went looking for a man at the {venue}"
+    "stray": "Went looking for a man at the {venue}",
+    "takeOff": "{name} took off her {item}: she hated it.",
+    "bored": "{name} took off her Casual clothes: they bored her.",
+    "pheromone": "{name} smells of desire: her Lust rose fast.",
+    "berserk": "{name}: the Berserker Potion wore off."
   }
 }
