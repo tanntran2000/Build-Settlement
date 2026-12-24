@@ -90,7 +90,7 @@ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; openin
 // Voluntary release retains the B3 storage refusal. Automatic departures must complete the week.
 export function settleDepartingEquipment(session: CharacterLifeSessionState, ids: ReadonlySet<string>): void {
   const society = session.city.society!;
-  const week = session.city.world.week;
+  const week = session.city.world.week - 1; // End Week has already opened the next week; storage counts from the closed one.
   for (const id of ids) {
     if (!Object.hasOwn(society.items.equipped, id)) continue;
     const returned = returnEquippedToStorage(society.items, id, week);
