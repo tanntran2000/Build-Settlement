@@ -153,4 +153,8 @@ describe("weekly keys", () => {
     expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
     expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
   });
+  it("C3_F09 answers as main did for a key that appears late and for a list with a hole", () => {
+    let turn = 0; const mark = Symbol("late"), late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
+    expect(hasWeeklyKeys(late, ["a"])).toBe(false); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
+  });
 });
