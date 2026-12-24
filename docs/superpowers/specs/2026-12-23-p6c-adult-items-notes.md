@@ -20,8 +20,15 @@ This answers Claude's question "weekly effect (A) or only during Intimacy (B)" i
 
 > ko cởi đồ work nhưng bị debuff giảm tinh thần và gây khó chịu
 
+On special underwear ("Nội y giúp hết chán" chosen over "only for looks"):
+
+> Nội y giúp hết chán
+
+The option he chose, as Claude put it: a Dark NPC who wears sensual underwear under Work clothes feels no discomfort and keeps the work bonus; a Light NPC in it gets a little Stress; it also raises the result of Date and Intimacy.
+
 ## Claude's proposals shown to the owner, not yet approved
 
+- Dark in Work clothes: Stress +2 and obedience −1 a week (TRIAL). NPCs have no separate morale number, so Stress carries it.
 - High obedience lowers the chance that a Light NPC takes an item off. A full inventory uses the existing temporary storage (3 weeks). The weekly Letters say who took off what, and why.
 - Pheromone: looks at how much Lust rose in the week.
 - Toys (buttplug, vibrator, dildo) work from the first week; piercings (ring, barbell) grow with the weeks worn.
