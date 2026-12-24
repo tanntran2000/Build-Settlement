@@ -62,7 +62,7 @@ export function checkGear(before: CharacterLifeSessionState, next: CharacterLife
     if (!old) return failure('P1', 'An NPC arrived during End Week.');
     for (const slot of slots) {
       const item = worn[slot], record = old.condition.gear[slot], closed = npc.condition.gear[slot];
-      if (item ? closed?.itemId !== item.id || closed.weeks !== (record?.itemId === item.id ? record.weeks + 1 : 1) : closed !== null)
+      if (item ? closed?.itemId !== item.id || closed.weeks !== (record?.itemId === item.id ? Math.min(Number.MAX_SAFE_INTEGER, record.weeks + 1) : 1) : closed !== null)
         return failure('P1', 'NPC gear weeks do not follow what she wore.');
     }
     if (Object.values(worn).some(item => !kept.has(item.id) && !free.has(item.id)) || [...kept].some(item => !Object.values(worn).some(row => row.id === item)))

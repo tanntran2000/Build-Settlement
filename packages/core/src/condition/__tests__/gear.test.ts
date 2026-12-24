@@ -36,6 +36,11 @@ it('C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a
   for (const [defId, max] of [['nipple-ring', 3], ['nipple-barbell', 4], ['gem-barbell', 5]] as const) for (let closed = 0; closed < 24; closed++)
     expect(week(wornFor(fixture([defId], 60), 'nipple', closed)).arousal, `${defId} week ${closed + 1}`).toBe(Math.min(max, 1 + Math.floor(closed / 4)));
   const s = wornFor(fixture(['nipple-ring'], 60), 'nipple', 12); s.npcs[0].condition.gear.nipple!.itemId++; expect(week(s).arousal).toBe(1);
+  // The count stops at the largest exact number, as a loaded save may hold it.
+  for (const [weeks, next] of [[Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER], [Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER]]) {
+    const old = wornFor(fixture(['nipple-ring'], 60), 'nipple', weeks), { itemId } = old.npcs[0].condition.gear.nipple!;
+    expect(core.gearWeeks(old.npcs[0], 'nipple', itemId)).toBe(next); expect(core.gearWeeks(old.npcs[0], 'nipple', itemId + 1)).toBe(1); expect(week(old).arousal).toBe(3);
+  }
   // A toy never grows.
   expect(week(wornFor(fixture(['buttplug'], 60), 'anus', 40)).arousal).toBe(2);
 });

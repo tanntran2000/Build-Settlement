@@ -582,6 +582,17 @@ it.each<[string, string | null, (next: S) => void]>([
   const next = structuredClone(result.next); next.npcs = next.npcs.map(row => structuredClone(row)); change(next); expect(isLiveCharacterLifeSessionState(next)).toBe(true);
   expect(bot().properties.checkStep(before, snapshot(before), { ...result, next }, false)).toStrictEqual(message && { property: 'P1', step: 0, message });
 });
+it('C2_GUARD_GEAR a loaded week count at its limit stays there and End Week goes on', () => {
+  const s = mainFixture('hall-39', 1), npc = s.npcs[0], items = s.city.society!.items, id = items.nextItemId++;
+  npc.life.mind = 50; items.equipped = { [npc.character.id]: { anus: { id, defId: 'buttplug' } } };
+  for (const weeks of [Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER]) {
+    npc.condition.gear.anus = { itemId: id, weeks }; const saved = serializeCharacterLifeSave(s); if (!saved.success) throw Error(saved.error.message);
+    const loaded = deserializeCharacterLifeSave(saved.text); if (!loaded.success) throw Error(loaded.error.message);
+    const before = loaded.state, result = execution.executeCharacterLifeCommand(before, { type: 'END_WEEK', expectedRevision: before.city.revision, expectedWeek: before.city.world.week });
+    if (!result.success) throw Error(result.error.message); expect(result.next.npcs[0].condition.gear.anus).toStrictEqual({ itemId: id, weeks: Number.MAX_SAFE_INTEGER });
+    expect(bot().properties.checkStep(before, snapshot(before), result, false)).toBeNull();
+  }
+});
 
 it('E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41', async () => {
   const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js'), { run } = bot();

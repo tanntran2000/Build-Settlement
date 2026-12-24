@@ -119,7 +119,12 @@ it('C2_W08 with a full inventory a piece goes to the storage; with both full she
     rows.inventory = Array.from({ length: core.ITEM_TRIAL.inventoryCap }, () => ({ id: rows.nextItemId++, defId: 'common-ring' }));
     rows.storage = Array.from({ length: storage }, () => ({ item: { id: rows.nextItemId++, defId: 'common-ring' }, expiresWeek: s.city.world.week + 9 })); return s; };
   const s = fill(core.ITEM_TRIAL.storageCap - 1), stored = end(s); expect(worn(stored.next)).toStrictEqual([]); expect(lines(stored)).toHaveLength(1);
-  expect(items(stored.next).storage[0]).toStrictEqual({ item: { id: 1, defId: 'buttplug' }, expiresWeek: stored.next.city.world.week + core.ITEM_TRIAL.storageWeeks });
+  // Three planning weeks, as for a found or crafted item: she took it off in the closed week.
+  const plug = { item: { id: 1, defId: 'buttplug' }, expiresWeek: s.city.world.week + core.ITEM_TRIAL.storageWeeks }; expect(items(stored.next).storage[0]).toStrictEqual(plug);
+  let later = ok(stored.next, 'NEXT_WEEK').next; for (let i = 1; i < core.ITEM_TRIAL.storageWeeks; i++) { expect(items(later).storage).toContainEqual(plug); later = week(later); }
+  expect(items(later).storage).toContainEqual(plug); const room = structuredClone(later); items(room).inventory.pop();
+  expect(items(ok(room, 'CLAIM_STORED_ITEM', { itemId: 1 }).next).inventory).toContainEqual(plug.item);
+  const gone = end(later); expect(gone.report!.items.expired).toContain('buttplug'); expect(items(gone.next).storage).not.toContainEqual(plug);
   const full = fill(core.ITEM_TRIAL.storageCap), r = end(full); expect(worn(r.next)).toStrictEqual(['buttplug']); expect(lines(r)).toStrictEqual([]); expect(items(r.next).inventory).toStrictEqual(items(full).inventory);
 });
 it('C2_W09 the weeks of a piece go on when it comes off and on inside one week, and start again after a week without it', () => {
