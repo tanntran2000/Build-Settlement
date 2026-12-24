@@ -26,8 +26,15 @@ On special underwear ("Nội y giúp hết chán" chosen over "only for looks"):
 
 The option he chose, as Claude put it: a Dark NPC who wears sensual underwear under Work clothes feels no discomfort and keeps the work bonus; a Light NPC in it gets a little Stress; it also raises the result of Date and Intimacy.
 
+2026-12-24, on the Mindbreak potion (chosen over "breaks her for good"):
+
+> Mạnh nhưng trả giá
+
+The option he chose, as Claude put it (TRIAL numbers): obedience +20 and Mind +15 toward Dark; in return trust −15, resentment +10, Stress +20. She keeps her character, and care brings the numbers back.
+
 ## Claude's proposals shown to the owner, not yet approved
 
+- Potions work at once, one dose of each kind per NPC per week (TRIAL): Lust = Arousal +30, Lust +5, pheromone more likely that week. Love = affection +10 and easier consent that week, then −5 affection. Berserker = combat +10 for 2 weeks, then Stress +15.
 - Dark in Work clothes: Stress +2 and obedience −1 a week (TRIAL). NPCs have no separate morale number, so Stress carries it.
 - High obedience lowers the chance that a Light NPC takes an item off. A full inventory uses the existing temporary storage (3 weeks). The weekly Letters say who took off what, and why.
 - Pheromone: looks at how much Lust rose in the week.
