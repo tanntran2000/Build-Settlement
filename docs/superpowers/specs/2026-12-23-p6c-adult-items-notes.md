@@ -32,8 +32,17 @@ The option he chose, as Claude put it: a Dark NPC who wears sensual underwear un
 
 The option he chose, as Claude put it (TRIAL numbers): obedience +20 and Mind +15 toward Dark; in return trust −15, resentment +10, Stress +20. She keeps her character, and care brings the numbers back.
 
+2026-12-24, on the mouth gag (chosen over dropping it):
+
+> Thêm ô Mouth
+
+The option he chose, as Claude put it: a fourth intimate slot. A gag raises Arousal and obedience, but she cannot talk: no Talk action, and a weaker result at the Town Market and Town Hall.
+
 ## Claude's proposals shown to the owner, not yet approved
 
+- Condom: less wear from that Intimacy, then becomes a used condom accessory. Magic condom: the same, plus Lust and Arousal. Lust book: Lust and a little Sex-exp, no wear. The buttplug book: Mind toward Dark. Magic book: one work skill. Rose Quartz / Maiden Pearl: gifts that move Mind to Dark / Light.
+- NPCs who buy and use potions by themselves wait until NPCs have an allowance. In P6-C only the Player uses items on them.
+- Steel drops at the Mine; Water and the two powders are sold at the Drug Store. Potions and condoms are sold at the Drug Store; toys, piercings and underwear join the Market draw and the recipes.
 - Potions work at once, one dose of each kind per NPC per week (TRIAL): Lust = Arousal +30, Lust +5, pheromone more likely that week. Love = affection +10 and easier consent that week, then −5 affection. Berserker = combat +10 for 2 weeks, then Stress +15.
 - Dark in Work clothes: Stress +2 and obedience −1 a week (TRIAL). NPCs have no separate morale number, so Stress carries it.
 - High obedience lowers the chance that a Light NPC takes an item off. A full inventory uses the existing temporary storage (3 weeks). The weekly Letters say who took off what, and why.
