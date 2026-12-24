@@ -1,0 +1,1357 @@
+diff --git a/packages/core/src/condition/gear.ts b/packages/core/src/condition/gear.ts
+index 9afce9d9..c011145b 100644
+--- a/packages/core/src/condition/gear.ts
++++ b/packages/core/src/condition/gear.ts
+@@ -33,8 +33,8 @@ function arousalOf(intimate: IntimateItem, weeks: number): number {
+   return intimate.type !== 'piercing' ? intimate.arousal
+     : Math.min(intimate.max!, intimate.arousal + Math.floor((weeks - 1) / NPC_CONDITION.gear.piercingEvery));
+ }
+-export function underwear(session: City, npc: WorldNpc): { pieces: number; beauty: number } {
+-  const pieces = wornGear(session, npc).filter(row => row.intimate.type === 'underwear');
++export function underwear(session: City, npc: WorldNpc, worn: readonly WornGear[] = wornGear(session, npc)): { pieces: number; beauty: number } {
++  const pieces = worn.filter(row => row.intimate.type === 'underwear');
+   return { pieces: pieces.length, beauty: pieces.reduce((sum, row) => sum + ITEM_CATALOG[row.item.defId].beauty!, 0) };
+ }
+ export function isGagged(session: City, npc: WorldNpc): boolean {
+@@ -48,9 +48,9 @@ export function gearWeek(session: City, npc: WorldNpc, worn: readonly WornGear[]
+   return { arousal: Math.min(rules.arousalCap, felt(npc, arousal)), stress, obedience: worn.some(row => row.slot === 'mouth') ? rules.gag.obedience : 0 };
+ }
+ // Plain clothes bore a Dark NPC who wears no sensual underwear; casual says that she may take them off.
+-export function boredomWeek(session: City, npc: WorldNpc): { stress: number; obedience: number; casual: boolean } {
++export function boredomWeek(session: City, npc: WorldNpc, worn?: readonly WornGear[]): { stress: number; obedience: number; casual: boolean } {
+   const rules = NPC_CONDITION.boredom, none = { stress: 0, obedience: 0, casual: false };
+-  if (!rules.enabled || !isDark(npc) || underwear(session, npc).pieces) return none;
++  if (!rules.enabled || !isDark(npc) || underwear(session, npc, worn).pieces) return none;
+   const { style, exposure } = npcOutfit(session, npc);
+   return style === 'work' ? { ...rules.work, casual: false } : style === 'casual' && exposure === 0 ? { stress: rules.casual.stress, obedience: 0, casual: true } : none;
+ }
+diff --git a/packages/core/src/condition/rules.ts b/packages/core/src/condition/rules.ts
+index f0bccc6b..70b8d633 100644
+--- a/packages/core/src/condition/rules.ts
++++ b/packages/core/src/condition/rules.ts
+@@ -68,6 +68,7 @@ export function harassmentPercent(session: CharacterLifeSessionState, npc: World
+   const scent = npcScent(npc, outfit.style === 'lewd') === 'alluring' ? NPC_CONDITION.scent.alluring.harassmentPercent : 0;
+   return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor);
+ }
++export const isCondom = (defId: string): boolean => defId === 'condom' || Object.hasOwn(NPC_CONDITION.condoms, defId);
+ export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {
+   const rules = NPC_CONDITION.horny, { affection } = npc.character.relationshipToPlayer;
+   if (npc.life.arousal < rules.arousalMin) return null;
+diff --git a/packages/core/src/data/npc-condition.json b/packages/core/src/data/npc-condition.json
+index 18c9a6dd..4d380e9a 100644
+--- a/packages/core/src/data/npc-condition.json
++++ b/packages/core/src/data/npc-condition.json
+@@ -199,7 +199,7 @@
+     }
+   },
+   "boredom": {
+-    "enabled": false,
++    "enabled": true,
+     "work": {
+       "stress": 2,
+       "obedience": -1
+diff --git a/packages/core/src/data/recipes.json b/packages/core/src/data/recipes.json
+index 997bfc82..0481716b 100644
+--- a/packages/core/src/data/recipes.json
++++ b/packages/core/src/data/recipes.json
+@@ -1083,6 +1083,450 @@
+       ],
+       "output": "ointment-1",
+       "feeMilli": 1000
++    },
++    "make-condom": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rubber",
++          "count": 2
++        }
++      ],
++      "output": "condom",
++      "feeMilli": 1000
++    },
++    "make-purple-paint": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "water",
++          "count": 1
++        },
++        {
++          "defId": "purple-powder",
++          "count": 1
++        }
++      ],
++      "output": "purple-paint",
++      "feeMilli": 1000
++    },
++    "make-magic-condom": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "purple-paint",
++          "count": 1
++        },
++        {
++          "defId": "condom",
++          "count": 1
++        }
++      ],
++      "output": "magic-condom",
++      "feeMilli": 3000
++    },
++    "make-dildo": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "steel",
++          "count": 1
++        },
++        {
++          "defId": "rubber",
++          "count": 1
++        }
++      ],
++      "output": "dildo",
++      "feeMilli": 3000
++    },
++    "make-black-paint": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "water",
++          "count": 1
++        },
++        {
++          "defId": "black-powder",
++          "count": 1
++        }
++      ],
++      "output": "black-paint",
++      "feeMilli": 1000
++    },
++    "make-buttplug": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "black-paint",
++          "count": 1
++        },
++        {
++          "defId": "rubber",
++          "count": 1
++        }
++      ],
++      "output": "buttplug",
++      "feeMilli": 1000
++    },
++    "make-gem-buttplug": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "buttplug",
++          "count": 1
++        },
++        {
++          "defId": "amethyst",
++          "count": 1
++        }
++      ],
++      "output": "gem-buttplug",
++      "feeMilli": 10000
++    },
++    "make-book": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "paper",
++          "count": 2
++        }
++      ],
++      "output": "book",
++      "feeMilli": 1000
++    },
++    "make-magic-book": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "book",
++          "count": 1
++        },
++        {
++          "defId": "amethyst",
++          "count": 1
++        }
++      ],
++      "output": "magic-book",
++      "feeMilli": 8000
++    },
++    "make-lust-book": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "book",
++          "count": 1
++        },
++        {
++          "defId": "dildo",
++          "count": 1
++        }
++      ],
++      "output": "lust-book",
++      "feeMilli": 3000
++    },
++    "make-perverse-book": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "book",
++          "count": 1
++        },
++        {
++          "defId": "buttplug",
++          "count": 1
++        }
++      ],
++      "output": "perverse-book",
++      "feeMilli": 3000
++    },
++    "make-nipple-ring": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "iron",
++          "count": 2
++        }
++      ],
++      "output": "nipple-ring",
++      "feeMilli": 1000
++    },
++    "upgrade-nipple-barbell": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "nipple-ring",
++          "count": 1
++        },
++        {
++          "defId": "silver",
++          "count": 1
++        }
++      ],
++      "output": "nipple-barbell",
++      "feeMilli": 3000
++    },
++    "upgrade-gem-barbell": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "nipple-barbell",
++          "count": 1
++        },
++        {
++          "defId": "gold",
++          "count": 1
++        }
++      ],
++      "output": "gem-barbell",
++      "feeMilli": 8000
++    },
++    "make-mouth-gag": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rubber",
++          "count": 1
++        },
++        {
++          "defId": "linen",
++          "count": 1
++        }
++      ],
++      "output": "mouth-gag",
++      "feeMilli": 1000
++    },
++    "make-bullet-vibrator": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "rubber",
++          "count": 1
++        },
++        {
++          "defId": "iron",
++          "count": 1
++        }
++      ],
++      "output": "bullet-vibrator",
++      "feeMilli": 1000
++    },
++    "make-lace-bra": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "linen",
++          "count": 2
++        }
++      ],
++      "output": "lace-bra",
++      "feeMilli": 1000
++    },
++    "upgrade-satin-bra": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "lace-bra",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "satin-bra",
++      "feeMilli": 3000
++    },
++    "upgrade-silk-bra": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "satin-bra",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "silk-bra",
++      "feeMilli": 8000
++    },
++    "make-lace-panties": {
++      "kind": "fixed",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "linen",
++          "count": 2
++        }
++      ],
++      "output": "lace-panties",
++      "feeMilli": 1000
++    },
++    "upgrade-satin-panties": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "lace-panties",
++          "count": 1
++        },
++        {
++          "defId": "wool",
++          "count": 1
++        }
++      ],
++      "output": "satin-panties",
++      "feeMilli": 3000
++    },
++    "upgrade-silk-panties": {
++      "kind": "upgrade",
++      "workshops": [
++        "smithy"
++      ],
++      "inputs": [
++        {
++          "defId": "satin-panties",
++          "count": 1
++        },
++        {
++          "defId": "silk",
++          "count": 1
++        }
++      ],
++      "output": "silk-panties",
++      "feeMilli": 8000
++    },
++    "make-lust-potion": {
++      "kind": "fixed",
++      "workshops": [
++        "hospital",
++        "drug-store"
++      ],
++      "inputs": [
++        {
++          "defId": "red-leaf",
++          "count": 2
++        }
++      ],
++      "output": "lust-potion",
++      "feeMilli": 2000
++    },
++    "make-love-potion": {
++      "kind": "fixed",
++      "workshops": [
++        "hospital",
++        "drug-store"
++      ],
++      "inputs": [
++        {
++          "defId": "red-leaf",
++          "count": 1
++        },
++        {
++          "defId": "purple-leaf",
++          "count": 1
++        }
++      ],
++      "output": "love-potion",
++      "feeMilli": 2000
++    },
++    "make-berserker-potion": {
++      "kind": "fixed",
++      "workshops": [
++        "hospital",
++        "drug-store"
++      ],
++      "inputs": [
++        {
++          "defId": "red-leaf",
++          "count": 1
++        },
++        {
++          "defId": "green-leaf",
++          "count": 2
++        }
++      ],
++      "output": "berserker-potion",
++      "feeMilli": 2000
++    },
++    "make-mindbreak-potion": {
++      "kind": "fixed",
++      "workshops": [
++        "hospital",
++        "drug-store"
++      ],
++      "inputs": [
++        {
++          "defId": "purple-leaf",
++          "count": 2
++        }
++      ],
++      "output": "mindbreak-potion",
++      "feeMilli": 8000
+     }
+   },
+   "CRAFT_TRIAL": {
+diff --git a/packages/core/src/domain/canonical-state.ts b/packages/core/src/domain/canonical-state.ts
+index 52c22e61..b01ecaac 100644
+--- a/packages/core/src/domain/canonical-state.ts
++++ b/packages/core/src/domain/canonical-state.ts
+@@ -27,9 +27,22 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
+   });
+ }
+ 
+-export function hasWeeklyKeys(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
++// A plain object with exactly these keys, each an enumerable data property. Every state check runs through here, so it walks the keys once.
++// With ordered set they must also come in this order.
++export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
+   try {
+-    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
++    if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
++    const prototype = Object.getPrototypeOf(value);
++    if (prototype !== Object.prototype && prototype !== null) return false;
++    const own = Reflect.ownKeys(value);
++    if (own.length !== keys.length) return false;
++    for (let index = 0; index < own.length; index++) {
++      const key = own[index];
++      if (typeof key !== "string") return false;
++      const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
++      if (!descriptor.enumerable || !("value" in descriptor) || key !== keys[index] && (ordered || !Object.hasOwn(value, keys[index]))) return false;
++    }
++    return true;
+   } catch { return false; }
+ }
+ const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+diff --git a/packages/core/src/interaction/rules.ts b/packages/core/src/interaction/rules.ts
+index 25845994..f3dd38f7 100644
+--- a/packages/core/src/interaction/rules.ts
++++ b/packages/core/src/interaction/rules.ts
+@@ -83,6 +83,7 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
+     ['resentment', -relationship.resentment], ['shame', -emotions.shame], ['jealousy', -emotions.jealousy / 2],
+     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
+     ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
++    ['Love Potion', npc.condition.doses.love === session.city.world.week ? NPC_CONDITION.potions['love-potion'].consent : 0],
+     ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
+     ['underwear', action === 'intimacy' ? NPC_CONDITION.gear.underwearConsent * underwear(session, npc).pieces : 0],
+   ], rules.consent.clamp);
+diff --git a/packages/core/src/interaction/types.ts b/packages/core/src/interaction/types.ts
+index 31e1cbfe..1281db8b 100644
+--- a/packages/core/src/interaction/types.ts
++++ b/packages/core/src/interaction/types.ts
+@@ -24,7 +24,7 @@ export interface InteractionReport {
+   trait?: LordRoad['trait'];
+   secrets?: string[];
+   ntr?: { npcId: string; line: 'warning' | 'excuse' | 'event' | 'tierUp' | 'confrontation' | 'letGo' | 'peeked' | 'caught'; text: string }[];
+-  body?: { npcId: string | null; line: 'harassment' | 'warn' | 'permanent' | 'exposed' | 'takeOff' | 'bored' | 'pheromone'; text: string }[];
++  body?: { npcId: string | null; line: 'harassment' | 'warn' | 'permanent' | 'exposed' | 'takeOff' | 'bored' | 'pheromone' | 'potion'; text: string }[];
+ }
+ export interface NpcInteractionCatalog {
+   marker: 'TRIAL'; actionPointsPerWeek: number; actionPointsMax: number;
+diff --git a/packages/core/src/trial/items.ts b/packages/core/src/trial/items.ts
+index e3259961..5e9cf6f7 100644
+--- a/packages/core/src/trial/items.ts
++++ b/packages/core/src/trial/items.ts
+@@ -1,6 +1,7 @@
+ import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
+ import { npcCityPostActive } from '../mansion/rules.js';
+ import { ntrPostSkills } from '../ntr/rules.js';
++import type { WorldNpc } from '../world/npc.js';
+ import json from '../data/items.json' with { type: 'json' };
+ import { deepFreeze, validateItems } from '../data/validate.js';
+ import { hasWeeklyKeys } from '../domain/canonical-state.js';
+@@ -56,7 +57,7 @@ export interface ItemsState {
+   workshops?:Record<string,Workshop>;
+ }
+ export interface ItemWeekContext { postSkills:Record<string,Skills>;postTraits:Record<string,string[]>;playerSkills:Skills;playerTraits:string[];playerRegen:number }
+-export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,drug:0x49544431});
++export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,steel:0x49545331,drug:0x49544431});
+ export function itemRandom(seed:number,week:number,stream:keyof typeof ITEM_STREAM_SALT):()=>number {
+   return createSeededRandom(mixSeed(mixSeed(seed,week),ITEM_STREAM_SALT[stream]));
+ }
+@@ -129,10 +130,12 @@ export const isWearable=(d:ItemDefinition):boolean=>['equipment','accessory','ou
+ // Items made for one NPC never enter the Town Market, the weekly find or the Legendary rewards.
+ export const isMarketItem=(d:ItemDefinition):boolean=>isWearable(d)&&!d.intimate;
+ export const NPC_ONLY_SLOTS:readonly Slot[]=Object.freeze(['nipple','vagina','anus','mouth','bra','panties'] as const);
+-export const isOpenItemSlot=(slot:unknown):slot is Slot=>['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set',...NPC_ONLY_SLOTS].includes(slot as string);
++const OPEN_SLOTS:ReadonlySet<unknown>=new Set(['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set',...NPC_ONLY_SLOTS]);
++export const isOpenItemSlot=(slot:unknown):slot is Slot=>OPEN_SLOTS.has(slot);
+ const count=(v:unknown):v is number=>Number.isSafeInteger(v)&&(v as number)>=0;
+ const plain=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&hasWeeklyKeys(v,Object.keys(v));
+-const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys)&&Object.keys(v).every((key,i)=>key===keys[i]);
++const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys,true);
++const INSTANCE_KEYS=['id','defId'] as const;
+ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is ItemsState {
+   try {
+     const keys=['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf'];
+@@ -140,7 +143,7 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is
+     if(!orderedKeys(raw,keys)||!count(raw.nextItemId)||raw.nextItemId<1)return false;
+     const nextItemId=raw.nextItemId,ids=new Set<number>();
+     const instance=(v:unknown,category:'wearable'|'consumable'|'any'):v is ItemInstance=>{
+-      if(!orderedKeys(v,['id','defId'])||!count(v.id)||v.id<1||v.id>=nextItemId||ids.has(v.id)||typeof v.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,v.defId))return false;
++      if(!orderedKeys(v,INSTANCE_KEYS)||!count(v.id)||v.id<1||v.id>=nextItemId||ids.has(v.id)||typeof v.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,v.defId))return false;
+       const d=ITEM_CATALOG[v.defId];if(!isWearable(d)&&d.category!=='consumable')return false;
+       if(category==='wearable'&&!isWearable(d)||category==='consumable'&&d.category!=='consumable')return false;
+       ids.add(v.id);return true;
+@@ -162,9 +165,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is
+     }
+     if(!plain(raw.materials)||!Object.entries(raw.materials).every(([id,n])=>Object.hasOwn(ITEM_CATALOG,id)&&ITEM_CATALOG[id].category==='material'&&count(n)&&n>=1&&n<=ITEM_TRIAL.stackCap))return false;
+     if(!plain(raw.equipped))return false;
++    const known=new Set(characterIds);
+     const ownerFirstIds:[string,number][]=[];
+     for(const [characterId,worn] of Object.entries(raw.equipped)){
+-      if(!characterIds.includes(characterId)||!plain(worn)||!Object.keys(worn).length)return false;
++      if(!known.has(characterId)||!plain(worn)||!Object.keys(worn).length)return false;
+       if(Object.hasOwn(worn,'set')&&['top','bottom','shoes'].some(s=>Object.hasOwn(worn,s)))return false;
+       let previousWornId=0;
+       for(const [slot,item] of Object.entries(worn)){
+@@ -238,6 +242,11 @@ export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socia
+   if(worn.some(d=>d.slot==='mouth')&&postTypeId!==undefined&&NPC_CONDITION.workGroups.trade.includes(postTypeId))result.negotiation=Math.max(0,result.negotiation+NPC_CONDITION.gear.gag.negotiation);
+   return result;
+ }
++// Her own skills, with the strength a Berserker Potion lends her while it works. Item bonuses come on top, up to 100.
++export function npcSkills(npc: WorldNpc): Skills {
++  const { skills } = npc.character;
++  return npc.condition.berserkUntil === null ? skills : { ...skills, combat: skills.combat + NPC_CONDITION.potions['berserker-potion'].combat };
++}
+ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeekContext {
+   const equipped=session.city.society!.items.equipped;
+   const definitions=(id:string)=>Object.values(Object.hasOwn(equipped,id)?equipped[id]:{}).map(i=>ITEM_CATALOG[i.defId]);
+@@ -245,7 +254,7 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
+   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
+   for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
+-    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npc.character.skills,worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
++    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npcSkills(npc),worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+     if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
+   }
+   return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+diff --git a/packages/core/src/world/npc-life.ts b/packages/core/src/world/npc-life.ts
+index e06757bc..5ace1ded 100644
+--- a/packages/core/src/world/npc-life.ts
++++ b/packages/core/src/world/npc-life.ts
+@@ -31,6 +31,17 @@ export function npcLifeRandom(seed: number, salt: string): () => number {
+   return createSeededRandom((seed ^ hash ^ 0x4e504c31) >>> 0);
+ }
+ 
++// Adds Sex-exp to one part; a full level passes the rest on to the next one.
++export function addSexExp(life: NpcLife, part: SexPart, gain: number): void {
++  const entry = life.sexExp[part], levels = ['novice', 'professional', 'expert'] as const;
++  entry.exp += gain;
++  while (entry.level !== 'expert' && entry.exp >= P7A_TRIAL.sexExpCaps[entry.level]) {
++    entry.exp -= P7A_TRIAL.sexExpCaps[entry.level];
++    entry.level = levels[levels.indexOf(entry.level) + 1];
++  }
++  entry.exp = Math.min(entry.exp, P7A_TRIAL.sexExpCaps[entry.level]);
++}
++
+ export function createNpcLife(seed: number, npcId: string, age: number): NpcLife {
+   const random = npcLifeRandom(seed, npcId);
+   const range = ([min, max]: readonly [number, number]) => min + Math.floor(random() * (max - min + 1));
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index c6ba3734..a2466b4c 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -8,18 +8,19 @@ import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAc
+ 
+ import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
+ import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
+-import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
++import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment, settleLove } from './household-week.js';
+ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
+ import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
+ import { answerSecret } from './npc-secret-command.js';
+ import { setBasic } from './npc-basics-command.js';
+ import { executeCareCommand, CARE_COMMAND_TYPES, type CareCommandType } from './npc-care-command.js';
++import { executeGiftCommand, GIFT_COMMAND_TYPES, type GiftCommandType } from './npc-gift-command.js';
+ import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+ import { runInteractionWeek } from './npc-interaction-week.js';
+ import { dropNpcBonds } from './npc-bonds-week.js';
+ 
+ export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
+-  | CareCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
++  | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+ export type CharacterLifeCommandResult =
+   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
+@@ -52,6 +53,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+     return executeCareCommand(session, type as CareCommandType, raw);
+   }
++  if (GIFT_COMMAND_TYPES.includes(type as GiftCommandType)) {
++    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
++    return executeGiftCommand(session, raw);
++  }
+   if (NTR_COMMAND_TYPES.includes(type as NtrCommandType)) {
+     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+     return executeNtrCommand(session, raw as Record<string, unknown>);
+@@ -147,6 +152,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+         next.player.character.health=Math.min(100,health+report.items.regen);
+       }
++      settleLove(next.npcs);
+       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
+       next.npcs = lifeWeek.npcs;
+       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index 31b18ddc..263b63d7 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -5,7 +5,7 @@ import {
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
+ import { trialSafe } from './tile-trial-week.js';
+-import { completeConsentAction, GAGGED, isInteractionPart } from './npc-interaction-command.js';
++import { completeConsentAction, GAGGED, heldCondom, isInteractionPart, NO_CONDOM } from './npc-interaction-command.js';
+ 
+ const rules = P7B_TRIAL.household;
+ const [statMin, statMax] = P7B_TRIAL.statRange;
+@@ -45,6 +45,15 @@ export function payNpcWages(session: CharacterLifeSessionState): {
+   return { session: { ...session, city: { ...city, world: { ...world, settlements } }, npcs }, report };
+ }
+ 
++// The affection of a Love Potion goes away before anything in End Week reads it. The caller owns these NPCs.
++export function settleLove(npcs: readonly WorldNpc[]): void {
++  for (const npc of npcs) if (npc.condition.loveGain > 0) {
++    const relationship = npc.character.relationshipToPlayer;
++    npc.character = { ...npc.character, relationshipToPlayer: { ...relationship, affection: Math.max(0, relationship.affection - npc.condition.loveGain) } };
++    npc.condition = { ...npc.condition, loveGain: 0 };
++  }
++}
++
+ // Character Life owns these detached NPCs after runNpcLifeWeek. Their order still matches the opening roster.
+ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; opening: readonly WorldNpc[] }) {
+   const report: Pick<HouseholdReport, 'notices' | 'left'> = { notices: [], left: [] };
+@@ -103,7 +112,7 @@ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ s
+ 
+ const unavailable = (code: string, message: string) => ({ code, message });
+ 
+-export function requestAnswerAvailability(session: CharacterLifeSessionState, npcId: string, choice: string, part?: unknown, hasPart = part !== undefined): { code: string; message: string } | null {
++export function requestAnswerAvailability(session: CharacterLifeSessionState, npcId: string, choice: string, part?: unknown, hasPart = part !== undefined, condom?: unknown): { code: string; message: string } | null {
+   if (session.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
+   const index = session.npcs.findIndex(npc => npc.character.id === npcId);
+   const notice = session.npcs[index]?.household.notice;
+@@ -118,18 +127,21 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
+       if (actionPointsLeft(session) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
+       if (!isInteractionPart(part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
+       if (part === 'mouth' && isGagged(session, session.npcs[index])) return GAGGED;
++      if (condom !== undefined && !heldCondom(session, condom)) return NO_CONDOM;
+     } else if (hasPart) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
+   return null;
+ }
+ 
+ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
+-  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : [])]))
++  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'condom') ? ['condom'] : [])]))
+     return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+   const npcId = raw.npcId, choice = typeof npcId === 'string' ? raw.choice : undefined;
+   if (typeof npcId !== 'string' || typeof choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
+   const part = raw.part;
+-  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'));
++  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'), raw.condom);
++  if (!refusal && Object.hasOwn(raw, 'condom') && (choice !== 'accept' || session.npcs.find(npc => npc.character.id === npcId)!.household.notice !== 'request'))
++    return fail('INVALID_COMMAND', 'A condom is only for Intimacy.');
+   if (refusal) return { success: false, error: refusal };
+   const index = session.npcs.findIndex(npc => npc.character.id === npcId);
+   const notice = session.npcs[index].household.notice;
+@@ -140,7 +152,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown):
+       const npc = next.npcs[index];
+       if (choice === 'accept') {
+         const seq = next.player.actions.entries.length;
+-        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq);
++        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq, false, 'tavern', raw.condom as number | undefined);
+         next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
+       } else if (!npc.ntr.letGo) {
+         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
+diff --git a/packages/simulation/src/index.ts b/packages/simulation/src/index.ts
+index cfb1a9f2..8b342429 100644
+--- a/packages/simulation/src/index.ts
++++ b/packages/simulation/src/index.ts
+@@ -2,6 +2,8 @@ export * from "./weekly.js";
+ export * from "./tile-trial.js";
+ export * from "./world-npc.js";
+ export * from "./character-life-command.js";
++export { careAvailability } from "./npc-care-command.js";
++export { giftAvailability } from "./npc-gift-command.js";
+ export { ACQUISITION_MESSAGES, isAcquisitionCommand } from './npc-acquisition.js';
+ export { auctionTranscript } from './npc-auction.js';
+ export * from "./character-life-observation.js";
+diff --git a/packages/simulation/src/npc-body-week.ts b/packages/simulation/src/npc-body-week.ts
+index 24d7768d..a9711dbf 100644
+--- a/packages/simulation/src/npc-body-week.ts
++++ b/packages/simulation/src/npc-body-week.ts
+@@ -28,7 +28,7 @@ function exposedState(outfit: NpcOutfit): string | null {
+ // What she wears when the week closes counts for the whole week.
+ function settleOutfit(session: CharacterLifeSessionState, npc: WorldNpc, worn: readonly WornGear[]): { state: string | null; bored: boolean } {
+   const outfit = npcOutfit(session, npc), effect = outfitWeek(npc, outfit), relationship = npc.character.relationshipToPlayer;
+-  const gear = gearWeek(session, npc, worn), boredom = boredomWeek(session, npc);
++  const gear = gearWeek(session, npc, worn), boredom = boredomWeek(session, npc, worn);
+   const add = (value: number, delta: number) => delta ? Math.min(100, Math.max(0, Math.trunc(value + delta))) : value;
+   npc.life.stress = add(npc.life.stress, effect.stress + gear.stress + boredom.stress);
+   npc.life.arousal = add(npc.life.arousal, effect.arousal + gear.arousal);
+@@ -48,6 +48,7 @@ function closedGear(npc: WorldNpc, worn: readonly WornGear[]): NpcCondition['gea
+ function settleLust(npc: WorldNpc, worn: readonly WornGear[], gear: NpcCondition['gear'], week: number): void {
+   const rules = NPC_CONDITION.lust, { life } = npc;
+   const stimulated = npc.interaction.lastActionWeek.intimacy === week || npc.condition.doses.lust === week ||
++    npc.condition.bookWeek === week && npc.life.history.recent.some(row => row.week === week && row.kind === `Read the ${ITEM_CATALOG['lust-book'].name}`) ||
+     worn.some(row => row.intimate.type !== 'underwear');
+   if (Object.values(gear).some(row => row !== null && row.weeks >= NPC_CONDITION.gear.longWeek)) life.lust = Math.min(100, Math.trunc(life.lust + rules.longWear));
+   else if (!stimulated && life.lust > life.lustBase) life.lust = Math.max(life.lustBase, Math.trunc(life.lust - rules.drift));
+@@ -120,6 +121,10 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
+     const smells = rise >= lust.riseMin && npcLifeRandom(input.seed, `pheromone:${week}:${id}`)() < Math.min(lust.capPercent, rise * lust.percentPerPoint) / 100;
+     const off = takeOff(session, npc, worn, bored, week, input.seed);
+     if (off) rows.push({ npcId: id, ...off });
++    if (npc.condition.berserkUntil !== null && npc.condition.berserkUntil < input.week) {
++      npc.life.stress = Math.min(100, npc.life.stress + NPC_CONDITION.potions['berserker-potion'].stressAfter);
++      rows.push({ npcId: id, line: 'potion', text: NPC_CONDITION.text.berserk.replaceAll('{name}', name) });
++    }
+     if (smells) rows.push({ npcId: id, line: 'pheromone', text: NPC_CONDITION.text.pheromone.replaceAll('{name}', name) });
+     const { perfume, marks, pheromoneUntil, berserkUntil } = npc.condition, lasting = (until: number | null) => until !== null && until >= input.week ? until : null;
+     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
+diff --git a/packages/simulation/src/npc-care-command.ts b/packages/simulation/src/npc-care-command.ts
+index 35eb8125..6a2a1da5 100644
+--- a/packages/simulation/src/npc-care-command.ts
++++ b/packages/simulation/src/npc-care-command.ts
+@@ -1,6 +1,6 @@
+ import {
+   buildingWorkerCap, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, ITEM_CATALOG, ITEM_TRIAL, NPC_CONDITION, OUTSIDE_TRIAL,
+-  treatPart, trialBuilding, type CharacterLifeSessionState, type SexPart,
++  treatPart, trialBuilding, type CharacterLifeSessionState, type NpcCondition, type PartCondition, type SexPart,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -9,79 +9,102 @@ export const CARE_COMMAND_TYPES = ['BUY_CARE', 'APPLY_CARE', 'SURGERY'] as const
+ export type CareCommandType = typeof CARE_COMMAND_TYPES[number];
+ const FIELDS = { BUY_CARE: ['tileId', 'defId'], APPLY_CARE: ['itemId', 'npcId', 'part'], SURGERY: ['tileId', 'npcId', 'part'] } as const;
+ const PARTS: readonly unknown[] = ['hand', 'mouth', 'breast', 'vagina', 'ass'] satisfies SexPart[];
+-const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ const own = <T extends object>(values: T, key: unknown): key is keyof T => typeof key === 'string' && Object.hasOwn(values, key);
+ 
++interface Shop { id: string; typeId: 'hospital' | 'drug-store'; herbsMilli: number }
+ // A Hospital works when it is enabled, fully staffed and can pay its week; a Drug Store needs no workers.
+-function openShops(state: CharacterLifeSessionState): { id: string; herbsMilli: number }[] {
++export function openShops(state: CharacterLifeSessionState): Shop[] {
+   const { gold } = state.city.world.settlements[state.city.world.activeSettlementId!].inventory;
+-  return state.city.tiles.flatMap(({ id, building }) => {
+-    if (!building?.enabled || !['hospital', 'drug-store'].includes(building.typeId)) return [];
++  return state.city.tiles.flatMap(({ id, building }): Shop[] => {
++    if (!building?.enabled) return [];
+     const { typeId, level, workers } = building;
+-    if (typeId !== 'hospital') return [{ id, herbsMilli: 0 }];
+-    return workers === buildingWorkerCap(typeId, level) && gold >= trialSafe(trialBuilding(typeId)!.upkeepMilli * level)
+-      ? [{ id, herbsMilli: trialSafe(OUTSIDE_TRIAL.hospitalHerbsPerLevelMilli * level) }] : [];
++    if (typeId === 'drug-store') return [{ id, typeId, herbsMilli: 0 }];
++    return typeId === 'hospital' && workers === buildingWorkerCap(typeId, level) && gold >= trialSafe(trialBuilding(typeId)!.upkeepMilli * level)
++      ? [{ id, typeId, herbsMilli: trialSafe(OUTSIDE_TRIAL.hospitalHerbsPerLevelMilli * level) }] : [];
+   });
+ }
+ 
++type Refusal = { code: string; message: string };
++const refuse = (code: string, message: string): Refusal => ({ code, message });
++const FAILED = refuse('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++function buyRefusal(state: CharacterLifeSessionState, { defId, tileId }: Record<string, unknown>): Refusal | null {
++  const { care } = NPC_CONDITION, { herbs } = state.city.society!.stocksMilli;
++  if (!own(care.ointment, defId) && !own(care.perfume, defId)) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
++  if (!openShops(state).some(shop => shop.id === tileId && herbs >= shop.herbsMilli)) return refuse('NO_SHOP', 'This shop is not operating.');
++  if (!canSpendMoney(state.player.purse, ITEM_CATALOG[defId].basePriceMilli)) return refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
++  return state.city.society!.items.consumables.length >= ITEM_TRIAL.consumableCap ? refuse('INVENTORY_FULL', 'There is no room in the inventory.') : null;
++}
++function surgeryRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
++  const { week } = state.city.world, { herbs } = state.city.society!.stocksMilli;
++  const key = raw.part as SexPart | null, target = key && condition.parts[key];
++  if (!target) return refuse('INVALID_COMMAND', 'Choose a body part.');
++  const hospitals = openShops(state).filter(shop => shop.herbsMilli > 0);
++  if (!hospitals.some(shop => shop.id === raw.tileId)) return refuse('NO_SHOP', 'This Hospital is not operating.');
++  // The Hospitals share one stock of Herbs, in the order in which End Week supplies them.
++  let left = herbs; const supplied = hospitals.filter(shop => left >= shop.herbsMilli && (left -= shop.herbsMilli, true));
++  if (!supplied.some(shop => shop.id === raw.tileId)) return refuse('NO_HERBS', 'Surgery failed: this Hospital is short of Herbs.');
++  if (condition.surgeryWeek === week) return refuse('CARE_USED', 'She already had surgery this week.');
++  if (state.npcs.filter(row => row.condition.surgeryWeek === week).length >= supplied.length) return refuse('HOSPITAL_FULL', 'Every Hospital with Herbs has a patient this week.');
++  if (target.wear === 0 && !target.permanent) return refuse('NO_NEED', 'This part does not need care.');
++  return canSpendMoney(state.player.purse, NPC_CONDITION.care.surgery.priceMilli) ? null : refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
++}
++const ointment = (part: PartCondition, defId: keyof typeof NPC_CONDITION.care.ointment) =>
++  treatPart(part, NPC_CONDITION.care.ointment[defId], NPC_CONDITION.care.clearsPermanent.some(id => id === defId));
++function applyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
++  const { care } = NPC_CONDITION, key = raw.part as SexPart | null, target = key && condition.parts[key];
++  const defId = state.city.society!.items.consumables.find(item => item.id === raw.itemId)?.defId;
++  if (own(care.perfume, defId)) return key === null ? null : refuse('INVALID_COMMAND', 'Perfume is not used on one body part.');
++  if (!own(care.ointment, defId)) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
++  if (!target) return refuse('INVALID_COMMAND', 'Choose a body part.');
++  if (target.careWeek === state.city.world.week) return refuse('CARE_USED', 'This part was already treated this week.');
++  const treated = ointment(target, defId);
++  // Nothing would change on a fresh part, or with a weak ointment on a permanent part at its floor.
++  return treated.wear === target.wear && treated.permanent === target.permanent ? refuse('NO_NEED', 'This ointment would not help here.') : null;
++}
++// The refusal of a command, or null. It never copies the game, so a screen can ask for every button.
++export function careAvailability(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): Refusal | null {
++  try {
++    if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
++    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
++    if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
++    if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
++    if (type === 'BUY_CARE') return buyRefusal(state, raw);
++    if (raw.part !== null && !PARTS.includes(raw.part)) return refuse('INVALID_COMMAND', 'Choose a body part.');
++    const npc = state.npcs.find(row => row.character.id === raw.npcId);
++    if (!npc) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
++    if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
++    return type === 'SURGERY' ? surgeryRefusal(state, raw, npc.condition) : applyRefusal(state, raw, npc.condition);
++  } catch { return FAILED; }
++}
++
+ export function executeCareCommand(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): CharacterLifeCommandResult {
++  const refusal = careAvailability(state, type, raw);
++  if (refusal) return { success: false, error: refusal };
+   try {
+-    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return fail('INVALID_COMMAND', 'Choose the item, the person and the body part.');
+-    if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+-    if (state.city.phase !== 'planning') return fail('FORBIDDEN', 'Read the report, then choose Plan next week.');
+-    const { care } = NPC_CONDITION, { week } = state.city.world, { herbs } = state.city.society!.stocksMilli;
++    const { defId: bought, itemId, npcId, part } = raw as { defId: string; itemId: number; npcId: string; part: SexPart };
++    const { care } = NPC_CONDITION, { week } = state.city.world;
+     const next = structuredClone(state), { items } = next.city.society!, { purse } = next.player;
+     next.npcs = next.npcs.map(npc => structuredClone(npc));
+-
+     if (type === 'BUY_CARE') {
+-      const { defId, tileId } = raw;
+-      if (!own(care.ointment, defId) && !own(care.perfume, defId)) return fail('ITEM_UNKNOWN', 'This item is no longer available.');
+-      if (!openShops(state).some(shop => shop.id === tileId && herbs >= shop.herbsMilli)) return fail('NO_SHOP', 'This shop is not operating.');
+-      const { basePriceMilli } = ITEM_CATALOG[defId];
+-      if (!canSpendMoney(purse, basePriceMilli)) return fail('NOT_ENOUGH_MONEY', 'Not enough Money.');
+-      if (items.consumables.length >= ITEM_TRIAL.consumableCap) return fail('INVENTORY_FULL', 'There is no room in the inventory.');
+-      items.consumables.push({ id: items.nextItemId, defId });
++      items.consumables.push({ id: items.nextItemId, defId: bought });
+       items.nextItemId = trialSafe(items.nextItemId + 1);
+-      purse.moneyMilli -= basePriceMilli;
++      purse.moneyMilli -= ITEM_CATALOG[bought].basePriceMilli;
+     } else {
+-      const { npcId, part } = raw, npc = next.npcs.find(row => row.character.id === npcId);
+-      if (part !== null && !PARTS.includes(part)) return fail('INVALID_COMMAND', 'Choose a body part.');
+-      if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+-      if (state.player.actions.pending?.npcId === npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+-      const { condition } = npc, key = part as SexPart | null, target = key && condition.parts[key];
++      const { condition, life } = next.npcs.find(row => row.character.id === npcId)!;
+       if (type === 'SURGERY') {
+-        if (!key || !target) return fail('INVALID_COMMAND', 'Choose a body part.');
+-        const hospitals = openShops(state).filter(shop => shop.herbsMilli > 0);
+-        if (!hospitals.some(shop => shop.id === raw.tileId)) return fail('NO_SHOP', 'This Hospital is not operating.');
+-        // The Hospitals share one stock of Herbs, in the order in which End Week supplies them.
+-        let left = herbs; const supplied = hospitals.filter(shop => left >= shop.herbsMilli && (left -= shop.herbsMilli, true));
+-        if (!supplied.some(shop => shop.id === raw.tileId)) return fail('NO_HERBS', 'Surgery failed: this Hospital is short of Herbs.');
+-        if (condition.surgeryWeek === week) return fail('CARE_USED', 'She already had surgery this week.');
+-        if (state.npcs.filter(row => row.condition.surgeryWeek === week).length >= supplied.length) return fail('HOSPITAL_FULL', 'Every Hospital with Herbs has a patient this week.');
+-        if (target.wear === 0 && !target.permanent) return fail('NO_NEED', 'This part does not need care.');
+-        if (!canSpendMoney(purse, care.surgery.priceMilli)) return fail('NOT_ENOUGH_MONEY', 'Not enough Money.');
+-        condition.parts[key] = treatPart(target, target.wear, true);
++        condition.parts[part] = treatPart(condition.parts[part], condition.parts[part].wear, true);
+         condition.surgeryWeek = week;
+-        npc.life.stress = Math.min(100, npc.life.stress + care.surgery.stress);
++        life.stress = Math.min(100, life.stress + care.surgery.stress);
+         purse.moneyMilli -= care.surgery.priceMilli;
+       } else {
+-        const index = items.consumables.findIndex(item => item.id === raw.itemId), defId = items.consumables[index]?.defId;
+-        if (own(care.ointment, defId)) {
+-          if (!key || !target) return fail('INVALID_COMMAND', 'Choose a body part.');
+-          if (target.careWeek === week) return fail('CARE_USED', 'This part was already treated this week.');
+-          const treated = treatPart(target, care.ointment[defId], care.clearsPermanent.some(id => id === defId));
+-          // Nothing would change on a fresh part, or with a weak ointment on a permanent part at its floor.
+-          if (treated.wear === target.wear && treated.permanent === target.permanent) return fail('NO_NEED', 'This ointment would not help here.');
+-          condition.parts[key] = { ...treated, careWeek: week };
+-        } else if (own(care.perfume, defId)) {
+-          if (key !== null) return fail('INVALID_COMMAND', 'Perfume is not used on one body part.');
+-          condition.perfume = { kind: care.perfume[defId], untilWeek: trialSafe(week + care.perfumeWeeks - 1) };
+-        } else return fail('ITEM_UNKNOWN', 'This item is no longer available.');
++        const index = items.consumables.findIndex(item => item.id === itemId), { defId } = items.consumables[index];
++        if (own(care.ointment, defId)) condition.parts[part] = { ...ointment(condition.parts[part], defId), careWeek: week };
++        else condition.perfume = { kind: care.perfume[defId as keyof typeof care.perfume], untilWeek: trialSafe(week + care.perfumeWeeks - 1) };
+         items.consumables.splice(index, 1);
+       }
+     }
+     next.city.revision = trialSafe(next.city.revision + 1);
+     if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
+   } catch { /* validation or overflow preserves the original session */ }
+-  return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++  return { success: false, error: FAILED };
+ }
+diff --git a/packages/simulation/src/npc-gift-command.ts b/packages/simulation/src/npc-gift-command.ts
+new file mode 100644
+index 00000000..04c8a5f5
+--- /dev/null
++++ b/packages/simulation/src/npc-gift-command.ts
+@@ -0,0 +1,127 @@
++import {
++  addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION, P7A_TRIAL,
++  type CharacterLifeSessionState, type ItemsState, type PotionKind, type Skills, type WorldNpc,
++} from '@haven/core';
++import type { CharacterLifeCommandResult } from './character-life-command.js';
++import { openShops } from './npc-care-command.js';
++import { trialSafe } from './tile-trial-week.js';
++
++export const GIFT_COMMAND_TYPES = ['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'] as const;
++export type GiftCommandType = typeof GIFT_COMMAND_TYPES[number];
++type Refusal = { code: string; message: string };
++const FIELDS = { BUY_DRUG: ['tileId', 'defId'], BUY_SHELF: ['tileId', 'offerIndex'], GIVE_ITEM: ['itemId', 'npcId'] } as const;
++const POTIONS: Readonly<Record<string, PotionKind>> = { 'lust-potion': 'lust', 'love-potion': 'love', 'berserker-potion': 'berserker', 'mindbreak-potion': 'mindbreak' };
++const refuse = (code: string, message: string): Refusal => ({ code, message });
++const FAILED = refuse('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++const own = <T extends object>(values: T, key: unknown): key is keyof T => typeof key === 'string' && Object.hasOwn(values, key);
++const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
++
++function hasRoom(items: ItemsState, defId: string): boolean {
++  const { category } = ITEM_CATALOG[defId];
++  return category === 'material' ? (items.materials[defId] ?? 0) < ITEM_TRIAL.stackCap
++    : category === 'consumable' ? items.consumables.length < ITEM_TRIAL.consumableCap : items.inventory.length < ITEM_TRIAL.inventoryCap;
++}
++function buyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): Refusal | null {
++  const { items, stocksMilli: { herbs } } = state.city.society!, { always, hospital } = NPC_CONDITION.drugStore;
++  const shop = openShops(state).find(row => row.id === raw.tileId && herbs >= row.herbsMilli && (raw.type === 'BUY_DRUG' || row.typeId === 'drug-store'));
++  const offer = raw.type === 'BUY_SHELF' ? Number.isSafeInteger(raw.offerIndex) ? items.drugShelf[raw.offerIndex as number] : undefined
++    : always.includes(raw.defId as string) ? { defId: raw.defId as string, priceMilli: ITEM_CATALOG[raw.defId as string].basePriceMilli } : undefined;
++  if (!offer) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
++  if (!shop) return refuse('NO_SHOP', 'This shop is not operating.');
++  if (shop.typeId === 'hospital' && !hospital.includes(offer.defId)) return refuse('ITEM_UNKNOWN', 'The Hospital does not sell this.');
++  if (!canSpendMoney(state.player.purse, offer.priceMilli)) return refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
++  return hasRoom(items, offer.defId) ? null : refuse('INVENTORY_FULL', 'There is no room in the inventory.');
++}
++function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): Refusal | null {
++  const { week } = state.city.world, { condition, character } = state.npcs.find(row => row.character.id === raw.npcId) ?? {};
++  if (!condition || !character) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
++  if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
++  const defId = state.city.society!.items.consumables.find(item => item.id === raw.itemId)?.defId;
++  const potion = own(POTIONS, defId) ? POTIONS[defId] : null, book = own(NPC_CONDITION.books, defId);
++  if (!potion && !book) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
++  if ((defId === 'magic-book') !== Object.hasOwn(raw, 'skill') || defId === 'magic-book' && !own(character.skills, raw.skill))
++    return refuse('INVALID_COMMAND', 'Choose a skill only for the Magic Book.');
++  if (book) {
++    if (condition.bookWeek === week) return refuse('BOOK_USED', 'She already read a book this week.');
++    return defId === 'magic-book' && character.skills[raw.skill as keyof Skills] >= 100 ? refuse('NO_NEED', 'She cannot learn more of this skill.') : null;
++  }
++  if (potion === 'berserker' && condition.berserkUntil !== null) return refuse('STILL_ACTIVE', 'The last Berserker Potion still works.');
++  if (condition.doses[potion!] === week) return refuse('DOSE_USED', 'She already drank this potion this week.');
++  return potion === 'mindbreak' && !canForce(state.npcs.find(row => row.character.id === raw.npcId)!)
++    ? refuse('LIFELONG', 'She serves you by choice. She will not drink this.') : null;
++}
++// The refusal of a command, or null. It never copies the game, so a screen can ask for every button.
++export function giftAvailability(state: CharacterLifeSessionState, raw: unknown): Refusal | null {
++  try {
++    if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
++    const type = raw && typeof raw === 'object' ? (raw as { type?: unknown }).type : undefined;
++    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw as object, 'skill') ? ['skill'] : [])]))
++      return refuse('INVALID_COMMAND', 'Choose the item and the shop or the person.');
++    if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
++    if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
++    return type === 'GIVE_ITEM' ? giveRefusal(state, raw) : buyRefusal(state, raw);
++  } catch { return FAILED; }
++}
++
++function drink(npc: WorldNpc, kind: PotionKind, week: number): void {
++  const rules = NPC_CONDITION.potions, { life, condition } = npc, relationship = npc.character.relationshipToPlayer;
++  condition.doses[kind] = week;
++  if (kind === 'lust') {
++    life.arousal = clamp(life.arousal + rules['lust-potion'].arousal);
++    life.lust = clamp(life.lust + rules['lust-potion'].lust);
++  } else if (kind === 'love') {
++    // Only what the dose really adds goes away again at End Week.
++    condition.loveGain = Math.min(rules['love-potion'].affection, Math.floor(100 - relationship.affection));
++    relationship.affection += condition.loveGain;
++  } else if (kind === 'berserker') condition.berserkUntil = trialSafe(week + rules['berserker-potion'].weeks - 1);
++  else {
++    const effect = rules['mindbreak-potion'];
++    npc.household.obedience = clamp(npc.household.obedience + effect.obedience);
++    life.mind = clamp(life.mind + effect.mind);
++    relationship.trust = clamp(relationship.trust + effect.trust);
++    relationship.resentment = clamp(relationship.resentment + effect.resentment);
++    life.stress = clamp(life.stress + effect.stress);
++  }
++}
++function read(npc: WorldNpc, defId: string, skill: keyof Skills, week: number): void {
++  const rules = NPC_CONDITION.books, { life, character } = npc;
++  npc.condition.bookWeek = week;
++  if (defId === 'magic-book') character.skills[skill] = Math.min(100, character.skills[skill] + rules['magic-book'].skill);
++  else {
++    if (life.mind < NPC_BONDS.arcs.road.lightMax) life.stress = clamp(life.stress + rules.lightStress);
++    if (defId === 'lust-book') life.lust = clamp(life.lust + rules['lust-book'].lust);
++    else life.mind = clamp(life.mind + rules['perverse-book'].mind);
++    const { part, sexExp } = rules[defId as 'lust-book' | 'perverse-book'];
++    addSexExp(life, part, sexExp);
++  }
++  life.history.recent = [...life.history.recent, { week, kind: `Read the ${ITEM_CATALOG[defId].name}` }].slice(-P7A_TRIAL.recentCap);
++}
++
++export function executeGiftCommand(state: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
++  const refusal = giftAvailability(state, raw);
++  if (refusal) return { success: false, error: refusal };
++  try {
++    const command = raw as { type: GiftCommandType; defId: string; offerIndex: number; itemId: number; npcId: string; skill: keyof Skills };
++    const next = structuredClone(state), { items } = next.city.society!, { week } = next.city.world;
++    next.npcs = next.npcs.map(npc => structuredClone(npc));
++    if (command.type === 'GIVE_ITEM') {
++      const index = items.consumables.findIndex(item => item.id === command.itemId), { defId } = items.consumables[index];
++      const npc = next.npcs.find(row => row.character.id === command.npcId)!;
++      if (own(POTIONS, defId)) drink(npc, POTIONS[defId], week);
++      else read(npc, defId, command.skill, week);
++      items.consumables.splice(index, 1);
++    } else {
++      const shelf = command.type === 'BUY_SHELF', defId = shelf ? items.drugShelf[command.offerIndex].defId : command.defId, definition = ITEM_CATALOG[defId];
++      next.player.purse.moneyMilli -= shelf ? items.drugShelf[command.offerIndex].priceMilli : definition.basePriceMilli;
++      if (shelf) items.drugShelf.splice(command.offerIndex, 1);
++      if (definition.category === 'material') items.materials[defId] = (items.materials[defId] ?? 0) + 1;
++      else {
++        (isWearable(definition) ? items.inventory : items.consumables).push({ id: items.nextItemId, defId });
++        items.nextItemId = trialSafe(items.nextItemId + 1);
++      }
++    }
++    next.city.revision = trialSafe(next.city.revision + 1);
++    if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
++  } catch { /* validation or overflow preserves the original session */ }
++  return { success: false, error: FAILED };
++}
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index e78691e3..bbd31de4 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -1,7 +1,7 @@
+ import {
+-  actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isGagged, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
+-  type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
++  actionPointsLeft, actionRoll, addBody, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
++  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
++  type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { markForcedAction } from './npc-body-week.js';
+@@ -12,6 +12,10 @@ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ s
+ export type InteractionUnavailable = { code: string; message: string };
+ const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
+ export const GAGGED = unavailable('GAGGED', 'She cannot answer with the gag on.');
++export const NO_CONDOM = unavailable('NO_CONDOM', 'Select a condom in the inventory.');
++export function heldCondom(session: CharacterLifeSessionState, itemId: unknown): ItemInstance | undefined {
++  return session.city.society!.items.consumables.find(item => item.id === itemId && isCondom(item.defId));
++}
+ const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+ 
+ function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
+@@ -32,6 +36,19 @@ function harshResentment(session: CharacterLifeSessionState, opening: CharacterL
+ export function isInteractionPart(part: unknown): part is SexPart {
+   return typeof part === 'string' && Object.hasOwn(NPC_INTERACTION.actions.intimacy.mindByPart, part);
+ }
++// She keeps nothing of it: the used one goes to the inventory, or away when that is full.
++function useCondom(session: CharacterLifeSessionState, npc: WorldNpc, condom: ItemInstance): void {
++  const { items } = session.city.society!, effects = NPC_CONDITION.condoms;
++  items.consumables = items.consumables.filter(item => item !== condom);
++  if (Object.hasOwn(effects, condom.defId)) {
++    const effect = effects[condom.defId as keyof typeof effects];
++    npc.life.lust = clamp(npc.life.lust + effect.lust);
++    npc.life.arousal = effect.arousal;
++  }
++  if (items.inventory.length >= ITEM_TRIAL.inventoryCap) return;
++  items.inventory.push({ id: items.nextItemId, defId: 'used-condom' });
++  items.nextItemId = trialSafe(items.nextItemId + 1);
++}
+ function incrementHistory(npc: WorldNpc, key: string): void {
+   const counters = npc.life.history.counters;
+   const previous = Object.hasOwn(counters, key) ? counters[key] : 0;
+@@ -45,7 +62,7 @@ function history(npc: WorldNpc, action: InteractionAction, week: number, venue:
+ // The caller owns a detached session. Requests and successful force use these
+ // same action effects and the same experience stream as voluntary completion.
+ export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
+-  action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern'): void {
++  action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern', condomId?: number): void {
+   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
+   const outfit = npcOutfit(session, npc);
+   if (action === 'date') {
+@@ -62,13 +79,7 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
+       relationship.affection = clamp(relationship.affection + NPC_CONDITION.scent.alluring.intimacyAffection);
+     const intimacy = rules.actions.intimacy, [min, max] = intimacy.sexExp;
+     const gain = min + Math.floor(npcLifeRandom(session.city.world.worldMetadata.worldSeed, `act:${week}:${seq}:sexExp`)() * (max - min + 1));
+-    const entry = npc.life.sexExp[part], tiers = ['novice', 'professional', 'expert'] as const;
+-    entry.exp += gain;
+-    while (entry.level !== 'expert' && entry.exp >= P7A_TRIAL.sexExpCaps[entry.level]) {
+-      entry.exp -= P7A_TRIAL.sexExpCaps[entry.level];
+-      entry.level = tiers[tiers.indexOf(entry.level) + 1];
+-    }
+-    entry.exp = Math.min(entry.exp, P7A_TRIAL.sexExpCaps[entry.level]);
++    addSexExp(npc.life, part, gain);
+     npc.life.arousal = 0;
+     npc.life.lust = clamp(npc.life.lust + intimacy.lust);
+     npc.life.mind = clamp(npc.life.mind + intimacy.mindByPart[part]);
+@@ -85,7 +96,10 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
+         load += wear.extraLoad;
+       }
+     }
+-    addPartLoad(npc, part, load);
++    // A condom that is gone by now changes nothing: the act goes on without it.
++    const condom = condomId === undefined ? undefined : heldCondom(session, condomId);
++    if (condom) useCondom(session, npc, condom);
++    else addPartLoad(npc, part, load);
+   }
+   npc.character.needs.intimacy = 100;
+   npc.interaction.lastActionWeek[action] = week;
+@@ -123,7 +137,13 @@ export function refusalAnswerAvailability(state: CharacterLifeSessionState, choi
+   return null;
+ }
+ 
+-export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern', part?: unknown): InteractionUnavailable | null {
++// A gift comes from the inventory or from the temporary storage.
++function giftItem(session: CharacterLifeSessionState, itemId: unknown): ItemInstance | undefined {
++  const { inventory, consumables, storage } = session.city.society!.items;
++  return [...inventory, ...consumables, ...storage.map(row => row.item)].find(item => item.id === itemId);
++}
++
++export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern', part?: unknown, condom?: unknown): InteractionUnavailable | null {
+   if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
+   if (state.player.actions.pending) return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
+   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
+@@ -144,8 +164,8 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
+     if (source.interaction.orderedRest) return unavailable('REST_USED', 'This NPC is already resting this week.');
+     if (source.postTileId === null) return unavailable('NO_CITY_POST', 'This NPC has no city post.');
+   }
+-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
+-  if (action === 'gift' && storageIndex < 0) return unavailable('NO_ITEM', 'Select an item in storage.');
++  if (condom !== undefined && !heldCondom(state, condom)) return NO_CONDOM;
++  if (action === 'gift' && !giftItem(state, itemId)) return unavailable('NO_ITEM', 'Select an item in storage.');
+   return null;
+ }
+ 
+@@ -166,7 +186,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
+       const force = NPC_INTERACTION.force;
+       const effects = [['tenderness', NPC_INTERACTION.traits.tenderness.resentmentMultiplier]] as const;
+       if (success) {
+-        completeConsentAction(next, npc, pending.action, pending.part, pending.seq, true, pending.venue ?? 'tavern');
++        completeConsentAction(next, npc, pending.action, pending.part, pending.seq, true, pending.venue ?? 'tavern', pending.condom);
+         relationship.fear = clamp(relationship.fear + force.success.fear);
+         relationship.resentment = clamp(relationship.resentment + interactionDelta(npc, force.success.resentment, effects));
+         relationship.trust = clamp(relationship.trust + force.success.trust);
+@@ -195,7 +215,7 @@ export function answerRefusal(state: CharacterLifeSessionState, raw: Record<stri
+ 
+ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, raw: Record<string, unknown>): CharacterLifeCommandResult {
+   const { action } = raw;
+-  const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'venue') ? ['venue'] : [])];
++  const keys = ['type', 'expectedRevision', 'npcId', 'action', ...(action === 'gift' ? ['itemId'] : []), ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'venue') ? ['venue'] : []), ...(action === 'intimacy' && Object.hasOwn(raw, 'condom') ? ['condom'] : [])];
+   if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
+     return fail('INVALID_COMMAND', 'Choose a supported NPC action and its fields.');
+   if (Object.hasOwn(raw, 'venue') && (action !== 'date' || (raw.venue !== 'tavern' && raw.venue !== 'brothel')))
+@@ -205,11 +225,10 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+   if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
+     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+-  const { npcId, itemId } = raw;
+-  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart);
++  const { npcId, itemId, condom } = raw;
++  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart, condom);
+   if (refusal) return { success: false, error: refusal };
+   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
+-  const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;
+   try {
+     const next = structuredClone(state);
+     next.npcs = next.npcs.map(npc => structuredClone(npc));
+@@ -224,20 +243,23 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+         npcLifeRandom(next.city.world.worldMetadata.worldSeed, 'ntr-refuse:' + week + ':' + npc.character.id + ':' + seq)() < NPC_NTR.tierBehaviour.corrupted.refusePercent / 100;
+       const success = !outright && actionRoll(next.city.world.worldMetadata.worldSeed, week, seq, 'consent') < consentChance(next, npc, action).percent;
+       next.player.actions.entries.push({ seq, action, npcId: npc.character.id, outcome: success ? 'done' : 'refused' });
+-      if (success) completeConsentAction(next, npc, action, part, seq, false, venue);
+-      else next.player.actions.pending = { seq, npcId: npc.character.id, action, part, ...(action === 'date' && venue === 'brothel' ? { venue } : {}) };
++      if (success) completeConsentAction(next, npc, action, part, seq, false, venue, condom as number | undefined);
++      else next.player.actions.pending = { seq, npcId: npc.character.id, action, part, ...(action === 'date' && venue === 'brothel' ? { venue } : {}), ...(condom === undefined ? {} : { condom: condom as number }) };
+     } else {
+       if (action === 'talk') {
+         const effects = [['tenderness', kind], ['greedy', rules.traits.greedy.talkMultiplier]] as const;
+         relationship.familiarity = clamp(relationship.familiarity + scale(rules.actions.talk.familiarity, effects));
+         relationship.trust = clamp(relationship.trust + scale(rules.actions.talk.trust, effects));
+       } else if (action === 'gift') {
+-        const items = next.city.society!.items, rarity = ITEM_CATALOG[items.storage[storageIndex].item.defId].rarity;
++        const items = next.city.society!.items, { defId } = giftItem(next, itemId)!, { rarity } = ITEM_CATALOG[defId], { stones } = NPC_CONDITION;
+         const affection = rules.actions.gift.affectionByRarity[rarity];
+         const effects = [['greedy', rules.traits.greedy.giftMultiplier]] as const;
+         relationship.affection = darkTier > 0 ? interactionStat(npc, relationship.affection, affection, effects, kindPercent)
+           : clamp(relationship.affection + scale(affection, effects));
+-        items.storage.splice(storageIndex, 1);
++        if (Object.hasOwn(stones, defId)) npc.life.mind = clamp(npc.life.mind + stones[defId as keyof typeof stones]);
++        items.inventory = items.inventory.filter(item => item.id !== itemId);
++        items.consumables = items.consumables.filter(item => item.id !== itemId);
++        items.storage = items.storage.filter(row => row.item.id !== itemId);
+       } else if (action === 'praise') {
+         const effects = [['tenderness', kind], ['proud', rules.traits.proud.praiseMultiplier]] as const;
+         relationship.respect = darkTier > 0 ? interactionStat(npc, relationship.respect, rules.actions.praise.respect, effects, kindPercent)
+diff --git a/packages/simulation/src/tile-trial-week.ts b/packages/simulation/src/tile-trial-week.ts
+index 129d4db0..3ce03646 100644
+--- a/packages/simulation/src/tile-trial-week.ts
++++ b/packages/simulation/src/tile-trial-week.ts
+@@ -1,6 +1,6 @@
+ import { resolveWorkshopOperation, trialSafe, scaled, itemOutput } from './workshop-operation.js';
+ export { trialSafe } from './workshop-operation.js';
+-import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
++import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, NPC_CONDITION, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
+ import { completeCraftOrders } from './craft-week.js';
+ import { resolveLawGold, resolveLawPromiseWeek } from './law-week.js';
+ import { prepareCrimeWeek, resolveCrimeWeek } from './crime-week.js';
+@@ -185,6 +185,13 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
+     if(!lost)items.materials[materialId]=count+1;
+     report.materials.push({tileId:post.tileId,materialId,lost});
+   }
++  // Steel has a roll of its own for each Mine, so Silver stays as common as before.
++  const steelRng=itemRandom(seed,week,'steel');
++  for(const post of materialPosts)if(post.typeId==='mine'&&steelRng()*10000<NPC_CONDITION.drugStore.steelBps){
++    const count=items.materials.steel??0,lost=count>=ITEM_TRIAL.stackCap;
++    if(!lost)items.materials.steel=count+1;
++    report.materials.push({tileId:post.tileId,materialId:'steel',lost});
++  }
+   const grant=(defId:string):{stored:boolean;lost:boolean}=>{
+     if(items.inventory.length<ITEM_TRIAL.inventoryCap){items.inventory.push({id:items.nextItemId++,defId});return {stored:false,lost:false};}
+     if(items.storage.length<ITEM_TRIAL.storageCap){items.storage.push({item:{id:items.nextItemId++,defId},expiresWeek:week+ITEM_TRIAL.storageWeeks});return {stored:true,lost:false};}
+diff --git a/packages/simulation/src/workshop-operation.ts b/packages/simulation/src/workshop-operation.ts
+index 6e88f343..1e1dffa4 100644
+--- a/packages/simulation/src/workshop-operation.ts
++++ b/packages/simulation/src/workshop-operation.ts
+@@ -1,4 +1,4 @@
+-import { npcCityPostActive, ntrPostSkills, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
++import { npcCityPostActive, npcSkills, ntrPostSkills, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
+   applyDifficulty, difficultyProfile, TILE_TRIAL_BALANCE as B, OUTSIDE_TRIAL as O, buildingWorkerCap, npcBeds, trialBuilding,
+   type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
+ import { authorityTaxBps } from './order-week.js';
+@@ -14,7 +14,7 @@ function postContext(state:TileTrialState,context:ItemWeekContext|readonly World
+   const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
+   for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
+     const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
+-    const skills=ntrPostSkills(state,npc,effectiveSkills(npc.character.skills,worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
++    const skills=ntrPostSkills(state,npc,effectiveSkills(npcSkills(npc),worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
+     if(!skills)continue;
+     postSkills[npc.postTileId]=skills;
+     postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
+diff --git a/packages/ui/src/npc-body-map-view.ts b/packages/ui/src/npc-body-map-view.ts
+index ab9bfbb7..587be5b6 100644
+--- a/packages/ui/src/npc-body-map-view.ts
++++ b/packages/ui/src/npc-body-map-view.ts
+@@ -1,7 +1,7 @@
+ import {
+   ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, type BodyRegion, type CharacterLifeSessionState, type SexPart, type WorldNpc,
+ } from '@haven/core';
+-import { executeCharacterLifeCommand } from '@haven/simulation';
++import { careAvailability } from '@haven/simulation';
+ import { describeSections, NPC_TEXTS, REGION_NAMES } from './npc-descriptions.js';
+ import { formatMilli } from './milli-format.js';
+ 
+@@ -43,8 +43,8 @@ export type BodyMapRegion = NonNullable<ReturnType<typeof npcBodyMapView>>['regi
+ // part null asks about perfume, which is not used on one body part.
+ export function careActions(session: CharacterLifeSessionState, npcId: string, part: SexPart | null): CareAction[] {
+   const ask = (key: string, label: string, type: CareAction['type'], fields: Record<string, unknown>): CareAction => {
+-    const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
+-    return { key, label, reason: result.success ? null : result.error.message, type, fields };
++    const refusal = careAvailability(session, type, { type, expectedRevision: session.city.revision, ...fields });
++    return { key, label, reason: refusal?.message ?? null, type, fields };
+   };
+   const { consumables } = session.city.society!.items, { ointment, perfume, surgery } = NPC_CONDITION.care;
+   const items = Object.keys(part ? ointment : perfume).flatMap(defId => {

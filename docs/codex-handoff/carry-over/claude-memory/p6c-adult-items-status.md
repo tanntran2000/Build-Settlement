@@ -23,4 +23,4 @@ Later, not in P6-C: NPCs who buy and use items by themselves (needs an allowance
 
 **C2 is closed:** PR #161, merged 2026-12-24 as `560dc753` (head `3eaeeb2c`, same tree), TASK-40 FAIL, TASK-41 PASS, main CI green (unit 5,577, smoke 635), G6 PASS on `docs/codex-orchestrator-handoff`.
 
-**C3** (speed-up, shop, potions, books, condoms, 26 recipe rows) is drafted in the cloud, not yet sent to the T3 Builder. The owner is asked about three product files outside the C3 list (`condition/gear.ts`, `simulation/src/index.ts`, `ui/src/npc-body-map-view.ts`) and twelve existing test files; no answer yet. The book she read is stored as a line in her recent history. Next free review task: TASK-42 in a new Codex thread.
+**C3** (speed-up, shop, potions, books, condoms, 26 recipe rows) was drafted in the cloud and sent to the T3 Builder on 2026-12-24: brief `carry-over/briefs/p6c-c3-tuf.md`, patches `carry-over/p6c-c3-local/`, branch `feat/p6c-c3`, plan Correction 5. Tân: "Duyệt file và test C3" (three extra product files, twelve existing test files). Next for the Orchestrator: Tester pass, 500 bot seeds at the exact final head, PR, TASK-42 in a new Codex thread.
