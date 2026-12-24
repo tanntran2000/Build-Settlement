@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { acquisitionNpc, hasAcquisitionRosterProof, mansionResidentRole, mansionTerms, MANSION_CATALOG, type CharacterLifeSessionState, type MansionRole } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
-import { command, populate, stock, succeeded, town } from './acquisition-fixture.js';
+import { claimableWeeks, command, populate, stock, succeeded, town, wearWithFullInventory } from './acquisition-fixture.js';
 
 const end = (s: CharacterLifeSessionState) => succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week });
 const nextWeek = (s: CharacterLifeSessionState) => succeeded(s, 'NEXT_WEEK').next;
@@ -239,6 +239,14 @@ it.each([[true, 53, 73], [false, 95, 100]] as const)('intercepts the fatal roll 
   expect(planning.city.society!.acquisition.departures).toStrictEqual([{ kind: 'died', id, name }]);
   expect(hasAcquisitionRosterProof(planning.city, planning.npcs)).toBe(true);
   expect(JSON.stringify(s)).toBe(before);
+});
+
+it('keeps the gear of a Wife who dies for the Player claimable for three planning weeks', () => {
+  const s = fatalWife(true, 53), { id, name } = s.npcs[0].character, closed = s.city.world.week;
+  const itemId = wearWithFullInventory(s, id);
+  const result = end(checkpoint(s));
+  expect(result.report!.crimeEvent!.wifeSaved).toStrictEqual({ id, name });
+  expect(claimableWeeks(result.next, itemId, 5)).toStrictEqual([closed + 1, closed + 2, closed + 3]);
 });
 
 it('does not spend a Wife on a roll that only wounds or avert a lethal wound', () => {

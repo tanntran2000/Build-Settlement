@@ -4,7 +4,7 @@ import {
 } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import { payNpcWages, runHouseholdWeek } from '../household-week.js';
-import { command, stock, succeeded, town } from './acquisition-fixture.js';
+import { claimableWeeks, command, stock, succeeded, town, wearWithFullInventory } from './acquisition-fixture.js';
 
 // Keep the original balance inputs for the budget where wages, tile operations and only one home can be paid.
 vi.mock('../../../core/src/data/tuning.json', async load => {
@@ -183,4 +183,14 @@ it('keeps two term ends beside a crisis and the unanswered notices never prevent
   expect(second.next.profiles).toStrictEqual([]);
   expect(end(structuredClone(planning))).toStrictEqual(second);
   expect(P7B_TRIAL.npcCap).toBe(100);
+});
+
+it('keeps the gear of an NPC who leaves during End Week claimable for three planning weeks', () => {
+  const state = recruit(), npc = state.npcs[0], closed = state.city.world.week;
+  Object.assign(npc.household.contract!, { weeksLeft: 1, unpaidWeeks: P7B_TRIAL.household.unpaidRefusalWeeks });
+  const itemId = wearWithFullInventory(state, npc.character.id);
+  roundTrip(state);
+  const result = end(state);
+  expect(result.report?.household?.left).toStrictEqual([npc.character.name]);
+  expect(claimableWeeks(result.next, itemId, 5)).toStrictEqual([closed + 1, closed + 2, closed + 3]);
 });

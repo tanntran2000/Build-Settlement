@@ -1,4 +1,4 @@
-import { acquisitionNpc, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, P7A_TRIAL, type CharacterLifeSessionState } from '@haven/core';
+import { acquisitionNpc, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, ITEM_TRIAL, P7A_TRIAL, type CharacterLifeSessionState } from '@haven/core';
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { seedFixtureMansionBeds } from '@haven/core/testing/npcs';
 
@@ -42,4 +42,27 @@ export function populate(s: CharacterLifeSessionState, homes: readonly string[])
     npc.life.history.recent = Array.from({ length: P7A_TRIAL.recentCap }, () => ({ week: index + 1, kind: 'birthday' }));
     s.npcs.push(npc); s.profiles.push(profile);
   }
+}
+// One worn piece and a full inventory, so the piece can only go to the temporary storage.
+export function wearWithFullInventory(s: CharacterLifeSessionState, npcId: string): number {
+  const { items } = s.city.society!, id = items.nextItemId++;
+  items.equipped[npcId] = { ring: { id, defId: 'common-ring-npc' } };
+  items.inventory = Array.from({ length: ITEM_TRIAL.inventoryCap }, () => ({ id: items.nextItemId++, defId: 'common-ring' }));
+  return id;
+}
+// Plays on from a report and lists every planning week in which the Player can claim the stored piece.
+export function claimableWeeks(report: CharacterLifeSessionState, itemId: number, weeks: number): number[] {
+  const claimable: number[] = [];
+  let s = report;
+  for (let i = 0; i < weeks; i++) {
+    s = succeeded(s, 'NEXT_WEEK').next;
+    const room = succeeded(s, 'DESTROY_ITEM', { itemId: s.city.society!.items.inventory[0].id }).next;
+    const claim = command(room, 'CLAIM_STORED_ITEM', { itemId });
+    if (claim.success) {
+      if (!claim.next.city.society!.items.inventory.some(item => item.id === itemId)) throw Error('The claimed piece is missing.');
+      claimable.push(s.city.world.week);
+    }
+    s = succeeded(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next;
+  }
+  return claimable;
 }
