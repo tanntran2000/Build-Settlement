@@ -50,4 +50,10 @@ Haven draws its own prints on its own adult human characters. No character, sign
 - Colours: Cherry (red), Strawberry (pink), Peach (orange), Grape (purple), Blackberry (black). Each has one bonus and one price.
 - Three clue scenes, only for an NPC who is already on the route: a man leaves her room; a print in the wrong colour or place; smudged lipstick after the Player comes back with food on a Date.
 - A clue is a suspicion, not a proof: it names no man. A Light NPC finds an excuse, a Dark one does not hide it.
-- Open question to the owner: does the Player choose a reaction at once, or does he only read the clue in the Letters?
+- Colours as shown to him: Cherry (Date easier; more harassment), Strawberry (more affection from Talk and Gift; ends sooner), Peach (less Stress; smudges easily), Grape (Lust rises faster; Stress for a Light NPC), Blackberry (obedience; affection grows more slowly).
+
+## Owner, verbatim (2026-12-24, third answer)
+
+> Chọn phản ứng ngay
+
+The option he chose, as Claude put it: when the Player sees a clue he reacts at once: ask her directly, pretend not to have seen it, or follow her in secret.
