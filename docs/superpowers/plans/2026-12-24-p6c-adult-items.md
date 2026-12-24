@@ -308,3 +308,9 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 5. **A condom field without an id** is a missing condom.
 6. **Recent history:** `addRecent` in `core/src/world/npc-life.ts` keeps the book of this week until End Week has read it, and drops the oldest other line.
 7. **Saves:** the condom of an open refusal must have a number below the next item number; an older one may be gone.
+
+**Correction 7 (Orchestrator, 2026-12-24, after the review TASK-43 of PR #162).** No rule, number, product file list or existing assertion changes.
+
+1. **Key check** (replaces Correction 5.3 and 6.3): `hasWeeklyKeys` is the text of `main` again, plus the order check. What stays of C3.0 are the two sets, the shared key list and the worn list that is built once.
+2. **Commands** are read once at the public dispatcher, and the handler gets that plain copy. City commands and the three post commands still pass the caller's own object on, because an existing test pins that; they behave as on `main`. A care button refuses a command of another type.
+3. **Recent history:** only the book of the week that is still open is kept, one line, and a new line is never the one that goes.
