@@ -2224,3 +2224,29 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** Claude wrote the product code, the tests and both fixes; Codex Cloud was the independent check. No guard bot run of 500 seeds, because no weekly rule that a normal game can reach changed. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Open, later.** The standalone `executeWorldNpcCityCommand` End Week leaves effects that should have ended (TASK-38); only tests call it.
 - **Next.** P6-C C2 (weekly rules of worn items), then C3 (shop, potions, books, condoms) and C4 (screens).
+
+---
+
+## P6-C C2 weekly rules of worn items — PR #161 G6 (2026-12-24 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `560dc75`.
+
+- **What changed.** Plan Tasks C2.1 to C2.3 (Corrections 3 and 4). Worn toys, piercings, sensual underwear and keepsakes now act each week: Arousal, Stress, obedience, long wear, taking off, and the gag rules. Lust moves by itself, and a fast rise makes an NPC Alluring for two weeks. Boredom of a Dark NPC is coded but switched off until C3. The items themselves cannot be obtained yet.
+- **Merge.** PR #161 (`feat/p6c-c2`) merged under G5 at 2026-12-24T09:06:32Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `560dc75337c1ee9612b3f0593b41c92fa31bdf20`, with parents `c19d4a1` and `3eaeeb2`.
+  - Accepted head: `3eaeeb2c00ff1d59b58deb992463769be1ec538e`.
+- **Trees.** The merge tree `163e55926a16de267816da47984427733f65e896` is identical to the accepted head tree `163e55926a16de267816da47984427733f65e896`.
+- **Main CI.** Quality Gate run [51551952221](https://github.com/tanntran2000/Build-Settlement/actions/runs/51551952221) (push, at the merge SHA). SUCCESS:
+  - unit: 5,577 tests;
+  - smoke: 635 passed (23.8 min).
+- **Pre-merge.**
+  - Tester (cloud) at `3eaeeb2c`: gates 1–7 exit 0, unit 5,577; full `CI=1` smoke 635/635 (Chromium override, 4 workers).
+  - Builder (TUF): gates 7/7 at `3eaeeb2c`, unit 5,577; first download 226,370 B gzip.
+  - PR CI: run 51532596157 success (unit 5,577, smoke 635); claude-review success.
+  - Guard bot at `3eaeeb2c`, 500 seeds in both difficulties: 1,000 runs, 1,124,970 commands, 0 failures; with worn pieces given every week 1,000 runs, 486,260 commands, 0 failures.
+  - Review: Codex Cloud, thread `6b2cb27b-db38-83ee-952b-d311c9db10bc`. TASK-40 **FAIL**, TASK-41 **PASS** at the final head (reports `1b7c0b58`, `7dbbb53c`).
+- **Evidence.** [`docs/verification/p6c-c2-pr161/`](https://github.com/tanntran2000/Build-Settlement/tree/4db6fe20bf274afc227268ead5033846463adc1c/docs/verification/p6c-c2-pr161) on `docs/p7-npc-design` (`4db6fe2`).
+- **Owner instructions** (verbatim): "Duyệt thêm 1 file" (`household-week.ts`), "Cho T3 làm tiếp C2", "Tăng tốc ở đầu C3", "Duyệt đổi test C2_W08"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product code, the tests and the fix; Codex Cloud was the independent check. End Week with 100 NPCs who each wear 14 pieces was above the limit of 50 ms in some cloud runs of the first head; at the final head it was 48.4 and 47.1 ms in the cloud, 44.3 and 46.6 ms on TUF. The speed-up is the first task of C3. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open, later.** The gear of an NPC who leaves gets an extra storage week (separate session).
+- **Next.** P6-C C3 (End Week speed-up, shop, potions, books, condoms), then C4 (screens).
