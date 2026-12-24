@@ -1,6 +1,6 @@
 # Lipstick, kiss prints and clue scenes (design spec v0.2)
 
-**Status:** v0.2, with the owner's changes to v0.1 (§2, points 6 to 10), waits for the owner's approval (G1). It authorises no code. Order chosen by the owner, 2026-12-24, verbatim: "Son môi ngay sau C4". Every number is TRIAL, lives in data and can change without a code change.
+**Status:** v0.2, **G1 approved** by the owner on 2026-12-24, verbatim: "Duyệt spec son môi v0.2". A plan follows; this spec authorises no code. Order chosen by the owner, verbatim: "Son môi ngay sau C4". Every number is TRIAL, lives in data and can change without a code change.
 
 All NPCs are adult women (18 or older), and so is everyone they meet. Text is evocative, short and never graphic; nothing is youth-coded. No picture is drawn here.
 

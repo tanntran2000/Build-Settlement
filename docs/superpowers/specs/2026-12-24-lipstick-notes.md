@@ -1,6 +1,6 @@
 # Lipstick and kiss marks: design talk notes (not a spec)
 
-**Status:** G0, idea of 2026-12-24. Nothing here authorises code, and nothing of it is in P6-C C3. All NPCs are adult women (18 or older); mechanics and evocative, non-graphic text only.
+**Status:** the spec `2026-12-24-lipstick-design.md` v0.2 is approved (2026-12-24, verbatim: "Duyệt spec son môi v0.2"). Nothing here authorises code, and nothing of it is in P6-C C3. All NPCs are adult women (18 or older); mechanics and evocative, non-graphic text only.
 
 ## Owner, verbatim (2026-12-24)
 
@@ -74,3 +74,7 @@ The order he chose over the old roadmap: P6-C C4 → lipstick package → P7-H �
 > Nên có màu son light Pink nếu Stranger hoặc ai ngoại trừ Player thì sẽ tăng độ hảo nhanh hơn. Light Pink khiến NTR đc đẩy nhanh nhưng đừng quá nhanh
 
 Facts found for the answer: the game has no Tsundere trait (flaws today: proud, impatient, greedy, jealous, lazy) and no bath.
+
+## Later, separate question
+
+The older jealousy rule (affection 60 or more, more attention for other NPCs) is unchanged by the spec. Ask the owner whether the harem idea should change it.
