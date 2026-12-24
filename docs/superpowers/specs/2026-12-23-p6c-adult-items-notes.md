@@ -58,3 +58,23 @@ The option he chose, as Claude put it: a fourth intimate slot. A gag raises Arou
 - Four rarities; Legendary is never sold or crafted.
 - Named for P6-C: bra and panties beyond the basic set, buttplug, dildo, mouth gag, condom (a used one becomes an accessory), Lust, Love, Mindbreak and Berserker potions, Rose Quartz (toward Dark), Maiden Pearl (toward Light).
 - Recipe ideas (2026-11-15): Rubber + Rubber → Condom; Water + purple powder → purple paint; purple paint + Condom → Magic condom; Steel + Rubber → Dildo; Water + black powder → Black Paint; Black Paint + Rubber → Buttplug; Amethyst + Buttplug → Gem buttplug; Paper + Paper → Book; Book + Amethyst → Magic book; Book + Dildo → Lust book; Book + Buttplug → a second adult book.
+
+## Conflict check against `main` `e83a1512` (2026-12-24)
+
+Asked by the owner, verbatim: "từ các ý trên so lại với khung nền hiện tại và xem có xảy ra khung đột không? Nếu có hãy thống kê và đưa ra hướng đi phù hợp". The directions are Claude's and await his approval.
+
+| # | Idea | What the game does today | Direction |
+|---|---|---|---|
+| 1 | Toys change the body, never for good | Wear of 75 or more for 4 used weeks becomes permanent (`condition/rules.ts` `applyWearWeek`) | Toy wear stops at 74 and never counts as a used week |
+| 2 | Pheromone when Lust rises fast | Only Player Intimacy raises Lust (+2) and nothing lowers it | Potion, book and long wear raise Lust; without stimulation it falls 1 a week to her base; a rise of 5 or more in a week gives a chance of pheromone |
+| 3 | 4 intimate slots and 2 underwear slots | Her gear returns to a temporary storage of 10; she could wear 14. A sale is refused, and an NPC who leaves keeps everything (`returnEquippedToStorage`) | Fill free inventory places first, then the storage; raise the storage to 20 |
+| 4 | Rose Quartz and Maiden Pearl as gifts | Gift takes items from the temporary storage only, not the inventory | Gifts may also come from the inventory |
+| 5 | Love potion +10, then −5 | Net +5 equals a Date without an action point or consent; affection 75 opens lifelong service | The whole +10 goes away again |
+| 6 | Mindbreak | A lifelong servant cannot be forced (P7-C) | Slaves and Servants only |
+| 7 | Condom lowers wear | The first act of a week causes no wear, so it helps only from the second | Keep, plus no extra Stress for a Light NPC; its main use comes with Pregnancy mode |
+| 8 | The owner's recipes | One finished item per order; the paper family has no workshop | Books and paints are materials; the Smithy accepts the paper family |
+| 9 | Adult items in the Market | 8 offers drawn from 76 items; more items push out the old gear | Sold at the Drug Store with an own weekly shelf; the Market and the weekly finds stay as they are |
+| 10 | A Dark NPC takes off covered clothes | Without rags underneath she would be naked, with more harassment | She takes them off only when her rags are on |
+| 11 | Toys raise Arousal | At Lust 40 she reaches 80 in 20 weeks; one toy (+5) makes it 9, four toys 4 | All worn items together give at most +8 a week |
+
+No conflict: NPCs in the Mansion never stray, so toys are safe there; the Player keeps full control and may dress her again; sensual underwear counts as a bra and panties for the badges; long wear raises the mean wear and Heavy scent beats the pheromone, a natural price; one save change (`tile-society-20`) covers everything.
