@@ -24,6 +24,19 @@ it('rejects unknown place with StoreRecordError ref items:item:1',()=>{
  let error:unknown;try{recordsToSession(rows);}catch(e){error=e;}
  expect(error).toBeInstanceOf(StoreRecordError);expect((error as StoreRecordError).ref).toBe('items:item:1');
 });
+it.each([
+ ['a refused place alone',{5:{defId:'common-weapon',place:'void'}},7,'items:item:5'],
+ ['a wrong list alone',{2:{defId:'heal-potion-1',place:'inventory'}},7,'items:item:2'],
+ ['a wrong list before a refused place',{2:{defId:'heal-potion-1',place:'inventory'},5:{defId:'common-weapon',place:'void'}},7,'items:item:2'],
+ ['a refused place before a wrong list',{2:{defId:'rare-top',place:'void'},4:{defId:'epic-top',place:'consumables'}},7,'items:item:2'],
+ ['a next item id below the stored ids',{},4,'items:item:4'],
+] as const)('C1_P06 names the first bad item row: %s',(_,changes,nextItemId,ref)=>{
+ const rows=sessionToRecords('main',stocked());
+ for(const [id,value] of Object.entries(changes))Object.assign(rows.find(r=>r.id==='item:'+id)!,{value});
+ Object.assign((rows.find(r=>r.table==='city')!.value as {society:{items:object}}).society.items,{nextItemId});
+ let error:unknown;try{recordsToSession(rows);}catch(e){error=e;}
+ expect(error).toBeInstanceOf(StoreRecordError);expect((error as StoreRecordError).ref).toBe(ref);
+});
 it('reads historical v7 records without changing bytes and refuses checkpoint import unchanged',()=>{
  const bytes=readFileSync(new URL('./fixtures/society-v7/life-new-game.json',import.meta.url),'utf8'),s=JSON.parse(bytes).state,before=structuredClone(s);
  expect(recordsToSession(sessionToRecords('main',s))).toEqual(s);expect(s).toEqual(before);

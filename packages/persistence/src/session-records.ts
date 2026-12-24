@@ -154,7 +154,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
       items.workshops=workshops as unknown as ItemsState['workshops'];
     }
     const characterIds=records.filter(r=>r.table==='characters').map(r=>r.id);
-    for(const r of [...itemRows].sort((a,b)=>Number(a.id.slice(5))-Number(b.id.slice(5)))){
+    const place=(r:StoredRecord)=>{
       const value=r.value;
       if(!/^item:[1-9]\d*$/.test(r.id)||!Number.isSafeInteger(Number(r.id.slice(5)))||!hasWeeklyKeys(value,['defId','place'])||typeof value.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,value.defId)||typeof value.place!=='string')bad(r);
       const v=value as {defId:string;place:string},item={id:Number(r.id.slice(5)),defId:v.defId};
@@ -183,7 +183,14 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
         if(Object.hasOwn(worn,slot))bad(r);
         Object.assign(worn,{[slot]:item});
       }
-      if(!items.workshops&&!isItemsState(items,characterIds))bad(r);
+    };
+    const rows=[...itemRows].sort((a,b)=>Number(a.id.slice(5))-Number(b.id.slice(5)));
+    // One check of the whole list; only a refused list is filled again row by row, to name its first bad row.
+    let whole=true;
+    try{rows.forEach(place);whole=!!items.workshops||isItemsState(items,characterIds);}catch(error){if(items.workshops)throw error;whole=false;}
+    if(!whole){
+      Object.assign(items,{inventory:[],consumables:[],storage:[],equipped:{}});
+      for(const r of rows){place(r);if(!isItemsState(items,characterIds))bad(r);}
     }
     if(!isItemsState(items,characterIds))throw new StoreRecordError('city:city');
     if(!hasShelf)delete (items as Partial<ItemsState>).drugShelf;
