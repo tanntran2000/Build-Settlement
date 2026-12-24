@@ -1,0 +1,45 @@
+Command: npm run typecheck
+Head: e83a1512ce24fe08d85aaab5c0a4754d6d46a748
+Tree: f7d81886841cc2d31be973ce89f6d6540f5b6aeb
+Index tree: 89c71ce12f09879d6ffaff66852f76478ee155d7
+Started: 2026-12-24T02:26:25.339Z
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/__tests__/catalog-data.test.ts(164,81): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/__tests__/catalog-data.test.ts(165,34): error TS2339: Property 'potions' does not exist on type 'NpcConditionCatalog'.
+packages/core/src/__tests__/catalog-data.test.ts(165,72): error TS2339: Property 'books' does not exist on type 'NpcConditionCatalog'.
+packages/core/src/__tests__/catalog-data.test.ts(165,139): error TS2339: Property 'stones' does not exist on type 'NpcConditionCatalog'.
+packages/core/src/__tests__/helpers/npcs.ts(1,10): error TS2305: Module '"../../trial/items.js"' has no exported member 'drawDrugShelf'.
+packages/core/src/__tests__/items-catalog.test.ts(15,81): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/__tests__/items-catalog.test.ts(33,10): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/__tests__/recipes-catalog.test.ts(19,73): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/condition/__tests__/npc-condition-data.test.ts(48,5): error TS2353: Object literal may only specify known properties, and 'takeOff' does not exist in type '{ harassment: string; warn: string; permanent: string; exposed: string; stray: string; }'.
+packages/core/src/condition/__tests__/npc-condition-state.test.ts(10,3): error TS2353: Object literal may only specify known properties, and 'lustOpen' does not exist in type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-condition-state.test.ts(146,62): error TS2339: Property 'drawDrugShelf' does not exist on type 'typeof import("C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1/packages/core/src/index")'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(7,54): error TS2554: Expected 0 arguments, but got 1.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(9,30): error TS2554: Expected 0 arguments, but got 1.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(11,18): error TS2339: Property 'lustOpen' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(11,52): error TS2339: Property 'gear' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(11,75): error TS2339: Property 'gear' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(11,97): error TS2339: Property 'doses' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(11,121): error TS2339: Property 'doses' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(12,77): error TS2339: Property 'lustOpen' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(31,72): error TS2339: Property 'doses' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(31,93): error TS2339: Property 'loveGain' does not exist on type 'NpcCondition'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(58,57): error TS2339: Property 'drugShelf' does not exist on type 'ItemsState'.
+packages/core/src/condition/__tests__/npc-gear-state.test.ts(62,11): error TS2339: Property 'drugShelf' does not exist on type 'ItemsState'.
+packages/core/src/trial/__tests__/adult-items.test.ts(42,76): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/trial/__tests__/adult-items.test.ts(43,57): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/trial/__tests__/adult-items.test.ts(49,32): error TS2339: Property 'fixed' does not exist on type '{ refine: Record<"rare" | "epic", number>; upgrade: Record<"rare" | "epic", number>; potion: Record<"1" | "2" | "3", number>; }'.
+packages/core/src/trial/__tests__/adult-items.test.ts(49,97): error TS2339: Property 'fixed' does not exist on type '{ refine: Record<"rare" | "epic", number>; upgrade: Record<"rare" | "epic", number>; potion: Record<"1" | "2" | "3", number>; }'.
+packages/core/src/trial/__tests__/adult-items.test.ts(50,27): error TS2339: Property 'brews' does not exist on type 'CraftTrial'.
+packages/core/src/trial/__tests__/adult-items.test.ts(81,70): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+packages/core/src/trial/__tests__/outfits.test.ts(14,117): error TS2339: Property 'intimate' does not exist on type 'ItemDefinition'.
+
+Result: {"name":"red-typecheck-r1","command":"npm run typecheck","head":"e83a1512ce24fe08d85aaab5c0a4754d6d46a748","tree":"f7d81886841cc2d31be973ce89f6d6540f5b6aeb","indexTree":"89c71ce12f09879d6ffaff66852f76478ee155d7","exitCode":2,"signal":null,"started":"2026-12-24T02:26:25.339Z","ended":"2026-12-24T02:26:29.076Z","seconds":3.737}

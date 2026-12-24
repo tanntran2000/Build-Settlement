@@ -1,0 +1,33 @@
+Head: 6250e5155c6e822dec4c1ad733cd4b60fa58f44b
+Tree: c9975d0874be9349ab0720d5241069e3dddad7e5
+New commit (no author data):
+6250e5155c6e822dec4c1ad733cd4b60fa58f44b	c9975d0874be9349ab0720d5241069e3dddad7e5	fix: refuse impossible ruleset 20 state and end potion effects
+
+Status:
+
+Worktrees:
+worktree D:/Thong_Tin/Build-Settlement
+HEAD 663446807cbae2acd9fcf41391b8e694f3754beb
+branch refs/heads/docs/worktree-storage-rules
+
+worktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows
+HEAD 0558a3b17d0e356990093b3d279aa795656b9804
+branch refs/heads/feat/goods-stock-buffer
+
+worktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+HEAD 6250e5155c6e822dec4c1ad733cd4b60fa58f44b
+branch refs/heads/feat/p6c-c1
+
+
+Fix2 stat:
+ .../condition/__tests__/npc-condition-data.test.ts |  1 +
+ .../src/condition/__tests__/npc-gear-state.test.ts |  8 +++++
+ packages/core/src/data/validate.ts                 |  2 ++
+ .../core/src/trial/__tests__/adult-items.test.ts   |  5 +++
+ packages/core/src/trial/items.ts                   |  5 ++-
+ packages/core/src/world/npc.ts                     |  3 +-
+ .../persistence/src/__tests__/upgrade-v19.test.ts  | 38 ++++++++++++++++++++++
+ packages/persistence/src/session-records.ts        |  8 ++---
+ packages/persistence/src/upgrade-v19.ts            | 14 +++++++-
+ packages/simulation/src/npc-body-week.ts           |  5 +--
+ 10 files changed, 80 insertions(+), 9 deletions(-)

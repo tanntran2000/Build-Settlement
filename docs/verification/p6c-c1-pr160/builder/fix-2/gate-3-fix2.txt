@@ -1,0 +1,39 @@
+Command: npm run typecheck
+Head: 6250e5155c6e822dec4c1ad733cd4b60fa58f44b
+Tree: c9975d0874be9349ab0720d5241069e3dddad7e5
+Index tree: c9975d0874be9349ab0720d5241069e3dddad7e5
+Started: 2026-12-24T03:16:29.928Z
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+Result: {"name":"gate-3-fix2","command":"npm run typecheck","head":"6250e5155c6e822dec4c1ad733cd4b60fa58f44b","tree":"c9975d0874be9349ab0720d5241069e3dddad7e5","indexTree":"c9975d0874be9349ab0720d5241069e3dddad7e5","exitCode":0,"signal":null,"started":"2026-12-24T03:16:29.928Z","ended":"2026-12-24T03:16:49.708Z","seconds":19.78}
