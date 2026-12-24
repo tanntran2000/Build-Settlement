@@ -1,0 +1,123 @@
+Head: c6a9bdcc132d392311dd26d6cabece584087ce83
+Tree: c6a0bbeff5971302e58caa2f79a1b2f2ea0edd6f
+Commits (no author data):
+c6a9bdcc132d392311dd26d6cabece584087ce83	c6a0bbeff5971302e58caa2f79a1b2f2ea0edd6f	feat: ruleset 20 with adult items, npc gear state and drug shelf
+debbec7a3d80ed9732bb28023437d25f917d2999	89c71ce12f09879d6ffaff66852f76478ee155d7	test: P6-C C1 items, npc gear state and ruleset 20
+
+Status:
+
+Worktrees:
+worktree D:/Thong_Tin/Build-Settlement
+HEAD 663446807cbae2acd9fcf41391b8e694f3754beb
+branch refs/heads/docs/worktree-storage-rules
+
+worktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/feat-city-navigation-windows
+HEAD 0558a3b17d0e356990093b3d279aa795656b9804
+branch refs/heads/feat/goods-stock-buffer
+
+worktree C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+HEAD c6a9bdcc132d392311dd26d6cabece584087ce83
+branch refs/heads/feat/p6c-c1
+
+
+Diff stat:
+ packages/core/src/__tests__/catalog-data.test.ts   |  14 +-
+ packages/core/src/__tests__/helpers/npcs.ts        |  25 ++
+ packages/core/src/__tests__/items-catalog.test.ts  |  11 +-
+ .../core/src/__tests__/recipes-catalog.test.ts     |  13 +-
+ .../condition/__tests__/npc-condition-data.test.ts |  27 +-
+ .../__tests__/npc-condition-state.test.ts          |  11 +-
+ .../src/condition/__tests__/npc-gear-state.test.ts |  63 +++++
+ packages/core/src/condition/catalog.ts             |  23 +-
+ packages/core/src/condition/invariants.ts          |  13 +-
+ packages/core/src/condition/rules.ts               |  10 +-
+ packages/core/src/condition/types.ts               |  14 +
+ packages/core/src/data/items.json                  | 306 ++++++++++++++++++++-
+ packages/core/src/data/npc-condition.json          | 123 ++++++++-
+ packages/core/src/data/recipes.json                |  38 ++-
+ packages/core/src/data/tuning.json                 |   2 +-
+ packages/core/src/data/validate.ts                 |  60 +++-
+ packages/core/src/interaction/invariants.ts        |   5 +-
+ packages/core/src/interaction/types.ts             |   2 +-
+ packages/core/src/mansion/__tests__/shape.test.ts  |   6 +-
+ .../core/src/trial/__tests__/adult-items.test.ts   | 116 ++++++++
+ packages/core/src/trial/__tests__/crime.test.ts    |   2 +-
+ packages/core/src/trial/__tests__/crisis.test.ts   |   2 +-
+ packages/core/src/trial/__tests__/items.test.ts    |   6 +-
+ packages/core/src/trial/__tests__/law.test.ts      |   2 +-
+ packages/core/src/trial/__tests__/order.test.ts    |   2 +-
+ packages/core/src/trial/__tests__/outfits.test.ts  |   2 +-
+ packages/core/src/trial/__tests__/outside.test.ts  |   2 +-
+ .../core/src/trial/__tests__/society-p7b.test.ts   |   2 +-
+ packages/core/src/trial/__tests__/society.test.ts  |  14 +-
+ packages/core/src/trial/items.ts                   |  60 +++-
+ packages/core/src/trial/recipes.ts                 |   6 +-
+ packages/core/src/trial/society.ts                 |   4 +-
+ .../core/src/world/__tests__/npc-figure.test.ts    |   4 +-
+ packages/core/src/world/__tests__/session.test.ts  |  12 +-
+ packages/core/src/world/npc-generator.ts           |   2 +-
+ .../src/__tests__/character-life-save.test.ts      |   4 +-
+ .../fixtures/society-v20/life-5-weeks.json         |   1 +
+ .../fixtures/society-v20/life-crime-death.json     |   1 +
+ .../fixtures/society-v20/life-crime-raid.json      |   1 +
+ .../fixtures/society-v20/life-crime-robbery.json   |   1 +
+ .../fixtures/society-v20/life-crime-wound.json     |   1 +
+ .../fixtures/society-v20/life-demand-card.json     |   1 +
+ .../__tests__/fixtures/society-v20/life-laws.json  |   1 +
+ .../fixtures/society-v20/life-new-game.json        |   1 +
+ .../society-v20/life-rebellion-last-week.json      |   1 +
+ .../__tests__/fixtures/society-v20/new-game.json   |   1 +
+ .../persistence/src/__tests__/item-records.test.ts |   4 +-
+ .../src/__tests__/items-rebuild-order.test.ts      |   2 +-
+ .../src/__tests__/npc-life-records.test.ts         |   6 +-
+ .../src/__tests__/session-records.test.ts          |   7 +-
+ .../src/__tests__/society-new-game-fixture.test.ts |  14 +-
+ .../src/__tests__/society-v9-fixture.test.ts       |   2 +-
+ .../persistence/src/__tests__/upgrade-v14.test.ts  |  12 +-
+ .../persistence/src/__tests__/upgrade-v15.test.ts  |  16 +-
+ .../persistence/src/__tests__/upgrade-v16.test.ts  |  11 +-
+ .../persistence/src/__tests__/upgrade-v17.test.ts  |  22 +-
+ .../persistence/src/__tests__/upgrade-v18.test.ts  |  45 +--
+ .../persistence/src/__tests__/upgrade-v19.test.ts  |  98 +++++++
+ packages/persistence/src/character-life-save.ts    |   7 +-
+ packages/persistence/src/index.ts                  |   1 +
+ packages/persistence/src/session-records.ts        |  31 ++-
+ packages/persistence/src/upgrade-v18.ts            |  28 +-
+ packages/persistence/src/upgrade-v19.ts            |  54 ++++
+ packages/persistence/src/world-session-save.ts     |   7 +-
+ .../src/__tests__/craft-week-replay.test.ts        |  12 +-
+ .../simulation/src/__tests__/craft-week.test.ts    |   2 +-
+ .../src/__tests__/crisis-fixtures.test.ts          |   2 +-
+ .../src/__tests__/fixtures/catalog-golden.json     |   6 +-
+ .../src/__tests__/fixtures/p7e-e2-path-diff.ts     |   4 +-
+ .../src/__tests__/guard-bot/properties.ts          |   8 +-
+ .../src/__tests__/household-week.test.ts           |   2 +-
+ .../simulation/src/__tests__/items-week.test.ts    |   2 +-
+ .../simulation/src/__tests__/law-fixture.test.ts   |   2 +-
+ packages/simulation/src/__tests__/law-week.test.ts |   5 +-
+ .../src/__tests__/legendary-pending.test.ts        |  14 +-
+ .../src/__tests__/npc-acquisition.test.ts          |  11 +-
+ .../src/__tests__/npc-bonds-imports.test.ts        |   4 +-
+ .../src/__tests__/npc-care-command.test.ts         |   4 +-
+ .../simulation/src/__tests__/npc-homes.test.ts     |   2 +-
+ .../src/__tests__/npc-interaction-imports.test.ts  |  14 +-
+ .../src/__tests__/npc-interaction-simple.test.ts   |   4 +-
+ .../simulation/src/__tests__/smithy-data.test.ts   |   2 +-
+ packages/simulation/src/tile-trial-week.ts         |   9 +-
+ .../src/__tests__/npc-interaction-forecast.test.ts |   4 +-
+ packages/ui/src/__tests__/v14-load.test.ts         |  14 +-
+ packages/ui/src/__tests__/v16-load.test.ts         |  11 +-
+ packages/ui/src/__tests__/v17-load.test.ts         |  16 +-
+ packages/ui/src/__tests__/v18-load.test.ts         |  31 ++-
+ packages/ui/src/__tests__/world-session.test.ts    |   2 +-
+ packages/ui/src/acquisition-view.ts                |   6 +-
+ packages/ui/src/character-life-session.ts          |  12 +-
+ packages/ui/src/world-npc-session.ts               |   4 +-
+ packages/ui/src/world-session.ts                   |   4 +-
+ tests/e2e/character-life-navigation.spec.ts        |   2 +-
+ tests/e2e/items.spec.ts                            |   2 +-
+ tests/e2e/mansion-rooms.spec.ts                    |  16 +-
+ tests/e2e/society.spec.ts                          |   2 +-
+ tests/e2e/tile-save.spec.ts                        |   2 +-
+ tests/e2e/world-session.spec.ts                    |   2 +-
+ 99 files changed, 1348 insertions(+), 276 deletions(-)
