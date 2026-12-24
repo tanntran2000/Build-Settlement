@@ -1,0 +1,203 @@
+{
+  "command": "npm run test:architecture",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "run",
+    "test:architecture"
+  ],
+  "shell": false,
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "head": "531be7584f855c38418598f672630e1fe44fcd92",
+  "testedTree": "709d595c5b3f08ce76ab44be87d27d1b1488d754",
+  "utcStart": "2026-12-24T05:26:37.832Z",
+  "state": "running"
+}
+
+
+> build-settlement@0.1.0 test:architecture
+> node --test tools/architecture.test.mjs
+
+✔ static multiline: simulation -> core is PASS (34.1829ms)
+✔ static multiline: content -> core is VIOLATION (15.8976ms)
+✔ side effect: simulation -> core is PASS (14.1089ms)
+✔ side effect: content -> core is VIOLATION (13.5284ms)
+✔ default import: simulation -> core is PASS (13.5093ms)
+✔ default import: content -> core is VIOLATION (17.4361ms)
+✔ namespace import: simulation -> core is PASS (12.9366ms)
+✔ namespace import: content -> core is VIOLATION (14.4142ms)
+✔ type import: simulation -> core is PASS (14.4328ms)
+✔ type import: content -> core is VIOLATION (14.3394ms)
+✔ inline type import: simulation -> core is PASS (13.0157ms)
+✔ inline type import: content -> core is VIOLATION (13.8844ms)
+✔ named re-export: simulation -> core is PASS (13.9291ms)
+✔ named re-export: content -> core is VIOLATION (13.972ms)
+✔ star re-export: simulation -> core is PASS (12.9171ms)
+✔ star re-export: content -> core is VIOLATION (12.9679ms)
+✔ namespace re-export: simulation -> core is PASS (12.7165ms)
+✔ namespace re-export: content -> core is VIOLATION (13.8003ms)
+✔ type re-export: simulation -> core is PASS (12.343ms)
+✔ type re-export: content -> core is VIOLATION (13.0869ms)
+✔ type star re-export: simulation -> core is PASS (12.6983ms)
+✔ type star re-export: content -> core is VIOLATION (12.9738ms)
+✔ dynamic import: simulation -> core is PASS (18.111ms)
+✔ dynamic import: content -> core is VIOLATION (13.4793ms)
+✔ template dynamic import: simulation -> core is PASS (15.7104ms)
+✔ template dynamic import: content -> core is VIOLATION (15.8721ms)
+✔ import type expression: simulation -> core is PASS (14.3929ms)
+✔ import type expression: content -> core is VIOLATION (18.6784ms)
+✔ typeof import expression: simulation -> core is PASS (14.1676ms)
+✔ typeof import expression: content -> core is VIOLATION (14.7294ms)
+✔ import equals require: simulation -> core is PASS (14.6029ms)
+✔ import equals require: content -> core is VIOLATION (13.8607ms)
+✔ literal require: simulation -> core is PASS (14.5052ms)
+✔ literal require: content -> core is VIOLATION (13.2432ms)
+✔ template require: simulation -> core is PASS (13.9204ms)
+✔ template require: content -> core is VIOLATION (15.1626ms)
+✔ file URL: static multiline retains simulation -> core PASS (22.701ms)
+✔ file URL: static multiline retains content -> core VIOLATION (24.9095ms)
+✔ file URL: side effect retains simulation -> core PASS (25.1947ms)
+✔ file URL: side effect retains content -> core VIOLATION (19.2465ms)
+✔ file URL: default import retains simulation -> core PASS (17.7547ms)
+✔ file URL: default import retains content -> core VIOLATION (18.1754ms)
+✔ file URL: namespace import retains simulation -> core PASS (19.3976ms)
+✔ file URL: namespace import retains content -> core VIOLATION (17.6677ms)
+✔ file URL: type import retains simulation -> core PASS (17.3999ms)
+✔ file URL: type import retains content -> core VIOLATION (17.5301ms)
+✔ file URL: inline type import retains simulation -> core PASS (18.7659ms)
+✔ file URL: inline type import retains content -> core VIOLATION (18.7025ms)
+✔ file URL: named re-export retains simulation -> core PASS (18.3215ms)
+✔ file URL: named re-export retains content -> core VIOLATION (18.2048ms)
+✔ file URL: star re-export retains simulation -> core PASS (18.3957ms)
+✔ file URL: star re-export retains content -> core VIOLATION (17.4376ms)
+✔ file URL: namespace re-export retains simulation -> core PASS (18.2899ms)
+✔ file URL: namespace re-export retains content -> core VIOLATION (17.8485ms)
+✔ file URL: type re-export retains simulation -> core PASS (17.2989ms)
+✔ file URL: type re-export retains content -> core VIOLATION (16.5726ms)
+✔ file URL: type star re-export retains simulation -> core PASS (17.9001ms)
+✔ file URL: type star re-export retains content -> core VIOLATION (17.5404ms)
+✔ file URL: dynamic import retains simulation -> core PASS (17.9148ms)
+✔ file URL: dynamic import retains content -> core VIOLATION (19.0896ms)
+✔ file URL: template dynamic import retains simulation -> core PASS (18.3041ms)
+✔ file URL: template dynamic import retains content -> core VIOLATION (19.099ms)
+✔ file URL: import type expression retains simulation -> core PASS (18.3504ms)
+✔ file URL: import type expression retains content -> core VIOLATION (17.2011ms)
+✔ file URL: typeof import expression retains simulation -> core PASS (17.1371ms)
+✔ file URL: typeof import expression retains content -> core VIOLATION (19.6921ms)
+✔ file URL: import equals require retains simulation -> core PASS (19.1038ms)
+✔ file URL: import equals require retains content -> core VIOLATION (17.5544ms)
+✔ file URL: literal require retains simulation -> core PASS (17.9454ms)
+✔ file URL: literal require retains content -> core VIOLATION (19.9721ms)
+✔ file URL: template require retains simulation -> core PASS (16.9521ms)
+✔ file URL: template require retains content -> core VIOLATION (19.0384ms)
+✔ file URL: all supported syntax in Svelte instance body (163.2949ms)
+✔ file URL: all supported syntax in Svelte module body (139.2686ms)
+✔ file URL: declarations, encoded names, URL normalization and .js -> .ts never execute source (49.2968ms)
+✔ file URL: malformed and missing targets are located INCOMPLETE, with CLI exit 2 (1110.4347ms)
+✔ file URL: platform paths and remote hosts cannot trigger filesystem lookup outside declared packages (54.6303ms)
+✔ file URL: package cycles retain witness locations and CLI violation exit; local file cycles stay legal (1073.5418ms)
+✔ the complete approved matrix, including type-only edges (116.7769ms)
+✔ normalized relative paths, index resolution, declarations and .js -> .ts (16.4761ms)
+✔ exact package identities, subpaths, escapes and external lookalikes (21.4428ms)
+✔ comments, regex, plain strings, template text and Svelte markup create no edges (18.2302ms)
+✔ Svelte module and instance scripts retain actual source lines (15.9958ms)
+✔ every dependency syntax is scanned in Svelte scripts (133.3354ms)
+✔ scope01: unsupported script generics="T" is explicitly INCOMPLETE (27.9246ms)
+✔ scope01: unsupported script generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (27.6498ms)
+✔ scope01: unsupported script generics="" is explicitly INCOMPLETE (21.6236ms)
+✔ scope01: unsupported script generics is explicitly INCOMPLETE (20.4262ms)
+✔ scope01: unsupported script generics="not valid TypeScript" is explicitly INCOMPLETE (22.2042ms)
+✔ scope01: unsupported script module generics="T" is explicitly INCOMPLETE (20.9259ms)
+✔ scope01: unsupported script module generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (20.5761ms)
+✔ scope01: unsupported script module generics="" is explicitly INCOMPLETE (20.7529ms)
+✔ scope01: unsupported script module generics is explicitly INCOMPLETE (21.5987ms)
+✔ scope01: unsupported script module generics="not valid TypeScript" is explicitly INCOMPLETE (21.9818ms)
+✔ scope01: unsupported script context="module" generics="T" is explicitly INCOMPLETE (21.6699ms)
+✔ scope01: unsupported script context="module" generics="T extends import('@haven/simulation').Value" is explicitly INCOMPLETE (21.2193ms)
+✔ scope01: unsupported script context="module" generics="" is explicitly INCOMPLETE (21.6187ms)
+✔ scope01: unsupported script context="module" generics is explicitly INCOMPLETE (23.1181ms)
+✔ scope01: unsupported script context="module" generics="not valid TypeScript" is explicitly INCOMPLETE (23.2875ms)
+✔ scope01: attribute-like comments, script strings, markup and CSS stay excluded (19.0322ms)
+✔ scope01: TypeScript generic/type body dependencies retain ui -> core enforcement (15.8141ms)
+✔ scope01: TypeScript generic/type body dependencies retain content -> core enforcement (14.2633ms)
+✔ scope01: declarations generic/type body dependencies retain ui -> core enforcement (14.372ms)
+✔ scope01: declarations generic/type body dependencies retain content -> core enforcement (13.8302ms)
+✔ scope01: Svelte instance body generic/type body dependencies retain ui -> core enforcement (20.2765ms)
+✔ scope01: Svelte instance body generic/type body dependencies retain content -> core enforcement (17.2357ms)
+✔ scope01: Svelte module body generic/type body dependencies retain ui -> core enforcement (16.0329ms)
+✔ scope01: Svelte module body generic/type body dependencies retain content -> core enforcement (15.8754ms)
+✔ scope01: unsupported attributes preserve proven body edges in both script blocks (16.7075ms)
+✔ scope01: unsupported generics CLI exits 2 with a located error, not a violation (2214.2308ms)
+✔ s1: expression-valued generics={"T"} gets its actual multiline location (35.2004ms)
+✔ s1: expression-valued generics={'T'} gets its actual multiline location (22.4581ms)
+✔ s1: expression-valued generics={`T`} gets its actual multiline location (24.354ms)
+✔ s1: expression-valued generics={typeName} gets its actual multiline location (26.528ms)
+✔ s1: expression-valued module generics={"T"} gets its actual multiline location (22.5053ms)
+✔ s1: expression-valued module generics={'T'} gets its actual multiline location (21.2031ms)
+✔ s1: expression-valued module generics={`T`} gets its actual multiline location (21.2929ms)
+✔ s1: expression-valued module generics={typeName} gets its actual multiline location (19.832ms)
+✔ s1: expression-valued context="module" generics={"T"} gets its actual multiline location (21.1063ms)
+✔ s1: expression-valued context="module" generics={'T'} gets its actual multiline location (20.5067ms)
+✔ s1: expression-valued context="module" generics={`T`} gets its actual multiline location (20.8266ms)
+✔ s1: expression-valued context="module" generics={typeName} gets its actual multiline location (21.4411ms)
+✔ s1: parser fallback retains every required dependency syntax in instance body (154.1383ms)
+✔ s1: parser fallback retains every required dependency syntax in module body (141.6373ms)
+✔ s1: fallback keeps both body type violations and attribute locations across script blocks (16.7057ms)
+✔ s1: BOM ranges preserve multiline attribute and body locations (16.423ms)
+✔ s1: fallback reports computed body imports alongside the unsupported attribute (15.2235ms)
+✔ s1: fallback distinguishes actual script attributes from comment/string/markup/CSS lookalikes (26.869ms)
+✔ s1: a malformed body remains an INCOMPLETE parse failure (13.6698ms)
+✔ s1: the reported expression-attribute CLI reproduction exits 2 with line and reason (1078.9527ms)
+✔ scan includes exactly eligible production .ts/.svelte, recursively (24.0846ms)
+✔ computed dependency cannot pass: import(name); (11.6612ms)
+✔ computed dependency cannot pass: import(`@haven/${name}`); (11.6346ms)
+✔ computed dependency cannot pass: import('@haven/' + name); (11.6138ms)
+✔ computed dependency cannot pass: require(name); (11.4793ms)
+✔ computed dependency cannot pass: require(); (11.5012ms)
+✔ unresolved internal/relative dependency: import './missing'; (11.8267ms)
+✔ unresolved internal/relative dependency: import '@haven/core/no-such-file'; (11.7053ms)
+✔ unresolved internal/relative dependency: import '@haven/core/../../missing'; (10.8903ms)
+✔ relative asset imports resolve without expanding the production scan (16.5239ms)
+✔ parse error is incomplete verification: packages/core/src/index.ts const = ; (11.8251ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script lang="ts">const = ;</script> (12.998ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script>import "@haven/core";</script><div> (13.2642ms)
+✔ missing and empty scope fail without fabricated line numbers (10.1404ms)
+✔ a scope containing only excluded files is empty (11.0608ms)
+✔ unreadable root and source preserve path/cause without a line (10.8315ms)
+✔ manifest failure cannot make internal imports appear external (11.5071ms)
+✔ two/three package cycles include a witness and every import location (17.7815ms)
+✔ within-package file cycles are legal, package DAG has no cycles (13.8152ms)
+✔ diagnostics and graph output are stable across scans and creation order (26.38ms)
+✔ symlink escape is verification failure, never scanned or followed (18.9252ms)
+✔ a source root symlink cannot escape and an internal symlink can be scanned (27.8736ms)
+✔ inspected TypeScript, Svelte and local config code is never executed (14.5229ms)
+✔ CLI exit 0/1/2 means PASS/VIOLATION/INCOMPLETE; output is stable JSON (6496.3554ms)
+ℹ tests 154
+ℹ suites 0
+ℹ pass 154
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16515.3577
+
+
+END RESULT
+{
+  "command": "npm run test:architecture",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "run",
+    "test:architecture"
+  ],
+  "shell": false,
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "head": "531be7584f855c38418598f672630e1fe44fcd92",
+  "testedTree": "709d595c5b3f08ce76ab44be87d27d1b1488d754",
+  "utcStart": "2026-12-24T05:26:37.832Z",
+  "utcEnd": "2026-12-24T05:26:54.689Z",
+  "exitCode": 0,
+  "signal": null,
+  "error": null
+}

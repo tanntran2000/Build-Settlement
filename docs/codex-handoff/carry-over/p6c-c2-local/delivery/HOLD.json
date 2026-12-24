@@ -1,0 +1,90 @@
+{
+  "status": "HOLD",
+  "utc": "2026-12-24T04:38:34.949Z",
+  "stage": "1/5: Step 0 preflight; RED/GREEN not started",
+  "reason": "Unexpected helper-command failure; the brief requires HOLD on any unexpected failure.",
+  "sourceCommit": "8fd7edc107bd347c257ea89a54bbf7c3da4a0d1f",
+  "planCommit": "f19bba60bb11fa7cc9629c1b4734219448c59de1",
+  "requestedBase": "c19d4a1889cac0bcc6ce1a8e4c21889c3ec77004",
+  "originMainObserved": "c19d4a1889cac0bcc6ce1a8e4c21889c3ec77004",
+  "localMainObserved": "4b9da79e37f920b41ee121d50c08876feaf866fc",
+  "executionEnvironment": {
+    "platform": "Windows / PowerShell",
+    "node": "v24.22.1",
+    "threadAttachedWorktree": false,
+    "projectRoot": "C:/Users/ADMIN/Desktop/Thông tin/Build-Settlement",
+    "intendedReusedWorktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "observedHead": "6250e5155c6e822dec4c1ad733cd4b60fa58f44b",
+    "observedBranch": "feat/p6c-c1",
+    "trackedAndUntrackedStatus": "clean",
+    "ignoredPaths": [
+      "node_modules/",
+      "packages/core/dist/",
+      "packages/simulation/dist/",
+      "packages/ui/dist/",
+      "packages/ui/node_modules/",
+      "packages/ui/regression/dist/",
+      "test-results/"
+    ]
+  },
+  "failure": {
+    "location": "Preflight source-byte comparison helper; no application code executed",
+    "command": "node -e 'const fs=require(\"node:fs\"),cp=require(\"node:child_process\"),crypto=require(\"node:crypto\"); for(const f of [\"p6c-c2-tests.patch\",\"p6c-c2-product.patch\",\"end-week-timing.mjs\"]){const raw=cp.execFileSync(\"git\",[\"show\",\"8fd7edc107bd347c257ea89a54bbf7c3da4a0d1f:docs/codex-handoff/carry-over/p6c-c2-local/\"+f]);const saved=fs.readFileSync(\"C:/Users/ADMIN/.t3/local-drafts/p6c-c2/\"+f);if(!raw.equals(saved))throw Error(f+\" byte mismatch\");console.log(f+\" \"+crypto.createHash(\"sha256\").update(raw).digest(\"hex\")+\" byte-exact\");}'",
+    "exitCode": 1,
+    "rawOutput": "[eval]:1\n(crypto=>{{const fs=require(node:fs),cp=require(node:child_process),crypto=require(node:crypto); for(const f of [p6c-c2-tests.patch,p6c-c2-product.patch,end-week-timing.mjs]){const raw=cp.execFileSync(git,[show,8fd7edc107bd347c257ea89a54bbf7c3da4a0d1f:docs/codex-handoff/carry-over/p6c-c2-local/+f]);const saved=fs.readFileSync(C:/Users/ADMIN/.t3/local-drafts/p6c-c2/+f);if(!raw.equals(saved))throw Error(f+}})(require('node:crypto'))\n                            ^^^^\nExpected ',', got ':'\n\nSyntaxError: missing ) after argument list\n    at makeContextifyScript (node:internal/vm:194:14)\n    at compileScript (node:internal/process/execution:388:10)\n    at evalTypeScript (node:internal/process/execution:260:22)\n    at node:internal/main/eval_string:71:3\n\nNode.js v24.22.1\n",
+    "cause": "PowerShell native argument handling stripped embedded double quotes from the JavaScript passed through node -e.",
+    "doubtfulAssumption": "A single-quoted PowerShell argument would preserve all embedded JavaScript double quotes when passed to node.exe.",
+    "proposedFixNotRun": "Save the comparison helper as a .cjs file in the delivery folder and invoke node with that file path, avoiding nested command-line quoting.",
+    "fixAttempts": 0,
+    "retries": 0
+  },
+  "artifacts": [
+    {
+      "file": "p6c-c2-tests.patch",
+      "sha256": "197577738020F347AB78763925B9DB5B977E1464C75CD8CA4832C4CA5E4F8BC3"
+    },
+    {
+      "file": "p6c-c2-product.patch",
+      "sha256": "6C69F2C93AD0BF87F6E82CF9192A3E733BE1F7C9480A7ADA6E2F08720621E189"
+    },
+    {
+      "file": "end-week-timing.mjs",
+      "sha256": "E3C66868C1FF0C9A2B709EB1FF6B8A7CBDFC18DC3ACE1FF22D8B014B9A3BD73F"
+    }
+  ],
+  "artifactCopy": "All three exports used cmd /c git show redirection, never PowerShell redirection. Get-FileHash SHA256 succeeded. Source-buffer equality helper failed before comparing any file; byte equality is not claimed.",
+  "patchReview": {
+    "tests": "7 files; 372 insertions, 1 deletion",
+    "product": "10 files; 154 insertions, 25 deletions",
+    "scope": "Product paths match C2 allowlist plus owner-approved household-week.ts. No additional assertion change observed.",
+    "existingTests": [
+      "npc-interaction-consent.test.ts:271 C033 adds only condition.lustOpen = life.lust to the fixture; expected values unchanged.",
+      "guard-bot/properties.ts adds independent checkGear and wires it into checkStep; existing checks unchanged.",
+      "guard-bot-self.test.ts adds six C2_GUARD_GEAR cases; existing assertions unchanged.",
+      "report-letters.test.ts adds C2_UI01 only."
+    ]
+  },
+  "expected": {
+    "testsTree": "910d04ead3f8902d0cc96ee56c6e5752aac5e0ed",
+    "productTree": "709d595c5b3f08ce76ab44be87d27d1b1488d754",
+    "red": "44 failed / 248 passed, 292 total, exactly six test files",
+    "green": "5576 passed in 236 files",
+    "timing": "Two runs, each of three case medians below 50 ms"
+  },
+  "notRun": [
+    "branch switch",
+    "npm ci",
+    "git apply",
+    "RED",
+    "commits",
+    "GREEN",
+    "gates 1–7",
+    "push",
+    "timing",
+    "PR",
+    "browser",
+    "full smoke"
+  ],
+  "preserved": "No worktree, branch or repository source changes; no deletion, stash, reset, clean or merge. Other worktrees left untouched. Delivery folder retained for handoff; worktree retained because no implementation began. Storage reclaimed: 0 bytes.",
+  "resume": "Orchestrator must release HOLD before any retry or implementation. Then use a file-based helper, complete byte validation, create feat/p6c-c2 from exact base in the verified reusable worktree, and execute the original brief."
+}

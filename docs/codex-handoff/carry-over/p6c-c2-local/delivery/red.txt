@@ -1,0 +1,640 @@
+{
+  "command": "npm test -- packages/core/src/condition/__tests__/gear.test.ts packages/simulation/src/__tests__/npc-gear-week.test.ts packages/simulation/src/__tests__/npc-gear-balance.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/ui/src/__tests__/report-letters.test.ts",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "test",
+    "--",
+    "packages/core/src/condition/__tests__/gear.test.ts",
+    "packages/simulation/src/__tests__/npc-gear-week.test.ts",
+    "packages/simulation/src/__tests__/npc-gear-balance.test.ts",
+    "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+    "packages/ui/src/__tests__/report-letters.test.ts"
+  ],
+  "shell": false,
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "head": "c19d4a1889cac0bcc6ce1a8e4c21889c3ec77004",
+  "testedTree": "910d04ead3f8902d0cc96ee56c6e5752aac5e0ed",
+  "utcStart": "2026-12-24T05:22:43.575Z",
+  "utcEnd": "2026-12-24T05:22:48.539Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null
+}
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/condition/__tests__/gear.test.ts packages/simulation/src/__tests__/npc-gear-week.test.ts packages/simulation/src/__tests__/npc-gear-balance.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/ui/src/__tests__/report-letters.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts (22 tests | 22 failed) 223ms
+   × C2_G01 Arousal: the sum for a Dark NPC, half of it rounded up for the others, at most 8 27ms
+   × C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a changed piece starts again 9ms
+   × C2_G03 Stress for a Light NPC only: 2 for each piece up to 6, and 1 more for each piece of underwear 9ms
+   × C2_G04 sensual underwear counts as the basic piece it lies over, and changes nothing else 58ms
+   × C2_G05 underwear adds 2 to the consent for Intimacy for each piece, and nothing for a Date 27ms
+   × C2_G06 a gag gives obedience and costs 20 negotiation at the posts of the Trade group only 5ms
+   × C2_G07 boredom gives nothing while it is switched off 5ms
+   × C2_G08 boredom switched on: a Work set 5ms
+   × C2_G08 boredom switched on: a Work set, Mind 59 6ms
+   × C2_G08 boredom switched on: a Work set over one sensual piece 6ms
+   × C2_G08 boredom switched on: a Work set and a toy 6ms
+   × C2_G08 boredom switched on: plain Casual 6ms
+   × C2_G08 boredom switched on: Casual with an epic top 5ms
+   × C2_G08 boredom switched on: only a top over rags 5ms
+   × C2_G08 boredom switched on: plain Casual without a bra 6ms
+   × C2_G08 boredom switched on: rags 5ms
+   × C2_G08 boredom switched on: a Lewd set 6ms
+   × C2_G09 the chance to take a piece off falls with obedience and never goes below 10 6ms
+   × C2_G10 the preview shows one piece for this NPC, and the real age of a worn piercing 6ms
+   × C2_G11 long wear: no rest, 3 a week up to 74, and never a step towards permanent 2ms
+   × C2_G12 the smell of desire: after perfume and Heavy, before Mind 6ms
+   × C2_G13 pieces she takes off keep their id, fill the inventory first and leave the owners in order 5ms
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts (16 tests | 16 failed) 654ms
+   × C2_W01 End Week adds what she wears: a Dark and a Light NPC against the same week without it 79ms
+   × C2_W02 the gain comes after the horny rule of that week 18ms
+   × C2_W03 a Date counts the beauty of the outfit and of the underwear together 38ms
+   × C2_W04 with the gag on, Talk and Intimacy with the mouth are refused and nothing changes 11ms
+   × C2_W16 her own request with the mouth is refused under a gag, and every other answer stays open 10ms
+   × C2_W05 a Light NPC takes off exactly one piece, drawn at random, and it lies in the inventory with its id 13ms
+   × C2_W06 at 25 % she takes a piece off in 22 to 28 % of 2,000 seeded weeks 5ms
+   × C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set 11ms
+   × C2_W08 with a full inventory a piece goes to the storage; with both full she keeps it on and nobody hears of it 12ms
+   × C2_W09 the weeks of a piece go on when it comes off and on inside one week, and start again after a week without it 15ms
+   × C2_W10 a Buttplug alone: nothing for 3 weeks, 3 wear from the 4th, 74 from the 28th, never permanent in 200 weeks 35ms
+   × C2_W11 each slot wears its own part, and a part worn by people does not rest under a piece 14ms
+   × C2_W12 Lust: back to her base without stimulation, still in weeks 1 to 3 with a toy, up from the 4th 48ms
+   × C2_W13 pheromone: 10 % for each point from 5 on, at most 60 %, measured against the start of the week 12ms
+   × C2_W14 pheromone makes a Mind 20 NPC Alluring for the two weeks that open, not the third 13ms
+   × C2_W15 the same commands give the same state, also from a save made before End Week, and nobody else changes 320ms
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts (43 tests | 6 failed) 1902ms
+   × C2_GUARD_GEAR checks End Week through checkStep: the real result 17ms
+   × C2_GUARD_GEAR checks End Week through checkStep: a week too many 10ms
+   × C2_GUARD_GEAR checks End Week through checkStep: a missing record 10ms
+   × C2_GUARD_GEAR checks End Week through checkStep: a record without a piece 9ms
+   × C2_GUARD_GEAR checks End Week through checkStep: a lost piece 10ms
+   × C2_GUARD_GEAR checks End Week through checkStep: an old opening Lust 9ms
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  44 failed | 248 passed (292)
+   Start at  12:22:44
+   Duration  4.16s (transform 4.81s, setup 0ms, import 7.31s, tests 7.16s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 44 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR checks End Week through checkStep: the real result
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR checks End Week through checkStep: a week too many
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR checks End Week through checkStep: a missing record
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR checks End Week through checkStep: a record without a piece
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR checks End Week through checkStep: a lost piece
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR checks End Week through checkStep: an old opening Lust
+AssertionError: expected { itemId: 1, weeks: 4 } to strictly equal { itemId: 1, weeks: 5 }
+
+- Expected
++ Received
+
+  {
+    "itemId": 1,
+-   "weeks": 5,
++   "weeks": 4,
+  }
+
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:581:107
+    579|   npc.life.mind = 50; items.equipped = { [npc.character.id]: { anus: {…
+    580|   const result = execution.executeCharacterLifeCommand(before, { type:…
+    581|   if (!result.success) throw Error(result.error.message); expect(resul…
+       |                                                                                                           ^
+    582|   const next = structuredClone(result.next); next.npcs = next.npcs.map…
+    583|   expect(bot().properties.checkStep(before, snapshot(before), { ...res…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W01 End Week adds what she wears: a Dark and a Light NPC against the same week without it
+AssertionError: expected [ +0, +0, +0 ] to strictly equal [ 7, +0, 1 ]
+
+- Expected
++ Received
+
+  [
+-   7,
+    0,
+-   1,
++   0,
++   0,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:65:58
+     63|   const change = (ids: readonly string[], mind: number) => { const bar…
+     64|     return [dressed.life.arousal - bare.life.arousal, dressed.life.str…
+     65|   expect(change(['buttplug', 'dildo', 'mouth-gag'], 70)).toStrictEqual…
+       |                                                          ^
+     66| });
+     67| it('C2_W02 the gain comes after the horny rule of that week', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W02 the gain comes after the horny rule of that week
+AssertionError: expected 78 to be 82 // Object.is equality
+
+- Expected
++ Received
+
+- 82
++ 78
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:69:62
+     67| it('C2_W02 the gain comes after the horny rule of that week', () => {
+     68|   const s = fixture(['gem-buttplug'], { mind: 70, arousal: 75 }); her(…
+     69|   const first = end(s).next; expect(her(first).life.arousal).toBe(82);…
+       |                                                              ^
+     70|   const second = end(ok(first, 'NEXT_WEEK').next).next; expect(her(sec…
+     71| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W03 a Date counts the beauty of the outfit and of the underwear together
+AssertionError: expected [ 1, 1 ] to strictly equal [ 1, 3 ]
+
+- Expected
++ Received
+
+  [
+    1,
+-   3,
++   1,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:75:177
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W04 with the gag on, Talk and Intimacy with the mouth are refused and nothing changes
+AssertionError: expected null to strictly equal { code: 'GAGGED', …(1) }
+
+- Expected:
+{
+  "code": "GAGGED",
+  "message": "She cannot answer with the gag on.",
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:79:63
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W16 her own request with the mouth is refused under a gag, and every other answer stays open
+AssertionError: expected null to strictly equal { code: 'GAGGED', …(1) }
+
+- Expected:
+{
+  "code": "GAGGED",
+  "message": "She cannot answer with the gag on.",
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:90:37
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W05 a Light NPC takes off exactly one piece, drawn at random, and it lies in the inventory with its id
+AssertionError: expected [] to strictly equal [ { id: 1, defId: 'buttplug' } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "defId": "buttplug",
+-     "id": 1,
+-   },
+- ]
++ []
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:97:55
+     95|   for (const [index, defId] of pieces.entries()) {
+     96|     const s = fixture([...pieces, 'common-set-npc'], { mind: 39 }), it…
+     97|     const r = end(s); expect(items(r.next).inventory).toStrictEqual([i…
+       |                                                       ^
+     98|     expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'takeOff',…
+     99|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W06 at 25 % she takes a piece off in 22 to 28 % of 2,000 seeded weeks
+TypeError: takeOffPercent is not a function
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:105:96
+    103| });
+    104| it('C2_W06 at 25 % she takes a piece off in 22 to 28 % of 2,000 seeded…
+    105|   const npc = her(fixture()); let hits = 0; npc.household.obedience = …
+       |                                                                                                ^
+    106|   for (let at = 0; at < 2000; at++) if (mocks.random!(42, `takeoff:${a…
+    107|   expect(hits / 2000).toBeGreaterThan(0.22); expect(hits / 2000).toBeL…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set
+AssertionError: expected [ 'common-top-npc', …(3) ] to strictly equal [ 'buttplug' ]
+
+- Expected
++ Received
+
+  [
++   "common-top-npc",
++   "common-bottom-npc",
++   "common-shoes-npc",
+    "buttplug",
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:111:24
+    109| it('C2_W07 a bored NPC takes off all Casual pieces together, only over…
+    110|   mocks.boredom = true; const always = { bored: [0] }; rolls(always); …
+    111|   expect(worn(r.next)).toStrictEqual(['buttplug']); expect(items(r.nex…
+       |                        ^
+    112|   expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'bored', tex…
+    113|   const bare = fixture(casual, { mind: 60 }); her(bare).condition.basi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W08 with a full inventory a piece goes to the storage; with both full she keeps it on and nobody hears of it
+AssertionError: expected [ 'buttplug' ] to strictly equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "buttplug",
++ ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:121:94
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W09 the weeks of a piece go on when it comes off and on inside one week, and start again after a week without it
+AssertionError: expected null to strictly equal { itemId: 1, weeks: 1 }
+
+- Expected:
+{
+  "itemId": 1,
+  "weeks": 1,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:127:79
+    125| it('C2_W09 the weeks of a piece go on when it comes off and on inside …
+    126|   rolls(never); let s = fixture(['buttplug']); const npcId = idOf(s), …
+    127|   for (let closed = 1; closed <= 3; closed++) { s = week(s); expect(re…
+       |                                                                               ^
+    128|   const off = () => { s = ok(s, 'UNEQUIP_ITEM', { characterId: npcId, …
+    129|   off(); on(); off(); on(); expect(record()!.weeks).toBe(3); s = week(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W10 a Buttplug alone: nothing for 3 weeks, 3 wear from the 4th, 74 from the 28th, never permanent in 200 weeks
+AssertionError: expected [ 4, +0, +0, false ] to strictly equal [ 4, 3, +0, false ]
+
+- Expected
++ Received
+
+  [
+    4,
+-   3,
++   0,
+    0,
+    false,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:138:286
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W11 each slot wears its own part, and a part worn by people does not rest under a piece
+AssertionError: expected [ [ 'hand', +0 ], …(4) ] to strictly equal [ Array(5) ]
+
+- Expected
++ Received
+
+@@ -3,20 +3,20 @@
+      "hand",
+      0,
+    ],
+    [
+      "mouth",
+-     3,
++     0,
+    ],
+    [
+      "breast",
+-     3,
++     0,
+    ],
+    [
+      "vagina",
+-     3,
++     0,
+    ],
+    [
+      "ass",
+-     3,
++     0,
+    ],
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:145:118
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W12 Lust: back to her base without stimulation, still in weeks 1 to 3 with a toy, up from the 4th
+AssertionError: expected [ 50, 30, 20, 50, 50 ] to strictly equal [ 49, 30, 20, 49, 50 ]
+
+- Expected
++ Received
+
+  [
+-   49,
++   50,
+    30,
+    20,
+-   49,
++   50,
+    50,
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:151:200
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W13 pheromone: 10 % for each point from 5 on, at most 60 %, measured against the start of the week
+AssertionError: expected 46 to be 50 // Object.is equality
+
+- Expected
++ Received
+
+- 50
++ 46
+
+ ❯ smells packages/simulation/src/__tests__/npc-gear-week.test.ts:159:89
+    157| it('C2_W13 pheromone: 10 % for each point from 5 on, at most 60 %, mea…
+    158|   const smells = (rise: number, draw: number) => { const s = fixture([…
+    159|     expect(seen).toHaveLength(rise < 5 ? 0 : 1); expect(her(r.next).co…
+       |                                                                                         ^
+    160|   expect([smells(4, 0), smells(5, 0.499), smells(5, 0.5), smells(6, 0.…
+    161| });
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:160:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W14 pheromone makes a Mind 20 NPC Alluring for the two weeks that open, not the third
+AssertionError: expected [] to strictly equal [ { npcId: 'npc_w1_guild_0', …(2) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "line": "pheromone",
+-     "npcId": "npc_w1_guild_0",
+-     "text": "Ardis Frostmere smells of desire: her Lust rose fast.",
+-   },
+- ]
++ []
+
+ ❯ opened packages/simulation/src/__tests__/npc-gear-week.test.ts:164:40
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:166:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/44]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W15 the same commands give the same state, also from a save made before End Week, and nobody else changes
+AssertionError: expected 0 to be greater than 0
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:172:164
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G01 Arousal: the sum for a Dark NPC, half of it rounded up for the others, at most 8
+TypeError: gearWeek is not a function
+ ❯ week packages/core/src/condition/__tests__/gear.test.ts:23:29
+     21|   return s;
+     22| }
+     23| const week = (s: S) => core.gearWeek(s, s.npcs[0]);
+       |                             ^
+     24| // The piece has been on for this many closed weeks.
+     25| function wornFor(s: S, slot: core.GearSlot, weeks: number): S {
+ ❯ totals packages/core/src/condition/__tests__/gear.test.ts:31:37
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:32:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a changed piece starts again
+TypeError: gearWeek is not a function
+ ❯ week packages/core/src/condition/__tests__/gear.test.ts:23:29
+     21|   return s;
+     22| }
+     23| const week = (s: S) => core.gearWeek(s, s.npcs[0]);
+       |                             ^
+     24| // The piece has been on for this many closed weeks.
+     25| function wornFor(s: S, slot: core.GearSlot, weeks: number): S {
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:37:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G03 Stress for a Light NPC only: 2 for each piece up to 6, and 1 more for each piece of underwear
+TypeError: gearWeek is not a function
+ ❯ week packages/core/src/condition/__tests__/gear.test.ts:23:29
+     21|   return s;
+     22| }
+     23| const week = (s: S) => core.gearWeek(s, s.npcs[0]);
+       |                             ^
+     24| // The piece has been on for this many closed weeks.
+     25| function wornFor(s: S, slot: core.GearSlot, weeks: number): S {
+ ❯ stress packages/core/src/condition/__tests__/gear.test.ts:43:125
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:44:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G04 sensual underwear counts as the basic piece it lies over, and changes nothing else
+AssertionError: expected { style: null, exposure: 2, …(5) } to strictly equal { style: null, exposure: 2, …(5) }
+
+- Expected
++ Received
+
+@@ -2,8 +2,8 @@
+    "beauty": 0,
+    "braless": false,
+    "comfort": 0,
+    "exposure": 2,
+    "naked": false,
+-   "pantieless": false,
++   "pantieless": true,
+    "style": null,
+  }
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:51:42
+     49|     const basics = { rags, bra, panties }, plain = core.npcOutfit(fixt…
+     50|     const s = fixture(sensual, 50, basics), covered = fixture([], 50, …
+     51|     expect(core.npcOutfit(s, s.npcs[0])).toStrictEqual({ ...plain, bra…
+       |                                          ^
+     52|     expect(s.npcs[0].condition.basics).toStrictEqual(basics);
+     53|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G05 underwear adds 2 to the consent for Intimacy for each piece, and nothing for a Date
+AssertionError: expected [ +0, +0, +0 ] to strictly equal [ 2, 4, +0 ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   4,
++   0,
++   0,
+    0,
+  ]
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:61:123
+     59|     Object.assign(npc.character.emotions, { shame: 0, jealousy: 0 }); …
+     60|   const base = chance([], 'intimacy'), date = chance([], 'date'); expe…
+     61|   expect([chance(['lace-bra'], 'intimacy') - base, chance(sensual, 'in…
+       |                                                                                                                           ^
+     62|   const s = fixture(sensual); expect(core.underwear(s, s.npcs[0])).toS…
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G06 a gag gives obedience and costs 20 negotiation at the posts of the Trade group only
+TypeError: gearWeek is not a function
+ ❯ week packages/core/src/condition/__tests__/gear.test.ts:23:29
+     21|   return s;
+     22| }
+     23| const week = (s: S) => core.gearWeek(s, s.npcs[0]);
+       |                             ^
+     24| // The piece has been on for this many closed weeks.
+     25| function wornFor(s: S, slot: core.GearSlot, weeks: number): S {
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:65:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G07 boredom gives nothing while it is switched off
+TypeError: boredomWeek is not a function
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:74:98
+     72| it('C2_G07 boredom gives nothing while it is switched off', () => {
+     73|   expect(core.NPC_CONDITION.boredom.enabled).toBe(false);
+     74|   for (const ids of [['common-set-npc'], casual, []]) { const s = fixt…
+       |                                                                                                  ^
+     75| });
+     76| it.each<[string, readonly string[], number, boolean, [number, number, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: a Work set
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: a Work set, Mind 59
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: a Work set over one sensual piece
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: a Work set and a toy
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: plain Casual
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: Casual with an epic top
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: only a top over rags
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: plain Casual without a bra
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: rags
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G08 boredom switched on: a Lewd set
+TypeError: boredomWeek is not a function
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:83:103
+     81|   ['rags', [], 60, true, [0, 0, false]], ['a Lewd set', ['common-lewd-…
+     82| ])('C2_G08 boredom switched on: %s', (_name, ids, mind, bra, [stress, …
+     83|   trial.boredom = true; const s = fixture(ids, mind, { rags: true, bra…
+       |                                                                                                       ^
+     84| });
+     85| it('C2_G09 the chance to take a piece off falls with obedience and nev…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G09 the chance to take a piece off falls with obedience and never goes below 10
+TypeError: takeOffPercent is not a function
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:86:153
+     84| });
+     85| it('C2_G09 the chance to take a piece off falls with obedience and nev…
+     86|   const npc = fixture().npcs[0], at = (rule: 'takeOff' | 'boredom') =>…
+       |                                                                                                                                                         ^
+     87|   expect(at('takeOff')).toStrictEqual([40, 25, 10]); expect(at('boredo…
+     88| });
+ ❯ at packages/core/src/condition/__tests__/gear.test.ts:86:85
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:87:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G10 the preview shows one piece for this NPC, and the real age of a worn piercing
+TypeError: gearPreview is not a function
+ ❯ see packages/core/src/condition/__tests__/gear.test.ts:90:116
+     88| });
+     89| it('C2_G10 the preview shows one piece for this NPC, and the real age …
+     90|   const light = fixture([], 39); light.npcs[0].household.obedience = 5…
+       |                                                                                                                    ^
+     91|   expect(see(light, 'buttplug')).toStrictEqual({ arousal: 1, stress: 2…
+     92|   const dark = wornFor(fixture(['gem-barbell'], 60), 'nipple', 8);
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:91:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G11 long wear: no rest, 3 a week up to 74, and never a step towards permanent
+AssertionError: expected { wear: +0, worn: +0, …(3) } to strictly equal { wear: 3, worn: +0, …(3) }
+
+- Expected
++ Received
+
+  {
+    "careWeek": null,
+    "load": 0,
+    "permanent": false,
+-   "wear": 3,
++   "wear": 0,
+    "worn": 0,
+  }
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:98:113
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G12 the smell of desire: after perfume and Heavy, before Mind
+AssertionError: expected 'pleasant' to be 'alluring' // Object.is equality
+
+Expected: "alluring"
+Received: "pleasant"
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:105:160
+    103| });
+    104| it('C2_G12 the smell of desire: after perfume and Heavy, before Mind',…
+    105|   const npc = fixture([], 20).npcs[0]; expect(core.npcScent(npc, false…
+       |                                                                                                                                                                ^
+    106|   for (const part of Object.values(npc.condition.parts)) part.wear = 5…
+    107|   npc.condition.perfume = { kind: 'fresh', untilWeek: 9 }; expect(core…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/44]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G13 pieces she takes off keep their id, fill the inventory first and leave the owners in order
+TypeError: takeOffItems is not a function
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:112:115
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/44]⎯
+
+

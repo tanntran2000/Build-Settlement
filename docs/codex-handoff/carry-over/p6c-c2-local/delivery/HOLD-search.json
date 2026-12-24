@@ -1,0 +1,116 @@
+{
+  "status": "HOLD",
+  "utc": "2026-12-24T05:25:06.748Z",
+  "step": "3/5",
+  "cause": "An optional read-only rg command used a wildcard in a positional Windows path. rg received the wildcard literally and reported OS error 123.",
+  "doubtfulAssumption": "Windows PowerShell would expand packages/simulation/src/__tests__/setup* into valid filenames for rg.",
+  "failedCommand": "Get-Content -LiteralPath 'packages/simulation/src/__tests__/npc-gear-balance.test.ts' -Encoding UTF8; rg -n 'silent|onConsoleLog|console\\.log|reporter|C2_BALANCE|5576' vitest.config.ts packages/simulation/src/__tests__/setup* C:/Users/ADMIN/.t3/local-drafts/p6c-c2/green-focused.txt",
+  "exitCode": 1,
+  "diagnostic": "rg: packages/simulation/src/__tests__/setup*: The filename, directory name, or volume label syntax is incorrect. (os error 123)",
+  "commandResult": "Get-Content printed the existing balance test. The subsequent optional rg diagnostic failed. No repository files were changed by that command.",
+  "proposedFixNotRun": "Omit the optional diagnostic, or pass actual existing paths and rg --glob filters instead of wildcard positional paths. No retry was made.",
+  "ownerRelease": "Cho T3 làm tiếp C2",
+  "base": "c19d4a1889cac0bcc6ce1a8e4c21889c3ec77004",
+  "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "branch": "feat/p6c-c2",
+  "testCommit": "7a76134f4bc2c63bcf27efd432abb3df27264300",
+  "head": "531be7584f855c38418598f672630e1fe44fcd92",
+  "tree": "709d595c5b3f08ce76ab44be87d27d1b1488d754",
+  "statusObserved": "clean",
+  "completed": {
+    "red": {
+      "failed": 44,
+      "passed": 248,
+      "total": 292,
+      "files": 6,
+      "exitCode": 1,
+      "tree": "910d04ead3f8902d0cc96ee56c6e5752aac5e0ed",
+      "distribution": {
+        "gear": 22,
+        "npcGearWeek": 16,
+        "guardBotSelf": 6
+      }
+    },
+    "focusedGreen": {
+      "passed": 292,
+      "total": 292,
+      "files": 6,
+      "exitCode": 0,
+      "tree": "709d595c5b3f08ce76ab44be87d27d1b1488d754"
+    },
+    "gates": [
+      {
+        "number": 1,
+        "command": "git diff --check origin/main...HEAD",
+        "exitCode": 0
+      },
+      {
+        "number": 2,
+        "command": "npm run lint",
+        "exitCode": 0
+      },
+      {
+        "number": 3,
+        "command": "npm run typecheck",
+        "exitCode": 0,
+        "errors": 0,
+        "warnings": 0
+      },
+      {
+        "number": 4,
+        "command": "npm run check:architecture",
+        "exitCode": 0
+      },
+      {
+        "number": 5,
+        "command": "npm run test:architecture",
+        "exitCode": 0,
+        "passed": 154,
+        "failed": 0
+      }
+    ]
+  },
+  "interrupted": {
+    "gate": 6,
+    "command": "npm test",
+    "result": "Interrupted intentionally on HOLD. No unit total or test failure is claimed. Runner buffered output, so no completed gate-6 log was produced.",
+    "runnerPid": 24748,
+    "taskProcessIdsStopped": [
+      24748,
+      13980,
+      7712,
+      8120,
+      6560,
+      22636,
+      14720,
+      2752,
+      9496,
+      16308,
+      28328,
+      29392,
+      13260,
+      6640,
+      18620,
+      26836,
+      8972,
+      12552,
+      15224,
+      6468,
+      22804,
+      22632,
+      3472,
+      464,
+      17908
+    ],
+    "runnerExitCode": 1
+  },
+  "pending": [
+    "complete exact-head gates 1–7 in order",
+    "push immediately after successful gates",
+    "two timing runs",
+    "final successful delivery report"
+  ],
+  "preserved": "Original four HOLD artifacts retained unchanged. Prior helper preserved as run-before-argv.cjs. Failed apply-tests log retained separately from successful apply-tests-r2 log. Product and tests match approved trees exactly, without custom edits. No PR, browser run, full smoke, merge, stash, reset or clean. Other worktrees untouched.",
+  "storage": "Reused p6c-c1 retained to preserve two unpushed commits. No worktree creation/removal or cleanup; storage reclamation not claimed.",
+  "resume": "Orchestrator release required under explicit any-unexpected-result HOLD rule. After release, do not reapply patches or recommit; verify existing clean head/tree, then rerun gates 1–7 at exact head and push immediately if all pass. Gate 6 was interrupted, not failed by a test result."
+}
