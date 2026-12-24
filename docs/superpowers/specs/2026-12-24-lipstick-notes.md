@@ -18,7 +18,6 @@
 - Lipstick is put on like a perfume, not worn in the Mouth slot, so it does not compete with the gag. With a gag on there is no kiss and no print.
 - A print is a new kind of mark with the wearer's name and colour, on a region, for a short time.
 - "Everyone" needs a place to show prints on the Lord as well, which the game does not have yet.
-- Open question to the owner: are prints only to look at, or do others react to them?
 
 ## Reference picture from the owner (2026-12-24)
 
@@ -29,3 +28,26 @@ Not stored here: it is someone else's art. Only this is taken from it:
 - prints are also on the wall beside her, so a kiss can mark a thing or a place, not only a body.
 
 Haven draws its own prints on its own adult human characters. No character, sign or scene of the picture is used.
+
+## Owner, verbatim (2026-12-24, second message)
+
+> Dấu son có hậu quả
+> Ngoài ra còn có màu son và đc hiệu ứng buff dựa trên màu đó
+> Màu son có thể tham khảo từ màu sắc của trái cây
+> Phần ngoại tình NTR, Player có thể thấy ngạc nhiên hoặc khó hiểu khi có người đàn ông đi ra khỏi phòng hoặc lén lút vụng trộm với NPC.
+> Có thể là phòng hoặc địa điểm cụ thể. Cũng có thể là lúc Player đi date với NPC thì trong lúc Player đi mua kem hoặc đồ ăn thì NPC đó có một số hành động như French Kiss, Blowjob cho một số stranger và còn in dấu son
+
+**Decided:** prints have consequences; lipstick comes in fruit colours, each with its own bonus.
+
+## How it fits the approved NTR route (P7-E spec)
+
+- Kissing and Oral are already recorded acts of the mouth, with partners, in the Body history. No new act is needed.
+- The route already has hidden and public style, covers, excuses, discovery, Peek and a confrontation. A print is a new kind of clue in front of them.
+- Points to settle: (1) the route allows one planned event per NPC a week, warned one week ahead; an event during a Date has no warning; (2) a Date is one instant action today and would need a middle step; (3) NPCs in the Mansion are never on the route, so "her room" means her room in the Retainers' Hall; (4) report texts stay short and non-graphic.
+
+## Claude's proposals, not yet approved (all numbers TRIAL, later)
+
+- Colours: Cherry (red), Strawberry (pink), Peach (orange), Grape (purple), Blackberry (black). Each has one bonus and one price.
+- Three clue scenes, only for an NPC who is already on the route: a man leaves her room; a print in the wrong colour or place; smudged lipstick after the Player comes back with food on a Date.
+- A clue is a suspicion, not a proof: it names no man. A Light NPC finds an excuse, a Dark one does not hide it.
+- Open question to the owner: does the Player choose a reaction at once, or does he only read the clue in the Letters?
