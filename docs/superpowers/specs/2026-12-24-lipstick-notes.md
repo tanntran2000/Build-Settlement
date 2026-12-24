@@ -57,3 +57,9 @@ Haven draws its own prints on its own adult human characters. No character, sign
 > Chọn phản ứng ngay
 
 The option he chose, as Claude put it: when the Player sees a clue he reacts at once: ask her directly, pretend not to have seen it, or follow her in secret.
+
+## Owner, verbatim (2026-12-24, fourth answer)
+
+> Son môi ngay sau C4
+
+The order he chose over the old roadmap: P6-C C4 → lipstick package → P7-H → P7-F → P7-G and the rest unchanged. Next step: a spec (G1) for his approval.
