@@ -235,3 +235,10 @@ C2 and C3 also add to `guard-bot/{commands,properties}.ts`. Every PR also touche
 ## Order after P6-C
 
 P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty, Pregnancy. The roadmap PR on `main` records this.
+
+## Corrections
+
+**Correction 1 (Orchestrator, 2026-12-24, found while drafting C1).** Neither point changes a rule or a number.
+
+1. **Recipe rows move from C1 to C3.** Spec §13 says the new items cannot be obtained before the shop PR, but a recipe row can be ordered at once, some from materials the Mine and the Herb Garden drop today. C1 ships the fee table, the brew list and the slot families; C3 ships the rows, with the C1.1 test that no recipe sells for its inputs plus the fee.
+2. **The shelf changes at End Week from C1 on.** An upgraded save draws the shelf of its current week. If a live game kept the shelf of week 1 until C3, the two would differ. `tile-trial-week.ts` therefore draws `items.drugShelf` each week in C1 already; nothing can be bought from it before C3.
