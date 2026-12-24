@@ -1,0 +1,158 @@
+Command: npx vitest run packages/core/src/condition/__tests__/npc-condition-data.test.ts packages/core/src/condition/__tests__/npc-gear-state.test.ts packages/core/src/trial/__tests__/adult-items.test.ts packages/persistence/src/__tests__/upgrade-v19.test.ts --reporter=verbose
+Head: dc59bc2e7ab82c5f52279f54d91aefca8d9a5d75
+Tree: bd664c60f6efc1bdd73b5175298b494fd3cde7e1
+Index tree: c9975d0874be9349ab0720d5241069e3dddad7e5
+Started: 2026-12-24T03:15:52.459Z
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S01 starts her record empty and opens the week with her Lust 4ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with lustOpen = 0 the record is valid: true 1ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with lustOpen = 100 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with lustOpen = -1 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with lustOpen = 101 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with lustOpen = 1.5 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with lustOpen = null the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with pheromoneUntil = 7 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with pheromoneUntil = 8 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with pheromoneUntil = 6 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with pheromoneUntil = undefined the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with berserkUntil = 7 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with berserkUntil = 6 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with bookWeek = 7 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with bookWeek = 8 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with bookWeek = 0 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with doses.lust = 1 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with doses.berserker = 7 the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with doses.mindbreak = 8 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with doses.lust = "1" the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with doses.extra = null the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with gear.nipple = {"itemId":1,"weeks":1} the record is valid: true 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with gear.vagina = {"itemId":0,"weeks":1} the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with gear.anus = {"itemId":1,"weeks":0} the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with gear.mouth = {"itemId":1} the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with gear.mouth = {"itemId":1,"weeks":1,"extra":1} the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with gear.bra = null the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with loveGain = 1 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S02 with loveGain = -1 the record is valid: false 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S03 keeps a Love Potion gain only in the week of the dose and up to its strength 0ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S04 remembers the chosen condom of a refused Intimacy, never of a Date 1ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S05 fills the Drug Store shelf by rarity, the same every time for one seed and week 36ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S06 refuses a shelf with a foreign item, a wrong shape or a fifth offer 2ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S07 refuses a shelf that no draw could leave behind 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D101 catalog equals the approved Decision 1 object 5ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D102 rejects unordered wear levels 25 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D102 rejects unordered wear levels 50 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D102 rejects unordered wear levels 25 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at marks.harassmentPercent 7ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at scent.alluring.harassmentPercent 4ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at harassment.basePercent 6ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at harassment.perExposure 5ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at harassment.capPercent 5ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at horny.strayPercent 5ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at horny.perWeekPercent 7ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at horny.strayCapPercent 4ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at gear.takeOff.base 6ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at gear.takeOff.min 5ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at boredom.takeOff.base 5ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at lust.percentPerPoint 7ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D103 rejects out of range percentages at lust.capPercent 6ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D104 rejects reversed mark lifetime 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D105 rejects genital mark region 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D106 requires a partition of manager buildings: missing 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D106 requires a partition of manager buildings: repeated 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D106 requires a partition of manager buildings: unknown 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D106 rejects a manager repeated across groups 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D107 rejects increasing sale factors 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in harassment 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in warn 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in permanent 2ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I01 holds exactly the approved items 5ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I02 leaves the new goods without a recipe until the shop opens, and fixes their fees 1ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses a Player item in an NPC slot 5ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses a plain accessory in an NPC slot 2ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses an intimate consumable 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses a toy with a skill 4ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses a toy in a piercing slot 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses underwear with a style 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses underwear with arousal 4ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I03 refuses a piercing without a maximum 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I04 refuses a recipe with two finished items 4ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I04 refuses a recipe with an output without a fee 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I04 refuses a recipe with a paper good at the Hospital 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I04 refuses a recipe with a potion at the Smithy 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I05 draws the same Town Market as before for 200 seeds and ten weeks 74ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I06 returns fourteen worn pieces to the inventory first and the rest to the storage 3ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I07 returns nothing at all when one of fourteen pieces has no place 1ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I08 lets only an NPC wear the six new slots, and only the matching item 2ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts > C1_I09 refuses paper goods in the Hospital lists 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in exposed 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in stray 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in takeOff 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in bored 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in pheromone 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D108 requires every documented placeholder in berserk 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D110 does not join text fragments into a placeholder: {pa{name}rt} 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D110 does not join text fragments into a placeholder: {name} {pa{name}rt} 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D110 rejects a broken fragment beside every required placeholder 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D111 rejects a missing field that Object.prototype would supply: getter 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D111 rejects a missing field that Object.prototype would supply: value 0ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: extra 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: wear.extra 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: scent.alluring.extra 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: missing.naked.light.extra 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: wear.levels 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: marks.kinds 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: marks.kinds 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: marks.kinds 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: marks.kinds 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: marks.max 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: wear.freeLoad 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: wear.pastCap 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: wear.warnAt 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: dateBeautyDivisor 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: missing.lifelong.trust 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: care.clearsPermanent 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: care.perfume.fresh-perfume 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: gear.wearCap 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: gear.takeOff.perObedience 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: gear.gag.negotiation 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: boredom.enabled 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: books.lust-book.part 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: drugStore.hospital 2ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: drugStore.hospital 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: drugStore.steelBps 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: drugStore.shelf.rare 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: sale.levelBps.0 1ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects missing keys and non-data records without invoking a getter 2ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf 52ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P02 adds exactly the new fields for owned NPCs through every format and leaves the source alone 69ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with a shelf from nowhere and repairs nothing 35ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with one new condition field and repairs nothing 34ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with no condition and repairs nothing 33ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with wear above 100 and repairs nothing 35ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with text for Lust and repairs nothing 35ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with no items and repairs nothing 32ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P03 refuses a v19 save with a negative week and repairs nothing 32ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P04 refuses a v19 save for another week or with a getter, without running it 15ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P05 keeps the refusal, the plan, the lot and the brew, and plays the week on 63ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item in the inventory, which that version never wrote 19ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item among the consumables, which that version never wrote 19ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item in the storage, which that version never wrote 18ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new piece on an NPC, which that version never wrote 19ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new material, which that version never wrote 18ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item ready in the workshop, which that version never wrote 19ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new material ready in the workshop, which that version never wrote 19ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with eleven pieces in the storage, which that version never wrote 18ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a condom in the open refusal, which that version never wrote 26ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P08 still upgrades a v19 save with a full storage of ten 17ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P09 refuses a current save whose gear record names an item that was never issued 24ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P10 ends the week for a loaded save whose potion effects run out 34ms
+
+ Test Files  4 passed (4)
+      Tests  142 passed (142)
+   Start at  10:15:53
+   Duration  1.95s (transform 2.23s, setup 0ms, import 3.15s, tests 1.02s, environment 0ms)
+
+
+Result: {"name":"green-fix2","command":"npx vitest run packages/core/src/condition/__tests__/npc-condition-data.test.ts packages/core/src/condition/__tests__/npc-gear-state.test.ts packages/core/src/trial/__tests__/adult-items.test.ts packages/persistence/src/__tests__/upgrade-v19.test.ts --reporter=verbose","head":"dc59bc2e7ab82c5f52279f54d91aefca8d9a5d75","tree":"bd664c60f6efc1bdd73b5175298b494fd3cde7e1","indexTree":"c9975d0874be9349ab0720d5241069e3dddad7e5","exitCode":0,"signal":null,"started":"2026-12-24T03:15:52.459Z","ended":"2026-12-24T03:15:55.683Z","seconds":3.224}

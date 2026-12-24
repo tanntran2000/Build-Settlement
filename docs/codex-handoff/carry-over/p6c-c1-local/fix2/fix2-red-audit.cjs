@@ -1,0 +1,12 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const log=fs.readFileSync(path.join(__dirname,'red-fix2.log'),'utf8');
+const lines=log.split(/\r?\n/);
+const failed=lines.filter(s=>/^\s*FAIL\s/.test(s));
+const counts=Object.fromEntries(['D109','C1_S07','C1_I09','C1_P07','C1_P09','C1_P10'].map(id=>[id,failed.filter(s=>s.includes('> '+id+' ')).length]));
+const result={totals:lines.filter(s=>/Test Files|^\s+Tests\s+\d/.test(s)),counts,failures:failed,positiveControl:lines.filter(s=>s.includes('✓')&&s.includes('C1_P08')),timeouts:lines.filter(s=>/Test timed out|Hook timed out|Unhandled Errors|Unhandled Rejection/.test(s))};
+result.expected=JSON.stringify(counts)===JSON.stringify({D109:1,C1_S07:1,C1_I09:1,C1_P07:9,C1_P09:1,C1_P10:1})&&failed.length===14&&result.positiveControl.length===1&&result.timeouts.length===0;
+fs.writeFileSync(path.join(__dirname,'fix2/red-audit.json'),JSON.stringify(result,null,2)+'\n','utf8');
+fs.appendFileSync(path.join(__dirname,'fix2/progress.md'),'\nRED: fourteen expected failures, 128 passed (142); '+JSON.stringify(counts)+'; C1_P08 control passes; exit 1. Tests tree b28d658d0be6a4ffa215a01d6edcc1df98c76761.\n','utf8');
+console.log(JSON.stringify(result,null,2));
+if(!result.expected)process.exitCode=1;

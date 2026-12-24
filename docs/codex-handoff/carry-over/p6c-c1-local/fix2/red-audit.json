@@ -1,0 +1,35 @@
+{
+  "totals": [
+    " Test Files  4 failed (4)",
+    "      Tests  14 failed | 128 passed (142)"
+  ],
+  "counts": {
+    "D109": 1,
+    "C1_S07": 1,
+    "C1_I09": 1,
+    "C1_P07": 9,
+    "C1_P09": 1,
+    "C1_P10": 1
+  },
+  "failures": [
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item in the inventory, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item among the consumables, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item in the storage, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new piece on an NPC, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new material, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new item ready in the workshop, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a new material ready in the workshop, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with eleven pieces in the storage, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P07 refuses a v19 save with a condom in the open refusal, which that version never wrote",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P09 refuses a current save whose gear record names an item that was never issued",
+    " FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P10 ends the week for a loaded save whose potion effects run out",
+    " FAIL  packages/core/src/condition/__tests__/npc-condition-data.test.ts > D109 rejects unknown keys sparse arrays and unsafe values: drugStore.hospital",
+    " FAIL  packages/core/src/condition/__tests__/npc-gear-state.test.ts > C1_S07 refuses a shelf that no draw could leave behind",
+    " FAIL  packages/core/src/trial/__tests__/adult-items.test.ts > C1_I09 refuses paper goods in the Hospital lists"
+  ],
+  "positiveControl": [
+    " ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P08 still upgrades a v19 save with a full storage of ten 22ms"
+  ],
+  "timeouts": [],
+  "expected": true
+}

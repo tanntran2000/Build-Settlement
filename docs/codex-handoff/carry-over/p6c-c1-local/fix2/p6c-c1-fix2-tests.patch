@@ -1,0 +1,87 @@
+diff --git a/packages/core/src/condition/__tests__/npc-condition-data.test.ts b/packages/core/src/condition/__tests__/npc-condition-data.test.ts
+index 4226c314..1402f013 100644
+--- a/packages/core/src/condition/__tests__/npc-condition-data.test.ts
++++ b/packages/core/src/condition/__tests__/npc-condition-data.test.ts
+@@ -162,6 +162,7 @@ it.each([
+   ['boredom.enabled', 1, 'boredom.enabled', 'expected boolean'],
+   ['books.lust-book.part', 'mouth', 'books.lust-book.part', 'expected vagina'],
+   ['drugStore.hospital', ['heal-potion-1'], 'drugStore.hospital', 'expected goods of the Drug Store'],
++  ['drugStore.hospital', ['lust-potion', 'water'], 'drugStore.hospital', 'expected potions'],
+   ['drugStore.steelBps', 10001, 'drugStore.steelBps', 'expected integer in [0, 10000]'],
+   ['drugStore.shelf.rare', 0, 'drugStore.shelf.rare', 'expected integer > 0'],
+   ['sale.levelBps.0', -1, 'sale.levelBps.0', 'expected integer >= 0'],
+diff --git a/packages/core/src/condition/__tests__/npc-gear-state.test.ts b/packages/core/src/condition/__tests__/npc-gear-state.test.ts
+index 80316a43..b29c3d02 100644
+--- a/packages/core/src/condition/__tests__/npc-gear-state.test.ts
++++ b/packages/core/src/condition/__tests__/npc-gear-state.test.ts
+@@ -61,3 +61,11 @@ it('C1_S06 refuses a shelf with a foreign item, a wrong shape or a fifth offer',
+   for (const bad of [[...good, good[0]], [{ ...good[0], priceMilli: -1 }], [{ ...good[0], sold: false }], [{ defId: good[0].defId }], null, undefined]) expect(check(bad)).toBe(false);
+   const { drugShelf: _shelf, ...old } = items; expect(core.isItemsState(old, ['player'])).toBe(false);
+ });
++it('C1_S07 refuses a shelf that no draw could leave behind', () => {
++  const items = core.createItemsState(42), good = items.drugShelf, check = (drugShelf: unknown) => core.isItemsState({ ...items, drugShelf }, ['player']);
++  const [common, second, rare, epic] = good;
++  // Bought offers leave gaps, and the same item can be drawn twice.
++  for (const left of [[common, epic], [second, rare], [rare], [common, common, rare, epic]]) expect(check(left)).toBe(true);
++  for (const bad of [[epic, epic, epic, epic], [common, second, common], [rare, rare], [epic, common], [{ ...common, priceMilli: 0 }], [{ ...epic, priceMilli: 5000 }]])
++    expect(check(bad), JSON.stringify(bad)).toBe(false);
++});
+diff --git a/packages/core/src/trial/__tests__/adult-items.test.ts b/packages/core/src/trial/__tests__/adult-items.test.ts
+index 96d6daac..e39e89b9 100644
+--- a/packages/core/src/trial/__tests__/adult-items.test.ts
++++ b/packages/core/src/trial/__tests__/adult-items.test.ts
+@@ -114,3 +114,8 @@ it('C1_I08 lets only an NPC wear the six new slots, and only the matching item',
+     expect(core.isItemsState({ ...own, equipped: { npc: { weapon: { id: 1, defId } } } }, ['player', 'npc']), defId).toBe(false);
+   }
+ });
++it('C1_I09 refuses paper goods in the Hospital lists', () => {
++  const recipes = read('recipes'); recipes.CRAFT_TRIAL.brews.push('book');
++  recipes.recipes['make-book'] = { kind: 'fixed', inputs: [{ defId: 'paper', count: 2 }], output: 'book', workshops: ['hospital'], feeMilli: 1000 };
++  expect(() => validateRecipes(recipes)).toThrow('recipes.json#CRAFT_TRIAL.brews: expected potions');
++});
+diff --git a/packages/persistence/src/__tests__/upgrade-v19.test.ts b/packages/persistence/src/__tests__/upgrade-v19.test.ts
+index b7c0167e..986c8fa5 100644
+--- a/packages/persistence/src/__tests__/upgrade-v19.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v19.test.ts
+@@ -96,3 +96,41 @@ it('C1_P05 keeps the refusal, the plan, the lot and the brew, and plays the week
+   const played = play(); expect(play()).toStrictEqual(played); expect(played.city.world.week).toBe(8); expect(played.player.actions.pending).toBeNull();
+   expect(played.city.society!.items.drugShelf).toStrictEqual(core.drawDrugShelf(played.city.world.worldMetadata.worldSeed, 8));
+ });
++it.each<[string, (state: Old) => void]>([
++  ['a new item in the inventory', s => { s.city.society.items.inventory = [{ id: 1, defId: 'mouth-gag' }]; }],
++  ['a new item among the consumables', s => { s.city.society.items.consumables = [{ id: 2, defId: 'condom' }]; s.city.society.items.nextItemId = 3; }],
++  ['a new item in the storage', s => { s.city.society.items.storage = [{ item: { id: 2, defId: 'silk-bra' }, expiresWeek: 9 }]; s.city.society.items.nextItemId = 3; }],
++  ['a new piece on an NPC', s => { s.city.society.items.equipped = { [s.npcs[0].character.id]: { mouth: { id: 2, defId: 'mouth-gag' } } }; s.city.society.items.nextItemId = 3; }],
++  ['a new material', s => { s.city.society.items.materials = { steel: 1 }; }],
++  ['a new item ready in the workshop', s => { s.city.society.items.workshops!['service-1'].ready = [{ item: { id: 2, defId: 'lust-potion' } }]; s.city.society.items.nextItemId = 3; }],
++  ['a new material ready in the workshop', s => { s.city.society.items.workshops!['service-1'].ready = [{ material: 'book', count: 1 }]; }],
++  ['eleven pieces in the storage', s => { s.city.society.items.storage = Array.from({ length: 11 }, (_, i) => ({ item: { id: i + 2, defId: 'common-ring' }, expiresWeek: 9 })); s.city.society.items.nextItemId = 13; }],
++  ['a condom in the open refusal', s => { const log = s.player.actions, { seq, npcId } = log.pending!; log.entries.find(entry => entry.seq === seq)!.action = 'intimacy'; log.pending = { seq, npcId, action: 'intimacy', part: 'hand', condom: 1 }; }],
++])('C1_P07 refuses a v19 save with %s, which that version never wrote', (_name, damage) => {
++  const old = source(); damage(old); const before = JSON.stringify(old);
++  expect(upgradeSession(old)).toBeNull(); expect(persistence.deserializeCharacterLifeSave(encode(old, 19))).toStrictEqual(OLD);
++  expect(() => persistence.recordsToSession(rowsOf(old))).toThrow(persistence.StoreRecordError); expect(JSON.stringify(old)).toBe(before);
++});
++it('C1_P08 still upgrades a v19 save with a full storage of ten', () => {
++  const old = source(); old.city.society.items.storage = Array.from({ length: 10 }, (_, i) => ({ item: { id: i + 2, defId: 'common-ring' }, expiresWeek: 9 })); old.city.society.items.nextItemId = 12;
++  expect(upgradeSession(old)!.city.society!.items.storage).toHaveLength(10);
++});
++it('C1_P09 refuses a current save whose gear record names an item that was never issued', () => {
++  const next = upgradeSession(source())!, { nextItemId } = next.city.society!.items, load = (itemId: number) => {
++    const state = structuredClone(next); state.npcs[0].condition.gear.mouth = { itemId, weeks: 9 }; return persistence.deserializeCharacterLifeSave(encode(state, 20)).success; };
++  expect([load(nextItemId - 1), load(nextItemId), load(nextItemId + 5)]).toStrictEqual([true, false, false]);
++});
++it('C1_P10 ends the week for a loaded save whose potion effects run out', () => {
++  const start = upgradeSession(source())!; start.player.actions.pending = null;
++  const base = executeCharacterLifeCommand(start, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!base.success) throw Error(base.error.message);
++  const [first, second] = start.npcs; expect(second).toBeDefined();
++  Object.assign(first.condition, { pheromoneUntil: 7, berserkUntil: 8, loveGain: 10 }); first.condition.doses.love = 7;
++  Object.assign(second.condition, { pheromoneUntil: 8, berserkUntil: 7 });
++  const loaded = persistence.deserializeCharacterLifeSave(encode(start, 20)); if (!loaded.success) throw Error(loaded.error.message);
++  const ended = executeCharacterLifeCommand(loaded.state, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!ended.success) throw Error(ended.error.message);
++  const [one, two] = ended.next.npcs.map(npc => npc.condition);
++  expect([one.pheromoneUntil, one.berserkUntil, one.loveGain, one.doses.love]).toStrictEqual([null, 8, 0, 7]); expect([two.pheromoneUntil, two.berserkUntil]).toStrictEqual([8, null]);
++  // Nothing else moves yet: the potions get their effects in a later step.
++  const plain = (state: Session) => state.npcs.map(npc => ({ ...npc, condition: { ...npc.condition, pheromoneUntil: null, berserkUntil: null, loveGain: 0, doses: null } }));
++  expect(plain(ended.next)).toStrictEqual(plain(base.next));
++});

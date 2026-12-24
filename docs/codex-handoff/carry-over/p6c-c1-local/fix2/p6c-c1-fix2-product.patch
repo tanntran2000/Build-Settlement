@@ -1,0 +1,135 @@
+diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+index d178a77b..ba78e8a8 100644
+--- a/packages/core/src/data/validate.ts
++++ b/packages/core/src/data/validate.ts
+@@ -1006,6 +1006,7 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
+     const definitions=validateItems(itemJson).definitions;
+     const tiers=['common','rare','epic'];
+     for(const id of [...Object.keys(trial.fees.fixed),...trial.brews])if(!Object.hasOwn(definitions,id))fail('recipes.json#CRAFT_TRIAL',id,'unknown item id');
++    for(const id of trial.brews)if(!id.endsWith('-potion')||definitions[id].category!=='consumable')fail('recipes.json#CRAFT_TRIAL','brews','expected potions');
+     for(const [id,value] of Object.entries(recipes)){
+         const ref=`recipes.json#${id}`;
+         if(!/^[a-z][a-z0-9-]*$/.test(id))fail(ref,'id','expected stable lowercase id');
+@@ -1724,6 +1725,7 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
+             fail(ref, 'sale.levelBps', 'expected nonincreasing levelBps');
+         if (data.gear.wearCap >= data.wear.levels[2]) fail(ref, 'gear.wearCap', 'expected below the last wear level');
+         if (data.drugStore.hospital.some(id => !data.drugStore.always.includes(id))) fail(ref, 'drugStore.hospital', 'expected goods of the Drug Store');
++        if (data.drugStore.hospital.some(id => !Object.hasOwn(data.potions, id))) fail(ref, 'drugStore.hospital', 'expected potions');
+         const managers = Object.values(data.workGroups).flat();
+         if (managers.length !== NPC_MANAGER_BUILDING_TYPES.length || new Set(managers).size !== managers.length ||
+             managers.some(id => !NPC_MANAGER_BUILDING_TYPES.includes(id)))
+diff --git a/packages/core/src/trial/items.ts b/packages/core/src/trial/items.ts
+index bec74fb0..27c74b5e 100644
+--- a/packages/core/src/trial/items.ts
++++ b/packages/core/src/trial/items.ts
+@@ -168,7 +168,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is
+     const ownerKeys=Object.keys(Object.fromEntries(ownerFirstIds.sort((a,b)=>a[1]-b[1])));
+     if(!Object.keys(raw.equipped).every((key,i)=>key===ownerKeys[i]))return false;
+     if(!market.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&typeof v.defId==='string'&&Object.hasOwn(ITEM_CATALOG,v.defId)&&isMarketItem(ITEM_CATALOG[v.defId])&&ITEM_CATALOG[v.defId].rarity!=='legendary'&&count(v.priceMilli)))return false;
+-    if(!drugShelf.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&Object.values(DRUG_SHELF_POOL).some(pool=>pool.includes(v.defId as string))&&count(v.priceMilli)))return false;
++    // What is left of a drawn shelf: offers by rising rarity, no more of one than a draw holds, at the catalog price.
++    const tiers=drugShelf.map(v=>hasWeeklyKeys(v,['defId','priceMilli'])?SHELF_RARITIES.findIndex(rarity=>DRUG_SHELF_POOL[rarity].includes(v.defId as string)):-1);
++    if(!tiers.every((tier,i)=>tier>=(tiers[i-1]??0)&&(drugShelf[i] as {priceMilli:unknown}).priceMilli===ITEM_CATALOG[(drugShelf[i] as {defId:string}).defId].basePriceMilli)||
++      SHELF_RARITIES.some((rarity,tier)=>tiers.filter(t=>t===tier).length>NPC_CONDITION.drugStore.shelf[rarity]))return false;
+     if(!plain(raw.goals))return false;
+     const goals=raw.goals,goalKeys=[...ITEM_GOAL_IDS,'rebellionSeen','authorityStreak'];
+     if(!hasWeeklyKeys(goals,Object.hasOwn(goals,'pending')?[...goalKeys,'pending']:goalKeys)||!count(goals.authorityStreak)||[...ITEM_GOAL_IDS,'rebellionSeen'].some(k=>typeof goals[k]!=='boolean'))return false;
+diff --git a/packages/core/src/world/npc.ts b/packages/core/src/world/npc.ts
+index db3e184c..a4623d24 100644
+--- a/packages/core/src/world/npc.ts
++++ b/packages/core/src/world/npc.ts
+@@ -78,7 +78,8 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean):
+           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
+           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
+           !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
+-          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week))) return false;
++          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week) ||
++          !Object.values(npc.condition.gear).every(worn => worn === null || worn.itemId < (city.society?.items.nextItemId ?? 1)))) return false;
+       const household = npc.household;
+       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
+       if (!validateHousehold(household)) return false;
+diff --git a/packages/persistence/src/session-records.ts b/packages/persistence/src/session-records.ts
+index b40d53ce..7bf6b129 100644
+--- a/packages/persistence/src/session-records.ts
++++ b/packages/persistence/src/session-records.ts
+@@ -8,7 +8,7 @@ import { isV15PlayerCharacter, upgradeV15City, upgradeV15NpcWorldSession, upgrad
+ import { isV16PlayerCharacter, upgradeV16City, upgradeV16NpcWorldSession, upgradeV16Session, V16_RULESET } from './upgrade-v16.js';
+ import { upgradeV17City, upgradeV17NpcWorldSession, upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
+ import { upgradeV18City, upgradeV18NpcWorldSession, upgradeV18Session, V18_RULESET } from './upgrade-v18.js';
+-import { upgradeV19City, upgradeV19NpcWorldSession, upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
++import { isV19Items, upgradeV19City, upgradeV19NpcWorldSession, upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
+ import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
+ import { ITEM_CATALOG, RECIPES, isItemsState, isOpenItemSlot, isWearable, type ItemsState, type ItemInstance } from '@haven/core';
+ export class StoreRecordError extends Error {
+@@ -82,8 +82,8 @@ function isStoredCity(raw: unknown): raw is CharacterLifeSessionState['city'] {
+ }
+ // Item states before ruleset 20 have no shelf. An empty one completes a copy that is only validated.
+ function withDrugShelf(raw: unknown): unknown {
+-  if (!raw || typeof raw !== 'object' || Object.hasOwn(raw, 'drugShelf')) return null;
+-  const { workshops, ...rest } = raw as Record<string, unknown>;
++  if (!isV19Items(raw)) return null;
++  const { workshops, ...rest } = raw;
+   return { ...rest, drugShelf: [], ...(Object.hasOwn(raw, 'workshops') ? { workshops } : {}) };
+ }
+ const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET || ruleset === V18_RULESET || ruleset === V19_RULESET;
+@@ -192,7 +192,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+       Object.assign(items,{inventory:[],consumables:[],storage:[],equipped:{}});
+       for(const r of rows){place(r);if(!isItemsState(items,characterIds))bad(r);}
+     }
+-    if(!isItemsState(items,characterIds))throw new StoreRecordError('city:city');
++    if((!whole||items.workshops)&&!isItemsState(items,characterIds))throw new StoreRecordError('city:city');
+     if(!hasShelf)delete (items as Partial<ItemsState>).drugShelf;
+     society.items=items;
+   } else if(itemRows.length)bad(itemRows[0]);
+diff --git a/packages/persistence/src/upgrade-v19.ts b/packages/persistence/src/upgrade-v19.ts
+index 3cffcaaf..d9425b12 100644
+--- a/packages/persistence/src/upgrade-v19.ts
++++ b/packages/persistence/src/upgrade-v19.ts
+@@ -8,11 +8,22 @@ import { recoverV18NtrPlans } from './character-life-save.js';
+ export const V19_RULESET = 'tile-society-19';
+ type Data = Record<string, unknown>;
+ const record = (value: unknown): value is Data => !!value && typeof value === 'object' && !Array.isArray(value);
++// What ruleset 20 added. An older save that holds one of these was never written by the game.
++const NEW_ITEMS = new Set(['nipple-ring', 'nipple-barbell', 'gem-barbell', 'bullet-vibrator', 'dildo', 'buttplug', 'gem-buttplug', 'mouth-gag',
++  'lace-bra', 'satin-bra', 'silk-bra', 'lace-panties', 'satin-panties', 'silk-panties', 'used-condom',
++  'lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'condom', 'magic-condom', 'lust-book', 'perverse-book', 'magic-book', 'rose-quartz', 'maiden-pearl',
++  'steel', 'water', 'purple-powder', 'black-powder', 'purple-paint', 'black-paint', 'book']);
++const V19_STORAGE_CAP = 10;
++const holdsNewItem = (value: unknown): boolean => typeof value === 'string' ? NEW_ITEMS.has(value)
++  : !!value && typeof value === 'object' && Object.entries(value).some(([key, entry]) => NEW_ITEMS.has(key) || holdsNewItem(entry));
++export function isV19Items(items: unknown): items is Data {
++  return record(items) && !Object.hasOwn(items, 'drugShelf') && Array.isArray(items.storage) && items.storage.length <= V19_STORAGE_CAP && !holdsNewItem(items);
++}
+ function cityToV20(raw: unknown): boolean {
+   if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||
+       !record(raw.society) || raw.society.rulesetId !== V19_RULESET || !record(raw.world) || !record(raw.world.worldMetadata)) return false;
+   const { worldSeed } = raw.world.worldMetadata, { week } = raw.world, { items } = raw.society;
+-  if (typeof worldSeed !== 'number' || typeof week !== 'number' || !record(items) || Object.hasOwn(items, 'drugShelf')) return false;
++  if (typeof worldSeed !== 'number' || typeof week !== 'number' || !isV19Items(items)) return false;
+   // Workshops stay the last field of the item state.
+   const { workshops, ...rest } = items;
+   raw.society.items = { ...rest, drugShelf: drawDrugShelf(worldSeed, week), ...(Object.hasOwn(items, 'workshops') ? { workshops } : {}) };
+@@ -50,5 +61,6 @@ export function upgradeV19Session(raw: unknown, week: number): CharacterLifeSess
+   if (!Number.isSafeInteger(week) || week < 1) return null;
+   return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
+     cityToV20(snapshot.city) && record(snapshot.city) && record(snapshot.city.world) && snapshot.city.world.week === week &&
++    !(record(snapshot.player) && record(snapshot.player.actions) && record(snapshot.player.actions.pending) && Object.hasOwn(snapshot.player.actions.pending, 'condom')) &&
+     npcsToV20(snapshot.npcs), isCharacterLifeSessionState, true);
+ }
+diff --git a/packages/simulation/src/npc-body-week.ts b/packages/simulation/src/npc-body-week.ts
+index 8770d02a..4d1e97b8 100644
+--- a/packages/simulation/src/npc-body-week.ts
++++ b/packages/simulation/src/npc-body-week.ts
+@@ -84,9 +84,10 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
+     }
+     const state = settleOutfit(session, npc);
+     if (state) rows.push({ npcId: id, line: 'exposed', text: NPC_CONDITION.text.exposed.replaceAll('{name}', name).replaceAll('{state}', state) });
+-    const { perfume, marks } = npc.condition;
++    const { perfume, marks, pheromoneUntil, berserkUntil } = npc.condition, lasting = (until: number | null) => until !== null && until >= input.week ? until : null;
+     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
+-      perfume: perfume && perfume.untilWeek >= input.week ? perfume : null };
++      perfume: perfume && perfume.untilWeek >= input.week ? perfume : null,
++      loveGain: 0, pheromoneUntil: lasting(pheromoneUntil), berserkUntil: lasting(berserkUntil) };
+   }
+   return bothered.length ? [{ npcId: null, line: 'harassment', text: NPC_CONDITION.text.harassment.replaceAll('{names}', joinNames(bothered)) }, ...rows] : rows;
+ }
