@@ -15,4 +15,4 @@ All findings need a save file that was changed by hand. None can happen in norma
 | Load: successful lists are checked twice | ACCEPTED, fixed | The second check now runs only when it is needed. |
 | Scope, data, streams, returns, digests, budgets | ACCEPTED | They agree with the Tester. |
 
-Draft of fix-2: tree `c9975d0874be9349ab0720d5241069e3dddad7e5`, 6 product files, +30 / −9 there, unit 5,530 of 5,530, lint, typecheck and architecture exit 0. On the reviewed product code 14 of the new tests fail. It goes to the Builder after the owner's answer about the two files. The re-review will be TASK-38 in the same thread.
+Draft of fix-2: tree `c9975d0874be9349ab0720d5241069e3dddad7e5`, 6 product files, +28 / −9 there, unit 5,530 of 5,530, lint, typecheck and architecture exit 0. On the reviewed product code 14 of the new tests fail. It goes to the Builder after the owner's answer about the two files. The re-review will be TASK-38 in the same thread.
