@@ -1,0 +1,51 @@
+diff --git a/packages/simulation/src/__tests__/character-life-command.test.ts b/packages/simulation/src/__tests__/character-life-command.test.ts
+index 8e644183..6e76ef81 100644
+--- a/packages/simulation/src/__tests__/character-life-command.test.ts
++++ b/packages/simulation/src/__tests__/character-life-command.test.ts
+@@ -325,7 +325,7 @@ describe('success detaches all five parts', () => {
+     const r = success(executeCharacterLifeCommand(s, raw));
+     if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw);
+     else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw, undefined, 0, undefined);
+-    expect(spy.mock.calls[0][1]).toBe(raw);
++    expect(spy.mock.calls[0][1]).toEqual(raw);
+     r.next.city.world.settlements.settlement_haven_01.inventory.gold = -1;
+     r.next.outside.tiles[0].knownBy.push('tampered');
+     r.next.npcs[0].character.skills.management = -1;
+diff --git a/packages/simulation/src/__tests__/npc-gift-command.test.ts b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+index d044b89b..6fdda9c3 100644
+--- a/packages/simulation/src/__tests__/npc-gift-command.test.ts
++++ b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+@@ -7,6 +7,7 @@ import { executeGiftCommand, giftAvailability } from '../npc-gift-command.js';
+ import { recordNpcLifeEvent } from '../npc-life-week.js';
+ import { runTileTrialWeek } from '../tile-trial-week.js';
+ import { command, populate, stock, succeeded, town } from './acquisition-fixture.js';
++import { ALL_COMMAND_TYPES, drawCommand } from './guard-bot/commands.js';
+ 
+ const original = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
+ vi.mock('../../../core/src/world/npc-life.js', async load => {
+@@ -324,3 +325,25 @@ it('C3_F10 the book of last week gives way, and a new line is never the one that
+   const lines = [book, ...Array.from({ length: 19 }, (_, index) => ({ week, kind: 'x' + index }))], life = (closing?: boolean) => { const own = structuredClone(her(start).life); own.history.recent = structuredClone(lines); recordNpcLifeEvent(own, week + 1, 'post-cleared', closing); return own.history.recent[0]; };
+   expect([life(true), life()]).toStrictEqual([book, { week, kind: 'x0' }]);
+ });
++// Gives every field once, by descriptor only; any second look at the same thing throws.
++const once = <T,>(raw: T): T => {
++  if (!raw || typeof raw !== 'object') return raw;
++  const seen = new Set<unknown>(), look = <R,>(what: unknown, read: () => R): R => { if (seen.has(what)) throw Error('read twice: ' + String(what)); seen.add(what); return read(); }, never = () => { throw Error('read directly'); };
++  return new Proxy(raw, { get: never, has: never, set: never, getPrototypeOf: target => look('(prototype)', () => Reflect.getPrototypeOf(target)), ownKeys: target => look('(keys)', () => Reflect.ownKeys(target)),
++    getOwnPropertyDescriptor: (target, key) => look(key, () => { const field = Reflect.getOwnPropertyDescriptor(target, key); return field && 'value' in field ? { ...field, value: Array.isArray(field.value) ? field.value : once(field.value as unknown) } : field; }) });
++};
++it('C3_F11 a post with an open refusal stays when the command names another tile the second time', () => {
++  const s = edit(clinic(), next => { her(next).postTileId = 'field-1'; tile(next, 'field-1').building = { typeId: 'farm', level: 1, workers: 2, enabled: true };
++    next.player.actions = { ...core.createPlayerActionLog(next.city.world.week, false), entries: [{ seq: 0, action: 'date', npcId: id(next), outcome: 'refused' }], pending: { seq: 0, npcId: id(next), action: 'date', part: null } }; });
++  const go = (tileId: string, later = tileId) => { const r = executeCharacterLifeCommand(s, new Proxy({ type: 'REPLACE', expectedRevision: s.city.revision, tileId, typeId: 'processor' }, { get: (raw, key) => key === 'tileId' ? later : Reflect.get(raw, key) }));
++    return r.success ? [r.next.city.tiles.find(row => row.id === 'field-1')!.building!.typeId, r.next.city.tiles.find(row => row.id === 'plain-1')!.building!.typeId] : r.error.code; };
++  expect([go('field-1'), go('field-1', 'plain-1'), go('plain-1', 'field-1'), go('plain-1')]).toStrictEqual(['REFUSAL_OPEN', 'REFUSAL_OPEN', ['farm', 'processor'], ['farm', 'processor']]);
++});
++it('C3_F12 no command of any type is read twice, and none answers differently for it', () => {
++  const random = core.createSeededRandom(11), tried = new Set<string>(), accepted = new Set<string>(); let s = clinic(6);
++  const go = (raw: unknown) => { const plain = executeCharacterLifeCommand(s, raw); expect(executeCharacterLifeCommand(s, once(raw)), JSON.stringify(raw)).toStrictEqual(plain);
++    const type = (raw as { type?: string } | null)?.type; if (type) { tried.add(type); if (plain.success) accepted.add(type); } return plain; };
++  for (let step = 0; step < 160; step++) { const r = go(s.city.phase === 'report' ? { type: 'NEXT_WEEK', expectedRevision: s.city.revision } : drawCommand(s, random)); if (r.success) s = r.next; }
++  for (const type of ALL_COMMAND_TYPES) go({ type, expectedRevision: s.city.revision });
++  expect(ALL_COMMAND_TYPES.filter(type => !tried.has(type))).toStrictEqual([]); expect([...accepted]).toEqual(expect.arrayContaining(['ASSIGN_NPC', 'BUILD', 'BUY_DRUG', 'END_WEEK', 'ENACT_LAW', 'NEXT_WEEK', 'REPLACE']));
++}, 30_000);
