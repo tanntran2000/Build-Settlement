@@ -70,14 +70,15 @@ describe('P7-B weekly acquisition', () => {
     refuse(capped, 'BUY_NPC', { ...guild, homeTileId: 'house-5' }, 'NPC_CAP');
   });
 
-  it('refuses a posted slave with two items and storage at 9/10, then sells with one item at 60 percent of her value, less her condition', () => {
+  it('refuses a posted slave with two items, a full inventory and storage at 19/20, then sells with one item at 60 percent of her value, less her condition', () => {
     const bought = succeeded(market(), 'BUY_NPC', { source: 'slave-market', slot: 0, homeTileId: 'estate-2' }).next;
     const npcId = bought.npcs[0].character.id;
     const posted = succeeded(bought, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
     const items = posted.city.society!.items;
-    items.storage = Array.from({ length: 9 }, (_, index) => ({ item: { id: index + 1, defId: 'common-ring-npc' }, expiresWeek: 2 }));
-    items.equipped[npcId] = { ring: { id: 10, defId: 'common-ring-npc' }, necklace: { id: 11, defId: 'common-necklace-npc' } };
-    items.nextItemId = 12;
+    items.storage = Array.from({ length: 19 }, (_, index) => ({ item: { id: index + 1, defId: 'common-ring-npc' }, expiresWeek: 2 }));
+    items.equipped[npcId] = { ring: { id: 20, defId: 'common-ring-npc' }, necklace: { id: 21, defId: 'common-necklace-npc' } };
+    items.inventory = Array.from({ length: 50 }, (_, index) => ({ id: index + 22, defId: 'common-ring' }));
+    items.nextItemId = 72;
     refuse(posted, 'SELL_NPC', { npcId }, 'STORAGE_FULL');
     refuse(posted, 'RELEASE_NPC', { npcId }, 'STORAGE_FULL');
     delete items.equipped[npcId].necklace;
@@ -86,7 +87,7 @@ describe('P7-B weekly acquisition', () => {
     expect(stock(sold).gold - stock(posted).gold).toBe(npcSellMilli(posted.npcs[0]));
     expect([sold.npcs, sold.profiles, sold.city.society!.items.equipped]).toStrictEqual([[], [], {}]);
     expect(sold.city.society!.items.storage).toStrictEqual([...items.storage, {
-      item: { id: 10, defId: 'common-ring-npc' }, expiresWeek: 1 + ITEM_TRIAL.storageWeeks,
+      item: { id: 20, defId: 'common-ring-npc' }, expiresWeek: 1 + ITEM_TRIAL.storageWeeks,
     }]);
     const ended = succeeded(sold, 'END_WEEK', { expectedWeek: 1 });
     expect(ended.report!.household!.sold).toStrictEqual([posted.npcs[0].character.name]);

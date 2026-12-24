@@ -56,7 +56,9 @@ describe('generated figures', () => {
   ] as const)('D1C04 changes nothing but height, weight and measurements for %s', (source, hash) => {
     const rest = rows.filter(row => row.source === source).map(({ npc, profile }) => {
       const { heightCm: _height, weightKg: _weight, measurements: _measurements, ...appearance } = profile.appearance;
-      return { npc, profile: { ...profile, appearance } };
+      // The hash is older than the P6-C fields of the condition.
+      const { parts, marks, perfume, surgeryWeek, basics } = npc.condition;
+      return { npc: { ...npc, condition: { parts, marks, perfume, surgeryWeek, basics } }, profile: { ...profile, appearance } };
     });
     expect(createHash('sha256').update(JSON.stringify(rest), 'utf8').digest('hex')).toBe(hash);
   });

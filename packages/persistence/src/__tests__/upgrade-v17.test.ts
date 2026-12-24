@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
-import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+import { NPC_TEST_KEYS, withNpcs, withoutV20, withV20 } from '@haven/core/testing/npcs';
 import * as persistence from '../index.js';
 const D1_CONDITION = {"parts":{"hand":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"mouth":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"breast":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"vagina":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"ass":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null}},"marks":[],"perfume":null,"surgeryWeek":null,"basics":{"rags":true,"bra":true,"panties":true}};
 
@@ -28,7 +28,7 @@ function source(): Session {
   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Synthetic Keeper' });
   if (!made.success) throw Error(made.error.message);
   const old = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 2));
-  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-17');
+  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-17'); withoutV20(old);
   for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'ntr'); Reflect.deleteProperty(npc, 'body'); Reflect.deleteProperty(npc, 'condition'); }
   old.npcs[0].life.history.counters = { 'withPlayer.hand': 3, 'sex.hand.player': 7, 'sex.hand.outsider': 5 };
   old.npcs[1].life.history.counters = {};
@@ -40,9 +40,9 @@ function source(): Session {
 function expected(old: Session, bodies: Body[] = [{ hand: {
   acts: { earlier: { strangers: 5, player: 3 } }, how: { together: 3, cheating: 5, shared: 0 },
 } }, {}]): Session {
-  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');
+  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-20');
   next.npcs.forEach((npc, i) => Object.assign(npc, { ntr: structuredClone(ZERO), body: structuredClone(bodies[i]), condition: structuredClone(D1_CONDITION) }));
-  return next;
+  return withV20(next);
 }
 function encode(state: Session, version = 17): string {
   return JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-' + version, state });
@@ -52,7 +52,7 @@ function get(upgrade: Upgrade, old: Session): Session {
   if (!value) throw Error('Valid v17 input must upgrade'); return value;
 }
 function stripE1(next: Session): Session {
-  const result = structuredClone(next); Reflect.set(result.city.society!, 'rulesetId', 'tile-society-17');
+  const result = withoutV20(structuredClone(next)); Reflect.set(result.city.society!, 'rulesetId', 'tile-society-17');
   for (const npc of result.npcs) { Reflect.deleteProperty(npc, 'ntr'); Reflect.deleteProperty(npc, 'body'); Reflect.deleteProperty(npc, 'condition'); }
   return result;
 }
@@ -96,7 +96,7 @@ it.each([14, 15, 16])('U004 chains occupied v%s input all the way to v18', versi
   if (version === 14) { Reflect.deleteProperty(old.player, 'needs'); Reflect.deleteProperty(old.city.society!, 'mansion'); }
   const before = JSON.stringify(old), bytes = encode(old, version), loaded = persistence.deserializeCharacterLifeSave(bytes);
   expect(loaded.success).toBe(true); if (!loaded.success) throw Error(loaded.error.message);
-  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-19');
+  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-20');
   expect(loaded.state.npcs.map(npc => Reflect.get(npc, 'ntr'))).toStrictEqual([ZERO, ZERO]);
   expect(loaded.state.npcs.map(npc => Reflect.get(npc, 'body'))).toStrictEqual([{ hand: {
     acts: { earlier: { strangers: 5, player: 3 } }, how: { together: 3, cheating: 5, shared: 0 },
@@ -184,7 +184,7 @@ it.each(['missing body', 'broken sum', 'missing how'])('U009 keeps v13 refused a
     hand: { acts: { handjob: { player: 1 } }, how: { together: 0, cheating: 0, shared: 0 } },
   });
   if (kind === 'missing how') Reflect.set(next.npcs[0], 'body', { hand: { acts: { handjob: { player: 1 } } } });
-  expect(persistence.deserializeCharacterLifeSave(encode(next, 19))).toStrictEqual(INVALID);
+  expect(persistence.deserializeCharacterLifeSave(encode(next, 20))).toStrictEqual(INVALID);
 });
 it('U010 owns new records independently even when old NPC counters share an object', () => {
   const upgrade = required<Upgrade>('upgradeV17Session'), old = source();
@@ -209,7 +209,7 @@ it('U011 round trips 100 full NPC records within the unchanged 1 MiB cap', () =>
   base.city.tiles.find(t => t.id === 'house-5')!.building = { typeId: 'retainers-hall', level: 2, workers: 0, enabled: true };
   const keys = Array.from({ length: 100 }, (_, i) => ({ week: Math.floor(i / 3) + 1, source: 'guild' as const, slot: i % 3, homeTileId: i < 50 ? 'estate-2' : 'house-5' }));
   const old = withNpcs(base, keys);
-  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-17');
+  Reflect.set(old.city.society!, 'rulesetId', 'tile-society-17'); withoutV20(old);
   for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'ntr'); Reflect.deleteProperty(npc, 'body'); Reflect.deleteProperty(npc, 'condition'); }
   const next = get(upgrade, old);
   const parts: Record<string, string[]> = { hand: ['handjob'], mouth: ['kissing', 'oral', 'swallow'],
@@ -270,12 +270,12 @@ it.each(['choice', 'confrontation'] as const)('C9F3 rejects letGo with a pending
   Object.assign(npc.character.relationshipToPlayer, { affection: 100, attraction: 100 });
   ntr.letGo = true;
   ntr.planned = { week, kind: 'encounter', laneId: 'strangers', venue: 'slum', part: 'mouth', absent: false };
-  const control = encode(state, 19);
+  const control = encode(state, 20);
   expect(persistence.deserializeCharacterLifeSave(control)).toStrictEqual({ success: true, state });
   if (kind === 'choice') ntr.choice = 'peek';
   else ntr.confrontations.push({ id: 'c9-card', laneId: 'strangers', kind: 'encounter', week });
-  const invalid = encode(state, 19);
+  const invalid = encode(state, 20);
   const loaded = persistence.deserializeCharacterLifeSave(invalid);
-  ntr.letGo = false; expect(persistence.deserializeCharacterLifeSave(encode(state, 19))).toStrictEqual({ success: true, state });
+  ntr.letGo = false; expect(persistence.deserializeCharacterLifeSave(encode(state, 20))).toStrictEqual({ success: true, state });
   expect(loaded).toStrictEqual(INVALID);
 });

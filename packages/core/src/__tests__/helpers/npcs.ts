@@ -1,3 +1,4 @@
+import { drawDrugShelf } from '../../trial/items.js';
 import { isCharacterLifeSessionState } from '../../character/validate.js';
 import type { CharacterLifeSessionState } from '../../character/types.js';
 import { acquisitionNpc } from '../../trial/acquisition.js';
@@ -96,4 +97,28 @@ function buyGuildFixtureNpc(session: CharacterLifeSessionState, slot: number, na
   if (!offer || offer.status !== 'open') throw new Error('No open Guild offer for fixture slot.');
   offer.status = 'bought';
   return acquisitionNpc(worldSeed, week, offer.source, offer.slot, offer.nameSalt);
+}
+
+// Exactly what ruleset 20 adds to a ruleset 19 state (docs P6-C plan, Decision 4).
+export const v20Condition = (lust = 0) => ({ lustOpen: lust, pheromoneUntil: null,
+  gear: { nipple: null, vagina: null, anus: null, mouth: null },
+  doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null });
+type City = { world: { week: number; worldMetadata: { worldSeed: number } }; society?: unknown };
+type Stated = { city: City; npcs?: unknown[] };
+type LooseNpc = { life: { lust: number }; condition?: object };
+// Both edit the given state in place and return it.
+export function withV20City<T extends City>(city: T): T {
+  const society = city.society as { items: Record<string, unknown> }, { workshops, ...rest } = society.items;
+  society.items = { ...rest, drugShelf: drawDrugShelf(city.world.worldMetadata.worldSeed, city.world.week), ...(workshops ? { workshops } : {}) };
+  return city;
+}
+export function withV20<T extends Stated>(state: T): T {
+  withV20City(state.city);
+  for (const npc of (state.npcs ?? []) as LooseNpc[]) if (npc.condition) npc.condition = { ...npc.condition, ...v20Condition(npc.life.lust) };
+  return state;
+}
+export function withoutV20<T extends Stated>(state: T): T {
+  Reflect.deleteProperty((state.city.society as { items: object }).items, 'drugShelf');
+  for (const npc of (state.npcs ?? []) as LooseNpc[]) if (npc.condition) for (const key of Object.keys(v20Condition())) Reflect.deleteProperty(npc.condition, key);
+  return state;
 }

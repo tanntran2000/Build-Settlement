@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
-import { createSocietyState, isItemsState } from '@haven/core';
+import { createSocietyState, isItemsState, type ItemsState } from '@haven/core';
 import { runTileTrialWeek } from '../tile-trial-week.js';
 
 // Sixty-week replay digests: they keep the original balance inputs and the item pool from before the D3 outfits.
@@ -15,6 +15,8 @@ vi.mock('../../../core/src/data/buildings.json', async load => {
 vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
 vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
 
+// The digests predate the Drug Store shelf of ruleset 20, the only key it adds here.
+const noShelf = ({ drugShelf: _shelf, ...items }: ItemsState) => items;
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 // Captured from untouched 0de2d1f before the first PR B product edit.
 const noOrderBaseline: Record<number, {reports:string;items:string;city:string;priorCity:string}> = {
@@ -28,18 +30,18 @@ it.each([0, 42, 20261028])('preserves all no-order reports and item states for s
   const stocks = city.world.settlements[city.world.activeSettlementId!].inventory;
   for (const key of ['gold', 'food', 'wood', 'iron'] as const) stocks[key] = 1_000_000;
   city.goodsStock!.amountMilli = 1_000_000;
-  const reports = [], itemStates = [];
+  const reports = [], itemStates: ItemsState[] = [];
   for (let i = 0; i < 60; i++) {
     reports.push(runTileTrialWeek(city));
     itemStates.push(structuredClone(city.society!.items));
     city.phase = 'planning';
   }
-  expect(city.society!.rulesetId).toBe('tile-society-19');
+  expect(city.society!.rulesetId).toBe('tile-society-20');
   const { priorCity, ...expected } = noOrderBaseline[seed];
-  expect({ reports:hash(reports),items:hash(itemStates),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15' } }) }).toEqual(expected);
+  expect({ reports:hash(reports),items:hash(itemStates.map(noShelf)),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15', items: noShelf(city.society!.items) } }) }).toEqual(expected);
   expect(city.society!.acquisition).toStrictEqual({ week: 0, stock: [], lots: [], departures: [] });
   const { acquisition, difficulty, mansion, ...v12Society } = city.society!;
-  expect(hash({ ...city, society: { ...v12Society, rulesetId: 'tile-society-12' } })).toBe(priorCity);
+  expect(hash({ ...city, society: { ...v12Society, rulesetId: 'tile-society-12', items: noShelf(city.society!.items) } })).toBe(priorCity);
   expect(city.world.week).toBe(61);
   expect(isItemsState(city.society!.items, ['player'])).toBe(true);
 });

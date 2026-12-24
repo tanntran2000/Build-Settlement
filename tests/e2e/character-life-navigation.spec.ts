@@ -1469,7 +1469,7 @@ test('B2 City Report City preserves export and saved checkpoint', async ({ page 
   const itemState = before.city.society!.items;
   const storedCity = { ...before.city, society: { ...before.city.society!, items: {
     nextItemId: itemState.nextItemId, materials: itemState.materials,
-    market: itemState.market, goals: itemState.goals,
+    market: itemState.market, goals: itemState.goals, drugShelf: itemState.drugShelf,
   } } };
   expect(saved.records).toContainEqual({slotId:'main',id:'city',table:'city',schemaVersion:1,value:storedCity});
   await go(page, 'city'); await go(page, 'reports'); await go(page, 'city');

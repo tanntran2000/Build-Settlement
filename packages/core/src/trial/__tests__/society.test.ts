@@ -5,7 +5,7 @@ import { createSocietyState,isSocietyState,SOCIETY_TRIAL,societyPopulation } fro
 it('creates the spec section 3 new game', () => {
   const s = createSocietyState();
   expect(s.society).toEqual({
-    rulesetId: 'tile-society-19', difficulty: 'normal', standing:50,
+    rulesetId: 'tile-society-20', difficulty: 'normal', standing:50,
     acquisition: { week: 0, stock: [], lots: [], departures: [] },
     mansion: {"rooms":[{"id":"room-1","typeId":"master-suite","level":1,"furniture":[]},{"id":"room-2","typeId":"throne-room","level":1,"furniture":[]}],"nextRoomSeq":3},
     items: {
@@ -21,6 +21,12 @@ it('creates the spec section 3 new game', () => {
         { defId: 'epic-care-set', priceMilli: 40000 },
       ],
       goals: { calm: false, authority: false, week52: false, research: false, rebellionSeen: false, authorityStreak: 0 },
+      drugShelf: [
+        { defId: 'lace-bra', priceMilli: 5000 },
+        { defId: 'bullet-vibrator', priceMilli: 5000 },
+        { defId: 'dildo', priceMilli: 15000 },
+        { defId: 'silk-bra', priceMilli: 40000 },
+      ],
     },
     laws: {active:[],votedWeek:null,repealedUntil:{},promise:null},
     crisis: {fallCause:null,stage:'none',weeksInStage:0,hungerStreak:0,calmStreak:0,promise:null,lastChoice:null},
@@ -83,6 +89,12 @@ it('creates a society world session', () => {
       { defId: 'epic-ring-player', priceMilli: 40000 },
     ],
     goals: { calm: false, authority: false, week52: false, research: false, rebellionSeen: false, authorityStreak: 0 },
+    drugShelf: [
+      { defId: 'lace-bra', priceMilli: 5000 },
+      { defId: 'buttplug', priceMilli: 5000 },
+      { defId: 'satin-panties', priceMilli: 15000 },
+      { defId: 'gem-barbell', priceMilli: 40000 },
+    ],
   } });
 });
 it('rejects accessors and non-plain society objects without reading getters', () => {

@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
-import { withNpcs } from '@haven/core/testing/npcs';
+import { withNpcs, withV20, withoutV20 } from '@haven/core/testing/npcs';
 import * as persistence from '@haven/persistence';
 import { deserializeCharacterLifeSave, recordsToSession, serializeCharacterLifeSave, sessionToRecords, StoreRecordError } from '@haven/persistence';
 import { market, populate, succeeded, town } from './acquisition-fixture.js';
@@ -30,7 +30,7 @@ function upgrader(): Upgrade {
   return value as Upgrade;
 }
 function v15(state: core.CharacterLifeSessionState): Session {
-  const old = structuredClone(state) as Session;
+  const old = withoutV20(structuredClone(state)) as Session;
   (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
   Reflect.deleteProperty(old.player, 'actions'); Reflect.deleteProperty(old.player, 'road'); Reflect.deleteProperty(old, 'bonds');
   for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'interaction'); for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(npc, key); }
@@ -38,10 +38,10 @@ function v15(state: core.CharacterLifeSessionState): Session {
 }
 function expectedV17(old: core.CharacterLifeSessionState): Session {
   const next = structuredClone(old) as Session, week = next.city.world.week;
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-20');
   next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null }; Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
   for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
-  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session;
+  return withV20({ city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session);
 }
 function exportText(state: unknown): string {
   const encoded = persistence.serializeCharacterLifeSave(state);
@@ -117,7 +117,7 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
     const bytes = source(name, 14), old = parse(bytes).state;
     const decoded = persistence.deserializeCharacterLifeSave(bytes);
     expect(decoded.success, name).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
-    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-19');
+    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-20');
     expect(decoded.state.player.needs.graceEndsWeek).toBe(old.city.world.week + 8);
     expect(Reflect.get(decoded.state.player, 'actions')).toStrictEqual({ week: old.city.world.week, entries: [], pending: null });
     const rows = persistence.sessionToRecords('v14', old), before = JSON.stringify(rows);
@@ -128,7 +128,7 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
     const old = occupiedV14(level, residents), before = JSON.stringify(old);
     const actual = persistence.upgradeV14Session(old, 35) as Session | null;
     expect(actual).not.toBeNull(); if (!actual) throw Error('Occupied v14 source must upgrade');
-    expect(actual.city.society!.rulesetId).toBe('tile-society-19');
+    expect(actual.city.society!.rulesetId).toBe('tile-society-20');
     expect(actual.city.society!.mansion.rooms.slice(2).map(room => actual.npcs.filter(npc => npc.household.room === room.id).length)).toStrictEqual(counts);
     expect(actual.npcs[0].household.room).toBeNull();
     for (const npc of actual.npcs) {
@@ -157,7 +157,7 @@ it('refuses forged v15 fields and invalid current logs without repairing or refi
     { week: 1, entries: [entries[0]], pending: { seq: 0, npcId: 'npc_w1_guild_0', action: 'date', part: null } },
   ]) {
     const candidate = structuredClone(current); candidate.player.actions = log as core.PlayerActionLog;
-    const bytes = envelope(candidate, 19), before = JSON.stringify(candidate);
+    const bytes = envelope(candidate, 20), before = JSON.stringify(candidate);
     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual(INVALID);
     expect(JSON.stringify(candidate)).toBe(before);
     const rows = persistence.sessionToRecords('invalid-log', candidate), rowBytes = JSON.stringify(rows);

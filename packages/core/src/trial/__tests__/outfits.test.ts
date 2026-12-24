@@ -11,7 +11,7 @@ const groups: [string, Skill, Skill][] = [
   ['labour', 'technical', 'management'], ['craft', 'technical', 'negotiation'], ['trade', 'negotiation', 'management'],
   ['guard', 'combat', 'technical'], ['care', 'medical', 'management'],
 ];
-const npcOutfits = Object.entries(ITEM_CATALOG).filter(([, d]) => d.category === 'outfit' && d.kind === 'npc');
+const npcOutfits = Object.entries(ITEM_CATALOG).filter(([, d]) => d.category === 'outfit' && d.kind === 'npc' && !d.intimate);
 const worn = (...ids: string[]): ItemDefinition[] => ids.map(id => ITEM_CATALOG[id]);
 
 it('D3_I01 gives all 30 NPC outfits the approved style and values', () => {

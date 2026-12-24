@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isCharacterLifeSessionState, isTileTrialPlanningState } from '@haven/core';
-import { withNpcs } from '@haven/core/testing/npcs';
+import { withNpcs, withoutV20 } from '@haven/core/testing/npcs';
 import * as persistence from '../index.js';
 
 const v14 = new URL('./fixtures/society-v14/', import.meta.url);
@@ -15,7 +15,7 @@ it.each(readdirSync(v14).filter(name => name.startsWith('life-')))('loads %s as 
   const loaded = persistence.deserializeCharacterLifeSave(text);
   expect(loaded.success).toBe(true);
   if (!loaded.success) throw Error(loaded.error.message);
-  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-19');
+  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-20');
   expect(loaded.state.player.needs.graceEndsWeek).toBe(old.state.city.world.week + 8);
   expect(isCharacterLifeSessionState(loaded.state)).toBe(true);
   expect(fixture(name)).toBe(text);
@@ -26,7 +26,7 @@ it('converts the city-only fixture through its city reader', () => {
   const old = JSON.parse(fixture('new-game.json')).state;
   const before = JSON.stringify(old);
   const city = persistence.upgradeV14City(old);
-  expect(city?.society?.rulesetId).toBe('tile-society-19');
+  expect(city?.society?.rulesetId).toBe('tile-society-20');
   expect(isTileTrialPlanningState(city)).toBe(true);
   expect(JSON.stringify(old)).toBe(before);
 });
@@ -39,7 +39,7 @@ function occupiedV14(level: number, residents: number) {
   const full = withNpcs(made.value, Array.from({ length: residents + 1 }, (_, index) => ({ week: index + 1, source: 'guild' as const, slot: 0 })));
   full.city.tiles.find(tile => tile.id === 'estate-1')!.building!.level = level;
   full.player.purse.moneyMilli = 4567;
-  const old = JSON.parse(JSON.stringify(full));
+  const old = withoutV20(JSON.parse(JSON.stringify(full)));
   old.npcs.reverse();
   old.profiles.reverse();
   for (const [index, npc] of old.npcs.entries()) {
@@ -69,7 +69,7 @@ it.each([[1, 3, [3]], [3, 30, [10, 10, 4, 4, 2]]] as const)('places %i-level Man
   const ordered = upgraded.npcs.slice(1).sort((a, b) => a.character.id < b.character.id ? -1 : 1);
   expect(ordered.map(npc => npc.household.room)).toEqual(expected.flatMap((n, i) => Array(n).fill(mansion.rooms[i + 2].id)));
   expect(JSON.stringify(persistence.upgradeV14Session(source, 35))).toBe(JSON.stringify(upgraded));
-  const oldFields = JSON.parse(JSON.stringify(upgraded));
+  const oldFields = withoutV20(JSON.parse(JSON.stringify(upgraded)));
   oldFields.city.society.rulesetId = 'tile-society-14';
   delete oldFields.city.society.mansion;
   delete oldFields.player.actions; delete oldFields.player.road; delete oldFields.bonds;
@@ -105,7 +105,7 @@ it('keeps older and failed v14 files incompatible and categorizes damage in curr
     return result.success ? null : result.error.code;
   };
   for (const text of [v13, encode(badOld)]) expect(failureCode(text)).toBe('INCOMPATIBLE_SAVE');
-  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v19/life-new-game.json', import.meta.url), 'utf8'));
+  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v20/life-new-game.json', import.meta.url), 'utf8'));
   current.state.city.society.rulesetId = 'tile-society-14';
   expect(failureCode(JSON.stringify(current))).toBe('INVALID_SAVE_STATE');
   delete current.state;

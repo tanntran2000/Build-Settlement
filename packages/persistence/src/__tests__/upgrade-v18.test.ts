@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
-import { withNpcs } from '@haven/core/testing/npcs';
+import { v20Condition, withNpcs, withV20, withV20City } from '@haven/core/testing/npcs';
 import { executeCharacterLifeCommand } from '@haven/simulation';
 import * as persistence from '../index.js';
 
@@ -14,9 +14,10 @@ const data = JSON.parse(readFileSync(new URL('../../../core/src/condition/__test
 };
 const old = (midweek = false): Old => structuredClone(data.occupiedV18[midweek ? 'midweek' : 'owned']);
 const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
-const fresh = (): core.NpcCondition => ({ parts: Object.fromEntries(parts.map(part => [part,
+const fresh = (lust = 0): core.NpcCondition => ({ parts: Object.fromEntries(parts.map(part => [part,
   { wear: 0, worn: 0, permanent: false, load: 0, careWeek: null }])) as core.NpcCondition['parts'],
-  marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true } });
+  marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true }, ...v20Condition(lust) });
+const v19Condition = (npc: OldNpc) => { const { parts, marks, perfume, surgeryWeek, basics } = fresh(npc.life.lust); return { parts, marks, perfume, surgeryWeek, basics }; };
 const OLD = { success: false, error: { code: 'INCOMPATIBLE_SAVE', message: 'This checkpoint is from an older version of Haven and can no longer be played. Start a New Game.' } };
 const INVALID = { success: false, error: { code: 'INVALID_SAVE_STATE', message: 'Checkpoint must contain a valid complete Character Life session in Planning.' } };
 const encode = (state: unknown, version = 18) => JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-' + version, state });
@@ -28,27 +29,27 @@ function upgrade(source: Old): Session {
   expect(result).not.toBeNull(); if (!result) throw Error('Valid v18 must upgrade'); return result;
 }
 function expected(source: Old): Session {
-  const result = structuredClone(source); result.city.society.rulesetId = 'tile-society-19';
-  for (const npc of result.npcs) { Object.assign(npc.ntr, { strayed: false }); Object.assign(npc, { condition: fresh() }); }
-  return result as unknown as Session;
+  const result = structuredClone(source); result.city.society.rulesetId = 'tile-society-20';
+  for (const npc of result.npcs) { Object.assign(npc.ntr, { strayed: false }); Object.assign(npc, { condition: v19Condition(npc) }); }
+  return withV20(result) as unknown as Session;
 }
 // sessionToRecords also encodes historical data; this cast is only its existing input adapter.
 const records = (source: Old) => persistence.sessionToRecords('d1b', source as unknown as Session);
-it('D301 upgrades all ten frozen v18 saves with exactly the two version paths', () => {
+it('D301 upgrades all ten frozen v18 saves with exactly the version paths and the shelf', () => {
   required('upgradeV18Session'); expect(Reflect.get(persistence, 'V18_RULESET')).toBe('tile-society-18');
   const folder = new URL('./fixtures/society-v18/', import.meta.url), names = readdirSync(folder).sort(); expect(names).toHaveLength(10);
   for (const name of names) {
     const bytes = readFileSync(new URL(name, folder), 'utf8'), input = JSON.parse(bytes), wanted = JSON.parse(bytes);
     if (name === 'new-game.json') {
-      wanted.rulesetId = 'tile-society-19'; wanted.state.society.rulesetId = 'tile-society-19';
+      wanted.rulesetId = 'tile-society-20'; wanted.state.society.rulesetId = 'tile-society-20'; withV20City(wanted.state);
       const state = required<(raw: unknown) => unknown>('upgradeV18City')(input.state);
-      expect(JSON.stringify({ ...input, rulesetId: 'tile-society-19', state })).toBe(JSON.stringify(wanted));
+      expect(JSON.stringify({ ...input, rulesetId: 'tile-society-20', state })).toBe(JSON.stringify(wanted));
     } else {
       expect(input.state.npcs).toStrictEqual([]);
-      wanted.cityRulesetId = 'tile-society-19'; wanted.state.city.society.rulesetId = 'tile-society-19';
+      wanted.cityRulesetId = 'tile-society-20'; wanted.state.city.society.rulesetId = 'tile-society-20'; withV20City(wanted.state.city);
       const loaded = persistence.deserializeCharacterLifeSave(bytes); expect(loaded.success, name).toBe(true);
       if (!loaded.success) throw Error(loaded.error.message);
-      expect(encode(loaded.state, 19)).toBe(JSON.stringify(wanted));
+      expect(encode(loaded.state, 20)).toBe(JSON.stringify(wanted));
     }
     expect(readFileSync(new URL(name, folder), 'utf8')).toBe(bytes);
   }
@@ -60,7 +61,7 @@ it('D302 appends only fresh condition and false strayed to owned NPCs through ev
   expect(JSON.stringify(next)).toBe(JSON.stringify(wanted)); expect(JSON.stringify(source)).toBe(before);
   expect(required<(raw: unknown, week: number) => unknown>('upgradeV18Session')(source, 8)).toBeNull();
   expect(next.profiles).toStrictEqual(source.profiles); expect(next.npcs[0].condition).not.toBe(next.npcs[1].condition);
-  for (const npc of next.npcs) { expect(npc.condition).toStrictEqual(fresh()); expect(npc.ntr.strayed).toBe(false); }
+  for (const npc of next.npcs) { expect(npc.condition).toStrictEqual(fresh(npc.life.lust)); expect(npc.ntr.strayed).toBe(false); }
   const city = required<(raw: unknown) => unknown>('upgradeV18City'), world = required<(raw: unknown) => unknown>('upgradeV18WorldSession');
   const roster = required<(raw: unknown) => unknown>('upgradeV18NpcWorldSession');
   expect(city(source.city)).toStrictEqual(wanted.city);
@@ -70,7 +71,7 @@ it('D302 appends only fresh condition and false strayed to owned NPCs through ev
   const text = JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-18', state: { city: source.city, outside: source.outside } });
   expect(persistence.deserializeWorldSessionSave(text)).toStrictEqual({ success: true, state: { city: wanted.city, outside: wanted.outside } });
   for (const key of ['condition', 'strayed']) {
-    const bad = old(); if (key === 'condition') Object.assign(bad.npcs[0], { condition: fresh() }); else Object.assign(bad.npcs[0].ntr, { strayed: false });
+    const bad = old(); if (key === 'condition') Object.assign(bad.npcs[0], { condition: v19Condition(bad.npcs[0]) }); else Object.assign(bad.npcs[0].ntr, { strayed: false });
     const beforeBad = JSON.stringify(bad); expect(required<(raw: unknown, week: number) => unknown>('upgradeV18Session')(bad, 7)).toBeNull(); expect(JSON.stringify(bad)).toBe(beforeBad);
   }
 });
@@ -81,10 +82,10 @@ it.each([14, 15, 16, 17])('D303 reaches v19 from all frozen and occupied v%i sav
     const bytes = readFileSync(new URL(name, folder), 'utf8'), input = JSON.parse(bytes);
     if (name === 'new-game.json') {
       const result = required<(raw: unknown) => core.TileTrialState | null>('upgradeV' + version + 'City')(input.state);
-      expect(result?.society?.rulesetId).toBe('tile-society-19');
+      expect(result?.society?.rulesetId).toBe('tile-society-20');
     } else {
       const result = persistence.deserializeCharacterLifeSave(bytes); expect(result.success).toBe(true);
-      if (!result.success) throw Error(result.error.message); expect(result.state.city.society!.rulesetId).toBe('tile-society-19');
+      if (!result.success) throw Error(result.error.message); expect(result.state.city.society!.rulesetId).toBe('tile-society-20');
     }
     expect(readFileSync(new URL(name, folder), 'utf8')).toBe(bytes);
   }
@@ -98,8 +99,8 @@ it.each([14, 15, 16, 17])('D303 reaches v19 from all frozen and occupied v%i sav
   if (version === 14) { Reflect.deleteProperty(source.player, 'needs'); Reflect.deleteProperty(source.city.society, 'mansion'); for (const npc of source.npcs) for (const key of ['room', 'role', 'training']) Reflect.deleteProperty(npc.household, key); }
   const text = encode(source, version), result = persistence.deserializeCharacterLifeSave(text); expect(result.success).toBe(true);
   if (!result.success) throw Error(result.error.message);
-  expect(result.state.city.society!.rulesetId).toBe('tile-society-19'); expect(result.state.profiles).toStrictEqual(source.profiles);
-  for (const npc of result.state.npcs) { expect(npc.condition).toStrictEqual(fresh()); expect(npc.ntr.strayed).toBe(false); }
+  expect(result.state.city.society!.rulesetId).toBe('tile-society-20'); expect(result.state.profiles).toStrictEqual(source.profiles);
+  for (const npc of result.state.npcs) { expect(npc.condition).toStrictEqual(fresh(npc.life.lust)); expect(npc.ntr.strayed).toBe(false); }
   expect(encode(source, version)).toBe(text); expect(persistence.deserializeCharacterLifeSave(encode(source, 13))).toStrictEqual(OLD);
 });
 it('D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows', () => {
@@ -118,7 +119,7 @@ it('D304 refuses corrupt portable v18 and keeps original text, descriptors and s
   let reads = 0; const source = old(); Object.defineProperty(source.npcs[0], 'body', { enumerable: true, get() { reads++; throw Error('getter'); } });
   expect(required<(raw: unknown, week: number) => unknown>('upgradeV18Session')(source, 7)).toBeNull(); expect(reads).toBe(0);
   const current = upgrade(old()); current.npcs[0].condition.parts.hand.wear = 101;
-  expect(persistence.deserializeCharacterLifeSave(encode(current, 19))).toStrictEqual(INVALID);
+  expect(persistence.deserializeCharacterLifeSave(encode(current, 20))).toStrictEqual(INVALID);
   const rows = records(old()), before = JSON.stringify(rows);
   expect(() => persistence.recordsToSession(rows.filter(r => !(r.table === 'world' && r.id === 'bonds')))).toThrow('Invalid store record: world:bonds');
   const brokenCity = structuredClone(rows), city = brokenCity.find(r => r.table === 'city')!; Reflect.set(city.value as object, 'tiles', null);
@@ -153,7 +154,7 @@ it('D305 preserves midweek refusal, planned encounter and raised auction, then r
   };
   expect(replay()).toStrictEqual(replay()); expect(encode(source)).toBe(bytes); expect(JSON.stringify(rows)).toBe(stored);
 });
-it('D306 round trips the exact U011 100-NPC workload with maximal condition below 1 MiB', () => {
+it('D306 round trips the exact U011 100-NPC workload with maximal condition and fourteen worn pieces below 1 MiB', () => {
   required('upgradeV18Session');
   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Synthetic Keeper' });
   if (!made.success) throw Error(made.error.message);
@@ -176,6 +177,12 @@ it('D306 round trips the exact U011 100-NPC workload with maximal condition belo
     for (const part of parts) npc.condition.parts[part] = { wear: 100, worn: 3, permanent: true, load: Number.MAX_SAFE_INTEGER, careWeek: 40 };
     npc.condition.marks = Array.from({ length: 5 }, () => ({ region: 'armpit', kind: 'scratch', untilWeek: 44 }));
     npc.condition.perfume = { kind: 'fresh', untilWeek: 43 }; npc.condition.surgeryWeek = 40;
+    Object.assign(npc.condition, { lustOpen: 100, pheromoneUntil: 42, berserkUntil: 42, bookWeek: 40, loveGain: 10, doses: { lust: 40, love: 40, berserker: 40, mindbreak: 40 } });
+    const { items } = state.city.society!;
+    items.equipped[npc.character.id] = Object.fromEntries(['common-weapon-npc', 'common-earrings-npc', 'common-necklace-npc', 'common-ring-npc', 'common-hand-npc', 'common-top-npc',
+      'common-bottom-npc', 'common-shoes-npc', 'nipple-barbell', 'bullet-vibrator', 'gem-buttplug', 'mouth-gag', 'satin-panties', 'satin-bra'].map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
+    const gear = (slot: core.GearSlot) => ({ itemId: items.equipped[npc.character.id][slot]!.id, weeks: 1000 });
+    npc.condition.gear = { nipple: gear('nipple'), vagina: gear('vagina'), anus: gear('anus'), mouth: gear('mouth') };
   }
   const encoded = persistence.serializeCharacterLifeSave(state); expect(encoded.success).toBe(true); if (!encoded.success) throw Error(encoded.error.message);
   const bytes = Buffer.byteLength(encoded.text); expect(bytes).toBeLessThanOrEqual(1048576); console.info('P7DESC_D306_SAVE_SIZE_BYTES=' + bytes);

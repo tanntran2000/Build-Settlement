@@ -7,7 +7,7 @@ const seed = (() => {
   for (let n = 0; n < 100_000; n++) if ([1,2,3].every(week => itemRandom(n,week,'find')()*10_000 >= 4100)) return n;
   throw Error('No three-week no-find seed');
 })();
-function life(inventory = 50, storage = 10) {
+function life(inventory = 50, storage = 20) {
   const made = createCharacterLifeSession(seed,{...structuredClone(DEFAULT_PLAYER_DRAFT),currentName:'Keeper'});
   if (!made.success) throw Error(made.error.message);
   const s = made.value, items = s.city.society!.items;
@@ -25,10 +25,10 @@ function action(s: CharacterLifeSessionState,type: string,fields: Record<string,
 const end = (s: CharacterLifeSessionState) => action(s,'END_WEEK',{expectedWeek:s.city.world.week});
 const legendary = (s: CharacterLifeSessionState) => [...s.city.society!.items.inventory,...s.city.society!.items.storage.map(e=>e.item)].filter(i=>ITEM_CATALOG[i.defId].rarity==='legendary');
 
-it('keeps a reached reward pending at 50/10, then delivers it exactly once after space is freed', () => {
+it('keeps a reached reward pending at 50/20, then delivers it exactly once after space is freed', () => {
   let s = life(); s.city.society!.items.goals.rebellionSeen = true;
   const first = end(s), items = first.next.city.society!.items;
-  expect(items.inventory).toHaveLength(50); expect(items.storage).toHaveLength(10); expect(items.nextItemId).toBe(61);
+  expect(items.inventory).toHaveLength(50); expect(items.storage).toHaveLength(20); expect(items.nextItemId).toBe(71);
   expect(items.goals.calm).toBe(true); expect(items.goals.pending).toEqual(['calm']);
   expect(legendary(first.next)).toEqual([]); expect(first.report!.items.legendary).toBeNull();
   expect(first.report!.items.pendingLegendary).toEqual(['calm']); expect(isItemsState(items,['player'])).toBe(true);
@@ -36,7 +36,7 @@ it('keeps a reached reward pending at 50/10, then delivers it exactly once after
   s = action(s,'DESTROY_ITEM',{itemId:s.city.society!.items.inventory.at(-1)!.id}).next;
   const second = end(s), delivered = second.report!.items.legendary!;
   expect(delivered).toMatchObject({goal:'calm'}); expect(ITEM_CATALOG[delivered.defId].rarity).toBe('legendary');
-  expect(second.next.city.society!.items.inventory.at(-1)).toEqual({id:61,defId:delivered.defId});
+  expect(second.next.city.society!.items.inventory.at(-1)).toEqual({id:71,defId:delivered.defId});
   expect(Object.hasOwn(second.next.city.society!.items.goals,'pending')).toBe(false);
   expect(second.report!.items.pendingLegendary).toBeUndefined();
   const third = end(action(second.next,'NEXT_WEEK').next);
@@ -60,9 +60,9 @@ it('delivers waiting goals in order while two slots exist and chooses distinct u
   expect(a.report!.items.pendingLegendary).toBeUndefined();
 });
 it('uses temporary storage for a waiting reward when the inventory is full', () => {
-  const s = life(50,9); Object.assign(s.city.society!.items.goals,{calm:true,pending:['calm']});
+  const s = life(50,19); Object.assign(s.city.society!.items.goals,{calm:true,pending:['calm']});
   const r = end(s), last = r.next.city.society!.items.storage.at(-1)!;
-  expect(last).toEqual({item:{id:60,defId:r.report!.items.legendary!.defId},expiresWeek:1+ITEM_TRIAL.storageWeeks});
+  expect(last).toEqual({item:{id:70,defId:r.report!.items.legendary!.defId},expiresWeek:1+ITEM_TRIAL.storageWeeks});
   expect(r.next.city.society!.items.inventory).toHaveLength(50);
   expect(Object.hasOwn(r.next.city.society!.items.goals,'pending')).toBe(false);
 });
@@ -77,7 +77,7 @@ it('can deliver a reached reward into space freed by expiry earlier in the same 
   const s = life(); s.city.society!.items.goals.rebellionSeen = true; s.city.society!.items.storage[0].expiresWeek = 1;
   const r = end(s);
   expect(r.report!.items.expired).toEqual(['common-ring']); expect(r.report!.items.legendary).toMatchObject({goal:'calm'});
-  expect(legendary(r.next)).toHaveLength(1); expect(r.next.city.society!.items.storage).toHaveLength(10);
+  expect(legendary(r.next)).toHaveLength(1); expect(r.next.city.society!.items.storage).toHaveLength(20);
   expect(Object.hasOwn(r.next.city.society!.items.goals,'pending')).toBe(false);
 });
 it('accepts a canonical, nonempty pending goal list and preserves the legacy absent form', () => {

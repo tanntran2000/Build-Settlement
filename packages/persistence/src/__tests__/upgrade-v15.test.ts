@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
+import { withV20, withV20City, withoutV20 } from '@haven/core/testing/npcs';
 import * as persistence from '../index.js';
 const D1_CONDITION = {"parts":{"hand":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"mouth":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"breast":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"vagina":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"ass":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null}},"marks":[],"perfume":null,"surgeryWeek":null,"basics":{"rags":true,"bra":true,"panties":true}};
 
@@ -39,7 +40,7 @@ function upgrader(): Upgrade {
   return value as Upgrade;
 }
 function v15(state: core.CharacterLifeSessionState): Session {
-  const old = structuredClone(state) as Session;
+  const old = withoutV20(structuredClone(state)) as Session;
   (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
   Reflect.deleteProperty(old.player, 'actions'); Reflect.deleteProperty(old.player, 'road'); Reflect.deleteProperty(old, 'bonds');
   for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'interaction'); for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(npc, key); }
@@ -47,11 +48,11 @@ function v15(state: core.CharacterLifeSessionState): Session {
 }
 function expectedV17(old: core.CharacterLifeSessionState): Session {
   const next = structuredClone(old) as Session, week = next.city.world.week;
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-20');
   next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null }; Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
   for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
   for (const npc of next.npcs) Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters), condition: structuredClone(D1_CONDITION) });
-  return { city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session;
+  return withV20({ city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session);
 }
 function restoreV15(next: core.CharacterLifeSessionState): string {
   return JSON.stringify(v15(next));
@@ -69,13 +70,14 @@ it('upgrades each v15 fixture to v17 with only version and appended interaction 
     const bytes = source(name), old = parse(bytes), before = JSON.stringify(old.state);
     const decoded = persistence.deserializeCharacterLifeSave(bytes);
     expect(decoded.success, name).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
-    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-19');
+    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-20');
     const expected = expectedV17(old.state);
     expect(decoded.state).toStrictEqual(expected);
     expect(Object.keys(decoded.state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road']);
-    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-19', state: expected });
+    const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-20', state: expected });
     expect(exportText(decoded.state)).toBe(wanted);
-    expect(Buffer.byteLength(wanted, 'utf8') - Buffer.byteLength(bytes, 'utf8')).toBe(101);
+    const shelf = `,"drugShelf":${JSON.stringify(expected.city.society!.items.drugShelf)}`;
+    expect(Buffer.byteLength(wanted, 'utf8') - Buffer.byteLength(bytes, 'utf8') - shelf.length).toBe(101);
     expect(restoreV15(decoded.state)).toBe(before);
     expect(JSON.stringify(old.state)).toBe(before); expect(source(name)).toBe(bytes);
     const rows = persistence.sessionToRecords('v15', old.state), rowsBefore = JSON.stringify(rows);
@@ -87,7 +89,7 @@ it('upgrades each v15 fixture to v17 with only version and appended interaction 
   const worldText = JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-15', state: oldWorld });
   const world = persistence.deserializeWorldSessionSave(worldText);
   expect(world.success).toBe(true); if (!world.success) throw Error(world.error.message);
-  expect(world.state).toStrictEqual({ ...oldWorld, city: { ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-19' } } });
+  expect(world.state).toStrictEqual({ ...oldWorld, city: withV20City({ ...oldWorld.city, society: { ...oldWorld.city.society, rulesetId: 'tile-society-20' } }) });
   expect(Object.keys(world.state)).toStrictEqual(['city', 'outside']);
   expect(JSON.stringify(oldWorld)).toBe(JSON.stringify({ city: cityOnly.state, outside: parse(source('life-new-game.json')).state.outside }));
 });

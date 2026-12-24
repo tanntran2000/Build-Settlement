@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { createSocietyState, LAW_IDS, lawTerms, type LawId } from '@haven/core';
+import { createSocietyState, drawDrugShelf, LAW_IDS, lawTerms, type LawId } from '@haven/core';
 import { deserializeCharacterLifeSave } from '@haven/persistence';
 import { expect, it, vi } from 'vitest';
 import { resolveLawGold, resolveLawPromiseWeek } from '../law-week.js';
@@ -154,7 +154,8 @@ it('preserves the law-free five-week gameplay pin and determinism',()=>{
     "research": false,
     "rebellionSeen": false,
     "authorityStreak": 0
-  }
+  },
+  "drugShelf": drawDrugShelf(s.city.world.worldMetadata.worldSeed, 6)
 }});
  const expectedSettlements=structuredClone(old.city.world.settlements) as typeof s.city.world.settlements;
  expectedSettlements[s.city.world.activeSettlementId!].inventory.gold += (120000 - 45000) - 15000;

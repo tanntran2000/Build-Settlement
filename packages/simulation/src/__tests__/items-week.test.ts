@@ -104,7 +104,7 @@ it('loses a find before expiring full storage, without spending gold or allocati
   const control = structuredClone(s), nextId = s.society!.items.nextItemId;
   const r = runTileTrialWeek(s); runTileTrialWeek(control);
   expect(r.items.found).toMatchObject({ stored: false, lost: true });
-  expect(r.items.expired).toEqual(Array(10).fill('common-ring'));
+  expect(r.items.expired).toEqual(Array(20).fill('common-ring'));
   expect(s.society!.items.storage).toEqual([]); expect(s.society!.items.nextItemId).toBe(nextId);
   expect(s.world.settlements).toEqual(control.world.settlements);
 });

@@ -30,10 +30,23 @@ const EXPECTED = {
   workGroups: { field: ['farm', 'processor', 'sheep-pasture', 'herb-garden'], labour: ['logging', 'mine', 'quarry'],
     craft: ['workshop', 'weaver', 'smithy'], trade: ['town-market', 'town-hall'],
     guard: ['watch-house', 'military-barracks'], care: ['hospital', 'drug-store'] },
+  gear: { arousalCap: 8, piercingEvery: 4, light: { stress: 2, stressCap: 6, underwearStress: 1 }, underwearConsent: 2,
+    gag: { obedience: 1, negotiation: -20 }, longWeek: 4, wear: 3, wearCap: 74, takeOff: { base: 40, perObedience: 0.3, min: 10 } },
+  boredom: { enabled: false, work: { stress: 2, obedience: -1 }, casual: { stress: 1 }, takeOff: { base: 30, perObedience: 0.2, min: 10 } },
+  lust: { longWear: 1, drift: 1, riseMin: 5, percentPerPoint: 10, capPercent: 60, pheromoneWeeks: 2 },
+  potions: { 'lust-potion': { arousal: 30, lust: 5 }, 'love-potion': { affection: 10, consent: 10 },
+    'berserker-potion': { combat: 10, weeks: 2, stressAfter: 15 },
+    'mindbreak-potion': { obedience: 20, mind: 15, trust: -15, resentment: 10, stress: 20 } },
+  books: { lightStress: 3, 'lust-book': { lust: 5, part: 'vagina', sexExp: 5 }, 'perverse-book': { mind: 5, part: 'ass', sexExp: 5 }, 'magic-book': { skill: 3 } },
+  condoms: { 'magic-condom': { lust: 1, arousal: 10 } }, stones: { 'rose-quartz': 5, 'maiden-pearl': -5 },
+  drugStore: { always: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'condom', 'water', 'purple-powder', 'black-powder'],
+    hospital: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion'], shelf: { common: 2, rare: 1, epic: 1 }, steelBps: 600 },
   text: { harassment: 'Men bothered {names} at work this week.',
     warn: '{name}: one more week without rest and her {part} will not recover by itself.',
     permanent: '{name}: her {part} will not recover without strong medicine or surgery.',
-    exposed: '{name} spent the week {state}.', stray: 'Went looking for a man at the {venue}' },
+    exposed: '{name} spent the week {state}.', stray: 'Went looking for a man at the {venue}',
+    takeOff: '{name} took off her {item}: she hated it.', bored: '{name} took off her Casual clothes: they bored her.',
+    pheromone: '{name} smells of desire: her Lust rose fast.', berserk: '{name}: the Berserker Potion wore off.' },
 } satisfies NpcConditionCatalog;
 
 function changed(path: string, value: unknown): unknown {
@@ -71,7 +84,8 @@ it.each([[25, 25, 75], [50, 25, 75], [25, 75, 50]])('D102 rejects unordered wear
   rejects(changed('wear.levels', levels), 'wear.levels', 'expected strictly ascending levels');
 });
 const percentages = ['marks.harassmentPercent', 'scent.alluring.harassmentPercent', 'harassment.basePercent',
-  'harassment.perExposure', 'harassment.capPercent', 'horny.strayPercent', 'horny.perWeekPercent', 'horny.strayCapPercent'];
+  'harassment.perExposure', 'harassment.capPercent', 'horny.strayPercent', 'horny.perWeekPercent', 'horny.strayCapPercent',
+  'gear.takeOff.base', 'gear.takeOff.min', 'boredom.takeOff.base', 'lust.percentPerPoint', 'lust.capPercent'];
 it.each(percentages)('D103 rejects out of range percentages at %s', path => {
   for (const bad of [-1, 101, 0.5, NaN, Infinity])
     rejects(changed(path, bad), path, 'expected integer in [0, 100]');
@@ -100,6 +114,7 @@ it('D107 rejects increasing sale factors', () => {
 const templates = [
   ['harassment', ['{names}']], ['warn', ['{name}', '{part}']], ['permanent', ['{name}', '{part}']],
   ['exposed', ['{name}', '{state}']], ['stray', ['{venue}']],
+  ['takeOff', ['{name}', '{item}']], ['bored', ['{name}']], ['pheromone', ['{name}']], ['berserk', ['{name}']],
 ] as const;
 it.each(templates)('D108 requires every documented placeholder in %s', (key, tokens) => {
   for (const token of tokens)
@@ -141,6 +156,14 @@ it.each([
   ['missing.lifelong.trust', Infinity, 'missing.lifelong.trust', 'expected integer'],
   ['care.clearsPermanent', ['unknown'], 'care.clearsPermanent.0', 'expected ointment-1 | ointment-2 | ointment-3'],
   ['care.perfume.fresh-perfume', 'unknown', 'care.perfume.fresh-perfume', 'expected fresh'],
+  ['gear.wearCap', 75, 'gear.wearCap', 'expected below the last wear level'],
+  ['gear.takeOff.perObedience', 1.5, 'gear.takeOff.perObedience', 'expected number in [0, 1]'],
+  ['gear.gag.negotiation', 1, 'gear.gag.negotiation', 'expected integer in [-100, 0]'],
+  ['boredom.enabled', 1, 'boredom.enabled', 'expected boolean'],
+  ['books.lust-book.part', 'mouth', 'books.lust-book.part', 'expected vagina'],
+  ['drugStore.hospital', ['heal-potion-1'], 'drugStore.hospital', 'expected goods of the Drug Store'],
+  ['drugStore.steelBps', 10001, 'drugStore.steelBps', 'expected integer in [0, 10000]'],
+  ['drugStore.shelf.rare', 0, 'drugStore.shelf.rare', 'expected integer > 0'],
   ['sale.levelBps.0', -1, 'sale.levelBps.0', 'expected integer >= 0'],
 ] as const)('D109 rejects unknown keys sparse arrays and unsafe values: %s', (path, value, errorPath, rule) => {
   const raw = changed(path, value), before = structuredClone(raw);

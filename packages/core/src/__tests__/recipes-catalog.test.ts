@@ -16,7 +16,7 @@ const load = () => {
   return JSON.parse(readFileSync(new URL('../data/recipes.json',import.meta.url),'utf8'));
 };
 it('has exactly one non-Legendary wearable per slot, tier and wearer, except the seven NPC sets per tier', () => {
-  const wearables=Object.values(core.ITEM_CATALOG).filter(d=>d.slot&&d.rarity!=='legendary');
+  const wearables=Object.values(core.ITEM_CATALOG).filter(d=>d.slot&&!d.intimate&&d.rarity!=='legendary');
   expect(wearables).toHaveLength(72);
   // NPC sets: one per work group plus one lewd set, in every tier.
   for(const slot of slots)for(const rarity of tiers)for(const kind of ['player','npc'])expect(wearables.filter(d=>d.slot===slot&&d.rarity===rarity&&d.kind===kind)).toHaveLength(slot==='set'&&kind==='npc'?7:1);
@@ -59,7 +59,7 @@ it('prefixes all 32 new definitions for their wearer with straight apostrophes',
 });
 it('assigns every material to its approved family', () => {
   for(const [family,ids] of Object.entries(families))for(const id of ids)expect(core.ITEM_CATALOG[id].family).toBe(family);
-  expect(Object.values(core.ITEM_CATALOG).filter(d=>d.category==='material')).toHaveLength(15);
+  expect(Object.values(core.ITEM_CATALOG).filter(d=>d.category==='material'&&d.building)).toHaveLength(15);
 });
 it.each([
   ['missing family','iron',undefined,'items.json#iron.family: expected metal | mineral | cloth | herb | paper'],
@@ -111,8 +111,13 @@ it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store', 
 });
 it('pins RECIPES and the exact CRAFT_TRIAL decision', () => {
   load();expect(hash(core.RECIPES)).toBe('8c14ae1a6025a0bf54b43fb2065f04ee1ee07069c796ed8dd2de5b8d1ba2bcd5');
-  expect(hash(core.CRAFT_TRIAL)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
-  expect(core.CRAFT_TRIAL).toEqual({marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}});
+  // P6-C adds the intimate slots, the fees by output and the brews; the earlier decision keeps its hash.
+  const intimate={nipple:'metal',vagina:'paper',anus:'paper',mouth:'paper',bra:'cloth',panties:'cloth'};
+  const fixed={condom:1000,'purple-paint':1000,'magic-condom':3000,dildo:3000,'black-paint':1000,buttplug:1000,'gem-buttplug':10000,book:1000,'magic-book':8000,'lust-book':3000,'perverse-book':3000,
+    'nipple-ring':1000,'mouth-gag':1000,'bullet-vibrator':1000,'lace-bra':1000,'lace-panties':1000,'lust-potion':2000,'love-potion':2000,'berserker-potion':2000,'mindbreak-potion':8000};
+  const earlier={marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}};
+  expect(hash(earlier)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
+  expect(core.CRAFT_TRIAL).toEqual({...earlier,slotFamily:{...slotFamily,...intimate},fees:{...earlier.fees,fixed},brews:['lust-potion','love-potion','berserker-potion','mindbreak-potion']});
 });
 it('looks up the output rarity of each recipe and refuses an unknown id', () => {
   load();expect(core.recipeOutputTier).toBeTypeOf('function');
