@@ -1,0 +1,442 @@
+diff --git a/packages/core/src/condition/__tests__/gear.test.ts b/packages/core/src/condition/__tests__/gear.test.ts
+new file mode 100644
+index 00000000..fafd3eb3
+--- /dev/null
++++ b/packages/core/src/condition/__tests__/gear.test.ts
+@@ -0,0 +1,118 @@
++import { beforeEach, expect, it, vi } from 'vitest';
++import * as core from '../../index.js';
++import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
++
++// Boredom ships switched off until the shop sells underwear, so these cases switch it on.
++const trial = vi.hoisted(() => ({ boredom: false }));
++vi.mock('../catalog.js', async load => {
++  const real = await load<{ NPC_CONDITION: core.NpcConditionCatalog }>(), { boredom } = real.NPC_CONDITION;
++  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return trial.boredom || boredom.enabled; } } } };
++});
++beforeEach(() => { trial.boredom = false; });
++type S = core.CharacterLifeSessionState;
++const none = { arousal: 0, stress: 0, obedience: 0 };
++function fixture(ids: readonly string[] = [], mind = 50, basics = { rags: true, bra: true, panties: true }): S {
++  const made = core.createCharacterLifeSession(42, { ...structuredClone(core.DEFAULT_PLAYER_DRAFT), currentName: 'Synthetic Keeper' });
++  if (!made.success) throw Error(made.error.message);
++  const s = withNpcs(made.value, NPC_TEST_KEYS.slice(0, 1)), npc = s.npcs[0], items = s.city.society!.items;
++  if (ids.length) items.equipped[npc.character.id] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
++  npc.condition = { ...core.freshCondition(), basics }; npc.life.mind = mind;
++  expect(core.isLiveCharacterLifeSessionState(s), 'valid fixture').toBe(true);
++  return s;
++}
++const week = (s: S) => core.gearWeek(s, s.npcs[0]);
++// The piece has been on for this many closed weeks.
++function wornFor(s: S, slot: core.GearSlot, weeks: number): S {
++  const npc = s.npcs[0]; npc.condition.gear[slot] = weeks ? { itemId: s.city.society!.items.equipped[npc.character.id][slot]!.id, weeks } : null; return s;
++}
++const three = ['gem-barbell', 'gem-buttplug', 'dildo'], sensual = ['silk-bra', 'silk-panties'], casual = ['common-top-npc', 'common-bottom-npc'];
++
++it('C2_G01 Arousal: the sum for a Dark NPC, half of it rounded up for the others, at most 8', () => {
++  const totals = (mind: number) => [week(fixture(['buttplug'], mind)), week(fixture(['buttplug', 'dildo'], mind)), week(wornFor(fixture(three, mind), 'nipple', 16))].map(row => row.arousal);
++  expect(totals(60)).toStrictEqual([2, 5, 8]); expect(totals(59)).toStrictEqual([1, 3, 6]); expect(totals(0)).toStrictEqual([1, 3, 6]);
++  expect(week(fixture(['used-condom'], 60))).toStrictEqual({ ...none, arousal: 1 }); expect(week(fixture(sensual, 60))).toStrictEqual(none); expect(week(fixture([], 60))).toStrictEqual(none);
++});
++it('C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a changed piece starts again', () => {
++  for (const [defId, max] of [['nipple-ring', 3], ['nipple-barbell', 4], ['gem-barbell', 5]] as const) for (let closed = 0; closed < 24; closed++)
++    expect(week(wornFor(fixture([defId], 60), 'nipple', closed)).arousal, `${defId} week ${closed + 1}`).toBe(Math.min(max, 1 + Math.floor(closed / 4)));
++  const s = wornFor(fixture(['nipple-ring'], 60), 'nipple', 12); s.npcs[0].condition.gear.nipple!.itemId++; expect(week(s).arousal).toBe(1);
++  // A toy never grows.
++  expect(week(wornFor(fixture(['buttplug'], 60), 'anus', 40)).arousal).toBe(2);
++});
++it('C2_G03 Stress for a Light NPC only: 2 for each piece up to 6, and 1 more for each piece of underwear', () => {
++  const four = ['bullet-vibrator', 'buttplug', 'mouth-gag', 'nipple-ring'], stress = (ids: readonly string[], mind = 39) => week(fixture(ids, mind)).stress;
++  expect([stress(['buttplug']), stress(four), stress([...four, 'lace-bra', 'lace-panties']), stress(['used-condom']), stress(['silk-bra'])]).toStrictEqual([2, 6, 8, 2, 1]);
++  for (const mind of [40, 60]) expect(stress([...four, ...sensual], mind)).toBe(0);
++});
++it('C2_G04 sensual underwear counts as the basic piece it lies over, and changes nothing else', () => {
++  for (const rags of [true, false]) for (const bra of [true, false]) for (const panties of [true, false]) {
++    const basics = { rags, bra, panties }, plain = core.npcOutfit(fixture([], 50, basics), fixture([], 50, basics).npcs[0]);
++    const s = fixture(sensual, 50, basics), covered = fixture([], 50, { ...basics, bra: true });
++    expect(core.npcOutfit(s, s.npcs[0])).toStrictEqual({ ...plain, braless: false, pantieless: false, exposure: core.npcOutfit(covered, covered.npcs[0]).exposure });
++    expect(s.npcs[0].condition.basics).toStrictEqual(basics);
++  }
++  const s = fixture(['silk-bra'], 50, { rags: true, bra: false, panties: false }); expect(core.npcOutfit(s, s.npcs[0])).toMatchObject({ exposure: 2, braless: false, pantieless: true, naked: false });
++});
++it('C2_G05 underwear adds 2 to the consent for Intimacy for each piece, and nothing for a Date', () => {
++  const chance = (ids: readonly string[], action: 'date' | 'intimacy') => { const s = fixture(ids), npc = s.npcs[0];
++    Object.assign(npc.character.relationshipToPlayer, { affection: 30, attraction: 0, resentment: 0 }); Object.assign(npc.life, { lust: 20, stress: 0 }); npc.household.obedience = 0;
++    Object.assign(npc.character.emotions, { shame: 0, jealousy: 0 }); return core.consentChance(s, npc, action).percent; };
++  const base = chance([], 'intimacy'), date = chance([], 'date'); expect(base).toBeGreaterThan(5); expect(base).toBeLessThan(90);
++  expect([chance(['lace-bra'], 'intimacy') - base, chance(sensual, 'intimacy') - base, chance(three, 'intimacy') - base]).toStrictEqual([2, 4, 0]); expect(chance(sensual, 'date')).toBe(date);
++  const s = fixture(sensual); expect(core.underwear(s, s.npcs[0])).toStrictEqual({ pieces: 2, beauty: 12 });
++});
++it('C2_G06 a gag gives obedience and costs 20 negotiation at the posts of the Trade group only', () => {
++  expect(week(fixture(['mouth-gag'], 50))).toStrictEqual({ arousal: 1, stress: 0, obedience: 1 });
++  const s = fixture(['mouth-gag', 'buttplug']); expect(core.isGagged(s, s.npcs[0])).toBe(true); const other = fixture(['buttplug', 'dildo', 'nipple-ring']); expect(core.isGagged(other, other.npcs[0])).toBe(false);
++  const skills = { management: 50, technical: 50, medical: 50, combat: 50, negotiation: 50 }, gag = [core.ITEM_CATALOG['mouth-gag']];
++  for (const post of Object.values(core.NPC_CONDITION.workGroups).flat()) expect(core.effectiveSkills(skills, gag, null, post), post).toStrictEqual({ ...skills, negotiation: ['town-market', 'town-hall'].includes(post) ? 30 : 50 });
++  expect(core.effectiveSkills(skills, gag, null)).toStrictEqual(skills); expect(core.effectiveSkills({ ...skills, negotiation: 12 }, gag, null, 'town-hall').negotiation).toBe(0);
++  expect(core.effectiveSkills({ ...skills, negotiation: 98 }, [...gag, core.ITEM_CATALOG['rare-trade-set']], null, 'town-hall').negotiation).toBe(80);
++});
++it('C2_G07 boredom gives nothing while it is switched off', () => {
++  expect(core.NPC_CONDITION.boredom.enabled).toBe(false);
++  for (const ids of [['common-set-npc'], casual, []]) { const s = fixture(ids, 100); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress: 0, obedience: 0, casual: false }); }
++});
++it.each<[string, readonly string[], number, boolean, [number, number, boolean]]>([
++  ['a Work set', ['common-set-npc'], 60, true, [2, -1, false]], ['a Work set, Mind 59', ['common-set-npc'], 59, true, [0, 0, false]],
++  ['a Work set over one sensual piece', ['common-set-npc', 'lace-panties'], 60, true, [0, 0, false]], ['a Work set and a toy', ['common-set-npc', 'dildo'], 60, true, [2, -1, false]],
++  ['plain Casual', casual, 60, true, [1, 0, true]], ['Casual with an epic top', ['epic-top-npc', 'common-bottom-npc'], 60, true, [0, 0, false]],
++  ['only a top over rags', ['common-top-npc'], 60, true, [0, 0, false]], ['plain Casual without a bra', casual, 60, false, [0, 0, false]],
++  ['rags', [], 60, true, [0, 0, false]], ['a Lewd set', ['common-lewd-set'], 60, true, [0, 0, false]],
++])('C2_G08 boredom switched on: %s', (_name, ids, mind, bra, [stress, obedience, takesOff]) => {
++  trial.boredom = true; const s = fixture(ids, mind, { rags: true, bra, panties: true }); expect(core.boredomWeek(s, s.npcs[0])).toStrictEqual({ stress, obedience, casual: takesOff });
++});
++it('C2_G09 the chance to take a piece off falls with obedience and never goes below 10', () => {
++  const npc = fixture().npcs[0], at = (rule: 'takeOff' | 'boredom') => [0, 50, 100].map(obedience => { npc.household.obedience = obedience; return core.takeOffPercent(npc, rule); });
++  expect(at('takeOff')).toStrictEqual([40, 25, 10]); expect(at('boredom')).toStrictEqual([30, 20, 10]);
++});
++it('C2_G10 the preview shows one piece for this NPC, and the real age of a worn piercing', () => {
++  const light = fixture([], 39); light.npcs[0].household.obedience = 50; const see = (s: S, defId: string) => core.gearPreview(s, s.npcs[0], defId);
++  expect(see(light, 'buttplug')).toStrictEqual({ arousal: 1, stress: 2, takeOff: 25 }); expect(see(light, 'silk-bra')).toStrictEqual({ arousal: 0, stress: 1, takeOff: 25 });
++  const dark = wornFor(fixture(['gem-barbell'], 60), 'nipple', 8);
++  expect(see(dark, 'gem-barbell')).toStrictEqual({ arousal: 3, stress: 0, takeOff: null }); expect(see(dark, 'nipple-ring')).toStrictEqual({ arousal: 1, stress: 0, takeOff: null });
++  expect(see(dark, 'common-top-npc')).toStrictEqual({ arousal: 0, stress: 0, takeOff: null });
++});
++it('C2_G11 long wear: no rest, 3 a week up to 74, and never a step towards permanent', () => {
++  const part = (wear: number, worn = 0, load = 0) => ({ wear, worn, permanent: false, load, careWeek: null }), long = (p: core.PartCondition, harassments = 0) => core.applyWearWeek(p, harassments, true, true);
++  for (const [from, to] of [[0, 3], [70, 73], [72, 74], [74, 74], [75, 75], [80, 80]]) expect(long(part(from))).toStrictEqual(part(to));
++  // People first: they may reach the last level, and then the piece adds nothing.
++  expect(long(part(70), 1)).toStrictEqual({ ...part(80), worn: 1 }); expect(long(part(80, 2, 2))).toStrictEqual({ ...part(80), worn: 3 }); expect(long(part(80, 2))).toStrictEqual(part(80));
++  expect(long({ ...part(80), permanent: true })).toStrictEqual({ ...part(80), permanent: true });
++  expect(core.applyWearWeek(part(40), 0, true)).toStrictEqual(part(38));
++});
++it('C2_G12 the smell of desire: after perfume and Heavy, before Mind', () => {
++  const npc = fixture([], 20).npcs[0]; expect(core.npcScent(npc, false)).toBe('pleasant'); npc.condition.pheromoneUntil = 9; expect(core.npcScent(npc, false)).toBe('alluring');
++  for (const part of Object.values(npc.condition.parts)) part.wear = 50; expect(core.npcScent(npc, false)).toBe('heavy');
++  npc.condition.perfume = { kind: 'fresh', untilWeek: 9 }; expect(core.npcScent(npc, false)).toBe('pleasant');
++});
++it('C2_G13 pieces she takes off keep their id, fill the inventory first and leave the owners in order', () => {
++  const s = fixture(['buttplug', 'lace-bra']), id = s.npcs[0].character.id, items = s.city.society!.items, [plug] = Object.values(items.equipped[id]);
++  items.equipped = { [id]: items.equipped[id], player: { weapon: { id: plug.id + 1, defId: 'common-weapon' } } }; items.equipped[id].bra!.id = plug.id + 2; items.nextItemId = plug.id + 3;
++  expect(core.isItemsState(items, ['player', id])).toBe(true); const before = structuredClone(items), next = core.takeOffItems(items, id, ['anus'], 5)!;
++  expect(core.isItemsState(next, ['player', id])).toBe(true); expect(Object.keys(next.equipped)).toStrictEqual(['player', id]); expect(next.inventory).toStrictEqual([plug]); expect(items).toStrictEqual(before);
++  expect(Object.keys(core.takeOffItems(items, id, ['anus', 'bra'], 5)!.equipped)).toStrictEqual(['player']);
++  const cap = core.ITEM_TRIAL; items.nextItemId = 1000; items.inventory = Array.from({ length: cap.inventoryCap }, (_, i) => ({ id: 100 + i, defId: 'common-weapon' }));
++  expect(core.takeOffItems(items, id, ['anus'], 5)!.storage).toStrictEqual([{ item: plug, expiresWeek: 5 + cap.storageWeeks }]);
++  items.storage = Array.from({ length: cap.storageCap }, (_, i) => ({ item: { id: 200 + i, defId: 'common-ring' }, expiresWeek: 9 })); expect(core.takeOffItems(items, id, ['anus'], 5)).toBeNull();
++});
+diff --git a/packages/simulation/src/__tests__/guard-bot-self.test.ts b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+index bb8d1463..05654f76 100644
+--- a/packages/simulation/src/__tests__/guard-bot-self.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+@@ -567,6 +567,22 @@ it('E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane throu
+   });
+ });
+ 
++it.each<[string, string | null, (next: S) => void]>([
++  ['the real result', null, () => {}],
++  ['a week too many', 'NPC gear weeks do not follow what she wore.', next => { next.npcs[0].condition.gear.anus!.weeks++; }],
++  ['a missing record', 'NPC gear weeks do not follow what she wore.', next => { next.npcs[0].condition.gear.anus = null; }],
++  ['a record without a piece', 'NPC gear weeks do not follow what she wore.', next => { next.npcs[0].condition.gear.mouth = { itemId: 1, weeks: 1 }; }],
++  ['a lost piece', 'An NPC lost or gained a worn piece at End Week.', next => { next.city.society!.items.equipped = {}; }],
++  ['an old opening Lust', 'NPC opening Lust was not recorded at End Week.', next => { next.npcs[0].condition.lustOpen = (next.npcs[0].life.lust + 1) % 101; }],
++])('C2_GUARD_GEAR checks End Week through checkStep: %s', (_name, message, change) => {
++  const before = mainFixture('hall-39', 1), npc = before.npcs[0], items = before.city.society!.items, id = items.nextItemId++;
++  npc.life.mind = 50; items.equipped = { [npc.character.id]: { anus: { id, defId: 'buttplug' } } }; npc.condition.gear.anus = { itemId: id, weeks: 4 };
++  const result = execution.executeCharacterLifeCommand(before, { type: 'END_WEEK', expectedRevision: before.city.revision, expectedWeek: before.city.world.week });
++  if (!result.success) throw Error(result.error.message); expect(result.next.npcs[0].condition.gear.anus).toStrictEqual({ itemId: id, weeks: 5 });
++  const next = structuredClone(result.next); next.npcs = next.npcs.map(row => structuredClone(row)); change(next); expect(isLiveCharacterLifeSessionState(next)).toBe(true);
++  expect(bot().properties.checkStep(before, snapshot(before), { ...result, next }, false)).toStrictEqual(message && { property: 'P1', step: 0, message });
++});
++
+ it('E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41', async () => {
+   const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js'), { run } = bot();
+   const value: unknown = Reflect.get(run, 'createNtrTierTracker');
+diff --git a/packages/simulation/src/__tests__/guard-bot/properties.ts b/packages/simulation/src/__tests__/guard-bot/properties.ts
+index d957bd80..eb13beb8 100644
+--- a/packages/simulation/src/__tests__/guard-bot/properties.ts
++++ b/packages/simulation/src/__tests__/guard-bot/properties.ts
+@@ -52,6 +52,26 @@ export function checkHeadcount(before: CharacterLifeSessionState, raw: unknown,
+     : failure('P1', `Headcount components disagree with ${type} budget.`);
+ }
+ 
++// Independent oracle for what an NPC wears over End Week: one closed week for each piece, and no piece lost.
++export function checkGear(before: CharacterLifeSessionState, next: CharacterLifeSessionState): GuardFailure | null {
++  const slots = ['nipple', 'vagina', 'anus', 'mouth'] as const, items = next.city.society!.items;
++  const free = new Set([...items.inventory, ...items.storage.map(row => row.item)].map(item => item.id));
++  for (const npc of next.npcs) {
++    const id = npc.character.id, old = before.npcs.find(row => row.character.id === id);
++    const worn = before.city.society!.items.equipped[id] ?? {}, kept = new Set(Object.values(items.equipped[id] ?? {}).map(item => item.id));
++    if (!old) return failure('P1', 'An NPC arrived during End Week.');
++    for (const slot of slots) {
++      const item = worn[slot], record = old.condition.gear[slot], closed = npc.condition.gear[slot];
++      if (item ? closed?.itemId !== item.id || closed.weeks !== (record?.itemId === item.id ? record.weeks + 1 : 1) : closed !== null)
++        return failure('P1', 'NPC gear weeks do not follow what she wore.');
++    }
++    if (Object.values(worn).some(item => !kept.has(item.id) && !free.has(item.id)) || [...kept].some(item => !Object.values(worn).some(row => row.id === item)))
++      return failure('P1', 'An NPC lost or gained a worn piece at End Week.');
++    if (npc.condition.lustOpen !== npc.life.lust) return failure('P1', 'NPC opening Lust was not recorded at End Week.');
++  }
++  return null;
++}
++
+ // This checker has no run position; the loop attaches its one-based step.
+ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
+   result: CharacterLifeCommandResult | { thrown: unknown }, observe: boolean): GuardFailure | null {
+@@ -60,6 +80,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
+       return failure('P1', 'Successful command returned an invalid live session.');
+     const ntrFailure = checkNtrInvariants(result.next);
+     if (ntrFailure) return ntrFailure;
++    const gearFailure = result.next.city.world.week === before.city.world.week + 1 ? checkGear(before, result.next) : null;
++    if (gearFailure) return gearFailure;
+     if (result.next.city.phase === 'planning') {
+       try {
+         const decoded = deserializeCharacterLifeSave(saveText(result.next));
+diff --git a/packages/simulation/src/__tests__/npc-gear-balance.test.ts b/packages/simulation/src/__tests__/npc-gear-balance.test.ts
+new file mode 100644
+index 00000000..eb13a699
+--- /dev/null
++++ b/packages/simulation/src/__tests__/npc-gear-balance.test.ts
+@@ -0,0 +1,33 @@
++import { expect, it, vi } from 'vitest';
++import * as core from '@haven/core';
++import { runBodyStep } from '../npc-body-week.js';
++import { runNpcLifeWeek } from '../npc-life-week.js';
++import { populate, town } from './acquisition-fixture.js';
++
++const trial = vi.hoisted(() => ({ boredom: false }));
++vi.mock('../../../core/src/condition/catalog.js', async load => {
++  const real = await load<Pick<typeof import('@haven/core'), 'NPC_CONDITION'>>();
++  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...real.NPC_CONDITION.boredom, get enabled() { return trial.boredom; } } } };
++});
++const outfits = [['common-set-npc'], ['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'], []] as const;
++// Twenty separate workers at one post for 60 weeks: the share of NPC-weeks without work.
++function share(seed: number, boredom: boolean, mind?: number): number {
++  trial.boredom = boredom; const s = town(seed); populate(s, Array<string>(20).fill('estate-2')); const first = s.city.world.week, items = s.city.society!.items; let off = 0;
++  for (const [index, n] of s.npcs.entries()) {
++    n.condition = core.freshCondition(n.life.lust); n.ntr = core.emptyNtr(); n.postTileId = 'field-1'; if (mind !== undefined) n.life.mind = mind;
++    const ids = outfits[index % outfits.length]; if (ids.length) items.equipped[n.character.id] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
++  }
++  for (let week = first; week < first + 60; week++) {
++    s.city.world.week = week; const worked = new Set(s.npcs.filter(n => n.life.working).map(n => n.character.id));
++    s.npcs = runNpcLifeWeek(s.npcs, { week: week + 1, authority: 50 }).npcs;
++    runBodyStep(s, { week: week + 1, seed, worked }, { cityGain: 0, harassed: new Map(), encounters: new Set() });
++    off += s.npcs.filter(n => !n.life.working).length;
++  }
++  return off / (20 * 60);
++}
++const mean = (boredom: boolean, mind?: number) => { let sum = 0; for (let seed = 0; seed < 10; seed++) sum += share(seed, boredom, mind); return sum / 10; };
++it('C2_B01 without any new item 20 posted NPCs work as before, and boredom costs at most 5 points', () => {
++  const without = mean(false), bored = mean(true), dark = mean(true, 80), darkWithout = mean(false, 80), points = (bored - without) * 100;
++  console.log('C2_BALANCE ' + JSON.stringify({ npcs: 20, seeds: [0, 9], weeks: 60, without, bored, points, allDark: { without: darkWithout, bored: dark, points: (dark - darkWithout) * 100 } }));
++  expect(Math.abs(points)).toBeLessThanOrEqual(5);
++}, 30_000);
+diff --git a/packages/simulation/src/__tests__/npc-gear-week.test.ts b/packages/simulation/src/__tests__/npc-gear-week.test.ts
+new file mode 100644
+index 00000000..12c3fdb2
+--- /dev/null
++++ b/packages/simulation/src/__tests__/npc-gear-week.test.ts
+@@ -0,0 +1,174 @@
++import { afterEach, beforeEach, expect, it, vi } from 'vitest';
++import * as core from '@haven/core';
++import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
++import { executeCharacterLifeCommand } from '../character-life-command.js';
++import { runBodyStep } from '../npc-body-week.js';
++import { populate, stock, town } from './acquisition-fixture.js';
++
++const mocks = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number), boredom: false }));
++vi.mock('../../../core/src/world/npc-life.js', async load => {
++  const real = await load<typeof import('@haven/core')>(); mocks.random = real.npcLifeRandom;
++  return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
++});
++vi.mock('../../../core/src/condition/catalog.js', async load => {
++  const real = await load<Pick<typeof import('@haven/core'), 'NPC_CONDITION'>>(), { boredom } = real.NPC_CONDITION;
++  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return mocks.boredom || boredom.enabled; } } } };
++});
++type S = core.CharacterLifeSessionState;
++const casual = ['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'];
++function fixture(ids: readonly string[] = [], life: Partial<core.NpcLife> = {}, count = 1): S {
++  const s = town(42); populate(s, Array<string>(count).fill('estate-2'));
++  Object.assign(stock(s), { gold: 1_000_000_000, food: 1_000_000_000, wheat: 1_000_000_000, wood: 1_000_000_000, iron: 1_000_000_000 });
++  s.player.actions = core.createPlayerActionLog(s.city.world.week, false); s.player.purse.moneyMilli = 0;
++  for (const n of s.npcs) {
++    n.body = {}; n.ntr = core.emptyNtr(); n.interaction = core.createNpcInteraction(); n.postTileId = null; n.household.notice = null; n.household.obedience = 50;
++    if (n.household.contract) n.household.contract.weeksLeft = 1000;
++    Object.assign(n.character.relationshipToPlayer, { affection: 39, attraction: 39, trust: 80, resentment: 0 });
++    Object.assign(n.life, { stress: 20, mind: 50, working: true, arousal: 0, lust: 30, lustBase: 30, ...life });
++    n.condition = core.freshCondition(n.life.lust); n.character.needs.intimacy = 100; n.character.needs.recognition = 100;
++    n.life.history = { counters: {}, recent: [] }; n.life.hobbies = ['reading', 'cooking'];
++  }
++  if (ids.length) wearing(s, ids);
++  expect(core.isLiveCharacterLifeSessionState(s), 'valid adult Planning fixture').toBe(true); return s;
++}
++const items = (s: S) => s.city.society!.items, her = (s: S) => s.npcs[0], idOf = (s: S) => her(s).character.id;
++const worn = (s: S) => Object.values(items(s).equipped[idOf(s)] ?? {}).map(item => item.defId);
++function wearing(s: S, ids: readonly string[]): void {
++  items(s).equipped[idOf(s)] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items(s).nextItemId++, defId }]));
++}
++function ok(s: S, type: string, fields: Record<string, unknown> = {}) {
++  const r = executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields });
++  if (!r.success) throw Error(type + ': ' + r.error.code + ' ' + r.error.message); return r;
++}
++const refused = (s: S, type: string, fields: Record<string, unknown>) => { const r = executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields }); return r.success ? null : r.error; };
++const end = (s: S) => ok(s, 'END_WEEK', { expectedWeek: s.city.world.week });
++const week = (s: S) => ok(end(s).next, 'NEXT_WEEK').next;
++const lines = (r: ReturnType<typeof end>) => (r.report!.interactions?.body ?? []).filter(row => ['takeOff', 'bored', 'pheromone'].includes(row.line));
++// Fixed draws for the salts that start like one of these; every other stream stays real. 'never' is a draw that refuses.
++function rolls(fixed: Record<string, readonly number[]>): string[] {
++  const seen: string[] = [];
++  vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => {
++    const key = Object.keys(fixed).find(start => salt.startsWith(start + ':')), real = mocks.random!(seed, salt); let index = 0;
++    if (/^(takeoff|bored|pheromone):/.test(salt)) seen.push(salt);
++    return key ? () => fixed[key][index++] ?? 0 : real;
++  });
++  return seen;
++}
++const never = { takeoff: [0.999999], bored: [0.999999], pheromone: [0.999999] };
++beforeEach(() => { mocks.boredom = false; vi.mocked(core.npcLifeRandom).mockReset(); vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
++afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
++
++it('C2_W01 End Week adds what she wears: a Dark and a Light NPC against the same week without it', () => {
++  rolls(never);
++  const change = (ids: readonly string[], mind: number) => { const bare = her(end(fixture([], { mind })).next), dressed = her(end(fixture(ids, { mind })).next);
++    return [dressed.life.arousal - bare.life.arousal, dressed.life.stress - bare.life.stress, dressed.household.obedience - bare.household.obedience]; };
++  expect(change(['buttplug', 'dildo', 'mouth-gag'], 70)).toStrictEqual([7, 0, 1]); expect(change(['buttplug', 'dildo', 'mouth-gag', 'lace-bra'], 20)).toStrictEqual([4, 7, 1]);
++});
++it('C2_W02 the gain comes after the horny rule of that week', () => {
++  const s = fixture(['gem-buttplug'], { mind: 70, arousal: 75 }); her(s).character.relationshipToPlayer.affection = 90;
++  const first = end(s).next; expect(her(first).life.arousal).toBe(82); expect(her(first).life.history.counters['self-relief']).toBeUndefined();
++  const second = end(ok(first, 'NEXT_WEEK').next).next; expect(her(second).life.history.counters['self-relief']).toBe(1); expect(her(second).life.arousal).toBe(46);
++});
++it('C2_W03 a Date counts the beauty of the outfit and of the underwear together', () => {
++  const affection = (ids: readonly string[]) => { const s = fixture(ids); Object.assign(her(s).character.relationshipToPlayer, { affection: 60, attraction: 100 }); s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'brothel', level: 1, workers: 0, enabled: true };
++    rolls({ act: [0] }); const r = ok(s, 'NPC_ACTION', { npcId: idOf(s), action: 'date', venue: 'brothel' }).next; expect(r.player.actions.entries[0].outcome).toBe('done'); return her(r).character.relationshipToPlayer.affection; };
++  const bare = affection([]), outfit = ['rare-top', 'rare-bottom', 'rare-shoes']; expect([affection(outfit) - bare, affection([...outfit, 'silk-bra', 'silk-panties']) - bare]).toStrictEqual([1, 3]);
++});
++it('C2_W04 with the gag on, Talk and Intimacy with the mouth are refused and nothing changes', () => {
++  const gagged = { code: 'GAGGED', message: 'She cannot answer with the gag on.' }, s = fixture(['mouth-gag']), npcId = idOf(s), before = JSON.stringify(s);
++  expect(refused(s, 'NPC_ACTION', { npcId, action: 'talk' })).toStrictEqual(gagged); expect(refused(s, 'NPC_ACTION', { npcId, action: 'intimacy', part: 'mouth' })).toStrictEqual(gagged); expect(JSON.stringify(s)).toBe(before);
++  for (const part of ['hand', 'breast', 'vagina', 'ass']) expect(refused(s, 'NPC_ACTION', { npcId, action: 'intimacy', part }), part).toBeNull();
++  expect(refused(s, 'NPC_ACTION', { npcId, action: 'praise' })).toBeNull();
++  const other = fixture(['buttplug', 'dildo', 'nipple-ring']); expect(refused(other, 'NPC_ACTION', { npcId, action: 'intimacy', part: 'vagina' })).toBeNull(); expect(refused(other, 'NPC_ACTION', { npcId, action: 'talk' })).toBeNull();
++  // Put on while a refusal is open: it cannot be forced, but it can be accepted.
++  s.player.actions.entries = [{ seq: 0, action: 'intimacy', npcId, outcome: 'refused' }]; s.player.actions.pending = { seq: 0, action: 'intimacy', npcId, part: 'mouth' };
++  expect(core.canForce(her(s))).toBe(true);
++  expect(refused(s, 'ANSWER_REFUSAL', { choice: 'force' })).toStrictEqual(gagged); expect(refused(s, 'ANSWER_REFUSAL', { choice: 'accept' })).toBeNull();
++});
++it('C2_W16 her own request with the mouth is refused under a gag, and every other answer stays open', () => {
++  const s = fixture(['mouth-gag']), npcId = idOf(s), answer = (choice: string, part?: string) => refused(s, 'ANSWER_NOTICE', { npcId, choice, ...(part && { part }) }); her(s).household.notice = 'request';
++  expect(answer('accept', 'mouth')).toStrictEqual({ code: 'GAGGED', message: 'She cannot answer with the gag on.' }); expect([answer('accept', 'hand'), answer('decline')]).toStrictEqual([null, null]);
++  items(s).equipped = {}; expect(answer('accept', 'mouth')).toBeNull();
++});
++it('C2_W05 a Light NPC takes off exactly one piece, drawn at random, and it lies in the inventory with its id', () => {
++  const pieces = ['buttplug', 'lace-bra', 'nipple-ring', 'used-condom'], chance = 0.25;
++  for (const [index, defId] of pieces.entries()) {
++    const s = fixture([...pieces, 'common-set-npc'], { mind: 39 }), item = Object.values(items(s).equipped[idOf(s)])[index]; rolls({ takeoff: [chance - 0.001, (index + 0.5) / pieces.length] });
++    const r = end(s); expect(items(r.next).inventory).toStrictEqual([item]); expect(worn(r.next)).toStrictEqual([...pieces.filter(id => id !== defId), 'common-set-npc']);
++    expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'takeOff', text: `${her(s).character.name} took off her ${core.ITEM_CATALOG[defId].name}: she hated it.` }]);
++  }
++  const kept = fixture(pieces, { mind: 39 }); rolls({ takeoff: [chance] }); expect(worn(end(kept).next)).toStrictEqual(pieces);
++  for (const mind of [40, 80]) { const seen = rolls({ takeoff: [0] }); expect(worn(end(fixture(pieces, { mind })).next)).toStrictEqual(pieces); expect(seen).toStrictEqual([]); }
++  const seen = rolls({ takeoff: [0] }); expect(worn(end(fixture(['common-set-npc'], { mind: 10 })).next)).toStrictEqual(['common-set-npc']); expect(seen).toStrictEqual([]);
++});
++it('C2_W06 at 25 % she takes a piece off in 22 to 28 % of 2,000 seeded weeks', () => {
++  const npc = her(fixture()); let hits = 0; npc.household.obedience = 50; const percent = core.takeOffPercent(npc, 'takeOff'); expect(percent).toBe(25);
++  for (let at = 0; at < 2000; at++) if (mocks.random!(42, `takeoff:${at + 1}:${npc.character.id}`)() < percent / 100) hits++;
++  expect(hits / 2000).toBeGreaterThan(0.22); expect(hits / 2000).toBeLessThan(0.28);
++});
++it('C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set', () => {
++  mocks.boredom = true; const always = { bored: [0] }; rolls(always); const s = fixture([...casual, 'buttplug'], { mind: 60 }), r = end(s);
++  expect(worn(r.next)).toStrictEqual(['buttplug']); expect(items(r.next).inventory.map(item => item.defId)).toStrictEqual(casual);
++  expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'bored', text: `${her(s).character.name} took off her Casual clothes: they bored her.` }]);
++  const bare = fixture(casual, { mind: 60 }); her(bare).condition.basics.rags = false; expect(worn(end(bare).next)).toStrictEqual(casual);
++  for (const ids of [['common-set-npc'], [...casual, 'lace-bra'], ['epic-top-npc', 'common-bottom-npc']]) expect(worn(end(fixture(ids, { mind: 60 })).next)).toStrictEqual(ids);
++  rolls({ bored: [0.2] }); expect(worn(end(fixture(casual, { mind: 60 })).next)).toStrictEqual(casual);
++});
++it('C2_W08 with a full inventory a piece goes to the storage; with both full she keeps it on and nobody hears of it', () => {
++  rolls({ takeoff: [0, 0] }); const fill = (storage: number) => { const s = fixture(['buttplug'], { mind: 10 }), rows = items(s);
++    rows.inventory = Array.from({ length: core.ITEM_TRIAL.inventoryCap }, () => ({ id: rows.nextItemId++, defId: 'common-ring' }));
++    rows.storage = Array.from({ length: storage }, () => ({ item: { id: rows.nextItemId++, defId: 'common-ring' }, expiresWeek: s.city.world.week + 9 })); return s; };
++  const s = fill(core.ITEM_TRIAL.storageCap - 1), stored = end(s); expect(worn(stored.next)).toStrictEqual([]); expect(lines(stored)).toHaveLength(1);
++  expect(items(stored.next).storage[0]).toStrictEqual({ item: { id: 1, defId: 'buttplug' }, expiresWeek: stored.next.city.world.week + core.ITEM_TRIAL.storageWeeks });
++  const full = fill(core.ITEM_TRIAL.storageCap), r = end(full); expect(worn(r.next)).toStrictEqual(['buttplug']); expect(lines(r)).toStrictEqual([]); expect(items(r.next).inventory).toStrictEqual(items(full).inventory);
++});
++it('C2_W09 the weeks of a piece go on when it comes off and on inside one week, and start again after a week without it', () => {
++  rolls(never); let s = fixture(['buttplug']); const npcId = idOf(s), [plug] = Object.values(items(s).equipped[npcId]), record = () => her(s).condition.gear.anus;
++  for (let closed = 1; closed <= 3; closed++) { s = week(s); expect(record()).toStrictEqual({ itemId: plug.id, weeks: closed }); }
++  const off = () => { s = ok(s, 'UNEQUIP_ITEM', { characterId: npcId, slot: 'anus' }).next; }, on = () => { s = ok(s, 'EQUIP_ITEM', { characterId: npcId, itemId: plug.id }).next; };
++  off(); on(); off(); on(); expect(record()!.weeks).toBe(3); s = week(s); expect(record()).toStrictEqual({ itemId: plug.id, weeks: 4 }); expect(her(s).condition.parts.ass.wear).toBe(3);
++  off(); s = week(s); expect(record()).toBeNull(); on(); s = week(s); expect(record()).toStrictEqual({ itemId: plug.id, weeks: 1 });
++  // Another piece in the same slot has its own weeks.
++  items(s).inventory.push({ id: items(s).nextItemId++, defId: 'gem-buttplug' }); s = ok(s, 'EQUIP_ITEM', { characterId: npcId, itemId: items(s).nextItemId - 1 }).next; s = week(s); expect(record()).toStrictEqual({ itemId: items(s).nextItemId - 1, weeks: 1 });
++});
++it('C2_W10 a Buttplug alone: nothing for 3 weeks, 3 wear from the 4th, 74 from the 28th, never permanent in 200 weeks', () => {
++  rolls(never); let s = fixture(['buttplug']);
++  for (let closed = 1; closed <= 200; closed++) {
++    // Two weeks of the whole game, then the body step alone: a city left alone for years meets its own crises.
++    if (closed <= 2) s = week(s); else { runBodyStep(s, { week: s.city.world.week + 1, seed: 42 }, { cityGain: 0, harassed: new Map(), encounters: new Set() }); s.city.world.week++; } const { ass, ...rest } = her(s).condition.parts; expect([closed, ass.wear, ass.worn, ass.permanent]).toStrictEqual([closed, closed < 4 ? 0 : Math.min(74, 3 * (closed - 3)), 0, false]);
++    if (closed % 50 === 0) expect(Object.values(rest).every(part => part.wear === 0)).toBe(true);
++  }
++}, 30_000);
++it('C2_W11 each slot wears its own part, and a part worn by people does not rest under a piece', () => {
++  rolls(never); const s = fixture(['nipple-ring', 'dildo', 'buttplug', 'mouth-gag', 'lace-bra']), npc = her(s);
++  for (const [slot, item] of Object.entries(items(s).equipped[idOf(s)])) if (slot !== 'bra') npc.condition.gear[slot as core.GearSlot] = { itemId: item.id, weeks: 3 };
++  const next = her(end(s).next).condition.parts; expect(Object.entries(next).map(([part, row]) => [part, row.wear])).toStrictEqual([['hand', 0], ['mouth', 3], ['breast', 3], ['vagina', 3], ['ass', 3]]);
++  const used = fixture(['buttplug']); her(used).condition.gear.anus = { itemId: 1, weeks: 9 }; Object.assign(her(used).condition.parts.ass, { wear: 80, worn: 2 });
++  expect(her(end(used).next).condition.parts.ass).toStrictEqual({ wear: 80, worn: 0, permanent: false, load: 0, careWeek: null });
++});
++it('C2_W12 Lust: back to her base without stimulation, still in weeks 1 to 3 with a toy, up from the 4th', () => {
++  rolls(never); const lust = (s: S) => her(end(s).next).life.lust;
++  expect([lust(fixture([], { lust: 50 })), lust(fixture([], { lust: 30 })), lust(fixture([], { lust: 20 })), lust(fixture(['silk-bra'], { lust: 50 })), lust(fixture(['used-condom'], { lust: 50 }))]).toStrictEqual([49, 30, 20, 49, 50]);
++  let s = fixture(['buttplug'], { lust: 50 }); for (const expected of [50, 50, 50, 51, 52]) { s = week(s); expect(her(s).life.lust).toBe(expected); }
++  const top = fixture(['buttplug', 'nipple-ring'], { lust: 100 }); for (const [slot, itemId] of [['anus', 1], ['nipple', 2]] as const) her(top).condition.gear[slot] = { itemId, weeks: 8 }; expect(lust(top)).toBe(100); her(top).life.lust = 60; expect(lust(top)).toBe(61);
++  const dosed = fixture([], { lust: 50 }); her(dosed).condition.doses.lust = dosed.city.world.week; expect(lust(dosed)).toBe(50); her(dosed).condition.doses.lust!--; expect(lust(dosed)).toBe(49);
++  const act = fixture([], { lust: 50 }); rolls({ ...never, act: [0] }); const after = ok(act, 'NPC_ACTION', { npcId: idOf(act), action: 'intimacy', part: 'hand' }).next; expect(her(after).life.lust).toBe(52); expect(lust(after)).toBe(52);
++});
++it('C2_W13 pheromone: 10 % for each point from 5 on, at most 60 %, measured against the start of the week', () => {
++  const smells = (rise: number, draw: number) => { const s = fixture([], { lust: 50, lustBase: 50 }); her(s).condition.lustOpen = 50 - rise; const seen = rolls({ pheromone: [draw] }), r = end(s);
++    expect(seen).toHaveLength(rise < 5 ? 0 : 1); expect(her(r.next).condition.lustOpen).toBe(50); return lines(r).length === 1; };
++  expect([smells(4, 0), smells(5, 0.499), smells(5, 0.5), smells(6, 0.599), smells(6, 0.6), smells(10, 0.599), smells(10, 0.6)]).toStrictEqual([false, true, false, true, false, true, false]);
++});
++it('C2_W14 pheromone makes a Mind 20 NPC Alluring for the two weeks that open, not the third', () => {
++  const opened = (wear: number) => { rolls({ pheromone: [0] }); let s = fixture([], { lust: 50, lustBase: 50, mind: 20 }); her(s).condition.lustOpen = 40; for (const part of Object.values(her(s).condition.parts)) part.wear = wear;
++    const r = end(s); expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'pheromone', text: `${her(s).character.name} smells of desire: her Lust rose fast.` }]); s = ok(r.next, 'NEXT_WEEK').next;
++    const scents = [core.npcScent(her(s), false)]; for (let i = 0; i < 2; i++) { s = week(s); scents.push(core.npcScent(her(s), false)); } return scents; };
++  expect(opened(0)).toStrictEqual(['alluring', 'alluring', 'pleasant']); expect(opened(60)[0]).toBe('heavy');
++});
++it('C2_W15 the same commands give the same state, also from a save made before End Week, and nobody else changes', () => {
++  const pieces = ['buttplug', 'nipple-ring', 'lace-bra', ...casual], s = fixture(pieces, { mind: 20, lust: 50 }, 3); her(s).condition.lustOpen = 40; her(s).household.obedience = 0;
++  const saved = serializeCharacterLifeSave(s); if (!saved.success) throw Error(saved.error.message); const loaded = deserializeCharacterLifeSave(saved.text); if (!loaded.success) throw Error(loaded.error.message);
++  let one = s, two = structuredClone(s), three = loaded.state as S; for (let i = 0; i < 8; i++) { one = week(one); two = week(two); three = week(three); expect(two).toStrictEqual(one); expect(three).toStrictEqual(one); }
++  const own = Object.values(items(s).equipped[idOf(s)]).map(item => item.id), off = items(one).inventory.filter(item => own.includes(item.id)); expect(off.length).toBeGreaterThan(0); expect(off.length + worn(one).length).toBe(pieces.length);
++  const bare = structuredClone(s); items(bare).equipped = {}; const others = (state: S) => state.npcs.slice(1); expect(others(end(s).next)).toStrictEqual(others(end(bare).next));
++});
+diff --git a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+index f5f41749..39feb8ce 100644
+--- a/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
++++ b/packages/simulation/src/__tests__/npc-interaction-consent.test.ts
+@@ -268,7 +268,7 @@ it('answering a paid Date does not recheck a changed Tavern',()=>{ // C032
+   let s=tavern(fixture(1,seedFor(2,0,'force',72,true)));s=pending(s);s=ok(s,'SET_ENABLED',{tileId:'service-1',enabled:false}).next;const a=ok(s,'ANSWER_REFUSAL',{choice:'force'}).next;expect([npc(a).character.relationshipToPlayer.affection,npc(a).life.stress,npc(a).life.mind,a.player.actions.entries.length,a.player.actions.entries[0].outcome]).toStrictEqual([50,40,54,1,'forced']);
+ });
+ it('Date affection feeds the next P7-A halving decision',()=>{ // C033
+-  const s=winDate();npc(s).character.relationshipToPlayer.affection=65;npc(s).postTileId='field-1';s.city.society!.order.authority=100;const a=act(imported(s),'date');expect([npc(a).character.relationshipToPlayer.affection,npc(a).life.stress]).toStrictEqual([70,40]);const r=end(a);expect(r.next.city.society!.order.authority>=70).toBe(true);expect([npc(r.next).life.stress,npc(r.next).life.working]).toStrictEqual([42,true]);expect(r.report!.interactions).toStrictEqual({actions:[{npcId:npc(s).character.id,action:'date',outcome:'done'}],requests:[npc(s).character.id],expired:[],arcs:[{npcId:npc(s).character.id,stage:1,road:null}]});
++  const s=winDate();npc(s).character.relationshipToPlayer.affection=65;npc(s).condition.lustOpen=npc(s).life.lust;npc(s).postTileId='field-1';s.city.society!.order.authority=100;const a=act(imported(s),'date');expect([npc(a).character.relationshipToPlayer.affection,npc(a).life.stress]).toStrictEqual([70,40]);const r=end(a);expect(r.next.city.society!.order.authority>=70).toBe(true);expect([npc(r.next).life.stress,npc(r.next).life.working]).toStrictEqual([42,true]);expect(r.report!.interactions).toStrictEqual({actions:[{npcId:npc(s).character.id,action:'date',outcome:'done'}],requests:[npc(s).character.id],expired:[],arcs:[{npcId:npc(s).character.id,stage:1,road:null}]});
+ });
+ it('force costs precede the lifelong notice check',()=>{ // C034
+   const s=winDate();npc(s).character.relationshipToPlayer.affection=70;npc(s).household.obedience=50;Object.assign(npc(s).life,{lust:0,arousal:0});expect(npc(end(act(imported(s),'date')).next).household.notice).toBe('lifelong');
+diff --git a/packages/ui/src/__tests__/report-letters.test.ts b/packages/ui/src/__tests__/report-letters.test.ts
+index 1de3f2db..284d84b5 100644
+--- a/packages/ui/src/__tests__/report-letters.test.ts
++++ b/packages/ui/src/__tests__/report-letters.test.ts
+@@ -563,6 +563,14 @@ it('renders one Household upkeep row with paid and optional unpaid amounts', ()
+   expect(rows(report(), 'steward').filter(row => row.label === 'Household upkeep')).toStrictEqual([]);
+ });
+ 
++it('C2_UI01 what she did with her clothes and her scent goes under her own name', async () => {
++  const { interactionReportGroups } = await import('../report-letters.js');
++  const npcs = [{ character: { id: 'npc-a', name: 'Ada' } }, { character: { id: 'npc-b', name: 'Bea' } }] as unknown as Parameters<typeof interactionReportGroups>[1];
++  const body = [{ npcId: 'npc-b', line: 'takeOff' as const, text: 'Bea took off her Buttplug: she hated it.' }, { npcId: 'npc-a', line: 'bored' as const, text: 'Ada took off her Casual clothes: they bored her.' },
++    { npcId: 'npc-b', line: 'pheromone' as const, text: 'Bea smells of desire: her Lust rose fast.' }];
++  const groups = interactionReportGroups({ interactions: { actions: [], requests: [], expired: [], body } }, npcs);
++  expect(JSON.stringify(groups[0])).toContain(body[1].text); expect(JSON.stringify(groups[0])).not.toContain('Bea took'); for (const row of [body[0], body[2]]) expect(JSON.stringify(groups[1])).toContain(row.text); expect(groups).toHaveLength(2);
++});
+ it('D2_UI01 body rows put Household first and keep named rows in id order, with empty and absent controls', async () => {
+   const { interactionReportGroups } = await import('../report-letters.js');
+   const npcs = [{ character: { id: 'b', name: 'B' } }, { character: { id: 'a', name: 'A' } }];

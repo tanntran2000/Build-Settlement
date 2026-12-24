@@ -16,3 +16,7 @@ Later, not in P6-C: NPCs who buy and use items by themselves (needs an allowance
 **How to apply:** A PR over about 1,500 changed lines without fixtures goes back to him before it is opened. Next free review task: TASK-40.
 
 **C1 is PR #160**, head `6250e515`. Tân: "Giữ một PR C1" and "Duyệt thêm 2 file" (`npc-body-week.ts`, `world/npc.ts`), both 2026-12-24. TASK-37 FAIL, fix-2, TASK-38 FAIL on an older gap, TASK-39 PASS; gates, smoke 635 and CI green. Evidence `docs/verification/p6c-c1-pr160/`. It waits for G5; then G6 and C2. In C2 measure End Week with 100 NPCs who wear 14 pieces (limit 50 ms). Later small task: the standalone `executeWorldNpcCityCommand` End Week leaves ended values on NPCs (tests only call it).
+
+**C1 is closed:** merged 2026-12-24 as `c19d4a18`, G6 PASS (tracker on `docs/codex-orchestrator-handoff`, `359d7653`).
+
+**C2** (weekly rules) was drafted in the cloud and sent to the T3 Builder on 2026-12-24: brief `carry-over/briefs/p6c-c2-tuf.md`, patches `carry-over/p6c-c2-local/`, branch `feat/p6c-c2`, plan Correction 3. Tân: "Duyệt thêm 1 file" (`household-week.ts`). Next for the Orchestrator: Tester pass, the usual 500-seed bot run, PR, TASK-40 in a new Codex thread. For C3: decide how to store which book she read (`bookWeek` alone does not say it was the Lust Book); the Dark-only boredom cost is 8.1 points.
