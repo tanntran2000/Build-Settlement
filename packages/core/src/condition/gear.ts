@@ -27,7 +27,7 @@ export function wornGear(session: City, npc: WorldNpc): WornGear[] {
 // Weeks in a row with this very piece, the open week included. Another piece starts at 1.
 export function gearWeeks(npc: WorldNpc, slot: Slot, itemId: number): number {
   const record = isGearSlot(slot) ? npc.condition.gear[slot] : null;
-  return record?.itemId === itemId ? record.weeks + 1 : 1;
+  return record?.itemId === itemId ? Math.min(Number.MAX_SAFE_INTEGER, record.weeks + 1) : 1;
 }
 function arousalOf(intimate: IntimateItem, weeks: number): number {
   return intimate.type !== 'piercing' ? intimate.arousal
@@ -41,8 +41,8 @@ export function isGagged(session: City, npc: WorldNpc): boolean {
   return wornGear(session, npc).some(row => row.slot === 'mouth');
 }
 // One closed week of the pieces she wears at End Week, without boredom.
-export function gearWeek(session: City, npc: WorldNpc): { arousal: number; stress: number; obedience: number } {
-  const rules = NPC_CONDITION.gear, worn = wornGear(session, npc), pieces = worn.filter(row => row.intimate.type !== 'underwear');
+export function gearWeek(session: City, npc: WorldNpc, worn: readonly WornGear[] = wornGear(session, npc)): { arousal: number; stress: number; obedience: number } {
+  const rules = NPC_CONDITION.gear, pieces = worn.filter(row => row.intimate.type !== 'underwear');
   const arousal = pieces.reduce((sum, row) => sum + arousalOf(row.intimate, gearWeeks(npc, row.slot, row.item.id)), 0);
   const stress = isLight(npc) ? Math.min(rules.light.stressCap, pieces.length * rules.light.stress) + (worn.length - pieces.length) * rules.light.underwearStress : 0;
   return { arousal: Math.min(rules.arousalCap, felt(npc, arousal)), stress, obedience: worn.some(row => row.slot === 'mouth') ? rules.gag.obedience : 0 };
