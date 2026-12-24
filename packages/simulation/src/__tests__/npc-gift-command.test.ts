@@ -2,7 +2,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import * as core from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import { careAvailability } from '../npc-care-command.js';
-import { giftAvailability } from '../npc-gift-command.js';
+import { executeGiftCommand, giftAvailability } from '../npc-gift-command.js';
 import { runTileTrialWeek } from '../tile-trial-week.js';
 import { command, populate, stock, succeeded, town } from './acquisition-fixture.js';
 
@@ -254,4 +254,49 @@ it('C3_A01 five checks for a card with 100 NPCs copy nothing and take less than 
   const check = () => [weak, middle, strong].map(itemId => careAvailability(many, 'APPLY_CARE', { type: 'APPLY_CARE', ...at, itemId, part: 'hand' })).concat(careAvailability(many, 'SURGERY', { type: 'SURGERY', ...at, tileId: HOSPITAL, part: 'hand' }), giftAvailability(many, { type: 'GIVE_ITEM', ...at, itemId: potion }));
   expect(check()).toStrictEqual([null, null, null, null, null]); const times = Array.from({ length: 21 }, () => { const start = performance.now(); check(); return performance.now() - start; }).sort((a, b) => a - b);
   expect(copy).not.toHaveBeenCalled(); copy.mockRestore(); expect(times[10]).toBeLessThan(5); console.log('C3_CHECK_MS ' + times[10].toFixed(3));
+});
+
+const MAX = Number.MAX_SAFE_INTEGER, BROKEN = { code: 'EXECUTION_ERROR', message: 'The action failed validation; the original session was preserved.' };
+it('C3_F01 a Love Potion never reaches the wages or the post of the closing week', () => {
+  const s = succeeded(edit(clinic(), next => {
+    hold(next, 'love-potion'); Object.assign(feels(next), { affection: 35, attraction: 40 }); her(next).character.skills.combat = 80; her(next).ntr.letGo = true;
+    tile(next, 'service-2').building = { typeId: 'watch-house', level: 1, workers: 0, enabled: true };
+  }), 'ASSIGN_NPC', { npcId: id(clinic()), tileId: 'service-2' }).next, dosed = ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }), plain = edit(s, next => { items(next).consumables = []; });
+  expect([core.onRoute(dosed, her(dosed)), core.onRoute(plain, her(plain)), feels(dosed).affection]).toStrictEqual([true, false, 45]);
+  const a = end(dosed), b = end(plain); expect(a.report).toStrictEqual(b.report); expect(feels(a.closed)).toStrictEqual(feels(b.closed)); expect(a.closed.city.society!.order).toStrictEqual(b.closed.city.society!.order);
+});
+it('C3_F03 a command is read once as plain data, and a getter never runs', () => {
+  const s = clinic(), raw = { type: 'BUY_DRUG', expectedRevision: s.city.revision, tileId: SHOP, defId: 'water' }; let reads = 0, ran = 0;
+  const shifty = new Proxy(raw, { get: (target, key) => key === 'defId' && ++reads > 3 ? 'magic-book' : Reflect.get(target, key) as unknown }), r = executeGiftCommand(s, shifty);
+  expect(r.success && [items(r.next).materials.water, items(r.next).consumables]).toStrictEqual([1, []]);
+  const trap = (type: string) => Object.defineProperty({ expectedRevision: s.city.revision, tileId: SHOP, defId: 'water' }, 'type', { enumerable: true, get: () => { ran++; return type; } });
+  expect([giftAvailability(s, trap('BUY_DRUG'))?.code, careAvailability(s, 'BUY_CARE', trap('BUY_CARE'))?.code, ran]).toStrictEqual(['INVALID_COMMAND', 'INVALID_COMMAND', 0]);
+  for (const odd of [null, undefined, 'x', [raw], Object.create(raw), { ...raw, [Symbol('s')]: 1 }, { ...raw, extra: 1 }]) expect(giftAvailability(s, odd)?.code).toBe('INVALID_COMMAND');
+});
+it('C3_F04 a button refuses what the command could not count', () => {
+  const s = edit(clinic(), next => { hold(next, 'lust-potion', 'berserker-potion', 'ointment-1', 'fresh-perfume'); her(next).condition.parts.hand.wear = 80; }), [lust, berserker, ointment, perfume] = items(s).consumables.map(item => item.id), npcId = id(s);
+  const last = edit(s, next => { items(next).nextItemId = MAX; }), old = { ...s, city: { ...s.city, revision: MAX } }, late = { ...s, city: { ...s.city, world: { ...s.city.world, week: MAX } } };
+  const gift = (at: S, type: string, fields: object) => giftAvailability(at, { type, expectedRevision: at.city.revision, ...fields }), care = (at: S, type: 'BUY_CARE' | 'APPLY_CARE' | 'SURGERY', fields: object) => careAvailability(at, type, { type, expectedRevision: at.city.revision, ...fields });
+  refused(last, 'BUY_DRUG', { tileId: SHOP, defId: 'condom' }, 'EXECUTION_ERROR'); refused(last, 'BUY_CARE', { tileId: SHOP, defId: 'ointment-1' }, 'EXECUTION_ERROR'); ok(last, 'BUY_DRUG', { tileId: SHOP, defId: 'water' });
+  expect(care(last, 'BUY_CARE', { tileId: SHOP, defId: 'ointment-1' })).toStrictEqual(BROKEN);
+  expect([gift(old, 'BUY_DRUG', { tileId: SHOP, defId: 'water' }), gift(old, 'GIVE_ITEM', { itemId: lust, npcId }), care(old, 'APPLY_CARE', { itemId: ointment, npcId, part: 'hand' }), care(old, 'SURGERY', { tileId: HOSPITAL, npcId, part: 'hand' })]).toStrictEqual([BROKEN, BROKEN, BROKEN, BROKEN]);
+  expect([gift(late, 'GIVE_ITEM', { itemId: berserker, npcId }), care(late, 'APPLY_CARE', { itemId: perfume, npcId, part: null }), gift(late, 'GIVE_ITEM', { itemId: lust, npcId })]).toStrictEqual([BROKEN, BROKEN, null]);
+});
+it('C3_F05 a condom field without an id is a missing condom, not an act without one', () => {
+  const s = edit(clinic(), next => { hold(next, 'condom'); her(next).household.notice = 'request'; });
+  refused(s, 'ANSWER_NOTICE', { npcId: id(s), choice: 'accept', part: 'mouth', condom: undefined }, 'NO_CONDOM'); refused(s, 'NPC_ACTION', { npcId: id(s), action: 'intimacy', part: 'mouth', condom: undefined }, 'NO_CONDOM');
+  refused(s, 'ANSWER_NOTICE', { npcId: id(s), choice: 'decline', condom: undefined }, 'INVALID_COMMAND');
+});
+it('C3_F06 the book of this week stays in her history until End Week has read it', () => {
+  rolls({ pheromone: [0.45] }); const start = edit(clinic(), next => { hold(next, 'lust-book'); her(next).life.stress = 0; her(next).life.birthWeek = next.city.world.week + 1 - core.P7A_TRIAL.weeksPerYear * 25; });
+  const read = ok(start, 'GIVE_ITEM', { itemId: items(start).consumables[0].id, npcId: id(start) }), line = her(read).life.history.recent[0]; let busy = read;
+  for (let turn = 0; turn < 12; turn++) busy = succeeded(succeeded(busy, 'ASSIGN_NPC', { npcId: id(busy), tileId: SHOP }).next, 'UNASSIGN_NPC', { npcId: id(busy) }).next;
+  expect(line.kind).toBe('Read the Lust Book'); expect(her(busy).life.history.recent[0]).toStrictEqual(line); expect(her(busy).life.history.recent).toHaveLength(20);
+  const calm = end(read), worked = end(reload(busy)); expect([her(calm.closed).life.lust, her(worked.closed).life.lust]).toStrictEqual([45, 45]); expect([lines(calm, 'pheromone').length, lines(worked, 'pheromone').length]).toStrictEqual([1, 1]);
+  const life = structuredClone(her(busy).life); core.addRecent(life, line.week + 2, 'later'); expect(life.history.recent).not.toContainEqual(line); expect(life.history.recent).toHaveLength(20); expect(life.history.recent[19]).toStrictEqual({ week: line.week + 2, kind: 'later' });
+});
+it('C3_F07 an open refusal cannot hold a condom that does not exist yet', () => {
+  rolls({ act: [0.999] }); const s = edit(clinic(), next => { hold(next, 'condom'); become(next, 'slave'); }), condom = items(s).consumables[0].id, open = ok(s, 'NPC_ACTION', { npcId: id(s), action: 'intimacy', part: 'ass', condom });
+  const ahead = structuredClone(open); ahead.player.actions.pending!.condom = items(ahead).nextItemId; expect(core.isLiveCharacterLifeSessionState(ahead)).toBe(false); expect(serializeCharacterLifeSave(ahead).success).toBe(false);
+  expect(core.isLiveCharacterLifeSessionState(ok(open, 'DESTROY_ITEM', { itemId: condom }))).toBe(true);
 });

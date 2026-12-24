@@ -147,4 +147,10 @@ describe("weekly keys", () => {
     for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
     expect(read).toBe(0);
   });
+  it("C3_F02 looks at a value as often as before, so an answer that changes is refused", () => {
+    const shifty = (target: object, ...answers: string[][]) => { let turn = 0; return new Proxy(target, { ownKeys: () => answers[Math.min(turn++, answers.length - 1)] }); };
+    expect(hasWeeklyKeys(shifty({ a: 1 }, ["a"], []), ["a"])).toBe(false);
+    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
+    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
+  });
 });
