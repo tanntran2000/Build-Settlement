@@ -1,0 +1,76 @@
+## packages/core/src/__tests__/catalog-data.test.ts
+
+- before packages/core/src/__tests__/catalog-data.test.ts:142:   { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: 'ced0292a589fbec017737b8737f5afbb742ad6110af8461bfa9dce54ece9a857' },
++ after packages/core/src/__tests__/catalog-data.test.ts:142:   { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: '35a66a6edfcfefda220595104d352406842383abb3507ff976c3453b7dd82780' },
+- before packages/core/src/__tests__/catalog-data.test.ts:162:   expect(catalogHash(ITEM_CATALOG)).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
++ after packages/core/src/__tests__/catalog-data.test.ts:162:   // P6-C adds 33 definitions; everything before them keeps its old hash.
++ after packages/core/src/__tests__/catalog-data.test.ts:163:   const { NPC_CONDITION }=await import('../condition/catalog.js');
++ after packages/core/src/__tests__/catalog-data.test.ts:164:   const added=new Set([...Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].intimate||ITEM_CATALOG[id].category==='material'&&!ITEM_CATALOG[id].building),
++ after packages/core/src/__tests__/catalog-data.test.ts:165:     ...Object.keys(NPC_CONDITION.potions),...Object.keys(NPC_CONDITION.books).filter(id=>id!=='lightStress'),...Object.keys(NPC_CONDITION.stones),'condom','magic-condom']);
++ after packages/core/src/__tests__/catalog-data.test.ts:166:   expect(added.size).toBe(33);
++ after packages/core/src/__tests__/catalog-data.test.ts:167:   expect(catalogHash(Object.fromEntries(Object.entries(ITEM_CATALOG).filter(([id])=>!added.has(id))))).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
++ after packages/core/src/__tests__/catalog-data.test.ts:168:   expect(catalogHash(ITEM_CATALOG)).toBe('faa10275a276083c586daa3aa010de09924d0cf5df181dab0625423b9faf84e5');
+- before packages/core/src/__tests__/catalog-data.test.ts:166:   expect(catalogHash(ITEM_TRIAL)).toBe('fcdbbc87ed52f6df25246e044b25e3c6acbd56de98360f31b7a16ec4a3b5e198');
++ after packages/core/src/__tests__/catalog-data.test.ts:172:   // P6-C: the temporary storage grows from 10 to 20 places.
++ after packages/core/src/__tests__/catalog-data.test.ts:173:   expect(ITEM_TRIAL.storageCap).toBe(20);
++ after packages/core/src/__tests__/catalog-data.test.ts:174:   expect(catalogHash({...ITEM_TRIAL,storageCap:10})).toBe('fcdbbc87ed52f6df25246e044b25e3c6acbd56de98360f31b7a16ec4a3b5e198');
+
+## packages/core/src/__tests__/items-catalog.test.ts
+
+- before packages/core/src/__tests__/items-catalog.test.ts:13: it('contains 76 wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 3 potions, 5 care items and 15 materials', async () => {
++ after packages/core/src/__tests__/items-catalog.test.ts:13: it('contains 76 everyday wearables: 24 Common, 24 Rare, 24 Epic, 4 Legendary; 8 potions and care items first and 15 building materials', async () => {
+- before packages/core/src/__tests__/items-catalog.test.ts:15:   const worn=defs.filter(d=>!['material','consumable'].includes(d.category));
++ after packages/core/src/__tests__/items-catalog.test.ts:15:   const worn=defs.filter(d=>!['material','consumable'].includes(d.category)&&!d.intimate);
+- before packages/core/src/__tests__/items-catalog.test.ts:18:   expect(defs.filter(d=>d.category==='consumable').map(d=>d.name)).toEqual(['Heal Potion I','Heal Potion II','Heal Potion III','Ointment I','Ointment II','Ointment III','Fresh Perfume','Rose Perfume']);
+- before packages/core/src/__tests__/items-catalog.test.ts:19:   expect(defs.filter(d=>d.category==='material')).toHaveLength(15);
++ after packages/core/src/__tests__/items-catalog.test.ts:18:   expect(defs.filter(d=>d.category==='consumable').slice(0,8).map(d=>d.name)).toEqual(['Heal Potion I','Heal Potion II','Heal Potion III','Ointment I','Ointment II','Ointment III','Fresh Perfume','Rose Perfume']);
++ after packages/core/src/__tests__/items-catalog.test.ts:19:   expect(defs.filter(d=>d.category==='material'&&d.building)).toHaveLength(15);
+- before packages/core/src/__tests__/items-catalog.test.ts:33:     if(d.category==='material') { expect(d.slot).toBeUndefined(); expect(d.building?.length).toBeGreaterThan(0); }
++ after packages/core/src/__tests__/items-catalog.test.ts:33:     if(d.intimate)continue; // adult-items.test.ts
++ after packages/core/src/__tests__/items-catalog.test.ts:34:     if(d.category==='material') { expect(d.slot).toBeUndefined(); if(d.building)expect(d.building.length).toBeGreaterThan(0); }
+
+## packages/core/src/__tests__/recipes-catalog.test.ts
+
+- before packages/core/src/__tests__/recipes-catalog.test.ts:19:   const wearables=Object.values(core.ITEM_CATALOG).filter(d=>d.slot&&d.rarity!=='legendary');
++ after packages/core/src/__tests__/recipes-catalog.test.ts:19:   const wearables=Object.values(core.ITEM_CATALOG).filter(d=>d.slot&&!d.intimate&&d.rarity!=='legendary');
+- before packages/core/src/__tests__/recipes-catalog.test.ts:62:   expect(Object.values(core.ITEM_CATALOG).filter(d=>d.category==='material')).toHaveLength(15);
++ after packages/core/src/__tests__/recipes-catalog.test.ts:62:   expect(Object.values(core.ITEM_CATALOG).filter(d=>d.category==='material'&&d.building)).toHaveLength(15);
+- before packages/core/src/__tests__/recipes-catalog.test.ts:114:   expect(hash(core.CRAFT_TRIAL)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
+- before packages/core/src/__tests__/recipes-catalog.test.ts:115:   expect(core.CRAFT_TRIAL).toEqual({marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}});
++ after packages/core/src/__tests__/recipes-catalog.test.ts:114:   // P6-C adds the intimate slots, the fees by output and the brews; the earlier decision keeps its hash.
++ after packages/core/src/__tests__/recipes-catalog.test.ts:115:   const intimate={nipple:'metal',vagina:'paper',anus:'paper',mouth:'paper',bra:'cloth',panties:'cloth'};
++ after packages/core/src/__tests__/recipes-catalog.test.ts:116:   const fixed={condom:1000,'purple-paint':1000,'magic-condom':3000,dildo:3000,'black-paint':1000,buttplug:1000,'gem-buttplug':10000,book:1000,'magic-book':8000,'lust-book':3000,'perverse-book':3000,
++ after packages/core/src/__tests__/recipes-catalog.test.ts:117:     'nipple-ring':1000,'mouth-gag':1000,'bullet-vibrator':1000,'lace-bra':1000,'lace-panties':1000,'lust-potion':2000,'love-potion':2000,'berserker-potion':2000,'mindbreak-potion':8000};
++ after packages/core/src/__tests__/recipes-catalog.test.ts:118:   const earlier={marker:'TRIAL',queueCap:6,skillSteps:[60,80],drugStoreBase:1,slotFamily,fees:{refine:{rare:1000,epic:3000},upgrade:{rare:3000,epic:8000},potion:{'1':1000,'2':2000,'3':4000}}};
++ after packages/core/src/__tests__/recipes-catalog.test.ts:119:   expect(hash(earlier)).toBe('587e7927288b57df15e2ffa68b1f3244b8eba3b92b107c0da40e58fcdad7d6b8');
++ after packages/core/src/__tests__/recipes-catalog.test.ts:120:   expect(core.CRAFT_TRIAL).toEqual({...earlier,slotFamily:{...slotFamily,...intimate},fees:{...earlier.fees,fixed},brews:['lust-potion','love-potion','berserker-potion','mindbreak-potion']});
+
+## packages/core/src/condition/__tests__/npc-condition-data.test.ts
+
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:33:   gear: { arousalCap: 8, piercingEvery: 4, light: { stress: 2, stressCap: 6, underwearStress: 1 }, underwearConsent: 2,
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:34:     gag: { obedience: 1, negotiation: -20 }, longWeek: 4, wear: 3, wearCap: 74, takeOff: { base: 40, perObedience: 0.3, min: 10 } },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:35:   boredom: { enabled: false, work: { stress: 2, obedience: -1 }, casual: { stress: 1 }, takeOff: { base: 30, perObedience: 0.2, min: 10 } },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:36:   lust: { longWear: 1, drift: 1, riseMin: 5, percentPerPoint: 10, capPercent: 60, pheromoneWeeks: 2 },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:37:   potions: { 'lust-potion': { arousal: 30, lust: 5 }, 'love-potion': { affection: 10, consent: 10 },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:38:     'berserker-potion': { combat: 10, weeks: 2, stressAfter: 15 },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:39:     'mindbreak-potion': { obedience: 20, mind: 15, trust: -15, resentment: 10, stress: 20 } },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:40:   books: { lightStress: 3, 'lust-book': { lust: 5, part: 'vagina', sexExp: 5 }, 'perverse-book': { mind: 5, part: 'ass', sexExp: 5 }, 'magic-book': { skill: 3 } },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:41:   condoms: { 'magic-condom': { lust: 1, arousal: 10 } }, stones: { 'rose-quartz': 5, 'maiden-pearl': -5 },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:42:   drugStore: { always: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'condom', 'water', 'purple-powder', 'black-powder'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:43:     hospital: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion'], shelf: { common: 2, rare: 1, epic: 1 }, steelBps: 600 },
+- before packages/core/src/condition/__tests__/npc-condition-data.test.ts:36:     exposed: '{name} spent the week {state}.', stray: 'Went looking for a man at the {venue}' },
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:47:     exposed: '{name} spent the week {state}.', stray: 'Went looking for a man at the {venue}',
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:48:     takeOff: '{name} took off her {item}: she hated it.', bored: '{name} took off her Casual clothes: they bored her.',
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:49:     pheromone: '{name} smells of desire: her Lust rose fast.', berserk: '{name}: the Berserker Potion wore off.' },
+- before packages/core/src/condition/__tests__/npc-condition-data.test.ts:74:   'harassment.perExposure', 'harassment.capPercent', 'horny.strayPercent', 'horny.perWeekPercent', 'horny.strayCapPercent'];
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:87:   'harassment.perExposure', 'harassment.capPercent', 'horny.strayPercent', 'horny.perWeekPercent', 'horny.strayCapPercent',
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:88:   'gear.takeOff.base', 'gear.takeOff.min', 'boredom.takeOff.base', 'lust.percentPerPoint', 'lust.capPercent'];
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:117:   ['takeOff', ['{name}', '{item}']], ['bored', ['{name}']], ['pheromone', ['{name}']], ['berserk', ['{name}']],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:159:   ['gear.wearCap', 75, 'gear.wearCap', 'expected below the last wear level'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:160:   ['gear.takeOff.perObedience', 1.5, 'gear.takeOff.perObedience', 'expected number in [0, 1]'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:161:   ['gear.gag.negotiation', 1, 'gear.gag.negotiation', 'expected integer in [-100, 0]'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:162:   ['boredom.enabled', 1, 'boredom.enabled', 'expected boolean'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:163:   ['books.lust-book.part', 'mouth', 'books.lust-book.part', 'expected vagina'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:164:   ['drugStore.hospital', ['heal-potion-1'], 'drugStore.hospital', 'expected goods of the Drug Store'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:165:   ['drugStore.steelBps', 10001, 'drugStore.steelBps', 'expected integer in [0, 10000]'],
++ after packages/core/src/condition/__tests__/npc-condition-data.test.ts:166:   ['drugStore.shelf.rare', 0, 'drugStore.shelf.rare', 'expected integer > 0'],
