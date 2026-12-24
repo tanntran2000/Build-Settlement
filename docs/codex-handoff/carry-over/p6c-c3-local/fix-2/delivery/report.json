@@ -1,0 +1,252 @@
+{
+  "status": "BUILDER_COMPLETE",
+  "branch": "feat/p6c-c3",
+  "head": "e82abda49006c22b8aae8a50ff0ef36e7ef86a7a",
+  "tree": "806da2a0784cbcbdc89a2d9b62069a56f425a962",
+  "base": "81539a039b4e46feca0d186ae8ed136cd3dabd7c",
+  "testCommit": "a7c35fcc4022a7c722d4e9f47be40247310b3e13",
+  "briefCommit": "8729d278b174d1822796b3f80bd12ac063de69f8",
+  "correction7Commit": "c886697c76d00751644519a3810bf80e55603dfd",
+  "ownerApproval": {
+    "quote": "ok",
+    "source": "Owner Tân directly approved through the TUF relay in this thread",
+    "scope": "C3 fix-2 as described in the brief: main key-check text plus order check, and one command read at the public dispatcher",
+    "antiLoopAuthority": "Explicit owner approval permits this third fix of TASK-42 F3/F2 under AGENTS §4"
+  },
+  "pr": "https://github.com/tanntran2000/Build-Settlement/pull/162",
+  "red": {
+    "head": "81539a039b4e46feca0d186ae8ed136cd3dabd7c",
+    "tree": "1a0fb02d673f7ba7e7738a38b3b82419b1ae76e4",
+    "tests": {
+      "failed": 3,
+      "passed": 164,
+      "total": 167,
+      "files": 2,
+      "exit": 1
+    },
+    "typecheckExit": 2
+  },
+  "green": {
+    "headBeforeProductCommit": "a7c35fcc4022a7c722d4e9f47be40247310b3e13",
+    "tree": "806da2a0784cbcbdc89a2d9b62069a56f425a962",
+    "passed": 167,
+    "files": 2,
+    "exit": 0
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 2,
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 3,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 4,
+      "command": [
+        "npm",
+        "run",
+        "check:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 5,
+      "command": [
+        "npm",
+        "run",
+        "test:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 6,
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 7,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "unit": {
+    "passed": 5712,
+    "total": 5712,
+    "files": 237,
+    "exit": 0
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "fix": "The public dispatcher snapshots shop, care and gift commands; care preview requires the same type",
+      "test": "C3_F08",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "R2",
+      "fix": "Key membership checks use the text of main, followed by the order check",
+      "test": "C3_F09",
+      "localRegression": "RED → GREEN"
+    },
+    {
+      "id": "R3",
+      "fix": "Only the unsettled book is retained; prior books yield and incoming events survive",
+      "test": "C3_F10",
+      "localRegression": "RED → GREEN"
+    }
+  ],
+  "gateProvenance": {
+    "headBeforeProductCommit": "a7c35fcc4022a7c722d4e9f47be40247310b3e13",
+    "tree": "806da2a0784cbcbdc89a2d9b62069a56f425a962",
+    "finalCommitTreeIdentical": true,
+    "reason": "The brief orders gates before the product commit. Exact-head cloud testing and independent G4 re-review remain pending."
+  },
+  "timing": [
+    {
+      "file": "timing-1.json",
+      "head": "e82abda49006c22b8aae8a50ff0ef36e7ef86a7a",
+      "tree": "806da2a0784cbcbdc89a2d9b62069a56f425a962",
+      "met": true,
+      "rows": [
+        {
+          "case": "ordinary",
+          "medianMs": 29.845549999999776,
+          "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3"
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 30.559949999999844,
+          "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935"
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 43.39375000000109,
+          "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+        }
+      ],
+      "cpuUsedPercentBefore": 18,
+      "cpuObservedUtc": "2026-12-24T13:40:28.574Z"
+    },
+    {
+      "file": "timing-2.json",
+      "head": "e82abda49006c22b8aae8a50ff0ef36e7ef86a7a",
+      "tree": "806da2a0784cbcbdc89a2d9b62069a56f425a962",
+      "met": true,
+      "rows": [
+        {
+          "case": "ordinary",
+          "medianMs": 34.91285000000039,
+          "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3"
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 35.973949999999604,
+          "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935"
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 47.9051500000005,
+          "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+        }
+      ],
+      "cpuUsedPercentBefore": 26,
+      "cpuObservedUtc": "2026-12-24T13:41:08.469Z"
+    }
+  ],
+  "scope": {
+    "testPaths": 2,
+    "productPaths": 5,
+    "newTests": 3,
+    "newImports": 2,
+    "existingAssertionsChanged": false,
+    "productFileListChanged": false,
+    "changed": [
+      {
+        "status": "M",
+        "path": "packages/core/src/domain/__tests__/canonical-state.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/domain/canonical-state.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/world/npc-life.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/npc-gift-command.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/character-life-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-care-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-life-week.ts"
+      }
+    ]
+  },
+  "environment": {
+    "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "retainedReason": "Clean pushed fix-2 head and installed tooling retained for Tester handoff",
+    "newWorktrees": 0,
+    "otherWorktrees": "untouched",
+    "storageReclaimedBytes": 0
+  },
+  "notRun": [
+    "browser",
+    "full local smoke",
+    "PR creation/edit/review/merge"
+  ],
+  "pending": [
+    "Cloud Tester at final exact head",
+    "Independent G4 re-review"
+  ],
+  "utc": "2026-12-24T13:42:12.064Z",
+  "holdRelease": {
+    "status": "released by TUF relay",
+    "authority": "Standing approval for the routine in-plan timing step; user instructed two runs now",
+    "historicalFile": "HOLD.md",
+    "historicalFileUnchanged": true,
+    "holdSha256": "feccc0bce5a3d7ce669bee4284c7cd5c91ada3b907e94287642318aa8133c67c"
+  },
+  "resumeScope": {
+    "codeChanged": false,
+    "newCommit": false,
+    "newPush": false
+  }
+}
