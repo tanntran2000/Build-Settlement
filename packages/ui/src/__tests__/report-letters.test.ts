@@ -563,6 +563,14 @@ it('renders one Household upkeep row with paid and optional unpaid amounts', () 
   expect(rows(report(), 'steward').filter(row => row.label === 'Household upkeep')).toStrictEqual([]);
 });
 
+it('C2_UI01 what she did with her clothes and her scent goes under her own name', async () => {
+  const { interactionReportGroups } = await import('../report-letters.js');
+  const npcs = [{ character: { id: 'npc-a', name: 'Ada' } }, { character: { id: 'npc-b', name: 'Bea' } }] as unknown as Parameters<typeof interactionReportGroups>[1];
+  const body = [{ npcId: 'npc-b', line: 'takeOff' as const, text: 'Bea took off her Buttplug: she hated it.' }, { npcId: 'npc-a', line: 'bored' as const, text: 'Ada took off her Casual clothes: they bored her.' },
+    { npcId: 'npc-b', line: 'pheromone' as const, text: 'Bea smells of desire: her Lust rose fast.' }];
+  const groups = interactionReportGroups({ interactions: { actions: [], requests: [], expired: [], body } }, npcs);
+  expect(JSON.stringify(groups[0])).toContain(body[1].text); expect(JSON.stringify(groups[0])).not.toContain('Bea took'); for (const row of [body[0], body[2]]) expect(JSON.stringify(groups[1])).toContain(row.text); expect(groups).toHaveLength(2);
+});
 it('D2_UI01 body rows put Household first and keep named rows in id order, with empty and absent controls', async () => {
   const { interactionReportGroups } = await import('../report-letters.js');
   const npcs = [{ character: { id: 'b', name: 'B' } }, { character: { id: 'a', name: 'A' } }];

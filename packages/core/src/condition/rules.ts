@@ -36,19 +36,22 @@ export function npcScent(npc: WorldNpc, lewd: boolean): Scent {
   const { perfume } = npc.condition, rules = NPC_CONDITION.scent, mean = meanWear(npc.condition), { mind } = npc.life;
   if (perfume) return perfume.kind === 'rose' ? 'alluring' : 'pleasant';
   if (mean >= rules.heavyMean || Object.values(npc.condition.parts).some(part => part.permanent)) return 'heavy';
+  if (npc.condition.pheromoneUntil !== null) return 'alluring';
   if (mind >= rules.alluringMind || (lewd && mind >= NPC_BONDS.arcs.road.darkMin)) return 'alluring';
   return mean < rules.pleasantBelow ? 'pleasant' : 'neutral';
 }
 // One closed week for one part. restWeek means that no part of this NPC was harassed.
-export function applyWearWeek(part: PartCondition, harassments: number, restWeek: boolean): PartCondition {
+// longGear means that a piece has been on this part for long: no rest, and slow wear that never reaches the last level.
+export function applyWearWeek(part: PartCondition, harassments: number, restWeek: boolean, longGear = false): PartCondition {
   const rules = NPC_CONDITION.wear, high = rules.levels[2], touched = part.load > 0 || harassments > 0;
-  const rest = restWeek && part.load === 0 ? part.wear >= high ? rules.restWorn : rules.rest : 0;
+  const rest = restWeek && !longGear && part.load === 0 ? part.wear >= high ? rules.restWorn : rules.rest : 0;
   const change = Math.max(0, part.load - rules.freeLoad) * rules.perLoad + harassments * rules.harassment - rest;
   const wear = Math.min(100, Math.max(part.permanent ? high : 0, part.wear + change));
   // A permanent part has nothing left to count, so it never warns again.
   const worn = touched && wear >= high && !part.permanent ? part.worn + 1 : 0;
   const permanent = part.permanent || worn >= rules.permanentWeeks;
-  return { ...part, wear, worn: permanent ? 0 : worn, permanent, load: 0 };
+  const { wear: gain, wearCap } = NPC_CONDITION.gear;
+  return { ...part, wear: longGear && wear < wearCap ? Math.min(wearCap, wear + gain) : wear, worn: permanent ? 0 : worn, permanent, load: 0 };
 }
 // Below the last level there is no count of worn weeks to continue.
 export function treatPart(part: PartCondition, amount: number, clearsPermanent: boolean): PartCondition {

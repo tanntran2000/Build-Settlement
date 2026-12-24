@@ -1,6 +1,6 @@
 import {
   actionPointsLeft, actionRoll, addBody, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isGagged, ITEM_CATALOG, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
   type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -11,6 +11,7 @@ import { trialSafe } from './tile-trial-week.js';
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 export type InteractionUnavailable = { code: string; message: string };
 const unavailable = (code: string, message: string): InteractionUnavailable => ({ code, message });
+export const GAGGED = unavailable('GAGGED', 'She cannot answer with the gag on.');
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
 
 function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
@@ -51,7 +52,7 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     const date = rules.actions.date;
     const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
-    relationship.affection = clamp(relationship.affection + delta + Math.floor(outfit.beauty / NPC_CONDITION.dateBeautyDivisor));
+    relationship.affection = clamp(relationship.affection + delta + Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor));
     npc.life.stress = clamp(npc.life.stress + date.stress);
     npc.life.mind = clamp(npc.life.mind + date.mind);
   } else {
@@ -116,12 +117,13 @@ export function refusalAnswerAvailability(state: CharacterLifeSessionState, choi
     if (source.ntr.letGo) return unavailable('LET_GO', 'She is no longer your partner.');
     if (source.interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
     if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
+    if (pending.part === 'mouth' && isGagged(state, source)) return GAGGED;
     if (!canForce(source)) return unavailable('CANNOT_FORCE', 'Only a Slave or Servant can be forced.');
   }
   return null;
 }
 
-export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern'): InteractionUnavailable | null {
+export function npcActionAvailability(state: CharacterLifeSessionState, npcId: unknown, action: InteractionAction, itemId?: unknown, venue: 'tavern' | 'brothel' = 'tavern', part?: unknown): InteractionUnavailable | null {
   if (state.city.phase !== 'planning') return unavailable('FORBIDDEN', 'Read the report, then choose Plan next week.');
   if (state.player.actions.pending) return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
@@ -131,6 +133,7 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
     return unavailable('LET_GO', 'She is no longer your partner.');
   if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
     return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
+  if ((action === 'talk' || action === 'intimacy' && part === 'mouth') && isGagged(state, source)) return GAGGED;
   if (actionPointsLeft(state) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
   if (action === 'date' && venue === 'brothel' && !state.city.tiles.some(tile => tile.building?.typeId === 'brothel'))
     return unavailable('NO_VENUE', 'A built Brothel is required for a Date.');
@@ -203,7 +206,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
   const { npcId, itemId } = raw;
-  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue);
+  const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart);
   if (refusal) return { success: false, error: refusal };
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
   const storageIndex = action === 'gift' ? state.city.society!.items.storage.findIndex(row => row.item.id === itemId) : -1;

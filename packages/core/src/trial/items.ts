@@ -98,7 +98,7 @@ export function hasRoomFor(items: ItemsState, count: number): boolean {
 export function returnItems(items: ItemsState, list: readonly ItemInstance[], week: number): ItemsState | null {
   const expiresWeek = week + ITEM_TRIAL.storageWeeks;
   if (!hasRoomFor(items, list.length) || !Number.isSafeInteger(expiresWeek)) return null;
-  const next = structuredClone(items);
+  const next = { ...items, inventory: [...items.inventory], storage: [...items.storage], equipped: { ...items.equipped } };
   for (const { id, defId } of [...list].sort((a, b) => a.id - b.id)) {
     if (next.inventory.length < ITEM_TRIAL.inventoryCap) next.inventory.push({ id, defId });
     else next.storage.push({ item: { id, defId }, expiresWeek });
@@ -113,6 +113,16 @@ export function returnEquippedToStorage(items: ItemsState, characterId: string, 
   const next = returnItems(items, worn, week);
   if (!next) return null;
   delete next.equipped[characterId];
+  return next;
+}
+// She puts these pieces away; null when they do not all fit. Owners keep the order of their first item id.
+export function takeOffItems(items: ItemsState, characterId: string, slots: readonly Slot[], week: number): ItemsState | null {
+  const worn = Object.entries(items.equipped[characterId]) as [Slot, ItemInstance][];
+  const next = returnItems(items, worn.filter(([slot]) => slots.includes(slot)).map(([, item]) => item), week);
+  if (!next) return null;
+  next.equipped[characterId] = Object.fromEntries(worn.filter(([slot]) => !slots.includes(slot)));
+  const first = (pieces: Partial<Record<Slot, ItemInstance>>) => Object.values(pieces)[0].id;
+  next.equipped = Object.fromEntries(Object.entries(next.equipped).filter(([, pieces]) => Object.keys(pieces).length).sort((a, b) => first(a[1]) - first(b[1])));
   return next;
 }
 export const isWearable=(d:ItemDefinition):boolean=>['equipment','accessory','outfit'].includes(d.category);
@@ -224,6 +234,8 @@ export function effectiveSkills(base:Skills,worn:readonly ItemDefinition[],socia
     if(d.secondaryStat)result[d.secondaryStat]+=bonus.secondary*m;
   }
   for(const key of Object.keys(result) as Skill[])result[key]=Number.isFinite(result[key])?Math.min(100,Math.max(0,result[key])):0;
+  // A gag costs her the trade.
+  if(worn.some(d=>d.slot==='mouth')&&postTypeId!==undefined&&NPC_CONDITION.workGroups.trade.includes(postTypeId))result.negotiation=Math.max(0,result.negotiation+NPC_CONDITION.gear.gag.negotiation);
   return result;
 }
 export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeekContext {

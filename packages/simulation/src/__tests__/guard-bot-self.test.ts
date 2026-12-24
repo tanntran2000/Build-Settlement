@@ -567,6 +567,33 @@ it('E2B2_GUARD_WIRING catches a valid-shaped body partner with no NTR lane throu
   });
 });
 
+it.each<[string, string | null, (next: S) => void]>([
+  ['the real result', null, () => {}],
+  ['a week too many', 'NPC gear weeks do not follow what she wore.', next => { next.npcs[0].condition.gear.anus!.weeks++; }],
+  ['a missing record', 'NPC gear weeks do not follow what she wore.', next => { next.npcs[0].condition.gear.anus = null; }],
+  ['a record without a piece', 'NPC gear weeks do not follow what she wore.', next => { next.npcs[0].condition.gear.mouth = { itemId: 1, weeks: 1 }; }],
+  ['a lost piece', 'An NPC lost or gained a worn piece at End Week.', next => { next.city.society!.items.equipped = {}; }],
+  ['an old opening Lust', 'NPC opening Lust was not recorded at End Week.', next => { next.npcs[0].condition.lustOpen = (next.npcs[0].life.lust + 1) % 101; }],
+])('C2_GUARD_GEAR checks End Week through checkStep: %s', (_name, message, change) => {
+  const before = mainFixture('hall-39', 1), npc = before.npcs[0], items = before.city.society!.items, id = items.nextItemId++;
+  npc.life.mind = 50; items.equipped = { [npc.character.id]: { anus: { id, defId: 'buttplug' } } }; npc.condition.gear.anus = { itemId: id, weeks: 4 };
+  const result = execution.executeCharacterLifeCommand(before, { type: 'END_WEEK', expectedRevision: before.city.revision, expectedWeek: before.city.world.week });
+  if (!result.success) throw Error(result.error.message); expect(result.next.npcs[0].condition.gear.anus).toStrictEqual({ itemId: id, weeks: 5 });
+  const next = structuredClone(result.next); next.npcs = next.npcs.map(row => structuredClone(row)); change(next); expect(isLiveCharacterLifeSessionState(next)).toBe(true);
+  expect(bot().properties.checkStep(before, snapshot(before), { ...result, next }, false)).toStrictEqual(message && { property: 'P1', step: 0, message });
+});
+it('C2_GUARD_GEAR a loaded week count at its limit stays there and End Week goes on', () => {
+  const s = mainFixture('hall-39', 1), npc = s.npcs[0], items = s.city.society!.items, id = items.nextItemId++;
+  npc.life.mind = 50; items.equipped = { [npc.character.id]: { anus: { id, defId: 'buttplug' } } };
+  for (const weeks of [Number.MAX_SAFE_INTEGER - 1, Number.MAX_SAFE_INTEGER]) {
+    npc.condition.gear.anus = { itemId: id, weeks }; const saved = serializeCharacterLifeSave(s); if (!saved.success) throw Error(saved.error.message);
+    const loaded = deserializeCharacterLifeSave(saved.text); if (!loaded.success) throw Error(loaded.error.message);
+    const before = loaded.state, result = execution.executeCharacterLifeCommand(before, { type: 'END_WEEK', expectedRevision: before.city.revision, expectedWeek: before.city.world.week });
+    if (!result.success) throw Error(result.error.message); expect(result.next.npcs[0].condition.gear.anus).toStrictEqual({ itemId: id, weeks: Number.MAX_SAFE_INTEGER });
+    expect(bot().properties.checkStep(before, snapshot(before), result, false)).toBeNull();
+  }
+});
+
 it('E2B2_GUARD_TIERS counts unique threshold crossings through week 40 without mutating or counting week 41', async () => {
   const { mainFixture } = await import('./fixtures/p7e-e2-path-diff.js'), { run } = bot();
   const value: unknown = Reflect.get(run, 'createNtrTierTracker');
