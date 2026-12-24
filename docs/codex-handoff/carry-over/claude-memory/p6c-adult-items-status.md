@@ -7,8 +7,10 @@ metadata:
 Frame approved by Tân 2026-12-24, verbatim "Duyệt khung và 11 hướng"; spec v0.1 G1 approved, verbatim "Duyệt spec P6-C". Notes with all his words, spec and plan are on `docs/p7-npc-design`:
 - `docs/superpowers/specs/2026-12-23-p6c-adult-items-notes.md`
 - `docs/superpowers/specs/2026-12-24-p6c-adult-items-design.md`
-- `docs/superpowers/plans/2026-12-24-p6c-adult-items.md` (four PRs C1 to C4, ruleset 20). **Waiting for his approval of the plan.**
+- `docs/superpowers/plans/2026-12-24-p6c-adult-items.md` (four PRs C1 to C4, ruleset 20). Approved 2026-12-24, verbatim "Duyệt plan, làm C1"; Correction 1: recipe rows move to C3, the shelf redraws weekly from C1.
+
+C1 was drafted in the cloud and sent to the T3 Builder on 2026-12-24: brief `carry-over/briefs/p6c-c1-tuf.md`, branch `feat/p6c-c1`. Steel rows and the C3 recipe rows are not in it.
 
 Later, not in P6-C: NPCs who buy and use items by themselves (needs an allowance).
 
-**How to apply:** C1 only starts after he approves the plan. Next free review task: TASK-37.
+**How to apply:** A PR over about 1,500 changed lines without fixtures goes back to him before it is opened. Next free review task: TASK-37.
