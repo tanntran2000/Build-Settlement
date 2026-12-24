@@ -114,3 +114,8 @@ it('C1_I08 lets only an NPC wear the six new slots, and only the matching item',
     expect(core.isItemsState({ ...own, equipped: { npc: { weapon: { id: 1, defId } } } }, ['player', 'npc']), defId).toBe(false);
   }
 });
+it('C1_I09 refuses paper goods in the Hospital lists', () => {
+  const recipes = read('recipes'); recipes.CRAFT_TRIAL.brews.push('book');
+  recipes.recipes['make-book'] = { kind: 'fixed', inputs: [{ defId: 'paper', count: 2 }], output: 'book', workshops: ['hospital'], feeMilli: 1000 };
+  expect(() => validateRecipes(recipes)).toThrow('recipes.json#CRAFT_TRIAL.brews: expected potions');
+});

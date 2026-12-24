@@ -8,7 +8,7 @@ import { isV15PlayerCharacter, upgradeV15City, upgradeV15NpcWorldSession, upgrad
 import { isV16PlayerCharacter, upgradeV16City, upgradeV16NpcWorldSession, upgradeV16Session, V16_RULESET } from './upgrade-v16.js';
 import { upgradeV17City, upgradeV17NpcWorldSession, upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
 import { upgradeV18City, upgradeV18NpcWorldSession, upgradeV18Session, V18_RULESET } from './upgrade-v18.js';
-import { upgradeV19City, upgradeV19NpcWorldSession, upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
+import { isV19Items, upgradeV19City, upgradeV19NpcWorldSession, upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
 import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
 import { ITEM_CATALOG, RECIPES, isItemsState, isOpenItemSlot, isWearable, type ItemsState, type ItemInstance } from '@haven/core';
 export class StoreRecordError extends Error {
@@ -82,8 +82,8 @@ function isStoredCity(raw: unknown): raw is CharacterLifeSessionState['city'] {
 }
 // Item states before ruleset 20 have no shelf. An empty one completes a copy that is only validated.
 function withDrugShelf(raw: unknown): unknown {
-  if (!raw || typeof raw !== 'object' || Object.hasOwn(raw, 'drugShelf')) return null;
-  const { workshops, ...rest } = raw as Record<string, unknown>;
+  if (!isV19Items(raw)) return null;
+  const { workshops, ...rest } = raw;
   return { ...rest, drugShelf: [], ...(Object.hasOwn(raw, 'workshops') ? { workshops } : {}) };
 }
 const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET || ruleset === V18_RULESET || ruleset === V19_RULESET;
@@ -192,7 +192,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
       Object.assign(items,{inventory:[],consumables:[],storage:[],equipped:{}});
       for(const r of rows){place(r);if(!isItemsState(items,characterIds))bad(r);}
     }
-    if(!isItemsState(items,characterIds))throw new StoreRecordError('city:city');
+    if((!whole||items.workshops)&&!isItemsState(items,characterIds))throw new StoreRecordError('city:city');
     if(!hasShelf)delete (items as Partial<ItemsState>).drugShelf;
     society.items=items;
   } else if(itemRows.length)bad(itemRows[0]);

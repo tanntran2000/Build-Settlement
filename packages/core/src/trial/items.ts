@@ -168,7 +168,10 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is 
     const ownerKeys=Object.keys(Object.fromEntries(ownerFirstIds.sort((a,b)=>a[1]-b[1])));
     if(!Object.keys(raw.equipped).every((key,i)=>key===ownerKeys[i]))return false;
     if(!market.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&typeof v.defId==='string'&&Object.hasOwn(ITEM_CATALOG,v.defId)&&isMarketItem(ITEM_CATALOG[v.defId])&&ITEM_CATALOG[v.defId].rarity!=='legendary'&&count(v.priceMilli)))return false;
-    if(!drugShelf.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&Object.values(DRUG_SHELF_POOL).some(pool=>pool.includes(v.defId as string))&&count(v.priceMilli)))return false;
+    // What is left of a drawn shelf: offers by rising rarity, no more of one than a draw holds, at the catalog price.
+    const tiers=drugShelf.map(v=>hasWeeklyKeys(v,['defId','priceMilli'])?SHELF_RARITIES.findIndex(rarity=>DRUG_SHELF_POOL[rarity].includes(v.defId as string)):-1);
+    if(!tiers.every((tier,i)=>tier>=(tiers[i-1]??0)&&(drugShelf[i] as {priceMilli:unknown}).priceMilli===ITEM_CATALOG[(drugShelf[i] as {defId:string}).defId].basePriceMilli)||
+      SHELF_RARITIES.some((rarity,tier)=>tiers.filter(t=>t===tier).length>NPC_CONDITION.drugStore.shelf[rarity]))return false;
     if(!plain(raw.goals))return false;
     const goals=raw.goals,goalKeys=[...ITEM_GOAL_IDS,'rebellionSeen','authorityStreak'];
     if(!hasWeeklyKeys(goals,Object.hasOwn(goals,'pending')?[...goalKeys,'pending']:goalKeys)||!count(goals.authorityStreak)||[...ITEM_GOAL_IDS,'rebellionSeen'].some(k=>typeof goals[k]!=='boolean'))return false;

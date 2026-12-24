@@ -78,7 +78,8 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
           !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
-          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week))) return false;
+          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week) ||
+          !Object.values(npc.condition.gear).every(worn => worn === null || worn.itemId < (city.society?.items.nextItemId ?? 1)))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
       if (!validateHousehold(household)) return false;

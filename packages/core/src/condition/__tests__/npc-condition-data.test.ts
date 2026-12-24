@@ -162,6 +162,7 @@ it.each([
   ['boredom.enabled', 1, 'boredom.enabled', 'expected boolean'],
   ['books.lust-book.part', 'mouth', 'books.lust-book.part', 'expected vagina'],
   ['drugStore.hospital', ['heal-potion-1'], 'drugStore.hospital', 'expected goods of the Drug Store'],
+  ['drugStore.hospital', ['lust-potion', 'water'], 'drugStore.hospital', 'expected potions'],
   ['drugStore.steelBps', 10001, 'drugStore.steelBps', 'expected integer in [0, 10000]'],
   ['drugStore.shelf.rare', 0, 'drugStore.shelf.rare', 'expected integer > 0'],
   ['sale.levelBps.0', -1, 'sale.levelBps.0', 'expected integer >= 0'],

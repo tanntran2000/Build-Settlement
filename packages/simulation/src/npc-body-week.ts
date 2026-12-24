@@ -84,9 +84,10 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
     }
     const state = settleOutfit(session, npc);
     if (state) rows.push({ npcId: id, line: 'exposed', text: NPC_CONDITION.text.exposed.replaceAll('{name}', name).replaceAll('{state}', state) });
-    const { perfume, marks } = npc.condition;
+    const { perfume, marks, pheromoneUntil, berserkUntil } = npc.condition, lasting = (until: number | null) => until !== null && until >= input.week ? until : null;
     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
-      perfume: perfume && perfume.untilWeek >= input.week ? perfume : null };
+      perfume: perfume && perfume.untilWeek >= input.week ? perfume : null,
+      loveGain: 0, pheromoneUntil: lasting(pheromoneUntil), berserkUntil: lasting(berserkUntil) };
   }
   return bothered.length ? [{ npcId: null, line: 'harassment', text: NPC_CONDITION.text.harassment.replaceAll('{names}', joinNames(bothered)) }, ...rows] : rows;
 }

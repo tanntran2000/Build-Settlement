@@ -1006,6 +1006,7 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
     const definitions=validateItems(itemJson).definitions;
     const tiers=['common','rare','epic'];
     for(const id of [...Object.keys(trial.fees.fixed),...trial.brews])if(!Object.hasOwn(definitions,id))fail('recipes.json#CRAFT_TRIAL',id,'unknown item id');
+    for(const id of trial.brews)if(!id.endsWith('-potion')||definitions[id].category!=='consumable')fail('recipes.json#CRAFT_TRIAL','brews','expected potions');
     for(const [id,value] of Object.entries(recipes)){
         const ref=`recipes.json#${id}`;
         if(!/^[a-z][a-z0-9-]*$/.test(id))fail(ref,'id','expected stable lowercase id');
@@ -1724,6 +1725,7 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
             fail(ref, 'sale.levelBps', 'expected nonincreasing levelBps');
         if (data.gear.wearCap >= data.wear.levels[2]) fail(ref, 'gear.wearCap', 'expected below the last wear level');
         if (data.drugStore.hospital.some(id => !data.drugStore.always.includes(id))) fail(ref, 'drugStore.hospital', 'expected goods of the Drug Store');
+        if (data.drugStore.hospital.some(id => !Object.hasOwn(data.potions, id))) fail(ref, 'drugStore.hospital', 'expected potions');
         const managers = Object.values(data.workGroups).flat();
         if (managers.length !== NPC_MANAGER_BUILDING_TYPES.length || new Set(managers).size !== managers.length ||
             managers.some(id => !NPC_MANAGER_BUILDING_TYPES.includes(id)))

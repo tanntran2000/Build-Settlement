@@ -61,3 +61,11 @@ it('C1_S06 refuses a shelf with a foreign item, a wrong shape or a fifth offer',
   for (const bad of [[...good, good[0]], [{ ...good[0], priceMilli: -1 }], [{ ...good[0], sold: false }], [{ defId: good[0].defId }], null, undefined]) expect(check(bad)).toBe(false);
   const { drugShelf: _shelf, ...old } = items; expect(core.isItemsState(old, ['player'])).toBe(false);
 });
+it('C1_S07 refuses a shelf that no draw could leave behind', () => {
+  const items = core.createItemsState(42), good = items.drugShelf, check = (drugShelf: unknown) => core.isItemsState({ ...items, drugShelf }, ['player']);
+  const [common, second, rare, epic] = good;
+  // Bought offers leave gaps, and the same item can be drawn twice.
+  for (const left of [[common, epic], [second, rare], [rare], [common, common, rare, epic]]) expect(check(left)).toBe(true);
+  for (const bad of [[epic, epic, epic, epic], [common, second, common], [rare, rare], [epic, common], [{ ...common, priceMilli: 0 }], [{ ...epic, priceMilli: 5000 }]])
+    expect(check(bad), JSON.stringify(bad)).toBe(false);
+});

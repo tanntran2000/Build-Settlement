@@ -96,3 +96,41 @@ it('C1_P05 keeps the refusal, the plan, the lot and the brew, and plays the week
   const played = play(); expect(play()).toStrictEqual(played); expect(played.city.world.week).toBe(8); expect(played.player.actions.pending).toBeNull();
   expect(played.city.society!.items.drugShelf).toStrictEqual(core.drawDrugShelf(played.city.world.worldMetadata.worldSeed, 8));
 });
+it.each<[string, (state: Old) => void]>([
+  ['a new item in the inventory', s => { s.city.society.items.inventory = [{ id: 1, defId: 'mouth-gag' }]; }],
+  ['a new item among the consumables', s => { s.city.society.items.consumables = [{ id: 2, defId: 'condom' }]; s.city.society.items.nextItemId = 3; }],
+  ['a new item in the storage', s => { s.city.society.items.storage = [{ item: { id: 2, defId: 'silk-bra' }, expiresWeek: 9 }]; s.city.society.items.nextItemId = 3; }],
+  ['a new piece on an NPC', s => { s.city.society.items.equipped = { [s.npcs[0].character.id]: { mouth: { id: 2, defId: 'mouth-gag' } } }; s.city.society.items.nextItemId = 3; }],
+  ['a new material', s => { s.city.society.items.materials = { steel: 1 }; }],
+  ['a new item ready in the workshop', s => { s.city.society.items.workshops!['service-1'].ready = [{ item: { id: 2, defId: 'lust-potion' } }]; s.city.society.items.nextItemId = 3; }],
+  ['a new material ready in the workshop', s => { s.city.society.items.workshops!['service-1'].ready = [{ material: 'book', count: 1 }]; }],
+  ['eleven pieces in the storage', s => { s.city.society.items.storage = Array.from({ length: 11 }, (_, i) => ({ item: { id: i + 2, defId: 'common-ring' }, expiresWeek: 9 })); s.city.society.items.nextItemId = 13; }],
+  ['a condom in the open refusal', s => { const log = s.player.actions, { seq, npcId } = log.pending!; log.entries.find(entry => entry.seq === seq)!.action = 'intimacy'; log.pending = { seq, npcId, action: 'intimacy', part: 'hand', condom: 1 }; }],
+])('C1_P07 refuses a v19 save with %s, which that version never wrote', (_name, damage) => {
+  const old = source(); damage(old); const before = JSON.stringify(old);
+  expect(upgradeSession(old)).toBeNull(); expect(persistence.deserializeCharacterLifeSave(encode(old, 19))).toStrictEqual(OLD);
+  expect(() => persistence.recordsToSession(rowsOf(old))).toThrow(persistence.StoreRecordError); expect(JSON.stringify(old)).toBe(before);
+});
+it('C1_P08 still upgrades a v19 save with a full storage of ten', () => {
+  const old = source(); old.city.society.items.storage = Array.from({ length: 10 }, (_, i) => ({ item: { id: i + 2, defId: 'common-ring' }, expiresWeek: 9 })); old.city.society.items.nextItemId = 12;
+  expect(upgradeSession(old)!.city.society!.items.storage).toHaveLength(10);
+});
+it('C1_P09 refuses a current save whose gear record names an item that was never issued', () => {
+  const next = upgradeSession(source())!, { nextItemId } = next.city.society!.items, load = (itemId: number) => {
+    const state = structuredClone(next); state.npcs[0].condition.gear.mouth = { itemId, weeks: 9 }; return persistence.deserializeCharacterLifeSave(encode(state, 20)).success; };
+  expect([load(nextItemId - 1), load(nextItemId), load(nextItemId + 5)]).toStrictEqual([true, false, false]);
+});
+it('C1_P10 ends the week for a loaded save whose potion effects run out', () => {
+  const start = upgradeSession(source())!; start.player.actions.pending = null;
+  const base = executeCharacterLifeCommand(start, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!base.success) throw Error(base.error.message);
+  const [first, second] = start.npcs; expect(second).toBeDefined();
+  Object.assign(first.condition, { pheromoneUntil: 7, berserkUntil: 8, loveGain: 10 }); first.condition.doses.love = 7;
+  Object.assign(second.condition, { pheromoneUntil: 8, berserkUntil: 7 });
+  const loaded = persistence.deserializeCharacterLifeSave(encode(start, 20)); if (!loaded.success) throw Error(loaded.error.message);
+  const ended = executeCharacterLifeCommand(loaded.state, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!ended.success) throw Error(ended.error.message);
+  const [one, two] = ended.next.npcs.map(npc => npc.condition);
+  expect([one.pheromoneUntil, one.berserkUntil, one.loveGain, one.doses.love]).toStrictEqual([null, 8, 0, 7]); expect([two.pheromoneUntil, two.berserkUntil]).toStrictEqual([8, null]);
+  // Nothing else moves yet: the potions get their effects in a later step.
+  const plain = (state: Session) => state.npcs.map(npc => ({ ...npc, condition: { ...npc.condition, pheromoneUntil: null, berserkUntil: null, loveGain: 0, doses: null } }));
+  expect(plain(ended.next)).toStrictEqual(plain(base.next));
+});

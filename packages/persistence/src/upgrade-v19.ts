@@ -8,11 +8,22 @@ import { recoverV18NtrPlans } from './character-life-save.js';
 export const V19_RULESET = 'tile-society-19';
 type Data = Record<string, unknown>;
 const record = (value: unknown): value is Data => !!value && typeof value === 'object' && !Array.isArray(value);
+// What ruleset 20 added. An older save that holds one of these was never written by the game.
+const NEW_ITEMS = new Set(['nipple-ring', 'nipple-barbell', 'gem-barbell', 'bullet-vibrator', 'dildo', 'buttplug', 'gem-buttplug', 'mouth-gag',
+  'lace-bra', 'satin-bra', 'silk-bra', 'lace-panties', 'satin-panties', 'silk-panties', 'used-condom',
+  'lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'condom', 'magic-condom', 'lust-book', 'perverse-book', 'magic-book', 'rose-quartz', 'maiden-pearl',
+  'steel', 'water', 'purple-powder', 'black-powder', 'purple-paint', 'black-paint', 'book']);
+const V19_STORAGE_CAP = 10;
+const holdsNewItem = (value: unknown): boolean => typeof value === 'string' ? NEW_ITEMS.has(value)
+  : !!value && typeof value === 'object' && Object.entries(value).some(([key, entry]) => NEW_ITEMS.has(key) || holdsNewItem(entry));
+export function isV19Items(items: unknown): items is Data {
+  return record(items) && !Object.hasOwn(items, 'drugShelf') && Array.isArray(items.storage) && items.storage.length <= V19_STORAGE_CAP && !holdsNewItem(items);
+}
 function cityToV20(raw: unknown): boolean {
   if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||
       !record(raw.society) || raw.society.rulesetId !== V19_RULESET || !record(raw.world) || !record(raw.world.worldMetadata)) return false;
   const { worldSeed } = raw.world.worldMetadata, { week } = raw.world, { items } = raw.society;
-  if (typeof worldSeed !== 'number' || typeof week !== 'number' || !record(items) || Object.hasOwn(items, 'drugShelf')) return false;
+  if (typeof worldSeed !== 'number' || typeof week !== 'number' || !isV19Items(items)) return false;
   // Workshops stay the last field of the item state.
   const { workshops, ...rest } = items;
   raw.society.items = { ...rest, drugShelf: drawDrugShelf(worldSeed, week), ...(Object.hasOwn(items, 'workshops') ? { workshops } : {}) };
@@ -50,5 +61,6 @@ export function upgradeV19Session(raw: unknown, week: number): CharacterLifeSess
   if (!Number.isSafeInteger(week) || week < 1) return null;
   return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
     cityToV20(snapshot.city) && record(snapshot.city) && record(snapshot.city.world) && snapshot.city.world.week === week &&
+    !(record(snapshot.player) && record(snapshot.player.actions) && record(snapshot.player.actions.pending) && Object.hasOwn(snapshot.player.actions.pending, 'condom')) &&
     npcsToV20(snapshot.npcs), isCharacterLifeSessionState, true);
 }
