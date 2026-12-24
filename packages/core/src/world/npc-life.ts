@@ -83,6 +83,13 @@ export function isNpcLife(raw: unknown): raw is NpcLife {
   } catch { return false; }
 }
 
+// Adds a line to her recent history; the oldest goes. The book of this week stays, also through its End Week, because the week still reads it.
+export function addRecent(life: NpcLife, week: number, kind: string): void {
+  const recent = [...life.history.recent, { week, kind }];
+  if (recent.length > P7A_TRIAL.recentCap) recent.splice(Math.max(0, recent.findIndex(row => row.week < week - 1 || !row.kind.startsWith('Read the '))), 1);
+  life.history.recent = recent;
+}
+
 export function npcAge(life: NpcLife, week: number): number {
   return Math.floor((week - life.birthWeek) / P7A_TRIAL.weeksPerYear);
 }

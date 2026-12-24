@@ -1,6 +1,6 @@
 import {
-  actionPointsLeft, actionRoll, addBody, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
+  actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
   type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
@@ -56,7 +56,7 @@ function incrementHistory(npc: WorldNpc, key: string): void {
 }
 function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 'tavern' | 'brothel' = 'tavern'): void {
   incrementHistory(npc, 'player.' + action);
-  npc.life.history.recent = [...npc.life.history.recent, { week, kind: NPC_INTERACTION.history[action].replaceAll('{venue}', venue === 'brothel' ? 'Brothel' : 'Tavern') }].slice(-P7A_TRIAL.recentCap);
+  addRecent(npc.life, week, NPC_INTERACTION.history[action].replaceAll('{venue}', venue === 'brothel' ? 'Brothel' : 'Tavern'));
 }
 
 // The caller owns a detached session. Requests and successful force use these
@@ -225,7 +225,8 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
   if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
-  const { npcId, itemId, condom } = raw;
+  // A condom field without an id is a missing condom, never an act without one.
+  const { npcId, itemId } = raw, condom = Object.hasOwn(raw, 'condom') ? raw.condom ?? null : undefined;
   const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart, condom);
   if (refusal) return { success: false, error: refusal };
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);

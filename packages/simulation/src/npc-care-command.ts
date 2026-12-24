@@ -27,12 +27,29 @@ export function openShops(state: CharacterLifeSessionState): Shop[] {
 type Refusal = { code: string; message: string };
 const refuse = (code: string, message: string): Refusal => ({ code, message });
 const FAILED = refuse('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+// The fields of a command, each read once. Anything but plain data is null, and no getter runs.
+export function plainFields(raw: unknown): Record<string, unknown> | null {
+  try {
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+    const prototype = Object.getPrototypeOf(raw), fields = Object.create(null) as Record<string, unknown>;
+    if (prototype !== Object.prototype && prototype !== null) return null;
+    for (const key of Reflect.ownKeys(raw)) {
+      const field = Object.getOwnPropertyDescriptor(raw, key);
+      if (typeof key !== 'string' || !field?.enumerable || !('value' in field)) return null;
+      fields[key] = field.value;
+    }
+    return fields;
+  } catch { return null; }
+}
+// The last numbers a command would write. A button refuses here what the command could not count.
+export const countable = (...values: number[]): Refusal | null => values.every(Number.isSafeInteger) ? null : FAILED;
 function buyRefusal(state: CharacterLifeSessionState, { defId, tileId }: Record<string, unknown>): Refusal | null {
   const { care } = NPC_CONDITION, { herbs } = state.city.society!.stocksMilli;
   if (!own(care.ointment, defId) && !own(care.perfume, defId)) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
   if (!openShops(state).some(shop => shop.id === tileId && herbs >= shop.herbsMilli)) return refuse('NO_SHOP', 'This shop is not operating.');
   if (!canSpendMoney(state.player.purse, ITEM_CATALOG[defId].basePriceMilli)) return refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
-  return state.city.society!.items.consumables.length >= ITEM_TRIAL.consumableCap ? refuse('INVENTORY_FULL', 'There is no room in the inventory.') : null;
+  const { consumables, nextItemId } = state.city.society!.items;
+  return consumables.length >= ITEM_TRIAL.consumableCap ? refuse('INVENTORY_FULL', 'There is no room in the inventory.') : countable(nextItemId + 1);
 }
 function surgeryRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
   const { week } = state.city.world, { herbs } = state.city.society!.stocksMilli;
@@ -53,7 +70,7 @@ const ointment = (part: PartCondition, defId: keyof typeof NPC_CONDITION.care.oi
 function applyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
   const { care } = NPC_CONDITION, key = raw.part as SexPart | null, target = key && condition.parts[key];
   const defId = state.city.society!.items.consumables.find(item => item.id === raw.itemId)?.defId;
-  if (own(care.perfume, defId)) return key === null ? null : refuse('INVALID_COMMAND', 'Perfume is not used on one body part.');
+  if (own(care.perfume, defId)) return key === null ? countable(state.city.world.week + (care.perfumeWeeks - 1)) : refuse('INVALID_COMMAND', 'Perfume is not used on one body part.');
   if (!own(care.ointment, defId)) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
   if (!target) return refuse('INVALID_COMMAND', 'Choose a body part.');
   if (target.careWeek === state.city.world.week) return refuse('CARE_USED', 'This part was already treated this week.');
@@ -62,26 +79,28 @@ function applyRefusal(state: CharacterLifeSessionState, raw: Record<string, unkn
   return treated.wear === target.wear && treated.permanent === target.permanent ? refuse('NO_NEED', 'This ointment would not help here.') : null;
 }
 // The refusal of a command, or null. It never copies the game, so a screen can ask for every button.
-export function careAvailability(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): Refusal | null {
+export function careAvailability(state: CharacterLifeSessionState, type: CareCommandType, command: unknown): Refusal | null {
+  const raw = plainFields(command);
   try {
     if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
     if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
     if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
     if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
-    if (type === 'BUY_CARE') return buyRefusal(state, raw);
+    if (type === 'BUY_CARE') return buyRefusal(state, raw) ?? countable(state.city.revision + 1);
     if (raw.part !== null && !PARTS.includes(raw.part)) return refuse('INVALID_COMMAND', 'Choose a body part.');
     const npc = state.npcs.find(row => row.character.id === raw.npcId);
     if (!npc) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
     if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
-    return type === 'SURGERY' ? surgeryRefusal(state, raw, npc.condition) : applyRefusal(state, raw, npc.condition);
+    return (type === 'SURGERY' ? surgeryRefusal(state, raw, npc.condition) : applyRefusal(state, raw, npc.condition)) ?? countable(state.city.revision + 1);
   } catch { return FAILED; }
 }
 
-export function executeCareCommand(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): CharacterLifeCommandResult {
+export function executeCareCommand(state: CharacterLifeSessionState, type: CareCommandType, command: unknown): CharacterLifeCommandResult {
+  const raw = plainFields(command);
   const refusal = careAvailability(state, type, raw);
   if (refusal) return { success: false, error: refusal };
   try {
-    const { defId: bought, itemId, npcId, part } = raw as { defId: string; itemId: number; npcId: string; part: SexPart };
+    const { defId: bought, itemId, npcId, part } = raw as unknown as { defId: string; itemId: number; npcId: string; part: SexPart };
     const { care } = NPC_CONDITION, { week } = state.city.world;
     const next = structuredClone(state), { items } = next.city.society!, { purse } = next.player;
     next.npcs = next.npcs.map(npc => structuredClone(npc));
@@ -99,7 +118,7 @@ export function executeCareCommand(state: CharacterLifeSessionState, type: CareC
       } else {
         const index = items.consumables.findIndex(item => item.id === itemId), { defId } = items.consumables[index];
         if (own(care.ointment, defId)) condition.parts[part] = { ...ointment(condition.parts[part], defId), careWeek: week };
-        else condition.perfume = { kind: care.perfume[defId as keyof typeof care.perfume], untilWeek: trialSafe(week + care.perfumeWeeks - 1) };
+        else condition.perfume = { kind: care.perfume[defId as keyof typeof care.perfume], untilWeek: trialSafe(week + (care.perfumeWeeks - 1)) };
         items.consumables.splice(index, 1);
       }
     }

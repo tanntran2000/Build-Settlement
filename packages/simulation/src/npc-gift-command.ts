@@ -1,9 +1,9 @@
 import {
-  addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION, P7A_TRIAL,
+  addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,
   type CharacterLifeSessionState, type ItemsState, type PotionKind, type Skills, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
-import { openShops } from './npc-care-command.js';
+import { countable, openShops, plainFields } from './npc-care-command.js';
 import { trialSafe } from './tile-trial-week.js';
 
 export const GIFT_COMMAND_TYPES = ['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'] as const;
@@ -30,7 +30,8 @@ function buyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknow
   if (!shop) return refuse('NO_SHOP', 'This shop is not operating.');
   if (shop.typeId === 'hospital' && !hospital.includes(offer.defId)) return refuse('ITEM_UNKNOWN', 'The Hospital does not sell this.');
   if (!canSpendMoney(state.player.purse, offer.priceMilli)) return refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
-  return hasRoom(items, offer.defId) ? null : refuse('INVENTORY_FULL', 'There is no room in the inventory.');
+  if (!hasRoom(items, offer.defId)) return refuse('INVENTORY_FULL', 'There is no room in the inventory.');
+  return ITEM_CATALOG[offer.defId].category === 'material' ? null : countable(items.nextItemId + 1);
 }
 function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): Refusal | null {
   const { week } = state.city.world, { condition, character } = state.npcs.find(row => row.character.id === raw.npcId) ?? {};
@@ -47,19 +48,20 @@ function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unkno
   }
   if (potion === 'berserker' && condition.berserkUntil !== null) return refuse('STILL_ACTIVE', 'The last Berserker Potion still works.');
   if (condition.doses[potion!] === week) return refuse('DOSE_USED', 'She already drank this potion this week.');
-  return potion === 'mindbreak' && !canForce(state.npcs.find(row => row.character.id === raw.npcId)!)
-    ? refuse('LIFELONG', 'She serves you by choice. She will not drink this.') : null;
+  if (potion === 'mindbreak' && !canForce(state.npcs.find(row => row.character.id === raw.npcId)!)) return refuse('LIFELONG', 'She serves you by choice. She will not drink this.');
+  return potion === 'berserker' ? countable(week + (NPC_CONDITION.potions['berserker-potion'].weeks - 1)) : null;
 }
 // The refusal of a command, or null. It never copies the game, so a screen can ask for every button.
-export function giftAvailability(state: CharacterLifeSessionState, raw: unknown): Refusal | null {
+export function giftAvailability(state: CharacterLifeSessionState, command: unknown): Refusal | null {
+  const raw = plainFields(command);
   try {
     if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
-    const type = raw && typeof raw === 'object' ? (raw as { type?: unknown }).type : undefined;
-    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw as object, 'skill') ? ['skill'] : [])]))
+    const type = raw?.type;
+    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw!, 'skill') ? ['skill'] : [])]))
       return refuse('INVALID_COMMAND', 'Choose the item and the shop or the person.');
     if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
     if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
-    return type === 'GIVE_ITEM' ? giveRefusal(state, raw) : buyRefusal(state, raw);
+    return (type === 'GIVE_ITEM' ? giveRefusal(state, raw) : buyRefusal(state, raw)) ?? countable(state.city.revision + 1);
   } catch { return FAILED; }
 }
 
@@ -73,7 +75,7 @@ function drink(npc: WorldNpc, kind: PotionKind, week: number): void {
     // Only what the dose really adds goes away again at End Week.
     condition.loveGain = Math.min(rules['love-potion'].affection, Math.floor(100 - relationship.affection));
     relationship.affection += condition.loveGain;
-  } else if (kind === 'berserker') condition.berserkUntil = trialSafe(week + rules['berserker-potion'].weeks - 1);
+  } else if (kind === 'berserker') condition.berserkUntil = trialSafe(week + (rules['berserker-potion'].weeks - 1));
   else {
     const effect = rules['mindbreak-potion'];
     npc.household.obedience = clamp(npc.household.obedience + effect.obedience);
@@ -94,14 +96,15 @@ function read(npc: WorldNpc, defId: string, skill: keyof Skills, week: number): 
     const { part, sexExp } = rules[defId as 'lust-book' | 'perverse-book'];
     addSexExp(life, part, sexExp);
   }
-  life.history.recent = [...life.history.recent, { week, kind: `Read the ${ITEM_CATALOG[defId].name}` }].slice(-P7A_TRIAL.recentCap);
+  addRecent(life, week, `Read the ${ITEM_CATALOG[defId].name}`);
 }
 
-export function executeGiftCommand(state: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
+export function executeGiftCommand(state: CharacterLifeSessionState, input: unknown): CharacterLifeCommandResult {
+  const raw = plainFields(input);
   const refusal = giftAvailability(state, raw);
   if (refusal) return { success: false, error: refusal };
   try {
-    const command = raw as { type: GiftCommandType; defId: string; offerIndex: number; itemId: number; npcId: string; skill: keyof Skills };
+    const command = raw as unknown as { type: GiftCommandType; defId: string; offerIndex: number; itemId: number; npcId: string; skill: keyof Skills };
     const next = structuredClone(state), { items } = next.city.society!, { week } = next.city.world;
     next.npcs = next.npcs.map(npc => structuredClone(npc));
     if (command.type === 'GIVE_ITEM') {

@@ -1,4 +1,4 @@
-import { NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
 type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
@@ -10,7 +10,7 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind)
   const count = previous + 1;
   if (!Number.isSafeInteger(count)) throw Error('NPC history counter overflow.');
   life.history.counters = { ...life.history.counters, [kind]: count };
-  life.history.recent = [...life.history.recent, { week, kind }].slice(-P7A_TRIAL.recentCap);
+  addRecent(life, week, kind);
 }
 
 export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {

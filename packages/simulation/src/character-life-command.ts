@@ -96,7 +96,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
 
   try {
     const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
-      ? payNpcWages(session) : undefined;
+      ? payNpcWages(settleLove(session)) : undefined;
     const opening = wages?.session ?? session;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
@@ -152,7 +152,6 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      settleLove(next.npcs);
       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {

@@ -1,5 +1,5 @@
 import {
-  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+  addBody, addRecent, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
 } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
@@ -92,9 +92,9 @@ export function runStray(session: Session, npc: WorldNpc, week: number, percent:
   npc.body = { ...npc.body };
   encounter(session, npc, part, 'strangers', npc.ntr.lanes.find(row => row.id === 'strangers')!, 'cheating', xp, false, tally);
   npc.ntr.strayed = true;
-  const { counters, recent } = npc.life.history;
+  const { counters } = npc.life.history;
   npc.life.history.counters = { ...counters, strayed: trialSafe((counters.strayed ?? 0) + 1) };
-  npc.life.history.recent = [...recent, { week, kind: NPC_CONDITION.text.stray.replaceAll('{venue}', venueName(session, npc, venue)) }].slice(-P7A_TRIAL.recentCap);
+  addRecent(npc.life, week, NPC_CONDITION.text.stray.replaceAll('{venue}', venueName(session, npc, venue)));
 }
 function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, tally: NtrWeekTally): { laneId: LaneId; approved: boolean } {
   const tier = npcLevel(npc.ntr).tier;
