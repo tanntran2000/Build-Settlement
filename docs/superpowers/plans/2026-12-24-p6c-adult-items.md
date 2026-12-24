@@ -272,3 +272,29 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 1. C2 goes on unchanged. No play can reach this case before C3 sells or crafts the items.
 2. **C3 starts with Task C3.0,** before the shop: make `hasWeeklyKeys` leaner with exactly the same accepted and refused values, and any further step that is needed. `core/src/domain/canonical-state.ts` joins the C3 list. Done when the 14-piece case stays below 50 ms in the cloud in every one of at least four runs and on TUF, and every existing test passes unchanged. A trial in a scratch copy gave 7 to 23 % with an identical game result.
 3. The limit itself does not change.
+
+**Correction 5 (Orchestrator, 2026-12-24, found while drafting C3).** No rule and no number of the spec changes. Asked whether C3 may use the three extra product files of point 1 and change the twelve existing test files of point 10, the owner (Tân) answered, verbatim: "Duyệt file và test C3".
+
+1. **Three more product files in C3.**
+   - `core/src/condition/gear.ts`: `underwear` and `boredomWeek` take the list of worn pieces that End Week already has, so it is not built twice.
+   - `simulation/src/index.ts`: exports `careAvailability` and `giftAvailability` for the screens.
+   - `ui/src/npc-body-map-view.ts`: the care buttons ask `careAvailability`, which makes no copy of the game. The owner asked for the faster buttons in C3, verbatim: "ok đồng ý sửa cả hai" (2026-12-23).
+2. **Which book she read.** Every book leaves one line in her own recent history, `Read the <book name>`, next to `bookWeek`. The Lust Book counts as stimulation in a week in which `bookWeek` is that week and the line names it. No new state key.
+3. **C3.0, the speed-up.** `hasWeeklyKeys` walks the keys once and can also check their order; `items.ts` uses that instead of a second walk, and two sets instead of lists. Old and new gave the same answer for 400,000 random values, of which 68,045 were accepted.
+4. **Steel** has its own random stream (`0x49545331`) with one roll for each Mine with a working NPC, so every other find stays as it was.
+5. **Berserker.** `npcSkills(npc)` in `trial/items.ts` adds the 10 combat while the potion works; item bonuses come on top, up to 100. The potion of week N works in the closed weeks N and N + 1.
+6. **Love.** The dose adds at most what is missing to 100 and remembers it; `settleLove` runs before anything in End Week reads affection.
+7. **A condom that is gone** when a pending refusal is answered changes nothing: the act goes on without it.
+8. **Both availabilities** also answer for a fallen city, so a button and its command never differ.
+9. **Kept until C4:** the refusal text "Select an item in storage." although a gift may now come from the inventory, and the group name "Brew" that the Smithy shows for the new fixed recipes. Both are screen texts.
+10. **Existing tests that change,** each because an approved rule now acts:
+
+| Test | Change | Rule |
+|---|---|---|
+| `gear.test.ts`, `npc-condition-data.test.ts`, `npc-gear-week.test.ts` | boredom is on in the data; the test switch goes away | C3.2 |
+| `npc-body-week.test.ts` D3_U01 | a Dark NPC (Mind 60) without a bra, panties or both: Stress +2, obedience −1 | C3.2, boredom |
+| `upgrade-v19.test.ts` C1_P10 | Love takes back 10 affection, Berserker costs 15 Stress | Correction 2.1 |
+| `npc-interaction-simple.test.ts` | a gift from the inventory is accepted | C3.3 |
+| `recipes-catalog.test.ts`, `adult-items.test.ts` C1_I02 | 62 → 88 recipes; the 62 old ones keep their hash; the 26 new ones are listed one by one | Correction 1.1 |
+| `crafting-view.test.ts`, `mansion-review-r3.test.ts` | with 2 iron the Smithy also offers the Nipple Ring | Correction 1.1 |
+| `guard-bot.test.ts`, `guard-bot-self.test.ts` | 56 → 59 command types | C3.1, C3.2 |
