@@ -2199,3 +2199,28 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Open, later.** A check of care actions without a copy of the game (a card with five buttons takes 0.1 to 0.2 s with 100 NPCs; `npc-care-command.ts`). One Escape closes the Actions tooltip and the card together. The image frames stay empty until P7-ART.
 - **P7-DESC is complete:** D1a #152, D1b #153, D1c #154, D2a #155, D2b #156, D3 #157, D4 #158, D5 #159.
 - **Next.** P6-C (special underwear and adult items), starting with a design talk with the owner.
+
+---
+
+## P6-C C1 adult items, npc gear state and ruleset 20 — PR #160 G6 (2026-12-24 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c19d4a1`.
+
+- **What changed.** Plan Tasks C1.1 and C1.2 (`435c6ba8`, Corrections 1 and 2). 33 new item definitions (toys, piercings, sensual underwear, potions, books, condoms, stones and materials), six NPC slots, storage 10 → 20, worn gear returned to the inventory first, new empty NPC fields, a weekly Drug Store shelf in the state, and ruleset 20 with the upgrade from 19. The player can obtain and use none of the new items yet.
+- **Merge.** PR #160 (`feat/p6c-c1`) merged under G5 at 2026-12-24T03:54:21Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `c19d4a1889cac0bcc6ce1a8e4c21889c3ec77004`, with parents `e83a151` and `6250e51`.
+  - Accepted head: `6250e5155c6e822dec4c1ad733cd4b60fa58f44b`.
+- **Trees.** The merge tree `c9975d0874be9349ab0720d5241069e3dddad7e5` is identical to the accepted head tree `c9975d0874be9349ab0720d5241069e3dddad7e5`.
+- **Main CI.** Quality Gate run [51504407902](https://github.com/tanntran2000/Build-Settlement/actions/runs/51504407902) (push, at the merge SHA). SUCCESS:
+  - unit: 5,530 tests;
+  - smoke: 635 passed (21.9 min).
+- **Pre-merge.**
+  - Tester (cloud) at `6250e515`: gates 1–7 exit 0, unit 5,530; full `CI=1` smoke 635/635 (Chromium override, 4 workers).
+  - Builder (TUF): gates 7/7 at `6250e515`, first download 225,144 B gzip; at the earlier head `dc59bc2e` three browser files 105/105.
+  - PR CI: run 51499319228 success (unit 5,530, smoke 635); claude-review success.
+  - Review: Codex Cloud, thread `6b2c89ba-5c44-83ee-972f-f0fd19e1e0ac`. TASK-37 **FAIL** (one P1, four P2, one P3), TASK-38 **FAIL** at the fixed head, TASK-39 **PASS** at the final head.
+- **Evidence.** [`docs/verification/p6c-c1-pr160/`](https://github.com/tanntran2000/Build-Settlement/tree/f9108115e3b5f2cf9ab36251119842b9f8cbd183/docs/verification/p6c-c1-pr160) on `docs/p7-npc-design` (`f910811`).
+- **Owner instructions** (verbatim): "Duyệt khung và 11 hướng", "Duyệt spec P6-C", "Duyệt plan, làm C1", "Giữ một PR C1", "Duyệt thêm 2 file" (`npc-body-week.ts`, `world/npc.ts`); and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product code, the tests and both fixes; Codex Cloud was the independent check. No guard bot run of 500 seeds, because no weekly rule that a normal game can reach changed. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Open, later.** The standalone `executeWorldNpcCityCommand` End Week leaves effects that should have ended (TASK-38); only tests call it.
+- **Next.** P6-C C2 (weekly rules of worn items), then C3 (shop, potions, books, condoms) and C4 (screens).
