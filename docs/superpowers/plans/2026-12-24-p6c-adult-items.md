@@ -244,3 +244,12 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 2. **The shelf changes at End Week from C1 on.** An upgraded save draws the shelf of its current week. If a live game kept the shelf of week 1 until C3, the two would differ. `tile-trial-week.ts` therefore draws `items.drugShelf` each week in C1 already; nothing can be bought from it before C3.
 
 **Decision on the size of C1 (owner Tân, 2026-12-24).** C1 has about 1,600 changed lines without fixtures (1,331 added, 271 removed; about 430 are data rows), above the limit of about 1,500. Asked whether to keep one PR or split it in two, he answered, verbatim: "Giữ một PR C1".
+
+**Correction 2 (after TASK-37, 2026-12-24).** The review of C1 found that a save changed by hand could hold values that the game cannot trust. The owner (Tân) added two product files to C1, verbatim: "Duyệt thêm 2 file" (`simulation/src/npc-body-week.ts`, `core/src/world/npc.ts`).
+
+1. **Effects end from C1 on.** Decision 8's last step moves forward: at End Week `pheromoneUntil` and `berserkUntil` become null after their last week, and `loveGain` becomes 0. The Berserker's Stress and line, and the affection that the Love Potion takes back, stay in C3: `settleLove` reads `loveGain` before this step clears it.
+2. **Ruleset 19 is checked as it was.** The upgrade refuses the 33 new items, more than ten stored pieces, and a condom in an open refusal.
+3. **Shelf.** Offers by rising rarity, no more of one rarity than a draw holds, at the catalog price.
+4. **Gear record.** `itemId` is below `nextItemId`. C2 counts a week only when the record names the piece she wears in that slot.
+5. **Validators.** The Hospital lists hold potions only.
+6. **For C2:** End Week with 100 NPCs who each wear 14 pieces took a median of about 56 ms in the cloud (8 pieces on `main`: 44 to 56 ms). C2 measures this case on TUF and in the cloud before C3 makes it reachable; the limit is 50 ms.
