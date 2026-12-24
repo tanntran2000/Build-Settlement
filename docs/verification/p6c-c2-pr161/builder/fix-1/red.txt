@@ -1,0 +1,127 @@
+{
+  "command": "npm test -- packages/core/src/condition/__tests__/gear.test.ts packages/simulation/src/__tests__/npc-gear-week.test.ts packages/simulation/src/__tests__/npc-gear-balance.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/ui/src/__tests__/report-letters.test.ts",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "test",
+    "--",
+    "packages/core/src/condition/__tests__/gear.test.ts",
+    "packages/simulation/src/__tests__/npc-gear-week.test.ts",
+    "packages/simulation/src/__tests__/npc-gear-balance.test.ts",
+    "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+    "packages/ui/src/__tests__/report-letters.test.ts"
+  ],
+  "shell": false,
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "head": "531be7584f855c38418598f672630e1fe44fcd92",
+  "tree": "1b38c254fab62075b028bf821ec07c24243597d2",
+  "utcStart": "2026-12-24T07:02:18.673Z",
+  "state": "running"
+}
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/condition/__tests__/gear.test.ts packages/simulation/src/__tests__/npc-gear-week.test.ts packages/simulation/src/__tests__/npc-gear-balance.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/ui/src/__tests__/report-letters.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts (22 tests | 1 failed) 950ms
+   × C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a changed piece starts again 466ms
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts (16 tests | 1 failed) 1255ms
+   × C2_W08 with a full inventory a piece goes to the storage; with both full she keeps it on and nobody hears of it 20ms
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts (44 tests | 1 failed) 2082ms
+   × C2_GUARD_GEAR a loaded week count at its limit stays there and End Week goes on 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > C2_GUARD_GEAR a loaded week count at its limit stays there and End Week goes on
+Error: The action failed validation; the original session was preserved.
+ ❯ packages/simulation/src/__tests__/guard-bot-self.test.ts:592:32
+    590|     const loaded = deserializeCharacterLifeSave(saved.text); if (!load…
+    591|     const before = loaded.state, result = execution.executeCharacterLi…
+    592|     if (!result.success) throw Error(result.error.message); expect(res…
+       |                                ^
+    593|     expect(bot().properties.checkStep(before, snapshot(before), result…
+    594|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gear-week.test.ts > C2_W08 with a full inventory a piece goes to the storage; with both full she keeps it on and nobody hears of it
+AssertionError: expected { …(2) } to strictly equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "expiresWeek": 5,
++   "expiresWeek": 6,
+    "item": {
+      "defId": "buttplug",
+      "id": 1,
+    },
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-gear-week.test.ts:123:157
+    121|   const s = fill(core.ITEM_TRIAL.storageCap - 1), stored = end(s); exp…
+    122|   // Three planning weeks, as for a found or crafted item: she took it…
+    123|   const plug = { item: { id: 1, defId: 'buttplug' }, expiresWeek: s.ci…
+       |                                                                                                                                                             ^
+    124|   let later = ok(stored.next, 'NEXT_WEEK').next; for (let i = 1; i < c…
+    125|   expect(items(later).storage).toContainEqual(plug); const room = stru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/core/src/condition/__tests__/gear.test.ts > C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a changed piece starts again
+AssertionError: expected 9007199254740992 to be 9007199254740991 // Object.is equality
+
+- Expected
++ Received
+
+- 9007199254740991
++ 9007199254740992
+
+ ❯ packages/core/src/condition/__tests__/gear.test.ts:42:59
+     40|   for (const [weeks, next] of [[Number.MAX_SAFE_INTEGER - 1, Number.MA…
+     41|     const old = wornFor(fixture(['nipple-ring'], 60), 'nipple', weeks)…
+     42|     expect(core.gearWeeks(old.npcs[0], 'nipple', itemId)).toBe(next); …
+       |                                                           ^
+     43|   }
+     44|   // A toy never grows.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  3 failed | 3 passed (6)
+      Tests  3 failed | 290 passed (293)
+   Start at  14:02:19
+   Duration  4.17s (transform 4.56s, setup 0ms, import 6.71s, tests 9.06s, environment 1ms)
+
+
+END RESULT
+{
+  "command": "npm test -- packages/core/src/condition/__tests__/gear.test.ts packages/simulation/src/__tests__/npc-gear-week.test.ts packages/simulation/src/__tests__/npc-gear-balance.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts packages/simulation/src/__tests__/npc-interaction-consent.test.ts packages/ui/src/__tests__/report-letters.test.ts",
+  "executable": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js",
+    "test",
+    "--",
+    "packages/core/src/condition/__tests__/gear.test.ts",
+    "packages/simulation/src/__tests__/npc-gear-week.test.ts",
+    "packages/simulation/src/__tests__/npc-gear-balance.test.ts",
+    "packages/simulation/src/__tests__/guard-bot-self.test.ts",
+    "packages/simulation/src/__tests__/npc-interaction-consent.test.ts",
+    "packages/ui/src/__tests__/report-letters.test.ts"
+  ],
+  "shell": false,
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "head": "531be7584f855c38418598f672630e1fe44fcd92",
+  "tree": "1b38c254fab62075b028bf821ec07c24243597d2",
+  "utcStart": "2026-12-24T07:02:18.673Z",
+  "state": "finished",
+  "utcEnd": "2026-12-24T07:02:23.551Z",
+  "exitCode": 1,
+  "signal": null,
+  "error": null
+}
