@@ -6,13 +6,15 @@ import type { WorldNpc } from '../world/npc.js';
 import { npcOutfit } from './outfit.js';
 import type { NpcCondition, NpcMark, PartCondition, Scent } from './types.js';
 
-export function freshCondition(): NpcCondition {
+export function freshCondition(lust = 0): NpcCondition {
   const part = () => ({ wear: 0, worn: 0, permanent: false, load: 0, careWeek: null });
   return { parts: { hand: part(), mouth: part(), breast: part(), vagina: part(), ass: part() },
-    marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true } };
+    marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true },
+    lustOpen: lust, pheromoneUntil: null, gear: { nipple: null, vagina: null, anus: null, mouth: null },
+    doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null };
 }
-export function conditionFromBody(body: NpcBody): NpcCondition {
-  const condition = freshCondition(), cap = BigInt(NPC_CONDITION.wear.pastCap), factor = BigInt(NPC_CONDITION.wear.pastPerCount);
+export function conditionFromBody(body: NpcBody, lust = 0): NpcCondition {
+  const condition = freshCondition(lust), cap = BigInt(NPC_CONDITION.wear.pastCap), factor = BigInt(NPC_CONDITION.wear.pastPerCount);
   for (const key of Object.keys(condition.parts) as (keyof NpcCondition['parts'])[]) {
     const how = body[key]?.how;
     if (!how) continue;

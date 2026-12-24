@@ -54,7 +54,7 @@ function bytes(state: Session): string {
 }
 
 function imported(state: Session): Session {
-  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-19', state });
+  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-20', state });
   const decoded = deserializeCharacterLifeSave(text);
   expect(decoded.success, 'Valid v17 hand-authored fixture must import through the real codec').toBe(true);
   if (!decoded.success) throw Error(decoded.error.message);
@@ -64,7 +64,7 @@ function imported(state: Session): Session {
 
 function handAuthoredV17(state: Session): Session {
   const next = structuredClone(state);
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-19');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-20');
   if (!next.player.actions) next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
   return next;

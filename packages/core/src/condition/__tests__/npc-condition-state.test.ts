@@ -4,9 +4,11 @@ import * as core from '../../index.js';
 import { recordsToSession, sessionToRecords } from '@haven/persistence';
 
 const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
-const fresh = (): core.NpcCondition => ({ parts: Object.fromEntries(parts.map(p => [p,
+const fresh = (lust = 0): core.NpcCondition => ({ parts: Object.fromEntries(parts.map(p => [p,
   { wear: 0, worn: 0, permanent: false, load: 0, careWeek: null }])) as core.NpcCondition['parts'],
-  marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true } });
+  marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true },
+  lustOpen: lust, pheromoneUntil: null, gear: { nipple: null, vagina: null, anus: null, mouth: null },
+  doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null });
 type OldNpc = Omit<core.WorldNpc, 'condition' | 'ntr'> & { ntr: Omit<core.NpcNtr, 'strayed'> };
 type Row = { seed: number; week: number; source: core.AcquisitionSource; slot: number | 'lot'; nameSalt: number;
   result: { npc: OldNpc; profile: core.CharacterProfile }; value: number;
@@ -110,7 +112,7 @@ it('D206 preserves main fields, wages, values and rivals for all 700 acquisition
     expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.result.npc), 'condition']);
     expect(Object.keys(next.npc.ntr)).toStrictEqual([...Object.keys(row.result.npc.ntr), 'strayed']);
     expect(Reflect.get(next.npc.ntr, 'strayed')).toBe(false);
-    const expected = fresh();
+    const expected = fresh(row.result.npc.life.lust);
     for (const part of parts) {
       const how = row.result.npc.body[part]?.how;
       expected.parts[part].wear = how ? Math.min(60, 4 * (how.together + how.cheating + how.shared)) : 0;
@@ -139,8 +141,9 @@ it('D207 reaches every catalog skin hair and build while keeping the default out
 });
 it('D208 requires condition and strayed through complete sessions and record rebuilds', () => {
   const state = structuredClone(snapshot.occupiedV18.owned) as core.CharacterLifeSessionState;
-  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-19');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-20');
   for (const npc of state.npcs) Object.assign(npc, { ntr: { ...npc.ntr, strayed: false }, condition: fresh() });
+  Object.assign(state.city.society!.items, { drugShelf: core.drawDrugShelf(state.city.world.worldMetadata.worldSeed, state.city.world.week) });
   expect(core.isCharacterLifeSessionState(state)).toBe(true);
   for (const key of ['condition', 'strayed', 'corrupt condition', 'extra condition']) {
     const bad = structuredClone(state);

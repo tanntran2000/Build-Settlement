@@ -97,9 +97,15 @@ function validCondition(raw: unknown, week: number): boolean {
   const integer = (v: unknown, min: number, max = Number.MAX_SAFE_INTEGER): v is number => Number.isSafeInteger(v) && (v as number) >= min && (v as number) <= max;
   const previous = (v: unknown) => v === null || integer(v, 1, week);
   try {
-    if (!integer(week, 1) || !keys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics']) ||
+    if (!integer(week, 1) || !keys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics',
+      'lustOpen', 'pheromoneUntil', 'gear', 'doses', 'loveGain', 'berserkUntil', 'bookWeek']) ||
         !keys(raw.parts, ['hand', 'mouth', 'breast', 'vagina', 'ass']) || !previous(raw.surgeryWeek) ||
         !keys(raw.basics, ['rags', 'bra', 'panties']) || !Object.values(raw.basics).every(v => typeof v === 'boolean')) return false;
+    if (!keys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) || !keys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak']) ||
+        !integer(raw.lustOpen, 0, 100) || !integer(raw.loveGain, 0, 10) || raw.loveGain > 0 && raw.doses.love !== week ||
+        !Object.values(raw.doses).every(previous) || !previous(raw.bookWeek) ||
+        ![raw.pheromoneUntil, raw.berserkUntil].every(v => v === null || integer(v, week)) ||
+        !Object.values(raw.gear).every(v => v === null || keys(v, ['itemId', 'weeks']) && integer(v.itemId, 1) && integer(v.weeks, 1))) return false;
     for (const part of Object.values(raw.parts)) if (!keys(part, ['wear', 'worn', 'permanent', 'load', 'careWeek']) ||
         !integer(part.wear, 0, 100) || !integer(part.worn, 0, 3) || typeof part.permanent !== 'boolean' ||
         part.permanent && part.wear < 75 || !integer(part.load, 0) || !previous(part.careWeek)) return false;

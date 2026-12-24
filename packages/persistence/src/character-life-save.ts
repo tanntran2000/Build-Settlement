@@ -6,6 +6,7 @@ import { upgradeV15Session, V15_RULESET } from './upgrade-v15.js';
 import { upgradeV16Session, V16_RULESET } from './upgrade-v16.js';
 import { upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
 import { upgradeV18Session, V18_RULESET } from './upgrade-v18.js';
+import { upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
 
 // A separate format: NPC-world files never gain a Player and life files never load as NPC-world.
 export const CHARACTER_LIFE_SAVE_FORMAT = 'haven.character-life-session.save';
@@ -59,11 +60,11 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
     const version = value.cityRulesetId;
     if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {
       return version === SOCIETY_RULESET ? fail('INVALID_SAVE_STATE', INVALID_STATE)
-        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET ? OLD : INCOMPATIBLE);
+        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET ? OLD : INCOMPATIBLE);
     }
     const state = value.state;
-    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET) {
-      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state)) : version === V17_RULESET ? upgradeV17Session(state, savedSessionWeek(state)) : upgradeV18Session(state, savedSessionWeek(state));
+    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET) {
+      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state)) : version === V17_RULESET ? upgradeV17Session(state, savedSessionWeek(state)) : version === V18_RULESET ? upgradeV18Session(state, savedSessionWeek(state)) : upgradeV19Session(state, savedSessionWeek(state));
       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', OLD);
     }
     if (value.cityRulesetId !== SOCIETY_RULESET) return fail('INCOMPATIBLE_SAVE', OLD);

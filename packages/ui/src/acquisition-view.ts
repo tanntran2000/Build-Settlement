@@ -1,5 +1,5 @@
 import {
-  acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, ITEM_TRIAL, mansionRecruitment, MANSION_TILE_ID,
+  acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, hasRoomFor, mansionRecruitment, MANSION_TILE_ID,
   npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
   type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
 } from '@haven/core';
@@ -77,8 +77,8 @@ export function recruitReason(locked: boolean, open: boolean, goldMilli: number,
 export function departureReason(city: TileTrialState, npc: WorldNpc, locked: boolean, selling: boolean): string {
   if (locked) return 'Plan next week to make changes.';
   if (selling && npc.household.status !== 'slave') return ACQUISITION_MESSAGES.NOT_A_SLAVE;
-  const { equipped, storage } = city.society!.items;
+  const { items } = city.society!, { equipped } = items;
   const count = Object.hasOwn(equipped, npc.character.id) ? Object.keys(equipped[npc.character.id]).length : 0;
-  return storage.length + count > ITEM_TRIAL.storageCap ? ACQUISITION_MESSAGES.STORAGE_FULL : '';
+  return hasRoomFor(items, count) ? '' : ACQUISITION_MESSAGES.STORAGE_FULL;
 }
 export const saleGold = (npc: WorldNpc) => goldLabel(npcSellMilli(npc));

@@ -15,12 +15,16 @@ export interface CraftTrial {
   queueCap: number;
   skillSteps: number[];
   drugStoreBase: number;
-  slotFamily: Record<Exclude<Slot, 'nipple' | 'vagina' | 'anus'>, MaterialFamily>;
+  slotFamily: Record<Slot, MaterialFamily>;
   fees: {
     refine: Record<'rare' | 'epic', number>;
     upgrade: Record<'rare' | 'epic', number>;
     potion: Record<'1' | '2' | '3', number>;
+    // Fee by output, for the `make-` recipes.
+    fixed: Record<string, number>;
   };
+  // Outputs of `make-` recipes that belong to the Hospital and the Drug Store.
+  brews: string[];
 }
 const data = validateRecipes(json);
 export const RECIPES = deepFreeze(data.recipes);

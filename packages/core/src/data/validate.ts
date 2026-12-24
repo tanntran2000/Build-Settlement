@@ -322,7 +322,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-19";
+    readonly rulesetId: "tile-society-20";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -697,7 +697,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-19"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-20"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -920,6 +920,7 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
     const rarity: Rule = (v,r,f) => { if(!['common','rare','epic','legendary'].includes(v as string)) fail(r,f,'expected one of common|rare|epic|legendary'); };
     const skill = oneOf('management','technical','medical','combat','negotiation');
     const upTo = (max:number):Rule => (v,r,f) => { nonnegative(v,r,f); if((v as number)>max)fail(r,f,`expected <= ${max}`); };
+    const intimateSlots: Record<string, string[]> = {toy:['vagina','anus','mouth'],piercing:['nipple'],underwear:['bra','panties'],keepsake:['necklace']};
     const outfitKeys = {style:oneOf('work','casual','lewd'),exposure:upTo(4),comfort:upTo(3),beauty:upTo(10)};
     for (const [id,value] of Object.entries(definitions)) {
         const ref = `items.json#${id}`;
@@ -931,10 +932,23 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
             building:optional(list(oneOf('mine','quarry','logging','weaver','sheep-pasture','herb-garden'))),
             family:optional(oneOf('metal','mineral','cloth','herb','paper')),
             style:optional(outfitKeys.style),group:optional(oneOf('field','labour','craft','trade','guard','care')),
-            exposure:optional(outfitKeys.exposure),comfort:optional(outfitKeys.comfort),beauty:optional(outfitKeys.beauty)})(d,ref,'');
+            exposure:optional(outfitKeys.exposure),comfort:optional(outfitKeys.comfort),beauty:optional(outfitKeys.beauty),
+            intimate:optional(object({type:oneOf(...Object.keys(intimateSlots)),arousal:upTo(8),max:optional(upTo(8))}))})(d,ref,'');
         if(d.category==='material')oneOf('metal','mineral','cloth','herb','paper')(d.family,ref,'family');
         else if(d.family!==undefined)fail(ref,'family','material only');
         const wearable=['equipment','accessory','outfit'].includes(d.category as string);
+        const intimate=d.intimate as ItemDefinition['intimate'];
+        if(intimate){
+            if(!wearable)fail(ref,'intimate','wearable only');
+            const underwear=intimate.type==='underwear',piercing=intimate.type==='piercing';
+            literal('npc')(d.kind,ref,'kind');literal(underwear?'outfit':'accessory')(d.category,ref,'category');
+            oneOf(...intimateSlots[intimate.type])(d.slot,ref,'slot');oneOf('common','rare','epic')(d.rarity,ref,'rarity');
+            for(const key of ['mainStat','secondaryStat','regen','exclusiveClass','trait','building','style','group','exposure','comfort'])if(d[key]!==undefined)fail(ref,key,'not for intimate items');
+            if(underwear)outfitKeys.beauty(d.beauty,ref,'beauty');else if(d.beauty!==undefined)fail(ref,'beauty','underwear only');
+            if(underwear!==(intimate.arousal===0))fail(ref,'intimate.arousal','expected 0 for underwear only');
+            if(piercing!==(intimate.max!==undefined)||piercing&&intimate.max!<=intimate.arousal)fail(ref,'intimate.max','piercings need a maximum above their first arousal');
+            continue;
+        }
         const npcOutfit=d.category==='outfit'&&d.kind==='npc',plain=npcOutfit&&d.style!=='work';
         for(const [key,rule] of Object.entries(outfitKeys)){
             if(npcOutfit)rule(d[key],ref,key);
@@ -956,8 +970,7 @@ export function validateItems(json: unknown): {definitions:Record<string,ItemDef
             if(d.building!==undefined)fail(ref,'building','material only');
         } else {
             for(const key of ['kind','slot','mainStat','secondaryStat','regen','exclusiveClass','trait'])if(d[key]!==undefined)fail(ref,key,'wearable only');
-            if(d.category==='material')list(oneOf('mine','quarry','logging','weaver','sheep-pasture','herb-garden'))(d.building,ref,'building');
-            else if(d.building!==undefined)fail(ref,'building','material only');
+            if(d.category!=='material'&&d.building!==undefined)fail(ref,'building','material only');
         }
     }
     const rarities = (rule:Rule)=>object({common:rule,rare:rule,epic:rule,legendary:rule});
@@ -982,8 +995,9 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
             fail(ref,field,'expected strictly ascending skill steps in [0, 100]');
     };
     object({marker:literal('TRIAL'),queueCap:positive,skillSteps:steps,drugStoreBase:nonnegative,
-        slotFamily:object(Object.fromEntries(['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set'].map(slot=>[slot,family]))),
-        fees:object({refine:fees,upgrade:fees,potion:object({'1':nonnegative,'2':nonnegative,'3':nonnegative})})})(root.CRAFT_TRIAL,'recipes.json#CRAFT_TRIAL','');
+        slotFamily:object(Object.fromEntries(['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set','nipple','vagina','anus','mouth','bra','panties'].map(slot=>[slot,family]))),brews:list(text),
+        fees:object({refine:fees,upgrade:fees,potion:object({'1':nonnegative,'2':nonnegative,'3':nonnegative}),
+            fixed:(value,ref,field)=>{for(const [id,fee] of Object.entries(record(value,ref,field)))nonnegative(fee,ref,child(field,id));}})})(root.CRAFT_TRIAL,'recipes.json#CRAFT_TRIAL','');
     const trial=root.CRAFT_TRIAL as unknown as CraftTrial;
     const recipes=record(root.recipes,'recipes.json#catalog','recipes');
     if(!Object.keys(recipes).length)fail('recipes.json#catalog','recipes','expected nonempty object');
@@ -991,6 +1005,8 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
     // create a cycle through trial/items.ts, which also uses this validator module.
     const definitions=validateItems(itemJson).definitions;
     const tiers=['common','rare','epic'];
+    for(const id of [...Object.keys(trial.fees.fixed),...trial.brews])if(!Object.hasOwn(definitions,id))fail('recipes.json#CRAFT_TRIAL',id,'unknown item id');
+    for(const id of trial.brews)if(!id.endsWith('-potion')||definitions[id].category!=='consumable')fail('recipes.json#CRAFT_TRIAL','brews','expected potions');
     for(const [id,value] of Object.entries(recipes)){
         const ref=`recipes.json#${id}`;
         if(!/^[a-z][a-z0-9-]*$/.test(id))fail(ref,'id','expected stable lowercase id');
@@ -1005,7 +1021,7 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
             if(!Object.hasOwn(definitions,input.defId))fail(ref,`inputs.${i}.defId`,'unknown item id');
             if(definitions[input.defId].rarity==='legendary')fail(ref,`inputs.${i}.defId`,'Legendary input is forbidden');
         }
-        const inputs=recipe.inputs.map(input=>definitions[input.defId]);
+        const inputs=recipe.inputs.map(input=>definitions[input.defId]),make=recipe.kind==='fixed'&&id===`make-${recipe.output}`;
         const outputFamily=output.family??(output.slot?trial.slotFamily[output.slot as keyof CraftTrial['slotFamily']]:'herb');
         if(recipe.kind==='refine'){
             if(inputs.length!==1||recipe.inputs[0].count!==2||inputs[0].category!=='material'||output.category!=='material')fail(ref,'inputs','refine requires 2 of one material');
@@ -1020,13 +1036,16 @@ export function validateRecipes(json: unknown): {recipes:Record<string,RecipeDef
             if(material.family!==outputFamily)fail(ref,'inputs',`material family must be ${outputFamily}`);
             if(material.rarity!==output.rarity)fail(ref,'inputs','material rarity must equal output rarity');
         }
+        // An order holds one chosen item, so a recipe can ask for no more than one.
+        if(recipe.inputs.reduce((n,input,i)=>inputs[i].category==='material'?n:n+input.count,0)>1)fail(ref,'inputs','at most one finished item');
         if(recipe.kind!=='fixed'&&(tiers.indexOf(output.rarity)!==tiers.indexOf(inputs[0].rarity)+1||!['common','rare'].includes(inputs[0].rarity)))
             fail(ref,'output','rarity must be one tier above input');
         if(recipe.kind!=='fixed'&&id!==`${recipe.kind}-${recipe.output}`)fail(ref,'id',`expected ${recipe.kind}-${recipe.output}`);
-        const allowed=outputFamily==='herb'?['hospital','drug-store']:['metal','mineral','cloth'].includes(outputFamily)?['smithy']:[];
+        const allowed=make?trial.brews.includes(recipe.output)?['hospital','drug-store']:['smithy']:outputFamily==='herb'?['hospital','drug-store']:['metal','mineral','cloth'].includes(outputFamily)?['smithy']:[];
         if(!allowed.length||recipe.workshops.some(workshop=>!allowed.includes(workshop)))fail(ref,'workshops',`${outputFamily} recipes require ${allowed.join(' or ')}`);
         let expectedFee:number|undefined;
-        if(output.category==='consumable'){
+        if(make)expectedFee=Object.hasOwn(trial.fees.fixed,recipe.output)?trial.fees.fixed[recipe.output]:undefined;
+        else if(output.category==='consumable'){
             const tier=/^(?:heal-potion|ointment)-([123])$/.exec(recipe.output)?.[1] as '1'|'2'|'3'|undefined;
             if(tier)expectedFee=trial.fees.potion[tier];
         } else if(recipe.kind!=='fixed')expectedFee=trial.fees[recipe.kind][output.rarity as 'rare'|'epic'];
@@ -1643,6 +1662,7 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
         if (!entries?.length || entries.some(entry => typeof entry !== 'string'))
             fail(file, 'workGroups', 'expected every manager building exactly once');
     };
+    const takeOff = ntrObject({ base: stat, perObedience: probability, min: stat });
     try {
         ntrObject({
             marker: literal('TRIAL'),
@@ -1677,7 +1697,24 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
                 pleasantBps: nonnegative, heavyBps: nonnegative }),
             workGroups: fields(['field', 'labour', 'craft', 'trade', 'guard', 'care'], group),
             text: ntrObject({ harassment: template('{names}'), warn: template('{name}', '{part}'),
-                permanent: template('{name}', '{part}'), exposed: template('{name}', '{state}'), stray: template('{venue}') }),
+                permanent: template('{name}', '{part}'), exposed: template('{name}', '{state}'), stray: template('{venue}'),
+                takeOff: template('{name}', '{item}'), bored: template('{name}'), pheromone: template('{name}'), berserk: template('{name}') }),
+            gear: ntrObject({ arousalCap: stat, piercingEvery: positive,
+                light: ntrObject({ stress: stat, stressCap: stat, underwearStress: stat }), underwearConsent: stat,
+                gag: ntrObject({ obedience: integer, negotiation: integerInRange(-100, 0) }),
+                longWeek: positive, wear: stat, wearCap: stat, takeOff }),
+            boredom: ntrObject({ enabled: boolean, work: ntrObject({ stress: stat, obedience: integer }),
+                casual: ntrObject({ stress: stat }), takeOff }),
+            lust: ntrObject({ longWear: stat, drift: stat, riseMin: stat, percentPerPoint: stat, capPercent: stat, pheromoneWeeks: positive }),
+            potions: ntrObject({ 'lust-potion': fields(['arousal', 'lust'], stat), 'love-potion': fields(['affection', 'consent'], stat),
+                'berserker-potion': ntrObject({ combat: stat, weeks: positive, stressAfter: stat }),
+                'mindbreak-potion': fields(['obedience', 'mind', 'trust', 'resentment', 'stress'], integerInRange(-100, 100)) }),
+            books: ntrObject({ lightStress: stat, 'lust-book': ntrObject({ lust: stat, part: literal('vagina'), sexExp: nonnegative }),
+                'perverse-book': ntrObject({ mind: stat, part: literal('ass'), sexExp: nonnegative }), 'magic-book': ntrObject({ skill: positive }) }),
+            condoms: ntrObject({ 'magic-condom': fields(['lust', 'arousal'], stat) }),
+            stones: fields(['rose-quartz', 'maiden-pearl'], integerInRange(-100, 100)),
+            drugStore: ntrObject({ always: choices(text), hospital: choices(text), shelf: fields(['common', 'rare', 'epic'], positive),
+                steelBps: integerInRange(0, 10000) }),
         })(value, ref, '');
         const data = value as NpcConditionCatalog;
         if (data.wear.levels.some((level, i, levels) => i > 0 && levels[i - 1] >= level))
@@ -1686,6 +1723,9 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
         if (data.marks.weeks[0] > data.marks.weeks[1]) fail(ref, 'marks.weeks', 'expected ascending week range');
         if (data.sale.levelBps.some((bps, i, levels) => i > 0 && levels[i - 1] < bps))
             fail(ref, 'sale.levelBps', 'expected nonincreasing levelBps');
+        if (data.gear.wearCap >= data.wear.levels[2]) fail(ref, 'gear.wearCap', 'expected below the last wear level');
+        if (data.drugStore.hospital.some(id => !data.drugStore.always.includes(id))) fail(ref, 'drugStore.hospital', 'expected goods of the Drug Store');
+        if (data.drugStore.hospital.some(id => !Object.hasOwn(data.potions, id))) fail(ref, 'drugStore.hospital', 'expected potions');
         const managers = Object.values(data.workGroups).flat();
         if (managers.length !== NPC_MANAGER_BUILDING_TYPES.length || new Set(managers).size !== managers.length ||
             managers.some(id => !NPC_MANAGER_BUILDING_TYPES.includes(id)))

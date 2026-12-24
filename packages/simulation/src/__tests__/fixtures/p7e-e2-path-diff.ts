@@ -5,6 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import * as core from '@haven/core';
+import { v20Condition, withoutV20 } from '@haven/core/testing/npcs';
 import * as persistence from '@haven/persistence';
 import { executeCharacterLifeCommand } from '../../character-life-command.js';
 import { populate, stock, town } from '../acquisition-fixture.js';
@@ -102,9 +103,10 @@ function v18Projection<T>(input: T): T {
     assert.equal(npc.ntr.strayed, false);
     assert.deepEqual(npc.condition, { parts: Object.fromEntries(['hand', 'mouth', 'breast', 'vagina', 'ass'].map(part => [part,
       { wear: 0, worn: 0, permanent: false, load: 0, careWeek: null }])), marks: [], perfume: null, surgeryWeek: null,
-      basics: { rags: true, bra: true, panties: true } });
+      basics: { rags: true, bra: true, panties: true }, ...v20Condition(npc.condition.lustOpen) });
     Reflect.deleteProperty(npc.ntr, 'strayed'); Reflect.deleteProperty(npc, 'condition');
   }
+  withoutV20(state);
   return result;
 }
 export function compareMainScenario(id: Kind): number {

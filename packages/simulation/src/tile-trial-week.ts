@@ -1,6 +1,6 @@
 import { resolveWorkshopOperation, trialSafe, scaled, itemOutput } from './workshop-operation.js';
 export { trialSafe } from './workshop-operation.js';
-import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawItemMarket, drawItemRarity, isWearable, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
+import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
 import { completeCraftOrders } from './craft-week.js';
 import { resolveLawGold, resolveLawPromiseWeek } from './law-week.js';
 import { prepareCrimeWeek, resolveCrimeWeek } from './crime-week.js';
@@ -176,7 +176,7 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
   const report:ItemWeekReport={materials:[],found:null,expired:[],legendary:null,hospitalOperated,regen:1+Number(hospitalOperated)+(ctx?.playerRegen??0)};
   const materialRng=itemRandom(seed,week,'material');
   for(const post of materialPosts){
-    const pool=Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].category==='material'&&ITEM_CATALOG[id].building!.includes(post.typeId));
+    const pool=Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].category==='material'&&!!ITEM_CATALOG[id].building?.includes(post.typeId));
     if(!pool.length)continue;
     const rarity=drawItemRarity(ITEM_TRIAL.materialOddsBps,materialRng);
     const materialId=pool.find(id=>ITEM_CATALOG[id].rarity===rarity);
@@ -192,7 +192,7 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
   };
   const findRng=itemRandom(seed,week,'find'),rarity=drawItemRarity(ITEM_TRIAL.findOddsBps,findRng);
   if(rarity){
-    const pool=Object.keys(ITEM_CATALOG).filter(id=>isWearable(ITEM_CATALOG[id])&&ITEM_CATALOG[id].rarity===rarity);
+    const pool=Object.keys(ITEM_CATALOG).filter(id=>isMarketItem(ITEM_CATALOG[id])&&ITEM_CATALOG[id].rarity===rarity);
     const defId=pool[Math.floor(findRng()*pool.length)];report.found={defId,...grant(defId)};
   }
   report.expired=items.storage.filter(entry=>entry.expiresWeek<=week).map(entry=>entry.item.defId);
@@ -208,7 +208,7 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
   for(const goal of pending){
     if(items.inventory.length>=ITEM_TRIAL.inventoryCap&&items.storage.length>=ITEM_TRIAL.storageCap)break;
     const owned=new Set([...items.inventory,...items.consumables,...items.storage.map(entry=>entry.item),...Object.values(items.equipped).flatMap(worn=>Object.values(worn))].map(item=>item.defId));
-    const pool=Object.keys(ITEM_CATALOG).filter(id=>isWearable(ITEM_CATALOG[id])&&ITEM_CATALOG[id].rarity==='legendary'&&!owned.has(id));
+    const pool=Object.keys(ITEM_CATALOG).filter(id=>isMarketItem(ITEM_CATALOG[id])&&ITEM_CATALOG[id].rarity==='legendary'&&!owned.has(id));
     if(!pool.length)break;
     const defId=pool[Math.floor(legendaryRng()*pool.length)];
     if(grant(defId).lost)break;
@@ -217,6 +217,7 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
   const waiting=pending.slice(delivered);
   if(waiting.length){goals.pending=waiting;report.pendingLegendary=[...waiting];}else delete goals.pending;
   items.market=drawItemMarket(seed,s.world.week);
+  items.drugShelf=drawDrugShelf(seed,s.world.week);
   let marketNegotiationPercent=0;
   for(const tile of s.tiles)if(tile.building?.enabled&&tile.building.typeId==='town-market'&&ctx?.postSkills[tile.id]){
     const effect=ITEM_TRIAL.effects,skill=ctx.postSkills[tile.id].negotiation;

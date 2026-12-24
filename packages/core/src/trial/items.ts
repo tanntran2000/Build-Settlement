@@ -13,17 +13,20 @@ import { CRAFT_TRIAL, RECIPES } from './recipes.js';
 export type Rarity = 'common' | 'rare' | 'epic' | 'legendary';
 export type MaterialFamily = 'metal' | 'mineral' | 'cloth' | 'herb' | 'paper';
 export type Category = 'material' | 'equipment' | 'accessory' | 'outfit' | 'consumable';
-export type Slot = 'weapon' | 'earrings' | 'necklace' | 'ring' | 'hand' | 'top' | 'bottom' | 'shoes' | 'set' | 'nipple' | 'vagina' | 'anus';
+export type Slot = 'weapon' | 'earrings' | 'necklace' | 'ring' | 'hand' | 'top' | 'bottom' | 'shoes' | 'set' | 'nipple' | 'vagina' | 'anus' | 'mouth' | 'bra' | 'panties';
 export type Skill = 'management' | 'technical' | 'medical' | 'combat' | 'negotiation';
 export type Skills = Record<Skill, number>;
 export type OutfitStyle = 'work' | 'casual' | 'lewd';
 export type WorkGroup = keyof NpcConditionCatalog['workGroups'];
+export interface IntimateItem { type: 'toy' | 'piercing' | 'underwear' | 'keepsake'; arousal: number; max?: number }
 export interface ItemDefinition {
   name: string; category: Category; rarity: Rarity; kind?: 'player' | 'npc'; slot?: Slot;
   mainStat?: Skill; secondaryStat?: Skill; regen?: number; exclusiveClass?: string;
   trait?: string; basePriceMilli: number; building?: string[]; family?: MaterialFamily;
   // NPC outfits only; a group belongs to work outfits only.
   style?: OutfitStyle; group?: WorkGroup; exposure?: number; comfort?: number; beauty?: number;
+  // NPCs only; sensual underwear also has beauty.
+  intimate?: IntimateItem;
 }
 export interface ItemTrial {
   marker: 'TRIAL'; bonuses: Record<Rarity,{main:number;secondary:number;regen:number}>;
@@ -49,10 +52,11 @@ export interface ItemsState {
   equipped:Record<string,Partial<Record<Slot,ItemInstance>>>;
   market:{defId:string;priceMilli:number}[];
   goals:{calm:boolean;authority:boolean;week52:boolean;research:boolean;rebellionSeen:boolean;authorityStreak:number;pending?:ItemGoal[]};
+  drugShelf:{defId:string;priceMilli:number}[];
   workshops?:Record<string,Workshop>;
 }
 export interface ItemWeekContext { postSkills:Record<string,Skills>;postTraits:Record<string,string[]>;playerSkills:Skills;playerTraits:string[];playerRegen:number }
-export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31});
+export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,drug:0x49544431});
 export function itemRandom(seed:number,week:number,stream:keyof typeof ITEM_STREAM_SALT):()=>number {
   return createSeededRandom(mixSeed(mixSeed(seed,week),ITEM_STREAM_SALT[stream]));
 }
@@ -60,10 +64,21 @@ export function drawItemMarket(seed:number,week:number):ItemsState['market'] {
   const rng=itemRandom(seed,week,'market');
   const market:ItemsState['market']=[];
   for(const rarity of ['common','rare','epic'] as const){
-    const pool=Object.keys(ITEM_CATALOG).filter(id=>isWearable(ITEM_CATALOG[id])&&ITEM_CATALOG[id].rarity===rarity);
+    const pool=Object.keys(ITEM_CATALOG).filter(id=>isMarketItem(ITEM_CATALOG[id])&&ITEM_CATALOG[id].rarity===rarity);
     for(let i=0;i<ITEM_TRIAL.marketCounts[rarity];i++)market.push({defId:pool[Math.floor(rng()*pool.length)],priceMilli:ITEM_TRIAL.marketPricesMilli[rarity]});
   }
   return market;
+}
+const SHELF_RARITIES=['common','rare','epic'] as const;
+const DRUG_SHELF_POOL=Object.fromEntries(SHELF_RARITIES.map(rarity=>[rarity,Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].rarity===rarity&&
+  (Object.hasOwn(NPC_CONDITION.stones,id)||!!ITEM_CATALOG[id].intimate&&ITEM_CATALOG[id].intimate.type!=='keepsake'))])) as Record<typeof SHELF_RARITIES[number],string[]>;
+// One shelf serves every Drug Store; its own stream never moves the Town Market.
+export function drawDrugShelf(seed:number,week:number):ItemsState['drugShelf'] {
+  const rng=itemRandom(seed,week,'drug');
+  return SHELF_RARITIES.flatMap(rarity=>Array.from({length:NPC_CONDITION.drugStore.shelf[rarity]},()=>{
+    const pool=DRUG_SHELF_POOL[rarity],defId=pool[Math.floor(rng()*pool.length)];
+    return {defId,priceMilli:ITEM_CATALOG[defId].basePriceMilli};
+  }));
 }
 export function drawItemRarity(odds:Partial<Record<Rarity,number>>,rng:()=>number):Rarity|null {
   const roll=Math.floor(rng()*10000);let boundary=0;
@@ -74,27 +89,43 @@ export function drawItemRarity(odds:Partial<Record<Rarity,number>>,rng:()=>numbe
 }
 export function createItemsState(seed:number):ItemsState {
   return {nextItemId:1,inventory:[],consumables:[],materials:{},storage:[],equipped:{},market:drawItemMarket(seed,1),
-    goals:{calm:false,authority:false,week52:false,research:false,rebellionSeen:false,authorityStreak:0}};
+    goals:{calm:false,authority:false,week52:false,research:false,rebellionSeen:false,authorityStreak:0},drugShelf:drawDrugShelf(seed,1)};
+}
+export function hasRoomFor(items: ItemsState, count: number): boolean {
+  return Math.max(0, ITEM_TRIAL.inventoryCap - items.inventory.length) + ITEM_TRIAL.storageCap - items.storage.length >= count;
+}
+// Worn pieces fill free inventory places first, then the storage; null when they do not all fit.
+export function returnItems(items: ItemsState, list: readonly ItemInstance[], week: number): ItemsState | null {
+  const expiresWeek = week + ITEM_TRIAL.storageWeeks;
+  if (!hasRoomFor(items, list.length) || !Number.isSafeInteger(expiresWeek)) return null;
+  const next = structuredClone(items);
+  for (const { id, defId } of [...list].sort((a, b) => a.id - b.id)) {
+    if (next.inventory.length < ITEM_TRIAL.inventoryCap) next.inventory.push({ id, defId });
+    else next.storage.push({ item: { id, defId }, expiresWeek });
+  }
+  next.inventory.sort((a, b) => a.id - b.id);
+  next.storage.sort((a, b) => a.item.id - b.item.id);
+  return next;
 }
 export function returnEquippedToStorage(items: ItemsState, characterId: string, week: number): ItemsState | null {
   const worn = Object.hasOwn(items.equipped, characterId) ? Object.values(items.equipped[characterId]) : [];
   if (!worn.length) return items;
-  const expiresWeek = week + ITEM_TRIAL.storageWeeks;
-  if (items.storage.length + worn.length > ITEM_TRIAL.storageCap || !Number.isSafeInteger(expiresWeek)) return null;
-  const next = structuredClone(items);
-  next.storage.push(...worn.map(item => ({ item: { ...item }, expiresWeek })));
-  next.storage.sort((a, b) => a.item.id - b.item.id);
+  const next = returnItems(items, worn, week);
+  if (!next) return null;
   delete next.equipped[characterId];
   return next;
 }
 export const isWearable=(d:ItemDefinition):boolean=>['equipment','accessory','outfit'].includes(d.category);
-export const isOpenItemSlot=(slot:unknown):slot is Slot=>['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set'].includes(slot as string);
+// Items made for one NPC never enter the Town Market, the weekly find or the Legendary rewards.
+export const isMarketItem=(d:ItemDefinition):boolean=>isWearable(d)&&!d.intimate;
+export const NPC_ONLY_SLOTS:readonly Slot[]=Object.freeze(['nipple','vagina','anus','mouth','bra','panties'] as const);
+export const isOpenItemSlot=(slot:unknown):slot is Slot=>['weapon','earrings','necklace','ring','hand','top','bottom','shoes','set',...NPC_ONLY_SLOTS].includes(slot as string);
 const count=(v:unknown):v is number=>Number.isSafeInteger(v)&&(v as number)>=0;
 const plain=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&hasWeeklyKeys(v,Object.keys(v));
 const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys)&&Object.keys(v).every((key,i)=>key===keys[i]);
 export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is ItemsState {
   try {
-    const keys=['nextItemId','inventory','consumables','materials','storage','equipped','market','goals'];
+    const keys=['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf'];
     if(plain(raw)&&Object.hasOwn(raw,'workshops'))keys.push('workshops');
     if(!orderedKeys(raw,keys)||!count(raw.nextItemId)||raw.nextItemId<1)return false;
     const nextItemId=raw.nextItemId,ids=new Set<number>();
@@ -104,8 +135,8 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is 
       if(category==='wearable'&&!isWearable(d)||category==='consumable'&&d.category!=='consumable')return false;
       ids.add(v.id);return true;
     };
-    const inventory=readDenseArray(raw.inventory),consumables=readDenseArray(raw.consumables),storage=readDenseArray(raw.storage),market=readDenseArray(raw.market);
-    if(!inventory||!consumables||!storage||!market||inventory.length>ITEM_TRIAL.inventoryCap||consumables.length>ITEM_TRIAL.consumableCap||storage.length>ITEM_TRIAL.storageCap||market.length>Object.values(ITEM_TRIAL.marketCounts).reduce((a,b)=>a+b,0))return false;
+    const inventory=readDenseArray(raw.inventory),consumables=readDenseArray(raw.consumables),storage=readDenseArray(raw.storage),market=readDenseArray(raw.market),drugShelf=readDenseArray(raw.drugShelf);
+    if(!inventory||!consumables||!storage||!market||!drugShelf||drugShelf.length>Object.values(NPC_CONDITION.drugStore.shelf).reduce((a,b)=>a+b,0)||inventory.length>ITEM_TRIAL.inventoryCap||consumables.length>ITEM_TRIAL.consumableCap||storage.length>ITEM_TRIAL.storageCap||market.length>Object.values(ITEM_TRIAL.marketCounts).reduce((a,b)=>a+b,0))return false;
     // Lists share the ascending-id order used to rebuild item-table records.
     for(const [list,category] of [[inventory,'wearable'],[consumables,'consumable']] as const){
       let previousId=0;
@@ -136,7 +167,11 @@ export function isItemsState(raw:unknown,characterIds:readonly string[]):raw is 
     // Rebuild inserts owners at their first item id; integer-like keys enumerate first in JS.
     const ownerKeys=Object.keys(Object.fromEntries(ownerFirstIds.sort((a,b)=>a[1]-b[1])));
     if(!Object.keys(raw.equipped).every((key,i)=>key===ownerKeys[i]))return false;
-    if(!market.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&typeof v.defId==='string'&&Object.hasOwn(ITEM_CATALOG,v.defId)&&isWearable(ITEM_CATALOG[v.defId])&&ITEM_CATALOG[v.defId].rarity!=='legendary'&&count(v.priceMilli)))return false;
+    if(!market.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&typeof v.defId==='string'&&Object.hasOwn(ITEM_CATALOG,v.defId)&&isMarketItem(ITEM_CATALOG[v.defId])&&ITEM_CATALOG[v.defId].rarity!=='legendary'&&count(v.priceMilli)))return false;
+    // What is left of a drawn shelf: offers by rising rarity, no more of one than a draw holds, at the catalog price.
+    const tiers=drugShelf.map(v=>hasWeeklyKeys(v,['defId','priceMilli'])?SHELF_RARITIES.findIndex(rarity=>DRUG_SHELF_POOL[rarity].includes(v.defId as string)):-1);
+    if(!tiers.every((tier,i)=>tier>=(tiers[i-1]??0)&&(drugShelf[i] as {priceMilli:unknown}).priceMilli===ITEM_CATALOG[(drugShelf[i] as {defId:string}).defId].basePriceMilli)||
+      SHELF_RARITIES.some((rarity,tier)=>tiers.filter(t=>t===tier).length>NPC_CONDITION.drugStore.shelf[rarity]))return false;
     if(!plain(raw.goals))return false;
     const goals=raw.goals,goalKeys=[...ITEM_GOAL_IDS,'rebellionSeen','authorityStreak'];
     if(!hasWeeklyKeys(goals,Object.hasOwn(goals,'pending')?[...goalKeys,'pending']:goalKeys)||!count(goals.authorityStreak)||[...ITEM_GOAL_IDS,'rebellionSeen'].some(k=>typeof goals[k]!=='boolean'))return false;

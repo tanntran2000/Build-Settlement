@@ -6,7 +6,7 @@ import * as api from '../items.js';
 import { crimeRandom } from '../crime.js';
 const base={management:50,technical:50,medical:50,combat:50,negotiation:50};
 it('starts society v9 with a deterministic 4/2/2 market and an empty inventory',()=>{
- expect(createSocietyState().society!.rulesetId).toBe('tile-society-19');
+ expect(createSocietyState().society!.rulesetId).toBe('tile-society-20');
  const s=api.createItemsState(42);expect(s).toEqual(api.createItemsState(42));expect(s.inventory).toEqual([]);expect(api.isItemsState(s,['player'])).toBe(true);
  for(const [r,n] of Object.entries({common:4,rare:2,epic:2}))expect(s.market.filter(o=>api.ITEM_CATALOG[o.defId].rarity===r)).toHaveLength(n);
 });
@@ -14,10 +14,10 @@ it('clamps effective skills at 0 and 100 without changing base stats',()=>{
  const original={...base,combat:99,medical:-10};const before={...original};const stats=api.effectiveSkills(original,[api.ITEM_CATALOG['common-weapon']],null);
  expect(stats.combat).toBe(100);expect(stats.medical).toBe(0);expect(original).toEqual(before);
 });
-it('applies Exclusive bonuses only to the matching class and ignores closed slots',()=>{
+it('applies Exclusive bonuses only to the matching class and ignores unknown slots',()=>{
  const d={...api.ITEM_CATALOG['rare-weapon'],exclusiveClass:'makers'};
  expect(api.effectiveSkills(base,[d],'makers').combat).toBe(54);expect(api.effectiveSkills(base,[d],'merchants')).toEqual(base);
- expect(api.effectiveSkills(base,[{...d,slot:'nipple'}],'makers')).toEqual(base);
+ expect(api.effectiveSkills(base,[{...d,slot:'tail' as never}],'makers')).toEqual(base);
 });
 it('multiplies set main, secondary and Player regen by three',()=>{
  expect(api.effectiveSkills(base,[api.ITEM_CATALOG['rare-set']],null,'farm')).toEqual({...base,management:62,negotiation:53});

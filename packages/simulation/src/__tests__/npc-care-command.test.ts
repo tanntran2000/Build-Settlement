@@ -168,7 +168,7 @@ it('D4_S05 a patient with items and perfume leaves cleanly and frees the Hospita
   refused(now, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' }, 'HOSPITAL_FULL');
   const price = core.npcSellMilli(now.npcs[0]), gold = stock(now).gold, sold = ok(now, 'SELL_NPC', { npcId });
   expect(stock(sold).gold - gold).toBe(price); expect(sold.npcs.map(npc => npc.character.id)).toStrictEqual([other]);
-  expect(items(sold).equipped).toStrictEqual({}); expect(items(sold).storage.map(row => row.item.defId)).toStrictEqual(['common-ring-npc']);
+  expect(items(sold).equipped).toStrictEqual({}); expect(items(sold).inventory.map(row => row.defId)).toStrictEqual(['common-ring-npc']); expect(items(sold).storage).toStrictEqual([]);
   ok(endWeek(sold).next, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' }); ok(sold, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' });
 });
 it('D4_P04 shop offers, lots and rivals stay as they were for 50 seeds', () => {
@@ -209,7 +209,7 @@ it('D4_S07 releasing a perfumed patient returns equipment and frees the next wee
   expect(released.npcs.map(npc => npc.character.id)).toStrictEqual([other]);
   expect(released.profiles.some(profile => profile.id === npcId)).toBe(false);
   expect(items(released).equipped).toStrictEqual({});
-  expect(items(released).storage.map(row => row.item.defId)).toStrictEqual(['common-ring-npc']);
+  expect(items(released).inventory.map(row => row.defId)).toStrictEqual(['common-ring-npc']); expect(items(released).storage).toStrictEqual([]);
   expect(released.npcs.every(npc => npc.condition.perfume === null && npc.condition.surgeryWeek === null)).toBe(true);
   ok(endWeek(released).next, 'SURGERY', { tileId: 'service-1', npcId: other, part: 'hand' });
 });
