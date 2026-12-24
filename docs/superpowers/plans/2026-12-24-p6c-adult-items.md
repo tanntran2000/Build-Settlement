@@ -253,3 +253,16 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 4. **Gear record.** `itemId` is below `nextItemId`. C2 counts a week only when the record names the piece she wears in that slot.
 5. **Validators.** The Hospital lists hold potions only.
 6. **For C2:** End Week with 100 NPCs who each wear 14 pieces took a median of about 56 ms in the cloud (8 pieces on `main`: 44 to 56 ms). C2 measures this case on TUF and in the cloud before C3 makes it reachable; the limit is 50 ms.
+
+**Correction 3 (Orchestrator, 2026-12-24, found while drafting C2).** No rule and no number of the spec changes.
+
+1. **One more product file in C2.** With a gag on, an NPC could still be answered with the mouth when the request was her own. The check sits in `simulation/src/household-week.ts`, which only C3 had. The owner (Tân) added it to C2, verbatim: "Duyệt thêm 1 file".
+2. **Files C2 does not need.** `workshop-operation.ts` and `ui/report-letters.ts` already pass the post and the lines on; tests cover both. The bot command generator stays as it is, because no command is new.
+3. **Weeks of a piece.** The record of a slot is written at End Week from what she wore when the week closed, before she takes anything off. A piece that comes off and on again inside one week keeps its count; one closed week without it starts again at 1. The open week counts, so the first week of a piercing is week 1.
+4. **One sum, one limit.** Outfit, gear and boredom are added together before Stress, Arousal and obedience are clamped to 0 to 100.
+5. **Pheromone** compares Lust after this week's +1 or −1 with `lustOpen`, then `lustOpen` becomes the new Lust.
+6. **Order of owners.** When she takes a piece off, `items.equipped` is sorted again by the first item id of each owner, in the new helper `takeOffItems`, as the equip command does. `returnItems` copies its lists instead of the whole item state.
+7. **`potion` lines** arrive with the potions in C3, and so does the Lust Book as stimulation. `bookWeek` alone does not say which book she read, so C3 must decide how to store that before it codes.
+8. **Balance (C2.3), measured in the cloud,** 20 posted NPCs, 10 seeds, 60 weeks, no new item: NPC-weeks without work are 60.4 % on `main`, 60.4 % in C2 as shipped, and 63.0 % with boredom switched on (+2.6 points, limit 5). When all 20 are Dark, boredom adds 8.1 points; the plan sets no limit for that case, and the owner was told.
+9. **Guard bot (C2.3).** The normal bot can hardly find an intimate item before C3 sells them. The cloud therefore also ran 500 seeds in both difficulties, 39 weeks each, in which NPCs were given pieces every week: 1,000 runs, 486,260 commands, 0 failures. The new independent check `checkGear` was active in every run. The usual 500-seed run without extra items follows at the PR head.
+10. **End Week** with 100 NPCs × 14 worn pieces: median 39 ms in the cloud (limit 50 ms). TUF measures it at the PR head.
