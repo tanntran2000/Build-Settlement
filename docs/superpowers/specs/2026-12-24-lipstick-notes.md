@@ -19,3 +19,13 @@
 - A print is a new kind of mark with the wearer's name and colour, on a region, for a short time.
 - "Everyone" needs a place to show prints on the Lord as well, which the game does not have yet.
 - Open question to the owner: are prints only to look at, or do others react to them?
+
+## Reference picture from the owner (2026-12-24)
+
+Not stored here: it is someone else's art. Only this is taken from it:
+
+- a print has the shape of the lips and the same colour as the lipstick (black in the picture);
+- its edge is a little smudged, and each print sits at its own angle;
+- prints are also on the wall beside her, so a kiss can mark a thing or a place, not only a body.
+
+Haven draws its own prints on its own adult human characters. No character, sign or scene of the picture is used.
