@@ -1,0 +1,169 @@
+Command: npm run test:smoke -- tests/e2e/items.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/character-life-navigation.spec.ts
+Head: dc59bc2e7ab82c5f52279f54d91aefca8d9a5d75
+Tree: bd664c60f6efc1bdd73b5175298b494fd3cde7e1
+Index tree: bd664c60f6efc1bdd73b5175298b494fd3cde7e1
+Started: 2026-12-24T02:43:06.803Z
+
+> build-settlement@0.1.0 pretest:smoke
+> npm run build:regression --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 build:regression
+> vite build regression --config vite.config.ts --outDir dist
+
+vite v6.4.6 building for production...
+transforming...
+✓ 372 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.45 kB │ gzip:   0.31 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-rxclIZqw.css            1.94 kB │ gzip:   0.74 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/NpcSheet-DOtKQe1P.css                 9.19 kB │ gzip:   2.03 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-C9NcJT7o.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/MarketPanel-L2uTITaI.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-CaNBU0d6.js                  4.91 kB │ gzip:   1.85 kB
+dist/assets/WorkshopPanel-B0XvReuC.js             8.01 kB │ gzip:   3.28 kB
+dist/assets/AcquisitionPanel-Dy02kgPy.js          9.45 kB │ gzip:   3.79 kB
+dist/assets/EquipmentView-Dc_GOPlX.js            11.16 kB │ gzip:   4.80 kB
+dist/assets/MansionPanel-NDjS2WR3.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/SoloWeekReport-DjqlVZog.js           39.99 kB │ gzip:  12.23 kB
+dist/assets/NpcSheet-o0cty3bg.js                 62.73 kB │ gzip:  21.01 kB
+dist/assets/index-BKp0q53L.js                   682.29 kB │ gzip: 218.37 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.94s
+
+> build-settlement@0.1.0 test:smoke
+> playwright test tests/e2e/items.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/character-life-navigation.spec.ts
+
+[WebServer] (node:32320) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:30656) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 105 tests using 1 worker
+
+(node:4312) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok   1 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 320px (10.6s)
+  ok   2 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 375px (1.5s)
+  ok   3 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1280px (1.2s)
+  ok   4 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1600px (1.4s)
+  ok   5 [chromium] › tests\e2e\character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 375px (3.5s)
+  ok   6 [chromium] › tests\e2e\character-life-navigation.spec.ts:97:3 › city windows preserve state and return focus at 1280px (3.0s)
+  ok   7 [chromium] › tests\e2e\character-life-navigation.spec.ts:155:1 › leaving Report does not acknowledge the week (946ms)
+  ok   8 [chromium] › tests\e2e\character-life-navigation.spec.ts:195:1 › food stock remains reachable when sidebar collapses (1.4s)
+  ok   9 [chromium] › tests\e2e\character-life-navigation.spec.ts:220:1 › report calendar parser reconstructs absolute weeks independently (63ms)
+  ok  10 [chromium] › tests\e2e\character-life-navigation.spec.ts:225:1 › fulfillment states match strip and report (26.4s)
+  ok  11 [chromium] › tests\e2e\character-life-navigation.spec.ts:252:1 › near-full requirement track retains 99.99 percent exactly (650ms)
+  ok  12 [chromium] › tests\e2e\character-life-navigation.spec.ts:266:1 › all Life calendar surfaces cross year boundaries (6.0s)
+  ok  13 [chromium] › tests\e2e\character-life-navigation.spec.ts:301:1 › rejected load keeps absolute week 41 diagnostic beside Year 2 presentation (984ms)
+  ok  14 [chromium] › tests\e2e\character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Information (3.2s)
+  ok  15 [chromium] › tests\e2e\character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Player (3.3s)
+  ok  16 [chromium] › tests\e2e\character-life-navigation.spec.ts:316:3 › pending load error is visible in active window: Population (3.2s)
+  ok  17 [chromium] › tests\e2e\character-life-navigation.spec.ts:348:3 › full-body placeholder preserves profile disclosure at 375px (2.9s)
+  ok  18 [chromium] › tests\e2e\character-life-navigation.spec.ts:348:3 › full-body placeholder preserves profile disclosure at 1280px (2.9s)
+  ok  19 [chromium] › tests\e2e\character-life-navigation.spec.ts:412:1 › age-17 checkpoint rejection preserves the valid profile and open adult disclosure (2.0s)
+  ok  20 [chromium] › tests\e2e\character-life-navigation.spec.ts:439:1 › one character window remembers areas and closes new-person disclosures (5.5s)
+  ok  21 [chromium] › tests\e2e\character-life-navigation.spec.ts:497:1 › inventory shows equipment and player unavailable areas stay honest (1.7s)
+  ok  22 [chromium] › tests\e2e\character-life-navigation.spec.ts:520:1 › NPC Work uses the displayed post and reports stale choices locally (2.9s)
+  ok  23 [chromium] › tests\e2e\character-life-navigation.spec.ts:588:1 › life shell navigation is read-only (1.2s)
+  ok  24 [chromium] › tests\e2e\character-life-navigation.spec.ts:620:1 › city actions retain costs and targeted errors (1.5s)
+  ok  25 [chromium] › tests\e2e\character-life-navigation.spec.ts:667:1 › turn repeat is guarded without stealing focus (1.2s)
+  ok  26 [chromium] › tests\e2e\character-life-navigation.spec.ts:719:1 › unavailable Life Plan next week is visibly inactive (729ms)
+  ok  27 [chromium] › tests\e2e\character-life-navigation.spec.ts:756:1 › report oracle formatter preserves grouped exact milli values (55ms)
+  ok  28 [chromium] › tests\e2e\character-life-navigation.spec.ts:762:1 › report oracle parser preserves grouped exact milli integers (54ms)
+  ok  29 [chromium] › tests\e2e\character-life-navigation.spec.ts:768:1 › report oracle parser rejects malformed grouping and sub-milli precision (55ms)
+  ok  30 [chromium] › tests\e2e\character-life-navigation.spec.ts:772:1 › UI snapshots retain ErrorLog history, counts and diagnostic feedback (867ms)
+  ok  31 [chromium] › tests\e2e\character-life-navigation.spec.ts:793:1 › checkpoint feedback normalization rejects unrelated diagnostic changes (1.0s)
+  ok  32 [chromium] › tests\e2e\character-life-navigation.spec.ts:823:1 › unapplied drafts survive navigation with committed-only resolution (3.9s)
+  ok  33 [chromium] › tests\e2e\character-life-navigation.spec.ts:881:1 › unapplied drafts follow distinct workforce and post lifetimes (1.3s)
+  ok  34 [chromium] › tests\e2e\character-life-navigation.spec.ts:939:3 › same-id load resets UI only after publication: Continue (2.3s)
+  ok  35 [chromium] › tests\e2e\character-life-navigation.spec.ts:966:3 › same-ID Player private disclosure resets on successful Continue (793ms)
+  ok  36 [chromium] › tests\e2e\character-life-navigation.spec.ts:939:3 › same-id load resets UI only after publication: Import (2.3s)
+  ok  37 [chromium] › tests\e2e\character-life-navigation.spec.ts:966:3 › same-ID Player private disclosure resets on successful Import (793ms)
+  ok  38 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: invalid JSON (3.5s)
+  ok  39 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: incompatible schema (3.5s)
+  ok  40 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: oversize (3.1s)
+  ok  41 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: invalid local Continue (3.1s)
+  ok  42 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: read rejection (3.0s)
+  ok  43 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: Report phase (3.3s)
+  ok  44 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: stale revision (3.2s)
+  ok  45 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: superseded reads (2.4s)
+  ok  46 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: newer Import (2.0s)
+  ok  47 [chromium] › tests\e2e\character-life-navigation.spec.ts:1015:3 › rejected and superseded loads preserve UI intent: later Continue (2.2s)
+  ok  48 [chromium] › tests\e2e\character-life-navigation.spec.ts:1083:1 › rejected and superseded loads preserve UI intent: open Player disclosure (660ms)
+  ok  49 [chromium] › tests\e2e\character-life-navigation.spec.ts:1096:1 › rejected and superseded loads preserve UI intent: targeted workforce error (2.1s)
+  ok  50 [chromium] › tests\e2e\character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: shortage (4.9s)
+  ok  51 [chromium] › tests\e2e\character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: zero (5.7s)
+  ok  52 [chromium] › tests\e2e\character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: precision (5.2s)
+  ok  53 [chromium] › tests\e2e\character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: service (4.9s)
+  ok  54 [chromium] › tests\e2e\character-life-navigation.spec.ts:1110:3 › report matches complete executor projection: empty (4.9s)
+  ok  55 [chromium] › tests\e2e\character-life-navigation.spec.ts:1161:5 › player flows at 1280px › F1 weekly turn — keyboard (13.4s)
+  ok  56 [chromium] › tests\e2e\character-life-navigation.spec.ts:1232:5 › player flows at 1280px › turn pointer repeats remain guarded (1.0s)
+  ok  57 [chromium] › tests\e2e\character-life-navigation.spec.ts:1263:5 › player flows at 1280px › F2 manager assignment — keyboard (4.6s)
+  ok  58 [chromium] › tests\e2e\character-life-navigation.spec.ts:1303:5 › player flows at 1280px › F3 read people (3.8s)
+  ok  59 [chromium] › tests\e2e\character-life-navigation.spec.ts:1371:5 › player flows at 1280px › F4 session reset and atomic failures (7.4s)
+  ok  60 [chromium] › tests\e2e\character-life-navigation.spec.ts:1161:5 › player flows at 375px › F1 weekly turn — keyboard (12.1s)
+  ok  61 [chromium] › tests\e2e\character-life-navigation.spec.ts:1232:5 › player flows at 375px › turn pointer repeats remain guarded (1.0s)
+  ok  62 [chromium] › tests\e2e\character-life-navigation.spec.ts:1263:5 › player flows at 375px › F2 manager assignment — keyboard (4.8s)
+  ok  63 [chromium] › tests\e2e\character-life-navigation.spec.ts:1303:5 › player flows at 375px › F3 read people (3.8s)
+  ok  64 [chromium] › tests\e2e\character-life-navigation.spec.ts:1371:5 › player flows at 375px › F4 session reset and atomic failures (7.1s)
+  ok  65 [chromium] › tests\e2e\character-life-navigation.spec.ts:1440:1 › B2 Report view switches after End Week and guards double Enter (615ms)
+  ok  66 [chromium] › tests\e2e\character-life-navigation.spec.ts:1463:1 › B2 City Report City preserves export and saved checkpoint (964ms)
+  ok  67 [chromium] › tests\e2e\character-life-navigation.spec.ts:1480:1 › B2 pending load error remains visible while Report is selected (2.0s)
+  ok  68 [chromium] › tests\e2e\items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state (1.2s)
+  ok  69 [chromium] › tests\e2e\items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects (579ms)
+  ok  70 [chromium] › tests\e2e\items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels (868ms)
+  ok  71 [chromium] › tests\e2e\items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect (3.3s)
+  ok  72 [chromium] › tests\e2e\items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell (1.3s)
+  ok  73 [chromium] › tests\e2e\items.spec.ts:104:1 › C2 claims temporary storage through the command path (826ms)
+  ok  74 [chromium] › tests\e2e\items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health (1.1s)
+  ok  75 [chromium] › tests\e2e\items.spec.ts:120:1 › D4 Drug Store sells care items for NPCs, lists them apart and explains a refused purchase (824ms)
+  ok  76 [chromium] › tests\e2e\items.spec.ts:136:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards (2.7s)
+  ok  77 [chromium] › tests\e2e\items.spec.ts:142:1 › C2 health line and wounds death letter use the exact approved copy (670ms)
+  ok  78 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility equipment at 1280 (4.2s)
+  ok  79 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility market at 1280 (2.1s)
+  ok  80 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility potions at 1280 (1.6s)
+  ok  81 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility letters at 1280 (862ms)
+  ok  82 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility equipment at 1600 (4.4s)
+  ok  83 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility market at 1600 (2.1s)
+  ok  84 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility potions at 1600 (1.6s)
+  ok  85 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility letters at 1600 (691ms)
+C1 attempt 3 Farm proof {"effective":57,"percent":1,"extraWheat":40,"visibleWheatDelta":"0.04"}
+  ok  86 [chromium] › tests\e2e\items.spec.ts:200:1 › C1 card preview and keyboard equip on a posted NPC change the next report (1.2s)
+  ok  87 [chromium] › tests\e2e\items.spec.ts:230:1 › C1 Destroy confirms, cancels and accepts with the keyboard (1.2s)
+  ok  88 [chromium] › tests\e2e\items.spec.ts:240:1 › Review F1 Destroy restores keyboard focus after removal, Cancel and Escape (2.7s)
+  ok  89 [chromium] › tests\e2e\items.spec.ts:261:1 › D3_E01 basic set, outfit card and exposure at 1280px (1.1s)
+  ok  90 [chromium] › tests\e2e\mansion-rooms.spec.ts:24:3 › builds and upgrades rooms and moves residents by keyboard at 1280 (5.4s)
+  ok  91 [chromium] › tests\e2e\mansion-rooms.spec.ts:24:3 › builds and upgrades rooms and moves residents by keyboard at 1600 (5.3s)
+  ok  92 [chromium] › tests\e2e\mansion-rooms.spec.ts:64:1 › imports a real v14 file at the title and opens the existing Report from the Throne Room (1.0s)
+  ok  93 [chromium] › tests\e2e\mansion-rooms.spec.ts:78:1 › keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged (1.3s)
+  ok  94 [chromium] › tests\e2e\mansion-rooms.spec.ts:104:1 › warns when continuing v14 without IndexedDB and reports volatile saves as session-only (533ms)
+  ok  95 [chromium] › tests\e2e\mansion-rooms.spec.ts:120:1 › continues a v14 IndexedDB slot with NPCs, workshop rows and an existing migration marker (754ms)
+  ok  96 [chromium] › tests\e2e\mansion-rooms.spec.ts:184:1 › successfully imports a v14 checkpoint in game without writing the local slot (765ms)
+  ok  97 [chromium] › tests\e2e\mansion-rooms.spec.ts:205:3 › R2-01 preserves the v14 slot without metadata when legacy is empty (475ms)
+  ok  98 [chromium] › tests\e2e\mansion-rooms.spec.ts:205:3 › R2-01 preserves the v14 slot without metadata when legacy is v13 (466ms)
+  ok  99 [chromium] › tests\e2e\mansion-rooms.spec.ts:205:3 › R2-01 preserves the v14 slot without metadata when legacy is v15 (455ms)
+  ok 100 [chromium] › tests\e2e\mansion-rooms.spec.ts:240:1 › R2-02 keeps Export available before leaving a volatile game and warns on Quit (1.1s)
+  ok 101 [chromium] › tests\e2e\mansion-rooms.spec.ts:314:3 › R3-01 preserves intact v14 inserted between IndexedDB reads (460ms)
+  ok 102 [chromium] › tests\e2e\mansion-rooms.spec.ts:314:3 › R3-01 preserves v14 missing city inserted between IndexedDB reads (168ms)
+  ok 103 [chromium] › tests\e2e\mansion-rooms.spec.ts:314:3 › R3-01 preserves v15 missing city inserted between IndexedDB reads (175ms)
+  ok 104 [chromium] › tests\e2e\mansion-rooms.spec.ts:314:3 › R3-01 preserves v16 missing city inserted between IndexedDB reads (179ms)
+  ok 105 [chromium] › tests\e2e\mansion-rooms.spec.ts:369:1 › R3-02 shows a damaged current slot as damaged on the title (443ms)
+
+  105 passed (4.8m)
+
+Result: {"name":"browser-r2","command":"npm run test:smoke -- tests/e2e/items.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/character-life-navigation.spec.ts","head":"dc59bc2e7ab82c5f52279f54d91aefca8d9a5d75","tree":"bd664c60f6efc1bdd73b5175298b494fd3cde7e1","indexTree":"bd664c60f6efc1bdd73b5175298b494fd3cde7e1","exitCode":0,"signal":null,"started":"2026-12-24T02:43:06.803Z","ended":"2026-12-24T02:48:01.196Z","seconds":294.393}

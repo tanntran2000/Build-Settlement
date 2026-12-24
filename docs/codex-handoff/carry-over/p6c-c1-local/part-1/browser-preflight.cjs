@@ -1,0 +1,11 @@
+const fs = require('node:fs');
+const cp = require('node:child_process');
+const path = require('node:path');
+const cwd = 'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1';
+const { chromium } = require(path.join(cwd,'node_modules/@playwright/test'));
+const exe = chromium.executablePath();
+const net = cp.spawnSync('netstat.exe',['-ano','-p','tcp'],{encoding:'utf8',windowsHide:true});
+const listening = (net.stdout ?? '').split(/\r?\n/).filter(s=>/\s\S+:(?:4173|4174)\s+\S+\s+LISTENING\s/i.test(s));
+const result = { chromium:exe,executableExists:fs.existsSync(exe),netstatExit:net.status,occupiedPorts:listening };
+fs.writeFileSync(path.join(__dirname,'part-1/browser-preflight.json'),JSON.stringify(result,null,2)+'\n','utf8');
+console.log(JSON.stringify(result));
