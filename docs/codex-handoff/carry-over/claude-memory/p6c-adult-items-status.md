@@ -20,3 +20,7 @@ Later, not in P6-C: NPCs who buy and use items by themselves (needs an allowance
 **C1 is closed:** merged 2026-12-24 as `c19d4a18`, G6 PASS (tracker on `docs/codex-orchestrator-handoff`, `359d7653`).
 
 **C2** (weekly rules) was drafted in the cloud and sent to the T3 Builder on 2026-12-24: brief `carry-over/briefs/p6c-c2-tuf.md`, patches `carry-over/p6c-c2-local/`, branch `feat/p6c-c2`, plan Correction 3. Tân: "Duyệt thêm 1 file" (`household-week.ts`). Next for the Orchestrator: Tester pass, the usual 500-seed bot run, PR, TASK-40 in a new Codex thread. For C3: decide how to store which book she read (`bookWeek` alone does not say it was the Lust Book); the Dark-only boredom cost is 8.1 points.
+
+**C2 is closed:** PR #161, merged 2026-12-24 as `560dc753` (head `3eaeeb2c`, same tree), TASK-40 FAIL, TASK-41 PASS, main CI green (unit 5,577, smoke 635), G6 PASS on `docs/codex-orchestrator-handoff`.
+
+**C3** (speed-up, shop, potions, books, condoms, 26 recipe rows) is drafted in the cloud, not yet sent to the T3 Builder. The owner is asked about three product files outside the C3 list (`condition/gear.ts`, `simulation/src/index.ts`, `ui/src/npc-body-map-view.ts`) and twelve existing test files; no answer yet. The book she read is stored as a line in her recent history. Next free review task: TASK-42 in a new Codex thread.
