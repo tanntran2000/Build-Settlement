@@ -83,7 +83,7 @@ export function careAvailability(state: CharacterLifeSessionState, type: CareCom
   const raw = plainFields(command);
   try {
     if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
-    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
+    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]]) || raw.type !== type) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
     if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
     if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
     if (type === 'BUY_CARE') return buyRefusal(state, raw) ?? countable(state.city.revision + 1);

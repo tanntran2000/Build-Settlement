@@ -27,21 +27,11 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
   });
 }
 
-// A plain object with exactly these keys, each an enumerable data property. Every state check runs through here,
-// so these are plain loops. The keys are counted in a second look, so an object whose answer changes is refused.
 // With ordered set the keys must also come in this order.
 export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
   try {
-    if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
-    const prototype = Object.getPrototypeOf(value);
-    if (prototype !== Object.prototype && prototype !== null) return false;
-    for (const key of Reflect.ownKeys(value)) {
-      const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
-      if (typeof key !== "string" || !descriptor.enumerable || !("value" in descriptor)) return false;
-    }
-    if (Object.keys(value).length !== keys.length) return false;
-    for (const key of keys) if (!Object.hasOwn(value, key)) return false;
-    return !ordered || Object.keys(value).every((key, index) => key === keys[index]);
+    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
+      (!ordered || Object.keys(value).every((key, index) => key === keys[index]));
   } catch { return false; }
 }
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;

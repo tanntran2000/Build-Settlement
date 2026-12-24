@@ -13,7 +13,7 @@ import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
 import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
 import { answerSecret } from './npc-secret-command.js';
 import { setBasic } from './npc-basics-command.js';
-import { executeCareCommand, CARE_COMMAND_TYPES, type CareCommandType } from './npc-care-command.js';
+import { executeCareCommand, CARE_COMMAND_TYPES, plainFields, type CareCommandType } from './npc-care-command.js';
 import { executeGiftCommand, GIFT_COMMAND_TYPES, type GiftCommandType } from './npc-gift-command.js';
 import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
@@ -28,17 +28,12 @@ export type CharacterLifeCommandResult =
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 
-export function executeCharacterLifeCommand(session: unknown, raw: unknown): CharacterLifeCommandResult {
+export function executeCharacterLifeCommand(session: unknown, command: unknown): CharacterLifeCommandResult {
   const live = isLiveCharacterLifeSessionState(session);
   if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
-  let type: unknown;
-  try {
-    if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
-      return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
-    }
-    type = Object.getOwnPropertyDescriptor(raw, 'type')?.value;
-  } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
-  if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+  // A command is read once, here, and its handler gets that plain copy. The older city and post commands below still get the caller's own object.
+  const raw = plainFields(command), type = raw?.type;
+  if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
   if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
@@ -110,12 +105,12 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
       .map(npc => npc.character.id));
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
       ? (session.player.actions.pending
-        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
-        : executeWorldNpcCommand(world, raw))
-      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
+        ? executeWorldNpcCommand(world, command, session.player.actions.pending.npcId)
+        : executeWorldNpcCommand(world, command))
+      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, command, context,
         levySatisfactionCost(opening.player.purse.levyPercent,
           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
-      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
+      : applyWorldNpcCityCommand(world, command, undefined, 0, undefined);
     if (!result.success) return result;
 
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
@@ -124,8 +119,8 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     for (const npc of next.npcs) {
       const previous = posts.get(npc.character.id);
       if (previous !== undefined && previous !== npc.postTileId) {
-        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared');
-        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned');
+        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared', type === 'END_WEEK');
+        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned', type === 'END_WEEK');
       }
     }
     let report=(result as {report?:Readonly<TileTrialReport>}).report;
