@@ -59,13 +59,14 @@ An earlier `main` figure (51.9 and 44.7 ms, quoted in the plan and in TASK-40) c
 
 | Other measurement | Result | Bound | Raw data |
 |---|---|---|---|
-| Guard bot at `531be758`, 500 seeds × 2 difficulties, 104 weeks | 1,000 runs, 1,124,970 commands, 0 failures | 0 | `tester/guard-bot/` |
-| Guard bot with pieces given to NPCs every week, 39 weeks, boredom on for every second seed | `531be758`: 1,000 runs, 486,260 commands, 0 failures. `3eaeeb2c`: 56 runs, 27,299 commands, 0 failures | 0 | `tester/gear-stress/` |
+| Guard bot at `3eaeeb2c`, 500 seeds (1000–1499) × 2 difficulties, 104 weeks | 1,000 runs, 1,124,970 commands, 0 failures | 0 | `tester/guard-bot/3eaeeb2c/` |
+| Guard bot at `3eaeeb2c` with pieces given to NPCs every week, same seeds, 39 weeks, boredom on for every second seed | 1,000 runs, 486,260 commands, 0 failures | 0 | `tester/gear-stress/3eaeeb2c/` |
+| Both bots at `531be758`, same seeds | the same totals, 0 failures | 0 | `tester/guard-bot/summary-*.json`, `tester/gear-stress/[0-3].txt` |
 | NPC-weeks without work, 20 posted NPCs, 10 seeds, 60 weeks | as shipped 60.4 %, boredom on 63.0 % (+2.6 points) | +5 points | `tester/balance-3eaeeb2c.txt`, the same as at `531be758` |
 | The same with all 20 Dark | 58.9 % and 67.0 % (+8.1 points) | none in the plan; told to the owner | same |
 | First download (cloud build) | 226,370 B gzip | 250,000 B | sum of the `gzip -c` sizes of the built HTML, JS and CSS |
 
-The long bot runs used the cloud draft before the first commit; its tree is `709d595c`, the tree of `531be758`. They were not repeated in full: fix-1 changes one storage week, a limit that no run reaches, and how often a list is built. The short run used the draft with the tree `163e5592`.
+**Bots at the exact head.** Both long runs were first made on the cloud draft with the tree of `531be758`. After fix-1 only a short run (56 games) followed. A question before G5 asked for the long runs at the new head; both ran there from 2026-12-24T08:02:48Z to 08:57:41Z, in a clean worktree at `3eaeeb2c`. The equal command totals are expected: fix-1 changes one storage week, a limit that no run reaches, and how often a list is built. The gear bot puts a temporary test file (`tester/gear-stress/gear-stress.test.ts.txt`) into the worktree for the run; it was removed afterwards.
 
 ## Run history
 
