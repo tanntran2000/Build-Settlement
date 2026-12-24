@@ -1,6 +1,6 @@
 # P6-C: adult items, underwear, potions and books (design spec v0.1)
 
-**Status:** v0.1, waiting for the owner's G1. He approved the frame on 2026-12-24, verbatim: "Duyệt khung và 11 hướng". This spec does not authorise code, a push of code, or a PR. Base `main` `e83a1512` (P7-DESC complete). Every number marked TRIAL lives in data and can change without a code change.
+**Status:** v0.1, G1 approved by the owner on 2026-12-24, verbatim: "Duyệt spec P6-C". He approved the frame on 2026-12-24, verbatim: "Duyệt khung và 11 hướng". This spec does not authorise code, a push of code, or a PR. Base `main` `e83a1512` (P7-DESC complete). Every number marked TRIAL lives in data and can change without a code change.
 
 All NPCs are adult women (18 or older). Text is evocative but never graphic, and nothing is youth-coded. No picture is drawn here.
 
