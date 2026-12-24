@@ -1,11 +1,11 @@
 import {
-  actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+  actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
 import { trialSafe } from './tile-trial-week.js';
-import { completeConsentAction, isInteractionPart } from './npc-interaction-command.js';
+import { completeConsentAction, GAGGED, isInteractionPart } from './npc-interaction-command.js';
 
 const rules = P7B_TRIAL.household;
 const [statMin, statMax] = P7B_TRIAL.statRange;
@@ -117,6 +117,7 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
       if (session.npcs[index].interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
       if (actionPointsLeft(session) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
       if (!isInteractionPart(part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
+      if (part === 'mouth' && isGagged(session, session.npcs[index])) return GAGGED;
     } else if (hasPart) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
   return null;
 }

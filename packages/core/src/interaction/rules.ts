@@ -5,6 +5,7 @@ import { MANSION_TILE_ID } from '../mansion/rules.js';
 import { NPC_BONDS } from '../bonds/catalog.js';
 import { NPC_CONDITION } from '../condition/catalog.js';
 import { npcOutfit } from '../condition/outfit.js';
+import { underwear } from '../condition/gear.js';
 import { npcScent } from '../condition/rules.js';
 import { lordTraitTier } from '../bonds/rules.js';
 import { NPC_INTERACTION } from './catalog.js';
@@ -83,6 +84,7 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
     ['service status', rules.consent.status[npc.household.status] + (npc.household.status === 'slave' ? NPC_BONDS.lordTraits.dark.slaveConsent * lordTraitTier(session, 'dark') : 0)], ['Intimacy', rules.consent.action[action]],
     ['privacy', privacy], ['repeat action', novelty], ['outside ties', outside],
     ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
+    ['underwear', action === 'intimacy' ? NPC_CONDITION.gear.underwearConsent * underwear(session, npc).pieces : 0],
   ], rules.consent.clamp);
 }
 
