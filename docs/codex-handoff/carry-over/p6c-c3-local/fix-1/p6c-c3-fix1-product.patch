@@ -1,0 +1,379 @@
+diff --git a/packages/core/src/character/validate.ts b/packages/core/src/character/validate.ts
+index 4c16b306..85af3d99 100644
+--- a/packages/core/src/character/validate.ts
++++ b/packages/core/src/character/validate.ts
+@@ -136,6 +136,9 @@ export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterL
+ // NPC structure and density must be validated before checking aligned character profiles.
+ function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
+   if (!isPlayerCharacter(raw.player) || !validTrainingCount(raw.city as CharacterLifeSessionState['city'], npcs, raw.player.needs.trainingSkill)) return false;
++  // The condom of an open refusal may be gone by now, but it cannot be an item that does not exist yet.
++  const condom = raw.player.actions.pending?.condom;
++  if (condom !== undefined && condom >= ((raw.city as CharacterLifeSessionState['city']).society?.items.nextItemId ?? 1)) return false;
+   const profiles = readDenseArray(raw.profiles);
+   return !!profiles && profiles.length === npcs.length &&
+     npcs.every((n, i) => inAgeRange(n.character) && n.character.id !== PLAYER_CHARACTER_ID && isCharacterProfile(profiles[i], n.character));
+diff --git a/packages/core/src/domain/canonical-state.ts b/packages/core/src/domain/canonical-state.ts
+index b01ecaac..986754d7 100644
+--- a/packages/core/src/domain/canonical-state.ts
++++ b/packages/core/src/domain/canonical-state.ts
+@@ -27,22 +27,21 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
+   });
+ }
+ 
+-// A plain object with exactly these keys, each an enumerable data property. Every state check runs through here, so it walks the keys once.
+-// With ordered set they must also come in this order.
++// A plain object with exactly these keys, each an enumerable data property. Every state check runs through here,
++// so these are plain loops. The keys are counted in a second look, so an object whose answer changes is refused.
++// With ordered set the keys must also come in this order.
+ export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
+   try {
+     if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+     const prototype = Object.getPrototypeOf(value);
+     if (prototype !== Object.prototype && prototype !== null) return false;
+-    const own = Reflect.ownKeys(value);
+-    if (own.length !== keys.length) return false;
+-    for (let index = 0; index < own.length; index++) {
+-      const key = own[index];
+-      if (typeof key !== "string") return false;
++    for (const key of Reflect.ownKeys(value)) {
+       const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
+-      if (!descriptor.enumerable || !("value" in descriptor) || key !== keys[index] && (ordered || !Object.hasOwn(value, keys[index]))) return false;
++      if (typeof key !== "string" || !descriptor.enumerable || !("value" in descriptor)) return false;
+     }
+-    return true;
++    if (Object.keys(value).length !== keys.length) return false;
++    for (const key of keys) if (!Object.hasOwn(value, key)) return false;
++    return !ordered || Object.keys(value).every((key, index) => key === keys[index]);
+   } catch { return false; }
+ }
+ const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+diff --git a/packages/core/src/world/npc-life.ts b/packages/core/src/world/npc-life.ts
+index 5ace1ded..64f958e4 100644
+--- a/packages/core/src/world/npc-life.ts
++++ b/packages/core/src/world/npc-life.ts
+@@ -83,6 +83,13 @@ export function isNpcLife(raw: unknown): raw is NpcLife {
+   } catch { return false; }
+ }
+ 
++// Adds a line to her recent history; the oldest goes. The book of this week stays, also through its End Week, because the week still reads it.
++export function addRecent(life: NpcLife, week: number, kind: string): void {
++  const recent = [...life.history.recent, { week, kind }];
++  if (recent.length > P7A_TRIAL.recentCap) recent.splice(Math.max(0, recent.findIndex(row => row.week < week - 1 || !row.kind.startsWith('Read the '))), 1);
++  life.history.recent = recent;
++}
++
+ export function npcAge(life: NpcLife, week: number): number {
+   return Math.floor((week - life.birthWeek) / P7A_TRIAL.weeksPerYear);
+ }
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index a2466b4c..3485043d 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -96,7 +96,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+ 
+   try {
+     const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+-      ? payNpcWages(session) : undefined;
++      ? payNpcWages(settleLove(session)) : undefined;
+     const opening = wages?.session ?? session;
+     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
+     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
+@@ -152,7 +152,6 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
+         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+         next.player.character.health=Math.min(100,health+report.items.regen);
+       }
+-      settleLove(next.npcs);
+       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
+       next.npcs = lifeWeek.npcs;
+       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index 263b63d7..0442d2dd 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -45,13 +45,14 @@ export function payNpcWages(session: CharacterLifeSessionState): {
+   return { session: { ...session, city: { ...city, world: { ...world, settlements } }, npcs }, report };
+ }
+ 
+-// The affection of a Love Potion goes away before anything in End Week reads it. The caller owns these NPCs.
+-export function settleLove(npcs: readonly WorldNpc[]): void {
+-  for (const npc of npcs) if (npc.condition.loveGain > 0) {
+-    const relationship = npc.character.relationshipToPlayer;
+-    npc.character = { ...npc.character, relationshipToPlayer: { ...relationship, affection: Math.max(0, relationship.affection - npc.condition.loveGain) } };
+-    npc.condition = { ...npc.condition, loveGain: 0 };
+-  }
++// The affection of a Love Potion goes away before anything in End Week reads it, wages and posts included. The session stays as it is.
++export function settleLove(session: CharacterLifeSessionState): CharacterLifeSessionState {
++  if (!session.npcs.some(npc => npc.condition.loveGain > 0)) return session;
++  return { ...session, npcs: session.npcs.map(npc => {
++    const { character, condition } = npc, relationship = character.relationshipToPlayer;
++    return condition.loveGain > 0 ? { ...npc, condition: { ...condition, loveGain: 0 }, character: { ...character,
++      relationshipToPlayer: { ...relationship, affection: Math.max(0, relationship.affection - condition.loveGain) } } } : npc;
++  }) };
+ }
+ 
+ // Character Life owns these detached NPCs after runNpcLifeWeek. Their order still matches the opening roster.
+@@ -138,9 +139,10 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown):
+   const npcId = raw.npcId, choice = typeof npcId === 'string' ? raw.choice : undefined;
+   if (typeof npcId !== 'string' || typeof choice !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and a notice response.');
+   if (raw.expectedRevision !== session.city.revision) return fail('STALE_COMMAND', ACQUISITION_MESSAGES.STALE_COMMAND);
+-  const part = raw.part;
+-  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'), raw.condom);
+-  if (!refusal && Object.hasOwn(raw, 'condom') && (choice !== 'accept' || session.npcs.find(npc => npc.character.id === npcId)!.household.notice !== 'request'))
++  // A condom field without an id is a missing condom, never an act without one.
++  const part = raw.part, condom = Object.hasOwn(raw, 'condom') ? raw.condom ?? null : undefined;
++  const refusal = requestAnswerAvailability(session, npcId, choice, part, Object.hasOwn(raw, 'part'), condom);
++  if (!refusal && condom !== undefined && (choice !== 'accept' || session.npcs.find(npc => npc.character.id === npcId)!.household.notice !== 'request'))
+     return fail('INVALID_COMMAND', 'A condom is only for Intimacy.');
+   if (refusal) return { success: false, error: refusal };
+   const index = session.npcs.findIndex(npc => npc.character.id === npcId);
+@@ -152,7 +154,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown):
+       const npc = next.npcs[index];
+       if (choice === 'accept') {
+         const seq = next.player.actions.entries.length;
+-        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq, false, 'tavern', raw.condom as number | undefined);
++        completeConsentAction(next, npc, 'intimacy', part as Parameters<typeof completeConsentAction>[3], seq, false, 'tavern', condom as number | undefined);
+         next.player.actions.entries.push({ seq, action: 'request', npcId: npc.character.id, outcome: 'done' });
+       } else if (!npc.ntr.letGo) {
+         const delta = interactionDelta(npc, NPC_INTERACTION.requests.refuseAffection, [['impatient', NPC_INTERACTION.traits.impatient.requestMultiplier]]);
+diff --git a/packages/simulation/src/npc-care-command.ts b/packages/simulation/src/npc-care-command.ts
+index 6a2a1da5..240d62d2 100644
+--- a/packages/simulation/src/npc-care-command.ts
++++ b/packages/simulation/src/npc-care-command.ts
+@@ -27,12 +27,29 @@ export function openShops(state: CharacterLifeSessionState): Shop[] {
+ type Refusal = { code: string; message: string };
+ const refuse = (code: string, message: string): Refusal => ({ code, message });
+ const FAILED = refuse('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
++// The fields of a command, each read once. Anything but plain data is null, and no getter runs.
++export function plainFields(raw: unknown): Record<string, unknown> | null {
++  try {
++    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
++    const prototype = Object.getPrototypeOf(raw), fields = Object.create(null) as Record<string, unknown>;
++    if (prototype !== Object.prototype && prototype !== null) return null;
++    for (const key of Reflect.ownKeys(raw)) {
++      const field = Object.getOwnPropertyDescriptor(raw, key);
++      if (typeof key !== 'string' || !field?.enumerable || !('value' in field)) return null;
++      fields[key] = field.value;
++    }
++    return fields;
++  } catch { return null; }
++}
++// The last numbers a command would write. A button refuses here what the command could not count.
++export const countable = (...values: number[]): Refusal | null => values.every(Number.isSafeInteger) ? null : FAILED;
+ function buyRefusal(state: CharacterLifeSessionState, { defId, tileId }: Record<string, unknown>): Refusal | null {
+   const { care } = NPC_CONDITION, { herbs } = state.city.society!.stocksMilli;
+   if (!own(care.ointment, defId) && !own(care.perfume, defId)) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
+   if (!openShops(state).some(shop => shop.id === tileId && herbs >= shop.herbsMilli)) return refuse('NO_SHOP', 'This shop is not operating.');
+   if (!canSpendMoney(state.player.purse, ITEM_CATALOG[defId].basePriceMilli)) return refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
+-  return state.city.society!.items.consumables.length >= ITEM_TRIAL.consumableCap ? refuse('INVENTORY_FULL', 'There is no room in the inventory.') : null;
++  const { consumables, nextItemId } = state.city.society!.items;
++  return consumables.length >= ITEM_TRIAL.consumableCap ? refuse('INVENTORY_FULL', 'There is no room in the inventory.') : countable(nextItemId + 1);
+ }
+ function surgeryRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
+   const { week } = state.city.world, { herbs } = state.city.society!.stocksMilli;
+@@ -53,7 +70,7 @@ const ointment = (part: PartCondition, defId: keyof typeof NPC_CONDITION.care.oi
+ function applyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
+   const { care } = NPC_CONDITION, key = raw.part as SexPart | null, target = key && condition.parts[key];
+   const defId = state.city.society!.items.consumables.find(item => item.id === raw.itemId)?.defId;
+-  if (own(care.perfume, defId)) return key === null ? null : refuse('INVALID_COMMAND', 'Perfume is not used on one body part.');
++  if (own(care.perfume, defId)) return key === null ? countable(state.city.world.week + (care.perfumeWeeks - 1)) : refuse('INVALID_COMMAND', 'Perfume is not used on one body part.');
+   if (!own(care.ointment, defId)) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
+   if (!target) return refuse('INVALID_COMMAND', 'Choose a body part.');
+   if (target.careWeek === state.city.world.week) return refuse('CARE_USED', 'This part was already treated this week.');
+@@ -62,26 +79,28 @@ function applyRefusal(state: CharacterLifeSessionState, raw: Record<string, unkn
+   return treated.wear === target.wear && treated.permanent === target.permanent ? refuse('NO_NEED', 'This ointment would not help here.') : null;
+ }
+ // The refusal of a command, or null. It never copies the game, so a screen can ask for every button.
+-export function careAvailability(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): Refusal | null {
++export function careAvailability(state: CharacterLifeSessionState, type: CareCommandType, command: unknown): Refusal | null {
++  const raw = plainFields(command);
+   try {
+     if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
+     if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]])) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
+     if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+     if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
+-    if (type === 'BUY_CARE') return buyRefusal(state, raw);
++    if (type === 'BUY_CARE') return buyRefusal(state, raw) ?? countable(state.city.revision + 1);
+     if (raw.part !== null && !PARTS.includes(raw.part)) return refuse('INVALID_COMMAND', 'Choose a body part.');
+     const npc = state.npcs.find(row => row.character.id === raw.npcId);
+     if (!npc) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
+     if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
+-    return type === 'SURGERY' ? surgeryRefusal(state, raw, npc.condition) : applyRefusal(state, raw, npc.condition);
++    return (type === 'SURGERY' ? surgeryRefusal(state, raw, npc.condition) : applyRefusal(state, raw, npc.condition)) ?? countable(state.city.revision + 1);
+   } catch { return FAILED; }
+ }
+ 
+-export function executeCareCommand(state: CharacterLifeSessionState, type: CareCommandType, raw: unknown): CharacterLifeCommandResult {
++export function executeCareCommand(state: CharacterLifeSessionState, type: CareCommandType, command: unknown): CharacterLifeCommandResult {
++  const raw = plainFields(command);
+   const refusal = careAvailability(state, type, raw);
+   if (refusal) return { success: false, error: refusal };
+   try {
+-    const { defId: bought, itemId, npcId, part } = raw as { defId: string; itemId: number; npcId: string; part: SexPart };
++    const { defId: bought, itemId, npcId, part } = raw as unknown as { defId: string; itemId: number; npcId: string; part: SexPart };
+     const { care } = NPC_CONDITION, { week } = state.city.world;
+     const next = structuredClone(state), { items } = next.city.society!, { purse } = next.player;
+     next.npcs = next.npcs.map(npc => structuredClone(npc));
+@@ -99,7 +118,7 @@ export function executeCareCommand(state: CharacterLifeSessionState, type: CareC
+       } else {
+         const index = items.consumables.findIndex(item => item.id === itemId), { defId } = items.consumables[index];
+         if (own(care.ointment, defId)) condition.parts[part] = { ...ointment(condition.parts[part], defId), careWeek: week };
+-        else condition.perfume = { kind: care.perfume[defId as keyof typeof care.perfume], untilWeek: trialSafe(week + care.perfumeWeeks - 1) };
++        else condition.perfume = { kind: care.perfume[defId as keyof typeof care.perfume], untilWeek: trialSafe(week + (care.perfumeWeeks - 1)) };
+         items.consumables.splice(index, 1);
+       }
+     }
+diff --git a/packages/simulation/src/npc-gift-command.ts b/packages/simulation/src/npc-gift-command.ts
+index 04c8a5f5..14926282 100644
+--- a/packages/simulation/src/npc-gift-command.ts
++++ b/packages/simulation/src/npc-gift-command.ts
+@@ -1,9 +1,9 @@
+ import {
+-  addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION, P7A_TRIAL,
++  addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,
+   type CharacterLifeSessionState, type ItemsState, type PotionKind, type Skills, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+-import { openShops } from './npc-care-command.js';
++import { countable, openShops, plainFields } from './npc-care-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ export const GIFT_COMMAND_TYPES = ['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'] as const;
+@@ -30,7 +30,8 @@ function buyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknow
+   if (!shop) return refuse('NO_SHOP', 'This shop is not operating.');
+   if (shop.typeId === 'hospital' && !hospital.includes(offer.defId)) return refuse('ITEM_UNKNOWN', 'The Hospital does not sell this.');
+   if (!canSpendMoney(state.player.purse, offer.priceMilli)) return refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
+-  return hasRoom(items, offer.defId) ? null : refuse('INVENTORY_FULL', 'There is no room in the inventory.');
++  if (!hasRoom(items, offer.defId)) return refuse('INVENTORY_FULL', 'There is no room in the inventory.');
++  return ITEM_CATALOG[offer.defId].category === 'material' ? null : countable(items.nextItemId + 1);
+ }
+ function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): Refusal | null {
+   const { week } = state.city.world, { condition, character } = state.npcs.find(row => row.character.id === raw.npcId) ?? {};
+@@ -47,19 +48,20 @@ function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unkno
+   }
+   if (potion === 'berserker' && condition.berserkUntil !== null) return refuse('STILL_ACTIVE', 'The last Berserker Potion still works.');
+   if (condition.doses[potion!] === week) return refuse('DOSE_USED', 'She already drank this potion this week.');
+-  return potion === 'mindbreak' && !canForce(state.npcs.find(row => row.character.id === raw.npcId)!)
+-    ? refuse('LIFELONG', 'She serves you by choice. She will not drink this.') : null;
++  if (potion === 'mindbreak' && !canForce(state.npcs.find(row => row.character.id === raw.npcId)!)) return refuse('LIFELONG', 'She serves you by choice. She will not drink this.');
++  return potion === 'berserker' ? countable(week + (NPC_CONDITION.potions['berserker-potion'].weeks - 1)) : null;
+ }
+ // The refusal of a command, or null. It never copies the game, so a screen can ask for every button.
+-export function giftAvailability(state: CharacterLifeSessionState, raw: unknown): Refusal | null {
++export function giftAvailability(state: CharacterLifeSessionState, command: unknown): Refusal | null {
++  const raw = plainFields(command);
+   try {
+     if (state.city.society!.crisis.stage === 'fallen') return refuse('CITY_FALLEN', 'The city has fallen. Start a New Game.');
+-    const type = raw && typeof raw === 'object' ? (raw as { type?: unknown }).type : undefined;
+-    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw as object, 'skill') ? ['skill'] : [])]))
++    const type = raw?.type;
++    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw!, 'skill') ? ['skill'] : [])]))
+       return refuse('INVALID_COMMAND', 'Choose the item and the shop or the person.');
+     if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+     if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
+-    return type === 'GIVE_ITEM' ? giveRefusal(state, raw) : buyRefusal(state, raw);
++    return (type === 'GIVE_ITEM' ? giveRefusal(state, raw) : buyRefusal(state, raw)) ?? countable(state.city.revision + 1);
+   } catch { return FAILED; }
+ }
+ 
+@@ -73,7 +75,7 @@ function drink(npc: WorldNpc, kind: PotionKind, week: number): void {
+     // Only what the dose really adds goes away again at End Week.
+     condition.loveGain = Math.min(rules['love-potion'].affection, Math.floor(100 - relationship.affection));
+     relationship.affection += condition.loveGain;
+-  } else if (kind === 'berserker') condition.berserkUntil = trialSafe(week + rules['berserker-potion'].weeks - 1);
++  } else if (kind === 'berserker') condition.berserkUntil = trialSafe(week + (rules['berserker-potion'].weeks - 1));
+   else {
+     const effect = rules['mindbreak-potion'];
+     npc.household.obedience = clamp(npc.household.obedience + effect.obedience);
+@@ -94,14 +96,15 @@ function read(npc: WorldNpc, defId: string, skill: keyof Skills, week: number):
+     const { part, sexExp } = rules[defId as 'lust-book' | 'perverse-book'];
+     addSexExp(life, part, sexExp);
+   }
+-  life.history.recent = [...life.history.recent, { week, kind: `Read the ${ITEM_CATALOG[defId].name}` }].slice(-P7A_TRIAL.recentCap);
++  addRecent(life, week, `Read the ${ITEM_CATALOG[defId].name}`);
+ }
+ 
+-export function executeGiftCommand(state: CharacterLifeSessionState, raw: unknown): CharacterLifeCommandResult {
++export function executeGiftCommand(state: CharacterLifeSessionState, input: unknown): CharacterLifeCommandResult {
++  const raw = plainFields(input);
+   const refusal = giftAvailability(state, raw);
+   if (refusal) return { success: false, error: refusal };
+   try {
+-    const command = raw as { type: GiftCommandType; defId: string; offerIndex: number; itemId: number; npcId: string; skill: keyof Skills };
++    const command = raw as unknown as { type: GiftCommandType; defId: string; offerIndex: number; itemId: number; npcId: string; skill: keyof Skills };
+     const next = structuredClone(state), { items } = next.city.society!, { week } = next.city.world;
+     next.npcs = next.npcs.map(npc => structuredClone(npc));
+     if (command.type === 'GIVE_ITEM') {
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index bbd31de4..a494e862 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -1,6 +1,6 @@
+ import {
+-  actionPointsLeft, actionRoll, addBody, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+-  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, P7A_TRIAL, underwear,
++  actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
++  interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
+   type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+@@ -56,7 +56,7 @@ function incrementHistory(npc: WorldNpc, key: string): void {
+ }
+ function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 'tavern' | 'brothel' = 'tavern'): void {
+   incrementHistory(npc, 'player.' + action);
+-  npc.life.history.recent = [...npc.life.history.recent, { week, kind: NPC_INTERACTION.history[action].replaceAll('{venue}', venue === 'brothel' ? 'Brothel' : 'Tavern') }].slice(-P7A_TRIAL.recentCap);
++  addRecent(npc.life, week, NPC_INTERACTION.history[action].replaceAll('{venue}', venue === 'brothel' ? 'Brothel' : 'Tavern'));
+ }
+ 
+ // The caller owns a detached session. Requests and successful force use these
+@@ -225,7 +225,8 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+   if (action === 'intimacy' ? !isInteractionPart(selectedPart) : Object.hasOwn(raw, 'part'))
+     return fail('BAD_PART', 'Choose a valid part only for Intimacy.');
+   if (raw.expectedRevision !== state.city.revision) return fail('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+-  const { npcId, itemId, condom } = raw;
++  // A condom field without an id is a missing condom, never an act without one.
++  const { npcId, itemId } = raw, condom = Object.hasOwn(raw, 'condom') ? raw.condom ?? null : undefined;
+   const refusal = npcActionAvailability(state, npcId, action as InteractionAction, itemId, venue, selectedPart, condom);
+   if (refusal) return { success: false, error: refusal };
+   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
+diff --git a/packages/simulation/src/npc-life-week.ts b/packages/simulation/src/npc-life-week.ts
+index 26f42c1a..ebaa6ca8 100644
+--- a/packages/simulation/src/npc-life-week.ts
++++ b/packages/simulation/src/npc-life-week.ts
+@@ -1,4 +1,4 @@
+-import { NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
++import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+ 
+ export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
+ type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
+@@ -10,7 +10,7 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind)
+   const count = previous + 1;
+   if (!Number.isSafeInteger(count)) throw Error('NPC history counter overflow.');
+   life.history.counters = { ...life.history.counters, [kind]: count };
+-  life.history.recent = [...life.history.recent, { week, kind }].slice(-P7A_TRIAL.recentCap);
++  addRecent(life, week, kind);
+ }
+ 
+ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+diff --git a/packages/simulation/src/npc-ntr-week.ts b/packages/simulation/src/npc-ntr-week.ts
+index d62ccfe2..f95e7410 100644
+--- a/packages/simulation/src/npc-ntr-week.ts
++++ b/packages/simulation/src/npc-ntr-week.ts
+@@ -1,5 +1,5 @@
+ import {
+-  addBody, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
++  addBody, addRecent, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
+   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
+ } from '@haven/core';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -92,9 +92,9 @@ export function runStray(session: Session, npc: WorldNpc, week: number, percent:
+   npc.body = { ...npc.body };
+   encounter(session, npc, part, 'strangers', npc.ntr.lanes.find(row => row.id === 'strangers')!, 'cheating', xp, false, tally);
+   npc.ntr.strayed = true;
+-  const { counters, recent } = npc.life.history;
++  const { counters } = npc.life.history;
+   npc.life.history.counters = { ...counters, strayed: trialSafe((counters.strayed ?? 0) + 1) };
+-  npc.life.history.recent = [...recent, { week, kind: NPC_CONDITION.text.stray.replaceAll('{venue}', venueName(session, npc, venue)) }].slice(-P7A_TRIAL.recentCap);
++  addRecent(npc.life, week, NPC_CONDITION.text.stray.replaceAll('{venue}', venueName(session, npc, venue)));
+ }
+ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: number, tally: NtrWeekTally): { laneId: LaneId; approved: boolean } {
+   const tier = npcLevel(npc.ntr).tier;
