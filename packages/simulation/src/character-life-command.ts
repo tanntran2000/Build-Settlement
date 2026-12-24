@@ -31,9 +31,10 @@ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ s
 export function executeCharacterLifeCommand(session: unknown, command: unknown): CharacterLifeCommandResult {
   const live = isLiveCharacterLifeSessionState(session);
   if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
-  // A command is read once, here, and its handler gets that plain copy. The older city and post commands below still get the caller's own object.
+  // A command is read once, here. Every step after this line sees the same plain copy, never the caller's own object.
   const raw = plainFields(command), type = raw?.type;
   if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+  if (type === 'ENACT_LAW' && Object.hasOwn(raw, 'lobby')) raw.lobby = plainFields(raw.lobby);
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
   if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
@@ -105,12 +106,12 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       .map(npc => npc.character.id));
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
       ? (session.player.actions.pending
-        ? executeWorldNpcCommand(world, command, session.player.actions.pending.npcId)
-        : executeWorldNpcCommand(world, command))
-      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, command, context,
+        ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
+        : executeWorldNpcCommand(world, raw))
+      : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
         levySatisfactionCost(opening.player.purse.levyPercent,
           donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
-      : applyWorldNpcCityCommand(world, command, undefined, 0, undefined);
+      : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
     if (!result.success) return result;
 
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
