@@ -63,3 +63,14 @@ The option he chose, as Claude put it: when the Player sees a clue he reacts at 
 > Son môi ngay sau C4
 
 The order he chose over the old roadmap: P6-C C4 → lipstick package → P7-H → P7-F → P7-G and the rest unchanged. Next step: a spec (G1) for his approval.
+
+## Owner, verbatim (2026-12-24, on spec v0.1)
+
+> Son môi trên người player thì chỉ nhưng NPC có trait stundere mới ghen còn lại Manson theo hướng harem nên việc Player có nhiều son là bình thường
+> Son môi có thể bị chùi rửa nếu Player đi tắm
+> Các NPC khi gặp Player bắt gặp ngoại tình sẽ lúng túng. Hoặc khi light cao khả năng sẽ cố gắng chùi son môi làm bị lem. Player có thể thấy vết lem
+> Event vết lem và event giữ nguyên son môi nên phù hợp
+> Light đôi khi ko chùi mà có thể quên khiến dấu son vẫn nằm trên người stranger
+> Nên có màu son light Pink nếu Stranger hoặc ai ngoại trừ Player thì sẽ tăng độ hảo nhanh hơn. Light Pink khiến NTR đc đẩy nhanh nhưng đừng quá nhanh
+
+Facts found for the answer: the game has no Tsundere trait (flaws today: proud, impatient, greedy, jealous, lazy) and no bath.
