@@ -1,4 +1,5 @@
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
+import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { isLipPrints, isLipstickColour } from '../lipstick/invariants.js';
 import { readDenseArray } from '../world/arrays.js';
 import { NPC_CONDITION } from './catalog.js';
@@ -17,7 +18,8 @@ export function isNpcCondition(raw: unknown, week: number): raw is NpcCondition 
     const pastWeek = (value: unknown) => value === null || integer(value, 1, week);
     if (!(raw.smearWeek === null || raw.smearWeek === week) || !isLipPrints(raw.prints, week, NPC_CONDITION.marks.regions) ||
         !(raw.lipstick === null || hasWeeklyKeys(raw.lipstick, ['colour', 'untilWeek']) && isLipstickColour(raw.lipstick.colour) &&
-          integer(raw.lipstick.untilWeek, week))) return false;
+          integer(raw.lipstick.untilWeek, week) && raw.lipstick.untilWeek - week <
+          (raw.lipstick.colour === 'strawberry' ? NPC_LIPSTICK.colours.strawberry.weeks : NPC_LIPSTICK.weeks))) return false;
     if (!pastWeek(raw.surgeryWeek) || !Object.values(raw.basics).every(value => typeof value === 'boolean')) return false;
     const comingWeek = (value: unknown) => value === null || integer(value, week);
     if (!integer(raw.lustOpen, 0, 100) || !comingWeek(raw.pheromoneUntil) || !comingWeek(raw.berserkUntil) || !pastWeek(raw.bookWeek) ||

@@ -15,7 +15,7 @@ const holdsNewItem = (raw: unknown): boolean => typeof raw === 'string' ? NEW_IT
 const oldActions = (raw: unknown) => record(raw) && Array.isArray(raw.entries) && raw.entries.every(entry =>
   record(entry) && entry.action !== 'bathe' && entry.action !== 'sceneFollow');
 
-export function isV20PlayerCharacter(raw: unknown): raw is PlayerCharacter {
+export function isV20PlayerCharacter(raw: unknown): raw is Omit<PlayerCharacter, 'prints' | 'scene'> {
   try {
     return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road']) && oldActions(raw.actions) &&
       isPlayerCharacter({ ...raw, prints: [], scene: null });

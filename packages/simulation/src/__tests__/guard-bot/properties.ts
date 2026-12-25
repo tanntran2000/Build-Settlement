@@ -125,7 +125,7 @@ function validCondition(raw: unknown, week: number): boolean {
         !keys(raw.basics, ['rags', 'bra', 'panties']) || !Object.values(raw.basics).every(v => typeof v === 'boolean')) return false;
     const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', 'blackberry'];
     if (!(raw.smearWeek === null || raw.smearWeek === week) ||
-        !(raw.lipstick === null || keys(raw.lipstick, ['colour', 'untilWeek']) && colours.includes(raw.lipstick.colour as string) && integer(raw.lipstick.untilWeek, week))) return false;
+        !(raw.lipstick === null || keys(raw.lipstick, ['colour', 'untilWeek']) && colours.includes(raw.lipstick.colour as string) && integer(raw.lipstick.untilWeek, week, week + (raw.lipstick.colour === 'strawberry' ? 2 : 4) - 1))) return false;
     const prints = raw.prints;
     if (!Array.isArray(prints) || Object.getPrototypeOf(prints) !== Array.prototype || prints.length > 6 || Reflect.ownKeys(prints).length !== prints.length + 1) return false;
     for (let i = 0; i < prints.length; i++) {
@@ -133,7 +133,7 @@ function validCondition(raw: unknown, week: number): boolean {
       if (!entry?.enumerable || !('value' in entry) || !keys(entry.value, ['from', 'name', 'colour', 'region', 'untilWeek'])) return false;
       const print = entry.value;
       if (![print.from, print.name].every(value => typeof value === 'string' && value.length > 0 && value.length <= 64 && value.trim() === value) ||
-          !colours.includes(print.colour as string) || !['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(print.region as string) || !integer(print.untilWeek, week)) return false;
+          !colours.includes(print.colour as string) || !['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(print.region as string) || !integer(print.untilWeek, week, week + (print.colour === 'peach' ? 2 : 1) - 1)) return false;
     }
     if (!keys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) || !keys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak']) ||
         !integer(raw.lustOpen, 0, 100) || !integer(raw.loveGain, 0, 10) || raw.loveGain > 0 && raw.doses.love !== week ||

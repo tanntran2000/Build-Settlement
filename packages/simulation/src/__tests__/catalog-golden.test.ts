@@ -1,11 +1,10 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
 import { CATALOG_SEEDS, runCatalogScenario } from './fixtures/make-catalog-golden.js';
 
 // These replay pins predate the D3 outfits; the older Market pool keeps their bytes.
 vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
 vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
-if (process.env.GENERATE_LIPSTICK_GOLDEN === '1') writeFileSync(new URL('./fixtures/catalog-golden.json', import.meta.url), JSON.stringify(CATALOG_SEEDS.map(runCatalogScenario), null, 2) + '\n');
 const golden = JSON.parse(readFileSync(new URL('./fixtures/catalog-golden.json', import.meta.url), 'utf8')) as ReturnType<typeof runCatalogScenario>[];
 
 it.each(CATALOG_SEEDS)('keeps seed %i byte-identical through 60 weeks of catalog commands', seed => {

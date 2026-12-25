@@ -14,7 +14,8 @@ export function isLipPrints<R extends string>(raw: unknown, week: number, region
     const prints = readDenseArray(raw);
     return count(week) && week > 0 && prints !== null && prints.length <= NPC_LIPSTICK.printsMax && prints.every(print =>
       hasWeeklyKeys(print, ['from', 'name', 'colour', 'region', 'untilWeek']) && text(print.from) && text(print.name) &&
-      isLipstickColour(print.colour) && known(print.region, regions) && count(print.untilWeek) && print.untilWeek >= week);
+      isLipstickColour(print.colour) && known(print.region, regions) && count(print.untilWeek) && print.untilWeek >= week &&
+      print.untilWeek - week < (print.colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks));
   } catch { return false; }
 }
 // Player-only validation has no roster. The complete session adds reference checks below.
