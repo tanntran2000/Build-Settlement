@@ -78,3 +78,26 @@ it('L1.2 draws the independent Tsundere stream for 14-16 percent of 10000 IDs', 
   expect(Reflect.apply(core.createNpcInteraction, null, [true])).toMatchObject({ tsundere: true, noticed: null });
   for (let i = 0; i < 500; i++) { const npc = core.generateNpc(i, 1, 'guild', 0).npc; expect(npc.interaction.tsundere).toBe(draw(i, npc.character.id)); }
 });
+
+const expiryCases: { owner: 'lord-print' | 'npc-print' | 'lipstick'; colour: core.LipstickColour; weeks: number }[] = [
+  { owner: 'lord-print', colour: 'cherry', weeks: 1 }, { owner: 'lord-print', colour: 'peach', weeks: 2 },
+  { owner: 'npc-print', colour: 'cherry', weeks: 1 }, { owner: 'npc-print', colour: 'peach', weeks: 2 },
+  { owner: 'lipstick', colour: 'cherry', weeks: 4 }, { owner: 'lipstick', colour: 'strawberry', weeks: 2 },
+];
+const expiryEdges = expiryCases.flatMap(row => [
+  { ...row, edge: 'last valid', offset: row.weeks - 1, accepted: true },
+  { ...row, edge: 'first invalid', offset: row.weeks, accepted: false },
+]);
+
+it.each(expiryEdges)('TASK-54 $owner $colour $edge week through core guards', ({ owner, colour, offset, accepted }) => {
+  const s = session(), week = s.city.world.week, untilWeek = week + offset;
+  if (owner === 'lipstick') s.npcs[0].condition.lipstick = { colour, untilWeek };
+  else {
+    const prints = [{ ...print(), colour, untilWeek }];
+    if (owner === 'lord-print') s.player.prints = prints;
+    else s.npcs[0].condition.prints = prints;
+    expect(core.isLipPrints(prints, week, ['hand'])).toBe(accepted);
+  }
+  if (owner !== 'lord-print') expect(core.isNpcCondition(s.npcs[0].condition, week)).toBe(accepted);
+  expect(core.isCharacterLifeSessionState(s)).toBe(accepted);
+});
