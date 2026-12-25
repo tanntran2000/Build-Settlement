@@ -1,0 +1,37 @@
+UTC 2026-12-25T14:44:43.774Z
+HEAD 9f367b16cb5967ae3f10ca1ec2eb7585e002ad3f
+Tree 106876207d91e076c1381c5ec0da9ce6c2f66abe
+Worktree M packages/core/src/condition/invariants.ts
+ M packages/core/src/lipstick/invariants.ts
+ M packages/persistence/src/session-records.ts
+ M packages/persistence/src/upgrade-v20.ts
+M  packages/simulation/src/__tests__/catalog-golden.test.ts
+ M packages/simulation/src/__tests__/guard-bot/properties.ts
+Command: vitest run packages/core/src/lipstick/__tests__/invariants.test.ts packages/persistence/src/__tests__/upgrade-v20.test.ts catalog-golden.test.ts guard-bot-self.test.ts guard-bot-fixes.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery-fix-1/green.json
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ✓ packages/core/src/lipstick/__tests__/invariants.test.ts (17 tests) 250ms
+ ✓ packages/persistence/src/__tests__/upgrade-v20.test.ts (47 tests) 873ms
+ ✓ packages/simulation/src/__tests__/guard-bot-self.test.ts (44 tests) 1885ms
+   ✓ real executor seed 1 normal survives four weeks and replays exactly  545ms
+ ✓ packages/simulation/src/__tests__/catalog-golden.test.ts (4 tests) 2398ms
+   ✓ keeps seed 0 byte-identical through 60 weeks of catalog commands  671ms
+   ✓ keeps seed 42 byte-identical through 60 weeks of catalog commands  582ms
+   ✓ keeps seed 20261028 byte-identical through 60 weeks of catalog commands  560ms
+   ✓ detects one extra milli of Hospital upkeep in a cloned catalog  584ms
+ ✓ packages/simulation/src/__tests__/guard-bot-fixes.test.ts (17 tests) 3029ms
+   ✓ F2 an always-refused END_WEEK is bounded on run and playback  458ms
+   ✓ F2 an always-refused NEXT_WEEK is bounded on run and playback  496ms
+   ✓ R1 a generated P4 fixture retains both traces and rechecks a draw-only divergence  385ms
+   ✓ R2b a dispatcher command mutation cannot erase a genuinely forced attempt  359ms
+
+ Test Files  5 passed (5)
+      Tests  129 passed (129)
+   Start at  21:44:44
+   Duration  4.44s (transform 3.71s, setup 0ms, import 5.34s, tests 8.44s, environment 1ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery-fix-1/green.json
+
+Exit code: 0
+UTC end 2026-12-25T14:44:48.782Z

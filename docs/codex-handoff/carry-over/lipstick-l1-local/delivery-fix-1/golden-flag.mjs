@@ -1,0 +1,11 @@
+import { spawnSync } from 'node:child_process';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { cwd, out } from './common.mjs';
+const file=cwd+'/packages/simulation/src/__tests__/fixtures/catalog-golden.json',before=readFileSync(file);
+const result=spawnSync(process.execPath,[out+'run.mjs','golden-flag','vitest','run','catalog-golden.test.ts'],{cwd,shell:false,encoding:'utf8',env:{...process.env,GENERATE_LIPSTICK_GOLDEN:'1'}});
+console.log(result.stdout);if(result.stderr)console.error(result.stderr);
+const after=readFileSync(file),hash=b=>createHash('sha256').update(b).digest('hex');
+const proof={flag:'GENERATE_LIPSTICK_GOLDEN=1',beforeSha256:hash(before),afterSha256:hash(after),byteEqual:before.equals(after),exitCode:result.status};
+writeFileSync(out+'golden-flag-proof.json',JSON.stringify(proof,null,2)+'\n');console.log(JSON.stringify(proof,null,2));
+if(result.status!==0||!proof.byteEqual)process.exitCode=1;

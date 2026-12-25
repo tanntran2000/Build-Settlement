@@ -1,0 +1,14 @@
+UTC 2026-12-25T14:43:48.646Z
+HEAD 9f367b16cb5967ae3f10ca1ec2eb7585e002ad3f
+Tree 106876207d91e076c1381c5ec0da9ce6c2f66abe
+Worktree clean
+Command: npm run typecheck:persistence
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+packages/persistence/src/__tests__/upgrade-v20.test.ts(217,38): error TS2344: Type 'Omit<PlayerCharacter, "prints" | "scene">' does not satisfy the constraint '{ needs: { lust: number; arousal: number; graceEndsWeek: number; trainingSkill: "management" | "technical" | "medical" | "combat" | "negotiation" | null; }; road: { light: number; dark: number; trait: { ...; } | null; }; ... 5 more ...; profile: { ...; }; }'.
+  Type 'Omit<PlayerCharacter, "prints" | "scene">' is missing the following properties from type '{ needs: { lust: number; arousal: number; graceEndsWeek: number; trainingSkill: "management" | "technical" | "medical" | "combat" | "negotiation" | null; }; road: { light: number; dark: number; trait: { ...; } | null; }; ... 5 more ...; profile: { ...; }; }': prints, scene
+
+Exit code: 2
+UTC end 2026-12-25T14:43:52.083Z

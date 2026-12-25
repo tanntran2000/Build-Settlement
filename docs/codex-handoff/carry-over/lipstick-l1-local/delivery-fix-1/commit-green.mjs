@@ -1,0 +1,11 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+import { git, allowed, note, out, base } from './common.mjs';
+const proof=JSON.parse(readFileSync(out+'scope-audit.json','utf8'));
+if(proof.outside.length||proof.files.length!==8||!proof.goldenTestEqualsMain||!proof.goldenUntouched)throw Error('Scope not green');
+console.log(git(['diff','--check','HEAD']));
+git(['add','--',...allowed]);
+console.log(git(['commit','-m','fix: limit how long prints and lipstick last']));
+if(git(['status','--porcelain']).trim())throw Error('Uncommitted changes remain');
+note('GREEN 129/129 across 5 files, including all 64 boundary/upgrade cases. Persistence typecheck passes, including the exact historical Omit assertion. Golden test also passes 4/4 with its former write flag set; tracked golden stays byte-identical. GREEN commit '+git(['rev-parse','HEAD']).trim()+'.');
+writeFileSync(out+'head.json',JSON.stringify({base,head:git(['rev-parse','HEAD']).trim(),tree:git(['rev-parse','HEAD^{tree}']).trim()},null,2)+'\n');
+writeFileSync(out+'gates-and-push.mjs',readFileSync('C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/gates-and-push.mjs','utf8').replace("from './edit.mjs'", "from './common.mjs'"));

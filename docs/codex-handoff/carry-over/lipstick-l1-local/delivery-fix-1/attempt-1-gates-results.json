@@ -1,0 +1,50 @@
+{
+  "base": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+  "head": "89a23a2aafbd83ca5fd108f1b2a19065d8dbc4e7",
+  "tree": "14b7e24151b2971259153d605c9951a83c940a05",
+  "results": [
+    {
+      "gate": 1,
+      "utc": "2026-12-25T14:45:51.606Z",
+      "head": "89a23a2aafbd83ca5fd108f1b2a19065d8dbc4e7",
+      "tree": "14b7e24151b2971259153d605c9951a83c940a05",
+      "status": "clean",
+      "command": "git",
+      "args": [
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:45:51.757Z"
+    },
+    {
+      "gate": 2,
+      "utc": "2026-12-25T14:45:51.865Z",
+      "head": "89a23a2aafbd83ca5fd108f1b2a19065d8dbc4e7",
+      "tree": "14b7e24151b2971259153d605c9951a83c940a05",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:46:00.667Z"
+    },
+    {
+      "gate": 3,
+      "utc": "2026-12-25T14:46:00.774Z",
+      "head": "89a23a2aafbd83ca5fd108f1b2a19065d8dbc4e7",
+      "tree": "14b7e24151b2971259153d605c9951a83c940a05",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 2,
+      "endUtc": "2026-12-25T14:46:04.153Z"
+    }
+  ]
+}

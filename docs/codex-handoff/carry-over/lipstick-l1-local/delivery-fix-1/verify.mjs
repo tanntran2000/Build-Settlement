@@ -1,0 +1,12 @@
+import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { out, git } from './common.mjs';
+const entries=readFileSync(out+'SHA256SUMS.txt','utf8').trim().split('\n').map(line=>({hash:line.slice(0,64),name:line.slice(66)}));
+const files=readdirSync(out).filter(name=>statSync(out+name).isFile()&&name!=='SHA256SUMS.txt');
+if(files.length!==entries.length)throw Error('Incomplete hash coverage');
+for(const {hash,name} of entries)if(createHash('sha256').update(readFileSync(out+name)).digest('hex')!==hash)throw Error('Hash mismatch: '+name);
+const base=JSON.parse(readFileSync(out+'base.json','utf8')),push=JSON.parse(readFileSync(out+'push-verification.json','utf8'));
+if(git(['rev-parse','feat/lipstick-l1']).trim()!==base.trial||git(['rev-parse','feat/end-week-speed']).trim()!==base.endWeek||git(['rev-parse','HEAD']).trim()!==push.head||git(['status','--porcelain']).trim())throw Error('Branch or worktree mismatch');
+const gates=JSON.parse(readFileSync(out+'gates-results.json','utf8'));
+if(gates.results.length!==7||gates.results.some(r=>r.head!==push.head||r.exitCode!==0))throw Error('Gate/head mismatch');
+console.log(JSON.stringify({head:push.head,tree:push.tree,hashesVerified:entries.length,gates:7,worktreeClean:true,retainedRefsUnchanged:true},null,2));

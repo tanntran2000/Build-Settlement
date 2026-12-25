@@ -1,0 +1,209 @@
+diff --git a/packages/core/src/condition/invariants.ts b/packages/core/src/condition/invariants.ts
+index f0a4aa66..89597a76 100644
+--- a/packages/core/src/condition/invariants.ts
++++ b/packages/core/src/condition/invariants.ts
+@@ -1,4 +1,5 @@
+ import { hasWeeklyKeys } from '../domain/canonical-state.js';
++import { NPC_LIPSTICK } from '../lipstick/catalog.js';
+ import { isLipPrints, isLipstickColour } from '../lipstick/invariants.js';
+ import { readDenseArray } from '../world/arrays.js';
+ import { NPC_CONDITION } from './catalog.js';
+@@ -17,7 +18,8 @@ export function isNpcCondition(raw: unknown, week: number): raw is NpcCondition
+     const pastWeek = (value: unknown) => value === null || integer(value, 1, week);
+     if (!(raw.smearWeek === null || raw.smearWeek === week) || !isLipPrints(raw.prints, week, NPC_CONDITION.marks.regions) ||
+         !(raw.lipstick === null || hasWeeklyKeys(raw.lipstick, ['colour', 'untilWeek']) && isLipstickColour(raw.lipstick.colour) &&
+-          integer(raw.lipstick.untilWeek, week))) return false;
++          integer(raw.lipstick.untilWeek, week) && raw.lipstick.untilWeek - week <
++          (raw.lipstick.colour === 'strawberry' ? NPC_LIPSTICK.colours.strawberry.weeks : NPC_LIPSTICK.weeks))) return false;
+     if (!pastWeek(raw.surgeryWeek) || !Object.values(raw.basics).every(value => typeof value === 'boolean')) return false;
+     const comingWeek = (value: unknown) => value === null || integer(value, week);
+     if (!integer(raw.lustOpen, 0, 100) || !comingWeek(raw.pheromoneUntil) || !comingWeek(raw.berserkUntil) || !pastWeek(raw.bookWeek) ||
+diff --git a/packages/core/src/lipstick/__tests__/invariants.test.ts b/packages/core/src/lipstick/__tests__/invariants.test.ts
+index 60d1a1db..f253e1d9 100644
+--- a/packages/core/src/lipstick/__tests__/invariants.test.ts
++++ b/packages/core/src/lipstick/__tests__/invariants.test.ts
+@@ -78,3 +78,26 @@ it('L1.2 draws the independent Tsundere stream for 14-16 percent of 10000 IDs',
+   expect(Reflect.apply(core.createNpcInteraction, null, [true])).toMatchObject({ tsundere: true, noticed: null });
+   for (let i = 0; i < 500; i++) { const npc = core.generateNpc(i, 1, 'guild', 0).npc; expect(npc.interaction.tsundere).toBe(draw(i, npc.character.id)); }
+ });
++
++const expiryCases: { owner: 'lord-print' | 'npc-print' | 'lipstick'; colour: core.LipstickColour; weeks: number }[] = [
++  { owner: 'lord-print', colour: 'cherry', weeks: 1 }, { owner: 'lord-print', colour: 'peach', weeks: 2 },
++  { owner: 'npc-print', colour: 'cherry', weeks: 1 }, { owner: 'npc-print', colour: 'peach', weeks: 2 },
++  { owner: 'lipstick', colour: 'cherry', weeks: 4 }, { owner: 'lipstick', colour: 'strawberry', weeks: 2 },
++];
++const expiryEdges = expiryCases.flatMap(row => [
++  { ...row, edge: 'last valid', offset: row.weeks - 1, accepted: true },
++  { ...row, edge: 'first invalid', offset: row.weeks, accepted: false },
++]);
++
++it.each(expiryEdges)('TASK-54 $owner $colour $edge week through core guards', ({ owner, colour, offset, accepted }) => {
++  const s = session(), week = s.city.world.week, untilWeek = week + offset;
++  if (owner === 'lipstick') s.npcs[0].condition.lipstick = { colour, untilWeek };
++  else {
++    const prints: core.LipPrint<'hand'>[] = [{ ...print(), colour, region: 'hand', untilWeek }];
++    if (owner === 'lord-print') s.player.prints = prints;
++    else s.npcs[0].condition.prints = prints;
++    expect(core.isLipPrints(prints, week, ['hand'])).toBe(accepted);
++  }
++  if (owner !== 'lord-print') expect(core.isNpcCondition(s.npcs[0].condition, week)).toBe(accepted);
++  expect(core.isCharacterLifeSessionState(s)).toBe(accepted);
++});
+diff --git a/packages/core/src/lipstick/invariants.ts b/packages/core/src/lipstick/invariants.ts
+index 44e5d4f2..1fc1377e 100644
+--- a/packages/core/src/lipstick/invariants.ts
++++ b/packages/core/src/lipstick/invariants.ts
+@@ -14,7 +14,8 @@ export function isLipPrints<R extends string>(raw: unknown, week: number, region
+     const prints = readDenseArray(raw);
+     return count(week) && week > 0 && prints !== null && prints.length <= NPC_LIPSTICK.printsMax && prints.every(print =>
+       hasWeeklyKeys(print, ['from', 'name', 'colour', 'region', 'untilWeek']) && text(print.from) && text(print.name) &&
+-      isLipstickColour(print.colour) && known(print.region, regions) && count(print.untilWeek) && print.untilWeek >= week);
++      isLipstickColour(print.colour) && known(print.region, regions) && count(print.untilWeek) && print.untilWeek >= week &&
++      print.untilWeek - week < (print.colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks));
+   } catch { return false; }
+ }
+ // Player-only validation has no roster. The complete session adds reference checks below.
+diff --git a/packages/persistence/src/__tests__/upgrade-v20.test.ts b/packages/persistence/src/__tests__/upgrade-v20.test.ts
+index dfaacc8b..10fb5471 100644
+--- a/packages/persistence/src/__tests__/upgrade-v20.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v20.test.ts
+@@ -1,5 +1,5 @@
+ import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+-import { expect, it, vi } from 'vitest';
++import { expect, expectTypeOf, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+ import * as persistence from '../index.js';
+ 
+@@ -164,3 +164,57 @@ it('L1.2 preserves the exact v20 bytes of all ten new v21 fixtures after removin
+     expect(JSON.stringify(next), name).toBe(old);
+   }
+ });
++
++const expiryCases: { owner: 'lord-print' | 'npc-print' | 'lipstick'; colour: core.LipstickColour; weeks: number }[] = [
++  { owner: 'lord-print', colour: 'cherry', weeks: 1 }, { owner: 'lord-print', colour: 'peach', weeks: 2 },
++  { owner: 'npc-print', colour: 'cherry', weeks: 1 }, { owner: 'npc-print', colour: 'peach', weeks: 2 },
++  { owner: 'lipstick', colour: 'cherry', weeks: 4 }, { owner: 'lipstick', colour: 'strawberry', weeks: 2 },
++];
++const expiryEdges = expiryCases.flatMap(row => [
++  { ...row, edge: 'last valid', offset: row.weeks - 1, accepted: true },
++  { ...row, edge: 'first invalid', offset: row.weeks, accepted: false },
++]);
++
++it.each(expiryEdges.flatMap(row => ['Import', 'detached rows'].map(route => ({ ...row, route }))))(
++  'TASK-54 $owner $colour $edge week through $route', ({ owner, colour, offset, accepted, route }) => {
++    const s = upgrade(source())!, untilWeek = s.city.world.week + offset;
++    if (owner === 'lipstick') s.npcs[0].condition.lipstick = { colour, untilWeek };
++    else {
++      const print = { from: 'departed', name: 'Mira', colour, region: 'hand' as const, untilWeek };
++      if (owner === 'lord-print') s.player.prints = [print];
++      else s.npcs[0].condition.prints = [print];
++    }
++    const before = JSON.stringify(s);
++    if (route === 'Import') {
++      const text = encode(s, 21), loaded = persistence.deserializeCharacterLifeSave(text);
++      if (accepted) expect(loaded).toStrictEqual({ success: true, state: s });
++      else expect(loaded.success).toBe(false);
++      expect(encode(s, 21)).toBe(text);
++    } else {
++      const rows = persistence.sessionToRecords('task-54', s), copy = structuredClone(rows);
++      if (accepted) expect(persistence.recordsToSession(rows)).toStrictEqual(s);
++      else expect(() => persistence.recordsToSession(rows)).toThrowError(persistence.StoreRecordError);
++      expect(rows).toStrictEqual(copy);
++    }
++    expect(JSON.stringify(s)).toBe(before);
++  }
++);
++it('TASK-54 refuses an expired Lord print by city week when the action clock is one week behind, without editing rows', () => {
++  const s = upgrade(source())!, week = s.city.world.week;
++  s.player.actions.week = week - 1;
++  s.player.prints = [{ from: 'departed', name: 'Mira', colour: 'cherry', region: 'hand', untilWeek: week - 1 }];
++  expect(core.isPlayerCharacter(s.player)).toBe(true);
++  expect(core.isCharacterLifeSessionState(s)).toBe(false);
++  expect(persistence.deserializeCharacterLifeSave(encode(s, 21)).success).toBe(false);
++  const rows = persistence.sessionToRecords('task-54-clock', s), copy = structuredClone(rows);
++  expect(() => persistence.recordsToSession(rows)).toThrowError('Invalid store record: characters:player');
++  expect(rows).toStrictEqual(copy);
++});
++it('TASK-54 the v20 player guard narrows only fields that really exist', () => {
++  const player: unknown = source().player;
++  expect(persistence.isV20PlayerCharacter(player)).toBe(true);
++  if (!persistence.isV20PlayerCharacter(player)) throw Error('Expected historical player');
++  expectTypeOf(player).toEqualTypeOf<Omit<core.PlayerCharacter, 'prints' | 'scene'>>();
++  expect(Object.hasOwn(player, 'prints')).toBe(false);
++  expect(Object.hasOwn(player, 'scene')).toBe(false);
++});
+diff --git a/packages/persistence/src/session-records.ts b/packages/persistence/src/session-records.ts
+index a9375a38..c91a02ee 100644
+--- a/packages/persistence/src/session-records.ts
++++ b/packages/persistence/src/session-records.ts
+@@ -12,7 +12,7 @@ import { isV19Items, upgradeV19City, upgradeV19NpcWorldSession, upgradeV19Sessio
+ import { isV20PlayerCharacter, upgradeV20City, upgradeV20NpcWorldSession, upgradeV20Session, V20_RULESET } from './upgrade-v20.js';
+ import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
+ import { ITEM_CATALOG, RECIPES, isItemsState, isOpenItemSlot, isWearable, type ItemsState, type ItemInstance } from '@haven/core';
+-import { isClueScene } from '@haven/core';
++import { isClueScene, isLipPrints, NPC_LIPSTICK } from '@haven/core';
+ export class StoreRecordError extends Error {
+   constructor(public readonly ref: string) { super(`Invalid store record: ${ref}`); this.name = 'StoreRecordError'; }
+ }
+@@ -262,7 +262,8 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+     if (!upgraded) throw new StoreRecordError('city:city');
+     return upgraded;
+   }
+-  if (current && !isClueScene(player.scene, { city, npcs: roster })) throw new StoreRecordError('characters:player');
++  if (current && (!isClueScene(player.scene, { city, npcs: roster }) ||
++      !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
+   return structuredClone(state) as CharacterLifeSessionState;
+ }
+ 
+diff --git a/packages/persistence/src/upgrade-v20.ts b/packages/persistence/src/upgrade-v20.ts
+index 982139ad..533ab561 100644
+--- a/packages/persistence/src/upgrade-v20.ts
++++ b/packages/persistence/src/upgrade-v20.ts
+@@ -15,7 +15,7 @@ const holdsNewItem = (raw: unknown): boolean => typeof raw === 'string' ? NEW_IT
+ const oldActions = (raw: unknown) => record(raw) && Array.isArray(raw.entries) && raw.entries.every(entry =>
+   record(entry) && entry.action !== 'bathe' && entry.action !== 'sceneFollow');
+ 
+-export function isV20PlayerCharacter(raw: unknown): raw is PlayerCharacter {
++export function isV20PlayerCharacter(raw: unknown): raw is Omit<PlayerCharacter, 'prints' | 'scene'> {
+   try {
+     return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road']) && oldActions(raw.actions) &&
+       isPlayerCharacter({ ...raw, prints: [], scene: null });
+diff --git a/packages/simulation/src/__tests__/catalog-golden.test.ts b/packages/simulation/src/__tests__/catalog-golden.test.ts
+index 7657341b..6d14340b 100644
+--- a/packages/simulation/src/__tests__/catalog-golden.test.ts
++++ b/packages/simulation/src/__tests__/catalog-golden.test.ts
+@@ -1,11 +1,10 @@
+-import { readFileSync, writeFileSync } from 'node:fs';
++import { readFileSync } from 'node:fs';
+ import { expect, it, vi } from 'vitest';
+ import { CATALOG_SEEDS, runCatalogScenario } from './fixtures/make-catalog-golden.js';
+ 
+ // These replay pins predate the D3 outfits; the older Market pool keeps their bytes.
+ vi.mock('../../../core/src/data/items.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitItems(load));
+ vi.mock('../../../core/src/data/recipes.json', async load => (await import('./fixtures/legacy-outfits.js')).legacyOutfitRecipes(load));
+-if (process.env.GENERATE_LIPSTICK_GOLDEN === '1') writeFileSync(new URL('./fixtures/catalog-golden.json', import.meta.url), JSON.stringify(CATALOG_SEEDS.map(runCatalogScenario), null, 2) + '\n');
+ const golden = JSON.parse(readFileSync(new URL('./fixtures/catalog-golden.json', import.meta.url), 'utf8')) as ReturnType<typeof runCatalogScenario>[];
+ 
+ it.each(CATALOG_SEEDS)('keeps seed %i byte-identical through 60 weeks of catalog commands', seed => {
+diff --git a/packages/simulation/src/__tests__/guard-bot/properties.ts b/packages/simulation/src/__tests__/guard-bot/properties.ts
+index 383c18fd..c42df1a4 100644
+--- a/packages/simulation/src/__tests__/guard-bot/properties.ts
++++ b/packages/simulation/src/__tests__/guard-bot/properties.ts
+@@ -125,7 +125,7 @@ function validCondition(raw: unknown, week: number): boolean {
+         !keys(raw.basics, ['rags', 'bra', 'panties']) || !Object.values(raw.basics).every(v => typeof v === 'boolean')) return false;
+     const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', 'blackberry'];
+     if (!(raw.smearWeek === null || raw.smearWeek === week) ||
+-        !(raw.lipstick === null || keys(raw.lipstick, ['colour', 'untilWeek']) && colours.includes(raw.lipstick.colour as string) && integer(raw.lipstick.untilWeek, week))) return false;
++        !(raw.lipstick === null || keys(raw.lipstick, ['colour', 'untilWeek']) && colours.includes(raw.lipstick.colour as string) && integer(raw.lipstick.untilWeek, week, week + (raw.lipstick.colour === 'strawberry' ? 2 : 4) - 1))) return false;
+     const prints = raw.prints;
+     if (!Array.isArray(prints) || Object.getPrototypeOf(prints) !== Array.prototype || prints.length > 6 || Reflect.ownKeys(prints).length !== prints.length + 1) return false;
+     for (let i = 0; i < prints.length; i++) {
+@@ -133,7 +133,7 @@ function validCondition(raw: unknown, week: number): boolean {
+       if (!entry?.enumerable || !('value' in entry) || !keys(entry.value, ['from', 'name', 'colour', 'region', 'untilWeek'])) return false;
+       const print = entry.value;
+       if (![print.from, print.name].every(value => typeof value === 'string' && value.length > 0 && value.length <= 64 && value.trim() === value) ||
+-          !colours.includes(print.colour as string) || !['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(print.region as string) || !integer(print.untilWeek, week)) return false;
++          !colours.includes(print.colour as string) || !['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(print.region as string) || !integer(print.untilWeek, week, week + (print.colour === 'peach' ? 2 : 1) - 1)) return false;
+     }
+     if (!keys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) || !keys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak']) ||
+         !integer(raw.lustOpen, 0, 100) || !integer(raw.loveGain, 0, 10) || raw.loveGain > 0 && raw.doses.love !== week ||

@@ -1,0 +1,12 @@
+import { git, base, out, note } from './common.mjs';
+import { writeFileSync } from 'node:fs';
+const head=git(['rev-parse','HEAD']).trim(),tree=git(['rev-parse','HEAD^{tree}']).trim();
+if(head!==base||tree!=='0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07'||git(['status','--porcelain']).trim())throw Error('Base/worktree mismatch');
+const plan=git(['show','576ca86d:docs/superpowers/plans/2026-12-25-lipstick.md']);
+console.log(plan.slice(plan.indexOf('## Decisions'),plan.indexOf('## File allowlist')));
+writeFileSync(out+'authority.txt',plan);
+writeFileSync(out+'TASK-54.txt',git(['show','4e3eab05:docs/codex-handoff/reports/TASK-54.md']));
+writeFileSync(out+'orchestrator-review.txt',git(['show','origin/docs/codex-handoff:docs/codex-handoff/reviews/TASK-54.md']));
+writeFileSync(out+'base.json',JSON.stringify({head,tree,branch:git(['branch','--show-current']).trim(),trial:git(['rev-parse','feat/lipstick-l1']).trim(),endWeek:git(['rev-parse','feat/end-week-speed']).trim()},null,2)+'\n');
+note('Fix-1 authority: TASK-54 at 4e3eab05; Orchestrator response on origin/docs/codex-handoff; Decisions 3–4 at 576ca86d. Owner: “Duyệt kế hoạch son môi”; “Duyệt file và test L1”.');
+note('Reused clean p6c-c1 at '+base+'. No subagents, new worktree, dependency install, browser or full smoke. Graph p6c-c4 is stale/not-tracked for changed paths; direct source reads used for all 10 coverage paths.');
