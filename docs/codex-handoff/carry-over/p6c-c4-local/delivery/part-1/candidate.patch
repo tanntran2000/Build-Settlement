@@ -1,0 +1,406 @@
+diff --git a/packages/core/src/character/describe.ts b/packages/core/src/character/describe.ts
+index 79f60d0a..7566a3f4 100644
+--- a/packages/core/src/character/describe.ts
++++ b/packages/core/src/character/describe.ts
+@@ -58,7 +58,8 @@ export function wornOutfitPhrase(session: Pick<CharacterLifeSessionState, 'city'
+   const { equipped } = session.city.society!.items, { id } = npc.character;
+   const worn: Partial<Record<Slot, { defId: string }>> = Object.hasOwn(equipped, id) ? equipped[id] : {};
+   const { rags, bra, panties } = npc.condition.basics, dressed = !!worn.set || (!!worn.top && !!worn.bottom) || rags;
+-  const under = { top: bra && 'a bra', bottom: panties && 'panties' };
++  // Sensual underwear lies over the basic piece, so it is what others see.
++  const under = { top: worn.bra ? `the ${ITEM_CATALOG[worn.bra.defId].name}` : bra && 'a bra', bottom: worn.panties ? `the ${ITEM_CATALOG[worn.panties.defId].name}` : panties && 'panties' };
+   const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`]
+     : !dressed && (slot === 'top' || slot === 'bottom') ? under[slot] || [] : []);
+   if (rags && !worn.set && !(worn.top && worn.bottom)) names.push('rags');
+diff --git a/packages/ui/src/EquipmentView.svelte b/packages/ui/src/EquipmentView.svelte
+index 0ff48b8b..48fad55f 100644
+--- a/packages/ui/src/EquipmentView.svelte
++++ b/packages/ui/src/EquipmentView.svelte
+@@ -1,9 +1,9 @@
+ <script lang="ts">
+  import { tick } from 'svelte';
+- import { ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type ItemInstance, type Slot } from '@haven/core';
++ import { ITEM_CATALOG, ITEM_TRIAL, NPC_ONLY_SLOTS, type CharacterLifeSessionState, type ItemDefinition, type ItemInstance, type Slot } from '@haven/core';
+  import { executeCharacterLifeCommand } from '@haven/simulation';
+  import ItemCard from './ItemCard.svelte';
+- import { basicSet, equipmentSlots, characterTotals, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
++ import { basicSet, equipmentSlots, characterTotals, gearLine, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
+  export let session:CharacterLifeSessionState;
+  export let characterId:string;
+  export let locked:boolean;
+@@ -16,6 +16,9 @@
+  $: totals=characterTotals(session,characterId);
+  $: worn=items.equipped[characterId]??{};
+  $: basics=basicSet(session,characterId);
++ $: slots=equipmentSlots(kind);
++ // An intimate piece changes no skill, so its card shows the weekly effect in place of the skill list.
++ const skills=(d:ItemDefinition)=>d.kind===kind&&!(d.intimate&&NPC_ONLY_SLOTS.includes(d.slot!))?itemPreview(session,characterId,d):[];
+  function run(type:string,fields:Record<string,unknown>) {
+    const r=executeCharacterLifeCommand(session,{type,expectedRevision:session.city.revision,...fields});
+    error=r.success?'':itemError(r.error.code);if(r.success)onapply(r.next);return r.success;
+@@ -47,14 +50,18 @@
+    {:else}
+    <svg role="img" aria-label="Character silhouette" viewBox="0 0 100 200"><circle cx="50" cy="24" r="17"/><path d="M34 47H66L83 100L72 105L61 72L63 125L69 188H54L50 139L46 188H31L37 125L39 72L28 105L17 100Z"/></svg>
+    {/if}
+-   <div class="slots">{#each equipmentSlots(kind) as entry}
+-    <button data-item-slot={entry.id} data-locked={entry.locked?'true':undefined} disabled={entry.locked} aria-pressed={slot===entry.id} onclick={()=>{slot=entry.id;filter='This slot';view='Inventory';}}>
+-     <strong>{entry.label}</strong><span>{entry.locked?'Locked':worn[entry.id]?ITEM_CATALOG[worn[entry.id]!.defId].name:['top','bottom','shoes'].includes(entry.id)&&worn.set?ITEM_CATALOG[worn.set.defId].name:'Empty'}</span>
++   {#snippet slotButton(entry:typeof slots[number])}
++    <button data-item-slot={entry.id} aria-pressed={slot===entry.id} onclick={()=>{slot=entry.id;filter='This slot';view='Inventory';}}>
++     <strong>{entry.label}</strong><span>{worn[entry.id]?ITEM_CATALOG[worn[entry.id]!.defId].name:['top','bottom','shoes'].includes(entry.id)&&worn.set?ITEM_CATALOG[worn.set.defId].name:'Empty'}</span>
+     </button>
+-   {/each}</div>
++   {/snippet}
++   <div class="slots">{#each slots.filter(entry=>!entry.intimate) as entry (entry.id)}{@render slotButton(entry)}{/each}</div>
++   {#if kind==='npc'}<div role="group" aria-label="Intimate" class="intimate"><h5>Intimate</h5>
++    <div class="slots">{#each slots.filter(entry=>entry.intimate) as entry (entry.id)}{@render slotButton(entry)}{/each}</div>
++   </div>{/if}
+   </div>
+   <section aria-label="Effective skills" class="totals"><h5>Effective skills</h5>{#each totals.skills as row}<p>{row.skill} {row.value} ({row.bonus>=0?'+':''}{row.bonus})</p>{/each}{#if totals.regen!==null}<p>Regen +{totals.regen}/week</p>{/if}
+-   {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{/each}
++   {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{@const effect=gearLine(session,characterId,item.defId)}{#if effect}<p>{effect}</p>{/if}{/each}
+   </section>
+  </div>
+  {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p>{#if basics.week}<p>{basics.week}</p>{/if}<p>Rags, bra and panties are her own. They take no inventory space.</p>
+@@ -66,17 +73,17 @@
+   <div class="switches" role="group" aria-label="Inventory filters">{#each ['All','Player','NPC','This slot','Equipment','Accessory','Outfit'] as name}<button aria-pressed={filter===name} onclick={()=>filter=name}>{name}</button>{/each}</div>
+   <div class="cards">{#each items.inventory.filter(i=>matchesItem(ITEM_CATALOG[i.defId],filter,slot)) as item (item.id)}
+    {@const d=ITEM_CATALOG[item.defId]}
+-   <ItemCard definition={d} {locked} preview={d.kind===kind?itemPreview(session,characterId,d):[]} onequip={d.kind===kind?()=>run('EQUIP_ITEM',{characterId,itemId:item.id}):undefined} ondestroy={()=>{void confirm(item,{currentTarget:document.activeElement} as unknown as MouseEvent);}} />
++   <ItemCard definition={d} {locked} preview={skills(d)} effect={gearLine(session,characterId,item.defId)} onequip={d.kind===kind?()=>run('EQUIP_ITEM',{characterId,itemId:item.id}):undefined} ondestroy={()=>{void confirm(item,{currentTarget:document.activeElement} as unknown as MouseEvent);}} />
+   {:else}<p>No items match this view.</p>{/each}</div>
+  {:else if view==='Materials'}
+   <h5>Materials</h5><table><caption>Material stacks</caption><thead><tr><th scope="col">Material</th><th scope="col">Rarity</th><th scope="col">Count</th></tr></thead><tbody>{#each materialRows(items) as row}<tr><th scope="row">{row.name}</th><td>{row.rarity}</td><td>{row.count}</td></tr>{/each}</tbody></table>
+   {#if !Object.keys(items.materials).length}<p>No materials collected yet.</p>{/if}
+  {:else}
+   <h5>Temporary storage {items.storage.length} / {ITEM_TRIAL.storageCap}</h5><p>Claim items before they expire. Space is shared by all characters.</p>
+-  <div class="cards">{#each items.storage as entry (entry.item.id)}<div><p>Expires after week {entry.expiresWeek}</p><ItemCard definition={ITEM_CATALOG[entry.item.defId]} {locked} onclaim={()=>run('CLAIM_STORED_ITEM',{itemId:entry.item.id})} /></div>{:else}<p>Temporary storage is empty.</p>{/each}</div>
++  <div class="cards">{#each items.storage as entry (entry.item.id)}<div><p>Expires after week {entry.expiresWeek}</p><ItemCard definition={ITEM_CATALOG[entry.item.defId]} {locked} effect={gearLine(session,characterId,entry.item.defId)} onclaim={()=>run('CLAIM_STORED_ITEM',{itemId:entry.item.id})} /></div>{:else}<p>Temporary storage is empty.</p>{/each}</div>
+  {/if}
+  <dialog bind:this={dialog} aria-labelledby="destroy-item-heading" oncancel={()=>destroyTarget=null} onclose={restoreFocus}><h4 id="destroy-item-heading">Destroy item?</h4><p>{destroyTarget?ITEM_CATALOG[destroyTarget.defId].name:''} will be lost permanently.</p><button onclick={close}>Cancel</button><button disabled={locked} onclick={()=>{if(destroyTarget)focusInventoryOnClose=run('DESTROY_ITEM',{itemId:destroyTarget.id});close();}}>Destroy</button></dialog>
+ </section>
+ <style>
+- .equipment{min-width:0}h4{font-size:1.3rem;margin:8px 0}h5{font-size:1.1rem;margin:12px 0}.loadout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}.doll{--focus:var(--ink);position:relative;min-height:330px;background:#d9c499;border:3px double #6b4f2e;padding:12px}.doll svg{position:absolute;width:110px;height:260px;left:50%;top:30px;transform:translateX(-50%);fill:#756248;opacity:.65;pointer-events:none}.slots{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 75px}.slots button{display:flex;flex-direction:column;text-align:left;min-height:60px;min-width:0;padding:8px;overflow-wrap:anywhere;background:#f5f0e3;color:#3b2a17;border:2px solid #6b4f2e}.slots span{font-size:.9rem}.totals{min-width:0}.totals button{display:block;margin:8px 0;width:100%;overflow-wrap:anywhere}.switches{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{min-height:44px}button[aria-pressed='true']{font-weight:700;outline:2px solid #6b4f2e;outline-offset:1px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #6b4f2e}dialog{max-width:min(90vw,420px);background:#ead8ae;color:#3b2a17;border:4px double #6b4f2e;padding:24px}dialog button{margin:8px}dialog::backdrop{background:#21140ccc}@media(max-width:600px){.loadout{grid-template-columns:1fr}.slots{gap:8px 50px}.doll{padding:8px}}
++ .equipment{min-width:0}h4{font-size:1.3rem;margin:8px 0}h5{font-size:1.1rem;margin:12px 0}.loadout{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px}.doll{--focus:var(--ink);position:relative;min-height:330px;background:#d9c499;border:3px double #6b4f2e;padding:12px}.doll svg{position:absolute;width:110px;height:260px;left:50%;top:30px;transform:translateX(-50%);fill:#756248;opacity:.65;pointer-events:none}.slots{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:10px 75px}.slots button{display:flex;flex-direction:column;text-align:left;min-height:60px;min-width:0;padding:8px;overflow-wrap:anywhere;background:#f5f0e3;color:#3b2a17;border:2px solid #6b4f2e}.slots span{font-size:.9rem}.intimate{position:relative;margin-top:16px;padding-top:8px;border-top:1px solid #6b4f2e;color:#3b2a17}.intimate h5{margin:0 0 8px}.intimate .slots{gap:8px}.totals{min-width:0}.totals button{display:block;margin:8px 0;width:100%;overflow-wrap:anywhere}.switches{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{min-height:44px}button[aria-pressed='true']{font-weight:700;outline:2px solid #6b4f2e;outline-offset:1px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px;border-bottom:1px solid #6b4f2e}dialog{max-width:min(90vw,420px);background:#ead8ae;color:#3b2a17;border:4px double #6b4f2e;padding:24px}dialog button{margin:8px}dialog::backdrop{background:#21140ccc}@media(max-width:600px){.loadout{grid-template-columns:1fr}.slots{gap:8px 50px}.doll{padding:8px}}
+ </style>
+diff --git a/packages/ui/src/ItemCard.svelte b/packages/ui/src/ItemCard.svelte
+index eb20a51b..f46d543e 100644
+--- a/packages/ui/src/ItemCard.svelte
++++ b/packages/ui/src/ItemCard.svelte
+@@ -1,9 +1,11 @@
+ <script lang="ts">
+   import { ITEM_TRIAL, type ItemDefinition } from '@haven/core';
+-  import { itemPresentation, itemTitle, craftingHint, outfitLines } from './items-view.js';
++  import { itemPresentation, itemTitle, craftingHint, intimateLines, outfitLines } from './items-view.js';
+   import { formatMilli } from './milli-format.js';
+   export let definition:ItemDefinition;
+   export let preview:{skill:string;before:number;after:number}[]=[];
++  // What the piece does to the NPC on this page.
++  export let effect:string|null=null;
+   export let locked=false;
+   export let onequip:(()=>void)|undefined=undefined;
+   export let ondestroy:(()=>void)|undefined=undefined;
+@@ -20,7 +22,8 @@
+   {#if definition.kind}<p>{itemTitle(definition.kind)} · {itemTitle(definition.slot??'')}</p>{/if}
+   {#if look.exclusive}<p>{look.exclusive}</p>{/if}
+   {#if definition.mainStat}<p>{itemTitle(definition.mainStat)} +{ITEM_TRIAL.bonuses[definition.rarity].main*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{#if definition.secondaryStat} · {itemTitle(definition.secondaryStat)} +{ITEM_TRIAL.bonuses[definition.rarity].secondary*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}{/if}</p>{/if}
+-  {#each outfitLines(definition) as line}<p>{line}</p>{/each}
++  {#each [...outfitLines(definition),...intimateLines(definition)] as line}<p>{line}</p>{/each}
++  {#if effect}<p>{effect}</p>{/if}
+   {#if definition.regen}<p>Regen +{definition.regen*(definition.slot==='set'?ITEM_TRIAL.setMultiplier:1)}/week</p>{/if}
+   {#if definition.slot==='set'}<p>Covers Top, Bottom and Shoes.</p>{/if}
+   {#if hint}<p>{hint}</p>{/if}
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+index 24d04d2d..4590e901 100644
+--- a/packages/ui/src/NpcBodyMap.svelte
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -80,7 +80,9 @@
+           <h4>{card.name}</h4>
+           <div class="slot" role="img" aria-label={card.id === 'vagina' ? 'Cover image slot' : card.name + ' image slot'}>No image</div>
+           {#if card.level}<p>{card.level.label} · Wear {card.level.wear} / 100</p>{/if}
++          {#if card.worn}<p>Worn here: {card.worn}</p>{/if}
+           {#if card.warning}<p class="warning">{card.warning}</p>{/if}
++          {#if card.gearWarning}<p class="warning">{card.gearWarning}</p>{/if}
+           <p>{card.text}</p>
+           {#if card.marks.length}<ul aria-label="Marks">{#each card.marks as mark, index (index)}<li>{mark}</li>{/each}</ul>{/if}
+           {#if !pinned}<p>Select the mark to keep this card open.</p>{/if}
+diff --git a/packages/ui/src/__tests__/items-view.test.ts b/packages/ui/src/__tests__/items-view.test.ts
+index 7d4f6476..d357cda3 100644
+--- a/packages/ui/src/__tests__/items-view.test.ts
++++ b/packages/ui/src/__tests__/items-view.test.ts
+@@ -15,10 +15,11 @@ function session() {
+   return withNpcs(made.value, [{ week: 1, source: 'guild', slot: 0 }]);
+ }
+ describe('C1 item views', () => {
+-  it('has eight everyday slots and three NPC-only locked slots', async () => {
++  it('has eight everyday slots and six open slots for NPCs only', async () => {
+     const v = await view();
+     expect(v.equipmentSlots('player').map(s => s.id)).toEqual(['earrings','necklace','top','bottom','shoes','ring','weapon','hand']);
+-    expect(v.equipmentSlots('npc').filter(s => s.locked).map(s => s.id)).toEqual(['nipple','vagina','anus']);
++    expect(v.equipmentSlots('player').some(s => s.intimate)).toBe(false);
++    expect(v.equipmentSlots('npc').filter(s => s.intimate).map(s => s.label)).toEqual(['Nipple','Vagina','Anus','Mouth','Bra','Panties']);
+   });
+   it('previews replacement and full sets without mutating base skills or inventory', async () => {
+     const v = await view(), s = session(), before = JSON.stringify(s);
+diff --git a/packages/ui/src/__tests__/npc-gear-view.test.ts b/packages/ui/src/__tests__/npc-gear-view.test.ts
+new file mode 100644
+index 00000000..adbeec40
+--- /dev/null
++++ b/packages/ui/src/__tests__/npc-gear-view.test.ts
+@@ -0,0 +1,56 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { populate, stock, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import { gearLine, intimateLines } from '../items-view.js';
++import { npcBodyMapView } from '../npc-body-map-view.js';
++import { describeSections } from '../npc-descriptions.js';
++
++type S = core.CharacterLifeSessionState;
++// Light (Mind 20) and obedience 50, unless a test says otherwise.
++function game() {
++  const s = town(42); populate(s, ['estate-2']); Object.assign(stock(s), { gold: 1_000_000, food: 1_000_000 });
++  const npc = s.npcs[0]; npc.condition = core.freshCondition(); npc.life.mind = 20; npc.household.obedience = 50;
++  s.player.actions = core.createPlayerActionLog(s.city.world.week, false); expect(core.isLiveCharacterLifeSessionState(s)).toBe(true); return s;
++}
++const wear = (s: S, slot: core.Slot, defId: string, weeks = 0) => {
++  const { items } = s.city.society!, { condition, character: { id } } = s.npcs[0], itemId = items.nextItemId++;
++  items.equipped[id] = { ...items.equipped[id], [slot]: { id: itemId, defId } }; if (weeks) condition.gear[slot as core.GearSlot] = { itemId, weeks };
++};
++const line = (s: S, defId: string) => gearLine(s, s.npcs[0].character.id, defId), region = (s: S, id: string) => npcBodyMapView(s, s.npcs[0].character.id)!.regions.find(row => row.id === id)!;
++
++it('C4_V01 says what a piece would do to this NPC in a week', () => {
++  const s = game(), { name } = s.npcs[0].character;
++  expect(line(s, 'dildo')).toBe(`On ${name}: Arousal +2 a week · Stress +2 a week · may take it off (25%)`);
++  expect(line(s, 'lace-bra')).toBe(`On ${name}: Stress +1 a week · may take it off (25%)`);
++  s.npcs[0].life.mind = 80; expect(line(s, 'dildo')).toBe(`On ${name}: Arousal +3 a week`); expect(line(s, 'lace-bra')).toBe(`On ${name}: no weekly change`);
++  expect(line(s, 'common-ring-npc')).toBeNull(); expect(gearLine(s, s.player.character.id, 'dildo')).toBeNull();
++});
++it('C4_V02 a piercing she already wears shows its risen value', () => {
++  const s = game(), { name } = s.npcs[0].character; s.npcs[0].life.mind = 80; expect(line(s, 'gem-barbell')).toBe(`On ${name}: Arousal +1 a week`);
++  wear(s, 'nipple', 'gem-barbell', 8); expect(line(s, 'gem-barbell')).toBe(`On ${name}: Arousal +3 a week`);
++});
++it('C4_V03 names the kind of every intimate item and of no other item', () => {
++  const lines = (id: string) => intimateLines(core.ITEM_CATALOG[id]);
++  expect(lines('gem-barbell')).toStrictEqual(['Piercing · Arousal 1 a week, rising to 5']); expect(lines('mouth-gag')).toStrictEqual(['Toy · Arousal 2 a week']);
++  expect(lines('silk-panties')).toStrictEqual(['Sensual underwear · Beauty 6 · Consent +2 for Intimacy']); expect(lines('used-condom')).toStrictEqual(['Keepsake · Arousal 1 a week']);
++  for (const [id, item] of Object.entries(core.ITEM_CATALOG)) expect(lines(id).length, id).toBe(item.intimate ? 1 : 0);
++});
++it('C4_V04 the region card names what she wears there', () => {
++  const s = game(); for (const id of ['breast', 'vagina', 'ass', 'mouth', 'hand', 'leg']) expect(region(s, id).worn, id).toBeNull();
++  wear(s, 'nipple', 'nipple-ring'); wear(s, 'vagina', 'dildo'); wear(s, 'anus', 'buttplug'); wear(s, 'mouth', 'mouth-gag'); wear(s, 'bra', 'satin-bra'); wear(s, 'panties', 'silk-panties');
++  expect(['breast', 'vagina', 'ass', 'mouth', 'hand', 'leg'].map(id => region(s, id).worn)).toStrictEqual(['Nipple Ring and Satin Bra', 'Dildo and Silk Panties', 'Buttplug', 'Mouth Gag', null, null]);
++});
++it('C4_V05 warns in the third week and tells from the fourth that the part does not rest', () => {
++  const soon = 'Another week will start to wear this part.', long = (count: number) => `She has worn it for ${count} weeks in a row. This part will not rest until it comes off.`;
++  for (const [closed, text] of [[0, null], [1, null], [2, soon], [3, long(4)], [11, long(12)]] as const) {
++    const s = game(); wear(s, 'anus', 'buttplug', closed); expect(region(s, 'ass').gearWarning, `${closed} closed weeks`).toBe(text); expect(region(s, 'vagina').gearWarning).toBeNull();
++  }
++  const s = game(); wear(s, 'panties', 'lace-panties'); s.npcs[0].condition.gear.vagina = { itemId: 1, weeks: 9 }; expect(region(s, 'vagina').gearWarning).toBeNull();
++});
++it('C4_V06 the outfit text names sensual underwear only when it shows', () => {
++  const s = game(), npc = s.npcs[0], { basics } = npc.condition, phrase = () => core.wornOutfitPhrase(s, npc);
++  const text = () => describeSections(s, npc, s.profiles.find(row => row.id === npc.character.id)!).find(row => row.id === 'outfit')!.text;
++  wear(s, 'bra', 'lace-bra'); expect(phrase()).toBe('rags'); basics.rags = false; expect(phrase()).toBe('only the Lace Bra and panties'); expect(text()).toContain('She wears only the Lace Bra and panties');
++  Object.assign(basics, { bra: false, panties: false }); expect(phrase()).toBe('only the Lace Bra'); wear(s, 'panties', 'silk-panties'); expect(phrase()).toBe('only the Lace Bra and the Silk Panties');
++  wear(s, 'top', 'common-top-npc'); expect(phrase()).toBe("only the Retainer's Plain Top and the Silk Panties");
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index f2dab114..140463ad 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,7 +1,7 @@
+ import {payNpcWages} from '../../simulation/src/household-week.js';
+ import {buildItemWeekContext} from '@haven/core';
+ import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+-import { BASIC_PIECES, NPC_CONDITION, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
++import { BASIC_PIECES, gearPreview, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+ import { projectMansionWeek } from './mansion-projection.js';
+@@ -9,7 +9,20 @@ import { projectMansionWeek } from './mansion-projection.js';
+ export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
+ const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
+ export function equipmentSlots(kind: 'player'|'npc') {
+-  return [...everyday,...(kind==='npc'?['nipple','vagina','anus'] as Slot[]:[])].map(id=>({id,label:itemTitle(id),locked:!everyday.includes(id)}));
++  return [...everyday,...(kind==='npc'?NPC_ONLY_SLOTS:[])].map(id=>({id,label:itemTitle(id),intimate:NPC_ONLY_SLOTS.includes(id)}));
++}
++// What an intimate piece is, for any wearer.
++export function intimateLines({intimate,beauty}:ItemDefinition):string[] {
++  if(!intimate)return [];
++  if(intimate.type==='underwear')return [`Sensual underwear · Beauty ${beauty} · Consent +${NPC_CONDITION.gear.underwearConsent} for Intimacy`];
++  return [`${itemTitle(intimate.type)} · Arousal ${intimate.arousal} a week${intimate.max?`, rising to ${intimate.max}`:''}`];
++}
++// What one piece would do to this very NPC in a week. The numbers come from the rules of End Week.
++export function gearLine(s:CharacterLifeSessionState,id:string,defId:string):string|null {
++  const npc=ITEM_CATALOG[defId].intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc)return null;
++  const {arousal,stress,takeOff}=gearPreview(s,npc,defId);
++  const parts=[...(arousal?[`Arousal +${arousal} a week`]:[]),...(stress?[`Stress +${stress} a week`]:[]),...(takeOff===null?[]:[`may take it off (${takeOff}%)`])];
++  return `On ${npc.character.name}: ${parts.length?parts.join(' · '):'no weekly change'}`;
+ }
+ export function itemPresentation(d: ItemDefinition) {
+   const colours:Record<string,string>={makers:'#b78149',luminaries:'#79b8ff',merchants:'#f1ce62',free:'#83c785',slaves:'#c3c3c3',bound:'#c3c3c3'};
+diff --git a/packages/ui/src/npc-body-map-view.ts b/packages/ui/src/npc-body-map-view.ts
+index 587be5b6..91842fe2 100644
+--- a/packages/ui/src/npc-body-map-view.ts
++++ b/packages/ui/src/npc-body-map-view.ts
+@@ -1,11 +1,14 @@
+ import {
+-  ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, type BodyRegion, type CharacterLifeSessionState, type SexPart, type WorldNpc,
++  gearWeeks, ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, wornGear,
++  type BodyRegion, type CharacterLifeSessionState, type SexPart, type Slot, type WorldNpc,
+ } from '@haven/core';
+ import { careAvailability } from '@haven/simulation';
+ import { describeSections, NPC_TEXTS, REGION_NAMES } from './npc-descriptions.js';
+ import { formatMilli } from './milli-format.js';
+ 
+ const title = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
++// Where an intimate piece is named. Underwear covers a region but never wears it.
++const WORN_AT: Partial<Record<Slot, BodyRegion>> = { nipple: 'breast', bra: 'breast', vagina: 'vagina', panties: 'vagina', anus: 'ass', mouth: 'mouth' };
+ const weeks = (count: number) => `${count} more ${count === 1 ? 'week' : 'weeks'}`;
+ export interface CareAction { key: string; label: string; reason: string | null; type: 'APPLY_CARE' | 'SURGERY'; fields: Record<string, unknown> }
+ 
+@@ -20,7 +23,11 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
+   if (!npc || !profile) return null;
+   const { condition } = npc, outfit = npcOutfit(session, npc), { warning, levels, map } = NPC_TEXTS;
+   const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
+-  const { perfume } = condition;
++  const { perfume } = condition, gear = wornGear(session, npc), { longWeek } = NPC_CONDITION.gear;
++  const longWear = (id: BodyRegion): string | null => {
++    const piece = gear.find(row => WORN_AT[row.slot] === id && row.intimate.type !== 'underwear'), count = piece ? gearWeeks(npc, piece.slot, piece.item.id) : 0;
++    return count < longWeek - 1 ? null : count === longWeek - 1 ? warning.gearSoon : warning.gearLong.replace('{count}', String(count));
++  };
+   return {
+     badges: undressedBadges(session, npc),
+     scent: title(npcScent(npc, outfit.style === 'lewd')) + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
+@@ -31,6 +38,7 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
+         id, name: REGION_NAMES[id], x, y, level: part && index ? { index, label: levels[index - 1], wear: part.wear } : null,
+         warning: !part ? null : part.permanent ? warning.permanent
+           : part.worn > 0 ? warning.count.replace('{weeks}', weeks(NPC_CONDITION.wear.permanentWeeks - part.worn)) : null,
++        worn: gear.filter(row => WORN_AT[row.slot] === id).map(row => ITEM_CATALOG[row.item.defId].name).join(' and ') || null, gearWarning: longWear(id),
+         marks: condition.marks.filter(mark => mark.region === id).map(mark => `${title(mark.kind)}, through week ${mark.untilWeek}`),
+         text: texts.get(id)!,
+       };
+diff --git a/packages/ui/src/npc-descriptions.json b/packages/ui/src/npc-descriptions.json
+index a4803761..a73a134f 100644
+--- a/packages/ui/src/npc-descriptions.json
++++ b/packages/ui/src/npc-descriptions.json
+@@ -13,7 +13,9 @@
+   "levels": ["Fresh", "Normal", "Faded", "Worn"],
+   "warning": {
+     "count": "{weeks} without rest will make this permanent.",
+-    "permanent": "Rest will not heal this. It needs Ointment III or surgery."
++    "permanent": "Rest will not heal this. It needs Ointment III or surgery.",
++    "gearSoon": "Another week will start to wear this part.",
++    "gearLong": "She has worn it for {count} weeks in a row. This part will not rest until it comes off."
+   },
+   "size": {
+     "bust": { "limits": [18, 25], "words": ["a small bust", "a medium bust", "a full bust"] },
+diff --git a/tests/e2e/character-life-boundary.spec.ts b/tests/e2e/character-life-boundary.spec.ts
+index d38bc7d9..dbe970c3 100644
+--- a/tests/e2e/character-life-boundary.spec.ts
++++ b/tests/e2e/character-life-boundary.spec.ts
+@@ -120,8 +120,8 @@ async function profileParity(page: Page, scope: Locator, c: VisibleCharacter, li
+   await selectArea(page, 'Inventory');
+   const equipment = panel.getByRole('region', { name: 'Equipment', exact: true });
+   await expect(equipment).toBeVisible();
+-  await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 11);
+-  await expect(equipment.locator('[data-item-slot][data-locked="true"]')).toHaveCount(c.id === 'player' ? 0 : 3);
++  await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 14);
++  await expect(equipment.getByRole('group', { name: 'Intimate', exact: true }).locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 0 : 6);
+   await expect(equipment.getByRole('group', { name: 'Inventory filters', exact: true }).getByRole('button')).toHaveText(['All', 'Player', 'NPC', 'This slot', 'Equipment', 'Accessory', 'Outfit']);
+   await expectOneCharacterWindow(page);
+ }
+diff --git a/tests/e2e/character-life-navigation.spec.ts b/tests/e2e/character-life-navigation.spec.ts
+index 65953ee3..e90d1836 100644
+--- a/tests/e2e/character-life-navigation.spec.ts
++++ b/tests/e2e/character-life-navigation.spec.ts
+@@ -504,8 +504,8 @@ test('inventory shows equipment and player unavailable areas stay honest', async
+     const panel = await selectArea(page, 'Inventory');
+     const equipment = panel.getByRole('region', { name: 'Equipment', exact: true });
+     await expect(equipment).toBeVisible();
+-    await expect(equipment.locator('[data-item-slot]')).toHaveCount(id === 'player' ? 8 : 11);
+-    await expect(equipment.locator('[data-item-slot][data-locked="true"]')).toHaveCount(id === 'player' ? 0 : 3);
++    await expect(equipment.locator('[data-item-slot]')).toHaveCount(id === 'player' ? 8 : 14);
++    await expect(equipment.getByRole('group', { name: 'Intimate', exact: true }).locator('[data-item-slot]')).toHaveCount(id === 'player' ? 0 : 6);
+     await expect(equipment.getByRole('group', { name: 'Inventory filters', exact: true }).getByRole('button')).toHaveText(['All', 'Player', 'NPC', 'This slot', 'Equipment', 'Accessory', 'Outfit']);
+   }
+   await selectPerson(page, 'player');
+@@ -1359,8 +1359,8 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812
+         await selectArea(page, 'Inventory');
+         const equipment = panel.getByRole('region', { name: 'Equipment', exact: true });
+         await expect(equipment).toBeVisible();
+-        await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 11);
+-        await expect(equipment.locator('[data-item-slot][data-locked="true"]')).toHaveCount(c.id === 'player' ? 0 : 3);
++        await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 14);
++        await expect(equipment.getByRole('group', { name: 'Intimate', exact: true }).locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 0 : 6);
+         await expect(equipment.getByRole('group', { name: 'Inventory filters', exact: true }).getByRole('button')).toHaveText(['All', 'Player', 'NPC', 'This slot', 'Equipment', 'Accessory', 'Outfit']);
+         await selectPerson(page, c.id === 'player' ? BROWSER_NPC_IDS[0] : 'player');
+         await selectPerson(page, c.id); await expect(win.getByRole('tab', { name: 'Inventory', exact: true })).toHaveAttribute('aria-selected', 'true');
+diff --git a/tests/e2e/items.spec.ts b/tests/e2e/items.spec.ts
+index e4f1fc8e..d5469eff 100644
+--- a/tests/e2e/items.spec.ts
++++ b/tests/e2e/items.spec.ts
+@@ -38,7 +38,7 @@ test('C1 paper doll, totals, filters and Materials expose real item state',async
+   for(const name of ['All','Player','NPC','This slot','Equipment','Accessory','Outfit'])await panel.getByRole('button',{name,exact:true}).click();
+   await panel.getByRole('button',{name:'Materials',exact:true}).click();await expect(panel.getByRole('row',{name:'Iron Common 7',exact:true})).toBeVisible();
+   panel=await inventory(page,s.npcs[0].character.id);
+-  await expect(panel.locator('[data-item-slot]')).toHaveCount(11);await expect(panel.locator('[data-locked="true"]')).toHaveCount(3);
++  await expect(panel.locator('[data-item-slot]')).toHaveCount(14);await expect(panel.getByRole('group',{name:'Intimate',exact:true}).locator('[data-item-slot]')).toHaveCount(6);
+   await expect(panel.getByText(/^Regen \+/)).toHaveCount(0);
+ });
+ 
+diff --git a/tests/e2e/npc-items.spec.ts b/tests/e2e/npc-items.spec.ts
+new file mode 100644
+index 00000000..9e4fbe1f
+--- /dev/null
++++ b/tests/e2e/npc-items.spec.ts
+@@ -0,0 +1,49 @@
++import { expect, test, type Page } from '@playwright/test';
++import * as core from '@haven/core';
++import { exportLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
++import { bodyCard, bodyDot, ntrAct, ntrBodyFixture, ntrCodec, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
++
++const SLOTS = ['Nipple', 'Vagina', 'Anus', 'Mouth', 'Bra', 'Panties'];
++const give = (s: NtrSession, ...defIds: string[]) => { const { items } = s.city.society!; for (const defId of defIds) items.inventory.push({ id: items.nextItemId++, defId }); };
++function fixture(change: (s: NtrSession, npc: core.WorldNpc) => void = () => {}): NtrSession {
++  const s = ntrBodyFixture(), npc = s.npcs[0]; npc.life.mind = 20; npc.household.obedience = 50; change(s, npc); return ntrCodec(s);
++}
++async function equipment(page: Page, id: string) {
++  await selectPerson(page, id); return (await selectArea(page, 'Inventory')).getByRole('region', { name: 'Equipment', exact: true });
++}
++
++for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describe('C4 worn items at ' + width + 'px', () => {
++  test.use({ viewport: { width, height } });
++  test('C4_E01 the keyboard reaches six intimate slots, and a piece shows its weekly effect before and after', async ({ page }) => {
++    const s = await openNtr(page, fixture(state => give(state, 'buttplug', 'lace-bra'))), { name, id } = s.npcs[0].character, panel = await equipment(page, id);
++    const group = panel.getByRole('group', { name: 'Intimate', exact: true }); await expect(group.getByRole('button')).toHaveCount(6);
++    for (const slot of SLOTS) await tabTo(page, group.getByRole('button', { name: slot + ' Empty', exact: true }));
++    await keyActivate(page, group.getByRole('button', { name: 'Anus Empty', exact: true })); await expect(panel.getByRole('article')).toHaveCount(1);
++    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `On ${name}: Arousal +1 a week · Stress +2 a week · may take it off (25%)`;
++    await expect(card).toContainText('Toy · Arousal 2 a week'); await expect(card.getByText(effect, { exact: true })).toBeVisible(); await expect(card).not.toContainText('Before → After');
++    await keyActivate(page, card.getByRole('button', { name: 'Equip', exact: true })); await expect(group.getByRole('button', { name: 'Anus Buttplug', exact: true })).toBeVisible();
++    await expect(panel.getByRole('region', { name: 'Effective skills', exact: true }).getByText(effect, { exact: true })).toBeVisible();
++    const itemId = s.city.society!.items.inventory[0].id; expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'EQUIP_ITEM', { characterId: id, itemId }).next);
++  });
++  test('C4_E02 the Player has no intimate slots', async ({ page }) => {
++    const s = await openNtr(page, fixture()), panel = await equipment(page, s.player.character.id);
++    await expect(panel.getByRole('group', { name: 'Intimate', exact: true })).toHaveCount(0); await expect(panel.locator('[data-item-slot]')).toHaveCount(8);
++  });
++  test('C4_E03 the region card names the piece and warns before it starts to wear the part', async ({ page }) => {
++    await openNtr(page, fixture((state, npc) => {
++      const { items } = state.city.society!, itemId = items.nextItemId++; items.equipped[npc.character.id] = { ...items.equipped[npc.character.id], anus: { id: itemId, defId: 'buttplug' } }; npc.condition.gear.anus = { itemId, weeks: 2 };
++    })); await openBody(page); await keyActivate(page, bodyDot(page, 'Ass'));
++    await expect(bodyCard(page, 'Ass')).toContainText('Worn here: Buttplug'); await expect(bodyCard(page, 'Ass')).toContainText('Another week will start to wear this part.');
++  });
++});
++test.describe('C4 worn items by touch at 375px', () => {
++  test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
++  test('C4_E04 every intimate slot is a target of 44 px inside the page', async ({ page }) => {
++    const s = await openNtr(page, fixture(state => give(state, 'nipple-ring'))), panel = await equipment(page, s.npcs[0].character.id), group = panel.getByRole('group', { name: 'Intimate', exact: true });
++    for (const slot of SLOTS) {
++      const button = group.getByRole('button', { name: slot + ' Empty', exact: true }); await button.tap(); await expect(button).toHaveAttribute('aria-pressed', 'true');
++      const box = (await button.boundingBox())!; expect(box.height).toBeGreaterThanOrEqual(44); expect(box.width).toBeGreaterThanOrEqual(44); expect(box.x).toBeGreaterThanOrEqual(0); expect(box.x + box.width).toBeLessThanOrEqual(375);
++    }
++    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
++  });
++});

@@ -1,0 +1,89 @@
+{
+  "start": "2026-12-25T03:42:41.504Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "typecheck:ui"
+  ],
+  "head": "c2611a75fe41a795b359fbc83963e7454a068d58",
+  "tree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+  "indexTree": "22e497652b4b5b21c941f5a9b9a760e979f19876"
+}
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui
+Getting Svelte diagnostics...
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\items-view.test.ts:21:51
+Error: Property 'intimate' does not exist on type '{ id: Slot; label: string; locked: boolean; }'. 
+    expect(v.equipmentSlots('player').map(s => s.id)).toEqual(['earrings','necklace','top','bottom','shoes','ring','weapon','hand']);
+    expect(v.equipmentSlots('player').some(s => s.intimate)).toBe(false);
+    expect(v.equipmentSlots('npc').filter(s => s.intimate).map(s => s.label)).toEqual(['Nipple','Vagina','Anus','Mouth','Bra','Panties']);
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\items-view.test.ts:22:50
+Error: Property 'intimate' does not exist on type '{ id: Slot; label: string; locked: boolean; }'. 
+    expect(v.equipmentSlots('player').some(s => s.intimate)).toBe(false);
+    expect(v.equipmentSlots('npc').filter(s => s.intimate).map(s => s.label)).toEqual(['Nipple','Vagina','Anus','Mouth','Bra','Panties']);
+  });
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:4:10
+Error: Module '"../items-view.js"' has no exported member 'gearLine'. 
+import { populate, stock, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+import { gearLine, intimateLines } from '../items-view.js';
+import { npcBodyMapView } from '../npc-body-map-view.js';
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:4:20
+Error: Module '"../items-view.js"' has no exported member 'intimateLines'. 
+import { populate, stock, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+import { gearLine, intimateLines } from '../items-view.js';
+import { npcBodyMapView } from '../npc-body-map-view.js';
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:39:112
+Error: Property 'worn' does not exist on type '{ id: BodyRegion; name: string; x: number; y: number; level: { index: 2 | 1 | 3 | 4; label: string; wear: number; } | null; warning: string | null; marks: string[]; text: string; }'. 
+it('C4_V04 the region card names what she wears there', () => {
+  const s = game(); for (const id of ['breast', 'vagina', 'ass', 'mouth', 'hand', 'leg']) expect(region(s, id).worn, id).toBeNull();
+  wear(s, 'nipple', 'nipple-ring'); wear(s, 'vagina', 'dildo'); wear(s, 'anus', 'buttplug'); wear(s, 'mouth', 'mouth-gag'); wear(s, 'bra', 'satin-bra'); wear(s, 'panties', 'silk-panties');
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:41:86
+Error: Property 'worn' does not exist on type '{ id: BodyRegion; name: string; x: number; y: number; level: { index: 2 | 1 | 3 | 4; label: string; wear: number; } | null; warning: string | null; marks: string[]; text: string; }'. 
+  wear(s, 'nipple', 'nipple-ring'); wear(s, 'vagina', 'dildo'); wear(s, 'anus', 'buttplug'); wear(s, 'mouth', 'mouth-gag'); wear(s, 'bra', 'satin-bra'); wear(s, 'panties', 'silk-panties');
+  expect(['breast', 'vagina', 'ass', 'mouth', 'hand', 'leg'].map(id => region(s, id).worn)).toStrictEqual(['Nipple Ring and Satin Bra', 'Dildo and Silk Panties', 'Buttplug', 'Mouth Gag', null, null]);
+});
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:46:84
+Error: Property 'gearWarning' does not exist on type '{ id: BodyRegion; name: string; x: number; y: number; level: { index: 2 | 1 | 3 | 4; label: string; wear: number; } | null; warning: string | null; marks: string[]; text: string; }'. 
+  for (const [closed, text] of [[0, null], [1, null], [2, soon], [3, long(4)], [11, long(12)]] as const) {
+    const s = game(); wear(s, 'anus', 'buttplug', closed); expect(region(s, 'ass').gearWarning, `${closed} closed weeks`).toBe(text); expect(region(s, 'vagina').gearWarning).toBeNull();
+  }
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:46:162
+Error: Property 'gearWarning' does not exist on type '{ id: BodyRegion; name: string; x: number; y: number; level: { index: 2 | 1 | 3 | 4; label: string; wear: number; } | null; warning: string | null; marks: string[]; text: string; }'. 
+  for (const [closed, text] of [[0, null], [1, null], [2, soon], [3, long(4)], [11, long(12)]] as const) {
+    const s = game(); wear(s, 'anus', 'buttplug', closed); expect(region(s, 'ass').gearWarning, `${closed} closed weeks`).toBe(text); expect(region(s, 'vagina').gearWarning).toBeNull();
+  }
+
+c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui\src\__tests__\npc-gear-view.test.ts:48:143
+Error: Property 'gearWarning' does not exist on type '{ id: BodyRegion; name: string; x: number; y: number; level: { index: 2 | 1 | 3 | 4; label: string; wear: number; } | null; warning: string | null; marks: string[]; text: string; }'. 
+  }
+  const s = game(); wear(s, 'panties', 'lace-panties'); s.npcs[0].condition.gear.vagina = { itemId: 1, weeks: 9 }; expect(region(s, 'vagina').gearWarning).toBeNull();
+});
+
+====================================
+svelte-check found 9 errors and 0 warnings in 2 files
+npm error Lifecycle script `check` failed with error:
+npm error code 1
+npm error path C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui
+npm error workspace @haven/ui@0.1.0
+npm error location C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c svelte-check --tsconfig ./tsconfig.json
+
+{"end":"2026-12-25T03:42:49.765Z","exitCode":1}

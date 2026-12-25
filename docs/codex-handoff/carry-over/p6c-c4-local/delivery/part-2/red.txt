@@ -1,0 +1,111 @@
+{
+  "start": "2026-12-25T03:47:18.049Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "test",
+    "--",
+    "packages/ui/src/__tests__/crafting-view.test.ts",
+    "packages/ui/src/__tests__/npc-actions-view.test.ts",
+    "packages/ui/src/__tests__/npc-gift-view.test.ts",
+    "packages/ui/src/__tests__/items-view.test.ts",
+    "packages/ui/src/__tests__/npc-gear-view.test.ts",
+    "packages/ui/src/__tests__/care-items.test.ts",
+    "packages/ui/src/__tests__/npc-sheet-view.test.ts",
+    "packages/ui/src/__tests__/mansion-review-r3.test.ts",
+    "packages/ui/src/__tests__/npc-body-map-view.test.ts"
+  ],
+  "head": "6583db364652b08d4a851ba24da07dfc4f9381d7",
+  "tree": "1282890c7b9dbfc3ac577b5742be6130c556109f",
+  "indexTree": "687ef8bddb8a9efd437ba5959bdaac83f4b44a4d"
+}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/crafting-view.test.ts packages/ui/src/__tests__/npc-actions-view.test.ts packages/ui/src/__tests__/npc-gift-view.test.ts packages/ui/src/__tests__/items-view.test.ts packages/ui/src/__tests__/npc-gear-view.test.ts packages/ui/src/__tests__/care-items.test.ts packages/ui/src/__tests__/npc-sheet-view.test.ts packages/ui/src/__tests__/mansion-review-r3.test.ts packages/ui/src/__tests__/npc-body-map-view.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts (0 test)
+ ❯ packages/ui/src/__tests__/crafting-view.test.ts (264 tests | 1 failed) 979ms
+     × lists only owned and affordable Smithy recipes, grouped Refine / Upgrade without mutation 19ms
+ ❯ packages/ui/src/__tests__/npc-actions-view.test.ts (32 tests | 1 failed) 1687ms
+   × reads actual storage identity for Gift 57ms
+
+ Test Files  3 failed | 6 passed (9)
+      Tests  2 failed | 339 passed (341)
+   Start at  10:47:18
+   Duration  3.37s (transform 5.43s, setup 0ms, import 11.20s, tests 3.61s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gift-view.test.ts [ packages/ui/src/__tests__/npc-gift-view.test.ts ]
+Error: Cannot find module '../npc-gift-view.js' imported from C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1/packages/ui/src/__tests__/npc-gift-view.test.ts
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts:7:1
+      5| import { npcItemLine } from '../items-view.js';
+      6| import { npcBodyMapView } from '../npc-body-map-view.js';
+      7| import { condomChoices, drugGoods, firstGift, giftGroups, giveChoices …
+       | ^
+      8| import { buildNpcSheetView } from '../npc-sheet-view.js';
+      9| import { interactionReportGroups } from '../report-letters.js';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/crafting-view.test.ts > C1 crafting recipe projection > lists only owned and affordable Smithy recipes, grouped Refine / Upgrade without mutation
+AssertionError: expected [ [ 'refine-silver', 'Refine' ], …(2) ] to deeply equal [ [ 'refine-silver', 'Refine' ], …(2) ]
+
+- Expected
++ Received
+
+@@ -7,8 +7,8 @@
+      "upgrade-rare-ring-player",
+      "Upgrade",
+    ],
+    [
+      "make-nipple-ring",
+-     "Make",
++     "Brew",
+    ],
+  ]
+
+ ❯ packages/ui/src/__tests__/crafting-view.test.ts:110:50
+    108|     const before = JSON.stringify(s);
+    109|     const rows = view.craftingRecipes(s.city, 'spec-2', s.player.purse…
+    110|     expect(rows.map(r => [r.recipeId, r.group])).toEqual([['refine-sil…
+       |                                                  ^
+    111|     expect(rows[1]).toMatchObject({ before: 'common-ring', output: 'ra…
+    112|     expect(JSON.stringify(s)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-actions-view.test.ts > reads actual storage identity for Gift
+AssertionError: expected { Object (action, enabled, ...) } to strictly equal { action: 'gift', enabled: true, …(1) }
+
+- Expected
++ Received
+
+  {
+    "action": "gift",
+-   "enabled": true,
+-   "reason": null,
++   "enabled": false,
++   "reason": "Select an item in storage.",
+  }
+
+ ❯ packages/ui/src/__tests__/npc-actions-view.test.ts:97:48
+     95| it('reads actual storage identity for Gift', () => { // A008
+     96|   const s = fixture(); s.city.society!.items.inventory = [s.city.socie…
+     97|   expect(button(project(imported(s)), 'gift')).toStrictEqual(button(ex…
+       |                                                ^
+     98|   const state = imported(s), before = bytes(state); expect(button(proj…
+     99|   const ready = fixture(); expect(project(ready)).toStrictEqual(expect…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+{"end":"2026-12-25T03:47:22.260Z","exitCode":1}
