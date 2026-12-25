@@ -1,0 +1,24 @@
+BASE=3557d60a5d36a8edce3823d46c26b86d5dfb43a0
+TESTED_HEAD=3557d60a5d36a8edce3823d46c26b86d5dfb43a0
+TESTED_TREE=891919873cd83dace44430c7b9a304f915597170
+
+UTC_START=2026-12-24T12:07:56.995Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","run","typecheck"]
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+packages/simulation/src/__tests__/npc-gift-command.test.ts(296,54): error TS2339: Property 'addRecent' does not exist on type 'typeof import("C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1/packages/core/src/index")'.
+
+EXIT_CODE=2
+UTC_END=2026-12-24T12:08:04.816Z
+

@@ -1,0 +1,49 @@
+import { appendFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { ITEM_CATALOG, type CharacterLifeSessionState, type ItemInstance } from '@haven/core';
+import { executeCharacterLifeCommand } from '../character-life-command.js';
+import { giftAvailability } from '../npc-gift-command.js';
+import { npcLifeRandom } from '@haven/core';
+import { runGuard } from './guard-bot/run.js';
+const trial = { boredom: true };
+const defs = [...Object.keys(ITEM_CATALOG).filter(id => ITEM_CATALOG[id].intimate), 'common-top-npc', 'common-bottom-npc', 'common-set-npc'];
+const count: Record<string, number> = {}; const add = (key: string) => { count[key] = (count[key] ?? 0) + 1; };
+function dress(s: CharacterLifeSessionState): CharacterLifeSessionState {
+  const next = structuredClone(s), items = next.city.society!.items, week = next.city.world.week;
+  for (let i = 0; i < 3 && next.npcs.length; i++) {
+    const id = next.npcs[(week + i) % next.npcs.length].character.id, defId = defs[(week * 7 + i * 5) % defs.length], slot = ITEM_CATALOG[defId].slot!;
+    const worn = items.equipped[id] ?? {}; if (worn[slot] || slot === 'set' && (worn.top || worn.bottom || worn.shoes) || ['top', 'bottom'].includes(slot) && worn.set) continue;
+    worn[slot] = { id: items.nextItemId++, defId }; items.equipped[id] = worn; add('dressed');
+  }
+  next.npcs = next.npcs.map((n, i) => i % 2 !== week % 2 ? n : { ...n, life: { ...n.life, mind: trial.boredom ? 70 : n.life.mind, lust: week % 5 === 0 ? Math.min(100, n.life.lust + 8) : n.life.lust } });
+  const first = (w: object) => Math.min(...Object.values(w as Record<string, ItemInstance>).map(v => v.id));
+  items.equipped = Object.fromEntries(Object.entries(items.equipped).sort((a, b) => first(a[1]) - first(b[1])).map(([id, w]) => [id, Object.fromEntries(Object.entries(w).sort((a, b) => a[1].id - b[1].id))]));
+  return next;
+}
+const goods = ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'lust-book', 'perverse-book', 'magic-book', 'condom', 'magic-condom'];
+// Hands out goods, then gives them; every answer of the button must match the command.
+function hand(s: CharacterLifeSessionState, seed: number): CharacterLifeSessionState {
+  let now = structuredClone(s); const items = now.city.society!.items, week = now.city.world.week, random = npcLifeRandom(seed, 'zz:' + week);
+  for (let i = 0; i < 6 && items.consumables.length < 12; i++) items.consumables.push({ id: items.nextItemId++, defId: goods[Math.floor(random() * goods.length)] });
+  for (let i = 0; i < 6 && now.npcs.length; i++) {
+    const list = now.city.society!.items.consumables, item = list[Math.floor(random() * list.length)], npc = now.npcs[Math.floor(random() * now.npcs.length)]; if (!item) break;
+    const raw = { type: 'GIVE_ITEM', expectedRevision: now.city.revision, itemId: item.id, npcId: npc.character.id, ...(item.defId === 'magic-book' ? { skill: 'combat' } : {}) };
+    const refusal = giftAvailability(now, raw), out = executeCharacterLifeCommand(now, raw);
+    if (out.success !== (refusal === null) || !out.success && JSON.stringify(out.error) !== JSON.stringify(refusal)) throw Error('availability differs: ' + JSON.stringify([raw, refusal]));
+    add(out.success ? 'gave ' + item.defId : 'refused ' + out.error.code); if (out.success) now = out.next;
+  }
+  return now;
+}
+const from = Number(process.env.ZZ_FROM), to = Number(process.env.ZZ_TO);
+it('gear stress', () => {
+  const failures: unknown[] = []; let weeks = 0, steps = 0;
+  for (let seed = from; seed < to; seed++) for (const difficulty of ['normal', 'easy'] as const) {
+    const r = runGuard({ seed, difficulty, weeks: 39 }, { onRefusal: (_t, code) => { if (code === 'GAGGED') add('gagged'); }, execute: (s, raw) => {
+      const out = executeCharacterLifeCommand(s, raw); if (!out.success) return out; const type = (raw as { type: string }).type;
+      if (['NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_NOTICE'].includes(type) && out.next.city.society!.items.consumables.length < s.city.society!.items.consumables.length) add('condom or gift used');
+      if (type === 'END_WEEK') { for (const n of out.next.npcs) if (n.condition.loveGain !== 0) throw Error('love stays'); for (const row of out.report?.interactions?.body ?? []) add(row.line); for (const n of out.next.npcs) for (const g of Object.values(n.condition.gear)) if (g && g.weeks >= 4) add('longWeeks'); }
+      return type === 'NEXT_WEEK' ? { ...out, next: hand(dress(out.next), seed) } : out; } });
+    weeks += r.weeksPlayed; steps += r.commands.length; if (r.failure) failures.push({ seed, difficulty, ...r.failure });
+  }
+  appendFileSync(process.env.ZZ_OUT!, JSON.stringify({ from, to, runs: (to - from) * 2, weeks, steps, count, failures }) + '\n'); expect(failures).toEqual([]);
+}, 3_600_000);

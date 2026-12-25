@@ -1,0 +1,225 @@
+{
+  "status": "BUILDER_COMPLETE",
+  "head": "2acd4b30f548c72386c65413a8cda2bc9201aa22",
+  "tree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+  "branch": "feat/p6c-c3",
+  "base": "e82abda49006c22b8aae8a50ff0ef36e7ef86a7a",
+  "testCommit": "61aa3cacbb594ff5b4a27c04861b0cf6dd09e6cd",
+  "briefCommit": "3a1c0c9c123f6523d4985c10dd3e8d7c9f192d68",
+  "corrections8and9Commit": "ffaa789704605fa26d13ae4c81915d4e7f0b7696",
+  "ownerApproval": {
+    "rootFix": "Sửa tận gốc C3",
+    "timingReference": "Lấy TUF làm chuẩn",
+    "source": "Corrections 8–9, verified by TUF relay",
+    "antiLoop": "Explicit owner decision releases the AGENTS §4 HOLD and permits fix-3."
+  },
+  "pr": "https://github.com/tanntran2000/Build-Settlement/pull/162",
+  "red": {
+    "head": "e82abda49006c22b8aae8a50ff0ef36e7ef86a7a",
+    "tree": "cc1bda41076c4923620592321f3882498389f1c3",
+    "tests": {
+      "failed": 2,
+      "passed": 89,
+      "total": 91,
+      "files": 2,
+      "exit": 1
+    },
+    "typecheckExit": 0
+  },
+  "green": {
+    "headBeforeProductCommit": "61aa3cacbb594ff5b4a27c04861b0cf6dd09e6cd",
+    "tree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+    "passed": 91,
+    "files": 2,
+    "exit": 0
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 2,
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 3,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 4,
+      "command": [
+        "npm",
+        "run",
+        "check:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 5,
+      "command": [
+        "npm",
+        "run",
+        "test:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 6,
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 7,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "unit": {
+    "passed": 5714,
+    "total": 5714,
+    "files": 237,
+    "exit": 0
+  },
+  "regressions": [
+    {
+      "test": "C3_F11",
+      "behavior": "Pending-refusal post protection and unrelated-tile positive controls",
+      "result": "RED → GREEN"
+    },
+    {
+      "test": "C3_F12",
+      "behavior": "All 59 command types return the same result from once-only descriptor proxies as from plain commands",
+      "result": "RED → GREEN"
+    }
+  ],
+  "scope": {
+    "productPaths": 1,
+    "testPaths": 2,
+    "newTests": 2,
+    "approvedExistingAssertion": {
+      "path": "packages/simulation/src/__tests__/character-life-command.test.ts",
+      "line": 328,
+      "before": "expect(spy.mock.calls[0][1]).toBe(raw);",
+      "after": "expect(spy.mock.calls[0][1]).toEqual(raw);"
+    },
+    "otherExistingAssertionsChanged": false,
+    "existingLimitsChanged": false,
+    "changed": [
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/character-life-command.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/npc-gift-command.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/character-life-command.ts"
+      }
+    ]
+  },
+  "gateProvenance": {
+    "headBeforeProductCommit": "61aa3cacbb594ff5b4a27c04861b0cf6dd09e6cd",
+    "testedStagedTree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+    "finalCommitTreeIdentical": true,
+    "reason": "The brief orders gates before the product commit; cloud exact-head testing/re-review remains pending."
+  },
+  "timingReference": "TUF",
+  "medianLimitMs": 50,
+  "timing": [
+    {
+      "file": "timing-1.json",
+      "head": "2acd4b30f548c72386c65413a8cda2bc9201aa22",
+      "tree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+      "met": true,
+      "cpuUsedPercentBefore": 4,
+      "cpuObservedUtc": "2026-12-24T23:32:38.028Z",
+      "waitedMs": 0,
+      "rows": [
+        {
+          "case": "ordinary",
+          "medianMs": 31.06959999999981,
+          "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3"
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 31.285299999999552,
+          "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935"
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 42.82710000000043,
+          "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+        }
+      ]
+    },
+    {
+      "file": "timing-2.json",
+      "head": "2acd4b30f548c72386c65413a8cda2bc9201aa22",
+      "tree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+      "met": true,
+      "cpuUsedPercentBefore": 7,
+      "cpuObservedUtc": "2026-12-24T23:33:22.589Z",
+      "waitedMs": 0,
+      "rows": [
+        {
+          "case": "ordinary",
+          "medianMs": 30.689750000000004,
+          "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3"
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 31.19694999999956,
+          "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935"
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 42.42515000000094,
+          "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "retainedReason": "Clean pushed fix-3 head and tooling retained for cloud handoff.",
+    "newWorktrees": 0,
+    "otherWorktrees": "untouched",
+    "storageReclaimedBytes": 0
+  },
+  "notRun": [
+    "browser",
+    "full local smoke",
+    "PR creation/edit/review/merge"
+  ],
+  "pending": [
+    "Cloud Tester at final exact head",
+    "Independent G4 re-review"
+  ],
+  "utc": "2026-12-24T23:34:10.372Z"
+}

@@ -1,0 +1,179 @@
+BASE=3557d60a5d36a8edce3823d46c26b86d5dfb43a0
+TESTED_HEAD=3557d60a5d36a8edce3823d46c26b86d5dfb43a0
+TESTED_TREE=891919873cd83dace44430c7b9a304f915597170
+
+UTC_START=2026-12-24T12:07:52.482Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/simulation/src/__tests__/npc-gift-command.test.ts","packages/core/src/domain/__tests__/canonical-state.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/npc-gift-command.test.ts packages/core/src/domain/__tests__/canonical-state.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts (113 tests | 1 failed) 21ms
+     × C3_F02 looks at a value as often as before, so an answer that changes is refused 5ms
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts (51 tests | 6 failed) 2566ms
+   × C3_F01 a Love Potion never reaches the wages or the post of the closing week 60ms
+   × C3_F03 a command is read once as plain data, and a getter never runs 9ms
+   × C3_F04 a button refuses what the command could not count 15ms
+   × C3_F05 a condom field without an id is a missing condom, not an act without one 14ms
+   × C3_F06 the book of this week stays in her history until End Week has read it 104ms
+   × C3_F07 an open refusal cannot hold a condom that does not exist yet 18ms
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 157 passed (164)
+   Start at  19:07:53
+   Duration  3.80s (transform 931ms, setup 0ms, import 1.20s, tests 2.59s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_F01 a Love Potion never reaches the wages or the post of the closing week
+AssertionError: expected { …(29) } to strictly equal { …(29) }
+
+- Expected
++ Received
+
+@@ -137,11 +137,11 @@
+      "satisfactionLost": 0,
+      "soldiers": 0,
+      "targets": {
+        "authority": 40,
+        "crime": 3,
+-       "security": 15,
++       "security": 12,
+      },
+      "taxDeltaMilli": 0,
+      "taxModifierBps": 0,
+      "tensionAdded": 0,
+      "theftMilli": {},
+
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:266:58
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_F03 a command is read once as plain data, and a getter never runs
+AssertionError: expected [ undefined, …(1) ] to strictly equal [ 1, [] ]
+
+- Expected
++ Received
+
+  [
+-   1,
+-   [],
++   undefined,
++   [
++     {
++       "defId": "magic-book",
++       "id": 1,
++     },
++   ],
+  ]
+
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:271:83
+    269|   const s = clinic(), raw = { type: 'BUY_DRUG', expectedRevision: s.ci…
+    270|   const shifty = new Proxy(raw, { get: (target, key) => key === 'defId…
+    271|   expect(r.success && [items(r.next).materials.water, items(r.next).co…
+       |                                                                                   ^
+    272|   const trap = (type: string) => Object.defineProperty({ expectedRevis…
+    273|   expect([giftAvailability(s, trap('BUY_DRUG'))?.code, careAvailabilit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_F04 a button refuses what the command could not count
+AssertionError: expected null to strictly equal { code: 'EXECUTION_ERROR', …(1) }
+
+- Expected:
+{
+  "code": "EXECUTION_ERROR",
+  "message": "The action failed validation; the original session was preserved.",
+}
+
++ Received:
+null
+
+ ❯ refused packages/simulation/src/__tests__/npc-gift-command.test.ts:51:146
+     49|   expect(r.success ? 'success' : r.error.code, type + JSON.stringify(f…
+     50|   if (r.success) return; expect(r.error.message).toMatch(/^[A-Z].* .*\…
+     51|   if (['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'].includes(type)) expect(gi…
+       |                                                                                                                                                  ^
+     52| }
+     53| // Without Money in the purse no robbery can stop the next End Week.
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:280:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_F05 a condom field without an id is a missing condom, not an act without one
+AssertionError: ANSWER_NOTICE{"npcId":"npc_w1_guild_0","choice":"accept","part":"mouth"}: expected 'success' to be 'NO_CONDOM' // Object.is equality
+
+Expected: "NO_CONDOM"
+Received: "success"
+
+ ❯ refused packages/simulation/src/__tests__/npc-gift-command.test.ts:49:79
+     47| function refused(s: S, type: string, fields: Record<string, unknown>, …
+     48|   const before = JSON.stringify(s), r = command(s, type, fields);
+     49|   expect(r.success ? 'success' : r.error.code, type + JSON.stringify(f…
+       |                                                                               ^
+     50|   if (r.success) return; expect(r.error.message).toMatch(/^[A-Z].* .*\…
+     51|   if (['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'].includes(type)) expect(gi…
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:287:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_F06 the book of this week stays in her history until End Week has read it
+AssertionError: expected { week: 2, kind: 'post-assigned' } to strictly equal { week: 2, kind: 'Read the Lust Book' }
+
+- Expected
++ Received
+
+  {
+-   "kind": "Read the Lust Book",
++   "kind": "post-assigned",
+    "week": 2,
+  }
+
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:294:90
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_F07 an open refusal cannot hold a condom that does not exist yet
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/npc-gift-command.test.ts:300:156
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F02 looks at a value as often as before, so an answer that changes is refused
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:152:63
+    150|   it("C3_F02 looks at a value as often as before, so an answer that ch…
+    151|     const shifty = (target: object, ...answers: string[][]) => { let t…
+    152|     expect(hasWeeklyKeys(shifty({ a: 1 }, ["a"], []), ["a"])).toBe(fal…
+       |                                                               ^
+    153|     expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"]…
+    154|     expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-24T12:07:56.969Z
+

@@ -1,0 +1,308 @@
+{
+  "status": "BUILDER_COMPLETE",
+  "branch": "feat/p6c-c3",
+  "head": "3557d60a5d36a8edce3823d46c26b86d5dfb43a0",
+  "tree": "8f316e4940b6428bf0fd767eb54cfc5c26dce5c7",
+  "base": "560dc75337c1ee9612b3f0593b41c92fa31bdf20",
+  "redCommit": "a9dbd787946dd2a5248f84ebf54114ec6e7ef858",
+  "briefCommit": "c857e76e242333342ba3a535ddb6012cf2987260",
+  "planSpecCommit": "240c8342ef7482fdc3e1a745998bc8fdfe73231c",
+  "red": {
+    "failed": 20,
+    "passed": 670,
+    "total": 690,
+    "files": 13,
+    "missingSuite": "npc-gift-command.test.ts",
+    "testsExit": 1,
+    "typecheckExit": 2,
+    "tree": "435cc1352bedc4a2682d2d9533696bf2fb3dec2e"
+  },
+  "green": {
+    "passed": 761,
+    "total": 761,
+    "files": 13,
+    "exit": 0,
+    "tree": "8f316e4940b6428bf0fd767eb54cfc5c26dce5c7",
+    "careAndGiftFiveCheckMedianMs": null,
+    "availabilityBudgetMs": 5,
+    "availabilityBudgetVerifiedBy": "C3_A01 passed; the successful test reporter emitted no numeric stdout"
+  },
+  "gates": [
+    {
+      "gate": 1,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 2,
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 3,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 4,
+      "command": [
+        "npm",
+        "run",
+        "check:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 5,
+      "command": [
+        "npm",
+        "run",
+        "test:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 6,
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 7,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "unit": {
+    "passed": 5702,
+    "total": 5702,
+    "files": 237,
+    "exit": 0
+  },
+  "gateProvenance": {
+    "headBeforeProductCommit": "a9dbd787946dd2a5248f84ebf54114ec6e7ef858",
+    "stagedTree": "8f316e4940b6428bf0fd767eb54cfc5c26dce5c7",
+    "finalCommitTreeIdentical": true,
+    "reason": "The binding brief explicitly orders gates before the product commit. Cloud Tester will rerun at the final exact head."
+  },
+  "timing": [
+    {
+      "file": "timing-1.json",
+      "head": "3557d60a5d36a8edce3823d46c26b86d5dfb43a0",
+      "tree": "8f316e4940b6428bf0fd767eb54cfc5c26dce5c7",
+      "met": true,
+      "medians": [
+        {
+          "case": "ordinary",
+          "medianMs": 26.86790000000019
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 26.672300000000178
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 35.279600000001665
+        }
+      ]
+    },
+    {
+      "file": "timing-2.json",
+      "head": "3557d60a5d36a8edce3823d46c26b86d5dfb43a0",
+      "tree": "8f316e4940b6428bf0fd767eb54cfc5c26dce5c7",
+      "met": true,
+      "medians": [
+        {
+          "case": "ordinary",
+          "medianMs": 26.220950000000357
+        },
+        {
+          "case": "all-horny-neglected",
+          "medianMs": 26.66240000000016
+        },
+        {
+          "case": "fourteen-worn-pieces",
+          "medianMs": 35.13509999999951
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "testFiles": 15,
+    "productFiles": 19,
+    "changed": [
+      {
+        "status": "M",
+        "path": "packages/core/src/__tests__/recipes-catalog.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/condition/__tests__/gear.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/condition/__tests__/npc-condition-data.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/condition/gear.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/condition/rules.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/data/npc-condition.json"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/data/recipes.json"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/domain/__tests__/canonical-state.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/domain/canonical-state.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/interaction/rules.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/interaction/types.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/trial/__tests__/adult-items.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/trial/items.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/core/src/world/npc-life.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/persistence/src/__tests__/upgrade-v19.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/guard-bot-self.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/guard-bot.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/guard-bot/commands.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/npc-body-week.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/npc-gear-week.test.ts"
+      },
+      {
+        "status": "A",
+        "path": "packages/simulation/src/__tests__/npc-gift-command.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/__tests__/npc-interaction-simple.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/character-life-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/household-week.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/index.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-body-week.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-care-command.ts"
+      },
+      {
+        "status": "A",
+        "path": "packages/simulation/src/npc-gift-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/npc-interaction-command.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/tile-trial-week.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/simulation/src/workshop-operation.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/ui/src/__tests__/crafting-view.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/ui/src/__tests__/mansion-review-r3.test.ts"
+      },
+      {
+        "status": "M",
+        "path": "packages/ui/src/npc-body-map-view.ts"
+      }
+    ]
+  },
+  "prCreated": false,
+  "merged": false,
+  "browserRun": false,
+  "fullSmokeRun": false,
+  "pendingCloudTester": [
+    "full CI=1 smoke",
+    "500 bot seeds",
+    "independent review at final head"
+  ],
+  "storage": {
+    "reusedWorktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "createdWorktrees": 0,
+    "otherWorktrees": "untouched",
+    "reclaimedBytes": 0,
+    "retainedReason": "Pushed C3 branch and installed tooling are ready for handoff."
+  },
+  "utc": "2026-12-24T10:44:48.383Z"
+}
