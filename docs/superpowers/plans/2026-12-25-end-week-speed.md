@@ -123,3 +123,25 @@ TASK-50 at `2c8cf904` found one P1 and one P2 (report `23840f20`), both on the s
 ## Correction 3 (speed limit, 2026-12-25)
 
 At the root fix `5d60c358` the pooled medians on TUF are 19.9 % (ordinary), 19.0 % (all neglected) and 23.7 % (14 worn pieces) below `main`: 25.0, 25.9 and 33.3 ms. Two of the three miss the limit of 20 % by up to one point. The owner was shown the table and asked whether he accepts 19 to 24 % in place of the limit. He answered, verbatim: **"Nhận mức 19%"**. So point 6 of Correction 1 now reads: on TUF each case at least 19 % below `main` and below 50 ms; the rest of the point stays.
+
+## Correction 4 (after TASK-51, 2026-12-25)
+
+TASK-51 at `5d60c358` found two P1 and one P3 (report `63edb5e8`), again on the subject of TASK-49 and TASK-50. Work stopped under AGENTS §4. Claude ran each case on `main` and on the head. The two P1 also exist on `main` with a slightly different `Proxy`: the roster case without the inner `Proxy` changes the input there too, and the `type` case succeeds when the field is hidden from the fifth read on instead of the fourth. Claude then measured the parts of the PR one by one, which should have been done first:
+
+| Cloud, five runs in turn, below `main` | ordinary | all neglected | 14 worn pieces |
+|---|---|---|---|
+| head `5d60c358` | 16 % | 15 % | 17 % |
+| only the single key read | 18 % | 13 % | 19 % |
+| the same, with both holes of TASK-51 closed | 20 % | 14 % | 18 % |
+
+The fast copy brings nothing that can be measured. The owner was shown the findings, the state of `main`, the table and the list below, and answered, verbatim: **"Duyệt sửa PR 164 lượt 3"**.
+
+1. **`copyData` goes away** with its tests S_C01, S_C02, S_C03 and S_C05. `npc-life-week.ts` and `society-week.ts` go back to the exact text of `main` `49a29409`. Decision 2 of this plan and the points of Corrections 1 and 2 on `copyData` no longer apply.
+2. **`canonical-state.ts`** keeps only the single key read of `hasWeeklyKeys`.
+3. **`world-npc.ts`, `executeWorldNpcCommand`:** after the first check of the input's keys the command is copied once into a plain record; the type check, all later checks and the dispatch, `expectedRevision` included, read only that record.
+4. **`world-npc-apply.ts`:** the roster is copied entry by entry by index, each with `structuredClone`; no method of the input builds the result. The copy stays where it is, after the city command, so the refusals of S_F05 stay.
+5. **Product files of the PR:** `canonical-state.ts`, `world-npc.ts`, `world-npc-apply.ts`.
+6. **Tests.** "End Week makes no extra copy" gets its text of `main` back, constant included. S_C04, S_F01, S_F02, S_F04 and S_F05 stay. S_F03 changes: a shared debt record is refused on END_WEEK with an unchanged input, as on `main`. New: S_F06, the roster whose `map` returns the original, with and without an inner `Proxy` (with: `EXECUTION_ERROR`; without: success; both: input unchanged, no object of the input in `next`); S_F07, an ASSIGN_NPC whose `type` is hidden from read *n* on, for *n* = 1 to 8, never succeeds and never clears the post.
+7. **Behaviour that differs from `main`,** complete list, replaces all earlier ones: (a) `hasWeeklyKeys` judges an object whose key list changes between reads by the first answer; (b) the two cases of points 3 and 4, where `main` accepted a damaged command or changed its input.
+8. **Acceptance on TUF:** pooled median of each case at least **15 %** below `main` and below 50 ms (replaces 19 %; approved in the same answer). In the cloud each case below `main`. Equal result hashes. Guard bot summaries equal to the run of C3.
+9. If the next review fails on this subject again, Claude recommends closing the PR.
