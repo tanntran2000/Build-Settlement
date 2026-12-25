@@ -1,16 +1,17 @@
-import { NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
 type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
 
 // Callers own this life object: the weekly step clones input, and command results
 // already detach NPC records before recording a successful post transition.
-export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind): void {
+// Only a post changes while the week is planned; the other events, and a post that End Week clears, belong to the closing week before.
+export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind, closing = kind !== 'post-assigned' && kind !== 'post-cleared'): void {
   const previous = Object.hasOwn(life.history.counters, kind) ? life.history.counters[kind] : 0;
   const count = previous + 1;
   if (!Number.isSafeInteger(count)) throw Error('NPC history counter overflow.');
   life.history.counters = { ...life.history.counters, [kind]: count };
-  life.history.recent = [...life.history.recent, { week, kind }].slice(-P7A_TRIAL.recentCap);
+  addRecent(life, week, kind, closing ? week - 1 : week);
 }
 
 export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {

@@ -2,6 +2,8 @@ export * from "./weekly.js";
 export * from "./tile-trial.js";
 export * from "./world-npc.js";
 export * from "./character-life-command.js";
+export { careAvailability } from "./npc-care-command.js";
+export { giftAvailability } from "./npc-gift-command.js";
 export { ACQUISITION_MESSAGES, isAcquisitionCommand } from './npc-acquisition.js';
 export { auctionTranscript } from './npc-auction.js';
 export * from "./character-life-observation.js";

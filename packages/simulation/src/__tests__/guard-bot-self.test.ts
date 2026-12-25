@@ -491,12 +491,12 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () => 
     'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
     'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
     'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
-    'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+    'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
     'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC',
     'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
     'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
   expect(commands.ALL_COMMAND_TYPES).toEqual(all);
-  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(56);
+  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(59);
   expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
   for (const count of Object.values(out.coverage)) {
     expect(Number.isSafeInteger(count.tried)).toBe(true);

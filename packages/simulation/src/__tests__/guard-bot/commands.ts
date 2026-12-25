@@ -2,7 +2,7 @@ import {
   TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
   crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
-  actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL,
+  actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL, NPC_CONDITION,
   type CharacterLifeSessionState, type MansionRole,
 } from '@haven/core';
 import type { CharacterLifeActionType } from '../../character-life-command.js';
@@ -14,7 +14,7 @@ export const ALL_COMMAND_TYPES = [
   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
   'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
   'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
-  'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
+  'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
   'BUY_NPC', 'BID_NPC', 'WITHDRAW_BID', 'SELL_NPC', 'RELEASE_NPC',
   'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
   'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE',
@@ -27,6 +27,7 @@ const pick = <T>(values: readonly T[], random: Random, fallback: T): T =>
 const skills = ['management', 'technical', 'medical', 'combat', 'negotiation'] as const;
 const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
 const careItems = ['ointment-1', 'ointment-2', 'ointment-3', 'fresh-perfume', 'rose-perfume'];
+const gifts = [...Object.keys(NPC_CONDITION.potions), 'lust-book', 'perverse-book', 'magic-book'];
 
 function context(s: S) {
   const city = s.city, society = city.society!, items = society.items;
@@ -46,6 +47,7 @@ function context(s: S) {
   return { city, society, items, stock, available, buildings, homes, rooms, slots, worn, workshops };
 }
 type Context = ReturnType<typeof context>;
+const condoms = (c: Context) => c.items.consumables.filter(row => row.defId.endsWith('condom'));
 type Tile = S['city']['tiles'][number];
 
 // Match tile-trial-apply's read-only cost and class-workforce checks; never simulate a state.
@@ -350,12 +352,12 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
         ...(c.buildings.some(t => t.building?.typeId === 'brothel') ? ['brothel'] : []),
       ];
       const actions = ['talk', 'praise', 'discipline', 'intimacy',
-        ...(c.items.storage.length ? ['gift'] : []),
+        ...(c.items.storage.length || c.items.inventory.length || c.items.consumables.length ? ['gift'] : []),
         ...(anyNpc?.postTileId !== null && anyNpc ? ['orderRest'] : []),
         ...(venues.length ? ['date'] : [])];
-      const action = pick(actions, random, 'talk');
-      return { npcId, action, ...(action === 'gift' ? { itemId: pick(c.items.storage, random, c.items.storage[0])?.item.id ?? 0 } : {}),
-        ...(action === 'intimacy' ? { part: pick(parts, random, 'hand') } : {}),
+      const action = pick(actions, random, 'talk'), present = [...c.items.storage.map(row => row.item), ...c.items.inventory, ...c.items.consumables], held = condoms(c);
+      return { npcId, action, ...(action === 'gift' ? { itemId: pick(present, random, present[0])?.id ?? 0 } : {}),
+        ...(action === 'intimacy' ? { part: pick(parts, random, 'hand'), ...(held.length ? { condom: pick(held, random, held[0]).id } : {}) } : {}),
         ...(action === 'date' ? { venue: pick(venues, random, 'tavern') } : {}) };
     }
     case 'ANSWER_REFUSAL': return { choice: random() < 0.8 ? 'accept' : 'force' };
@@ -385,8 +387,9 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       const target = pick(s.npcs.filter(n => n.household.notice !== null), random, anyNpc);
       const notice = target?.household.notice;
       const choice = notice === 'renewal' ? pick(['renew', 'release'], random, 'renew') : pick(['accept', 'decline'], random, 'accept');
+      const held = condoms(c);
       return { npcId: target?.character.id ?? npcId, choice,
-        ...(notice === 'request' && choice === 'accept' ? { part: pick(parts, random, 'hand') } : {}) };
+        ...(notice === 'request' && choice === 'accept' ? { part: pick(parts, random, 'hand'), ...(held.length ? { condom: pick(held, random, held[0]).id } : {}) } : {}) };
     }
     case 'SET_TRAINING': return random() < 0.5
       ? { target: pick(['makers', 'luminaries', 'merchants', null], random, null) }
@@ -429,6 +432,12 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       return { itemId: item?.id ?? 0, npcId, part: item?.defId.endsWith('perfume') ? null : pick(parts, random, 'hand') };
     }
     case 'SURGERY': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'hospital'), random, c.city.tiles[0]).id, npcId, part: pick(parts, random, 'hand') };
+    case 'BUY_DRUG': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, defId: pick(NPC_CONDITION.drugStore.always, random, 'condom') };
+    case 'BUY_SHELF': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'drug-store'), random, c.city.tiles[0]).id, offerIndex: c.items.drugShelf.length ? Math.floor(random() * c.items.drugShelf.length) : 0 };
+    case 'GIVE_ITEM': {
+      const item = pick(c.items.consumables.filter(row => gifts.includes(row.defId)), random, c.items.consumables[0]);
+      return { itemId: item?.id ?? 0, npcId, ...(item?.defId === 'magic-book' ? { skill: pick(skills, random, 'combat') } : {}) };
+    }
     case 'CLAIM_STORED_ITEM': return { itemId: pick(c.items.storage, random, c.items.storage[0])?.item.id ?? 0 };
     default: return remainingFields(s, c, type, random, npcId, roomId);
   }
@@ -465,6 +474,9 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'CLAIM_STORED_ITEM': return c.items.storage.length > 0;
     case 'CANCEL_CRAFT_ORDER': return c.workshops.length > 0;
     case 'BUY_POTION': case 'BUY_CARE': return money >= 3000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
+    case 'BUY_DRUG': return money >= 1000 && c.buildings.some(t => ['hospital', 'drug-store'].includes(t.building!.typeId));
+    case 'BUY_SHELF': return c.items.drugShelf.some(offer => offer.priceMilli <= money) && c.buildings.some(t => t.building!.typeId === 'drug-store');
+    case 'GIVE_ITEM': return npc && c.items.consumables.some(row => gifts.includes(row.defId));
     case 'APPLY_CARE': return npc && c.items.consumables.some(row => careItems.includes(row.defId));
     case 'SURGERY': return npc && money >= 20000 && c.buildings.some(t => t.building!.typeId === 'hospital' && t.building!.enabled);
     case 'PLACE_CRAFT_ORDER': return craftChoices(s, c).length > 0;

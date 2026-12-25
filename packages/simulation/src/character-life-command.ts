@@ -8,18 +8,19 @@ import { acquisitionWeekReport, drawAcquisition, executeAcquisitionCommand, isAc
 
 import { executePurseCommand, PURSE_COMMAND_TYPES, type PurseCommandType } from './purse-command.js';
 import { runHomeRobberyCheck, runLevyWeek } from './purse-week.js';
-import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment } from './household-week.js';
+import { answerNotice, payNpcWages, runHouseholdWeek, settleDepartingEquipment, settleLove } from './household-week.js';
 import { runMansionWeek, type MansionWeekCharge } from './mansion-week.js';
 import { answerRefusal, executeNpcInteractionCommand } from './npc-interaction-command.js';
 import { answerSecret } from './npc-secret-command.js';
 import { setBasic } from './npc-basics-command.js';
-import { executeCareCommand, CARE_COMMAND_TYPES, type CareCommandType } from './npc-care-command.js';
+import { executeCareCommand, CARE_COMMAND_TYPES, plainFields, type CareCommandType } from './npc-care-command.js';
+import { executeGiftCommand, GIFT_COMMAND_TYPES, type GiftCommandType } from './npc-gift-command.js';
 import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
-  | CareCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
@@ -27,17 +28,13 @@ export type CharacterLifeCommandResult =
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 
-export function executeCharacterLifeCommand(session: unknown, raw: unknown): CharacterLifeCommandResult {
+export function executeCharacterLifeCommand(session: unknown, command: unknown): CharacterLifeCommandResult {
   const live = isLiveCharacterLifeSessionState(session);
   if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
-  let type: unknown;
-  try {
-    if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, Object.keys(raw))) {
-      return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
-    }
-    type = Object.getOwnPropertyDescriptor(raw, 'type')?.value;
-  } catch { return fail('INVALID_COMMAND', 'Command must contain plain data fields.'); }
-  if (typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+  // A command is read once, here. Every step after this line sees the same plain copy, never the caller's own object.
+  const raw = plainFields(command), type = raw?.type;
+  if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
+  if (type === 'ENACT_LAW' && Object.hasOwn(raw, 'lobby')) raw.lobby = plainFields(raw.lobby);
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
   if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
@@ -51,6 +48,10 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
   if (CARE_COMMAND_TYPES.includes(type as CareCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeCareCommand(session, type as CareCommandType, raw);
+  }
+  if (GIFT_COMMAND_TYPES.includes(type as GiftCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeGiftCommand(session, raw);
   }
   if (NTR_COMMAND_TYPES.includes(type as NtrCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
@@ -91,7 +92,7 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
 
   try {
     const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
-      ? payNpcWages(session) : undefined;
+      ? payNpcWages(settleLove(session)) : undefined;
     const opening = wages?.session ?? session;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
@@ -119,8 +120,8 @@ export function executeCharacterLifeCommand(session: unknown, raw: unknown): Cha
     for (const npc of next.npcs) {
       const previous = posts.get(npc.character.id);
       if (previous !== undefined && previous !== npc.postTileId) {
-        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared');
-        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned');
+        if (previous !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-cleared', type === 'END_WEEK');
+        if (npc.postTileId !== null) recordNpcLifeEvent(npc.life, next.city.world.week, 'post-assigned', type === 'END_WEEK');
       }
     }
     let report=(result as {report?:Readonly<TileTrialReport>}).report;

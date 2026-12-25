@@ -32,7 +32,7 @@ const EXPECTED = {
     guard: ['watch-house', 'military-barracks'], care: ['hospital', 'drug-store'] },
   gear: { arousalCap: 8, piercingEvery: 4, light: { stress: 2, stressCap: 6, underwearStress: 1 }, underwearConsent: 2,
     gag: { obedience: 1, negotiation: -20 }, longWeek: 4, wear: 3, wearCap: 74, takeOff: { base: 40, perObedience: 0.3, min: 10 } },
-  boredom: { enabled: false, work: { stress: 2, obedience: -1 }, casual: { stress: 1 }, takeOff: { base: 30, perObedience: 0.2, min: 10 } },
+  boredom: { enabled: true, work: { stress: 2, obedience: -1 }, casual: { stress: 1 }, takeOff: { base: 30, perObedience: 0.2, min: 10 } },
   lust: { longWear: 1, drift: 1, riseMin: 5, percentPerPoint: 10, capPercent: 60, pheromoneWeeks: 2 },
   potions: { 'lust-potion': { arousal: 30, lust: 5 }, 'love-potion': { affection: 10, consent: 10 },
     'berserker-potion': { combat: 10, weeks: 2, stressAfter: 15 },

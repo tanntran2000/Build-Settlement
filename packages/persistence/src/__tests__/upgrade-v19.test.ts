@@ -130,7 +130,8 @@ it('C1_P10 ends the week for a loaded save whose potion effects run out', () => 
   const ended = executeCharacterLifeCommand(loaded.state, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!ended.success) throw Error(ended.error.message);
   const [one, two] = ended.next.npcs.map(npc => npc.condition);
   expect([one.pheromoneUntil, one.berserkUntil, one.loveGain, one.doses.love]).toStrictEqual([null, 8, 0, 7]); expect([two.pheromoneUntil, two.berserkUntil]).toStrictEqual([8, null]);
-  // Nothing else moves yet: the potions get their effects in a later step.
+  // The Love Potion takes its affection back and the Berserker Potion costs Stress; nothing else moves.
+  base.next.npcs[0].character.relationshipToPlayer.affection -= 10; base.next.npcs[1].life.stress += 15;
   const plain = (state: Session) => state.npcs.map(npc => ({ ...npc, condition: { ...npc.condition, pheromoneUntil: null, berserkUntil: null, loveGain: 0, doses: null } }));
   expect(plain(ended.next)).toStrictEqual(plain(base.next));
 });

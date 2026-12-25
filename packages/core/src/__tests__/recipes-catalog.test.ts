@@ -9,6 +9,9 @@ const slots = ['weapon','earrings','necklace','ring','hand','top','bottom','shoe
 const tiers = ['common','rare','epic'] as const;
 const families = {metal:['iron','silver','gold','ruby'],mineral:['glass','nitrate','amethyst'],cloth:['linen','wool','silk'],herb:['green-leaf','red-leaf','purple-leaf'],paper:['paper','rubber']};
 const slotFamily = {weapon:'metal',earrings:'mineral',necklace:'mineral',ring:'mineral',hand:'metal',top:'cloth',bottom:'cloth',shoes:'cloth',set:'cloth'};
+// P6-C: the slots of its upgrades and the outputs of its own recipes.
+const intimateFamily = {nipple:'metal',bra:'cloth',panties:'cloth'}, familyOf = (slot:string) => ({...slotFamily,...intimateFamily} as Record<string,string>)[slot];
+const made = (id:string) => id.startsWith('make-')||Object.hasOwn(intimateFamily,core.ITEM_CATALOG[core.RECIPES[id].output].slot??'');
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value),'utf8').digest('hex');
 const loadItems = () => JSON.parse(readFileSync(new URL('../data/items.json',import.meta.url),'utf8'));
 const load = () => {
@@ -69,9 +72,9 @@ it.each([
   const copy=loadItems();copy.definitions[id].family=family;
   expect(()=>validation.validateItems(copy)).toThrow(message);
 });
-it('validates all 62 recipes and recursively freezes both public views', () => {
+it('validates all 88 recipes and recursively freezes both public views', () => {
   const copy=load();expect(validation.validateRecipes(copy)).toEqual({recipes:core.RECIPES,CRAFT_TRIAL:core.CRAFT_TRIAL});
-  expect(Object.keys(core.RECIPES)).toHaveLength(62);
+  expect(Object.keys(core.RECIPES)).toHaveLength(88);
   const frozen=(value:unknown)=>{if(value&&typeof value==='object'){expect(Object.isFrozen(value)).toBe(true);Object.values(value).forEach(frozen);}};
   frozen(core.RECIPES);frozen(core.CRAFT_TRIAL);
 });
@@ -86,31 +89,38 @@ it('contains eight 2-to-1 same-family one-tier refinements and no Legendary outp
     expect(r.feeMilli).toBe(output.rarity==='rare'?1000:3000);
   }
 });
-it('contains 52 upgrades keeping slot and wearer with one matching material', () => {
-  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(52);
+it('contains 58 upgrades keeping slot and wearer with one matching material', () => {
+  load();const upgrade=Object.entries(core.RECIPES).filter(([,r])=>r.kind==='upgrade');expect(upgrade).toHaveLength(58);
   for(const [id,r] of upgrade){
     expect(id).toBe(`upgrade-${r.output}`);expect(r.inputs).toHaveLength(2);expect(r.inputs.map(i=>i.count)).toEqual([1,1]);
     const item=core.ITEM_CATALOG[r.inputs[0].defId],material=core.ITEM_CATALOG[r.inputs[1].defId],output=core.ITEM_CATALOG[r.output];
     expect(output.slot).toBe(item.slot);expect(output.kind).toBe(item.kind);expect(material.category).toBe('material');
-    expect(material.family).toBe(output.slot?slotFamily[output.slot as keyof typeof slotFamily]:'herb');
+    expect(material.family).toBe(output.slot?familyOf(output.slot):'herb');
     expect(material.rarity).toBe(output.rarity);
     expect(tiers.indexOf(output.rarity as typeof tiers[number])).toBe(tiers.indexOf(item.rarity as typeof tiers[number])+1);
     expect(r.feeMilli).toBe(output.category==='consumable'?(output.rarity==='rare'?2000:4000):(output.rarity==='rare'?3000:8000));
   }
 });
 it('brews exactly one fixed Heal Potion I and one fixed Ointment I, each from two Green Leaves', () => {
-  load();expect(Object.entries(core.RECIPES).filter(([,r])=>r.kind==='fixed')).toEqual([['brew-heal-potion-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'heal-potion-1',feeMilli:1000}],
+  load();expect(Object.entries(core.RECIPES).filter(([id,r])=>r.kind==='fixed'&&!made(id))).toEqual([['brew-heal-potion-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'heal-potion-1',feeMilli:1000}],
     ['brew-ointment-1',{kind:'fixed',workshops:['hospital','drug-store'],inputs:[{defId:'green-leaf',count:2}],output:'ointment-1',feeMilli:1000}]]);
 });
 it('routes metal/mineral/cloth to Smithy and herbs to Hospital and Drug Store', () => {
-  load();for(const r of Object.values(core.RECIPES)){
-    const output=core.ITEM_CATALOG[r.output];const family=output.family??(output.slot?slotFamily[output.slot as keyof typeof slotFamily]:'herb');
+  load();for(const [id,r] of Object.entries(core.RECIPES)){
+    const output=core.ITEM_CATALOG[r.output];const family=id.startsWith('make-')?core.CRAFT_TRIAL.brews.includes(r.output)?'herb':'other':output.family??(output.slot?familyOf(output.slot):'herb');
     expect(r.workshops).toEqual(family==='herb'?['hospital','drug-store']:['smithy']);
     expect(output.rarity).not.toBe('legendary');for(const input of r.inputs)expect(core.ITEM_CATALOG[input.defId].rarity).not.toBe('legendary');
   }
 });
 it('pins RECIPES and the exact CRAFT_TRIAL decision', () => {
-  load();expect(hash(core.RECIPES)).toBe('8c14ae1a6025a0bf54b43fb2065f04ee1ee07069c796ed8dd2de5b8d1ba2bcd5');
+  load();expect(hash(Object.fromEntries(Object.entries(core.RECIPES).filter(([id])=>!made(id))))).toBe('8c14ae1a6025a0bf54b43fb2065f04ee1ee07069c796ed8dd2de5b8d1ba2bcd5');
+  const inputs=(id:string)=>core.RECIPES[id].inputs.flatMap(({defId,count})=>Array<string>(count).fill(defId)).join(' + ');
+  expect(Object.fromEntries(Object.keys(core.RECIPES).filter(made).map(id=>[id,inputs(id)]))).toEqual({
+    'make-condom':'rubber + rubber','make-purple-paint':'water + purple-powder','make-magic-condom':'purple-paint + condom','make-dildo':'steel + rubber','make-black-paint':'water + black-powder',
+    'make-buttplug':'black-paint + rubber','make-gem-buttplug':'buttplug + amethyst','make-book':'paper + paper','make-magic-book':'book + amethyst','make-lust-book':'book + dildo','make-perverse-book':'book + buttplug',
+    'make-nipple-ring':'iron + iron','upgrade-nipple-barbell':'nipple-ring + silver','upgrade-gem-barbell':'nipple-barbell + gold','make-mouth-gag':'rubber + linen','make-bullet-vibrator':'rubber + iron',
+    'make-lace-bra':'linen + linen','upgrade-satin-bra':'lace-bra + wool','upgrade-silk-bra':'satin-bra + silk','make-lace-panties':'linen + linen','upgrade-satin-panties':'lace-panties + wool','upgrade-silk-panties':'satin-panties + silk',
+    'make-lust-potion':'red-leaf + red-leaf','make-love-potion':'red-leaf + purple-leaf','make-berserker-potion':'red-leaf + green-leaf + green-leaf','make-mindbreak-potion':'purple-leaf + purple-leaf'});
   // P6-C adds the intimate slots, the fees by output and the brews; the earlier decision keeps its hash.
   const intimate={nipple:'metal',vagina:'paper',anus:'paper',mouth:'paper',bra:'cloth',panties:'cloth'};
   const fixed={condom:1000,'purple-paint':1000,'magic-condom':3000,dildo:3000,'black-paint':1000,buttplug:1000,'gem-buttplug':10000,book:1000,'magic-book':8000,'lust-book':3000,'perverse-book':3000,

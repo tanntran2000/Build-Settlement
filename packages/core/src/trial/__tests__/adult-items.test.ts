@@ -42,9 +42,9 @@ it('C1_I01 holds exactly the approved items', () => {
   expect(Object.keys(core.ITEM_CATALOG).filter(id => core.ITEM_CATALOG[id].intimate)).toStrictEqual(expect.arrayContaining([...worn.map(row => row[0]), 'used-condom']));
   expect(Object.values(core.ITEM_CATALOG).filter(d => d.intimate)).toHaveLength(15); expect(core.ITEM_TRIAL.storageCap).toBe(20);
 });
-it('C1_I02 leaves the new goods without a recipe until the shop opens, and fixes their fees', () => {
+it('C1_I02 gives the new goods 26 recipes and fixes their fees', () => {
   const ids = [...worn, ...consumables, ...materials].map(row => row[0]);
-  expect(Object.values(core.RECIPES).filter(r => ids.includes(r.output) || r.inputs.some(i => ids.includes(i.defId)))).toStrictEqual([]);
+  expect(Object.values(core.RECIPES).filter(r => ids.includes(r.output) || r.inputs.some(i => ids.includes(i.defId)))).toHaveLength(26);
   expect(core.CRAFT_TRIAL.slotFamily).toMatchObject({ nipple: 'metal', bra: 'cloth', panties: 'cloth', vagina: 'paper', anus: 'paper', mouth: 'paper' });
   expect(core.CRAFT_TRIAL.fees.fixed['gem-buttplug']).toBe(10000); expect(core.CRAFT_TRIAL.fees.fixed['mindbreak-potion']).toBe(8000);
   expect(core.CRAFT_TRIAL.brews).toStrictEqual(expect.arrayContaining(['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion']));

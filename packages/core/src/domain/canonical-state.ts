@@ -27,9 +27,11 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
   });
 }
 
-export function hasWeeklyKeys(value: unknown, keys: readonly string[]): value is Record<string, unknown> {
+// With ordered set the keys must also come in this order.
+export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
   try {
-    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
+    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
+      (!ordered || Object.keys(value).every((key, index) => key === keys[index]));
   } catch { return false; }
 }
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;

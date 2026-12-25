@@ -1,6 +1,6 @@
 import { resolveWorkshopOperation, trialSafe, scaled, itemOutput } from './workshop-operation.js';
 export { trialSafe } from './workshop-operation.js';
-import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
+import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, NPC_CONDITION, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
 import { completeCraftOrders } from './craft-week.js';
 import { resolveLawGold, resolveLawPromiseWeek } from './law-week.js';
 import { prepareCrimeWeek, resolveCrimeWeek } from './crime-week.js';
@@ -184,6 +184,13 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
     const count=items.materials[materialId]??0,lost=count>=ITEM_TRIAL.stackCap;
     if(!lost)items.materials[materialId]=count+1;
     report.materials.push({tileId:post.tileId,materialId,lost});
+  }
+  // Steel has a roll of its own for each Mine, so Silver stays as common as before.
+  const steelRng=itemRandom(seed,week,'steel');
+  for(const post of materialPosts)if(post.typeId==='mine'&&steelRng()*10000<NPC_CONDITION.drugStore.steelBps){
+    const count=items.materials.steel??0,lost=count>=ITEM_TRIAL.stackCap;
+    if(!lost)items.materials.steel=count+1;
+    report.materials.push({tileId:post.tileId,materialId:'steel',lost});
   }
   const grant=(defId:string):{stored:boolean;lost:boolean}=>{
     if(items.inventory.length<ITEM_TRIAL.inventoryCap){items.inventory.push({id:items.nextItemId++,defId});return {stored:false,lost:false};}

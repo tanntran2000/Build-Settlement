@@ -33,8 +33,8 @@ function arousalOf(intimate: IntimateItem, weeks: number): number {
   return intimate.type !== 'piercing' ? intimate.arousal
     : Math.min(intimate.max!, intimate.arousal + Math.floor((weeks - 1) / NPC_CONDITION.gear.piercingEvery));
 }
-export function underwear(session: City, npc: WorldNpc): { pieces: number; beauty: number } {
-  const pieces = wornGear(session, npc).filter(row => row.intimate.type === 'underwear');
+export function underwear(session: City, npc: WorldNpc, worn: readonly WornGear[] = wornGear(session, npc)): { pieces: number; beauty: number } {
+  const pieces = worn.filter(row => row.intimate.type === 'underwear');
   return { pieces: pieces.length, beauty: pieces.reduce((sum, row) => sum + ITEM_CATALOG[row.item.defId].beauty!, 0) };
 }
 export function isGagged(session: City, npc: WorldNpc): boolean {
@@ -48,9 +48,9 @@ export function gearWeek(session: City, npc: WorldNpc, worn: readonly WornGear[]
   return { arousal: Math.min(rules.arousalCap, felt(npc, arousal)), stress, obedience: worn.some(row => row.slot === 'mouth') ? rules.gag.obedience : 0 };
 }
 // Plain clothes bore a Dark NPC who wears no sensual underwear; casual says that she may take them off.
-export function boredomWeek(session: City, npc: WorldNpc): { stress: number; obedience: number; casual: boolean } {
+export function boredomWeek(session: City, npc: WorldNpc, worn?: readonly WornGear[]): { stress: number; obedience: number; casual: boolean } {
   const rules = NPC_CONDITION.boredom, none = { stress: 0, obedience: 0, casual: false };
-  if (!rules.enabled || !isDark(npc) || underwear(session, npc).pieces) return none;
+  if (!rules.enabled || !isDark(npc) || underwear(session, npc, worn).pieces) return none;
   const { style, exposure } = npcOutfit(session, npc);
   return style === 'work' ? { ...rules.work, casual: false } : style === 'casual' && exposure === 0 ? { stress: rules.casual.stress, obedience: 0, casual: true } : none;
 }

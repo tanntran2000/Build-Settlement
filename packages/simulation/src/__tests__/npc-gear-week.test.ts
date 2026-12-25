@@ -5,14 +5,10 @@ import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { runBodyStep } from '../npc-body-week.js';
 import { populate, stock, town } from './acquisition-fixture.js';
 
-const mocks = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number), boredom: false }));
+const mocks = vi.hoisted(() => ({ random: undefined as undefined | ((seed: number, salt: string) => () => number) }));
 vi.mock('../../../core/src/world/npc-life.js', async load => {
   const real = await load<typeof import('@haven/core')>(); mocks.random = real.npcLifeRandom;
   return { ...real, npcLifeRandom: vi.fn(real.npcLifeRandom) };
-});
-vi.mock('../../../core/src/condition/catalog.js', async load => {
-  const real = await load<Pick<typeof import('@haven/core'), 'NPC_CONDITION'>>(), { boredom } = real.NPC_CONDITION;
-  return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, boredom: { ...boredom, get enabled() { return mocks.boredom || boredom.enabled; } } } };
 });
 type S = core.CharacterLifeSessionState;
 const casual = ['common-top-npc', 'common-bottom-npc', 'common-shoes-npc'];
@@ -55,7 +51,7 @@ function rolls(fixed: Record<string, readonly number[]>): string[] {
   return seen;
 }
 const never = { takeoff: [0.999999], bored: [0.999999], pheromone: [0.999999] };
-beforeEach(() => { mocks.boredom = false; vi.mocked(core.npcLifeRandom).mockReset(); vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
+beforeEach(() => { vi.mocked(core.npcLifeRandom).mockReset(); vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
 afterEach(() => { vi.mocked(core.npcLifeRandom).mockImplementation(mocks.random!); });
 
 it('C2_W01 End Week adds what she wears: a Dark and a Light NPC against the same week without it', () => {
@@ -107,7 +103,7 @@ it('C2_W06 at 25 % she takes a piece off in 22 to 28 % of 2,000 seeded weeks', (
   expect(hits / 2000).toBeGreaterThan(0.22); expect(hits / 2000).toBeLessThan(0.28);
 });
 it('C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set', () => {
-  mocks.boredom = true; const always = { bored: [0] }; rolls(always); const s = fixture([...casual, 'buttplug'], { mind: 60 }), r = end(s);
+  const always = { bored: [0] }; rolls(always); const s = fixture([...casual, 'buttplug'], { mind: 60 }), r = end(s);
   expect(worn(r.next)).toStrictEqual(['buttplug']); expect(items(r.next).inventory.map(item => item.defId)).toStrictEqual(casual);
   expect(lines(r)).toStrictEqual([{ npcId: idOf(s), line: 'bored', text: `${her(s).character.name} took off her Casual clothes: they bored her.` }]);
   const bare = fixture(casual, { mind: 60 }); her(bare).condition.basics.rags = false; expect(worn(end(bare).next)).toStrictEqual(casual);

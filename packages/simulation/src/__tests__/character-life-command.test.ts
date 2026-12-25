@@ -325,7 +325,7 @@ describe('success detaches all five parts', () => {
     const r = success(executeCharacterLifeCommand(s, raw));
     if (action.type === 'ASSIGN_NPC') expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw);
     else expect(spy).toHaveBeenCalledExactlyOnceWith({ city: s.city, outside: s.outside, npcs: s.npcs, bonds: Reflect.get(s, 'bonds') }, raw, undefined, 0, undefined);
-    expect(spy.mock.calls[0][1]).toBe(raw);
+    expect(spy.mock.calls[0][1]).toEqual(raw);
     r.next.city.world.settlements.settlement_haven_01.inventory.gold = -1;
     r.next.outside.tiles[0].knownBy.push('tampered');
     r.next.npcs[0].character.skills.management = -1;
