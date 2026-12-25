@@ -1,0 +1,151 @@
+{
+  "utc": "2026-12-25T04:46:31.927Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "test",
+    "--",
+    "packages/ui/src/__tests__/npc-gear-view.test.ts",
+    "packages/ui/src/__tests__/npc-gift-view.test.ts"
+  ],
+  "head": "d0071a2da8b84918e6dafcab3c9227ae8aa4d2ce",
+  "tree": "a5d269c778130c73ba947c11421e6b0887dae69b",
+  "indexTree": "a5d269c778130c73ba947c11421e6b0887dae69b"
+}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/npc-gear-view.test.ts packages/ui/src/__tests__/npc-gift-view.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts (9 tests | 6 failed) 100ms
+   × C4_V01 says what a piece would do to this NPC in a week 20ms
+   × C4_V02 a piercing she already wears shows its risen value 6ms
+   × C4_V05 warns in the third week and tells from the fourth that the part does not rest 40ms
+   × C4_V16 each Gem Barbell uses its own history before and after replacement 4ms
+   × C4_V17 one combined line follows gearWeek caps and rounding, with one shared chance 4ms
+   × C4_V18 the third-week warning distinguishes wear below and at the gear cap 8ms
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts (11 tests | 2 failed) 180ms
+   × C4_V19 bought shelf rows stay Sold and remaining rows send their current game index 6ms
+   × C4_V20 held Money supplements rather than replaces the game refusal 102ms
+
+ Test Files  2 failed (2)
+      Tests  8 failed | 12 passed (20)
+   Start at  11:46:32
+   Duration  1.61s (transform 1.03s, setup 0ms, import 2.35s, tests 280ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V01 says what a piece would do to this NPC in a week
+TypeError: Cannot read properties of undefined (reading 'intimate')
+ ❯ gearLine packages/ui/src/items-view.ts:22:33
+     20| // What one piece would do to this very NPC in a week. The numbers com…
+     21| export function gearLine(s:CharacterLifeSessionState,id:string,defId:s…
+     22|   const npc=ITEM_CATALOG[defId].intimate?s.npcs.find(n=>n.character.id…
+       |                                 ^
+     23|   const {arousal,stress,takeOff}=gearPreview(s,npc,defId);
+     24|   const parts=[...(arousal?[`Arousal +${arousal} a week`]:[]),...(stre…
+ ❯ line packages/ui/src/__tests__/npc-gear-view.test.ts:21:39
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:26:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V02 a piercing she already wears shows its risen value
+TypeError: Cannot read properties of undefined (reading 'intimate')
+ ❯ gearLine packages/ui/src/items-view.ts:22:33
+     20| // What one piece would do to this very NPC in a week. The numbers com…
+     21| export function gearLine(s:CharacterLifeSessionState,id:string,defId:s…
+     22|   const npc=ITEM_CATALOG[defId].intimate?s.npcs.find(n=>n.character.id…
+       |                                 ^
+     23|   const {arousal,stress,takeOff}=gearPreview(s,npc,defId);
+     24|   const parts=[...(arousal?[`Arousal +${arousal} a week`]:[]),...(stre…
+ ❯ line packages/ui/src/__tests__/npc-gear-view.test.ts:21:39
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:33:86
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V05 warns in the third week and tells from the fourth that the part does not rest
+AssertionError: expected 'Another week will start to wear this …' to be 'From next week this part will not res…' // Object.is equality
+
+Expected: "From next week this part will not rest until it comes off."
+Received: "Another week will start to wear this part."
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:54:45
+     52|   const s = game(); wear(s, 'panties', 'lace-panties'); s.npcs[0].cond…
+     53|   const capped = game(); wear(capped, 'anus', 'buttplug', 2); capped.n…
+     54|   expect(region(capped, 'ass').gearWarning).toBe('From next week this …
+       |                                             ^
+     55| });
+     56| it('C4_V06 the outfit text names sensual underwear only when it shows'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V16 each Gem Barbell uses its own history before and after replacement
+TypeError: Cannot read properties of undefined (reading 'intimate')
+ ❯ gearLine packages/ui/src/items-view.ts:22:33
+     20| // What one piece would do to this very NPC in a week. The numbers com…
+     21| export function gearLine(s:CharacterLifeSessionState,id:string,defId:s…
+     22|   const npc=ITEM_CATALOG[defId].intimate?s.npcs.find(n=>n.character.id…
+       |                                 ^
+     23|   const {arousal,stress,takeOff}=gearPreview(s,npc,defId);
+     24|   const parts=[...(arousal?[`Arousal +${arousal} a week`]:[]),...(stre…
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:67:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V17 one combined line follows gearWeek caps and rounding, with one shared chance
+TypeError: allGearLine is not a function
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:76:10
+     74| it('C4_V17 one combined line follows gearWeek caps and rounding, with …
+     75|   const s = game(), npc = s.npcs[0], { id, name } = npc.character;
+     76|   expect(allGearLine(s, id)).toBeNull(); expect(allGearLine(s, s.playe…
+       |          ^
+     77|   const pieces = [wear(s, 'nipple', 'gem-barbell', 16), wear(s, 'anus'…
+     78|   for (const [mind, arousal, stress] of [[80, 8, 0], [20, 7, 6]] as co…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V18 the third-week warning distinguishes wear below and at the gear cap
+AssertionError: 74: expected 'Another week will start to wear this …' to be 'From next week this part will not res…' // Object.is equality
+
+Expected: "From next week this part will not rest until it comes off."
+Received: "Another week will start to wear this part."
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:91:61
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gift-view.test.ts > C4_V19 bought shelf rows stay Sold and remaining rows send their current game index
+TypeError: drugShelfRows is not a function
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts:104:27
+    102| });
+    103| it('C4_V19 bought shelf rows stay Sold and remaining rows send their c…
+    104|   let s = game(), shelf = drugShelfRows(s, 'slum-1'); const original =…
+       |                           ^
+    105|   expect(original).toHaveLength(4);
+    106|   for (const position of [2, 0, 3]) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gift-view.test.ts > C4_V20 held Money supplements rather than replaces the game refusal
+AssertionError: expected '4 Money is held until the robbery is …' to contain 'Not enough Money.'
+
+Expected: "Not enough Money."
+Received: "4 Money is held until the robbery is answered."
+
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts:137:23
+    135|   expect(button).toBeDefined(); const described = button[1].match(/ari…
+    136|   const description = described.map(key => plainText(html.match(new Re…
+    137|   expect(description).toContain(refusal.message); expect(description).…
+       |                       ^
+    138| });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+{"utc":"2026-12-25T04:46:34.351Z","exitCode":1}

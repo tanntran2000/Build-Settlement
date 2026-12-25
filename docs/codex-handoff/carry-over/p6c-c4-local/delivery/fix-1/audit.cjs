@@ -1,0 +1,14 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawnSync } = require('node:child_process');
+const cwd = 'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1';
+const prefix = process.argv[2] ? process.argv[2] + '-' : '';
+const git = args => { const r = spawnSync('git', args, { cwd, shell: false, encoding: 'utf8', windowsHide: true, maxBuffer: 16 * 1024 * 1024 }); if (r.status !== 0) throw Error(r.stderr); return r.stdout.trim(); };
+const allowed = new Set(['items-view.ts', 'EquipmentView.svelte', 'npc-gift-view.ts', 'DrugStorePanel.svelte', 'NpcBodyMap.svelte', 'CharacterLifeShell.svelte', 'npc-body-map-view.ts', 'npc-descriptions.json', 'npc-descriptions.ts', '__tests__/npc-gear-view.test.ts', '__tests__/npc-gift-view.test.ts'].map(file => 'packages/ui/src/' + file).concat('tests/e2e/npc-items.spec.ts'));
+const changed = git(['diff', '--name-only', 'd0071a2d']).split('\n').filter(Boolean), outside = changed.filter(file => !allowed.has(file));
+const diff = git(['diff', '--binary', 'd0071a2d']);
+const patterns = [/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g, /\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{30,})\b/g, /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/g];
+const hits = patterns.map(pattern => [...diff.matchAll(pattern)].length);
+const result = { utc: new Date().toISOString(), base: 'd0071a2da8b84918e6dafcab3c9227ae8aa4d2ce', candidateTree: git(['write-tree']), changed, outside, patternHits: hits, passed: outside.length === 0 && hits.every(count => count === 0) };
+fs.writeFileSync(path.join(__dirname, prefix + 'scope-secret-scan.json'), JSON.stringify(result, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(__dirname, prefix + 'candidate.patch'), diff + '\n', 'utf8'); console.log(JSON.stringify(result, null, 2)); process.exitCode = result.passed ? 0 : 1;

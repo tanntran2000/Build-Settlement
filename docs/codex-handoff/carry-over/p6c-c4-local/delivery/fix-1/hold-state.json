@@ -1,0 +1,23 @@
+{
+  "status": "HOLD",
+  "utc": "2026-12-25T05:00:37.771Z",
+  "localHead": "de10e9313f3cd313fa187340b031efb682ced60e",
+  "headTree": "a94276bb3ed535ec69dbfe49b3a21ea3b637f1b8",
+  "candidateTree": "9384c008d18b5ecb1b3ef45f6f00b276858b83a8",
+  "remoteHead": "d0071a2da8b84918e6dafcab3c9227ae8aa4d2ce",
+  "statusPorcelain": "M  packages/ui/src/CharacterLifeShell.svelte\nM  packages/ui/src/DrugStorePanel.svelte\nM  packages/ui/src/EquipmentView.svelte\nM  packages/ui/src/NpcBodyMap.svelte\nM  packages/ui/src/items-view.ts\nM  packages/ui/src/npc-body-map-view.ts\nM  packages/ui/src/npc-descriptions.json\nM  packages/ui/src/npc-gift-view.ts",
+  "implementationAttempts": 1,
+  "browserRuns": 1,
+  "browserExit": 1,
+  "browserPassed": 111,
+  "browserFailed": 2,
+  "failures": [
+    "C4_E13 at 1280px",
+    "C4_E13 at 1600px"
+  ],
+  "location": "tests/e2e/npc-items.spec.ts:138",
+  "expected": "Weekly shelf heading focused",
+  "received": "inactive",
+  "observedBeforeFailure": "3 offers remain; original row count retained; bought button aria-disabled=true with Sold description. Final exported-state and debit assertions were not reached.",
+  "limitation": "The single authorized browser run is spent. No second product fix or browser retry was made. Two viewport failures are one implementation attempt, not two fix iterations."
+}
