@@ -38,7 +38,7 @@ test('C1 paper doll, totals, filters and Materials expose real item state',async
   for(const name of ['All','Player','NPC','This slot','Equipment','Accessory','Outfit'])await panel.getByRole('button',{name,exact:true}).click();
   await panel.getByRole('button',{name:'Materials',exact:true}).click();await expect(panel.getByRole('row',{name:'Iron Common 7',exact:true})).toBeVisible();
   panel=await inventory(page,s.npcs[0].character.id);
-  await expect(panel.locator('[data-item-slot]')).toHaveCount(11);await expect(panel.locator('[data-locked="true"]')).toHaveCount(3);
+  await expect(panel.locator('[data-item-slot]')).toHaveCount(14);await expect(panel.getByRole('group',{name:'Intimate',exact:true}).locator('[data-item-slot]')).toHaveCount(6);
   await expect(panel.getByText(/^Regen \+/)).toHaveCount(0);
 });
 

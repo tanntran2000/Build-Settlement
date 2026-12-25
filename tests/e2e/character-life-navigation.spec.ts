@@ -505,7 +505,7 @@ test('inventory shows equipment and player unavailable areas stay honest', async
     const equipment = panel.getByRole('region', { name: 'Equipment', exact: true });
     await expect(equipment).toBeVisible();
     await expect(equipment.locator('[data-item-slot]')).toHaveCount(id === 'player' ? 8 : 11);
-    await expect(equipment.locator('[data-item-slot][data-locked="true"]')).toHaveCount(id === 'player' ? 0 : 3);
+    await expect(equipment.getByRole('group', { name: 'Intimate', exact: true }).locator('[data-item-slot]')).toHaveCount(id === 'player' ? 0 : 6);
     await expect(equipment.getByRole('group', { name: 'Inventory filters', exact: true }).getByRole('button')).toHaveText(['All', 'Player', 'NPC', 'This slot', 'Equipment', 'Accessory', 'Outfit']);
   }
   await selectPerson(page, 'player');
@@ -1360,7 +1360,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812 
         const equipment = panel.getByRole('region', { name: 'Equipment', exact: true });
         await expect(equipment).toBeVisible();
         await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 11);
-        await expect(equipment.locator('[data-item-slot][data-locked="true"]')).toHaveCount(c.id === 'player' ? 0 : 3);
+        await expect(equipment.getByRole('group', { name: 'Intimate', exact: true }).locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 0 : 6);
         await expect(equipment.getByRole('group', { name: 'Inventory filters', exact: true }).getByRole('button')).toHaveText(['All', 'Player', 'NPC', 'This slot', 'Equipment', 'Accessory', 'Outfit']);
         await selectPerson(page, c.id === 'player' ? BROWSER_NPC_IDS[0] : 'player');
         await selectPerson(page, c.id); await expect(win.getByRole('tab', { name: 'Inventory', exact: true })).toHaveAttribute('aria-selected', 'true');

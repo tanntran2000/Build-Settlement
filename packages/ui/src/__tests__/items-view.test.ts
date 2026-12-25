@@ -15,10 +15,11 @@ function session() {
   return withNpcs(made.value, [{ week: 1, source: 'guild', slot: 0 }]);
 }
 describe('C1 item views', () => {
-  it('has eight everyday slots and three NPC-only locked slots', async () => {
+  it('has eight everyday slots and six open slots for NPCs only', async () => {
     const v = await view();
     expect(v.equipmentSlots('player').map(s => s.id)).toEqual(['earrings','necklace','top','bottom','shoes','ring','weapon','hand']);
-    expect(v.equipmentSlots('npc').filter(s => s.locked).map(s => s.id)).toEqual(['nipple','vagina','anus']);
+    expect(v.equipmentSlots('player').some(s => s.intimate)).toBe(false);
+    expect(v.equipmentSlots('npc').filter(s => s.intimate).map(s => s.label)).toEqual(['Nipple','Vagina','Anus','Mouth','Bra','Panties']);
   });
   it('previews replacement and full sets without mutating base skills or inventory', async () => {
     const v = await view(), s = session(), before = JSON.stringify(s);
