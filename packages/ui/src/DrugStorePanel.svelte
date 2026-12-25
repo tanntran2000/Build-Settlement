@@ -17,7 +17,7 @@
   const unsold = $derived(shop.shelf?.filter(row => row.reason !== 'Sold').length ?? 0);
   const hold = $derived(heldMoneyNotice(purse));
   const headings: Record<string, HTMLElement> = $state({});
-  const heldNote = (good: ShopGood) => hold && !canSpendMoney(purse, good.priceMilli) ? hold : '';
+  const heldNote = (good: ShopGood) => good.reason !== 'Sold' && hold && !canSpendMoney(purse, good.priceMilli) ? hold : '';
   async function buy(good: ShopGood, list: string, event: MouseEvent) {
     if (locked || good.reason || good.type === 'BUY_SHELF' && event.detail > 1) return;
     const previous = shelf;
