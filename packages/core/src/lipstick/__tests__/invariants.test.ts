@@ -93,7 +93,7 @@ it.each(expiryEdges)('TASK-54 $owner $colour $edge week through core guards', ({
   const s = session(), week = s.city.world.week, untilWeek = week + offset;
   if (owner === 'lipstick') s.npcs[0].condition.lipstick = { colour, untilWeek };
   else {
-    const prints = [{ ...print(), colour, untilWeek }];
+    const prints: core.LipPrint<'hand'>[] = [{ ...print(), colour, region: 'hand', untilWeek }];
     if (owner === 'lord-print') s.player.prints = prints;
     else s.npcs[0].condition.prints = prints;
     expect(core.isLipPrints(prints, week, ['hand'])).toBe(accepted);
