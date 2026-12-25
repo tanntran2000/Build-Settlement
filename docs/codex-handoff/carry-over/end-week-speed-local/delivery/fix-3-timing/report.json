@@ -1,0 +1,243 @@
+{
+  "verdict": "TUF_TIMING_PASS",
+  "pr": "https://github.com/tanntran2000/Build-Settlement/pull/164",
+  "head": "d92716669556efa19f679caec40ef5899620df2c",
+  "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+  "base": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+  "baseTree": "1d913236875ef593be7821d8c810b280a533e94a",
+  "planCommit": "27c981834825f21483542e3e1896221f8dc6d6eb",
+  "authority": "Chấp nhận, làm tiếp",
+  "scope": "Timing only; no repository file edit, commit or push. Correction 5 accepts the prior HOLD case and waives the remaining audit.",
+  "method": {
+    "script": "Unmodified retained C3 end-week-timing.mjs",
+    "npcCount": 100,
+    "warmupsPerRunPerCase": 32,
+    "samplesPerRunPerCase": 200,
+    "pooledSamplesPerVersionPerCase": 400,
+    "chronologicalOrder": [
+      "main-1",
+      "head-1",
+      "main-2",
+      "head-2"
+    ],
+    "primaryComparison": "Contemporaneous alternating main/head pairs",
+    "secondaryComparison": "The original two retained main baselines",
+    "baselineRefreshReason": "Original baseline did not retain background-load telemetry; repeat main in alternating order to compare current conditions.",
+    "pcRestartedSinceOriginalBaseline": false,
+    "lastBootUtc": "2026-12-23T22:50:24.5000000Z",
+    "originalBaselineBackgroundLoadTelemetryAvailable": false,
+    "otherDetectedTestBuildTimingWorkloads": [],
+    "noDelegatesStarted": true,
+    "allMeasurementsSerialized": true,
+    "caveat": "Process inventory checks test/build/timing workloads; it does not certify the absence of every operating-system or desktop background process."
+  },
+  "acceptance": {
+    "minReductionPercent": 15,
+    "maxPooledMedianMsExclusive": 50,
+    "equalHashes": true,
+    "accepted": true
+  },
+  "comparisons": [
+    {
+      "label": "ordinary",
+      "originalMainMediansMs": [
+        30.92685000000006,
+        31.53264999999965
+      ],
+      "originalMainPooledMedianMs": 31.22425000000021,
+      "currentMainMediansMs": [
+        29.550200000000586,
+        30.367099999999937
+      ],
+      "currentMainPooledMedianMs": 29.94670000000042,
+      "headMediansMs": [
+        25.211550000000216,
+        25.240600000000086
+      ],
+      "headPooledMedianMs": 25.230200000000423,
+      "reductionVersusOriginalMainPercent": 19.19677814519083,
+      "reductionVersusCurrentMainPercent": 15.749648542243154,
+      "resultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+      "allSixRunHashesEqual": true,
+      "accepted": true
+    },
+    {
+      "label": "all-horny-neglected",
+      "originalMainMediansMs": [
+        31.625849999999446,
+        32.217499999999745
+      ],
+      "originalMainPooledMedianMs": 32.025699999998324,
+      "currentMainMediansMs": [
+        30.406599999998434,
+        30.38380000000052
+      ],
+      "currentMainPooledMedianMs": 30.398149999999987,
+      "headMediansMs": [
+        25.60334999999941,
+        25.43564999999944
+      ],
+      "headPooledMedianMs": 25.51994999999988,
+      "reductionVersusOriginalMainPercent": 20.314153945109034,
+      "reductionVersusCurrentMainPercent": 16.047687112538455,
+      "resultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+      "allSixRunHashesEqual": true,
+      "accepted": true
+    },
+    {
+      "label": "fourteen-worn-pieces",
+      "originalMainMediansMs": [
+        43.825449999998455,
+        43.60464999999931
+      ],
+      "originalMainPooledMedianMs": 43.68894999999975,
+      "currentMainMediansMs": [
+        41.590149999999994,
+        42.22739999999976
+      ],
+      "currentMainPooledMedianMs": 41.91350000000057,
+      "headMediansMs": [
+        34.18904999999904,
+        34.02039999999943
+      ],
+      "headPooledMedianMs": 34.09180000000015,
+      "reductionVersusOriginalMainPercent": 21.966996231311708,
+      "reductionVersusCurrentMainPercent": 18.661529101602856,
+      "resultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66",
+      "allSixRunHashesEqual": true,
+      "accepted": true
+    }
+  ],
+  "runs": {
+    "baseline-1": {
+      "head": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+      "tree": "1d913236875ef593be7821d8c810b280a533e94a",
+      "utcStart": "2026-12-25T09:53:23.139Z",
+      "utcEnd": "2026-12-25T09:53:55.523Z",
+      "mediansMs": [
+        30.92685000000006,
+        31.625849999999446,
+        43.825449999998455
+      ],
+      "hashes": [
+        "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+      ],
+      "capMet": true,
+      "rawFile": "baseline-1.json",
+      "commandLog": "baseline-1.txt"
+    },
+    "baseline-2": {
+      "head": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+      "tree": "1d913236875ef593be7821d8c810b280a533e94a",
+      "utcStart": "2026-12-25T09:53:58.628Z",
+      "utcEnd": "2026-12-25T09:54:31.342Z",
+      "mediansMs": [
+        31.53264999999965,
+        32.217499999999745,
+        43.60464999999931
+      ],
+      "hashes": [
+        "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+      ],
+      "capMet": true,
+      "rawFile": "baseline-2.json",
+      "commandLog": "baseline-2.txt"
+    },
+    "main-1": {
+      "head": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+      "tree": "1d913236875ef593be7821d8c810b280a533e94a",
+      "utcStart": "2026-12-25T13:41:29.645Z",
+      "utcEnd": "2026-12-25T13:42:00.567Z",
+      "mediansMs": [
+        29.550200000000586,
+        30.406599999998434,
+        41.590149999999994
+      ],
+      "hashes": [
+        "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+      ],
+      "capMet": true,
+      "rawFile": "main-1.json",
+      "commandLog": "main-1.txt"
+    },
+    "head-1": {
+      "head": "d92716669556efa19f679caec40ef5899620df2c",
+      "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+      "utcStart": "2026-12-25T13:42:05.129Z",
+      "utcEnd": "2026-12-25T13:42:32.193Z",
+      "mediansMs": [
+        25.211550000000216,
+        25.60334999999941,
+        34.18904999999904
+      ],
+      "hashes": [
+        "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+      ],
+      "capMet": true,
+      "rawFile": "head-1.json",
+      "commandLog": "head-1.txt"
+    },
+    "main-2": {
+      "head": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+      "tree": "1d913236875ef593be7821d8c810b280a533e94a",
+      "utcStart": "2026-12-25T13:42:37.848Z",
+      "utcEnd": "2026-12-25T13:43:09.107Z",
+      "mediansMs": [
+        30.367099999999937,
+        30.38380000000052,
+        42.22739999999976
+      ],
+      "hashes": [
+        "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+      ],
+      "capMet": true,
+      "rawFile": "main-2.json",
+      "commandLog": "main-2.txt"
+    },
+    "head-2": {
+      "head": "d92716669556efa19f679caec40ef5899620df2c",
+      "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+      "utcStart": "2026-12-25T13:43:14.256Z",
+      "utcEnd": "2026-12-25T13:43:41.156Z",
+      "mediansMs": [
+        25.240600000000086,
+        25.43564999999944,
+        34.02039999999943
+      ],
+      "hashes": [
+        "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66"
+      ],
+      "capMet": true,
+      "rawFile": "head-2.json",
+      "commandLog": "head-2.txt"
+    }
+  },
+  "finalState": {
+    "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "branch": "feat/end-week-speed",
+    "clean": true,
+    "unchangedHeadAndTree": true,
+    "retainedL1": "565df14f7002d2c62e9a393f1ce2d3e39f232f63",
+    "createdWorktrees": 0,
+    "removedWorktrees": 0,
+    "storageReclaimedBytes": 0,
+    "temporaryMainCheckouts": 2,
+    "finalBranchPerLatestRelay": true,
+    "priorDeliveriesAndOtherCheckoutsUntouched": true
+  },
+  "verification": "No unit/gates rerun for this timing-only release; fix-3 gate evidence remains at the same tested head/tree in the prior delivery. Full Tester pass and independent review remain with Orchestrator.",
+  "nextAction": "Orchestrator: full Tester pass and one independent review at this head.",
+  "utc": "2026-12-25T13:44:41.064Z"
+}

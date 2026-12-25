@@ -1,0 +1,8 @@
+UTC_START=2026-12-25T13:42:37.148Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["powershell.exe","-NoProfile","-Command","$osInfo = Get-CimInstance Win32_OperatingSystem; $otherWork = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match \"(vitest|playwright|npm-cli\\.js|[\\\\/]tsc(?:[ .]|$)|eslint\\.js|end-week-timing\\.mjs)\" } | Select-Object ProcessId, Name); [pscustomobject]@{ LastBootUtc = $osInfo.LastBootUpTime.ToUniversalTime().ToString(\"o\"); Workloads = $otherWork } | ConvertTo-Json -Depth 4 -Compress"]
+{"LastBootUtc":"2026-12-23T22:50:24.5000000Z","Workloads":[]}
+
+EXIT_CODE=0
+UTC_END=2026-12-25T13:42:37.664Z
+
