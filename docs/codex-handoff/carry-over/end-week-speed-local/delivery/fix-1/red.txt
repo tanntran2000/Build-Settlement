@@ -1,0 +1,170 @@
+UTC_START=2026-12-25T11:07:33.795Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts (126 tests | 6 failed) 23ms
+     × S_C05 reads record entries without input methods, iterators or indexed getters 3ms
+     × S_C05 reads array entries without input methods, iterators or indexed getters 0ms
+     × S_C05 throws for an accessor in a record without calling it 2ms
+     × S_C05 throws for an accessor in a array without calling it 0ms
+     × S_C05 throws for a hole 0ms
+     × S_C05 throws for a listed record entry with no own descriptor 0ms
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (22 tests | 5 failed) 248ms
+   × End Week makes no extra copy 39ms
+   × S_F01 direct city commands refuse a Proxy in outside actors 8ms
+   × S_F01 direct city commands refuse a Proxy in NPC hobbies 6ms
+   × S_F02 END_WEEK detaches NPC hobbies whose map returns the input 12ms
+   × S_F02 SET_WORKERS detaches NPC hobbies whose map returns the input 10ms
+
+ Test Files  2 failed (2)
+      Tests  11 failed | 137 passed (148)
+   Start at  18:07:34
+   Duration  1.47s (transform 909ms, setup 0ms, import 1.18s, tests 271ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > End Week makes no extra copy
+AssertionError: expected [ 7, 7 ] to deeply equal [ 9, 9 ]
+
+- Expected
++ Received
+
+  [
+-   9,
+-   9,
++   7,
++   7,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:114:23
+    112|     return count;
+    113|   });
+    114|   expect(cloneCounts).toEqual([9, 9]);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F01 direct city commands refuse a Proxy in outside actors
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F01 direct city commands refuse a Proxy in NPC hobbies
+AssertionError: expected { success: true, next: { …(4) } } to match object { success: false, …(1) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:162:18
+    160|     type: 'SET_WORKERS', tileId: 'field-1', workers: 1, expectedRevisi…
+    161|   });
+    162|   expect(result).toMatchObject({ success: false, error: { code: 'EXECU…
+       |                  ^
+    163|   expect(JSON.stringify(state)).toBe(before);
+    164| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F02 END_WEEK detaches NPC hobbies whose map returns the input
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F02 SET_WORKERS detaches NPC hobbies whose map returns the input
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:180:76
+    178|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+    179|   if (!result.success) throw Error(JSON.stringify(result.error));
+    180|   for (const object of objects(result.next)) expect(originals.has(obje…
+       |                                                                            ^
+    181|   expect(result.next.npcs[0].life.hobbies).not.toBe(life.hobbies);
+    182|   result.next.npcs[0].life.hobbies.length = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 reads record entries without input methods, iterators or indexed getters
+Error: input property read
+ ❯ Object.get packages/core/src/domain/__tests__/canonical-state.test.ts:175:62
+    173|     let reads = 0;
+    174|     const target = kind === "array" ? [{ value: 1 }] : { nested: { val…
+    175|     const value = new Proxy(target, { get() { reads++; throw Error("in…
+       |                                                              ^
+    176|     const copy = copyData(value);
+    177|     expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { n…
+ ❯ copyData packages/core/src/domain/canonical-state.ts:53:28
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:176:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 reads array entries without input methods, iterators or indexed getters
+Error: input property read
+ ❯ Object.get packages/core/src/domain/__tests__/canonical-state.test.ts:175:62
+    173|     let reads = 0;
+    174|     const target = kind === "array" ? [{ value: 1 }] : { nested: { val…
+    175|     const value = new Proxy(target, { get() { reads++; throw Error("in…
+       |                                                              ^
+    176|     const copy = copyData(value);
+    177|     expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { n…
+ ❯ copyData packages/core/src/domain/canonical-state.ts:50:42
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:176:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 throws for an accessor in a record without calling it
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 throws for an accessor in a array without calling it
+AssertionError: expected [Function] to throw an error
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:185:35
+    183|     const value = kind === "array" ? [1] : { a: 1 };
+    184|     Object.defineProperty(value, kind === "array" ? "0" : "a", { get()…
+    185|     expect(() => copyData(value)).toThrow();
+       |                                   ^
+    186|     expect(reads).toBe(0);
+    187|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 throws for a hole
+AssertionError: expected [Function] to throw an error
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:189:42
+    187|   });
+    188|   it("S_C05 throws for a hole", () => {
+    189|     expect(() => copyData(new Array(1))).toThrow();
+       |                                          ^
+    190|   });
+    191|   it("S_C05 throws for a listed record entry with no own descriptor", …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 throws for a listed record entry with no own descriptor
+AssertionError: expected [Function] to throw an error
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:193:35
+    191|   it("S_C05 throws for a listed record entry with no own descriptor", …
+    192|     const value = new Proxy({}, { ownKeys: () => ["missing"] });
+    193|     expect(() => copyData(value)).toThrow();
+       |                                   ^
+    194|   });
+    195|   it("S_C02 detaches every depth and makes a frozen input writable wit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-25T11:07:36.023Z
+

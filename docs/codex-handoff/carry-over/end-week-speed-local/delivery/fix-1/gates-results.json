@@ -1,0 +1,69 @@
+{
+  "testedHeadBeforeProductCommit": "b0d69f0c1d94eab33c8e358a000b92602e055883",
+  "testedTree": "95ac4f560e2a37d337634b771a05c4c0869620a2",
+  "outcomes": [
+    {
+      "gate": 1,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 2,
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 3,
+      "command": [
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 4,
+      "command": [
+        "npm",
+        "run",
+        "check:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 5,
+      "command": [
+        "npm",
+        "run",
+        "test:architecture"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 6,
+      "command": [
+        "npm",
+        "test"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 7,
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

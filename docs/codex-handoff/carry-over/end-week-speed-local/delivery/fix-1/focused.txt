@@ -1,0 +1,80 @@
+UTC_START=2026-12-25T11:08:19.753Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts (126 tests | 2 failed) 24ms
+     × S_C05 reads record entries without input methods, iterators or indexed getters 4ms
+     × S_C05 reads array entries without input methods, iterators or indexed getters 1ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 146 passed (148)
+   Start at  18:08:20
+   Duration  1.57s (transform 991ms, setup 0ms, import 1.27s, tests 266ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 reads record entries without input methods, iterators or indexed getters
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C05 reads array entries without input methods, iterators or indexed getters
+Error: input property read
+ ❯ Object.get packages/core/src/domain/__tests__/canonical-state.test.ts:175:62
+    173|     let reads = 0;
+    174|     const target = kind === "array" ? [{ value: 1 }] : { nested: { val…
+    175|     const value = new Proxy(target, { get() { reads++; throw Error("in…
+       |                                                              ^
+    176|     const copy = copyData(value);
+    177|     expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { n…
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:178:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-25T11:08:22.105Z
+
+UTC_START=2026-12-25T11:08:45.604Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+
+ Test Files  2 passed (2)
+      Tests  148 passed (148)
+   Start at  18:08:46
+   Duration  1.45s (transform 871ms, setup 0ms, import 1.14s, tests 278ms, environment 0ms)
+
+
+EXIT_CODE=0
+UTC_END=2026-12-25T11:08:47.821Z
+
+UTC_START=2026-12-25T11:13:15.422Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+
+ Test Files  2 passed (2)
+      Tests  148 passed (148)
+   Start at  18:13:16
+   Duration  1.49s (transform 919ms, setup 0ms, import 1.19s, tests 272ms, environment 0ms)
+
+
+EXIT_CODE=0
+UTC_END=2026-12-25T11:13:17.656Z
+

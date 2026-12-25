@@ -1,0 +1,42 @@
+UTC_START=2026-12-25T11:07:59.568Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/simulation/src/__tests__/end-week-checks.test.ts","-t","S_F03","--reporter=verbose"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/end-week-checks.test.ts -t S_F03 --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > END_WEEK runs one full input check, the Tile Trial result check and one full output check
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > BUILD keeps the Tile Trial result check
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > SET_WORKERS over capacity still fails with INVALID_PLAN and changes nothing
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > exported city commands still reject a broken session
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > a session without goodsStock fails as on main
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > a fallen city returns CITY_FALLEN first
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > End Week makes no extra copy
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_C04 shares no object with the input after End Week
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_F01 direct city commands refuse a Proxy in outside actors
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_F01 direct city commands refuse a Proxy in NPC hobbies
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_F02 END_WEEK detaches NPC hobbies whose map returns the input
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_F02 SET_WORKERS detaches NPC hobbies whose map returns the input
+ ✓ packages/simulation/src/__tests__/end-week-checks.test.ts > S_F03 a shared debt record gives the same next as the JSON round-trip state 39ms
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > the input session is unchanged after END_WEEK (week mismatch: false)
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > the input session is unchanged after END_WEEK (week mismatch: true)
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > runNpcLifeWeek still leaves its input unchanged
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > an NPC command on a reordered Planning map fails with INVALID_STATE as on main
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > an END_WEEK whose result breaks the city fails with INVALID_PLAN as on main
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > two NPCs sharing one life record each get one weekly update
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > the NPC handler reads an NPC command revision as often as main
+ ↓ packages/simulation/src/__tests__/end-week-checks.test.ts > the Character Life dispatcher reads an NPC command revision as often as main
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 21 skipped (22)
+   Start at  18:08:00
+   Duration  1.20s (transform 779ms, setup 0ms, import 1.00s, tests 41ms, environment 0ms)
+
+
+EXIT_CODE=0
+UTC_END=2026-12-25T11:08:01.516Z
+

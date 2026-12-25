@@ -1,0 +1,25 @@
+{
+  "testedHeadBeforeProductCommit": "b0d69f0c1d94eab33c8e358a000b92602e055883",
+  "testedTree": "45726a006b27b032619222fd7a691421320e8132",
+  "outcomes": [
+    {
+      "gate": 1,
+      "command": [
+        "git",
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0
+    },
+    {
+      "gate": 2,
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0
+    }
+  ]
+}

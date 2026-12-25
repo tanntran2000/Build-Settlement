@@ -1,0 +1,109 @@
+diff --git a/packages/core/src/domain/__tests__/canonical-state.test.ts b/packages/core/src/domain/__tests__/canonical-state.test.ts
+index f8fb91aa..64c32196 100644
+--- a/packages/core/src/domain/__tests__/canonical-state.test.ts
++++ b/packages/core/src/domain/__tests__/canonical-state.test.ts
+@@ -169,6 +169,29 @@ describe("weekly keys", () => {
+ });
+ 
+ describe("plain game data copy", () => {
++  it.each(["record", "array"])("S_C05 reads %s entries without input methods, iterators or indexed getters", kind => {
++    let reads = 0;
++    const target = kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } };
++    const value = new Proxy(target, { get() { reads++; throw Error("input property read"); } });
++    const copy = copyData(value);
++    expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } });
++    expect(copy).not.toBe(value);
++    expect(reads).toBe(0);
++  });
++  it.each(["record", "array"])("S_C05 throws for an accessor in a %s without calling it", kind => {
++    let reads = 0;
++    const value = kind === "array" ? [1] : { a: 1 };
++    Object.defineProperty(value, kind === "array" ? "0" : "a", { get() { reads++; return 1; }, enumerable: true });
++    expect(() => copyData(value)).toThrow();
++    expect(reads).toBe(0);
++  });
++  it("S_C05 throws for a hole", () => {
++    expect(() => copyData(new Array(1))).toThrow();
++  });
++  it("S_C05 throws for a listed record entry with no own descriptor", () => {
++    const value = new Proxy({}, { ownKeys: () => ["missing"] });
++    expect(() => copyData(value)).toThrow();
++  });
+   it("S_C02 detaches every depth and makes a frozen input writable without changing it", () => {
+     const objects = (value: unknown): object[] => value !== null && typeof value === "object"
+       ? [value, ...Object.values(value).flatMap(objects)] : [];
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index 06ac57ad..f3ca7086 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -111,7 +111,7 @@ it('End Week makes no extra copy', () => {
+     expect(result.success).toBe(true);
+     return count;
+   });
+-  expect(cloneCounts).toEqual([7, 7]);
++  expect(cloneCounts).toEqual([9, 9]);
+ });
+ 
+ it('S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone', () => {
+@@ -146,6 +146,61 @@ it('S_C04 shares no object with the input after End Week', () => {
+   expect(state).toStrictEqual(before);
+ });
+ 
++it.each(['outside actors', 'NPC hobbies'])('S_F01 direct city commands refuse a Proxy in %s', location => {
++  const state = town();
++  populate(state, ['estate-2']);
++  if (location === 'outside actors') state.outside.actors = new Proxy(state.outside.actors, {
++    get(target, key) { return key === '0' ? 'wrong' : Reflect.get(target, key); },
++  });
++  else state.npcs[0].life.hobbies = new Proxy(state.npcs[0].life.hobbies, {});
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const before = JSON.stringify(state);
++  const { city, outside, npcs, bonds } = state;
++  const result = executeWorldNpcCityCommand({ city, outside, npcs, bonds }, {
++    type: 'SET_WORKERS', tileId: 'field-1', workers: 1, expectedRevision: city.revision,
++  });
++  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it.each(['END_WEEK', 'SET_WORKERS'])('S_F02 %s detaches NPC hobbies whose map returns the input', type => {
++  const state = town();
++  populate(state, ['estate-2']);
++  const life = state.npcs[0].life;
++  life.hobbies = new Proxy(life.hobbies, {
++    get(target, key, receiver) { return key === 'map' ? () => receiver : Reflect.get(target, key, receiver); },
++  });
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
++    ? [value, ...Object.values(value).flatMap(objects)] : [];
++  const before = JSON.stringify(state), originals = new Set(objects(state));
++  const fields = type === 'END_WEEK' ? { expectedWeek: state.city.world.week } : { tileId: 'field-1', workers: 1 };
++  const result = executeCharacterLifeCommand(state, { type, expectedRevision: state.city.revision, ...fields });
++  if (!result.success) throw Error(JSON.stringify(result.error));
++  for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
++  expect(result.next.npcs[0].life.hobbies).not.toBe(life.hobbies);
++  result.next.npcs[0].life.hobbies.length = 0;
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it('S_F03 a shared debt record gives the same next as the JSON round-trip state', () => {
++  const state = town();
++  state.city.society!.debtPressure = state.city.society!.classes.bound;
++  const plain = JSON.parse(JSON.stringify(state)) as CharacterLifeSessionState;
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  expect(isLiveCharacterLifeSessionState(plain)).toBe(true);
++  const before = JSON.stringify(state);
++  const run = (input: CharacterLifeSessionState) => executeCharacterLifeCommand(input, {
++    type: 'END_WEEK', expectedRevision: input.city.revision, expectedWeek: input.city.world.week,
++  });
++  const result = run(state), control = run(plain);
++  expect(result.success).toBe(true);
++  expect(control.success).toBe(true);
++  if (!result.success || !control.success) throw Error('End Week must succeed for both states');
++  expect(result.next).toStrictEqual(control.next);
++  expect(JSON.stringify(state)).toBe(before);
++});
++
+ it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
+   const state = life(), before = structuredClone(state);
+   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week + Number(mismatch) });
