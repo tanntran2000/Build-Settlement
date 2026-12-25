@@ -27,16 +27,16 @@ export function giveChoices(session: CharacterLifeSessionState, npcId: string): 
 }
 
 export interface ShopGood { key: string; defId: string; priceMilli: number; line: string | null; reason: string | null; type: 'BUY_DRUG' | 'BUY_SHELF'; fields: Record<string, unknown> }
-export interface DrugShelfRows { week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
-// Keep sold rows only while the remaining rows still describe this week's actual shelf.
+export interface DrugShelfRows { worldSeed: number; week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
+// Keep sold rows only while they belong to this world and still describe this week's actual shelf.
 export function drugShelfRows(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null, boughtKey?: string): DrugShelfRows {
-  const week = session.city.world.week, offers = session.city.society!.items.drugShelf;
-  if (previous?.week === week && previous.tileId === tileId) {
+  const { week, worldMetadata: { worldSeed } } = session.city.world, offers = session.city.society!.items.drugShelf;
+  if (previous?.worldSeed === worldSeed && previous.week === week && previous.tileId === tileId) {
     const rows = previous.rows.map(row => row.key === boughtKey ? { ...row, sold: true } : row), unsold = rows.filter(row => !row.sold);
     if (unsold.length === offers.length && unsold.every((row, index) => row.defId === offers[index].defId && row.priceMilli === offers[index].priceMilli))
-      return { week, tileId, rows };
+      return { worldSeed, week, tileId, rows };
   }
-  return { week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
+  return { worldSeed, week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
 }
 // The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
 export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; shelf: ShopGood[] | null } {

@@ -23,7 +23,7 @@ const gearText = (parts: string[]) => parts.length ? parts.join(' · ') : 'no we
 export function gearLine(s:CharacterLifeSessionState,id:string,item:ItemInstance,chance=true):string|null {
   const {intimate,slot}=ITEM_CATALOG[item.defId], npc=intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc||!intimate||!slot)return null;
   const parts=gearEffects(gearWeek(s,npc,[{slot,item,intimate}]));
-  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (${takeOffPercent(npc,'takeOff')}%)`);
+  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (about ${takeOffPercent(npc,'takeOff')}%)`);
   return `Alone on ${npc.character.name}: ${gearText(parts)}`;
 }
 // Rounding, caps and the one removal roll apply to the whole worn group.
@@ -31,7 +31,7 @@ export function allGearLine(s:CharacterLifeSessionState,id:string):string|null {
   const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
   const pieces=wornGear(s,npc);if(!pieces.length)return null;
   const parts=gearEffects(gearWeek(s,npc,pieces));
-  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (${takeOffPercent(npc,'takeOff')}%)`);
+  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (about ${takeOffPercent(npc,'takeOff')}%)`);
   return `All intimate pieces on ${npc.character.name}: ${gearText(parts)}`;
 }
 export function itemPresentation(d: ItemDefinition) {

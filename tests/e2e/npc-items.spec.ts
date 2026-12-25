@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import * as core from '@haven/core';
 import { exportLife, go, importLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
 import { town } from '../../packages/simulation/src/__tests__/acquisition-fixture.js';
+import { prepareCharacterLifeLoad } from '../../packages/ui/src/character-life-session.js';
 import { bodyCard, bodyDot, bodyPanel, ntrAct, ntrBodyFixture, ntrCodec, ntrSheet, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
 
 const SLOTS = ['Nipple', 'Vagina', 'Anus', 'Mouth', 'Bra', 'Panties'];
@@ -189,10 +190,12 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
       await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${3 - index} remaining`);
     }
     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(4);
+    const live = await exportLife(page), loaded = prepareCharacterLifeLoad(live, second, live.city.revision);
+    expect(loaded.success).toBe(true); if (!loaded.success) throw Error(loaded.error.message);
     await importLife(page, ntrCodec(second)); await go(page, 'city'); await expect(shelf).toBeVisible();
     await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
-    expect(await exportLife(page)).toStrictEqual(second);
+    expect(await exportLife(page)).toStrictEqual(JSON.parse(JSON.stringify(loaded.next)));
   });
 });
 test.describe('C4 worn items by touch at 375px', () => {
