@@ -10,7 +10,7 @@
 
 **Spec:** none. The owner approved the place of this PR after P6-C C4; this file is the G1 plan.
 
-**Status:** waiting for the owner's approval (G1).
+**Status:** approved. Asked on 2026-12-25 whether he approves variant A (about 30 % faster; four product files, two test files, three existing tests changed, two of which were added in C3 to hold the old key check) or the safe variant B (about 15 %), the owner Tân answered, verbatim: "Duyệt tăng tốc End Week". The button of that name stood for variant A, which is this plan.
 
 ## Global Constraints
 
@@ -39,7 +39,7 @@ Only for an object that answers differently each time it is asked for its keys, 
 - before: read two or three times, refused when the answers differ;
 - after: read once, judged by that answer.
 
-C3 tried a leaner check, a review objected to exactly this case, and C3 went back to the text of `main` (Corrections 5.3, 6.3 and their replacement). Tests C3_F02 and C3_F09 were added then to hold the old reads. This plan asks the owner to give that up on purpose. The state that a command returns is validated in full either way.
+C3 tried a leaner check, a review objected to exactly this case, and C3 went back to the text of `main` (Corrections 5.3, 6.3 and their replacement). Tests C3_F02 and C3_F09 were added then to hold the old reads. The owner was told this and gave it up with the approval above. The state that a command returns is validated in full either way.
 
 A second case of the same kind: `structuredClone` throws on a `Proxy` inside a session, `copyData` copies what it reads.
 
