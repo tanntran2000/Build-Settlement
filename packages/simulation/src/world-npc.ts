@@ -14,18 +14,20 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
   try {
     if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
     const keys: Record<string, string[]> = { ASSIGN_NPC: ["npcId", "tileId"], UNASSIGN_NPC: ["npcId"], MOVE_NPC_HOME: ["npcId", "homeTileId"] };
-    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw)) || typeof raw.type !== "string" || !Object.hasOwn(keys, raw.type)) {
+    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw))) {
       return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
     }
-    const mansion = raw.type === "MOVE_NPC_HOME" && raw.homeTileId === MANSION_TILE_ID;
-    const expected = ["type", "expectedRevision", ...keys[raw.type], ...(mansion ? ["roomId"] : [])];
-    if (!hasWeeklyKeys(raw, expected) || typeof raw.npcId !== "string" ||
-        (raw.type === "ASSIGN_NPC" && typeof raw.tileId !== "string") ||
-        (raw.type === "MOVE_NPC_HOME" && typeof raw.homeTileId !== "string") || (mansion && typeof raw.roomId !== "string")) {
+    const command = { ...raw };
+    if (typeof command.type !== "string" || !Object.hasOwn(keys, command.type)) return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
+    const mansion = command.type === "MOVE_NPC_HOME" && command.homeTileId === MANSION_TILE_ID;
+    const expected = ["type", "expectedRevision", ...keys[command.type], ...(mansion ? ["roomId"] : [])];
+    if (!hasWeeklyKeys(command, expected) || typeof command.npcId !== "string" ||
+        (command.type === "ASSIGN_NPC" && typeof command.tileId !== "string") ||
+        (command.type === "MOVE_NPC_HOME" && typeof command.homeTileId !== "string") || (mansion && typeof command.roomId !== "string")) {
       return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
     }
-    const c = { ...raw } as { type: string; npcId: string; tileId?: string; homeTileId?: string; roomId?: string };
-    if (raw.expectedRevision !== session.city.revision) return fail("STALE_COMMAND", "The plan changed. Refresh the action before retrying.");
+    const c = command as { type: string; npcId: string; tileId?: string; homeTileId?: string; roomId?: string };
+    if (command.expectedRevision !== session.city.revision) return fail("STALE_COMMAND", "The plan changed. Refresh the action before retrying.");
     if (session.city.phase === "report") return fail("FORBIDDEN", "Read the report, then choose Plan next week.");
     if (!isNpcWorldSessionState(session)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
     const next = structuredClone(session) as NpcWorldSessionState;

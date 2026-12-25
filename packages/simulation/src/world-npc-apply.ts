@@ -10,12 +10,15 @@ export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unk
   try {
     const type = raw && typeof raw === "object" ? Object.getOwnPropertyDescriptor(raw, "type")?.value : undefined;
     if (type === "LOAD_TRIAL") return fail("INVALID_COMMAND", "Load an NPC world checkpoint through Continue or Import.");
-    const occupiedHomes = new Set((session.npcs as NpcWorldSessionState["npcs"]).map(npc => npc.household.home));
+    const occupiedHomes = new Set<string>();
+    for (let index = 0; index < session.npcs.length; index++) occupiedHomes.add(session.npcs[index].household.home);
     const result = applyTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion);
     if (!result.success) return fail(result.error.code, result.error.message);
     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
-    const npcs = session.npcs.map(npc => structuredClone(npc)), bonds = structuredClone(session.bonds);
+    const npcs: NpcWorldSessionState["npcs"] = [];
+    for (let index = 0; index < session.npcs.length; index++) npcs.push(structuredClone(session.npcs[index]));
+    const bonds = structuredClone(session.bonds);
     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
     return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }

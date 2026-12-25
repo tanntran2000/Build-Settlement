@@ -1,4 +1,4 @@
-import { addRecent, copyData, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
 type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
@@ -15,7 +15,7 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind,
 }
 
 export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
-  const next = npcs.map(npc => ({ ...npc, life: copyData(npc.life) }));
+  const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
   const residents = new Map(npcs.map(npc => [npc.character.id, npc]));
   for (const npc of next) {

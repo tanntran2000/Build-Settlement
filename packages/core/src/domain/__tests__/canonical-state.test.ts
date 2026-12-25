@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { copyData, hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+import { hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
 
 import type { PopulationCohort } from "../population.js";
 
@@ -165,65 +165,5 @@ describe("weekly keys", () => {
   });
   it("S_K02 preserves both answers for a key list with a hole", () => {
     expect([hasWeeklyKeys({ a: 1 }, Array<string>(1)), hasWeeklyKeys({ a: 1 }, Array<string>(1), true)]).toEqual([true, false]);
-  });
-});
-
-describe("plain game data copy", () => {
-  it.each(["record", "array"])("S_C05 reads %s entries without input methods, iterators or indexed getters", kind => {
-    let reads = 0;
-    const target = kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } };
-    const value = new Proxy(target, { get() { reads++; throw Error("input property read"); } });
-    const copy = copyData(value);
-    expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } });
-    expect(copy === value).toBe(false);
-    expect(reads).toBe(0);
-  });
-  it.each(["record", "array"])("S_C05 throws for an accessor in a %s without calling it", kind => {
-    let reads = 0;
-    const value = kind === "array" ? [1] : { a: 1 };
-    Object.defineProperty(value, kind === "array" ? "0" : "a", { get() { reads++; return 1; }, enumerable: true });
-    expect(() => copyData(value)).toThrow();
-    expect(reads).toBe(0);
-  });
-  it("S_C05 throws for a hole", () => {
-    expect(() => copyData(new Array(1))).toThrow();
-  });
-  it("S_C05 throws for a listed record entry with no own descriptor", () => {
-    const value = new Proxy({}, { ownKeys: () => ["missing"] });
-    expect(() => copyData(value)).toThrow();
-  });
-  it("S_C02 detaches every depth and makes a frozen input writable without changing it", () => {
-    const objects = (value: unknown): object[] => value !== null && typeof value === "object"
-      ? [value, ...Object.values(value).flatMap(objects)] : [];
-    const state = world(), before = structuredClone(state), originals = new Set(objects(state));
-    for (const object of originals) Object.freeze(object);
-    const copy = copyData(state), copied = objects(copy);
-    expect(copy).toStrictEqual(before);
-    expect(copied).toHaveLength(originals.size);
-    for (const object of copied) {
-      expect(originals.has(object)).toBe(false);
-      expect(Object.isFrozen(object)).toBe(false);
-    }
-    copy.settlements.haven.inventory.gold = 1;
-    copy.settlements.haven.cohorts[0].count = 2;
-    copy.settlements.haven.cohorts.push({ ...copy.settlements.haven.cohorts[0], id: "new" });
-    expect(copy.settlements.haven.cohorts).toHaveLength(2);
-    expect(state).toStrictEqual(before);
-  });
-
-  it("S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key", () => {
-    const withoutPrototype = Object.assign(Object.create(null) as Record<string, unknown>, { nested: { value: 1 } });
-    const ownProto = Object.defineProperty({}, "__proto__", { value: { nested: [1] }, enumerable: true });
-    for (const value of [null, undefined, -0, [], withoutPrototype, ownProto]) {
-      expect(copyData(value)).toStrictEqual(structuredClone(value));
-    }
-    expect(Object.is(copyData(-0), -0)).toBe(true);
-    expect(Object.getPrototypeOf(copyData(withoutPrototype))).toBe(Object.prototype);
-    const copy = copyData(ownProto);
-    expect(Object.getPrototypeOf(copy)).toBe(Object.prototype);
-    expect(Object.hasOwn(copy, "__proto__")).toBe(true);
-    expect(Object.getOwnPropertyDescriptor(copy, "__proto__")).toEqual({
-      value: { nested: [1] }, enumerable: true, writable: true, configurable: true,
-    });
   });
 });

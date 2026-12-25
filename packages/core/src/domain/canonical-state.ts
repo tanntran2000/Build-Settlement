@@ -52,31 +52,6 @@ export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered =
   } catch { return false; }
 }
 
-// Copies validated, acyclic game data: plain records, dense arrays and simple values.
-export function copyData<T>(value: T): T {
-  if (value === null || typeof value !== "object") return value;
-  if (Array.isArray(value)) {
-    const length = Object.getOwnPropertyDescriptor(value, "length")?.value;
-    if (!Number.isSafeInteger(length) || length < 0 || length > 0xffffffff) throw Error("Invalid data array length.");
-    const copy = new Array<unknown>(length);
-    for (let index = 0; index < length; index++) {
-      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
-      if (!descriptor?.enumerable || !("value" in descriptor)) throw Error("Expected a dense data array entry.");
-      copy[index] = copyData(descriptor.value);
-    }
-    return copy as T;
-  }
-  const copy: Record<string, unknown> = {};
-  const keys = Reflect.ownKeys(value);
-  for (let index = 0; index < keys.length; index++) {
-    const key = keys[index], descriptor = Object.getOwnPropertyDescriptor(value, key);
-    if (typeof key !== "string" || !descriptor?.enumerable || !("value" in descriptor)) throw Error("Expected an own data record entry.");
-    const item = copyData(descriptor.value);
-    if (key === "__proto__") Object.defineProperty(copy, key, { value: item, enumerable: true, writable: true, configurable: true });
-    else copy[key] = item;
-  }
-  return copy as T;
-}
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const oneOf = (value: unknown, values: readonly string[]): boolean => typeof value === "string" && values.includes(value);
 const COHORT_KEYS = ["id", "occupation", "socialClass", "legalStatus", "count", "averageHealth", "morale", "productivity", "resentment", "loyalty", "livingStandard"];
