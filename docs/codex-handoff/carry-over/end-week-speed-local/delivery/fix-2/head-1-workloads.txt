@@ -1,0 +1,8 @@
+UTC_START=2026-12-25T12:14:54.032Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["powershell.exe","-NoProfile","-Command","$other = @(Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match \"(vitest|playwright|npm-cli\\.js|[\\\\/]tsc(?:[ .]|$)|eslint\\.js|end-week-timing\\.mjs)\" } | Select-Object ProcessId, Name); ConvertTo-Json -InputObject $other -Compress"]
+[]
+
+EXIT_CODE=0
+UTC_END=2026-12-25T12:14:54.478Z
+

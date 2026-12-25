@@ -1,0 +1,230 @@
+UTC_START=2026-12-25T12:09:42.057Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (27 tests | 8 failed) 263ms
+   × End Week makes no extra copy 36ms
+   × S_F02 END_WEEK refuses NPC hobbies whose map returns the input 10ms
+   × S_F02 SET_WORKERS refuses NPC hobbies whose map returns the input 7ms
+   × S_F04 End Week refuses a contract whose Proxy reads a different wage 7ms
+   × S_F05 direct city command keeps STALE_COMMAND before copying a proxied NPC 4ms
+   × S_F05 direct city command keeps WEEK_MISMATCH before copying a proxied NPC 5ms
+   × S_F05 direct city command keeps FORBIDDEN before copying a proxied NPC 4ms
+   × S_F05 direct city command keeps INVALID_COMMAND before copying a proxied NPC 5ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 145 passed (153)
+   Start at  19:09:42
+   Duration  1.46s (transform 895ms, setup 0ms, import 1.15s, tests 281ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > End Week makes no extra copy
+AssertionError: expected [ 9, 9 ] to deeply equal [ 12, 29 ]
+
+- Expected
++ Received
+
+  [
+-   12,
+-   29,
++   9,
++   9,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:114:23
+    112|     return count;
+    113|   });
+    114|   expect(cloneCounts).toEqual([9 + 3, 9 + 20]);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F02 END_WEEK refuses NPC hobbies whose map returns the input
+AssertionError: expected { success: true, next: { …(6) }, …(1) } to match object { success: false, …(1) }
+(37 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:177:18
+    175|   const fields = type === 'END_WEEK' ? { expectedWeek: state.city.worl…
+    176|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+    177|   expect(result).toMatchObject({ success: false, error: { code: 'EXECU…
+       |                  ^
+    178|   expect(JSON.stringify(state)).toBe(before);
+    179| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F02 SET_WORKERS refuses NPC hobbies whose map returns the input
+AssertionError: expected { success: true, next: { …(6) } } to match object { success: false, …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:177:18
+    175|   const fields = type === 'END_WEEK' ? { expectedWeek: state.city.worl…
+    176|   const result = executeCharacterLifeCommand(state, { type, expectedRe…
+    177|   expect(result).toMatchObject({ success: false, error: { code: 'EXECU…
+       |                  ^
+    178|   expect(JSON.stringify(state)).toBe(before);
+    179| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F04 End Week refuses a contract whose Proxy reads a different wage
+AssertionError: expected { success: true, next: { …(6) }, …(1) } to match object { success: false, …(1) }
+(37 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:196:18
+    194|     type: 'END_WEEK', expectedRevision: state.city.revision, expectedW…
+    195|   });
+    196|   expect(result).toMatchObject({ success: false, error: { code: 'EXECU…
+       |                  ^
+    197|   expect(JSON.stringify(state)).toBe(before);
+    198|   expect(Object.getOwnPropertyDescriptor(household.contract, 'wageMill…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F05 direct city command keeps STALE_COMMAND before copying a proxied NPC
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "STALE_COMMAND",
++     "code": "EXECUTION_ERROR",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:215:18
+    213|   const before = JSON.stringify(state);
+    214|   const result = executeWorldNpcCityCommand({ city, outside, npcs, bon…
+    215|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+    216|   expect(JSON.stringify(state)).toBe(before);
+    217| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F05 direct city command keeps WEEK_MISMATCH before copying a proxied NPC
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "WEEK_MISMATCH",
++     "code": "EXECUTION_ERROR",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:215:18
+    213|   const before = JSON.stringify(state);
+    214|   const result = executeWorldNpcCityCommand({ city, outside, npcs, bon…
+    215|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+    216|   expect(JSON.stringify(state)).toBe(before);
+    217| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F05 direct city command keeps FORBIDDEN before copying a proxied NPC
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "FORBIDDEN",
++     "code": "EXECUTION_ERROR",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:215:18
+    213|   const before = JSON.stringify(state);
+    214|   const result = executeWorldNpcCityCommand({ city, outside, npcs, bon…
+    215|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+    216|   expect(JSON.stringify(state)).toBe(before);
+    217| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F05 direct city command keeps INVALID_COMMAND before copying a proxied NPC
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "INVALID_COMMAND",
++     "code": "EXECUTION_ERROR",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:215:18
+    213|   const before = JSON.stringify(state);
+    214|   const result = executeWorldNpcCityCommand({ city, outside, npcs, bon…
+    215|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+    216|   expect(JSON.stringify(state)).toBe(before);
+    217| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-25T12:09:44.301Z
+

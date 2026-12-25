@@ -1,0 +1,32 @@
+UTC_START=2026-12-25T12:14:47.684Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["git","grep","-n","-E","structuredClone|runNpcLifeWeek|runTileTrialWeek|resolveSocietyWeek|resolveTraining|resolveDebt","HEAD","--","packages/simulation/src/world-npc-apply.ts","packages/simulation/src/character-life-command.ts","packages/simulation/src/tile-trial-apply.ts","packages/simulation/src/tile-trial-week.ts","packages/simulation/src/society-week.ts","packages/ui/src/society-view.ts","packages/ui/src/mansion-projection.ts"]
+HEAD:packages/simulation/src/character-life-command.ts:6:import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';
+HEAD:packages/simulation/src/character-life-command.ts:118:      player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
+HEAD:packages/simulation/src/character-life-command.ts:151:      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
+HEAD:packages/simulation/src/society-week.ts:120:export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:number) {
+HEAD:packages/simulation/src/society-week.ts:132:export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacilities,e:SocietyEmployment) {
+HEAD:packages/simulation/src/society-week.ts:180:export function resolveSocietyWeek(i:SocietyWeekInput):SocietyWeekResult {
+HEAD:packages/simulation/src/society-week.ts:194:  const training=resolveTraining(society,f,i.goldAvailableMilli);
+HEAD:packages/simulation/src/society-week.ts:195:  const debt=resolveDebt(training.society,a,f,i.employment); society=debt.society;
+HEAD:packages/simulation/src/tile-trial-apply.ts:4:import { runTileTrialWeek,trialSafe } from "./tile-trial-week.js";
+HEAD:packages/simulation/src/tile-trial-apply.ts:28:    let next = structuredClone(state) as TileTrialState;
+HEAD:packages/simulation/src/tile-trial-apply.ts:104:      next = structuredClone(c.snapshot);
+HEAD:packages/simulation/src/tile-trial-apply.ts:108:      report = runTileTrialWeek(next,ctx,levyPenalty,mansion);
+HEAD:packages/simulation/src/tile-trial-week.ts:11:import { allocateRequirements,resolveSocietyWeek,cityHappiness,societyCounts } from './society-week.js';
+HEAD:packages/simulation/src/tile-trial-week.ts:18:export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): Readonly<TileTrialReport> {
+HEAD:packages/simulation/src/tile-trial-week.ts:109:    const resolved = resolveSocietyWeek({lawTerms:terms,society:s.society!,foodAvailableMilli:stocks.food,goodsServableMilli:servedMilli,luxuryImportedMilli,facilities:facilities!,employment:societyEmployment(s),arrivalsBudget:arrivalsBudgetAfter,goldAvailableMilli:stocks.gold,levyPenalty});
+HEAD:packages/simulation/src/world-npc-apply.ts:18:    const npcs = session.npcs.map(npc => structuredClone(npc)), bonds = structuredClone(session.bonds);
+HEAD:packages/simulation/src/world-npc-apply.ts:20:    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+HEAD:packages/ui/src/mansion-projection.ts:3:import {runTileTrialWeek} from '../../simulation/src/tile-trial-week.js';
+HEAD:packages/ui/src/mansion-projection.ts:14:    const report = runTileTrialWeek(structuredClone(opening.city), buildItemWeekContext(opening),
+HEAD:packages/ui/src/society-view.ts:88:import { runTileTrialWeek } from '../../simulation/src/tile-trial-week.js';
+HEAD:packages/ui/src/society-view.ts:126:    const projected = structuredClone(opening.city);
+HEAD:packages/ui/src/society-view.ts:127:    runTileTrialWeek(projected, opening.context);
+HEAD:packages/ui/src/society-view.ts:159:    const next = executeCharacterLifeCommand(structuredClone(session), { type: 'NEXT_WEEK', expectedRevision: city.revision });
+HEAD:packages/ui/src/society-view.ts:171:    const draft = structuredClone(opening.city);
+HEAD:packages/ui/src/society-view.ts:172:    const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),
+
+EXIT_CODE=0
+UTC_END=2026-12-25T12:14:47.717Z
+

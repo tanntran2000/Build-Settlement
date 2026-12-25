@@ -1,0 +1,28 @@
+UTC_START=2026-12-25T12:14:47.596Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["git","grep","-n","-w","copyData","HEAD","--",".",":(exclude)docs/**"]
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:2:import { copyData, hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:176:    const copy = copyData(value);
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:185:    expect(() => copyData(value)).toThrow();
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:189:    expect(() => copyData(new Array(1))).toThrow();
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:193:    expect(() => copyData(value)).toThrow();
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:200:    const copy = copyData(state), copied = objects(copy);
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:218:      expect(copyData(value)).toStrictEqual(structuredClone(value));
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:220:    expect(Object.is(copyData(-0), -0)).toBe(true);
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:221:    expect(Object.getPrototypeOf(copyData(withoutPrototype))).toBe(Object.prototype);
+HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:222:    const copy = copyData(ownProto);
+HEAD:packages/core/src/domain/canonical-state.ts:56:export function copyData<T>(value: T): T {
+HEAD:packages/core/src/domain/canonical-state.ts:65:      copy[index] = copyData(descriptor.value);
+HEAD:packages/core/src/domain/canonical-state.ts:74:    const item = copyData(descriptor.value);
+HEAD:packages/simulation/src/__tests__/end-week-checks.test.ts:3:  copyData, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState, ITEM_CATALOG,
+HEAD:packages/simulation/src/__tests__/end-week-checks.test.ts:129:  const expected = structuredClone(state), copy = copyData(state);
+HEAD:packages/simulation/src/npc-life-week.ts:1:import { addRecent, copyData, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+HEAD:packages/simulation/src/npc-life-week.ts:18:  const next = npcs.map(npc => ({ ...npc, life: copyData(npc.life) }));
+HEAD:packages/simulation/src/society-week.ts:1:import { copyData, type LawTerms, isSocietyState, societyPopulation, type SocietyState } from '@haven/core';
+HEAD:packages/simulation/src/society-week.ts:121:  const society=copyData(before), target=society.training.target, notes:SocietyNote[]=[];
+HEAD:packages/simulation/src/society-week.ts:133:  const society=copyData(before), notes=record(()=>[] as SocietyNote[]), enslaved=record(()=>0);
+HEAD:packages/simulation/src/society-week.ts:183:  let society=copyData(before);
+
+EXIT_CODE=0
+UTC_END=2026-12-25T12:14:47.653Z
+

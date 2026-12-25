@@ -1,0 +1,82 @@
+{
+  "head": "5d60c358b847333ffe2fbc00851ba5b1e6974f41",
+  "tree": "bd36d552a4ab4ccf2e0977bda6fe51d5f605638c",
+  "verdict": "PASS",
+  "productionCallers": [
+    {
+      "file": "packages/simulation/src/npc-life-week.ts",
+      "line": 18,
+      "caller": "runNpcLifeWeek",
+      "argument": "npc.life",
+      "origin": "executeCharacterLifeCommand:151 receives result.next.npcs after applyWorldNpcCityCommand:18 structuredClone of each NPC in the same END_WEEK command."
+    },
+    {
+      "file": "packages/simulation/src/society-week.ts",
+      "line": 183,
+      "caller": "resolveSocietyWeek",
+      "argument": "i.society",
+      "origin": "runTileTrialWeek:109 receives next created by structuredClone(state) at tile-trial-apply.ts:28, passed to the weekly step at :108 in the same END_WEEK command."
+    },
+    {
+      "file": "packages/simulation/src/society-week.ts",
+      "line": 121,
+      "caller": "resolveTraining",
+      "argument": "before",
+      "origin": "resolveSocietyWeek:194 passes its owned plain society derived from the same structuredClone city snapshot."
+    },
+    {
+      "file": "packages/simulation/src/society-week.ts",
+      "line": 133,
+      "caller": "resolveDebt",
+      "argument": "before",
+      "origin": "resolveSocietyWeek:195 passes training.society derived from that same structuredClone city snapshot."
+    }
+  ],
+  "recursiveCallers": [
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "lines": [
+        65,
+        74
+      ],
+      "origin": "Recursion reads descendants of the same owned snapshot, or descends a direct test input."
+    }
+  ],
+  "testCallers": [
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:2:import { copyData, hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from \"../canonical-state.js\";",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:176:    const copy = copyData(value);",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:185:    expect(() => copyData(value)).toThrow();",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:189:    expect(() => copyData(new Array(1))).toThrow();",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:193:    expect(() => copyData(value)).toThrow();",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:200:    const copy = copyData(state), copied = objects(copy);",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:218:      expect(copyData(value)).toStrictEqual(structuredClone(value));",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:220:    expect(Object.is(copyData(-0), -0)).toBe(true);",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:221:    expect(Object.getPrototypeOf(copyData(withoutPrototype))).toBe(Object.prototype);",
+    "HEAD:packages/core/src/domain/__tests__/canonical-state.test.ts:222:    const copy = copyData(ownProto);",
+    "HEAD:packages/simulation/src/__tests__/end-week-checks.test.ts:3:  copyData, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState, ITEM_CATALOG,",
+    "HEAD:packages/simulation/src/__tests__/end-week-checks.test.ts:129:  const expected = structuredClone(state), copy = copyData(state);"
+  ],
+  "additionalOwnedProjectionPaths": [
+    {
+      "file": "packages/ui/src/mansion-projection.ts",
+      "cloneLine": 14,
+      "weekLine": 14,
+      "origin": "runTileTrialWeek(structuredClone(opening.city), ...) in the same projection invocation; no outside city reaches copyData."
+    },
+    {
+      "file": "packages/ui/src/society-view.ts",
+      "cloneLine": 126,
+      "weekLine": 127,
+      "origin": "storageCapacityMilli creates projected with structuredClone(opening.city) immediately before the weekly projection."
+    },
+    {
+      "file": "packages/ui/src/society-view.ts",
+      "cloneLine": 171,
+      "weekLine": 172,
+      "origin": "planningOrderCity creates draft with structuredClone(opening.city) immediately before the weekly projection."
+    }
+  ],
+  "outsideDataProductionCallers": [],
+  "method": "Complete tracked non-doc Git grep at pushed head; inspected all direct call sites and transitive production origins. Graph was stale and tests excluded; source read/grep fallback used.",
+  "sourceOriginEvidence": "HEAD:packages/simulation/src/character-life-command.ts:6:import { recordNpcLifeEvent, runNpcLifeWeek } from './npc-life-week.js';\nHEAD:packages/simulation/src/character-life-command.ts:118:      player: structuredClone(session.player), profiles: structuredClone(session.profiles) };\nHEAD:packages/simulation/src/character-life-command.ts:151:      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });\nHEAD:packages/simulation/src/society-week.ts:120:export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:number) {\nHEAD:packages/simulation/src/society-week.ts:132:export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacilities,e:SocietyEmployment) {\nHEAD:packages/simulation/src/society-week.ts:180:export function resolveSocietyWeek(i:SocietyWeekInput):SocietyWeekResult {\nHEAD:packages/simulation/src/society-week.ts:194:  const training=resolveTraining(society,f,i.goldAvailableMilli);\nHEAD:packages/simulation/src/society-week.ts:195:  const debt=resolveDebt(training.society,a,f,i.employment); society=debt.society;\nHEAD:packages/simulation/src/tile-trial-apply.ts:4:import { runTileTrialWeek,trialSafe } from \"./tile-trial-week.js\";\nHEAD:packages/simulation/src/tile-trial-apply.ts:28:    let next = structuredClone(state) as TileTrialState;\nHEAD:packages/simulation/src/tile-trial-apply.ts:104:      next = structuredClone(c.snapshot);\nHEAD:packages/simulation/src/tile-trial-apply.ts:108:      report = runTileTrialWeek(next,ctx,levyPenalty,mansion);\nHEAD:packages/simulation/src/tile-trial-week.ts:11:import { allocateRequirements,resolveSocietyWeek,cityHappiness,societyCounts } from './society-week.js';\nHEAD:packages/simulation/src/tile-trial-week.ts:18:export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): Readonly<TileTrialReport> {\nHEAD:packages/simulation/src/tile-trial-week.ts:109:    const resolved = resolveSocietyWeek({lawTerms:terms,society:s.society!,foodAvailableMilli:stocks.food,goodsServableMilli:servedMilli,luxuryImportedMilli,facilities:facilities!,employment:societyEmployment(s),arrivalsBudget:arrivalsBudgetAfter,goldAvailableMilli:stocks.gold,levyPenalty});\nHEAD:packages/simulation/src/world-npc-apply.ts:18:    const npcs = session.npcs.map(npc => structuredClone(npc)), bonds = structuredClone(session.bonds);\nHEAD:packages/simulation/src/world-npc-apply.ts:20:    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState[\"outside\"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };\nHEAD:packages/ui/src/mansion-projection.ts:3:import {runTileTrialWeek} from '../../simulation/src/tile-trial-week.js';\nHEAD:packages/ui/src/mansion-projection.ts:14:    const report = runTileTrialWeek(structuredClone(opening.city), buildItemWeekContext(opening),\nHEAD:packages/ui/src/society-view.ts:88:import { runTileTrialWeek } from '../../simulation/src/tile-trial-week.js';\nHEAD:packages/ui/src/society-view.ts:126:    const projected = structuredClone(opening.city);\nHEAD:packages/ui/src/society-view.ts:127:    runTileTrialWeek(projected, opening.context);\nHEAD:packages/ui/src/society-view.ts:159:    const next = executeCharacterLifeCommand(structuredClone(session), { type: 'NEXT_WEEK', expectedRevision: city.revision });\nHEAD:packages/ui/src/society-view.ts:171:    const draft = structuredClone(opening.city);\nHEAD:packages/ui/src/society-view.ts:172:    const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),\n"
+}
