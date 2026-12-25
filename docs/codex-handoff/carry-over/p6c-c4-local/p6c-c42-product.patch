@@ -1,0 +1,617 @@
+diff --git a/packages/ui/src/CharacterLifeCharacters.svelte b/packages/ui/src/CharacterLifeCharacters.svelte
+index 61317be7..02d7ac09 100644
+--- a/packages/ui/src/CharacterLifeCharacters.svelte
++++ b/packages/ui/src/CharacterLifeCharacters.svelte
+@@ -74,9 +74,9 @@
+     if (result.success) onapply(result.next);
+     return result.success;
+   }
+-  function answer(npcId: string, choice: string, part?: SexPart): boolean {
++  function answer(npcId: string, choice: string, part?: SexPart, condom?: number): boolean {
+     const result = executeCharacterLifeCommand(session, {
+-      type: 'ANSWER_NOTICE', expectedRevision: session.city.revision, npcId, choice, ...(part === undefined ? {} : { part }),
++      type: 'ANSWER_NOTICE', expectedRevision: session.city.revision, npcId, choice, ...(part === undefined ? {} : { part }), ...(condom === undefined ? {} : { condom }),
+     });
+     noticeError = result.success ? null : { npcId, message: result.error.message };
+     if (!result.success) return false;
+@@ -115,7 +115,7 @@
+           onclick={() => { requestedCharacterId = person.id; }}>{person.name} · {person.role}</button>
+         {#if person.npc?.household.notice}
+           <HouseholdNotice {session} city={session.city} npc={person.npc} {locked}
+-            onanswer={(choice, part) => answer(person.id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[person.id] ?? playerButton).focus()} />
++            onanswer={(choice, part, condom) => answer(person.id, choice, part, condom)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[person.id] ?? playerButton).focus()} />
+           {#if noticeError?.npcId === person.id}<p role="alert">{noticeError.message}</p>{/if}
+         {/if}
+       </div>
+@@ -142,7 +142,7 @@
+         {#if npc?.household.notice}
+           {@const id = npc.character.id}
+           <HouseholdNotice {session} city={session.city} {npc} {locked}
+-            onanswer={(choice, part) => answer(id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[id] ?? playerButton).focus()} />
++            onanswer={(choice, part, condom) => answer(id, choice, part, condom)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[id] ?? playerButton).focus()} />
+         {/if}
+       {/snippet}
+       {#snippet inventory()}<LazyPanel panel={EquipmentView} {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 626e26a2..70bbbe20 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -136,7 +136,7 @@
+                     {#if resident.secret?.revealed && resident.secret.answer === null}<span><span aria-hidden="true">◆</span> <span>Secret unanswered</span></span>{/if}
+                     {#if resident.household.notice}
+                       <HouseholdNotice {session} city={state} npc={resident} {locked}
+-                        onanswer={(choice, part) => oncommand('ANSWER_NOTICE', { npcId: id, choice, ...(part === undefined ? {} : { part }) })}
++                        onanswer={(choice, part, condom) => oncommand('ANSWER_NOTICE', { npcId: id, choice, ...(part === undefined ? {} : { part }), ...(condom === undefined ? {} : { condom }) })}
+                         onanswered={() => void focusManage()} />
+                     {/if}
+                     <label for={`npc-home-destination-${id}`}>Destination for {resident.character.name}</label>
+diff --git a/packages/ui/src/DrugStorePanel.svelte b/packages/ui/src/DrugStorePanel.svelte
+new file mode 100644
+index 00000000..3916e512
+--- /dev/null
++++ b/packages/ui/src/DrugStorePanel.svelte
+@@ -0,0 +1,51 @@
++<script lang="ts">
++  import { canSpendMoney, ITEM_CATALOG, type CharacterLifeSessionState, type PlayerCharacter } from '@haven/core';
++  import { itemTitle } from './items-view.js';
++  import { formatMilli } from './milli-format.js';
++  import { drugGoods, type ShopGood } from './npc-gift-view.js';
++  import { heldMoneyNotice } from './purse-view.js';
++
++  let { session, tileId, purse, locked, oncommand }: {
++    session: CharacterLifeSessionState; tileId: string; purse: PlayerCharacter['purse']; locked: boolean;
++    oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
++  } = $props();
++  const id = $props.id();
++  const shop = $derived(drugGoods(session, tileId));
++  const hold = $derived(heldMoneyNotice(purse));
++  const headings: Record<string, HTMLElement> = $state({});
++  // Money that the robbers hold has its own explanation.
++  const why = (good: ShopGood) => hold && !canSpendMoney(purse, good.priceMilli) ? hold : good.reason;
++  function buy(good: ShopGood, list: string) {
++    if (locked || why(good) || !oncommand(good.type, good.fields)) return;
++    // A bought shelf offer disappears, so the focus goes to its heading.
++    if (good.type === 'BUY_SHELF') headings[list]?.focus();
++  }
++</script>
++
++{#snippet rows(goods: ShopGood[], list: string)}
++  <ul>{#each goods as good (good.key)}
++    {@const name = ITEM_CATALOG[good.defId].name}
++    {@const reason = why(good)}
++    <li><strong>{name}</strong><span>{good.line ?? itemTitle(ITEM_CATALOG[good.defId].category)} · {formatMilli(good.priceMilli)} Money</span>
++      <button type="button" disabled={locked} aria-disabled={reason ? true : undefined} aria-describedby={reason ? `${id}-${good.key}` : undefined}
++        onclick={() => buy(good, list)}>Buy {name}</button>
++      {#if reason}<p id={`${id}-${good.key}`}>{reason}</p>{/if}</li>
++  {/each}</ul>
++{/snippet}
++
++<section aria-label="Goods for NPCs"><h4 tabindex="-1" bind:this={headings.goods}>Goods for NPCs</h4>{@render rows(shop.goods, 'goods')}</section>
++{#if shop.shelf}
++  <section aria-label="Weekly shelf"><h4 tabindex="-1" bind:this={headings.shelf}>Weekly shelf · {shop.shelf.length} remaining</h4>
++    {#if shop.shelf.length}{@render rows(shop.shelf, 'shelf')}{:else}<p>The shelf is empty. Return after End Week.</p>{/if}
++  </section>
++{/if}
++
++<style>
++  section { min-width: 0; border: 4px double #6b4f2e; background: #ead8ae; color: #3b2a17; padding: 16px; margin: 16px 0; overflow-wrap: anywhere; }
++  h4 { font-size: 1.3rem; margin: 0 0 10px; }
++  ul { list-style: none; padding: 0; margin: 12px 0; }
++  li { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; padding: 12px 0; border-bottom: 1px solid #6b4f2e; }
++  li span { flex: 1; min-width: 140px; }
++  li p { flex-basis: 100%; margin: 0; }
++  button { min-height: 44px; }
++</style>
+diff --git a/packages/ui/src/HouseholdNotice.svelte b/packages/ui/src/HouseholdNotice.svelte
+index 041647e7..7fcb82a8 100644
+--- a/packages/ui/src/HouseholdNotice.svelte
++++ b/packages/ui/src/HouseholdNotice.svelte
+@@ -1,27 +1,34 @@
+ <script lang="ts">
+   import type { CharacterLifeSessionState, SexPart, TileTrialState, WorldNpc } from '@haven/core';
+   import { departureReason } from './acquisition-view.js';
++  import { requestAnswerAvailability } from '../../simulation/src/household-week.js';
++  import { condomChoices } from './npc-gift-view.js';
+   import { requestActionsView } from './npc-request-view.js';
+ 
+   let { city, session, npc, locked, onanswer, onanswered }: {
+     city: TileTrialState; session: CharacterLifeSessionState; npc: WorldNpc; locked: boolean;
+-    onanswer: (choice: string, part?: SexPart) => boolean; onanswered: (choice: string) => void;
++    onanswer: (choice: string, part?: SexPart, condom?: number) => boolean; onanswered: (choice: string) => void;
+   } = $props();
+   const id = $props.id();
+   let part: SexPart = $state('hand');
++  let condom = $state('');
+   const notice = $derived(npc.household.notice);
+   const request = $derived(requestActionsView(session, npc.character.id));
++  const condoms = $derived(notice === 'request' ? condomChoices(session) : []);
++  // A used or sold condom falls back to the first choice.
++  const chosen = $derived(condoms.some(row => row.value === condom) ? condom : '');
+   const choices = $derived(notice === 'request' ? [] : notice === 'renewal'
+     ? [{ value: 'renew', label: 'Renew contract' }, { value: 'release', label: 'Let her go' }]
+     : [{ value: 'accept', label: 'Accept lifelong service' }, { value: 'decline', label: 'Decline lifelong service' }]);
+   const phaseReason = $derived(locked ? 'Plan next week to answer notices.' : '');
+   const releaseReason = $derived(departureReason(city, npc, false, false));
+   const acceptReason = $derived(phaseReason || request.accept.reason);
++  const partReason = $derived(acceptReason || (notice === 'request' ? requestAnswerAvailability(session, npc.character.id, 'accept', part, true, chosen ? Number(chosen) : undefined)?.message ?? null : null));
+   const declineReason = $derived(phaseReason || request.decline.reason);
+ 
+   function answer(choice: string, reason: string | null, selectedPart?: SexPart) {
+     const previousFocus = document.activeElement;
+-    if (reason || !onanswer(choice, selectedPart)) return;
++    if (reason || !onanswer(choice, selectedPart, choice === 'accept' && chosen ? Number(chosen) : undefined)) return;
+     // Focus a stable parent control before Svelte removes this notice.
+     if (document.activeElement === previousFocus) onanswered(choice);
+   }
+@@ -32,8 +39,11 @@
+     <p><strong>{notice === 'request' ? 'Request notice' : notice === 'renewal' ? 'Renewal notice' : 'Lifelong service offer'}</strong></p>
+     {#if notice === 'request'}
+       <label for={id + '-part'}>Part</label><select id={id + '-part'} value={part} aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onchange={event => { if (!acceptReason) part = event.currentTarget.value as SexPart; event.currentTarget.value = part; }}>{#each request.parts as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
+-      <button type="button" aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onclick={() => answer('accept', acceptReason, part)}>Accept (1 action)</button>
+-      {#if acceptReason}<p id={id + '-accept'}>{acceptReason}</p>{/if}
++      {#if condoms.length > 1}
++        <label for={id + '-condom'}>Condom</label><select id={id + '-condom'} value={chosen} aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onchange={event => { if (!acceptReason) condom = event.currentTarget.value; event.currentTarget.value = chosen; }}>{#each condoms as row (row.value)}<option value={row.value}>{row.label}</option>{/each}</select>
++      {/if}
++      <button type="button" aria-disabled={!!partReason} aria-describedby={partReason ? id + '-accept' : undefined} onclick={() => answer('accept', partReason, part)}>Accept (1 action)</button>
++      {#if partReason}<p id={id + '-accept'}>{partReason}</p>{/if}
+       <button type="button" aria-disabled={!!declineReason} aria-describedby={declineReason ? id + '-decline' : undefined} onclick={() => answer('decline', declineReason)}>Refuse</button>
+       {#if declineReason}<p id={id + '-decline'}>{declineReason}</p>{/if}
+     {/if}
+diff --git a/packages/ui/src/NpcActionsPanel.svelte b/packages/ui/src/NpcActionsPanel.svelte
+index a9edec87..44d34a9c 100644
+--- a/packages/ui/src/NpcActionsPanel.svelte
++++ b/packages/ui/src/NpcActionsPanel.svelte
+@@ -1,7 +1,8 @@
+ <script lang="ts">
+-  import { ITEM_CATALOG, type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc } from '@haven/core';
+-  import { refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
++  import { type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc } from '@haven/core';
++  import { npcActionAvailability, refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
+   import { npcActionsView } from './npc-actions-view.js';
++  import { condomChoices, firstGift, giftGroups } from './npc-gift-view.js';
+   import { INTERACTION_PARTS } from './npc-request-view.js';
+   import { INTERACTION_LABELS } from './report-labels.js';
+   export let session: CharacterLifeSessionState;
+@@ -10,19 +11,22 @@
+   let mode: 'gift' | 'intimacy' | null = null;
+   let itemId = '';
+   let part: SexPart = 'hand';
++  let condom = '';
+   let dateVenue: 'tavern' | 'brothel' = 'tavern';
+   let seenNpc: WorldNpc | undefined;
+   let seenRevision = -1;
+   $: if (seenNpc !== npc || seenRevision !== session.city.revision) {
+     seenNpc = npc; seenRevision = session.city.revision;
+-    dateVenue = 'tavern'; mode = null; part = 'hand';
+-    itemId = String(session.city.society!.items.storage[0]?.item.id ?? '');
++    dateVenue = 'tavern'; mode = null; part = 'hand'; condom = '';
++    itemId = firstGift(session);
+   }
+   $: hasBrothel = session.city.tiles.some(tile => tile.building?.typeId === 'brothel');
+   $: if (!hasBrothel && dateVenue === 'brothel') dateVenue = 'tavern';
+   $: view = npcActionsView(session, npc.character.id, dateVenue);
+-  $: storage = session.city.society!.items.storage;
+-  $: if (!storage.some(row => String(row.item.id) === itemId)) itemId = storage[0] ? String(storage[0].item.id) : '';
++  $: gifts = giftGroups(session);
++  $: condoms = condomChoices(session);
++  // The game answers for the chosen part and condom, for example with a gag on.
++  $: intimacyReason = npcActionAvailability(session, npc.character.id, 'intimacy', undefined, undefined, part, condom ? Number(condom) : undefined)?.message ?? null;
+   $: target = session.npcs.find(row => row.character.id === session.player.actions.pending?.npcId);
+   $: acceptReason = view.refusal ? refusalAnswerAvailability(session, 'accept')?.message : null;
+   $: forceReason = view.refusal ? refusalAnswerAvailability(session, 'force')?.message : null;
+@@ -33,7 +37,8 @@
+   }
+   function confirm() {
+     if (!mode || !view.buttons.find(row => row.action === mode)?.enabled) return;
+-    if (oncommand('NPC_ACTION', { npcId: npc.character.id, action: mode, ...(mode === 'gift' ? { itemId: Number(itemId) } : { part }) })) mode = null;
++    if (mode === 'intimacy' && intimacyReason) return;
++    if (oncommand('NPC_ACTION', { npcId: npc.character.id, action: mode, ...(mode === 'gift' ? { itemId: Number(itemId) } : { part, ...(condom ? { condom: Number(condom) } : {}) }) })) mode = null;
+   }
+ </script>
+ 
+@@ -65,8 +70,8 @@
+   </div>
+   {#if mode === 'gift'}
+     <div role="group" aria-label="Choose a gift">
+-      <h4>Choose a gift</h4><label for={'gift-' + npc.character.id}>Storage item</label>
+-      <select id={'gift-' + npc.character.id} bind:value={itemId}>{#each storage as row}<option value={String(row.item.id)}>{ITEM_CATALOG[row.item.defId].name} · {ITEM_CATALOG[row.item.defId].rarity[0].toUpperCase() + ITEM_CATALOG[row.item.defId].rarity.slice(1)} · Expires week {row.expiresWeek}</option>{/each}</select>
++      <h4>Choose a gift</h4><label for={'gift-' + npc.character.id}>Gift item</label>
++      <select id={'gift-' + npc.character.id} bind:value={itemId}>{#each gifts as group (group.label)}<optgroup label={group.label}>{#each group.items as row (row.id)}<option value={row.id}>{row.label}</option>{/each}</optgroup>{/each}</select>
+       <button type="button" aria-disabled={!view.buttons.find(row => row.action === 'gift')?.enabled} aria-describedby={view.buttons.find(row => row.action === 'gift')?.reason ? 'action-' + npc.character.id + '-gift' : undefined} onclick={confirm}>Give gift (1 action)</button>
+       <button type="button" onclick={() => { mode = null; }}>Cancel gift</button>
+     </div>
+@@ -74,7 +79,12 @@
+     <div role="group" aria-label="Choose a part">
+       <h4>Choose a part</h4><label for={'part-' + npc.character.id}>Intimacy part</label>
+       <select id={'part-' + npc.character.id} bind:value={part}>{#each INTERACTION_PARTS as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
+-      <button type="button" aria-disabled={!view.buttons.find(row => row.action === 'intimacy')?.enabled} aria-describedby={view.buttons.find(row => row.action === 'intimacy')?.reason ? 'action-' + npc.character.id + '-intimacy' : undefined} onclick={confirm}>Continue (1 action)</button>
++      {#if condoms.length > 1}
++        <label for={'condom-' + npc.character.id}>Condom</label>
++        <select id={'condom-' + npc.character.id} bind:value={condom}>{#each condoms as row (row.value)}<option value={row.value}>{row.label}</option>{/each}</select>
++      {/if}
++      {#if intimacyReason}<p id={'intimacy-' + npc.character.id}>{intimacyReason}</p>{/if}
++      <button type="button" aria-disabled={!!intimacyReason} aria-describedby={intimacyReason ? 'intimacy-' + npc.character.id : undefined} onclick={confirm}>Continue (1 action)</button>
+       <button type="button" onclick={() => { mode = null; }}>Cancel intimacy</button>
+     </div>
+   {/if}
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+index 4590e901..c33e0d63 100644
+--- a/packages/ui/src/NpcBodyMap.svelte
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -33,8 +33,13 @@
+     pinned = region; await tick(); cardElement?.focus();
+   }
+   // The pointer can show a card while the focus is anywhere on the page, so Escape is heard everywhere, but not in a dialog or on a hidden view.
+-  function onkeydown(event: KeyboardEvent) {
+-    if (event.key !== 'Escape' || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
++  // One Escape closes one layer: a tip on the focused control goes first. The capture phase still sees that tip open.
++  function tipOpen({ target }: KeyboardEvent) {
++    const tip = target instanceof Element ? document.getElementById(target.getAttribute('aria-describedby') ?? '') : null;
++    return tip?.getAttribute('role') === 'tooltip' && tip.getClientRects().length > 0;
++  }
++  function onkeydowncapture(event: KeyboardEvent) {
++    if (event.key !== 'Escape' || tipOpen(event) || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
+     const region = shown, inside = cardElement?.contains(document.activeElement);
+     dismiss(); if (inside) focusDot(region);
+   }
+@@ -57,7 +62,7 @@
+   {/each}
+ {/snippet}
+ 
+-<svelte:window {onkeydown} />
++<svelte:window {onkeydowncapture} />
+ 
+ {#if details}
+   <NpcBodyHistory {npc} part={details} onback={back} onpart={part => { details = part; }} />
+diff --git a/packages/ui/src/NpcGiftPanel.svelte b/packages/ui/src/NpcGiftPanel.svelte
+new file mode 100644
+index 00000000..92d07eed
+--- /dev/null
++++ b/packages/ui/src/NpcGiftPanel.svelte
+@@ -0,0 +1,50 @@
++<script lang="ts">
++  import type { CharacterLifeSessionState, Skill, WorldNpc } from '@haven/core';
++  import { tick } from 'svelte';
++  import { giveChoices, type GiveChoice } from './npc-gift-view.js';
++
++  let { npc, session, oncommand }: {
++    npc: WorldNpc; session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
++  } = $props();
++  const id = $props.id();
++  const choices = $derived(giveChoices(session, npc.character.id));
++  let skill: Skill | '' = $state('');
++  let heading: HTMLElement | undefined = $state();
++  const reasonOf = (choice: GiveChoice) => choice.skills.length ? skill === '' ? 'Choose a skill first.' : choice.skills.find(row => row.id === skill)!.reason : choice.reason;
++  async function give(choice: GiveChoice) {
++    if (reasonOf(choice) || !oncommand('GIVE_ITEM', { itemId: choice.itemId, npcId: npc.character.id, ...(choice.skills.length ? { skill } : {}) })) return;
++    // The button disappears with the last item of its kind.
++    await tick(); heading?.focus();
++  }
++</script>
++
++<section aria-label={'Potions and books for ' + npc.character.name}>
++  <h4 tabindex="-1" bind:this={heading}>Potions and books</h4>
++  {#each choices as choice (choice.defId)}
++    {@const reason = reasonOf(choice)}
++    <div class="choice">
++      <p id={`${id}-${choice.defId}-line`}><strong>{choice.name}</strong> ({choice.count}) · {choice.line}</p>
++      {#if choice.skills.length}
++        <label for={`${id}-skill`}>Skill to learn</label>
++        <select id={`${id}-skill`} bind:value={skill}>
++          <option value="">Choose a skill</option>
++          {#each choice.skills as row (row.id)}<option value={row.id}>{row.label} {npc.character.skills[row.id]}</option>{/each}
++        </select>
++      {/if}
++      <button type="button" aria-disabled={!!reason} aria-describedby={`${id}-${choice.defId}-line${reason ? ` ${id}-${choice.defId}` : ''}`}
++        onclick={() => give(choice)}>Give {choice.name}</button>
++      {#if reason}<p id={`${id}-${choice.defId}`}>{reason}</p>{/if}
++    </div>
++  {:else}<p>You have no potions or books. A Drug Store sells them.</p>{/each}
++</section>
++
++<style>
++  section { min-width: 0; margin-top: 16px; overflow-wrap: anywhere; }
++  h4 { margin: 12px 0 6px; }
++  p { margin: 6px 0; }
++  .choice { padding-block: 8px; border-top: 1px solid var(--ink-muted, currentColor); }
++  label { display: block; }
++  button, select { font: inherit; min-height: 44px; min-width: 44px; max-width: 100%; margin-block: 4px; white-space: normal; }
++  select { display: block; width: 100%; color: var(--text-main); background: var(--bg-tertiary); }
++  :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
++</style>
+diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
+index bae0ae00..5186d320 100644
+--- a/packages/ui/src/NpcSheet.svelte
++++ b/packages/ui/src/NpcSheet.svelte
+@@ -7,6 +7,8 @@
+   import NpcActionsPanel from './NpcActionsPanel.svelte';
+   import NpcBondsPanel from './NpcBondsPanel.svelte';
+   import NpcRelationshipTab from './NpcRelationshipTab.svelte';
++  import LazyPanel from './LazyPanel.svelte';
++  import { NpcGiftPanel } from './lazy-panel.js';
+   import NpcBodyMap from './NpcBodyMap.svelte';
+   import { undressedBadges } from './npc-body-map-view.js';
+   import { describeSections } from './npc-descriptions.js';
+@@ -136,7 +138,7 @@
+           </div>
+           <div class="mind-ends"><span>Light</span><span>Dark</span></div>
+           <dl class="rows">
+-            <div><dt>Lust</dt><dd>{sheet.lust}</dd></div>
++            <div><dt>Lust</dt><dd>{sheet.lust}{#if sheet.lustWeek}, {sheet.lustWeek}{/if}</dd></div>
+             <div><dt>Arousal</dt><dd>{sheet.arousal}</dd></div>
+             <div><dt>Beauty</dt><dd>{sheet.beauty}</dd></div>
+           </dl>
+@@ -157,7 +159,9 @@
+           {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
+           {:else}<p>Relationship data unavailable.</p>{/if}
+         {:else if name === 'Body'}
+-          {#if session}<NpcBodyMap {npc} {session} {oncommand} />{:else}<p>Body data unavailable.</p>{/if}
++          {#if session}<NpcBodyMap {npc} {session} {oncommand} />
++            {#if oncommand}<LazyPanel panel={NpcGiftPanel} {npc} {session} {oncommand} />{/if}
++          {:else}<p>Body data unavailable.</p>{/if}
+         {:else}
+           <div class="history-groups">
+             {#each sheet.history.groups as group}
+diff --git a/packages/ui/src/PotionPanel.svelte b/packages/ui/src/PotionPanel.svelte
+index 5693cc5d..c6bb8af3 100644
+--- a/packages/ui/src/PotionPanel.svelte
++++ b/packages/ui/src/PotionPanel.svelte
+@@ -1,8 +1,8 @@
+ <script lang="ts">
+   import LazyPanel from './LazyPanel.svelte';
+-  import { WorkshopPanel } from './lazy-panel.js';
++  import { DrugStorePanel, WorkshopPanel } from './lazy-panel.js';
+  import { canSpendMoney, ITEM_CATALOG, ITEM_TRIAL, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+- import { CARE_ITEMS, careLine, potionShop } from './items-view.js';
++ import { CARE_ITEMS, careLine, npcItemLine, potionShop } from './items-view.js';
+  import { heldMoneyNotice } from './purse-view.js';
+  import { formatMilli } from './milli-format.js';
+  export let purse:PlayerCharacter['purse'];
+@@ -16,7 +16,8 @@
+  $: selling=potionShop(state,tileId);
+  $: holdNotice=heldMoneyNotice(purse);
+  $: items=state.society!.items;
+- $: potions=items.consumables.filter(item=>careLine(item.defId)===null);
++ $: potions=items.consumables.filter(item=>careLine(item.defId)===null&&npcItemLine(item.defId)===null);
++ $: npcItems=items.consumables.filter(item=>npcItemLine(item.defId)!==null);
+  $: careItems=items.consumables.filter(item=>careLine(item.defId)!==null);
+  $: building=state.tiles.find(t=>t.id===tileId)?.building;
+  let active:'Buy'|'Brew'='Buy';
+@@ -44,12 +45,14 @@
+ <section aria-label="Care for NPCs" class="potion-panel"><h4>Care for NPCs</h4>
+  <ul>{#each CARE_ITEMS as defId}{@const item=ITEM_CATALOG[defId]}{@const held=!!holdNotice&&!canSpendMoney(purse,item.basePriceMilli)}<li><strong>{item.name}</strong><span>{careLine(defId)} · {formatMilli(item.basePriceMilli)} Money</span><button disabled={locked} aria-disabled={held?true:undefined} aria-describedby={held?'potion-robbery-hold':undefined}
+    onclick={()=>{if(!held)oncommand('BUY_CARE',{tileId,defId});}}>Buy {item.name}</button></li>{/each}</ul>
+-</section>{:else if state.tiles.find(t=>t.id===tileId)?.building?.typeId==='hospital'}<p>A Hospital sells potions when enabled, fully staffed, and supplied with Herbs and upkeep.</p>{/if}
++</section>
++<LazyPanel panel={DrugStorePanel} {session} {tileId} {purse} {locked} {oncommand} />{:else if state.tiles.find(t=>t.id===tileId)?.building?.typeId==='hospital'}<p>A Hospital sells potions when enabled, fully staffed, and supplied with Herbs and upkeep.</p>{/if}
+  </div>{:else}<div role="tabpanel" id={`potion-panel-${tileId}-Brew`} aria-labelledby={`potion-${tileId}-Brew`}><LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} {tileId} {locked} {managementError} {oncommand} /></div>{/if}
+ </section>
+ {/if}
+ {#if potions.length}<section aria-label="Potion inventory" class="potion-panel"><h4>Potion inventory · {items.consumables.length} / {ITEM_TRIAL.consumableCap}</h4><p>Use while Planning to restore the Player's health, up to 100.</p><ul>{#each potions as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><button disabled={locked} onclick={()=>oncommand('USE_CONSUMABLE',{itemId:item.id})}>Use {ITEM_CATALOG[item.defId].name}</button></li>{/each}</ul>{#if managementError?.action==='USE_CONSUMABLE'}<p role="alert">{managementError.message}</p>{/if}</section>{/if}
+ {#if careItems.length}<section aria-label="Care items" class="potion-panel"><h4>Care items</h4><p>For the NPCs of your household. They share the room of the potion inventory.</p><ul>{#each careItems as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><span>{careLine(item.defId)}</span></li>{/each}</ul></section>{/if}
++{#if npcItems.length}<section aria-label="Items for NPCs" class="potion-panel"><h4>Items for NPCs</h4><p>Give potions and books on her Body tab, stones as a gift, and choose a condom with Intimacy.</p><ul>{#each npcItems as item (item.id)}<li><strong>{ITEM_CATALOG[item.defId].name}</strong><span>{npcItemLine(item.defId)}</span></li>{/each}</ul></section>{/if}
+ <style>
+  .potion-panel{min-width:0;border:4px double #6b4f2e;background:#ead8ae;color:#3b2a17;padding:16px;margin:16px 0}h4{font-size:1.3rem;margin:0 0 10px}ul{list-style:none;padding:0;margin:12px 0}li{display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:12px 0;border-bottom:1px solid #6b4f2e}li span{flex:1;min-width:140px}button{min-height:44px}p[role='alert']{border:2px solid #8c2a1f;padding:8px}
+  .potion-services{min-width:0;margin:16px 0}[role='tablist']{display:flex;flex-wrap:wrap;gap:8px}[role='tab']{font:inherit;min-width:44px;padding:10px 18px;border:2px solid #6b4f2e;background:#ead8ae;color:#3b2a17}[role='tab'][aria-selected='true']{background:#3b2a17;color:#fff2d5;text-decoration:underline;text-underline-offset:4px}[role='tabpanel']{min-width:0}[role='tab']:focus-visible{outline:3px solid #79b8ff;outline-offset:3px;scroll-margin-block:12px}
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index b0d9ecc8..2d544fca 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -97,7 +97,7 @@
+       return false;
+     }
+     if (!result.success) {
+-      const known = ['INVALID_COMMAND', 'STALE_COMMAND', 'FORBIDDEN', 'UNSUPPORTED_RULESET', 'INVALID_STATE', 'INVALID_WORKFORCE', 'INVALID_PLAN', 'EXECUTION_ERROR', 'WEEK_MISMATCH', 'INVALID_TILE', 'INVALID_BUILDING', 'INVALID_PLACEMENT', 'OCCUPIED', 'EMPTY_TILE', 'MAX_LEVEL', 'INSUFFICIENT_RESOURCES', 'LOCKED_PLOT', 'NOT_AVAILABLE', 'WRONG_TIER', 'WALL_COMPLETE', 'PREREQUISITE_MISSING', 'UNSUPPORTED_ACTION', 'CARD_PENDING', 'CITY_FALLEN', 'UNKNOWN_CARD', 'UNKNOWN_OPTION', 'OPTION_UNAVAILABLE', 'SLOT_MISMATCH', 'KIND_MISMATCH', 'NOT_ENOUGH_GOLD', 'NOT_ENOUGH_MONEY', 'INVALID_AMOUNT', 'INVENTORY_FULL', 'NO_SHOP', 'ITEM_UNKNOWN', 'NOT_SELLABLE', 'RECIPE_UNKNOWN', 'NO_WORKSHOP', 'MISSING_INPUT', 'QUEUE_FULL', 'ORDER_UNKNOWN', 'WORKSHOP_BUSY', 'FIXED_BUILDING', 'HOME_OCCUPIED', 'ONE_PER_CITY', 'HALL_LIMIT', 'UNKNOWN_NPC', 'NO_BED', 'ROOM_LOCKED', 'ROOM_LIMIT', 'ROOM_MAX_LEVEL', 'ROOM_FULL', 'MANSION_FULL', 'SUITE_ROLE_ONLY', 'NOT_A_HOME', 'NO_BUILDING', 'OFFER_GONE', 'NPC_CAP', 'NOT_A_SLAVE', 'STORAGE_FULL', 'NOTICE_MISSING', 'NOTICE_CHOICE', 'CHASE_UNAVAILABLE', 'SLOT_FULL', 'FURNITURE_LIMIT', 'BED_IN_USE', 'TRAINEE_LIMIT', 'REFUSAL_OPEN', 'NPC_LOCKED', 'NO_ACTION_POINTS', 'BAD_PART', 'WRONG_NOTICE'];
++      const known = ['INVALID_COMMAND', 'STALE_COMMAND', 'FORBIDDEN', 'UNSUPPORTED_RULESET', 'INVALID_STATE', 'INVALID_WORKFORCE', 'INVALID_PLAN', 'EXECUTION_ERROR', 'WEEK_MISMATCH', 'INVALID_TILE', 'INVALID_BUILDING', 'INVALID_PLACEMENT', 'OCCUPIED', 'EMPTY_TILE', 'MAX_LEVEL', 'INSUFFICIENT_RESOURCES', 'LOCKED_PLOT', 'NOT_AVAILABLE', 'WRONG_TIER', 'WALL_COMPLETE', 'PREREQUISITE_MISSING', 'UNSUPPORTED_ACTION', 'CARD_PENDING', 'CITY_FALLEN', 'UNKNOWN_CARD', 'UNKNOWN_OPTION', 'OPTION_UNAVAILABLE', 'SLOT_MISMATCH', 'KIND_MISMATCH', 'NOT_ENOUGH_GOLD', 'NOT_ENOUGH_MONEY', 'INVALID_AMOUNT', 'INVENTORY_FULL', 'NO_SHOP', 'ITEM_UNKNOWN', 'NOT_SELLABLE', 'RECIPE_UNKNOWN', 'NO_WORKSHOP', 'MISSING_INPUT', 'QUEUE_FULL', 'ORDER_UNKNOWN', 'WORKSHOP_BUSY', 'FIXED_BUILDING', 'HOME_OCCUPIED', 'ONE_PER_CITY', 'HALL_LIMIT', 'UNKNOWN_NPC', 'NO_BED', 'ROOM_LOCKED', 'ROOM_LIMIT', 'ROOM_MAX_LEVEL', 'ROOM_FULL', 'MANSION_FULL', 'SUITE_ROLE_ONLY', 'NOT_A_HOME', 'NO_BUILDING', 'OFFER_GONE', 'NPC_CAP', 'NOT_A_SLAVE', 'STORAGE_FULL', 'NO_CONDOM', 'GAGGED', 'LET_GO', 'NOTICE_MISSING', 'NOTICE_CHOICE', 'CHASE_UNAVAILABLE', 'SLOT_FULL', 'FURNITURE_LIMIT', 'BED_IN_USE', 'TRAINEE_LIMIT', 'REFUSAL_OPEN', 'NPC_LOCKED', 'NO_ACTION_POINTS', 'BAD_PART', 'WRONG_NOTICE'];
+       if (!known.includes(result.error.code)) {
+         error = 'The action failed. Download the error log for review.';
+         errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', 'UNKNOWN_COMMAND_FAILURE');
+diff --git a/packages/ui/src/WorkshopPanel.svelte b/packages/ui/src/WorkshopPanel.svelte
+index aabe75ce..630ba087 100644
+--- a/packages/ui/src/WorkshopPanel.svelte
++++ b/packages/ui/src/WorkshopPanel.svelte
+@@ -1,7 +1,7 @@
+ <script lang="ts">
+   import { tick } from 'svelte';
+   import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
+-  import { craftingRecipes, workshopForecast } from './items-view.js';
++  import { craftingRecipes, npcItemLine, workshopForecast } from './items-view.js';
+   import { heldMoneyNotice } from './purse-view.js';
+   import { formatMilli } from './milli-format.js';
+   import ItemCard from './ItemCard.svelte';
+@@ -48,7 +48,7 @@
+         {#if holdNotice}<p id="workshop-robbery-hold">{holdNotice}</p>{/if}
+         {#if orders.length>=CRAFT_TRIAL.queueCap}<p>The workshop queue is full. Cancel an order to make room.</p>{/if}
+         {#if !recipes.length}<p>No recipes can be placed now. Check owned inputs, Money and queue space.</p>{/if}
+-        {#each ['Refine','Upgrade','Brew'] as group}
++        {#each ['Refine','Upgrade','Make','Brew'] as group}
+           {#if recipes.some(recipe=>recipe.group===group)}<section class="recipe-group" aria-label={`${group} recipes`}><h5>{group}</h5>
+             {#each recipes.filter(recipe=>recipe.group===group) as recipe (recipe.recipeId)}
+               {@const held=!!holdNotice&&!canSpendMoney(purse,recipe.feeMilli)}
+@@ -57,7 +57,7 @@
+                 <p>Inputs: {recipe.inputs.map(input=>`${input.count} ${ITEM_CATALOG[input.defId].name}`).join(' + ')}</p>
+                 <p>Fee: {formatMilli(recipe.feeMilli)} Money</p>
+                 {#if recipe.before}<p class="comparison">Before → After</p><div class="upgrade-cards"><ItemCard definition={ITEM_CATALOG[recipe.before]} /><ItemCard definition={ITEM_CATALOG[recipe.output]} /></div>
+-                {:else}<ItemCard definition={ITEM_CATALOG[recipe.output]} />{/if}
++                {:else}<ItemCard definition={ITEM_CATALOG[recipe.output]} effect={npcItemLine(recipe.output)} />{/if}
+                 <button disabled={locked} aria-disabled={held?true:undefined} aria-describedby={held?'workshop-robbery-hold':undefined}
+                   onclick={event=>{if(!held)void run('PLACE_CRAFT_ORDER',recipe.fields,event.currentTarget);}}>Place {ITEM_CATALOG[recipe.output].name}</button>
+               </div>
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 140463ad..676d3d7f 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,6 +1,6 @@
+ import {payNpcWages} from '../../simulation/src/household-week.js';
+ import {buildItemWeekContext} from '@haven/core';
+-import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
++import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+ import { BASIC_PIECES, gearPreview, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+@@ -81,6 +81,23 @@ export function careLine(defId:string):string|null {
+   if(Object.hasOwn(ointment,defId))return `One body part: wear −${ointment[defId as keyof typeof ointment]}${clearsPermanent.some(id=>id===defId)?', and clears permanent wear':''}`;
+   return Object.hasOwn(perfume,defId)?`Scent ${perfume[defId as keyof typeof perfume]==='rose'?'Alluring':'Pleasant'} for ${perfumeWeeks} weeks`:null;
+ }
++const signed = (label: string, value: number) => `${label} ${value < 0 ? '−' : '+'}${Math.abs(value)}`;
++const effectList = (effects: Record<string, number>) => Object.entries(effects).map(([key, value]) => signed(itemTitle(key), value)).join(' · ');
++// What a potion, a book, a condom or a gift stone does, in the numbers of the rules. Null for every other item.
++export function npcItemLine(defId: string): string | null {
++  const { potions, books, condoms, stones } = NPC_CONDITION, { 'berserker-potion': berserker, 'love-potion': love } = potions;
++  if (defId === 'lust-potion') return effectList(potions['lust-potion']);
++  if (defId === 'love-potion') return `${signed('Affection', love.affection)} until End Week · ${signed('Consent', love.consent)} for Date and Intimacy this week`;
++  if (defId === 'berserker-potion') return `${signed('Combat', berserker.combat)} for ${berserker.weeks} weeks · ${signed('Stress', berserker.stressAfter)} when it ends`;
++  if (defId === 'mindbreak-potion') return effectList(potions['mindbreak-potion']);
++  if (defId === 'magic-book') return `+${books['magic-book'].skill} to one skill you choose, up to 100`;
++  if (defId === 'lust-book' || defId === 'perverse-book') {
++    const { part, sexExp, ...effects } = books[defId];
++    return `${effectList(effects)} · ${itemTitle(part)} experience +${sexExp} · ${signed('Stress', books.lightStress)} for a Light NPC`;
++  }
++  if (isCondom(defId)) return `One Intimacy without wear${Object.hasOwn(condoms, defId) ? ` · then ${signed('Lust', condoms['magic-condom'].lust)} and Arousal ${condoms['magic-condom'].arousal}` : ''}`;
++  return Object.hasOwn(stones, defId) ? `Gift: ${signed('Mind', stones[defId as keyof typeof stones])}` : null;
++}
+ export const CARE_ITEMS=[...Object.keys(NPC_CONDITION.care.ointment),...Object.keys(NPC_CONDITION.care.perfume)];
+ export function potionShop(state:TileTrialState,tileId:string):boolean {
+   const b=state.tiles.find(t=>t.id===tileId)?.building;if(!b?.enabled)return false;
+@@ -143,7 +160,7 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
+     if(!recipe.inputs.every(input=>ITEM_CATALOG[input.defId].category==='material'?(items.materials[input.defId]??0)>=input.count:owned.some(item=>item.defId===input.defId)))return [];
+     const itemInput=recipe.inputs.find(input=>ITEM_CATALOG[input.defId].category!=='material');
+     const item=itemInput?owned.find(item=>item.defId===itemInput.defId):undefined;
+-    return [{recipeId,group:recipe.kind==='refine'?'Refine':recipe.kind==='upgrade'?'Upgrade':'Brew',inputs:recipe.inputs,
++    return [{recipeId,group:recipe.kind==='refine'?'Refine':recipe.kind==='upgrade'?'Upgrade':building.typeId==='smithy'?'Make':'Brew',inputs:recipe.inputs,
+       before:itemInput?.defId,output:recipe.output,feeMilli:recipe.feeMilli,fields:{tileId,recipeId,...(item?{itemId:item.id}:{})}}];
+   });
+ }
+diff --git a/packages/ui/src/lazy-panel.ts b/packages/ui/src/lazy-panel.ts
+index 35a3b77a..77503200 100644
+--- a/packages/ui/src/lazy-panel.ts
++++ b/packages/ui/src/lazy-panel.ts
+@@ -37,4 +37,6 @@ export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'))
+ export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
+ export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
+ export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./AcquisitionPanel.svelte'));
++export const DrugStorePanel = lazyPanel('DrugStorePanel', () => import('./DrugStorePanel.svelte'));
++export const NpcGiftPanel = lazyPanel('NpcGiftPanel', () => import('./NpcGiftPanel.svelte'));
+ export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
+diff --git a/packages/ui/src/npc-actions-view.ts b/packages/ui/src/npc-actions-view.ts
+index 04be8f81..d3a22f2b 100644
+--- a/packages/ui/src/npc-actions-view.ts
++++ b/packages/ui/src/npc-actions-view.ts
+@@ -1,4 +1,5 @@
+ import { actionPointsLeft, consentChance, forceChance, INTERACTION_ACTIONS, NPC_INTERACTION, type CharacterLifeSessionState, type InteractionAction } from '@haven/core';
++import { firstGift } from './npc-gift-view.js';
+ import { npcActionAvailability, refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
+ 
+ export function npcActionsView(session: CharacterLifeSessionState, npcId: string, venue: 'tavern' | 'brothel' = 'tavern') {
+@@ -8,7 +9,7 @@ export function npcActionsView(session: CharacterLifeSessionState, npcId: string
+   return {
+     left: actionPointsLeft(session), budget: NPC_INTERACTION.actionPointsPerWeek,
+     buttons: INTERACTION_ACTIONS.filter(action => !npc?.ntr.letGo || (action !== 'date' && action !== 'intimacy')).map((action: InteractionAction) => {
+-      const reason = npcActionAvailability(session, npcId, action, session.city.society!.items.storage[0]?.item.id, action === 'date' ? venue : undefined);
++      const reason = npcActionAvailability(session, npcId, action, action === 'gift' ? Number(firstGift(session)) : undefined, action === 'date' ? venue : undefined);
+       const chance = npc && (action === 'date' || action === 'intimacy') ? consentChance(session, npc, action) : null;
+       return { action, enabled: reason === null, reason: reason?.message ?? null,
+         ...(chance ? { band: chance.band, factors: chance.factors } : {}) };
+diff --git a/packages/ui/src/npc-body-map-view.ts b/packages/ui/src/npc-body-map-view.ts
+index 91842fe2..243da1ff 100644
+--- a/packages/ui/src/npc-body-map-view.ts
++++ b/packages/ui/src/npc-body-map-view.ts
+@@ -21,7 +21,7 @@ export function undressedBadges(session: CharacterLifeSessionState, npc: WorldNp
+ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string) {
+   const npc = session.npcs.find(row => row.character.id === npcId), profile = session.profiles.find(row => row.id === npcId);
+   if (!npc || !profile) return null;
+-  const { condition } = npc, outfit = npcOutfit(session, npc), { warning, levels, map } = NPC_TEXTS;
++  const { condition } = npc, outfit = npcOutfit(session, npc), scent = npcScent(npc, outfit.style === 'lewd'), { warning, levels, map } = NPC_TEXTS;
+   const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
+   const { perfume } = condition, gear = wornGear(session, npc), { longWeek } = NPC_CONDITION.gear;
+   const longWear = (id: BodyRegion): string | null => {
+@@ -30,7 +30,7 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
+   };
+   return {
+     badges: undressedBadges(session, npc),
+-    scent: title(npcScent(npc, outfit.style === 'lewd')) + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
++    scent: title(scent) + (scent === 'alluring' && !perfume && condition.pheromoneUntil !== null ? ': her Lust rose fast' : '') + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
+     regions: map.map(({ id: key, x, y }) => {
+       const id = key as BodyRegion, part = Object.hasOwn(condition.parts, id) ? condition.parts[id as SexPart] : null;
+       const index = part && wearLevel(part.wear);
+diff --git a/packages/ui/src/npc-gift-view.ts b/packages/ui/src/npc-gift-view.ts
+new file mode 100644
+index 00000000..75330a8c
+--- /dev/null
++++ b/packages/ui/src/npc-gift-view.ts
+@@ -0,0 +1,52 @@
++import {
++  isCondom, ITEM_CATALOG, NPC_CONDITION, REQUIRED_SKILLS, type CharacterLifeSessionState, type ItemInstance, type Skill,
++} from '@haven/core';
++import { giftAvailability } from '@haven/simulation';
++import { itemTitle, npcItemLine } from './items-view.js';
++
++const consumables = (session: CharacterLifeSessionState) => session.city.society!.items.consumables;
++const groups = (items: readonly ItemInstance[]) => [...new Set(items.map(item => item.defId))].map(defId => items.filter(item => item.defId === defId));
++
++export interface GiveChoice { defId: string; name: string; count: number; itemId: number; line: string; reason: string | null; skills: { id: Skill; label: string; reason: string | null }[] }
++// Every potion and book in the inventory. The game itself answers whether this NPC takes it now.
++export function giveChoices(session: CharacterLifeSessionState, npcId: string): GiveChoice[] {
++  const given = consumables(session).filter(({ defId }) => Object.hasOwn(NPC_CONDITION.potions, defId) || defId !== 'lightStress' && Object.hasOwn(NPC_CONDITION.books, defId));
++  return groups(given).map(([{ id: itemId, defId }, ...more]) => {
++    const ask = (fields: { skill?: Skill } = {}) => giftAvailability(session, { type: 'GIVE_ITEM', expectedRevision: session.city.revision, itemId, npcId, ...fields })?.message ?? null;
++    const skills = defId === 'magic-book' ? REQUIRED_SKILLS.map(id => ({ id, label: itemTitle(id), reason: ask({ skill: id }) })) : [];
++    return { defId, name: ITEM_CATALOG[defId].name, count: more.length + 1, itemId, line: npcItemLine(defId)!, reason: skills.length ? null : ask(), skills };
++  });
++}
++
++export interface ShopGood { key: string; defId: string; priceMilli: number; line: string | null; reason: string | null; type: 'BUY_DRUG' | 'BUY_SHELF'; fields: Record<string, unknown> }
++// The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
++export function drugGoods(session: CharacterLifeSessionState, tileId: string): { goods: ShopGood[]; shelf: ShopGood[] | null } {
++  const typeId = session.city.tiles.find(tile => tile.id === tileId)?.building?.typeId, { always, hospital } = NPC_CONDITION.drugStore;
++  const good = (type: ShopGood['type'], defId: string, priceMilli: number, fields: Record<string, unknown>, key: string): ShopGood => ({
++    key, defId, priceMilli, line: npcItemLine(defId), type, fields,
++    reason: giftAvailability(session, { type, expectedRevision: session.city.revision, ...fields })?.message ?? null,
++  });
++  return {
++    goods: (typeId === 'drug-store' ? always : typeId === 'hospital' ? hospital : []).map(defId => good('BUY_DRUG', defId, ITEM_CATALOG[defId].basePriceMilli, { tileId, defId }, defId)),
++    shelf: typeId === 'drug-store' ? session.city.society!.items.drugShelf.map((offer, offerIndex) => good('BUY_SHELF', offer.defId, offer.priceMilli, { tileId, offerIndex }, `shelf-${offerIndex}`)) : null,
++  };
++}
++
++// "No condom" comes first, so nothing is used unless the Player chooses it.
++export function condomChoices(session: CharacterLifeSessionState): { value: string; label: string }[] {
++  const owned = groups(consumables(session).filter(item => isCondom(item.defId)));
++  return [{ value: '', label: 'No condom' }, ...owned.map(row => ({ value: String(row[0].id), label: `${ITEM_CATALOG[row[0].defId].name} (${row.length})` }))];
++}
++
++export interface GiftGroup { label: string; items: { id: string; label: string }[] }
++export function giftGroups(session: CharacterLifeSessionState): GiftGroup[] {
++  const { inventory, storage } = session.city.society!.items;
++  const row = ({ id, defId }: ItemInstance, more = '') => ({ id: String(id), label: `${ITEM_CATALOG[defId].name} · ${itemTitle(ITEM_CATALOG[defId].rarity)}${more}` });
++  return [{ label: 'Inventory', items: [...inventory, ...consumables(session)].map(item => row(item)) },
++    { label: 'Storage', items: storage.map(({ item, expiresWeek }) => row(item, ` · Expires week ${expiresWeek}`)) }].filter(group => group.items.length > 0);
++}
++// The item that would expire is offered first.
++export function firstGift(session: CharacterLifeSessionState): string {
++  const { inventory, storage } = session.city.society!.items;
++  return String((storage[0]?.item ?? inventory[0] ?? consumables(session)[0])?.id ?? '');
++}
+diff --git a/packages/ui/src/npc-sheet-view.ts b/packages/ui/src/npc-sheet-view.ts
+index 54ca5747..c86c8c82 100644
+--- a/packages/ui/src/npc-sheet-view.ts
++++ b/packages/ui/src/npc-sheet-view.ts
+@@ -54,7 +54,8 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
+   };
+ }
+ 
+-export function buildNpcSheetView({ character, life, household, interaction }: WorldNpc) {
++export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc) {
++  const lustChange = Math.trunc(life.lust) - condition.lustOpen;
+   const { quadrantSplit } = P7B_TRIAL.household;
+   const affection = character.relationshipToPlayer.affection;
+   const obedient = household.obedience >= quadrantSplit;
+@@ -85,7 +86,7 @@ export function buildNpcSheetView({ character, life, household, interaction }: W
+       notWorking: !life.working,
+     },
+     mind: { value: life.mind, band: life.mind <= 33 ? 'Light' : life.mind <= 66 ? 'Balanced' : 'Dark' },
+-    lust: life.lust,
++    lust: life.lust, lustWeek: lustChange ? `${lustChange > 0 ? 'up' : 'down'} ${Math.abs(lustChange)} this week` : null,
+     arousal: life.arousal,
+     beauty: life.beauty,
+     experience: parts.map(part => {
