@@ -14,19 +14,19 @@ function oldNpc(value: ReturnType<typeof generateNpc>): unknown {
   for (const key of ['lastSceneWeek', 'doorstep']) Reflect.deleteProperty(copy.npc.ntr, key);
   return copy;
 }
-it('L1 keeps shelf, market and actual weekly finds for 200 seeds x 10 weeks, and 500 generated NPC keys', () => {
-  const draws: string[] = [], npcs: string[] = [];
-  for (let seed = 0; seed < 200; seed++) {
-    const state = createSocietyState();
-    state.world.worldMetadata.worldSeed = seed;
-    state.society!.items = createItemsState(seed);
-    for (let week = 1; week <= 10; week++) {
-      state.world.week = week;
-      const report = runTileTrialWeek(state);
-      draws.push(hash([drawDrugShelf(seed, week), drawItemMarket(seed, week), report.items?.found]));
-    }
+const expected = JSON.parse(readFileSync(file, 'utf8')) as { draws: string[]; npcs: string[] };
+it.each(Array.from({ length: 200 }, (_, seed) => seed))('L1 keeps shelf, market and actual weekly finds for seed %i across 10 weeks', seed => {
+  const draws: string[] = [], state = createSocietyState();
+  state.world.worldMetadata.worldSeed = seed; state.society!.items = createItemsState(seed);
+  for (let week = 1; week <= 10; week++) {
+    state.world.week = week;
+    const report = runTileTrialWeek(state);
+    draws.push(hash([drawDrugShelf(seed, week), drawItemMarket(seed, week), report.items?.found]));
   }
+  expect(draws).toStrictEqual(expected.draws.slice(seed * 10, seed * 10 + 10));
+});
+it('L1 preserves all old fields of 500 generated NPC keys', () => {
+  const npcs: string[] = [];
   for (let i = 0; i < 500; i++) npcs.push(hash(oldNpc(generateNpc(i, 1 + i % 10, ['guild', 'auction-house', 'slave-market'][i % 3] as 'guild', i % 3))));
-  const actual = { base: '5d60c358b847333ffe2fbc00851ba5b1e6974f41', draws, npcs };
-  expect(actual).toStrictEqual(JSON.parse(readFileSync(file, 'utf8')));
+  expect(npcs).toStrictEqual(expected.npcs);
 });

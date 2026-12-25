@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
-import { withV20 } from '@haven/core/testing/npcs';
+import { withV20, withoutV21, withV21 } from '@haven/core/testing/npcs';
 import * as persistence from '@haven/persistence';
 import { prepareCharacterLifeLoad, readLocalCharacterLife } from '../character-life-session.js';
 import { prepareNpcWorldSessionLoad } from '../world-npc-session.js';
@@ -10,7 +10,7 @@ import { prepareWorldSessionLoad } from '../world-session.js';
 const marker = 'migration:legacy-local-checkpoint';
 const E1_NTR = { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [], confrontations: [],
-  letGo: false, boundaries: {}, lastTier: 'pure', strayed: false };
+  letGo: false, boundaries: {}, lastTier: 'pure', strayed: false , lastSceneWeek: null, doorstep: null };
 function earlierBody(counters: Record<string, number>) {
   const body: Record<string, { acts: { earlier: Record<string, number> }; how: { together: number; cheating: number; shared: number } }> = {};
   for (const part of ['hand', 'mouth', 'breast', 'vagina', 'ass']) {
@@ -40,7 +40,7 @@ function source(version: number) {
   Reflect.deleteProperty(state, 'bonds'); Reflect.deleteProperty(state.player, 'road');
   if (version < 16) Reflect.deleteProperty(state.player, 'actions');
   if (version === 14) { Reflect.deleteProperty(state.player, 'needs'); Reflect.deleteProperty(state.city.society!, 'mansion'); }
-  Reflect.set(state.city.society!, 'rulesetId', `tile-society-${version}`); return state;
+  Reflect.set(state.city.society!, 'rulesetId', `tile-society-${version}`); return withoutV21(state);
 }
 function expected(old: core.CharacterLifeSessionState, version: number) {
   const next = structuredClone(old), week = next.city.world.week;
@@ -52,7 +52,7 @@ function expected(old: core.CharacterLifeSessionState, version: number) {
     next.player.actions = core.createPlayerActionLog(week, next.player.needs.trainingSkill !== null);
     for (const npc of next.npcs) npc.interaction = core.createNpcInteraction();
   }
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-20');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-21');
   Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
   for (const npc of next.npcs) {
     const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret');
@@ -62,7 +62,7 @@ function expected(old: core.CharacterLifeSessionState, version: number) {
     Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null });
     Object.assign(npc, { ntr: structuredClone(E1_NTR), body: earlierBody(npc.life.history.counters), condition: {"parts":{"hand":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"mouth":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"breast":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"vagina":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null},"ass":{"wear":0,"worn":0,"permanent":false,"load":0,"careWeek":null}},"marks":[],"perfume":null,"surgeryWeek":null,"basics":{"rags":true,"bra":true,"panties":true}} });
   }
-  return withV20({ city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles });
+  return withV21(withV20({ city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles }));
 }
 const encode = (state: core.CharacterLifeSessionState, version: number) => JSON.stringify({
   format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: `tile-society-${version}`, state,
@@ -72,7 +72,7 @@ it('prepares occupied v14 v15 and v16 life loads at the saved week', () => { // 
     const current = live(), old = source(version), before = JSON.stringify([current, old]);
     const result = prepareCharacterLifeLoad(current, old, current.city.revision);
     expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-    expect(result.next.city.society!.rulesetId).toBe('tile-society-20');
+    expect(result.next.city.society!.rulesetId).toBe('tile-society-21');
     const wanted = expected(old, version); wanted.city.revision = Math.max(current.city.revision, old.city.revision) + 1;
     expect(result).toEqual({ success: true, next: wanted });
     expect(JSON.stringify(result)).toBe(JSON.stringify({ success: true, next: wanted }));
@@ -85,7 +85,7 @@ it('prepares occupied v16 NPC World and plain World with exact shapes', () => { 
   const input = { city: old.city, outside: old.outside, npcs: old.npcs };
   const npc = prepareNpcWorldSessionLoad(current, input, current.city.revision);
   expect(npc.success).toBe(true); if (!npc.success) throw Error(npc.message);
-  expect(npc.next.city.society!.rulesetId).toBe('tile-society-20');
+  expect(npc.next.city.society!.rulesetId).toBe('tile-society-21');
   const wanted = expected(old, 16); wanted.city.revision = Math.max(current.city.revision, old.city.revision) + 1;
   expect(npc).toEqual({ success: true, next: { city: wanted.city, outside: wanted.outside, npcs: wanted.npcs, bonds: [] } });
   expect(JSON.stringify(npc)).toBe(JSON.stringify({ success: true, next: { city: wanted.city, outside: wanted.outside, npcs: wanted.npcs, bonds: [] } }));
@@ -102,7 +102,7 @@ it('reads supported historical local rows and backups without rewriting them', a
     const stored = JSON.stringify(await store.read('main')); let removals = 0;
     const result = await readLocalCharacterLife({ store, legacy: { getItem: () => medium === 'legacy' ? backup : null, removeItem: () => { removals++; } } });
     expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-    expect(result.state.city.society!.rulesetId).toBe('tile-society-20');
+    expect(result.state.city.society!.rulesetId).toBe('tile-society-21');
     expect(result).toStrictEqual({ success: true, state: expected(old, version) });
     expect(JSON.stringify(await store.read('main'))).toBe(stored); expect(await store.getSystem(marker)).toBe(null);
     expect(removals).toBe(0); expect(encode(old, version)).toBe(backup);

@@ -120,9 +120,21 @@ function validCondition(raw: unknown, week: number): boolean {
   const previous = (v: unknown) => v === null || integer(v, 1, week);
   try {
     if (!integer(week, 1) || !keys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics',
-      'lustOpen', 'pheromoneUntil', 'gear', 'doses', 'loveGain', 'berserkUntil', 'bookWeek']) ||
+      'lustOpen', 'pheromoneUntil', 'gear', 'doses', 'loveGain', 'berserkUntil', 'bookWeek', 'lipstick', 'prints', 'smearWeek']) ||
         !keys(raw.parts, ['hand', 'mouth', 'breast', 'vagina', 'ass']) || !previous(raw.surgeryWeek) ||
         !keys(raw.basics, ['rags', 'bra', 'panties']) || !Object.values(raw.basics).every(v => typeof v === 'boolean')) return false;
+    const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', 'blackberry'];
+    if (!(raw.smearWeek === null || raw.smearWeek === week) ||
+        !(raw.lipstick === null || keys(raw.lipstick, ['colour', 'untilWeek']) && colours.includes(raw.lipstick.colour as string) && integer(raw.lipstick.untilWeek, week))) return false;
+    const prints = raw.prints;
+    if (!Array.isArray(prints) || Object.getPrototypeOf(prints) !== Array.prototype || prints.length > 6 || Reflect.ownKeys(prints).length !== prints.length + 1) return false;
+    for (let i = 0; i < prints.length; i++) {
+      const entry = Object.getOwnPropertyDescriptor(prints, String(i));
+      if (!entry?.enumerable || !('value' in entry) || !keys(entry.value, ['from', 'name', 'colour', 'region', 'untilWeek'])) return false;
+      const print = entry.value;
+      if (![print.from, print.name].every(value => typeof value === 'string' && value.length > 0 && value.length <= 64 && value.trim() === value) ||
+          !colours.includes(print.colour as string) || !['hand', 'mouth', 'breast', 'ass', 'armpit', 'belly', 'leg'].includes(print.region as string) || !integer(print.untilWeek, week)) return false;
+    }
     if (!keys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) || !keys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak']) ||
         !integer(raw.lustOpen, 0, 100) || !integer(raw.loveGain, 0, 10) || raw.loveGain > 0 && raw.doses.love !== week ||
         !Object.values(raw.doses).every(previous) || !previous(raw.bookWeek) ||
@@ -164,6 +176,9 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
           !count(ntr.pleas) || !count(ntr.caught) || ntr.caught > NPC_NTR.peek.caughtMax ||
           ntr.lastView !== null && !Object.hasOwn(NPC_NTR.peek.views, ntr.lastView) ||
           !['pure', 'curious', 'willing', 'corrupted'].includes(ntr.lastTier) || typeof ntr.letGo !== 'boolean' || typeof ntr.strayed !== 'boolean') return invalid();
+      if (!(ntr.lastSceneWeek === null || count(ntr.lastSceneWeek) && ntr.lastSceneWeek >= 1 && ntr.lastSceneWeek <= week) ||
+          ntr.doorstep !== null && (ntr.doorstep.week !== week - 1 || week < 2 || !laneIds.includes(ntr.doorstep.laneId) ||
+            !(ntr.doorstep.colour === null || ['lychee', 'cherry', 'strawberry', 'peach', 'grape', 'blackberry'].includes(ntr.doorstep.colour)))) return invalid();
       const planned = ntr.planned;
       if (planned) {
         const home = state.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;

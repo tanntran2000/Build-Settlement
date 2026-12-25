@@ -1,3 +1,4 @@
+import { withoutV21 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '../../index.js';
@@ -49,7 +50,7 @@ it('appends empty bonds and the zero road to new games', () => { // S001
   expect(Reflect.get(state, 'bonds')).toStrictEqual([]);
   expect(Reflect.get(state.player, 'road')).toStrictEqual(ZERO_ROAD);
   expect(Object.keys(state)).toStrictEqual(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']);
-  expect(Object.keys(state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road']);
+  expect(Object.keys(state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']);
   const world = core.createNpcWorldSession(42); expect(world.success).toBe(true);
   if (!world.success) throw Error(world.error.message);
   expect(Object.keys(world.value)).toStrictEqual(['city', 'outside', 'npcs', 'bonds']);
@@ -69,7 +70,7 @@ it('preserves all v16 generator fields for fifty seeds and three sources', () =>
     expect(Reflect.get(made.npc, 'arc')).toStrictEqual({ stage: 0, stageWeek: 7, road: null });
     expect(Reflect.get(made.npc.interaction, 'lastRefusedWeek')).toBe(null);
     expect(Reflect.get(made.npc, 'secret')).toStrictEqual(id === null ? null : { id, sinceWeek: 7, revealed: false, answer: null });
-    const legacy = structuredClone(made);
+    const legacy = structuredClone(made); withoutV21({ npcs: [legacy.npc] });
     for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(legacy.npc, key);
     Reflect.deleteProperty(legacy.npc.interaction, 'lastRefusedWeek');
     legacy.profile.appearance = row.result.profile.appearance;

@@ -1,5 +1,5 @@
 ﻿import { SOCIETY_RULESET, type CharacterLifeSessionState, isCharacterLifeSessionState } from '@haven/core';
-import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, upgradeV18Session, upgradeV19Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
+import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, upgradeV18Session, upgradeV19Session, upgradeV20Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
 import { createIndexedDbGameStore } from './indexeddb-store.js';
 import { prepareNpcWorldSessionLoad } from './world-npc-session.js';
 export const CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY = 'haven.character-life-session-society.checkpoint.v1';
@@ -8,7 +8,7 @@ export const SESSION_ONLY_CHECKPOINT_MESSAGE = 'Saved for this session only. Use
 export const DAMAGED_CHECKPOINT_MESSAGE = 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.';
 // Outfits have a style since ruleset 19. The upgraded state does not say that it was upgraded, so the readers remember it.
 const BEFORE_STYLES: readonly string[] = [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET];
-const UPGRADED: readonly string[] = [...BEFORE_STYLES, V19_RULESET];
+const UPGRADED: readonly string[] = [...BEFORE_STYLES, V19_RULESET, V20_RULESET];
 const readBeforeStyles = new WeakSet<CharacterLifeSessionState>();
 // The one-time notice for a state just opened from local storage, or from the text of an imported file.
 export function upgradeNotice(state: CharacterLifeSessionState, text?: string): string {
@@ -58,7 +58,7 @@ export function prepareCharacterLifeLoad(live: CharacterLifeSessionState, loaded
       : version === V16_RULESET ? upgradeV16Session(snapshot, savedSessionWeek(snapshot))
       : version === V17_RULESET ? upgradeV17Session(snapshot, savedSessionWeek(snapshot))
       : version === V18_RULESET ? upgradeV18Session(snapshot, savedSessionWeek(snapshot))
-      : version === V19_RULESET ? upgradeV19Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
+      : version === V19_RULESET ? upgradeV19Session(snapshot, savedSessionWeek(snapshot)) : version === V20_RULESET ? upgradeV20Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
     if (!isCharacterLifeSessionState(captured)) return fail('Checkpoint must contain a valid complete Character Life session in Planning.');
     const base = prepareNpcWorldSessionLoad(live, { city: captured.city,outside: captured.outside,npcs: captured.npcs,bonds: captured.bonds },expectedRevision);
     if (!base.success) return base;

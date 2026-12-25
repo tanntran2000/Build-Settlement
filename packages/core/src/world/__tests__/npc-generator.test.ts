@@ -60,7 +60,7 @@ describe('seeded NPC generation', () => {
     const generated = generator()(seed, week, source, slot);
     expect([generated.npc.character.id, generated.npc.character.name, generated.npc.character.age, generated.npc.life.origin])
       .toStrictEqual([id, name, age, origin]);
-    expect(generated.npc.interaction).toStrictEqual({ weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null });
+    expect(generated.npc.interaction).toStrictEqual({ weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null , tsundere: core.drawTsundere(seed, id), noticed: null });
     const { interaction, intent, arc, secret, ntr, body, condition, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
     const witness = basePins.find(row => row.seed === seed && row.week === week && row.source === source && row.slot === slot);
     expect(witness).toBeDefined(); expect(condition).toBeDefined();

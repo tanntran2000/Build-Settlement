@@ -1,8 +1,9 @@
 import {
-  createPlayerActionLog, hasWeeklyKeys, isPlayerCharacter,
+  createPlayerActionLog, hasWeeklyKeys,
   type CharacterLifeSessionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
+import { isV20PlayerCharacter } from './upgrade-v20.js';
 import { V16_RULESET, upgradeV16City, upgradeV16WorldSession, upgradeV16NpcWorldSession, upgradeV16Session } from './upgrade-v16.js';
 
 export const V15_RULESET = 'tile-society-15';
@@ -12,7 +13,7 @@ const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' &
 // Validate the original closed v15 shape before adding any v16 fields.
 export function isV15PlayerCharacter(raw: unknown): boolean {
   return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs']) &&
-    isPlayerCharacter({ ...raw, actions: createPlayerActionLog(1), road: { light: 0, dark: 0, trait: null } });
+    isV20PlayerCharacter({ ...raw, actions: createPlayerActionLog(1), road: { light: 0, dark: 0, trait: null } });
 }
 function cityToV16(raw: unknown): boolean {
   if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V15_RULESET) return false;

@@ -6,6 +6,7 @@ import { upgradeV16WorldSession, V16_RULESET } from './upgrade-v16.js';
 import { upgradeV17WorldSession, V17_RULESET } from './upgrade-v17.js';
 import { upgradeV18WorldSession, V18_RULESET } from './upgrade-v18.js';
 import { upgradeV19WorldSession, V19_RULESET } from './upgrade-v19.js';
+import { upgradeV20WorldSession, V20_RULESET } from './upgrade-v20.js';
 
 export const WORLD_SESSION_SAVE_FORMAT = 'haven.world-session.save';
 export type WorldSaveFailure = { success: false; error: { code: 'INVALID_SAVE' | 'INCOMPATIBLE_SAVE' | 'INVALID_SAVE_STATE' | 'SAVE_TOO_LARGE' | 'SAVE_FAILED'; message: string } };
@@ -65,12 +66,12 @@ export function deserializeWorldSessionSave(text: unknown): { success: true; sta
     if (typeof text !== 'string') return fail('INVALID_SAVE', 'Choose a world session checkpoint JSON file.');
     if (tooLarge(text)) return fail('SAVE_TOO_LARGE', 'Checkpoint exceeds the 1 MiB limit.');
     const value: unknown = JSON.parse(text);
-    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET && value.cityRulesetId !== V18_RULESET && value.cityRulesetId !== V19_RULESET)) {
+    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET && value.cityRulesetId !== V18_RULESET && value.cityRulesetId !== V19_RULESET && value.cityRulesetId !== V20_RULESET)) {
       return fail('INCOMPATIBLE_SAVE', 'Unsupported world checkpoint format, version or city ruleset. No migration was performed.');
     }
     const state = value.state;
-    if (value.cityRulesetId === V14_RULESET || value.cityRulesetId === V15_RULESET || value.cityRulesetId === V16_RULESET || value.cityRulesetId === V17_RULESET || value.cityRulesetId === V18_RULESET || value.cityRulesetId === V19_RULESET) {
-      const upgraded = value.cityRulesetId === V14_RULESET ? upgradeV14WorldSession(state) : value.cityRulesetId === V15_RULESET ? upgradeV15WorldSession(state) : value.cityRulesetId === V16_RULESET ? upgradeV16WorldSession(state) : value.cityRulesetId === V17_RULESET ? upgradeV17WorldSession(state) : value.cityRulesetId === V18_RULESET ? upgradeV18WorldSession(state) : upgradeV19WorldSession(state);
+    if (value.cityRulesetId === V14_RULESET || value.cityRulesetId === V15_RULESET || value.cityRulesetId === V16_RULESET || value.cityRulesetId === V17_RULESET || value.cityRulesetId === V18_RULESET || value.cityRulesetId === V19_RULESET || value.cityRulesetId === V20_RULESET) {
+      const upgraded = value.cityRulesetId === V14_RULESET ? upgradeV14WorldSession(state) : value.cityRulesetId === V15_RULESET ? upgradeV15WorldSession(state) : value.cityRulesetId === V16_RULESET ? upgradeV16WorldSession(state) : value.cityRulesetId === V17_RULESET ? upgradeV17WorldSession(state) : value.cityRulesetId === V18_RULESET ? upgradeV18WorldSession(state) : value.cityRulesetId === V19_RULESET ? upgradeV19WorldSession(state) : upgradeV20WorldSession(state);
       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', 'Unsupported city economy.');
     }
     const city = state && typeof state === 'object' ? Object.getOwnPropertyDescriptor(state, 'city')?.value : undefined;

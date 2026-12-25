@@ -1,3 +1,4 @@
+import { withoutV21 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '../../index.js';
@@ -18,13 +19,13 @@ interface Ntr {
   planned: { week: number; kind: string; laneId: string; venue: string; part: string; absent: boolean } | null;
   choice: string | null; discovered: string[];
   confrontations: { id: string; laneId: string; kind: string; week: number }[];
-  letGo: boolean; boundaries: Record<string, { harassment: boolean; encounter: boolean }>; lastTier: string; strayed: boolean;
+  letGo: boolean; boundaries: Record<string, { harassment: boolean; encounter: boolean }>; lastTier: string; strayed: boolean; lastSceneWeek: number | null; doorstep: core.NpcNtr['doorstep'];
 }
 const ZERO: Ntr = {
   lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [],
   confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure', strayed: false,
-};
+ lastSceneWeek: null, doorstep: null };
 const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition'];
 function required<T>(name: string): T {
   const value: unknown = Reflect.get(core, name);
@@ -67,7 +68,7 @@ it('S002 preserves all main generator fields for fifty seeds and three sources',
     expect(augmented.body).toStrictEqual(expectedBody);
     const { ntr, body, condition, ...oldNpc } = augmented;
     expect([ntr, body]).toStrictEqual([ZERO, expectedBody]);
-    expect(condition).toBeDefined();
+    expect(condition).toBeDefined(); withoutV21({ npcs: [oldNpc] });
     expect(JSON.stringify({ npc: oldNpc, profile: { ...made.profile, appearance: row.result.profile.appearance } })).toBe(JSON.stringify(row.result));
     const again = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt).npc as typeof augmented;
     augmented.ntr.lanes[0].live = 1;

@@ -5,7 +5,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import * as core from '@haven/core';
-import { v20Condition, withoutV20 } from '@haven/core/testing/npcs';
+import { v20Condition, withoutV20, withoutV21 } from '@haven/core/testing/npcs';
 import * as persistence from '@haven/persistence';
 import { executeCharacterLifeCommand } from '../../character-life-command.js';
 import { populate, stock, town } from '../acquisition-fixture.js';
@@ -98,7 +98,7 @@ export function captureMainBaseline(): { path: string; sha256: string; scenarios
 export function readBaseline(): Baseline { return JSON.parse(readFileSync(ORACLE, 'utf8')) as Baseline; }
 function v18Projection<T>(input: T): T {
   const result = structuredClone(input), wrapper = result as { next?: S }, state = wrapper.next ?? result as S;
-  assert(state.city?.society); Reflect.set(state.city.society, 'rulesetId', 'tile-society-18');
+  assert(state.city?.society); withoutV21(state); Reflect.set(state.city.society, 'rulesetId', 'tile-society-18');
   for (const npc of state.npcs) {
     assert.equal(npc.ntr.strayed, false);
     assert.deepEqual(npc.condition, { parts: Object.fromEntries(['hand', 'mouth', 'breast', 'vagina', 'ass'].map(part => [part,

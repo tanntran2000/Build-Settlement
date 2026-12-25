@@ -7,7 +7,7 @@ import { upgradeV18City, upgradeV18WorldSession, upgradeV18NpcWorldSession, upgr
 
 export const V17_RULESET = 'tile-society-17';
 type Data = Record<string, unknown>;
-type V18NpcNtr = Omit<NpcNtr, 'strayed'>;
+type V18NpcNtr = Omit<NpcNtr, 'strayed' | 'lastSceneWeek' | 'doorstep'>;
 const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' && !Array.isArray(raw);
 function emptyV18Ntr(): V18NpcNtr {
   return { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },

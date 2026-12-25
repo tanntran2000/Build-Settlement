@@ -1,8 +1,9 @@
 import {
-  hasWeeklyKeys, isNpcInteraction, isPlayerCharacter, secretFor,
+  hasWeeklyKeys, isNpcInteraction, secretFor,
   type CharacterLifeSessionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
+import { isV20PlayerCharacter } from './upgrade-v20.js';
 import { V17_RULESET, upgradeV17City, upgradeV17WorldSession, upgradeV17NpcWorldSession, upgradeV17Session } from './upgrade-v17.js';
 
 export const V16_RULESET = 'tile-society-16';
@@ -12,7 +13,7 @@ const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' &
 // Historical inputs must have their original closed shape. Never repair v17.
 export function isV16PlayerCharacter(raw: unknown): boolean {
   return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions']) &&
-    isPlayerCharacter({ ...raw, road: { light: 0, dark: 0, trait: null } });
+    isV20PlayerCharacter({ ...raw, road: { light: 0, dark: 0, trait: null } });
 }
 function cityToV17(raw: unknown): raw is TileTrialState {
   if (!record(raw) || !record(raw.society) || raw.society.rulesetId !== V16_RULESET) return false;
@@ -26,7 +27,7 @@ function npcsToV17(raw: unknown, city: TileTrialState): boolean {
         !hasWeeklyKeys(npc.interaction, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek']) ||
         !record(npc.character) || typeof npc.character.id !== 'string') return false;
     const interaction = { ...npc.interaction, lastRefusedWeek: null };
-    if (!isNpcInteraction(interaction)) return false;
+    if (!isNpcInteraction({ ...interaction, tsundere: false, noticed: null })) return false;
     const id = secretFor(city.world.worldMetadata.worldSeed, npc.character.id), week = city.world.week;
     npc.interaction = interaction;
     Object.assign(npc, { intent: null, arc: { stage: 0, stageWeek: week, road: null },

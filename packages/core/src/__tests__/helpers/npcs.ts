@@ -1,3 +1,4 @@
+import { drawTsundere } from '../../lipstick/catalog.js';
 import { drawDrugShelf } from '../../trial/items.js';
 import { isCharacterLifeSessionState } from '../../character/validate.js';
 import type { CharacterLifeSessionState } from '../../character/types.js';
@@ -120,5 +121,28 @@ export function withV20<T extends Stated>(state: T): T {
 export function withoutV20<T extends Stated>(state: T): T {
   Reflect.deleteProperty((state.city.society as { items: object }).items, 'drugShelf');
   for (const npc of (state.npcs ?? []) as LooseNpc[]) if (npc.condition) for (const key of Object.keys(v20Condition())) Reflect.deleteProperty(npc.condition, key);
+  return state;
+}
+
+
+// L1 fields only. Both adapters own the supplied test copy; historical archives stay frozen.
+type LipstickState = { city: City; npcs?: unknown[]; player?: object };
+type LipstickNpc = { character: { id: string }; condition?: object; interaction?: object; ntr?: object };
+export function withV21<T extends LipstickState>(state: T): T {
+  for (const npc of (state.npcs ?? []) as LipstickNpc[]) {
+    if (npc.condition) Object.assign(npc.condition, { lipstick: null, prints: [], smearWeek: null });
+    if (npc.interaction) Object.assign(npc.interaction, { tsundere: drawTsundere(state.city.world.worldMetadata.worldSeed, npc.character.id), noticed: null });
+    if (npc.ntr) Object.assign(npc.ntr, { lastSceneWeek: null, doorstep: null });
+  }
+  if (state.player) Object.assign(state.player, { prints: [], scene: null });
+  return state;
+}
+export function withoutV21<T extends { npcs?: unknown[]; player?: object }>(state: T): T {
+  for (const npc of (state.npcs ?? []) as LipstickNpc[]) {
+    if (npc.condition) for (const key of ['lipstick', 'prints', 'smearWeek']) Reflect.deleteProperty(npc.condition, key);
+    if (npc.interaction) for (const key of ['tsundere', 'noticed']) Reflect.deleteProperty(npc.interaction, key);
+    if (npc.ntr) for (const key of ['lastSceneWeek', 'doorstep']) Reflect.deleteProperty(npc.ntr, key);
+  }
+  if (state.player) for (const key of ['prints', 'scene']) Reflect.deleteProperty(state.player, key);
   return state;
 }
