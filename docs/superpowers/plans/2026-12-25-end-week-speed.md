@@ -157,3 +157,21 @@ The owner was shown this, the choice to close the PR, and the consequence of poi
 1. **Accepted, added to the list of Correction 4 point 7:** (c) an object handed to a command in memory whose answers change between two reads of the same command may be judged by one answer and used with another, as on `main`, though at another read. A save file cannot do this: it is parsed into plain data. Not accepted: a changed input, an object shared between input and result, or any difference for plain data.
 2. **No further product or test change.** What remains: timing on TUF (Correction 4 point 8), the full Tester pass, one review.
 3. If that review fails on this subject, the PR is closed and not fixed again.
+
+## Outcome (2026-12-25): PR #164 closed, not merged
+
+The fourth review (TASK-52, `4270b8eb`) failed on the same subject: with a hostile roster a direct city command returns one NPC twice on the head, while `main` refuses it. Claude reproduced it. The game's own entry refuses the case on both versions. The owner asked, verbatim: "hỏi Codex xem có hướng giải quyết ko?". Codex Cloud answered `ANSWER: NO` (TASK-53, `ffd31a07`) and recommended closing. The owner decided, verbatim: **"Đóng PR 164"**.
+
+What a later attempt should know:
+
+| Variant | End Week against `main` | Why it was dropped |
+|---|---|---|
+| fast copy and single key read | 19 to 24 % faster (TUF) | the copy let hostile data through and brought nothing measurable |
+| single key read, entry fixes (`d9271666`) | 16 to 19 % faster (TUF) | TASK-52 |
+| the same plus one more clone at the entry | 0 to 5 % slower (cloud, Claude) | the gain is gone |
+| existing clones moved to the entry | 8 to 19 % faster (Codex's cloud) | 40 unit tests fail; accepts hidden fields; shared contracts count down twice |
+| moved clones with a full shape check | 10 % faster to 6 % slower (Codex's cloud) | 17 unit tests fail and the class is still not closed |
+
+- `main` stays within the owner's limit: 42 to 44 ms in the heaviest case on TUF, limit 50 ms. Every later PR that adds work to End Week measures this.
+- If the limit comes close, the way that is left is a project of its own: the engine owns the session from creation or import and accepts commands that are decoded once.
+- The branch `feat/end-week-speed` stays.
