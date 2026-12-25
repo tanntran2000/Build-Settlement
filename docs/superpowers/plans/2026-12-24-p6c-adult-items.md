@@ -325,3 +325,10 @@ P7-H, P7-F, P7-G, then marriage and mood, P7-ART, Journal, Activity, difficulty,
 1. **This replaces Correction 7.2.** The public dispatcher copies a command once, and every step after that gets the copy, city and post commands included. The lobby inside a law vote is copied the same way, because it was read several times.
 2. **One existing assertion changes:** `character-life-command.test.ts` compares the delegated command by content (`toEqual`) and no longer by identity (`toBe`).
 3. A new test sends all 59 command types through an object that refuses a second look, and wants the same answer as for the plain command.
+
+**Correction 10 (file list of C4, 2026-12-25).** No rule and no number changes. The owner (Tân) was asked twice.
+
+1. **`packages/core/src/character/describe.ts`,** for Task C4.1. Question: may C4 also change this file, so that the outfit text names worn sensual underwear? Without it, an NPC who wears only a Lace Bra is described as wearing nothing. He answered, verbatim: "Duyệt thêm 1 file".
+2. **Four files in `packages/ui/src`,** for Task C4.2: `CharacterLifeCharacters.svelte` and `CharacterLifeCity.svelte` (pass on the condom chosen for a request), `lazy-panel.ts` (registers the two new panels) and `WorkshopPanel.svelte` (the group "Make" at the Smithy, and the effect of a potion before it is brewed). He answered, verbatim: "Duyệt thêm 4 file".
+3. **The Builder in T3 does C4** from the cloud draft. His words: "sao ko đưa cho đoạn Chat T3 claude trên TUF để giao cho Codex trong T3???"
+4. **Existing tests that change** because of spec section 10: the slot counts in `items-view.test.ts`, `items.spec.ts`, `character-life-boundary.spec.ts` and `character-life-navigation.spec.ts`; the group name in `crafting-view.test.ts`; gifts from the inventory in `npc-actions-view.test.ts`, `npc-actions.spec.ts` and `npc-ntr.spec.ts` (the label is now "Gift item"); the Lust row in `npc-sheet.spec.ts`; and the place of "Not enough Money." in `items.spec.ts`.
