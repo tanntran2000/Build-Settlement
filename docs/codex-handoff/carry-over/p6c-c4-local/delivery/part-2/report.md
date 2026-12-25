@@ -1,5 +1,7 @@
 # P6-C C4.2 execution report
 
+Current status: BUILDER_COMPLETE. Pushed head d0071a2da8b84918e6dafcab3c9227ae8aa4d2ce, tree a5d269c778130c73ba947c11421e6b0887dae69b. The earlier HOLD packet below is preserved as history. During the resumed execution only C4_E11 changed; no additional product edit was made.
+
 Base: c2611a75fe41a795b359fbc83963e7454a068d58. Part 1 was pushed at 6583db364652b08d4a851ba24da07dfc4f9381d7 before part 2 began.
 Plan and Correction 10: 19585e11d2837c2c0eebe1a555486290bcc2b381. Owner authority: “Duyệt thêm 4 file”; “Duyệt sửa 9 file test”.
 
@@ -83,3 +85,48 @@ Preserved state: local HEAD 1a6a81187dab0f9a8bb6dd379f5ec5bb5860a18f (part-2 tes
 Worktree retained at C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1 with its unpublished test commit, staged product and npm tooling. No new worktree, deletion, stash, reset, clean, amend, force push, PR or merge. Storage reclaimed: 0 bytes. No full smoke.
 
 Resume proposal for Human/relay decision: verify a deterministic successful Intimacy precondition for C4_E11 before opening the browser, retain its original empty-selection assertion, then permit one new three-file browser run after the required checks. Do not change product behavior merely to satisfy the current fixture. No further work until the HOLD is released.
+
+## Relay release and deterministic C4_E11
+
+The relay explicitly released HOLD under the owner's standing approval for routine, in-plan work. Release: fix only the locally added C4_E11; no product, existing assertion or threshold change. A test-only fix requires the nine focused files plus lint and typecheck, a normal UI build, and exactly one more browser run of npc-items, items and npc-sheet with trace off. A real product fallback fault or any second failure on the issue requires HOLD to Tân.
+
+Read the consumption/consent source once before the browser: executeNpcInteractionCommand records `done` only after consent succeeds; only that branch calls completeConsentAction, which calls useCondom for a held instance. useCondom removes that exact instance. A refused act retains it and opens pending refusal. The fixture also had a corrupted outside route, which permits an independent outright refusal even with high consent.
+
+C4_E11 now uses emptyNtr, zero resentment/stress and high affection, attraction, Lust and obedience. Before opening the browser, the test dispatches the exact action through the real dispatcher and asserts `done`, no pending refusal, condom count 2 → 1 and selected instance absent. In the browser it asserts the count is 1 and the only offered instance is the remaining one before retaining the original `toHaveValue('')` assertion. Full saved state must still match the dispatcher. No value, timeout or matcher was loosened; the original selector/value comparison remains intact.
+
+Resumed candidate tree: a5d269c778130c73ba947c11421e6b0887dae69b. Relative to the held tree 04260c2161b7f070d75f8014af836bb58f700506, only tests/e2e/npc-items.spec.ts changes, only C4_E11. The source path was read once and no additional diagnostic run was made.
+
+Nine focused files rerun: 350/350, exit 0 (resume-1-focused.txt). Lint, typecheck and normal UI build follow; prior gates 1–7 and full-unit evidence remain preserved for the identical product source. The release explicitly does not require repeating all gates for this browser-test-only fix.
+
+Resumed lint, workspace typecheck and normal UI build all exited 0 (resume-1-lint.txt, resume-1-typecheck.txt, resume-1-ui-build.txt). Typecheck reported 0 errors and 0 warnings. Normal production asset names and sizes match the original build, including index-B30bd4eP.js and index-DoJjWli4.css; the earlier 232,523 B first-payload measurement remains applicable.
+
+One released additional browser run is executing with the same three files, CI=1 and --trace off. Its artifacts use browser-results-resume-1 so the original failure evidence is preserved. No full smoke or extra diagnostic run.
+
+## Resumed final result
+
+The one released browser run finished: **63/63 passed**, exit 0, 4.4 minutes (resume-1-browser.txt). C4_E11 passed at both 1280 and 1600 px. Its real-dispatcher preflight proved `done`, no pending refusal, count 2 → 1 and consumed instance absent; browser option labels and values proved the same removal before the unchanged empty-selection assertion passed. Full exported state matched the preflight. The corrected precondition resolved the failed test; no missing-condom product fault was found or fixed during the release.
+
+| Released check | Observed | Exit | Evidence |
+|---|---|---|---|
+| Nine focused unit files | 350/350 | 0 | resume-1-focused.txt |
+| Lint | no errors | 0 | resume-1-lint.txt |
+| Workspace typecheck | 0 errors, 0 warnings | 0 | resume-1-typecheck.txt |
+| Normal UI build | successful; same production assets | 0 | resume-1-ui-build.txt |
+| Same three browser files | 63/63, trace off | 0 | resume-1-browser.txt |
+| Pre-push scoped secret/email scan | zero pattern hits | 0 | resume-1-secret-scan.json |
+| Product commit and immediate push | d0071a2da8b84918e6dafcab3c9227ae8aa4d2ce | 0 | commit-product.txt, push.txt |
+
+The C4_E11 fix is included in the product commit, as the release permits; no amend or separate fix commit. Four branch commits, in order: 84b3c44e (C4.1 tests), 6583db36 (C4.1 product), 1a6a8118 (C4.2 tests), d0071a2d (C4.2 product plus the released C4_E11-only fix).
+
+Final tree: a5d269c778130c73ba947c11421e6b0887dae69b. It differs from the supplied product tree 6fb00d11b1629eb32abc588155fda2f2c7f4f98b because of the approved slot-count and known browser corrections, the named gap tests, the Magic Book refusal selector improvement, and the released deterministic C4_E11 precondition. It differs from held tree 04260c2161b7f070d75f8014af836bb58f700506 only in C4_E11. Original candidate.patch and staged-product.patch remain the HOLD snapshots; resume-1-candidate.patch preserves the final full diff from c2611a75.
+
+All original gates 1–7 and 5,729/5,729 full-unit results are preserved at the held candidate; product source is identical after the test-only release. As explicitly authorized, only focused unit, lint, typecheck, normal UI build and the same three browser files were repeated. No full smoke or independent final-head review is claimed. The relay must run its exact-head checks and review before opening the PR.
+
+
+## Delivery proof
+
+Final head: d0071a2da8b84918e6dafcab3c9227ae8aa4d2ce. Final tree: a5d269c778130c73ba947c11421e6b0887dae69b. Remote head equals final head; worktree clean.
+
+Original gates 1–7 tested the held candidate tree 04260c2161b7f070d75f8014af836bb58f700506. The relay then authorized a test-only C4_E11 fix, nine focused files, lint, typecheck, normal UI build and one additional three-file browser run. Those resumed logs record the final candidate tree; product source is unchanged from the full-gate run. No full-unit or full-smoke run at the final committed head is claimed. The relay must still run exact-head review and full smoke; neither is claimed here.
+
+Reused execution worktree retained with tooling and pushed results. No new worktree. Storage reclaimed: 0 bytes. No PR action, merge, force, amend, stash, reset, clean or manual deletion.

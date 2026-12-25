@@ -1,0 +1,147 @@
+{
+  "start": "2026-12-25T04:02:59.544Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "test:smoke",
+    "--",
+    "tests/e2e/npc-items.spec.ts",
+    "tests/e2e/items.spec.ts",
+    "tests/e2e/npc-sheet.spec.ts",
+    "--trace",
+    "off",
+    "--output",
+    "C:/Users/ADMIN/.t3/local-drafts/p6c-c4/part-2/browser-results-resume-1"
+  ],
+  "head": "1a6a81187dab0f9a8bb6dd379f5ec5bb5860a18f",
+  "tree": "7196c284be4c44de3cb2e905133e432c06b0936e",
+  "indexTree": "a5d269c778130c73ba947c11421e6b0887dae69b"
+}
+
+> build-settlement@0.1.0 pretest:smoke
+> npm run build:regression --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 build:regression
+> vite build regression --config vite.config.ts --outDir dist
+
+vite v6.4.6 building for production...
+transforming...
+✓ 379 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.45 kB │ gzip:   0.31 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/DrugStorePanel-vEbwqXxR.css           0.54 kB │ gzip:   0.30 kB
+dist/assets/NpcGiftPanel-BL2aPRnA.css             0.59 kB │ gzip:   0.32 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-QsmxE9M5.css            2.19 kB │ gzip:   0.79 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/NpcSheet-DOtKQe1P.css                 9.19 kB │ gzip:   2.03 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-DiN81CbE.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/DrugStorePanel-UwE5g-82.js            2.13 kB │ gzip:   1.13 kB
+dist/assets/NpcGiftPanel-cnzjYiIX.js              2.29 kB │ gzip:   1.16 kB
+dist/assets/MarketPanel-C4qqqYCN.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-CrlPB6QM.js                  5.06 kB │ gzip:   1.90 kB
+dist/assets/WorkshopPanel-BqlEqhxJ.js             8.10 kB │ gzip:   3.32 kB
+dist/assets/AcquisitionPanel-CG8It7cA.js          9.45 kB │ gzip:   3.79 kB
+dist/assets/EquipmentView-CDz9eSVl.js            11.95 kB │ gzip:   5.08 kB
+dist/assets/MansionPanel-DHBx-IPX.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/SoloWeekReport-ByrxYCiW.js           39.99 kB │ gzip:  12.24 kB
+dist/assets/NpcSheet-c6ObmNU-.js                 64.86 kB │ gzip:  21.91 kB
+dist/assets/index-B30bd4eP.js                   707.96 kB │ gzip: 226.25 kB
+✓ built in 3.21s
+
+> build-settlement@0.1.0 test:smoke
+> playwright test tests/e2e/npc-items.spec.ts tests/e2e/items.spec.ts tests/e2e/npc-sheet.spec.ts --trace off --output C:/Users/ADMIN/.t3/local-drafts/p6c-c4/part-2/browser-results-resume-1
+
+
+Running 63 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state (1.2s)
+  ok  2 [chromium] › tests\e2e\items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects (532ms)
+  ok  3 [chromium] › tests\e2e\items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels (711ms)
+  ok  4 [chromium] › tests\e2e\items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect (2.0s)
+  ok  5 [chromium] › tests\e2e\items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell (1.2s)
+  ok  6 [chromium] › tests\e2e\items.spec.ts:104:1 › C2 claims temporary storage through the command path (676ms)
+  ok  7 [chromium] › tests\e2e\items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health (924ms)
+  ok  8 [chromium] › tests\e2e\items.spec.ts:120:1 › D4 Drug Store sells care items for NPCs, lists them apart and explains a refused purchase (674ms)
+  ok  9 [chromium] › tests\e2e\items.spec.ts:136:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards (1.3s)
+  ok 10 [chromium] › tests\e2e\items.spec.ts:142:1 › C2 health line and wounds death letter use the exact approved copy (538ms)
+  ok 11 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility equipment at 1280 (2.4s)
+  ok 12 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility market at 1280 (1.6s)
+  ok 13 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility potions at 1280 (1.6s)
+  ok 14 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility letters at 1280 (1.7s)
+  ok 15 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility equipment at 1600 (3.5s)
+  ok 16 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility market at 1600 (3.6s)
+  ok 17 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility potions at 1600 (4.0s)
+  ok 18 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility letters at 1600 (4.5s)
+C1 attempt 3 Farm proof {"effective":57,"percent":1,"extraWheat":40,"visibleWheatDelta":"0.04"}
+  ok 19 [chromium] › tests\e2e\items.spec.ts:200:1 › C1 card preview and keyboard equip on a posted NPC change the next report (6.0s)
+  ok 20 [chromium] › tests\e2e\items.spec.ts:230:1 › C1 Destroy confirms, cancels and accepts with the keyboard (6.7s)
+  ok 21 [chromium] › tests\e2e\items.spec.ts:240:1 › Review F1 Destroy restores keyboard focus after removal, Cancel and Escape (8.7s)
+  ok 22 [chromium] › tests\e2e\items.spec.ts:261:1 › D3_E01 basic set, outfit card and exposure at 1280px (8.6s)
+  ok 23 [chromium] › tests\e2e\npc-items.spec.ts:18:3 › C4 worn items at 1280px › C4_E01 the keyboard reaches six intimate slots, and a piece shows its weekly effect before and after (9.0s)
+  ok 24 [chromium] › tests\e2e\npc-items.spec.ts:29:3 › C4 worn items at 1280px › C4_E02 the Player has no intimate slots (7.3s)
+  ok 25 [chromium] › tests\e2e\npc-items.spec.ts:33:3 › C4 worn items at 1280px › C4_E03 the region card names the piece and warns before it starts to wear the part (8.4s)
+  ok 26 [chromium] › tests\e2e\npc-items.spec.ts:39:3 › C4 worn items at 1280px › C4_E05 potions and books show their effect and the refusal of the game, and the focus stays in the panel (8.8s)
+  ok 27 [chromium] › tests\e2e\npc-items.spec.ts:49:3 › C4 worn items at 1280px › C4_E06 Intimacy and a request offer "No condom" first and use the chosen one (9.2s)
+  ok 28 [chromium] › tests\e2e\npc-items.spec.ts:60:3 › C4 worn items at 1280px › C4_E07 the Drug Store sells its goods and its shelf, and items for NPCs have no Use button (7.3s)
+  ok 29 [chromium] › tests\e2e\npc-items.spec.ts:70:3 › C4 worn items at 1280px › C4_E08 one Escape closes the Actions tip first and the body card second (4.7s)
+  ok 30 [chromium] › tests\e2e\npc-items.spec.ts:75:3 › C4 worn items at 1280px › C4_E09 the sheet names the rise of her Lust and why she smells of desire (4.3s)
+  ok 31 [chromium] › tests\e2e\npc-items.spec.ts:79:3 › C4 worn items at 1280px › C4_E10 Mouth repeats the gag refusal for an action and a request (4.3s)
+  ok 32 [chromium] › tests\e2e\npc-items.spec.ts:96:3 › C4 worn items at 1280px › C4_E11 a request forgets a condom consumed by another action (3.9s)
+  ok 33 [chromium] › tests\e2e\npc-items.spec.ts:118:3 › C4 worn items at 1280px › C4_E12 the Magic Book shows a used-book refusal before a skill is chosen (3.6s)
+  ok 34 [chromium] › tests\e2e\npc-items.spec.ts:18:3 › C4 worn items at 1600px › C4_E01 the keyboard reaches six intimate slots, and a piece shows its weekly effect before and after (4.0s)
+  ok 35 [chromium] › tests\e2e\npc-items.spec.ts:29:3 › C4 worn items at 1600px › C4_E02 the Player has no intimate slots (3.1s)
+  ok 36 [chromium] › tests\e2e\npc-items.spec.ts:33:3 › C4 worn items at 1600px › C4_E03 the region card names the piece and warns before it starts to wear the part (4.2s)
+  ok 37 [chromium] › tests\e2e\npc-items.spec.ts:39:3 › C4 worn items at 1600px › C4_E05 potions and books show their effect and the refusal of the game, and the focus stays in the panel (3.0s)
+  ok 38 [chromium] › tests\e2e\npc-items.spec.ts:49:3 › C4 worn items at 1600px › C4_E06 Intimacy and a request offer "No condom" first and use the chosen one (3.5s)
+  ok 39 [chromium] › tests\e2e\npc-items.spec.ts:60:3 › C4 worn items at 1600px › C4_E07 the Drug Store sells its goods and its shelf, and items for NPCs have no Use button (3.6s)
+  ok 40 [chromium] › tests\e2e\npc-items.spec.ts:70:3 › C4 worn items at 1600px › C4_E08 one Escape closes the Actions tip first and the body card second (3.4s)
+  ok 41 [chromium] › tests\e2e\npc-items.spec.ts:75:3 › C4 worn items at 1600px › C4_E09 the sheet names the rise of her Lust and why she smells of desire (3.6s)
+  ok 42 [chromium] › tests\e2e\npc-items.spec.ts:79:3 › C4 worn items at 1600px › C4_E10 Mouth repeats the gag refusal for an action and a request (4.4s)
+  ok 43 [chromium] › tests\e2e\npc-items.spec.ts:96:3 › C4 worn items at 1600px › C4_E11 a request forgets a condom consumed by another action (5.2s)
+  ok 44 [chromium] › tests\e2e\npc-items.spec.ts:118:3 › C4 worn items at 1600px › C4_E12 the Magic Book shows a used-book refusal before a skill is chosen (5.1s)
+  ok 45 [chromium] › tests\e2e\npc-items.spec.ts:129:3 › C4 worn items by touch at 375px › C4_E04 every intimate slot is a target of 44 px inside the page (5.3s)
+  ok 46 [chromium] › tests\e2e\npc-sheet.spec.ts:88:3 › NPC sheet at 1280px › Profile shows life origin, ageing, hobbies, traits and affection (5.8s)
+  ok 47 [chromium] › tests\e2e\npc-sheet.spec.ts:118:3 › NPC sheet at 1280px › Skills shows the five scores and independent Not working status (4.6s)
+  ok 48 [chromium] › tests\e2e\npc-sheet.spec.ts:147:3 › NPC sheet at 1280px › 18+ shows the Mind marker and approved numeric rows (4.1s)
+  ok 49 [chromium] › tests\e2e\npc-sheet.spec.ts:184:3 › NPC sheet at 1280px › History shows grouped counters and all twenty recent events (4.6s)
+  ok 50 [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1280px › NPC sheet has one tab stop and linked keyboard panels (5.3s)
+  ok 51 [chromium] › tests\e2e\npc-sheet.spec.ts:245:3 › NPC sheet at 1280px › Weekly report renders the three NPC life outcomes and keeps full parity (7.1s)
+  ok 52 [chromium] › tests\e2e\npc-sheet.spec.ts:88:3 › NPC sheet at 1600px › Profile shows life origin, ageing, hobbies, traits and affection (6.3s)
+  ok 53 [chromium] › tests\e2e\npc-sheet.spec.ts:118:3 › NPC sheet at 1600px › Skills shows the five scores and independent Not working status (5.5s)
+  ok 54 [chromium] › tests\e2e\npc-sheet.spec.ts:147:3 › NPC sheet at 1600px › 18+ shows the Mind marker and approved numeric rows (5.2s)
+  ok 55 [chromium] › tests\e2e\npc-sheet.spec.ts:184:3 › NPC sheet at 1600px › History shows grouped counters and all twenty recent events (4.7s)
+  ok 56 [chromium] › tests\e2e\npc-sheet.spec.ts:207:3 › NPC sheet at 1600px › NPC sheet has one tab stop and linked keyboard panels (4.6s)
+  ok 57 [chromium] › tests\e2e\npc-sheet.spec.ts:245:3 › NPC sheet at 1600px › Weekly report renders the three NPC life outcomes and keeps full parity (4.6s)
+  ok 58 [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1280px › NPC sheet measured accessibility at 1280px (3.3s)
+  ok 59 [chromium] › tests\e2e\npc-sheet.spec.ts:334:3 › NPC sheet accessibility at 1600px › NPC sheet measured accessibility at 1600px (2.6s)
+  ok 60 [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 320px › NPC sheet and NPC life report reflow at 320px (2.3s)
+  ok 61 [chromium] › tests\e2e\npc-sheet.spec.ts:377:3 › NPC sheet reflow at 375px › NPC sheet and NPC life report reflow at 375px (1.6s)
+  ok 62 [chromium] › tests\e2e\npc-sheet.spec.ts:424:3 › D2a Letters at 1280px › real End Week shows the exact Household harassment sentence without horizontal overflow (1.3s)
+  ok 63 [chromium] › tests\e2e\npc-sheet.spec.ts:424:3 › D2a Letters at 1600px › real End Week shows the exact Household harassment sentence without horizontal overflow (1.3s)
+
+  63 passed (4.4m)
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:10600) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:32296) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+{"end":"2026-12-25T04:07:27.404Z","exitCode":0}

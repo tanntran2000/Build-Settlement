@@ -1,0 +1,51 @@
+{
+  "start": "2026-12-25T04:01:55.695Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "git",
+  "args": [
+    "diff",
+    "--cached",
+    "--",
+    "tests/e2e/npc-items.spec.ts"
+  ],
+  "head": "1a6a81187dab0f9a8bb6dd379f5ec5bb5860a18f",
+  "tree": "7196c284be4c44de3cb2e905133e432c06b0936e",
+  "indexTree": "a5d269c778130c73ba947c11421e6b0887dae69b"
+}
+diff --git a/tests/e2e/npc-items.spec.ts b/tests/e2e/npc-items.spec.ts
+index 8bb66491..b0226349 100644
+--- a/tests/e2e/npc-items.spec.ts
++++ b/tests/e2e/npc-items.spec.ts
+@@ -94,16 +94,26 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
+     await keyActivate(page, accept); expect(await exportLife(page)).toStrictEqual(s);
+   });
+   test('C4_E11 a request forgets a condom consumed by another action', async ({ page }) => {
+-    const s = await openNtr(page, fixture((state, npc) => { hold(state, 'condom', 'condom'); npc.household.notice = 'request'; })), npc = s.npcs[0];
+-    const [condom, remaining] = s.city.society!.items.consumables.slice(-2), notice = ntrSheet(page).getByRole('group', { name: 'Notice for ' + npc.character.name, exact: true });
++    const ready = fixture((state, npc) => {
++      hold(state, 'condom', 'condom'); npc.household.notice = 'request'; npc.ntr = core.emptyNtr();
++      Object.assign(npc.character.relationshipToPlayer, { affection: 100, attraction: 100, resentment: 0 });
++      Object.assign(npc.life, { lust: 100, stress: 0 }); npc.household.obedience = 100;
++    }), [condom, remaining] = ready.city.society!.items.consumables.slice(-2);
++    const expected = ntrAct(ready, 'NPC_ACTION', { npcId: ready.npcs[0].character.id, action: 'intimacy', part: 'hand', condom: condom.id }).next;
++    expect(expected.player.actions.entries.at(-1)?.outcome).toBe('done'); expect(expected.player.actions.pending).toBeNull();
++    expect(ready.city.society!.items.consumables.filter(item => item.defId === 'condom')).toHaveLength(2);
++    expect(expected.city.society!.items.consumables.filter(item => item.defId === 'condom')).toHaveLength(1);
++    expect(expected.city.society!.items.consumables.some(item => item.id === condom.id)).toBe(false);
++    const s = await openNtr(page, ready), npc = s.npcs[0], notice = ntrSheet(page).getByRole('group', { name: 'Notice for ' + npc.character.name, exact: true });
+     await notice.getByLabel('Condom', { exact: true }).selectOption(String(condom.id));
+     const actions = page.getByRole('region', { name: 'Actions for ' + npc.character.name, exact: true });
+     await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+     await actions.getByLabel('Condom', { exact: true }).selectOption(String(condom.id));
+     await keyActivate(page, actions.getByRole('button', { name: 'Continue (1 action)', exact: true }));
+-    await expect(notice.getByLabel('Condom', { exact: true })).toHaveValue('');
++    await expect(notice.getByLabel('Condom', { exact: true }).locator('option')).toHaveText(['No condom', 'Condom (1)']);
+     expect(await notice.getByLabel('Condom', { exact: true }).locator('option').evaluateAll(nodes => nodes.map(node => (node as HTMLOptionElement).value))).toEqual(['', String(remaining.id)]);
+-    expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'NPC_ACTION', { npcId: npc.character.id, action: 'intimacy', part: 'hand', condom: condom.id }).next);
++    await expect(notice.getByLabel('Condom', { exact: true })).toHaveValue('');
++    expect(await exportLife(page)).toStrictEqual(expected);
+   });
+   test('C4_E12 the Magic Book shows a used-book refusal before a skill is chosen', async ({ page }) => {
+     const s = await openNtr(page, fixture((state, npc) => { hold(state, 'magic-book'); npc.condition.bookWeek = state.city.world.week; }));
+
+{"end":"2026-12-25T04:01:55.849Z","exitCode":0}
