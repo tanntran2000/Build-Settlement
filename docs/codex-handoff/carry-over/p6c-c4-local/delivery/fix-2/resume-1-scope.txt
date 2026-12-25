@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-25T08:05:55.940Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Users/ADMIN/.t3/local-drafts/p6c-c4/fix-2/resume-1.cjs",
+    "audit"
+  ],
+  "head": "93968921149956c91da7480d4b6c014c8256ac8e",
+  "tree": "f0122acfb6121f0d1389bcf1a3d705ea19c01791",
+  "indexTree": "1d913236875ef593be7821d8c810b280a533e94a"
+}
+{
+  "utc": "2026-12-25T08:05:56.287Z",
+  "heldTree": "5e9fe3c3f85dda4c16f73297af6d6eb100b901a3",
+  "candidateTree": "1d913236875ef593be7821d8c810b280a533e94a",
+  "changed": [
+    "tests/e2e/npc-items.spec.ts"
+  ],
+  "removed": [
+    "-    expect(await exportLife(page)).toStrictEqual(loaded.next);"
+  ],
+  "added": [
+    "+    expect(await exportLife(page)).toStrictEqual(JSON.parse(JSON.stringify(loaded.next)));"
+  ],
+  "productDelta": "",
+  "passed": true
+}
+
+{"utc":"2026-12-25T08:05:56.335Z","exitCode":0}

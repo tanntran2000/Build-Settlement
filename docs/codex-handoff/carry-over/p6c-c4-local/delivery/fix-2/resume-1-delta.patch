@@ -1,0 +1,13 @@
+diff --git a/tests/e2e/npc-items.spec.ts b/tests/e2e/npc-items.spec.ts
+index 89071028..e0acf8c1 100644
+--- a/tests/e2e/npc-items.spec.ts
++++ b/tests/e2e/npc-items.spec.ts
+@@ -195,7 +195,7 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
+     await importLife(page, ntrCodec(second)); await go(page, 'city'); await expect(shelf).toBeVisible();
+     await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
+     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
+-    expect(await exportLife(page)).toStrictEqual(loaded.next);
++    expect(await exportLife(page)).toStrictEqual(JSON.parse(JSON.stringify(loaded.next)));
+   });
+ });
+ test.describe('C4 worn items by touch at 375px', () => {

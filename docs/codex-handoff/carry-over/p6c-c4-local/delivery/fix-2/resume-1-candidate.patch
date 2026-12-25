@@ -1,0 +1,172 @@
+diff --git a/packages/ui/src/__tests__/npc-gear-view.test.ts b/packages/ui/src/__tests__/npc-gear-view.test.ts
+index e9864079..af36b9f5 100644
+--- a/packages/ui/src/__tests__/npc-gear-view.test.ts
++++ b/packages/ui/src/__tests__/npc-gear-view.test.ts
+@@ -23,9 +23,9 @@ const region = (s: S, id: string) => npcBodyMapView(s, s.npcs[0].character.id)!.
+ 
+ it('C4_V01 says what a piece would do to this NPC in a week', () => {
+   const s = game(), { name } = s.npcs[0].character;
+-  expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +2 a week · Stress +2 a week · may take it off (25%)`);
+-  expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: Stress +1 a week · may take it off (25%)`);
+-  expect(line(s, 'mouth-gag')).toBe(`Alone on ${name}: Arousal +1 a week · Stress +2 a week · Obedience +1 a week · may take it off (25%)`);
++  expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +2 a week · Stress +2 a week · may take it off (about 25%)`);
++  expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: Stress +1 a week · may take it off (about 25%)`);
++  expect(line(s, 'mouth-gag')).toBe(`Alone on ${name}: Arousal +1 a week · Stress +2 a week · Obedience +1 a week · may take it off (about 25%)`);
+   s.npcs[0].life.mind = 80; expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +3 a week`); expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: no weekly change`);
+   expect(line(s, 'common-ring-npc')).toBeNull(); expect(gearLine(s, s.player.character.id, { id: 1, defId: 'dildo' })).toBeNull();
+ });
+@@ -77,12 +77,12 @@ it('C4_V17 one combined line follows gearWeek caps and rounding, with one shared
+   const pieces = [wear(s, 'nipple', 'gem-barbell', 16), wear(s, 'anus', 'gem-buttplug'), wear(s, 'vagina', 'dildo'), wear(s, 'mouth', 'mouth-gag')];
+   for (const [mind, arousal, stress] of [[80, 8, 0], [20, 7, 6]] as const) {
+     npc.life.mind = mind; const values = core.gearWeek(s, npc); expect(values).toEqual({ arousal, stress, obedience: 1 });
+-    const text = `All intimate pieces on ${name}: Arousal +${values.arousal} a week${values.stress ? ` · Stress +${values.stress} a week` : ''} · Obedience +${values.obedience} a week${mind === 20 ? ' · may take one piece off (25%)' : ''}`;
++    const text = `All intimate pieces on ${name}: Arousal +${values.arousal} a week${values.stress ? ` · Stress +${values.stress} a week` : ''} · Obedience +${values.obedience} a week${mind === 20 ? ' · may take one piece off (about 25%)' : ''}`;
+     expect(allGearLine(s, id)).toBe(text);
+     for (const piece of pieces) expect(gearLine(s, id, piece, false)).not.toContain('may take');
+   }
+   const bra = game(), braNpc = bra.npcs[0]; wear(bra, 'bra', 'lace-bra');
+-  expect(allGearLine(bra, braNpc.character.id)).toBe(`All intimate pieces on ${braNpc.character.name}: Stress +1 a week · may take one piece off (25%)`);
++  expect(allGearLine(bra, braNpc.character.id)).toBe(`All intimate pieces on ${braNpc.character.name}: Stress +1 a week · may take one piece off (about 25%)`);
+   braNpc.life.mind = 80; expect(allGearLine(bra, braNpc.character.id)).toBe(`All intimate pieces on ${braNpc.character.name}: no weekly change`);
+ });
+ it('C4_V18 the third-week warning distinguishes wear below and at the gear cap', () => {
+diff --git a/packages/ui/src/__tests__/npc-gift-view.test.ts b/packages/ui/src/__tests__/npc-gift-view.test.ts
+index 06d8d42e..d7b1a3fc 100644
+--- a/packages/ui/src/__tests__/npc-gift-view.test.ts
++++ b/packages/ui/src/__tests__/npc-gift-view.test.ts
+@@ -136,3 +136,26 @@ it('C4_V20 held Money supplements rather than replaces the game refusal', () =>
+   const description = described.map(key => plainText(html.match(new RegExp(`<p[^>]*id="${key}"[^>]*>(.*?)</p>`, 's'))![1])).join(' ');
+   expect(description).toContain(refusal.message); expect(description).toContain('4 Money is held until the robbery is answered.');
+ });
++it('C4_V21 sold shelf rows stay in their own world when another empty shelf is loaded', () => {
++  const games = [42, 109].map(seed => {
++    let s = town(seed); s.player.purse.moneyMilli = 100_000;
++    s.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
++    expect(s.city.world.week).toBe(1); expect(s.city.society!.items.drugShelf).toHaveLength(4);
++    const original = s.city.society!.items.drugShelf.map(offer => offer.defId); let kept = drugShelfRows(s, 'slum-1');
++    for (let count = 0; count < 4; count++) {
++      const key = kept.rows.find(row => !row.sold)!.key;
++      const result = executeCharacterLifeCommand(s, { type: 'BUY_SHELF', expectedRevision: s.city.revision, tileId: 'slum-1', offerIndex: 0 });
++      expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message); s = result.next;
++      kept = drugShelfRows(s, 'slum-1', kept, key);
++    }
++    expect(s.city.society!.items.drugShelf).toEqual([]); expect(kept.rows.map(row => row.defId)).toEqual(original);
++    return { s, kept, original };
++  }), [first, second] = games;
++  expect(first.original).not.toEqual(second.original);
++  expect(first.s.city.world.worldMetadata.worldSeed).not.toBe(second.s.city.world.worldMetadata.worldSeed);
++  expect(drugGoods(first.s, 'slum-1', first.kept).shelf!.map(row => row.reason)).toEqual(['Sold', 'Sold', 'Sold', 'Sold']);
++  expect(drugGoods(second.s, 'slum-1').shelf).toEqual([]);
++  expect(drugGoods(second.s, 'slum-1', first.kept).shelf).toEqual([]);
++  expect(drugShelfRows(second.s, 'slum-1', first.kept).rows).toEqual([]);
++  expect(drugGoods(first.s, 'slum-1', first.kept).shelf!.map(row => row.reason)).toEqual(['Sold', 'Sold', 'Sold', 'Sold']);
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 2def88ba..18b5b38b 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -23,7 +23,7 @@ const gearText = (parts: string[]) => parts.length ? parts.join(' · ') : 'no we
+ export function gearLine(s:CharacterLifeSessionState,id:string,item:ItemInstance,chance=true):string|null {
+   const {intimate,slot}=ITEM_CATALOG[item.defId], npc=intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc||!intimate||!slot)return null;
+   const parts=gearEffects(gearWeek(s,npc,[{slot,item,intimate}]));
+-  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (${takeOffPercent(npc,'takeOff')}%)`);
++  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (about ${takeOffPercent(npc,'takeOff')}%)`);
+   return `Alone on ${npc.character.name}: ${gearText(parts)}`;
+ }
+ // Rounding, caps and the one removal roll apply to the whole worn group.
+@@ -31,7 +31,7 @@ export function allGearLine(s:CharacterLifeSessionState,id:string):string|null {
+   const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
+   const pieces=wornGear(s,npc);if(!pieces.length)return null;
+   const parts=gearEffects(gearWeek(s,npc,pieces));
+-  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (${takeOffPercent(npc,'takeOff')}%)`);
++  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (about ${takeOffPercent(npc,'takeOff')}%)`);
+   return `All intimate pieces on ${npc.character.name}: ${gearText(parts)}`;
+ }
+ export function itemPresentation(d: ItemDefinition) {
+diff --git a/packages/ui/src/npc-gift-view.ts b/packages/ui/src/npc-gift-view.ts
+index f8d081ed..8ad76060 100644
+--- a/packages/ui/src/npc-gift-view.ts
++++ b/packages/ui/src/npc-gift-view.ts
+@@ -27,16 +27,16 @@ export function giveChoices(session: CharacterLifeSessionState, npcId: string):
+ }
+ 
+ export interface ShopGood { key: string; defId: string; priceMilli: number; line: string | null; reason: string | null; type: 'BUY_DRUG' | 'BUY_SHELF'; fields: Record<string, unknown> }
+-export interface DrugShelfRows { week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
+-// Keep sold rows only while the remaining rows still describe this week's actual shelf.
++export interface DrugShelfRows { worldSeed: number; week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
++// Keep sold rows only while they belong to this world and still describe this week's actual shelf.
+ export function drugShelfRows(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null, boughtKey?: string): DrugShelfRows {
+-  const week = session.city.world.week, offers = session.city.society!.items.drugShelf;
+-  if (previous?.week === week && previous.tileId === tileId) {
++  const { week, worldMetadata: { worldSeed } } = session.city.world, offers = session.city.society!.items.drugShelf;
++  if (previous?.worldSeed === worldSeed && previous.week === week && previous.tileId === tileId) {
+     const rows = previous.rows.map(row => row.key === boughtKey ? { ...row, sold: true } : row), unsold = rows.filter(row => !row.sold);
+     if (unsold.length === offers.length && unsold.every((row, index) => row.defId === offers[index].defId && row.priceMilli === offers[index].priceMilli))
+-      return { week, tileId, rows };
++      return { worldSeed, week, tileId, rows };
+   }
+-  return { week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
++  return { worldSeed, week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
+ }
+ // The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
+ export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; shelf: ShopGood[] | null } {
+diff --git a/tests/e2e/npc-items.spec.ts b/tests/e2e/npc-items.spec.ts
+index 44aebad1..e0acf8c1 100644
+--- a/tests/e2e/npc-items.spec.ts
++++ b/tests/e2e/npc-items.spec.ts
+@@ -1,6 +1,8 @@
+ import { expect, test, type Page } from '@playwright/test';
+ import * as core from '@haven/core';
+-import { exportLife, go, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
++import { exportLife, go, importLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
++import { town } from '../../packages/simulation/src/__tests__/acquisition-fixture.js';
++import { prepareCharacterLifeLoad } from '../../packages/ui/src/character-life-session.js';
+ import { bodyCard, bodyDot, bodyPanel, ntrAct, ntrBodyFixture, ntrCodec, ntrSheet, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
+ 
+ const SLOTS = ['Nipple', 'Vagina', 'Anus', 'Mouth', 'Bra', 'Panties'];
+@@ -20,12 +22,12 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
+     const group = panel.getByRole('group', { name: 'Intimate', exact: true }); await expect(group.getByRole('button')).toHaveCount(6);
+     for (const slot of SLOTS) await tabTo(page, group.getByRole('button', { name: slot + ' Empty', exact: true }));
+     await keyActivate(page, group.getByRole('button', { name: 'Anus Empty', exact: true })); await expect(panel.getByRole('article')).toHaveCount(1);
+-    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `Alone on ${name}: Arousal +1 a week · Stress +2 a week · may take it off (25%)`;
++    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `Alone on ${name}: Arousal +1 a week · Stress +2 a week · may take it off (about 25%)`;
+     await expect(card).toContainText('Toy · Arousal 2 a week'); await expect(card.getByText(effect, { exact: true })).toBeVisible(); await expect(card).not.toContainText('Before → After');
+     await keyActivate(page, card.getByRole('button', { name: 'Equip', exact: true })); await expect(group.getByRole('button', { name: 'Anus Buttplug', exact: true })).toBeVisible();
+     const worn = panel.getByRole('region', { name: 'Effective skills', exact: true });
+     await expect(worn.getByText(`Alone on ${name}: Arousal +1 a week · Stress +2 a week`, { exact: true })).toBeVisible();
+-    await expect(worn.getByText(`All intimate pieces on ${name}: Arousal +1 a week · Stress +2 a week · may take one piece off (25%)`, { exact: true })).toBeVisible();
++    await expect(worn.getByText(`All intimate pieces on ${name}: Arousal +1 a week · Stress +2 a week · may take one piece off (about 25%)`, { exact: true })).toBeVisible();
+     const itemId = s.city.society!.items.inventory[0].id; expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'EQUIP_ITEM', { characterId: id, itemId }).next);
+   });
+   test('C4_E02 the Player has no intimate slots', async ({ page }) => {
+@@ -171,6 +173,30 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
+     const exported = await exportLife(page); expect(exported.player.purse.moneyMilli).toBe(8_000); expect(exported.player.purse.robbery?.excessMilli).toBe(4_000);
+     expect(exported).toStrictEqual(ntrAct(s, 'BUY_SHELF', { tileId: 'slum-1', offerIndex }).next);
+   });
++  test('C4_E17 loading another world clears the previous shelf Sold rows', async ({ page }) => {
++    const saves = [42, 109].map(seed => {
++      const s = town(seed); s.player.purse.moneyMilli = 100_000;
++      s.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
++      expect(s.city.world.week).toBe(1); expect(s.city.society!.items.drugShelf).toHaveLength(4); return ntrCodec(s);
++    });
++    let second = saves[1]; for (let count = 0; count < 4; count++) second = ntrAct(second, 'BUY_SHELF', { tileId: 'slum-1', offerIndex: 0 }).next;
++    expect(second.city.society!.items.drugShelf).toEqual([]);
++    expect(saves[0].city.world.worldMetadata.worldSeed).not.toBe(second.city.world.worldMetadata.worldSeed);
++    await page.goto('/?mode=world-life'); await importLife(page, saves[0]); await go(page, 'city');
++    await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
++    const shelf = page.getByRole('region', { name: 'Weekly shelf', exact: true });
++    for (let index = 0; index < 4; index++) {
++      await keyActivate(page, shelf.getByRole('listitem').nth(index).getByRole('button'));
++      await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${3 - index} remaining`);
++    }
++    await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(4);
++    const live = await exportLife(page), loaded = prepareCharacterLifeLoad(live, second, live.city.revision);
++    expect(loaded.success).toBe(true); if (!loaded.success) throw Error(loaded.error.message);
++    await importLife(page, ntrCodec(second)); await go(page, 'city'); await expect(shelf).toBeVisible();
++    await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
++    await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
++    expect(await exportLife(page)).toStrictEqual(JSON.parse(JSON.stringify(loaded.next)));
++  });
+ });
+ test.describe('C4 worn items by touch at 375px', () => {
+   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
