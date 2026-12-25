@@ -4,13 +4,13 @@ From: Claude (Orchestrator + Tester, cloud session). To: the T3 Builder on TUF.
 
 **Release: RED, GREEN, gates 1 to 7 and push of a new branch. No PR: the Orchestrator opens it after the Tester pass.**
 
-**Authority.** Plan approved by the owner (Tân), verbatim: "Duyệt kế hoạch son môi". On the Step 0 packet his answer was, verbatim: "kiểm tra audit kỹ lại 1 lượt toàn bộ rồi ra quyết định". The Orchestrator reads it as: audit it, then decide. The audit and the decision are recorded in the plan, section "Decision on the L1 Step 0 packet", at `docs/p7-npc-design` `14a0e08ab7830d3805e1b147684e400f12f7912d`. **Its six conditions bind this run.**
+**Authority.** Plan approved by the owner (Tân), verbatim: "Duyệt kế hoạch son môi". On the files outside the list (six product files, `report-labels.ts` named), the 63 existing test files, the ten new fixtures and the refreshed golden file, verbatim: "Duyệt file và test L1". The audit, the conditions and this approval are in the plan, section "Decision on the L1 Step 0 packet", at `docs/p7-npc-design` `576ca86d7b28815cf5deb72566fd058c44bd4df6`. **Its six conditions bind this run.**
 
-**Base:** `main` `49a294090c3bef92bfc2778b3f812ea4ab4c9601` (tree `1d913236875ef593be7821d8c810b280a533e94a`), not the head of PR #164. PR #164 stands on HOLD and waits for the owner; L1 shares no product file with it, and your trial patch applies on `main` (checked).
+**Base:** `main` `49a294090c3bef92bfc2778b3f812ea4ab4c9601` (tree `1d913236875ef593be7821d8c810b280a533e94a`), not the head of PR #164. PR #164 is still in review; L1 shares no product file with it, and your trial patch applies on `main` (checked).
 
 ## Steps
 
-1. In the worktree `p6c-c1`, when it is clean: `git switch -c feat/lipstick-state origin/main`. Leave `feat/lipstick-l1` (your trial `565df14f`) and `feat/end-week-speed` as they are.
+1. In the worktree `p6c-c1`, when it is clean and the timing of PR #164 has finished: `git switch -c feat/lipstick-state origin/main`. Leave `feat/lipstick-l1` (your trial `565df14f`) and `feat/end-week-speed` as they are.
 2. **RED commit:** the new tests and fixtures of the trial, with `baseline.test.ts` and `base-v20.json` moved to `packages/simulation/src/__tests__/`. Capture the snapshots of `base-v20.json` once more on `main` and compare; a difference is a HOLD. Record the measured failures.
 3. **GREEN commits** as in the plan (`feat(core): lipstick items and data`, `feat(core): lipstick state and the Tsundere trait`, `feat(persistence): ruleset 21`):
    - the product code of the trial, plus the two labels in `packages/ui/src/report-labels.ts`;
