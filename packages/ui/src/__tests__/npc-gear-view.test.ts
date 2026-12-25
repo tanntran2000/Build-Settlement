@@ -23,9 +23,9 @@ const region = (s: S, id: string) => npcBodyMapView(s, s.npcs[0].character.id)!.
 
 it('C4_V01 says what a piece would do to this NPC in a week', () => {
   const s = game(), { name } = s.npcs[0].character;
-  expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +2 a week · Stress +2 a week · may take it off (25%)`);
-  expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: Stress +1 a week · may take it off (25%)`);
-  expect(line(s, 'mouth-gag')).toBe(`Alone on ${name}: Arousal +1 a week · Stress +2 a week · Obedience +1 a week · may take it off (25%)`);
+  expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +2 a week · Stress +2 a week · may take it off (about 25%)`);
+  expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: Stress +1 a week · may take it off (about 25%)`);
+  expect(line(s, 'mouth-gag')).toBe(`Alone on ${name}: Arousal +1 a week · Stress +2 a week · Obedience +1 a week · may take it off (about 25%)`);
   s.npcs[0].life.mind = 80; expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +3 a week`); expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: no weekly change`);
   expect(line(s, 'common-ring-npc')).toBeNull(); expect(gearLine(s, s.player.character.id, { id: 1, defId: 'dildo' })).toBeNull();
 });
@@ -77,12 +77,12 @@ it('C4_V17 one combined line follows gearWeek caps and rounding, with one shared
   const pieces = [wear(s, 'nipple', 'gem-barbell', 16), wear(s, 'anus', 'gem-buttplug'), wear(s, 'vagina', 'dildo'), wear(s, 'mouth', 'mouth-gag')];
   for (const [mind, arousal, stress] of [[80, 8, 0], [20, 7, 6]] as const) {
     npc.life.mind = mind; const values = core.gearWeek(s, npc); expect(values).toEqual({ arousal, stress, obedience: 1 });
-    const text = `All intimate pieces on ${name}: Arousal +${values.arousal} a week${values.stress ? ` · Stress +${values.stress} a week` : ''} · Obedience +${values.obedience} a week${mind === 20 ? ' · may take one piece off (25%)' : ''}`;
+    const text = `All intimate pieces on ${name}: Arousal +${values.arousal} a week${values.stress ? ` · Stress +${values.stress} a week` : ''} · Obedience +${values.obedience} a week${mind === 20 ? ' · may take one piece off (about 25%)' : ''}`;
     expect(allGearLine(s, id)).toBe(text);
     for (const piece of pieces) expect(gearLine(s, id, piece, false)).not.toContain('may take');
   }
   const bra = game(), braNpc = bra.npcs[0]; wear(bra, 'bra', 'lace-bra');
-  expect(allGearLine(bra, braNpc.character.id)).toBe(`All intimate pieces on ${braNpc.character.name}: Stress +1 a week · may take one piece off (25%)`);
+  expect(allGearLine(bra, braNpc.character.id)).toBe(`All intimate pieces on ${braNpc.character.name}: Stress +1 a week · may take one piece off (about 25%)`);
   braNpc.life.mind = 80; expect(allGearLine(bra, braNpc.character.id)).toBe(`All intimate pieces on ${braNpc.character.name}: no weekly change`);
 });
 it('C4_V18 the third-week warning distinguishes wear below and at the gear cap', () => {

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import * as core from '@haven/core';
-import { exportLife, go, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
+import { exportLife, go, importLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
+import { town } from '../../packages/simulation/src/__tests__/acquisition-fixture.js';
 import { bodyCard, bodyDot, bodyPanel, ntrAct, ntrBodyFixture, ntrCodec, ntrSheet, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
 
 const SLOTS = ['Nipple', 'Vagina', 'Anus', 'Mouth', 'Bra', 'Panties'];
@@ -20,12 +21,12 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
     const group = panel.getByRole('group', { name: 'Intimate', exact: true }); await expect(group.getByRole('button')).toHaveCount(6);
     for (const slot of SLOTS) await tabTo(page, group.getByRole('button', { name: slot + ' Empty', exact: true }));
     await keyActivate(page, group.getByRole('button', { name: 'Anus Empty', exact: true })); await expect(panel.getByRole('article')).toHaveCount(1);
-    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `Alone on ${name}: Arousal +1 a week · Stress +2 a week · may take it off (25%)`;
+    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `Alone on ${name}: Arousal +1 a week · Stress +2 a week · may take it off (about 25%)`;
     await expect(card).toContainText('Toy · Arousal 2 a week'); await expect(card.getByText(effect, { exact: true })).toBeVisible(); await expect(card).not.toContainText('Before → After');
     await keyActivate(page, card.getByRole('button', { name: 'Equip', exact: true })); await expect(group.getByRole('button', { name: 'Anus Buttplug', exact: true })).toBeVisible();
     const worn = panel.getByRole('region', { name: 'Effective skills', exact: true });
     await expect(worn.getByText(`Alone on ${name}: Arousal +1 a week · Stress +2 a week`, { exact: true })).toBeVisible();
-    await expect(worn.getByText(`All intimate pieces on ${name}: Arousal +1 a week · Stress +2 a week · may take one piece off (25%)`, { exact: true })).toBeVisible();
+    await expect(worn.getByText(`All intimate pieces on ${name}: Arousal +1 a week · Stress +2 a week · may take one piece off (about 25%)`, { exact: true })).toBeVisible();
     const itemId = s.city.society!.items.inventory[0].id; expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'EQUIP_ITEM', { characterId: id, itemId }).next);
   });
   test('C4_E02 the Player has no intimate slots', async ({ page }) => {
@@ -170,6 +171,28 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
     await expect(refused).toHaveAttribute('aria-disabled', 'true'); await expect(refused).toHaveAccessibleDescription('Not enough Money. 4 Money is held until the robbery is answered.');
     const exported = await exportLife(page); expect(exported.player.purse.moneyMilli).toBe(8_000); expect(exported.player.purse.robbery?.excessMilli).toBe(4_000);
     expect(exported).toStrictEqual(ntrAct(s, 'BUY_SHELF', { tileId: 'slum-1', offerIndex }).next);
+  });
+  test('C4_E17 loading another world clears the previous shelf Sold rows', async ({ page }) => {
+    const saves = [42, 109].map(seed => {
+      const s = town(seed); s.player.purse.moneyMilli = 100_000;
+      s.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
+      expect(s.city.world.week).toBe(1); expect(s.city.society!.items.drugShelf).toHaveLength(4); return ntrCodec(s);
+    });
+    let second = saves[1]; for (let count = 0; count < 4; count++) second = ntrAct(second, 'BUY_SHELF', { tileId: 'slum-1', offerIndex: 0 }).next;
+    expect(second.city.society!.items.drugShelf).toEqual([]);
+    expect(saves[0].city.world.worldMetadata.worldSeed).not.toBe(second.city.world.worldMetadata.worldSeed);
+    await page.goto('/?mode=world-life'); await importLife(page, saves[0]); await go(page, 'city');
+    await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
+    const shelf = page.getByRole('region', { name: 'Weekly shelf', exact: true });
+    for (let index = 0; index < 4; index++) {
+      await keyActivate(page, shelf.getByRole('listitem').nth(index).getByRole('button'));
+      await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${3 - index} remaining`);
+    }
+    await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(4);
+    await importLife(page, ntrCodec(second)); await go(page, 'city'); await expect(shelf).toBeVisible();
+    await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
+    await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
+    expect(await exportLife(page)).toStrictEqual(second);
   });
 });
 test.describe('C4 worn items by touch at 375px', () => {

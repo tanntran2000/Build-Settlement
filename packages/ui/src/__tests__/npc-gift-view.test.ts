@@ -136,3 +136,26 @@ it('C4_V20 held Money supplements rather than replaces the game refusal', () => 
   const description = described.map(key => plainText(html.match(new RegExp(`<p[^>]*id="${key}"[^>]*>(.*?)</p>`, 's'))![1])).join(' ');
   expect(description).toContain(refusal.message); expect(description).toContain('4 Money is held until the robbery is answered.');
 });
+it('C4_V21 sold shelf rows stay in their own world when another empty shelf is loaded', () => {
+  const games = [42, 109].map(seed => {
+    let s = town(seed); s.player.purse.moneyMilli = 100_000;
+    s.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
+    expect(s.city.world.week).toBe(1); expect(s.city.society!.items.drugShelf).toHaveLength(4);
+    const original = s.city.society!.items.drugShelf.map(offer => offer.defId); let kept = drugShelfRows(s, 'slum-1');
+    for (let count = 0; count < 4; count++) {
+      const key = kept.rows.find(row => !row.sold)!.key;
+      const result = executeCharacterLifeCommand(s, { type: 'BUY_SHELF', expectedRevision: s.city.revision, tileId: 'slum-1', offerIndex: 0 });
+      expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message); s = result.next;
+      kept = drugShelfRows(s, 'slum-1', kept, key);
+    }
+    expect(s.city.society!.items.drugShelf).toEqual([]); expect(kept.rows.map(row => row.defId)).toEqual(original);
+    return { s, kept, original };
+  }), [first, second] = games;
+  expect(first.original).not.toEqual(second.original);
+  expect(first.s.city.world.worldMetadata.worldSeed).not.toBe(second.s.city.world.worldMetadata.worldSeed);
+  expect(drugGoods(first.s, 'slum-1', first.kept).shelf!.map(row => row.reason)).toEqual(['Sold', 'Sold', 'Sold', 'Sold']);
+  expect(drugGoods(second.s, 'slum-1').shelf).toEqual([]);
+  expect(drugGoods(second.s, 'slum-1', first.kept).shelf).toEqual([]);
+  expect(drugShelfRows(second.s, 'slum-1', first.kept).rows).toEqual([]);
+  expect(drugGoods(first.s, 'slum-1', first.kept).shelf!.map(row => row.reason)).toEqual(['Sold', 'Sold', 'Sold', 'Sold']);
+});
