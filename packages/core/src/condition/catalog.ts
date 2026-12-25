@@ -59,7 +59,7 @@ export interface NpcConditionCatalog {
   };
   condoms: { 'magic-condom': { lust: number; arousal: number } };
   stones: { 'rose-quartz': number; 'maiden-pearl': number };
-  drugStore: { always: string[]; hospital: string[]; shelf: Record<'common' | 'rare' | 'epic', number>; steelBps: number };
+  drugStore: { always: string[]; hospital: string[]; lipsticks: string[]; shelf: Record<'common' | 'rare' | 'epic', number>; steelBps: number };
   text: { harassment: string; warn: string; permanent: string; exposed: string; stray: string; takeOff: string; bored: string; pheromone: string; berserk: string };
 }
 export const NPC_CONDITION: NpcConditionCatalog = deepFreeze(validateNpcCondition(json));

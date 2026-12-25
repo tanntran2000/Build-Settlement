@@ -39,7 +39,7 @@ const EXPECTED = {
     'mindbreak-potion': { obedience: 20, mind: 15, trust: -15, resentment: 10, stress: 20 } },
   books: { lightStress: 3, 'lust-book': { lust: 5, part: 'vagina', sexExp: 5 }, 'perverse-book': { mind: 5, part: 'ass', sexExp: 5 }, 'magic-book': { skill: 3 } },
   condoms: { 'magic-condom': { lust: 1, arousal: 10 } }, stones: { 'rose-quartz': 5, 'maiden-pearl': -5 },
-  drugStore: { always: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'condom', 'water', 'purple-powder', 'black-powder'],
+  drugStore: { lipsticks: ['lychee-lipstick', 'cherry-lipstick', 'strawberry-lipstick', 'peach-lipstick', 'grape-lipstick', 'blackberry-lipstick'], always: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'condom', 'water', 'purple-powder', 'black-powder'],
     hospital: ['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion'], shelf: { common: 2, rare: 1, epic: 1 }, steelBps: 600 },
   text: { harassment: 'Men bothered {names} at work this week.',
     warn: '{name}: one more week without rest and her {part} will not recover by itself.',

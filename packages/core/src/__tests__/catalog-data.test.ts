@@ -164,8 +164,8 @@ it('pins ITEM_CATALOG for P6-A', async () => {
   const added=new Set([...Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].intimate||ITEM_CATALOG[id].category==='material'&&!ITEM_CATALOG[id].building),
     ...Object.keys(NPC_CONDITION.potions),...Object.keys(NPC_CONDITION.books).filter(id=>id!=='lightStress'),...Object.keys(NPC_CONDITION.stones),'condom','magic-condom']);
   expect(added.size).toBe(33);
-  expect(catalogHash(Object.fromEntries(Object.entries(ITEM_CATALOG).filter(([id])=>!added.has(id))))).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
-  expect(catalogHash(ITEM_CATALOG)).toBe('faa10275a276083c586daa3aa010de09924d0cf5df181dab0625423b9faf84e5');
+  expect(catalogHash(Object.fromEntries(Object.entries(ITEM_CATALOG).filter(([id])=>!added.has(id)&&!NPC_CONDITION.drugStore.lipsticks.includes(id))))).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
+  expect(catalogHash(ITEM_CATALOG)).toBe('aef93b4d6238632a4e6e8803f54c63e98c5e2b0426995feafc0522df3ea6038d');
 });
 it('pins ITEM_TRIAL for P6-A', async () => {
   const { ITEM_TRIAL }=await import('../trial/items.js');
