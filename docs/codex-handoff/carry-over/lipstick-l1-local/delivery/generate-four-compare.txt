@@ -1,0 +1,208 @@
+UTC 2026-12-25T13:54:08.642Z
+HEAD 37129b7cee48ac96ecd80268718e1749364902d9
+Tree a5624b8e4e3dd4fbfdc631fd09b9daa8adbc804c
+Worktree M packages/core/src/__tests__/catalog-data.test.ts
+ M packages/core/src/__tests__/helpers/npcs.ts
+ M packages/core/src/bonds/__tests__/npc-bonds-state.test.ts
+ M packages/core/src/character/__tests__/validate.test.ts
+ M packages/core/src/condition/__tests__/npc-condition-state.test.ts
+ M packages/core/src/data/tuning.json
+ M packages/core/src/data/validate.ts
+ M packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+ M packages/core/src/mansion/__tests__/shape.test.ts
+ M packages/core/src/ntr/__tests__/npc-ntr-state.test.ts
+ M packages/core/src/trial/__tests__/crime.test.ts
+ M packages/core/src/trial/__tests__/crisis.test.ts
+ M packages/core/src/trial/__tests__/items.test.ts
+ M packages/core/src/trial/__tests__/law.test.ts
+ M packages/core/src/trial/__tests__/order.test.ts
+ M packages/core/src/trial/__tests__/outside.test.ts
+ M packages/core/src/trial/__tests__/society-p7b.test.ts
+ M packages/core/src/trial/__tests__/society.test.ts
+ M packages/core/src/trial/society.ts
+ M packages/core/src/world/__tests__/npc-figure.test.ts
+ M packages/core/src/world/__tests__/npc-generator.test.ts
+ M packages/core/src/world/__tests__/session.test.ts
+ M packages/persistence/src/__tests__/character-life-save.test.ts
+ M packages/persistence/src/__tests__/item-records.test.ts
+ M packages/persistence/src/__tests__/items-rebuild-order.test.ts
+ M packages/persistence/src/__tests__/npc-life-records.test.ts
+ M packages/persistence/src/__tests__/society-new-game-fixture.test.ts
+ M packages/persistence/src/__tests__/society-v9-fixture.test.ts
+ M packages/persistence/src/__tests__/upgrade-v14.test.ts
+ M packages/persistence/src/__tests__/upgrade-v15.test.ts
+ M packages/persistence/src/__tests__/upgrade-v16.test.ts
+ M packages/persistence/src/__tests__/upgrade-v17.test.ts
+ M packages/persistence/src/__tests__/upgrade-v18.test.ts
+ M packages/persistence/src/__tests__/upgrade-v19.test.ts
+ M packages/persistence/src/__tests__/upgrade-v20.test.ts
+ M packages/persistence/src/character-life-save.ts
+ M packages/persistence/src/index.ts
+ M packages/persistence/src/session-records.ts
+ M packages/persistence/src/upgrade-v15.ts
+ M packages/persistence/src/upgrade-v16.ts
+ M packages/persistence/src/upgrade-v17.ts
+ M packages/persistence/src/upgrade-v19.ts
+ M packages/persistence/src/world-session-save.ts
+ M packages/simulation/src/__tests__/catalog-golden.test.ts
+ M packages/simulation/src/__tests__/craft-week-replay.test.ts
+ M packages/simulation/src/__tests__/crisis-fixtures.test.ts
+ M packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
+ M packages/simulation/src/__tests__/guard-bot/properties.ts
+ M packages/simulation/src/__tests__/household-week.test.ts
+ M packages/simulation/src/__tests__/law-fixture.test.ts
+ M packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+ M packages/simulation/src/__tests__/npc-homes.test.ts
+ M packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+ M packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+ M packages/simulation/src/__tests__/npc-interaction-week.test.ts
+ M packages/simulation/src/__tests__/npc-ntr-imports.test.ts
+ M packages/simulation/src/__tests__/smithy-data.test.ts
+ M packages/ui/src/__tests__/npc-interaction-forecast.test.ts
+ M packages/ui/src/__tests__/v14-load.test.ts
+ M packages/ui/src/__tests__/v16-load.test.ts
+ M packages/ui/src/__tests__/v17-load.test.ts
+ M packages/ui/src/__tests__/v18-load.test.ts
+ M packages/ui/src/__tests__/world-session.test.ts
+ M packages/ui/src/character-life-session.ts
+ M packages/ui/src/world-npc-session.ts
+ M packages/ui/src/world-session.ts
+ M tests/e2e/mansion-rooms.spec.ts
+ M tests/e2e/society.spec.ts
+ M tests/e2e/tile-save.spec.ts
+ M tests/e2e/world-session.spec.ts
+?? packages/persistence/src/__tests__/fixtures/society-v21/
+?? packages/persistence/src/upgrade-v20.ts
+Command: vitest run packages/persistence/src/__tests__/upgrade-v20.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/fixture-generation.json
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts (21 tests | 2 failed) 372ms
+   ✓ L1.2 upgrades v20 atomically, deterministically and only by the approved fields 59ms
+   ✓ L1.2 supplies the city, world and NPC-world upgrade siblings and world reader 17ms
+   ✓ L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures 54ms
+   ✓ L1.2 refuses v20 carrying lipstick in consumables and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying lipstick in storage and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying a bathe action and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying a sceneFollow action and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying condition.lipstick and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying condition.prints and preserves its original text 10ms
+   ✓ L1.2 refuses v20 carrying condition.smearWeek and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying interaction.tsundere and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying interaction.noticed and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying ntr.lastSceneWeek and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying ntr.doorstep and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying player.prints and preserves its original text 7ms
+   ✓ L1.2 refuses v20 carrying player.scene and preserves its original text 7ms
+   ✓ L1.2 refuses active accessors without invoking them 2ms
+   ✓ L1.2 rejects an open scene with a missing NPC or lane through stored records 18ms
+   ✓ L1.2 exports a valid 100-NPC save with lipstick and six prints each within 1 MiB 73ms
+   × L1.2 builds the four crime fixtures through production commands and preserves their v20 twins 37ms
+   × L1.2 preserves the exact v20 bytes of all ten new v21 fixtures after removing only L1 fields and ruleset 1ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 19 passed (21)
+   Start at  20:54:09
+   Duration  1.64s (transform 848ms, setup 0ms, import 1.09s, tests 372ms, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/fixture-generation.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 builds the four crime fixtures through production commands and preserves their v20 twins
+AssertionError: expected { …(6) } to strictly equal { …(6) }
+
+- Expected
++ Received
+
+@@ -84,39 +84,39 @@
+            "week52": false,
+          },
+          "inventory": [],
+          "market": [
+            {
+-             "defId": "common-top-npc",
++             "defId": "common-craft-set",
+              "priceMilli": 5000,
+            },
+            {
+-             "defId": "common-top",
++             "defId": "common-bottom",
+              "priceMilli": 5000,
+            },
+            {
+-             "defId": "common-earrings-npc",
++             "defId": "common-top-npc",
+              "priceMilli": 5000,
+            },
+            {
+-             "defId": "common-shoes",
++             "defId": "common-weapon-npc",
+              "priceMilli": 5000,
+            },
+            {
+-             "defId": "rare-bottom-player",
++             "defId": "rare-trade-set",
+              "priceMilli": 15000,
+            },
+            {
+-             "defId": "rare-necklace",
++             "defId": "rare-ring",
+              "priceMilli": 15000,
+            },
+            {
+-             "defId": "epic-ring-player",
++             "defId": "epic-top-npc",
+              "priceMilli": 40000,
+            },
+            {
+-             "defId": "epic-earrings-npc",
++             "defId": "epic-ring-player",
+              "priceMilli": 40000,
+            },
+          ],
+          "materials": {},
+          "nextItemId": 1,
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:134:30
+    132|     const event = resolved.report!.crimeEvent!.event;
+    133|     expect(name === 'wound' ? event?.outcome === 'wounded' : name === …
+    134|     expect(removeNew(state)).toStrictEqual(old.state);
+       |                              ^
+    135|     const saved = persistence.serializeCharacterLifeSave(state); if (!…
+    136|     const file = new URL('society-v21/life-crime-' + name + '.json', f…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 preserves the exact v20 bytes of all ten new v21 fixtures after removing only L1 fields and ruleset
+AssertionError: expected [ 'life-5-weeks.json', …(5) ] to strictly equal [ 'life-5-weeks.json', …(9) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,7 @@
+  [
+    "life-5-weeks.json",
+-   "life-crime-death.json",
+-   "life-crime-raid.json",
+-   "life-crime-robbery.json",
+-   "life-crime-wound.json",
+    "life-demand-card.json",
+    "life-laws.json",
+    "life-new-game.json",
+    "life-rebellion-last-week.json",
+    "new-game.json",
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:144:63
+    142|   const folder = new URL('./fixtures/', import.meta.url);
+    143|   const names = readdirSync(new URL('society-v20/', folder)).sort();
+    144|   expect(readdirSync(new URL('society-v21/', folder)).sort()).toStrict…
+       |                                                               ^
+    145|   for (const name of names) {
+    146|     const old = readFileSync(new URL('society-v20/' + name, folder), '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit code: 1
+UTC end 2026-12-25T13:54:10.878Z

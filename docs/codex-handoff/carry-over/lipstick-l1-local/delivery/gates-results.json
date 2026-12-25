@@ -1,0 +1,109 @@
+{
+  "base": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+  "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+  "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+  "results": [
+    {
+      "gate": 1,
+      "utc": "2026-12-25T14:04:57.909Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "git",
+      "args": [
+        "diff",
+        "--check",
+        "origin/main...HEAD"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:04:58.056Z"
+    },
+    {
+      "gate": 2,
+      "utc": "2026-12-25T14:04:58.168Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:05:07.062Z"
+    },
+    {
+      "gate": 3,
+      "utc": "2026-12-25T14:05:07.171Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:05:27.725Z"
+    },
+    {
+      "gate": 4,
+      "utc": "2026-12-25T14:05:27.843Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "check:architecture"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:05:31.811Z"
+    },
+    {
+      "gate": 5,
+      "utc": "2026-12-25T14:05:31.916Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "test:architecture"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:05:48.472Z"
+    },
+    {
+      "gate": 6,
+      "utc": "2026-12-25T14:05:48.582Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "test",
+        "--",
+        "--reporter=default",
+        "--reporter=json",
+        "--outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/gate-6.json"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:07:43.409Z"
+    },
+    {
+      "gate": 7,
+      "utc": "2026-12-25T14:07:43.518Z",
+      "head": "66b0f15760b4c7b9213cdfcb8b28f4cacf1d97a7",
+      "tree": "0aa7bc3110ef9f65646b4f3c6932ec9c939ccb07",
+      "status": "clean",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "endUtc": "2026-12-25T14:07:58.132Z"
+    }
+  ]
+}

@@ -1,0 +1,409 @@
+UTC 2026-12-25T13:47:52.807Z
+HEAD a364f393344a4ac0f9122dea436121c5b71d8975
+Tree c1708ad3b60e030bc7089b637673a339160487ec
+Worktree clean
+Command: vitest run packages/core/src/lipstick/__tests__ packages/persistence/src/__tests__/upgrade-v20.test.ts packages/simulation/src/__tests__/baseline.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/red.json
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts (9 tests | 9 failed) 8ms
+   × L1.1 sells six recipe-free consumables in a separate list at the approved prices 4ms
+   × L1.1 keeps all approved TRIAL numbers in data and the scene switch off 1ms
+   × L1.1 rejects invalid tuning at colours with file#path diagnostics 0ms
+   × L1.1 rejects invalid tuning at regions.date.0 with file#path diagnostics 0ms
+   × L1.1 rejects invalid tuning at regions.intimacy.0 with file#path diagnostics 0ms
+   × L1.1 rejects invalid tuning at scene.doorPercent with file#path diagnostics 0ms
+   × L1.1 rejects invalid tuning at tsundere.percent with file#path diagnostics 0ms
+   × L1.1 rejects invalid tuning at scene.smeared with file#path diagnostics 0ms
+   × L1.1 rejects a colour whose consumable definition is missing 0ms
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts (5 tests | 5 failed) 36ms
+   × L1.2 accepts a fresh print whose author has departed, and no more than six prints 7ms
+   × L1.2 validates exact condition, interaction and route fields and their week boundaries 20ms
+   × L1.2 accepts every scene discriminant and rejects contradictory clues, weeks, views and lanes 1ms
+   × L1.2 validates player prints and bathe/sceneFollow action records through the whole session 7ms
+   × L1.2 draws the independent Tsundere stream for 14-16 percent of 10000 IDs 1ms
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts (19 tests | 19 failed) 90ms
+   × L1.2 upgrades v20 atomically, deterministically and only by the approved fields 8ms
+   × L1.2 supplies the city, world and NPC-world upgrade siblings and world reader 2ms
+   × L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures 43ms
+   × L1.2 refuses v20 carrying lipstick in consumables and preserves its original text 2ms
+   × L1.2 refuses v20 carrying lipstick in storage and preserves its original text 2ms
+   × L1.2 refuses v20 carrying a bathe action and preserves its original text 1ms
+   × L1.2 refuses v20 carrying a sceneFollow action and preserves its original text 1ms
+   × L1.2 refuses v20 carrying condition.lipstick and preserves its original text 1ms
+   × L1.2 refuses v20 carrying condition.prints and preserves its original text 1ms
+   × L1.2 refuses v20 carrying condition.smearWeek and preserves its original text 1ms
+   × L1.2 refuses v20 carrying interaction.tsundere and preserves its original text 1ms
+   × L1.2 refuses v20 carrying interaction.noticed and preserves its original text 1ms
+   × L1.2 refuses v20 carrying ntr.lastSceneWeek and preserves its original text 1ms
+   × L1.2 refuses v20 carrying ntr.doorstep and preserves its original text 1ms
+   × L1.2 refuses v20 carrying player.prints and preserves its original text 1ms
+   × L1.2 refuses v20 carrying player.scene and preserves its original text 1ms
+   × L1.2 refuses active accessors without invoking them 1ms
+   × L1.2 rejects an open scene with a missing NPC or lane through stored records 1ms
+   × L1.2 exports a valid 100-NPC save with lipstick and six prints each within 1 MiB 14ms
+ ✓ packages/simulation/src/__tests__/baseline.test.ts (1 test) 1394ms
+   ✓ L1 keeps shelf, market and actual weekly finds for 200 seeds x 10 weeks, and 500 generated NPC keys  1393ms
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  33 failed | 1 passed (34)
+   Start at  20:47:53
+   Duration  2.47s (transform 2.26s, setup 0ms, import 3.21s, tests 1.53s, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/red.json
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 upgrades v20 atomically, deterministically and only by the approved fields
+AssertionError: upgradeV20Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/persistence/src/__tests__/upgrade-v20.test.ts:8:100
+      6| // Catches destructive upgrade, new-state smuggling in v20, missing re…
+      7| const source = (): core.CharacterLifeSessionState => JSON.parse(readFi…
+      8| function feature<T>(name: string): T { const fn = Reflect.get(persiste…
+       |                                                                                                    ^
+      9| const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, wee…
+     10| const encode = (state: unknown, version = 20) => JSON.stringify({ form…
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v20.test.ts:9:45
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:22:62
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 supplies the city, world and NPC-world upgrade siblings and world reader
+AssertionError: upgradeV20Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/persistence/src/__tests__/upgrade-v20.test.ts:8:100
+      6| // Catches destructive upgrade, new-state smuggling in v20, missing re…
+      7| const source = (): core.CharacterLifeSessionState => JSON.parse(readFi…
+      8| function feature<T>(name: string): T { const fn = Reflect.get(persiste…
+       |                                                                                                    ^
+      9| const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, wee…
+     10| const encode = (state: unknown, version = 20) => JSON.stringify({ form…
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v20.test.ts:9:45
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:37:32
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures
+AssertionError: upgradeV20City: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/persistence/src/__tests__/upgrade-v20.test.ts:8:100
+      6| // Catches destructive upgrade, new-state smuggling in v20, missing re…
+      7| const source = (): core.CharacterLifeSessionState => JSON.parse(readFi…
+      8| function feature<T>(name: string): T { const fn = Reflect.get(persiste…
+       |                                                                                                    ^
+      9| const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, wee…
+     10| const encode = (state: unknown, version = 20) => JSON.stringify({ form…
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:47:42
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying lipstick in consumables and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying lipstick in storage and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying a bathe action and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying a sceneFollow action and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying condition.lipstick and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying condition.prints and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying condition.smearWeek and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying interaction.tsundere and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying interaction.noticed and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying ntr.lastSceneWeek and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying ntr.doorstep and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying player.prints and preserves its original text
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses v20 carrying player.scene and preserves its original text
+AssertionError: upgradeV20Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/persistence/src/__tests__/upgrade-v20.test.ts:8:100
+      6| // Catches destructive upgrade, new-state smuggling in v20, missing re…
+      7| const source = (): core.CharacterLifeSessionState => JSON.parse(readFi…
+      8| function feature<T>(name: string): T { const fn = Reflect.get(persiste…
+       |                                                                                                    ^
+      9| const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, wee…
+     10| const encode = (state: unknown, version = 20) => JSON.stringify({ form…
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v20.test.ts:9:45
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:65:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 refuses active accessors without invoking them
+AssertionError: upgradeV20Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/persistence/src/__tests__/upgrade-v20.test.ts:8:100
+      6| // Catches destructive upgrade, new-state smuggling in v20, missing re…
+      7| const source = (): core.CharacterLifeSessionState => JSON.parse(readFi…
+      8| function feature<T>(name: string): T { const fn = Reflect.get(persiste…
+       |                                                                                                    ^
+      9| const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, wee…
+     10| const encode = (state: unknown, version = 20) => JSON.stringify({ form…
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v20.test.ts:9:45
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:72:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 rejects an open scene with a missing NPC or lane through stored records
+AssertionError: upgradeV20Session: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/persistence/src/__tests__/upgrade-v20.test.ts:8:100
+      6| // Catches destructive upgrade, new-state smuggling in v20, missing re…
+      7| const source = (): core.CharacterLifeSessionState => JSON.parse(readFi…
+      8| function feature<T>(name: string): T { const fn = Reflect.get(persiste…
+       |                                                                                                    ^
+      9| const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, wee…
+     10| const encode = (state: unknown, version = 20) => JSON.stringify({ form…
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v20.test.ts:9:45
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:75:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 exports a valid 100-NPC save with lipstick and six prints each within 1 MiB
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:101:47
+     99|   }
+    100|   s.player.prints = Array.from({ length: 6 }, (_, j) => ({ from: 'depa…
+    101|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+       |                                               ^
+    102|   const saved = persistence.serializeCharacterLifeSave(s); expect(save…
+    103|   if (!saved.success) throw Error(saved.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 sells six recipe-free consumables in a separate list at the approved prices
+AssertionError: lipstickColour: expected undefined to be defined
+ ❯ feature packages/core/src/lipstick/__tests__/catalog.test.ts:9:64
+      7| const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', '…
+      8| function feature<T>(source: object, name: string): T {
+      9|   const value = Reflect.get(source, name); expect(value, name).toBeDef…
+       |                                                                ^
+     10| }
+     11| it('L1.1 sells six recipe-free consumables in a separate list at the a…
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts:12:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 keeps all approved TRIAL numbers in data and the scene switch off
+AssertionError: NPC_LIPSTICK: expected undefined to be defined
+ ❯ feature packages/core/src/lipstick/__tests__/catalog.test.ts:9:64
+      7| const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', '…
+      8| function feature<T>(source: object, name: string): T {
+      9|   const value = Reflect.get(source, name); expect(value, name).toBeDef…
+       |                                                                ^
+     10| }
+     11| it('L1.1 sells six recipe-free consumables in a separate list at the a…
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts:24:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects invalid tuning at colours with file#path diagnostics
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects invalid tuning at regions.date.0 with file#path diagnostics
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects invalid tuning at regions.intimacy.0 with file#path diagnostics
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects invalid tuning at scene.doorPercent with file#path diagnostics
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects invalid tuning at tsundere.percent with file#path diagnostics
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects invalid tuning at scene.smeared with file#path diagnostics
+AssertionError: validateNpcLipstick: expected undefined to be defined
+ ❯ feature packages/core/src/lipstick/__tests__/catalog.test.ts:9:64
+      7| const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', '…
+      8| function feature<T>(source: object, name: string): T {
+      9|   const value = Reflect.get(source, name); expect(value, name).toBeDef…
+       |                                                                ^
+     10| }
+     11| it('L1.1 sells six recipe-free consumables in a separate list at the a…
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts:44:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 rejects a colour whose consumable definition is missing
+AssertionError: validateNpcLipstick: expected undefined to be defined
+ ❯ feature packages/core/src/lipstick/__tests__/catalog.test.ts:9:64
+      7| const colours = ['lychee', 'cherry', 'strawberry', 'peach', 'grape', '…
+      8| function feature<T>(source: object, name: string): T {
+      9|   const value = Reflect.get(source, name); expect(value, name).toBeDef…
+       |                                                                ^
+     10| }
+     11| it('L1.1 sells six recipe-free consumables in a separate list at the a…
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts:49:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > L1.2 accepts a fresh print whose author has departed, and no more than six prints
+AssertionError: isLipPrints: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/core/src/lipstick/__tests__/invariants.test.ts:7:93
+      5|
+      6| // Catches malformed/expired fields and cross-record scene claims, inc…
+      7| function feature<T>(name: string): T { const fn = Reflect.get(core, na…
+       |                                                                                             ^
+      8| function session() {
+      9|   const created = core.createCharacterLifeSession(2026, { ...structure…
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:15:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > L1.2 validates exact condition, interaction and route fields and their week boundaries
+AssertionError: expected { …(12) } to match object { lipstick: null, prints: [], …(1) }
+(28 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lipstick": null,
+-   "prints": [],
+-   "smearWeek": null,
++   "basics": {
++     "bra": true,
++     "panties": true,
++     "rags": true,
++   },
++   "berserkUntil": null,
++   "bookWeek": null,
++   "doses": {
++     "berserker": null,
++     "love": null,
++     "lust": null,
++     "mindbreak": null,
++   },
++   "gear": {
++     "anus": null,
++     "mouth": null,
++     "nipple": null,
++     "vagina": null,
++   },
++   "loveGain": 0,
++   "lustOpen": 28,
++   "marks": [],
++   "parts": {
++     "ass": {
++       "careWeek": null,
++       "load": 0,
++       "permanent": false,
++       "wear": 4,
++       "worn": 0,
++     },
++     "breast": {
++       "careWeek": null,
++       "load": 0,
++       "permanent": false,
++       "wear": 8,
++       "worn": 0,
++     },
++     "hand": {
++       "careWeek": null,
++       "load": 0,
++       "permanent": false,
++       "wear": 0,
++       "worn": 0,
++     },
++     "mouth": {
++       "careWeek": null,
++       "load": 0,
++       "permanent": false,
++       "wear": 4,
++       "worn": 0,
++     },
++     "vagina": {
++       "careWeek": null,
++       "load": 0,
++       "permanent": false,
++       "wear": 0,
++       "worn": 0,
++     },
++   },
++   "perfume": null,
++   "pheromoneUntil": null,
++   "surgeryWeek": null,
+  }
+
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:27:25
+     25| it('L1.2 validates exact condition, interaction and route fields and t…
+     26|   const s = session(), npc = s.npcs[0];
+     27|   expect(npc.condition).toMatchObject({ lipstick: null, prints: [], sm…
+       |                         ^
+     28|   expect(npc.interaction).toMatchObject({ tsundere: expect.any(Boolean…
+     29|   expect(npc.ntr).toMatchObject({ lastSceneWeek: null, doorstep: null …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > L1.2 accepts every scene discriminant and rejects contradictory clues, weeks, views and lanes
+AssertionError: isClueScene: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/core/src/lipstick/__tests__/invariants.test.ts:7:93
+      5|
+      6| // Catches malformed/expired fields and cross-record scene claims, inc…
+      7| function feature<T>(name: string): T { const fn = Reflect.get(core, na…
+       |                                                                                             ^
+      8| function session() {
+      9|   const created = core.createCharacterLifeSession(2026, { ...structure…
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:45:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > L1.2 validates player prints and bathe/sceneFollow action records through the whole session
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:63:47
+     61| it('L1.2 validates player prints and bathe/sceneFollow action records …
+     62|   const s = session(); Object.assign(s.player, { prints: [print()], sc…
+     63|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+       |                                               ^
+     64|   s.player.actions.entries = [{ seq: 0, action: 'bathe' as core.LogAct…
+     65|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > L1.2 draws the independent Tsundere stream for 14-16 percent of 10000 IDs
+AssertionError: drawTsundere: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/core/src/lipstick/__tests__/invariants.test.ts:7:93
+      5|
+      6| // Catches malformed/expired fields and cross-record scene claims, inc…
+      7| function feature<T>(name: string): T { const fn = Reflect.get(core, na…
+       |                                                                                             ^
+      8| function session() {
+      9|   const created = core.createCharacterLifeSession(2026, { ...structure…
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:72:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+
+Exit code: 1
+UTC end 2026-12-25T13:47:55.837Z

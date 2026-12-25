@@ -1,0 +1,20 @@
+import { spawnSync } from 'node:child_process';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import path from 'node:path';
+const cwd = 'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1';
+const out = 'C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/';
+const [label, command, ...args] = process.argv.slice(2);
+const git = args => { const r = spawnSync('git', args, { cwd, shell: false, encoding: 'utf8' }); if (r.status !== 0) throw Error(r.stderr); return r.stdout.trim(); };
+const executable = ['npm', 'vitest'].includes(command) ? process.execPath : command;
+const actual = command === 'npm' ? ['C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js', ...args]
+  : command === 'vitest' ? [path.join(cwd, 'node_modules/vitest/vitest.mjs'), ...args] : args;
+const before = { utc: new Date().toISOString(), head: git(['rev-parse', 'HEAD']), tree: git(['rev-parse', 'HEAD^{tree}']), status: git(['status', '--short']) || 'clean' };
+const result = spawnSync(executable, actual, { cwd, shell: false, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env: { ...process.env, NO_COLOR: '1' } });
+const clean = text => (text ?? '').replace(/\u001b\[[0-9;]*m/g, '').replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi, '[redacted-email]');
+const log = `UTC ${before.utc}\nHEAD ${before.head}\nTree ${before.tree}\nWorktree ${before.status}\nCommand: ${command} ${args.join(' ')}\n${clean(result.stdout)}${clean(result.stderr)}\nExit code: ${result.status}\nUTC end ${new Date().toISOString()}\n`;
+mkdirSync(out, { recursive: true });
+writeFileSync(out + label + '.txt', log);
+writeFileSync(out + label + '-result.json', JSON.stringify({ ...before, command, args, exitCode: result.status, endUtc: new Date().toISOString() }, null, 2) + '\n');
+console.log(log.split('\n').slice(-28).join('\n'));
+if (result.error) console.error(result.error.message);
+process.exitCode = result.status ?? 1;
