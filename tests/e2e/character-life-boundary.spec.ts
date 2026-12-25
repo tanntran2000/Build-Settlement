@@ -120,7 +120,7 @@ async function profileParity(page: Page, scope: Locator, c: VisibleCharacter, li
   await selectArea(page, 'Inventory');
   const equipment = panel.getByRole('region', { name: 'Equipment', exact: true });
   await expect(equipment).toBeVisible();
-  await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 11);
+  await expect(equipment.locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 8 : 14);
   await expect(equipment.getByRole('group', { name: 'Intimate', exact: true }).locator('[data-item-slot]')).toHaveCount(c.id === 'player' ? 0 : 6);
   await expect(equipment.getByRole('group', { name: 'Inventory filters', exact: true }).getByRole('button')).toHaveText(['All', 'Player', 'NPC', 'This slot', 'Equipment', 'Accessory', 'Outfit']);
   await expectOneCharacterWindow(page);

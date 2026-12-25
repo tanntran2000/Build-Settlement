@@ -1,11 +1,14 @@
 import {
-  ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, type BodyRegion, type CharacterLifeSessionState, type SexPart, type WorldNpc,
+  gearWeeks, ITEM_CATALOG, NPC_CONDITION, npcOutfit, npcScent, wearLevel, wornGear,
+  type BodyRegion, type CharacterLifeSessionState, type SexPart, type Slot, type WorldNpc,
 } from '@haven/core';
 import { careAvailability } from '@haven/simulation';
 import { describeSections, NPC_TEXTS, REGION_NAMES } from './npc-descriptions.js';
 import { formatMilli } from './milli-format.js';
 
 const title = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+// Where an intimate piece is named. Underwear covers a region but never wears it.
+const WORN_AT: Partial<Record<Slot, BodyRegion>> = { nipple: 'breast', bra: 'breast', vagina: 'vagina', panties: 'vagina', anus: 'ass', mouth: 'mouth' };
 const weeks = (count: number) => `${count} more ${count === 1 ? 'week' : 'weeks'}`;
 export interface CareAction { key: string; label: string; reason: string | null; type: 'APPLY_CARE' | 'SURGERY'; fields: Record<string, unknown> }
 
@@ -20,7 +23,11 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
   if (!npc || !profile) return null;
   const { condition } = npc, outfit = npcOutfit(session, npc), { warning, levels, map } = NPC_TEXTS;
   const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
-  const { perfume } = condition;
+  const { perfume } = condition, gear = wornGear(session, npc), { longWeek } = NPC_CONDITION.gear;
+  const longWear = (id: BodyRegion): string | null => {
+    const piece = gear.find(row => WORN_AT[row.slot] === id && row.intimate.type !== 'underwear'), count = piece ? gearWeeks(npc, piece.slot, piece.item.id) : 0;
+    return count < longWeek - 1 ? null : count === longWeek - 1 ? warning.gearSoon : warning.gearLong.replace('{count}', String(count));
+  };
   return {
     badges: undressedBadges(session, npc),
     scent: title(npcScent(npc, outfit.style === 'lewd')) + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
@@ -31,6 +38,7 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
         id, name: REGION_NAMES[id], x, y, level: part && index ? { index, label: levels[index - 1], wear: part.wear } : null,
         warning: !part ? null : part.permanent ? warning.permanent
           : part.worn > 0 ? warning.count.replace('{weeks}', weeks(NPC_CONDITION.wear.permanentWeeks - part.worn)) : null,
+        worn: gear.filter(row => WORN_AT[row.slot] === id).map(row => ITEM_CATALOG[row.item.defId].name).join(' and ') || null, gearWarning: longWear(id),
         marks: condition.marks.filter(mark => mark.region === id).map(mark => `${title(mark.kind)}, through week ${mark.untilWeek}`),
         text: texts.get(id)!,
       };

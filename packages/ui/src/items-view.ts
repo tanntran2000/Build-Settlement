@@ -1,7 +1,7 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
 import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { BASIC_PIECES, NPC_CONDITION, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { BASIC_PIECES, gearPreview, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
@@ -9,7 +9,20 @@ import { projectMansionWeek } from './mansion-projection.js';
 export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
 const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
 export function equipmentSlots(kind: 'player'|'npc') {
-  return [...everyday,...(kind==='npc'?['nipple','vagina','anus'] as Slot[]:[])].map(id=>({id,label:itemTitle(id),locked:!everyday.includes(id)}));
+  return [...everyday,...(kind==='npc'?NPC_ONLY_SLOTS:[])].map(id=>({id,label:itemTitle(id),intimate:NPC_ONLY_SLOTS.includes(id)}));
+}
+// What an intimate piece is, for any wearer.
+export function intimateLines({intimate,beauty}:ItemDefinition):string[] {
+  if(!intimate)return [];
+  if(intimate.type==='underwear')return [`Sensual underwear · Beauty ${beauty} · Consent +${NPC_CONDITION.gear.underwearConsent} for Intimacy`];
+  return [`${itemTitle(intimate.type)} · Arousal ${intimate.arousal} a week${intimate.max?`, rising to ${intimate.max}`:''}`];
+}
+// What one piece would do to this very NPC in a week. The numbers come from the rules of End Week.
+export function gearLine(s:CharacterLifeSessionState,id:string,defId:string):string|null {
+  const npc=ITEM_CATALOG[defId].intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc)return null;
+  const {arousal,stress,takeOff}=gearPreview(s,npc,defId);
+  const parts=[...(arousal?[`Arousal +${arousal} a week`]:[]),...(stress?[`Stress +${stress} a week`]:[]),...(takeOff===null?[]:[`may take it off (${takeOff}%)`])];
+  return `On ${npc.character.name}: ${parts.length?parts.join(' · '):'no weekly change'}`;
 }
 export function itemPresentation(d: ItemDefinition) {
   const colours:Record<string,string>={makers:'#b78149',luminaries:'#79b8ff',merchants:'#f1ce62',free:'#83c785',slaves:'#c3c3c3',bound:'#c3c3c3'};

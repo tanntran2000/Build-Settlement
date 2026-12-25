@@ -80,7 +80,9 @@
           <h4>{card.name}</h4>
           <div class="slot" role="img" aria-label={card.id === 'vagina' ? 'Cover image slot' : card.name + ' image slot'}>No image</div>
           {#if card.level}<p>{card.level.label} · Wear {card.level.wear} / 100</p>{/if}
+          {#if card.worn}<p>Worn here: {card.worn}</p>{/if}
           {#if card.warning}<p class="warning">{card.warning}</p>{/if}
+          {#if card.gearWarning}<p class="warning">{card.gearWarning}</p>{/if}
           <p>{card.text}</p>
           {#if card.marks.length}<ul aria-label="Marks">{#each card.marks as mark, index (index)}<li>{mark}</li>{/each}</ul>{/if}
           {#if !pinned}<p>Select the mark to keep this card open.</p>{/if}
