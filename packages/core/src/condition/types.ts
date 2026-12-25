@@ -1,4 +1,5 @@
 import type { SexPart } from '../world/npc-life.js';
+import type { LipPrint, LipstickColour } from '../lipstick/types.js';
 export interface PartCondition {
   wear: number; worn: number; permanent: boolean; load: number; careWeek: number | null;
 }
@@ -24,6 +25,9 @@ export interface NpcCondition {
   loveGain: number;
   berserkUntil: number | null;
   bookWeek: number | null;
+  lipstick: { colour: LipstickColour; untilWeek: number } | null;
+  prints: LipPrint<BodyRegion>[];
+  smearWeek: number | null;
 }
 export type GearSlot = 'nipple' | 'vagina' | 'anus' | 'mouth';
 export type PotionKind = 'lust' | 'love' | 'berserker' | 'mindbreak';

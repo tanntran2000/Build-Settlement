@@ -13,8 +13,8 @@ import { NPC_NTR } from '../ntr/catalog.js';
 import { npcLevel, onRoute } from '../ntr/rules.js';
 import type { NpcInteraction, PlayerActionLog } from './types.js';
 
-export function createNpcInteraction(): NpcInteraction {
-  return { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null };
+export function createNpcInteraction(tsundere = false): NpcInteraction {
+  return { weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null, tsundere, noticed: null };
 }
 
 export function createPlayerActionLog(week: number, training = false): PlayerActionLog {

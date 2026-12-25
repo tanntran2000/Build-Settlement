@@ -7,6 +7,7 @@ import { createNamedCharacter } from '../domain/character.js';
 import { createNpcInteraction } from '../interaction/rules.js';
 import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
 import type { CharacterProfile } from '../character/types.js';
+import { drawTsundere } from '../lipstick/catalog.js';
 import { WORLD_TRAITS } from './npc-content.js';
 import { createNpcLifeFromDraws, NPC_HOBBIES, NPC_ORIGINS, npcLifeRandom, P7A_TRIAL, type SexPart } from './npc-life.js';
 import type { NpcHousehold } from './npc-household.js';
@@ -152,7 +153,7 @@ export function generateNpc(seed: number, week: number, source: AcquisitionSourc
   };
   const secretId = secretFor(seed, id);
   const body = bodyFromCounters(life.history.counters);
-  return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction(),
+  return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction(drawTsundere(seed, id)),
     intent: null, arc: { stage: 0, stageWeek: week, road: null },
     secret: secretId === null ? null : { id: secretId, sinceWeek: week, revealed: false, answer: null },
     ntr: emptyNtr(), body, condition: conditionFromBody(body, life.lust) }, profile };

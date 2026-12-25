@@ -3,7 +3,7 @@ import type { SexPart } from '../world/npc-life.js';
 
 export const INTERACTION_ACTIONS = ['talk', 'gift', 'date', 'intimacy', 'praise', 'discipline', 'orderRest'] as const;
 export type InteractionAction = typeof INTERACTION_ACTIONS[number];
-export type LogAction = InteractionAction | 'training' | 'request' | 'ntrChoose';
+export type LogAction = InteractionAction | 'training' | 'request' | 'ntrChoose' | 'bathe' | 'sceneFollow';
 export type ActionOutcome = 'done' | 'refused' | 'refusalAccepted' | 'forced' | 'forceFailed';
 export interface PlayerActionEntry { seq: number; action: LogAction; npcId: string | null; outcome: ActionOutcome }
 export interface PlayerActionLog {
@@ -14,6 +14,8 @@ export interface NpcInteraction {
   weeksNeglected: number; consentLocked: boolean; forcedThisTerm: number; orderedRest: boolean;
   lastActionWeek: Partial<Record<InteractionAction, number>>;
   lastRefusedWeek: number | null;
+  tsundere: boolean;
+  noticed: 'scolded' | 'pleased' | null;
 }
 export interface InteractionReport {
   actions: { npcId: string; action: LogAction; outcome: ActionOutcome }[];

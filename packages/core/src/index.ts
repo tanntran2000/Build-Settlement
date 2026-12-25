@@ -1,3 +1,4 @@
+export * from './lipstick/invariants.js';
 export * from './lipstick/types.js';
 export * from './lipstick/catalog.js';
 export * from "./domain/character.js";

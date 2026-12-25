@@ -1,4 +1,5 @@
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
+import { isLipPrints, isLipstickColour } from '../lipstick/invariants.js';
 import { readDenseArray } from '../world/arrays.js';
 import { NPC_CONDITION } from './catalog.js';
 import type { NpcCondition } from './types.js';
@@ -8,12 +9,15 @@ const integer = (value: unknown, min: number, max = Number.MAX_SAFE_INTEGER): va
 export function isNpcCondition(raw: unknown, week: number): raw is NpcCondition {
   try {
     if (!integer(week, 1) || !hasWeeklyKeys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics',
-        'lustOpen', 'pheromoneUntil', 'gear', 'doses', 'loveGain', 'berserkUntil', 'bookWeek']) ||
+        'lustOpen', 'pheromoneUntil', 'gear', 'doses', 'loveGain', 'berserkUntil', 'bookWeek', 'lipstick', 'prints', 'smearWeek']) ||
         !hasWeeklyKeys(raw.parts, ['hand', 'mouth', 'breast', 'vagina', 'ass']) ||
         !hasWeeklyKeys(raw.basics, ['rags', 'bra', 'panties']) ||
         !hasWeeklyKeys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) ||
         !hasWeeklyKeys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak'])) return false;
     const pastWeek = (value: unknown) => value === null || integer(value, 1, week);
+    if (!(raw.smearWeek === null || raw.smearWeek === week) || !isLipPrints(raw.prints, week, NPC_CONDITION.marks.regions) ||
+        !(raw.lipstick === null || hasWeeklyKeys(raw.lipstick, ['colour', 'untilWeek']) && isLipstickColour(raw.lipstick.colour) &&
+          integer(raw.lipstick.untilWeek, week))) return false;
     if (!pastWeek(raw.surgeryWeek) || !Object.values(raw.basics).every(value => typeof value === 'boolean')) return false;
     const comingWeek = (value: unknown) => value === null || integer(value, week);
     if (!integer(raw.lustOpen, 0, 100) || !comingWeek(raw.pheromoneUntil) || !comingWeek(raw.berserkUntil) || !pastWeek(raw.bookWeek) ||
