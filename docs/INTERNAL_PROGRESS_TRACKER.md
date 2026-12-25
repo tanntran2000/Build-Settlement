@@ -2250,3 +2250,28 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** Claude wrote the product code, the tests and the fix; Codex Cloud was the independent check. End Week with 100 NPCs who each wear 14 pieces was above the limit of 50 ms in some cloud runs of the first head; at the final head it was 48.4 and 47.1 ms in the cloud, 44.3 and 46.6 ms on TUF. The speed-up is the first task of C3. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Open, later.** The gear of an NPC who leaves gets an extra storage week (separate session).
 - **Next.** P6-C C3 (End Week speed-up, shop, potions, books, condoms), then C4 (screens).
+
+---
+
+## P6-C C3 Drug Store, potions, books, condoms — PR #162 G6 (2026-12-25 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c2611a7`.
+
+- **What changed.** Plan Tasks of PR C3 (Corrections 1 and 4 to 9). The Drug Store, potions, skill books and condoms work as rules and commands, and the items of C1 and C2 can now be obtained. Boredom is on. A command is copied once and every step reads that copy. The screens follow in C4.
+- **Merge.** PR #162 (`feat/p6c-c3`) merged under G5 at 2026-12-25T03:08:17Z (GitHub account `tanntran2000`), as a merge commit, after the owner's "Để dot merge".
+  - Merge commit: `c2611a75fe41a795b359fbc83963e7454a068d58`, with parents `560dc75` and `2acd4b3`.
+  - Accepted head: `2acd4b30f548c72386c65413a8cda2bc9201aa22`.
+- **Trees.** The merge tree `cfd0fd1a3561db192dc678c1dc7c854ad5846f9d` is identical to the accepted head tree `cfd0fd1a3561db192dc678c1dc7c854ad5846f9d`.
+- **Main CI.** Quality Gate run [51714585097](https://github.com/tanntran2000/Build-Settlement/actions/runs/51714585097) (push, at the merge SHA). SUCCESS:
+  - unit: 5,714 tests;
+  - smoke: 635 passed (29.1 min).
+- **Pre-merge.**
+  - Tester (cloud) at `2acd4b30`: gates 1–7 exit 0, unit 5,714; full `CI=1` smoke 635/635 in the second run (Chromium override, 3 workers). The first run had two 60 s timeouts on a slow host.
+  - Builder (TUF): gates 7/7 at `2acd4b30`, unit 5,714; first download 229,646 B gzip (cloud build).
+  - PR CI: run 51686920053 success (unit 5,714, smoke 635); claude-review success.
+  - Guard bot at `2acd4b30`, 500 seeds in both difficulties: 1,000 runs, 1,148,114 commands, 0 failures, in eight shards; a first run in four shards had 0 failures too but passed the 60-minute limit. Gift bot: 240 runs, 118,107 commands, 0 failures.
+  - Review: Codex Cloud, thread `6b2cfa4d-b970-83ee-a53d-fe2d303670b8`. TASK-42, TASK-43 and TASK-44 **FAIL**, TASK-45 **PASS** at the final head (reports `7ecd23e3`, `a3ac613c`, `0ecbecad`, `8c087725`).
+- **Evidence.** [`docs/verification/p6c-c3-pr162/`](https://github.com/tanntran2000/Build-Settlement/tree/306a0e2ad56e82bc4e3068d6566f7063cd683a12/docs/verification/p6c-c3-pr162) on `docs/p7-npc-design` (`306a0e2`).
+- **Owner instructions** (verbatim): "Duyệt file và test C3", "Duyệt thêm 3 file", "ok" (fix-2 under AGENTS §4), "Lấy TUF làm chuẩn", "Sửa tận gốc C3", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude wrote the product code, the tests and the three fixes; Codex Cloud was the independent check. End Week with 100 NPCs who each wear 14 pieces is 42.8 and 42.4 ms on TUF, where the 50 ms limit counts since Correction 8. In the cloud it is above 50 ms, and so is `main`; eight alternating pairs gave `main` 68.2 and the head 64.1 ms on a slow host. That comparison was missing when the PR was first called ready and was added before the merge. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** P6-C C4 (screens), then a small PR that makes End Week faster, then the lipstick package.
