@@ -161,7 +161,7 @@ for (const viewport of desktops) test.describe('NPC sheet at ' + viewport.width 
     await expect(track).toHaveCSS('background-image', 'linear-gradient(to right, rgb(255, 255, 255), rgb(239, 180, 200))');
     const [trackBox, markerBox] = await Promise.all([track.boundingBox(), marker.boundingBox()]);
     expect(Math.abs(markerBox!.x + markerBox!.width / 2 - (trackBox!.x + trackBox!.width * 0.67))).toBeLessThanOrEqual(2);
-    for (const [name, value] of [['Lust', '42'], ['Arousal', '19'], ['Beauty', '76']]) {
+    for (const [name, value] of [['Lust', '42, up 2 this week'], ['Arousal', '19'], ['Beauty', '76']]) {
       await expect(rowValue(adult, name)).toHaveText(value);
     }
     const parts = [['Hand', 'Novice', 17, 100], ['Mouth', 'Professional', 110, 200], ['Breast', 'Expert', 300, 300],

@@ -94,6 +94,7 @@ it('reads the real Tavern guard for Date', () => { // A007
 });
 it('reads actual storage identity for Gift', () => { // A008
   const s = fixture(); s.city.society!.items.inventory = [s.city.society!.items.storage[0].item]; s.city.society!.items.storage = [];
+  expect(button(project(imported(s)), 'gift')).toStrictEqual(button(expected(fixture()), 'gift')); s.city.society!.items.inventory = [];
   const state = imported(s), before = bytes(state); expect(button(project(state), 'gift')).toStrictEqual(denied(state, 'gift', 'Select an item in storage.')); expect(bytes(state)).toBe(before);
   const ready = fixture(); expect(project(ready)).toStrictEqual(expected(ready));
 });

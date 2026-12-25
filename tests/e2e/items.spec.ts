@@ -125,7 +125,7 @@ test('D4 Drug Store sells care items for NPCs, lists them apart and explains a r
   await shop.getByRole('button',{name:'Buy Fresh Perfume',exact:true}).click();s=act(s,'BUY_CARE',{tileId:'slum-1',defId:'fresh-perfume'});
   await expect(care.getByRole('listitem')).toHaveText([/^Ointment I\s*One body part: wear −10$/,/^Fresh Perfume\s*Scent Pleasant for 4 weeks$/]);await expect(care.getByRole('button')).toHaveCount(0);
   await expect(page.getByRole('region',{name:'Potion inventory',exact:true})).toHaveCount(0);
-  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).click();await expect(page.getByText('Not enough Money.',{exact:true})).toBeVisible();
+  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).click();await expect(page.getByRole('alert').filter({hasText:/^Not enough Money\.$/})).toBeVisible();
   expect(await exportLife(page)).toEqual(s);
 });
 function crowdedReport(){

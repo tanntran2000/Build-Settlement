@@ -107,7 +107,7 @@ describe('C1 crafting recipe projection', () => {
     const s = life(); supply(s, 'refine-silver'); supply(s, 'upgrade-rare-ring-player');
     const before = JSON.stringify(s);
     const rows = view.craftingRecipes(s.city, 'spec-2', s.player.purse.moneyMilli);
-    expect(rows.map(r => [r.recipeId, r.group])).toEqual([['refine-silver', 'Refine'], ['upgrade-rare-ring-player', 'Upgrade'], ['make-nipple-ring', 'Brew']]);
+    expect(rows.map(r => [r.recipeId, r.group])).toEqual([['refine-silver', 'Refine'], ['upgrade-rare-ring-player', 'Upgrade'], ['make-nipple-ring', 'Make']]);
     expect(rows[1]).toMatchObject({ before: 'common-ring', output: 'rare-ring-player', feeMilli: 3000, inputs: RECIPES['upgrade-rare-ring-player'].inputs });
     expect(JSON.stringify(s)).toBe(before);
     s.player.purse.moneyMilli = 999;

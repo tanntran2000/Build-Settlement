@@ -1,10 +1,11 @@
 import { expect, test, type Page } from '@playwright/test';
 import * as core from '@haven/core';
-import { exportLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
-import { bodyCard, bodyDot, ntrAct, ntrBodyFixture, ntrCodec, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
+import { exportLife, go, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
+import { bodyCard, bodyDot, bodyPanel, ntrAct, ntrBodyFixture, ntrCodec, ntrSheet, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
 
 const SLOTS = ['Nipple', 'Vagina', 'Anus', 'Mouth', 'Bra', 'Panties'];
 const give = (s: NtrSession, ...defIds: string[]) => { const { items } = s.city.society!; for (const defId of defIds) items.inventory.push({ id: items.nextItemId++, defId }); };
+const hold = (s: NtrSession, ...defIds: string[]) => { const { items } = s.city.society!; for (const defId of defIds) items.consumables.push({ id: items.nextItemId++, defId }); };
 function fixture(change: (s: NtrSession, npc: core.WorldNpc) => void = () => {}): NtrSession {
   const s = ntrBodyFixture(), npc = s.npcs[0]; npc.life.mind = 20; npc.household.obedience = 50; change(s, npc); return ntrCodec(s);
 }
@@ -34,6 +35,83 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
       const { items } = state.city.society!, itemId = items.nextItemId++; items.equipped[npc.character.id] = { ...items.equipped[npc.character.id], anus: { id: itemId, defId: 'buttplug' } }; npc.condition.gear.anus = { itemId, weeks: 2 };
     })); await openBody(page); await keyActivate(page, bodyDot(page, 'Ass'));
     await expect(bodyCard(page, 'Ass')).toContainText('Worn here: Buttplug'); await expect(bodyCard(page, 'Ass')).toContainText('Another week will start to wear this part.');
+  });
+  test('C4_E05 potions and books show their effect and the refusal of the game, and the focus stays in the panel', async ({ page }) => {
+    const s = await openNtr(page, fixture(state => hold(state, 'mindbreak-potion', 'lust-potion', 'lust-potion', 'magic-book'))), npc = s.npcs[0], npcId = npc.character.id; await openBody(page);
+    const panel = page.getByRole('region', { name: 'Potions and books for ' + npc.character.name, exact: true }), button = (name: string) => panel.getByRole('button', { name: 'Give ' + name, exact: true });
+    await expect(panel).toContainText('Mindbreak Potion (1) · Obedience +20 · Mind +15 · Trust −15 · Resentment +10 · Stress +20'); await expect(button('Mindbreak Potion')).toHaveAccessibleDescription(/Obedience \+20 .* Stress \+20/);
+    await expect(button('Magic Book')).toHaveAttribute('aria-disabled', 'true'); await expect(button('Magic Book')).toHaveAccessibleDescription(/Choose a skill first\.$/);
+    await panel.getByLabel('Skill to learn', { exact: true }).selectOption('combat'); await keyActivate(page, button('Magic Book')); await expect(button('Magic Book')).toHaveCount(0); await expect(panel.getByRole('heading', { name: 'Potions and books', exact: true })).toBeFocused();
+    await keyActivate(page, button('Lust Potion')); await expect(button('Lust Potion')).toHaveAttribute('aria-disabled', 'true'); await expect(button('Lust Potion')).toHaveAccessibleDescription(/She already drank this potion this week\.$/); await keyActivate(page, button('Lust Potion'));
+    const [, lust, , book] = s.city.society!.items.consumables.slice(-4); let next = ntrAct(s, 'GIVE_ITEM', { itemId: book.id, npcId, skill: 'combat' }).next; next = ntrAct(next, 'GIVE_ITEM', { itemId: lust.id, npcId }).next;
+    expect(await exportLife(page)).toStrictEqual(next);
+  });
+  test('C4_E06 Intimacy and a request offer "No condom" first and use the chosen one', async ({ page }) => {
+    let s = await openNtr(page, fixture(state => hold(state, 'condom', 'condom'))), npc = s.npcs[0]; const [{ id: condom }] = s.city.society!.items.consumables.slice(-2);
+    const actions = page.getByRole('region', { name: 'Actions for ' + npc.character.name, exact: true }); await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+    const choose = actions.getByLabel('Condom', { exact: true }); await expect(choose.locator('option')).toHaveText(['No condom', 'Condom (2)']); await expect(choose).toHaveValue('');
+    await choose.selectOption(String(condom)); await keyActivate(page, actions.getByRole('button', { name: 'Continue (1 action)', exact: true }));
+    expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'NPC_ACTION', { npcId: npc.character.id, action: 'intimacy', part: 'hand', condom }).next);
+    s = await openNtr(page, fixture((state, row) => { hold(state, 'condom'); row.household.notice = 'request'; })); npc = s.npcs[0]; const item = s.city.society!.items.consumables.at(-1)!.id;
+    const notice = ntrSheet(page).getByRole('group', { name: 'Notice for ' + npc.character.name, exact: true }), select = notice.getByLabel('Condom', { exact: true }); await expect(select).toHaveValue('');
+    await select.selectOption(String(item)); await keyActivate(page, notice.getByRole('button', { name: 'Accept (1 action)', exact: true }));
+    expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'ANSWER_NOTICE', { npcId: npc.character.id, choice: 'accept', part: 'hand', condom: item }).next);
+  });
+  test('C4_E07 the Drug Store sells its goods and its shelf, and items for NPCs have no Use button', async ({ page }) => {
+    const s = await openNtr(page, fixture(state => {
+      state.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true }; state.player.purse.moneyMilli = 100_000;
+    })), offers = s.city.society!.items.drugShelf; expect(offers.length).toBeGreaterThan(1); await go(page, 'city'); await page.getByRole('button', { name: 'Select slum-1', exact: true }).click(); const goods = page.getByRole('region', { name: 'Goods for NPCs', exact: true }), shelf = page.getByRole('region', { name: 'Weekly shelf', exact: true });
+    await expect(goods.getByRole('listitem')).toHaveCount(core.NPC_CONDITION.drugStore.always.length); await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${offers.length} remaining`);
+    await keyActivate(page, goods.getByRole('button', { name: 'Buy Condom', exact: true })); const owned = page.getByRole('region', { name: 'Items for NPCs', exact: true }); await expect(owned.getByRole('listitem')).toHaveText([/^Condom\s*One Intimacy without wear$/]); await expect(owned.getByRole('button')).toHaveCount(0);
+    await keyActivate(page, shelf.getByRole('button', { name: 'Buy ' + core.ITEM_CATALOG[offers[0].defId].name, exact: true }).first()); await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${offers.length - 1} remaining`); await expect(shelf.getByRole('heading')).toBeFocused();
+    await expect(page.getByRole('region', { name: 'Potion inventory', exact: true })).toHaveCount(0);
+    let next = ntrAct(s, 'BUY_DRUG', { tileId: 'slum-1', defId: 'condom' }).next; next = ntrAct(next, 'BUY_SHELF', { tileId: 'slum-1', offerIndex: 0 }).next; expect(await exportLife(page)).toStrictEqual(next);
+  });
+  test('C4_E08 one Escape closes the Actions tip first and the body card second', async ({ page }) => {
+    await openNtr(page, fixture()); await openBody(page); await keyActivate(page, bodyDot(page, 'Hand')); const card = bodyCard(page, 'Hand'), counter = page.getByRole('button', { name: 'Actions 5/5', exact: true }), tip = page.getByRole('tooltip');
+    await counter.focus(); await expect(tip).toBeVisible(); await expect(card).toBeVisible(); await page.keyboard.press('Escape'); await expect(tip).toBeHidden(); await expect(card).toBeVisible();
+    await page.keyboard.press('Escape'); await expect(card).toHaveCount(0); await expect(counter).toBeFocused();
+  });
+  test('C4_E09 the sheet names the rise of her Lust and why she smells of desire', async ({ page }) => {
+    await openNtr(page, fixture((state, npc) => { npc.life.lust = 46; npc.condition.lustOpen = 40; npc.condition.pheromoneUntil = state.city.world.week; })); await openBody(page);
+    await expect(bodyPanel(page)).toContainText('Scent: Alluring: her Lust rose fast'); await ntrSheet(page).getByRole('tab', { name: '18+', exact: true }).click(); await expect(ntrSheet(page)).toContainText('46, up 6 this week');
+  });
+  test('C4_E10 Mouth repeats the gag refusal for an action and a request', async ({ page }) => {
+    const s = await openNtr(page, fixture((state, npc) => {
+      const items = state.city.society!.items;
+      items.equipped[npc.character.id] = { ...items.equipped[npc.character.id], mouth: { id: items.nextItemId++, defId: 'mouth-gag' } };
+      npc.household.notice = 'request';
+    })), npc = s.npcs[0], actions = page.getByRole('region', { name: 'Actions for ' + npc.character.name, exact: true });
+    await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+    await actions.getByLabel('Intimacy part', { exact: true }).selectOption('mouth');
+    const next = actions.getByRole('button', { name: 'Continue (1 action)', exact: true });
+    await expect(next).toHaveAttribute('aria-disabled', 'true'); await expect(next).toHaveAccessibleDescription('She cannot answer with the gag on.');
+    await keyActivate(page, next);
+    const notice = ntrSheet(page).getByRole('group', { name: 'Notice for ' + npc.character.name, exact: true });
+    await notice.getByLabel('Part', { exact: true }).selectOption('mouth');
+    const accept = notice.getByRole('button', { name: 'Accept (1 action)', exact: true });
+    await expect(accept).toHaveAttribute('aria-disabled', 'true'); await expect(accept).toHaveAccessibleDescription('She cannot answer with the gag on.');
+    await keyActivate(page, accept); expect(await exportLife(page)).toStrictEqual(s);
+  });
+  test('C4_E11 a request forgets a condom consumed by another action', async ({ page }) => {
+    const s = await openNtr(page, fixture((state, npc) => { hold(state, 'condom', 'condom'); npc.household.notice = 'request'; })), npc = s.npcs[0];
+    const [condom, remaining] = s.city.society!.items.consumables.slice(-2), notice = ntrSheet(page).getByRole('group', { name: 'Notice for ' + npc.character.name, exact: true });
+    await notice.getByLabel('Condom', { exact: true }).selectOption(String(condom.id));
+    const actions = page.getByRole('region', { name: 'Actions for ' + npc.character.name, exact: true });
+    await keyActivate(page, actions.getByRole('button', { name: 'Intimacy (1 action)', exact: true }));
+    await actions.getByLabel('Condom', { exact: true }).selectOption(String(condom.id));
+    await keyActivate(page, actions.getByRole('button', { name: 'Continue (1 action)', exact: true }));
+    await expect(notice.getByLabel('Condom', { exact: true })).toHaveValue('');
+    expect(await notice.getByLabel('Condom', { exact: true }).locator('option').evaluateAll(nodes => nodes.map(node => (node as HTMLOptionElement).value))).toEqual(['', String(remaining.id)]);
+    expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'NPC_ACTION', { npcId: npc.character.id, action: 'intimacy', part: 'hand', condom: condom.id }).next);
+  });
+  test('C4_E12 the Magic Book shows a used-book refusal before a skill is chosen', async ({ page }) => {
+    const s = await openNtr(page, fixture((state, npc) => { hold(state, 'magic-book'); npc.condition.bookWeek = state.city.world.week; }));
+    await openBody(page);
+    const panel = page.getByRole('region', { name: 'Potions and books for ' + s.npcs[0].character.name, exact: true }), button = panel.getByRole('button', { name: 'Give Magic Book', exact: true });
+    await expect(button).toHaveAttribute('aria-disabled', 'true');
+    await expect(button).toHaveAccessibleDescription(/She already read a book this week\.$/);
+    await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(s);
   });
 });
 test.describe('C4 worn items by touch at 375px', () => {
