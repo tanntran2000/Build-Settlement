@@ -1,0 +1,189 @@
+UTC 2026-12-25T14:43:48.635Z
+HEAD 9f367b16cb5967ae3f10ca1ec2eb7585e002ad3f
+Tree 106876207d91e076c1381c5ec0da9ce6c2f66abe
+Worktree clean
+Command: vitest run packages/core/src/lipstick/__tests__/invariants.test.ts packages/persistence/src/__tests__/upgrade-v20.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery-fix-1/red.json
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts (17 tests | 6 failed) 245ms
+   ✓ L1.2 accepts a fresh print whose author has departed, and no more than six prints 2ms
+   ✓ L1.2 validates exact condition, interaction and route fields and their week boundaries 19ms
+   ✓ L1.2 accepts every scene discriminant and rejects contradictory clues, weeks, views and lanes 6ms
+   ✓ L1.2 validates player prints and bathe/sceneFollow action records through the whole session 15ms
+   ✓ L1.2 draws the independent Tsundere stream for 14-16 percent of 10000 IDs 134ms
+   ✓ TASK-54 'lord-print' 'cherry' 'last valid' week through core guards 6ms
+   × TASK-54 'lord-print' 'cherry' 'first invalid' week through core guards 10ms
+   ✓ TASK-54 'lord-print' 'peach' 'last valid' week through core guards 7ms
+   × TASK-54 'lord-print' 'peach' 'first invalid' week through core guards 5ms
+   ✓ TASK-54 'npc-print' 'cherry' 'last valid' week through core guards 5ms
+   × TASK-54 'npc-print' 'cherry' 'first invalid' week through core guards 4ms
+   ✓ TASK-54 'npc-print' 'peach' 'last valid' week through core guards 5ms
+   × TASK-54 'npc-print' 'peach' 'first invalid' week through core guards 4ms
+   ✓ TASK-54 'lipstick' 'cherry' 'last valid' week through core guards 5ms
+   × TASK-54 'lipstick' 'cherry' 'first invalid' week through core guards 6ms
+   ✓ TASK-54 'lipstick' 'strawberry' 'last valid' week through core guards 5ms
+   × TASK-54 'lipstick' 'strawberry' 'first invalid' week through core guards 4ms
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts (47 tests | 13 failed) 1103ms
+   ✓ L1.2 upgrades v20 atomically, deterministically and only by the approved fields 73ms
+   ✓ L1.2 supplies the city, world and NPC-world upgrade siblings and world reader 20ms
+   ✓ L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures 70ms
+   ✓ L1.2 refuses v20 carrying lipstick in consumables and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying lipstick in storage and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying a bathe action and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying a sceneFollow action and preserves its original text 8ms
+   ✓ L1.2 refuses v20 carrying condition.lipstick and preserves its original text 10ms
+   ✓ L1.2 refuses v20 carrying condition.prints and preserves its original text 10ms
+   ✓ L1.2 refuses v20 carrying condition.smearWeek and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying interaction.tsundere and preserves its original text 10ms
+   ✓ L1.2 refuses v20 carrying interaction.noticed and preserves its original text 11ms
+   ✓ L1.2 refuses v20 carrying ntr.lastSceneWeek and preserves its original text 11ms
+   ✓ L1.2 refuses v20 carrying ntr.doorstep and preserves its original text 11ms
+   ✓ L1.2 refuses v20 carrying player.prints and preserves its original text 9ms
+   ✓ L1.2 refuses v20 carrying player.scene and preserves its original text 9ms
+   ✓ L1.2 refuses active accessors without invoking them 2ms
+   ✓ L1.2 rejects an open scene with a missing NPC or lane through stored records 20ms
+   ✓ L1.2 exports a valid 100-NPC save with lipstick and six prints each within 1 MiB 85ms
+   ✓ L1.2 builds the four crime fixtures through production commands and preserves their v20 twins  463ms
+   ✓ L1.2 preserves the exact v20 bytes of all ten new v21 fixtures after removing only L1 fields and ruleset 14ms
+   ✓ TASK-54 'lord-print' 'cherry' 'last valid' week through 'Import' 7ms
+   ✓ TASK-54 'lord-print' 'cherry' 'last valid' week through 'detached rows' 11ms
+   × TASK-54 'lord-print' 'cherry' 'first invalid' week through 'Import' 13ms
+   × TASK-54 'lord-print' 'cherry' 'first invalid' week through 'detached rows' 9ms
+   ✓ TASK-54 'lord-print' 'peach' 'last valid' week through 'Import' 8ms
+   ✓ TASK-54 'lord-print' 'peach' 'last valid' week through 'detached rows' 12ms
+   × TASK-54 'lord-print' 'peach' 'first invalid' week through 'Import' 7ms
+   × TASK-54 'lord-print' 'peach' 'first invalid' week through 'detached rows' 9ms
+   ✓ TASK-54 'npc-print' 'cherry' 'last valid' week through 'Import' 7ms
+   ✓ TASK-54 'npc-print' 'cherry' 'last valid' week through 'detached rows' 12ms
+   × TASK-54 'npc-print' 'cherry' 'first invalid' week through 'Import' 8ms
+   × TASK-54 'npc-print' 'cherry' 'first invalid' week through 'detached rows' 10ms
+   ✓ TASK-54 'npc-print' 'peach' 'last valid' week through 'Import' 9ms
+   ✓ TASK-54 'npc-print' 'peach' 'last valid' week through 'detached rows' 11ms
+   × TASK-54 'npc-print' 'peach' 'first invalid' week through 'Import' 7ms
+   × TASK-54 'npc-print' 'peach' 'first invalid' week through 'detached rows' 9ms
+   ✓ TASK-54 'lipstick' 'cherry' 'last valid' week through 'Import' 8ms
+   ✓ TASK-54 'lipstick' 'cherry' 'last valid' week through 'detached rows' 13ms
+   × TASK-54 'lipstick' 'cherry' 'first invalid' week through 'Import' 7ms
+   × TASK-54 'lipstick' 'cherry' 'first invalid' week through 'detached rows' 9ms
+   ✓ TASK-54 'lipstick' 'strawberry' 'last valid' week through 'Import' 7ms
+   ✓ TASK-54 'lipstick' 'strawberry' 'last valid' week through 'detached rows' 10ms
+   × TASK-54 'lipstick' 'strawberry' 'first invalid' week through 'Import' 6ms
+   × TASK-54 'lipstick' 'strawberry' 'first invalid' week through 'detached rows' 8ms
+   × TASK-54 refuses an expired Lord print by city week when the action clock is one week behind, without editing rows 11ms
+   ✓ TASK-54 the v20 player guard narrows only fields that really exist 1ms
+
+ Test Files  2 failed (2)
+      Tests  19 failed | 45 passed (64)
+   Start at  21:43:49
+   Duration  2.31s (transform 1.69s, setup 0ms, import 1.87s, tests 1.35s, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery-fix-1/red.json
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'cherry' 'first invalid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'peach' 'first invalid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'cherry' 'first invalid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'peach' 'first invalid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'cherry' 'first invalid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'strawberry' 'first invalid' week through 'Import'
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:191:35
+    189|       const text = encode(s, 21), loaded = persistence.deserializeChar…
+    190|       if (accepted) expect(loaded).toStrictEqual({ success: true, stat…
+    191|       else expect(loaded.success).toBe(false);
+       |                                   ^
+    192|       expect(encode(s, 21)).toBe(text);
+    193|     } else {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'cherry' 'first invalid' week through 'detached rows'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'peach' 'first invalid' week through 'detached rows'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'cherry' 'first invalid' week through 'detached rows'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'peach' 'first invalid' week through 'detached rows'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'cherry' 'first invalid' week through 'detached rows'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'strawberry' 'first invalid' week through 'detached rows'
+AssertionError: expected function to throw an error, but it didn't
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:196:61
+    194|       const rows = persistence.sessionToRecords('task-54', s), copy = …
+    195|       if (accepted) expect(persistence.recordsToSession(rows)).toStric…
+    196|       else expect(() => persistence.recordsToSession(rows)).toThrowErr…
+       |                                                             ^
+    197|       expect(rows).toStrictEqual(copy);
+    198|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 refuses an expired Lord print by city week when the action clock is one week behind, without editing rows
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:210:52
+    208|   expect(persistence.deserializeCharacterLifeSave(encode(s, 21)).succe…
+    209|   const rows = persistence.sessionToRecords('task-54-clock', s), copy …
+    210|   expect(() => persistence.recordsToSession(rows)).toThrowError('Inval…
+       |                                                    ^
+    211|   expect(rows).toStrictEqual(copy);
+    212| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > TASK-54 'lord-print' 'cherry' 'first invalid' week through core guards
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > TASK-54 'lord-print' 'peach' 'first invalid' week through core guards
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > TASK-54 'npc-print' 'cherry' 'first invalid' week through core guards
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > TASK-54 'npc-print' 'peach' 'first invalid' week through core guards
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:99:54
+     97|     if (owner === 'lord-print') s.player.prints = prints;
+     98|     else s.npcs[0].condition.prints = prints;
+     99|     expect(core.isLipPrints(prints, week, ['hand'])).toBe(accepted);
+       |                                                      ^
+    100|   }
+    101|   if (owner !== 'lord-print') expect(core.isNpcCondition(s.npcs[0].con…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > TASK-54 'lipstick' 'cherry' 'first invalid' week through core guards
+ FAIL  packages/core/src/lipstick/__tests__/invariants.test.ts > TASK-54 'lipstick' 'strawberry' 'first invalid' week through core guards
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/core/src/lipstick/__tests__/invariants.test.ts:101:86
+     99|     expect(core.isLipPrints(prints, week, ['hand'])).toBe(accepted);
+    100|   }
+    101|   if (owner !== 'lord-print') expect(core.isNpcCondition(s.npcs[0].con…
+       |                                                                                      ^
+    102|   expect(core.isCharacterLifeSessionState(s)).toBe(accepted);
+    103| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+
+Exit code: 1
+UTC end 2026-12-25T14:43:51.562Z

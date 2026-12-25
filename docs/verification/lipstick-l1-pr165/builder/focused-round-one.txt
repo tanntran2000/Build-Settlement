@@ -1,0 +1,105 @@
+UTC 2026-12-25T14:00:40.556Z
+HEAD 37129b7cee48ac96ecd80268718e1749364902d9
+Tree a5624b8e4e3dd4fbfdc631fd09b9daa8adbc804c
+Worktree M packages/core/src/__tests__/catalog-data.test.ts
+ M packages/core/src/__tests__/helpers/npcs.ts
+ M packages/core/src/bonds/__tests__/npc-bonds-state.test.ts
+ M packages/core/src/character/__tests__/validate.test.ts
+ M packages/core/src/condition/__tests__/npc-condition-state.test.ts
+ M packages/core/src/data/tuning.json
+ M packages/core/src/data/validate.ts
+ M packages/core/src/interaction/__tests__/npc-interaction-data.test.ts
+ M packages/core/src/mansion/__tests__/shape.test.ts
+ M packages/core/src/ntr/__tests__/npc-ntr-state.test.ts
+ M packages/core/src/trial/__tests__/crime.test.ts
+ M packages/core/src/trial/__tests__/crisis.test.ts
+ M packages/core/src/trial/__tests__/items.test.ts
+ M packages/core/src/trial/__tests__/law.test.ts
+ M packages/core/src/trial/__tests__/order.test.ts
+ M packages/core/src/trial/__tests__/outside.test.ts
+ M packages/core/src/trial/__tests__/society-p7b.test.ts
+ M packages/core/src/trial/__tests__/society.test.ts
+ M packages/core/src/trial/society.ts
+ M packages/core/src/world/__tests__/npc-figure.test.ts
+ M packages/core/src/world/__tests__/npc-generator.test.ts
+ M packages/core/src/world/__tests__/session.test.ts
+ M packages/persistence/src/__tests__/character-life-save.test.ts
+ M packages/persistence/src/__tests__/item-records.test.ts
+ M packages/persistence/src/__tests__/items-rebuild-order.test.ts
+ M packages/persistence/src/__tests__/npc-life-records.test.ts
+ M packages/persistence/src/__tests__/session-records.test.ts
+ M packages/persistence/src/__tests__/society-new-game-fixture.test.ts
+ M packages/persistence/src/__tests__/society-v9-fixture.test.ts
+ M packages/persistence/src/__tests__/upgrade-v14.test.ts
+ M packages/persistence/src/__tests__/upgrade-v15.test.ts
+ M packages/persistence/src/__tests__/upgrade-v16.test.ts
+ M packages/persistence/src/__tests__/upgrade-v17.test.ts
+ M packages/persistence/src/__tests__/upgrade-v18.test.ts
+ M packages/persistence/src/__tests__/upgrade-v19.test.ts
+ M packages/persistence/src/__tests__/upgrade-v20.test.ts
+ M packages/persistence/src/character-life-save.ts
+ M packages/persistence/src/index.ts
+ M packages/persistence/src/session-records.ts
+ M packages/persistence/src/upgrade-v15.ts
+ M packages/persistence/src/upgrade-v16.ts
+ M packages/persistence/src/upgrade-v17.ts
+ M packages/persistence/src/upgrade-v19.ts
+ M packages/persistence/src/world-session-save.ts
+ M packages/simulation/src/__tests__/baseline.test.ts
+ M packages/simulation/src/__tests__/catalog-golden.test.ts
+ M packages/simulation/src/__tests__/craft-week-replay.test.ts
+ M packages/simulation/src/__tests__/crisis-fixtures.test.ts
+ M packages/simulation/src/__tests__/fixtures/catalog-golden.json
+ M packages/simulation/src/__tests__/fixtures/p7e-e2-path-diff.ts
+ M packages/simulation/src/__tests__/guard-bot/properties.ts
+ M packages/simulation/src/__tests__/household-week.test.ts
+ M packages/simulation/src/__tests__/law-fixture.test.ts
+ M packages/simulation/src/__tests__/npc-bonds-imports.test.ts
+ M packages/simulation/src/__tests__/npc-homes.test.ts
+ M packages/simulation/src/__tests__/npc-interaction-imports.test.ts
+ M packages/simulation/src/__tests__/npc-interaction-simple.test.ts
+ M packages/simulation/src/__tests__/npc-interaction-week.test.ts
+ M packages/simulation/src/__tests__/npc-ntr-imports.test.ts
+ M packages/simulation/src/__tests__/smithy-data.test.ts
+ M packages/ui/src/__tests__/npc-interaction-forecast.test.ts
+ M packages/ui/src/__tests__/v14-load.test.ts
+ M packages/ui/src/__tests__/v16-load.test.ts
+ M packages/ui/src/__tests__/v17-load.test.ts
+ M packages/ui/src/__tests__/v18-load.test.ts
+ M packages/ui/src/__tests__/world-session.test.ts
+ M packages/ui/src/character-life-session.ts
+ M packages/ui/src/world-npc-session.ts
+ M packages/ui/src/world-session.ts
+ M tests/e2e/mansion-rooms.spec.ts
+ M tests/e2e/society.spec.ts
+ M tests/e2e/tile-save.spec.ts
+ M tests/e2e/world-session.spec.ts
+?? packages/persistence/src/__tests__/fixtures/society-v21/
+?? packages/persistence/src/upgrade-v20.ts
+Command: vitest run session-records.test.ts upgrade-v15.test.ts upgrade-v18.test.ts npc-interaction-imports.test.ts upgrade-v20.test.ts baseline.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/focused-round-one.json
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ✓ packages/persistence/src/__tests__/upgrade-v15.test.ts (4 tests) 523ms
+   ✓ upgrades each v15 fixture to v17 with only version and appended interaction fields  465ms
+ ✓ packages/persistence/src/__tests__/upgrade-v20.test.ts (21 tests) 708ms
+ ✓ packages/simulation/src/__tests__/baseline.test.ts (201 tests) 1903ms
+stdout | packages/persistence/src/__tests__/upgrade-v18.test.ts > D306 round trips the exact U011 100-NPC workload with maximal condition and fourteen worn pieces below 1 MiB
+P7DESC_D306_SAVE_SIZE_BYTES=723785
+
+ ✓ packages/persistence/src/__tests__/upgrade-v18.test.ts (9 tests) 2188ms
+   ✓ D306 round trips the exact U011 100-NPC workload with maximal condition and fourteen worn pieces below 1 MiB  1222ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-imports.test.ts (5 tests) 2477ms
+   ✓ chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves  541ms
+   ✓ round-trips 100 NPCs with full histories and interaction state within one MiB  1594ms
+ ✓ packages/persistence/src/__tests__/session-records.test.ts (182 tests) 2861ms
+
+ Test Files  6 passed (6)
+      Tests  422 passed (422)
+   Start at  21:00:41
+   Duration  4.15s (transform 3.46s, setup 0ms, import 5.51s, tests 10.66s, environment 1ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/focused-round-one.json
+
+Exit code: 0
+UTC end 2026-12-25T14:00:45.305Z

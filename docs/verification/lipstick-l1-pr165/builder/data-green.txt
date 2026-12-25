@@ -1,0 +1,32 @@
+UTC 2026-12-25T13:48:28.099Z
+HEAD a364f393344a4ac0f9122dea436121c5b71d8975
+Tree c1708ad3b60e030bc7089b637673a339160487ec
+Worktree M packages/core/src/__tests__/catalog-data.test.ts
+ M packages/core/src/condition/__tests__/npc-condition-data.test.ts
+ M packages/core/src/condition/catalog.ts
+ M packages/core/src/data/items.json
+ M packages/core/src/data/npc-condition.json
+ M packages/core/src/data/validate.ts
+ M packages/core/src/index.ts
+?? packages/core/src/data/npc-lipstick.json
+?? packages/core/src/lipstick/catalog.ts
+?? packages/core/src/lipstick/types.ts
+Command: vitest run packages/core/src/lipstick/__tests__/catalog.test.ts packages/core/src/condition/__tests__/npc-condition-data.test.ts packages/core/src/__tests__/catalog-data.test.ts packages/simulation/src/__tests__/baseline.test.ts --reporter=default --reporter=json --outputFile=C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/data-green.json
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ✓ packages/core/src/lipstick/__tests__/catalog.test.ts (9 tests) 8ms
+ ✓ packages/core/src/__tests__/catalog-data.test.ts (52 tests) 57ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts (66 tests) 112ms
+ ✓ packages/simulation/src/__tests__/baseline.test.ts (1 test) 1390ms
+   ✓ L1 keeps shelf, market and actual weekly finds for 200 seeds x 10 weeks, and 500 generated NPC keys  1389ms
+
+ Test Files  4 passed (4)
+      Tests  128 passed (128)
+   Start at  20:48:28
+   Duration  2.38s (transform 2.02s, setup 0ms, import 2.92s, tests 1.57s, environment 0ms)
+
+JSON report written to C:/Users/ADMIN/.t3/local-drafts/lipstick-l1/delivery/data-green.json
+
+Exit code: 0
+UTC end 2026-12-25T13:48:31.032Z

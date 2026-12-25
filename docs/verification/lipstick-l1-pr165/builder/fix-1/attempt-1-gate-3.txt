@@ -1,0 +1,24 @@
+UTC 2026-12-25T14:46:00.774Z
+HEAD 89a23a2aafbd83ca5fd108f1b2a19065d8dbc4e7
+Tree 14b7e24151b2971259153d605c9951a83c940a05
+Worktree clean
+Command: npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/lipstick/__tests__/invariants.test.ts(97,33): error TS2322: Type '{ colour: "lychee" | "cherry" | "strawberry" | "peach" | "grape" | "blackberry"; untilWeek: number; from: string; name: string; region: string; }[]' is not assignable to type 'LipPrint<LordRegion>[]'.
+  Type '{ colour: "lychee" | "cherry" | "strawberry" | "peach" | "grape" | "blackberry"; untilWeek: number; from: string; name: string; region: string; }' is not assignable to type 'LipPrint<LordRegion>'.
+    Types of property 'region' are incompatible.
+      Type 'string' is not assignable to type 'LordRegion'.
+packages/core/src/lipstick/__tests__/invariants.test.ts(98,10): error TS2322: Type '{ colour: "lychee" | "cherry" | "strawberry" | "peach" | "grape" | "blackberry"; untilWeek: number; from: string; name: string; region: string; }[]' is not assignable to type 'LipPrint<BodyRegion>[]'.
+  Type '{ colour: "lychee" | "cherry" | "strawberry" | "peach" | "grape" | "blackberry"; untilWeek: number; from: string; name: string; region: string; }' is not assignable to type 'LipPrint<BodyRegion>'.
+    Types of property 'region' are incompatible.
+      Type 'string' is not assignable to type 'BodyRegion'.
+
+Exit code: 2
+UTC end 2026-12-25T14:46:04.153Z
