@@ -1,0 +1,5 @@
+Written before the first run, 2026-12-25T02:51:55Z.
+Correction 8.1: in the cloud, the head must not be slower than main when both are measured alternately in the same window.
+Head 2acd4b30f548c72386c65413a8cda2bc9201aa22, main 560dc75337c1ee9612b3f0593b41c92fa31bdf20. Clean detached checkouts in one worktree, same node_modules (the PR changes no dependency), nothing else running.
+Eight pairs. The order inside a pair changes each time (main head, head main, ...). One run = 200 samples for each of three cases, script end-week-timing.mjs.
+Value of a version and a case: the median of its eight run medians. Rule: the head's value is not above main's for the case "fourteen-worn-pieces", the case of Correction 8. The other two cases are reported too. All runs count; none is dropped or repeated.

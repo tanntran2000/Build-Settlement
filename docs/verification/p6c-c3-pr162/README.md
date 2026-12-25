@@ -56,7 +56,17 @@ How the cloud smoke differs from the repo config: a Chromium override (`tester/p
 
 Alternating in one cloud window, 14 pieces: `main` 42.8 / 43.1 / 40.4, `81539a03` 38.2 / 35.1 / 33.2, `e82abda4` 41.9 / 39.0 / 43.9 ms, all with the same game result (`alternating-*.json`; the files name the checkout head `e82abda4`, the product sources of the other two were put in place for the run).
 
-The faster key check of C3.0 did not survive the review: it answered differently from `main` for objects that change while they are read. Fix-2 took it back, and with it most of the gain. The two cloud runs above 50 ms broke the condition of Correction 4.2. The owner decided that the limit of C3 counts on TUF (Correction 8). A separate PR makes End Week faster before the lipstick package. No cloud timing was made at `2acd4b30`.
+The faster key check of C3.0 did not survive the review: it answered differently from `main` for objects that change while they are read. Fix-2 took it back, and with it most of the gain. The two cloud runs above 50 ms broke the condition of Correction 4.2. The owner decided that the limit of C3 counts on TUF (Correction 8). A separate PR makes End Week faster before the lipstick package.
+
+**Final head against `main` in the cloud (Correction 8.1).** The first version of this file said that no cloud timing was made at `2acd4b30`, although Correction 8.1 asks for one. The check before the merge found the gap. It was measured on 2026-12-25 from 02:51 to 03:06 UTC: eight pairs, the order changed in each pair, clean checkouts of `main` `560dc753` and `2acd4b30` in one worktree, nothing else running. The rule was written down first (`tester/end-week-timing/final-head-vs-main/METHOD.txt`): the head's median of eight run medians must not be above that of `main` for 14 worn pieces. All 16 runs count.
+
+| Case | `main`, median of 8 (range) | `2acd4b30`, median of 8 (range) | Difference | Head slower in |
+|---|---|---|---|---|
+| **14 pieces worn** | 68.2 ms (61.1 to 81.0) | **64.1 ms** (60.5 to 82.5) | −6.1 % | 5 of 8 pairs |
+| Ordinary | 48.4 ms (42.4 to 57.5) | 46.8 ms (43.3 to 63.5) | −3.4 % | 4 of 8 pairs |
+| All horny and neglected | 47.8 ms (44.0 to 60.4) | 46.8 ms (43.8 to 56.4) | −2.1 % | 5 of 8 pairs |
+
+**The rule is met.** The host was slow and noisy, so this shows no slowdown; it does not show that the head is faster. Both versions are above 50 ms here, which is why the script ends with exit 1 in all 16 runs; the 50 ms limit counts on TUF, where the head is at 42.8 and 42.4 ms. The game result is the same in all runs.
 
 | Other measurement | Result | Bound | Raw data |
 |---|---|---|---|
