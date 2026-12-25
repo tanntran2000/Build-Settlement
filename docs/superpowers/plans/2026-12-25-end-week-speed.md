@@ -1,0 +1,97 @@
+# End Week Speed Implementation Plan
+
+> **For agentic workers:** the Builder (T3 on TUF) implements this plan task by task and writes the code. Steps use checkbox (`- [ ]`) syntax.
+
+**Goal:** End Week with 100 NPCs takes at least 20 % less time than on `main`, with exactly the same game result.
+
+**Architecture:** Two costs lead the profile at `main` `49a29409`: the key check of every record (`hasWeeklyKeys`, which reads the keys of one record two or three times) and `structuredClone` of the NPCs. The check reads the keys once. A small `copyData` replaces `structuredClone` where a validated game state is copied. No rule, number, text or save format changes.
+
+**Tech Stack:** TypeScript, Vitest. No new dependency.
+
+**Spec:** none. The owner approved the place of this PR after P6-C C4; this file is the G1 plan.
+
+**Status:** waiting for the owner's approval (G1).
+
+## Global Constraints
+
+- Base: `main` at `49a294090c3bef92bfc2778b3f812ea4ab4c9601`. Branch `feat/end-week-speed`. One PR.
+- LAW-02 and LAW-03: `core` and `simulation` stay pure and deterministic. The same state and commands give the same result, byte for byte.
+- LAW-04: a refused command changes nothing. The full validation before and after a command stays; no check is skipped or cached.
+- Ruleset 20 and save format v20 stay.
+
+## Files
+
+| File | Change |
+|---|---|
+| `packages/core/src/domain/canonical-state.ts` | one read of the keys; new `copyData` |
+| `packages/simulation/src/world-npc-apply.ts` | `copyData` for NPCs, bonds and the outside map |
+| `packages/simulation/src/npc-life-week.ts` | `copyData` for `npc.life` |
+| `packages/simulation/src/society-week.ts` | `copyData` for the three society copies |
+| `packages/core/src/domain/__tests__/canonical-state.test.ts` | tests C3_F02 and C3_F09 changed; new tests |
+| `packages/simulation/src/__tests__/end-week-checks.test.ts` | the expected number of `structuredClone` calls |
+
+Nothing else. `character-life-command.ts` and `tile-trial-apply.ts` keep `structuredClone`: two older tests use it to prove that a failed copy leaves the original alone, and the gain there was small.
+
+## What changes in behaviour
+
+Only for an object that answers differently each time it is asked for its keys, which a JavaScript `Proxy` can do and a save file, a game state or a click in the game cannot:
+
+- before: read two or three times, refused when the answers differ;
+- after: read once, judged by that answer.
+
+C3 tried a leaner check, a review objected to exactly this case, and C3 went back to the text of `main` (Corrections 5.3, 6.3 and their replacement). Tests C3_F02 and C3_F09 were added then to hold the old reads. This plan asks the owner to give that up on purpose. The state that a command returns is validated in full either way.
+
+A second case of the same kind: `structuredClone` throws on a `Proxy` inside a session, `copyData` copies what it reads.
+
+## Task 1: one read of the keys
+
+**Interfaces:** `hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false)` keeps its signature. A private helper returns the own keys of a plain record, or null.
+
+- [ ] **RED.** In `canonical-state.test.ts`:
+  - C3_F02 becomes "reads the keys once and judges that answer": a counting `Proxy` around `{ a: 1 }` gives `true` and exactly 1 `ownKeys` call, ordered and not ordered.
+  - C3_F09 keeps its second half (`hasWeeklyKeys({ a: 1 }, Array(1))` is `true`); in the first half a symbol key that is there at the first read is refused.
+  - C3_K01 and C3_K02 stay as they are and pass before and after.
+- [ ] **GREEN.** Implement; the whole test file passes.
+
+## Task 2: `copyData`
+
+**Interfaces:** `export function copyData<T>(value: T): T` in `canonical-state.ts`: plain records, dense arrays and simple values. A record without a prototype becomes an ordinary one, as with `structuredClone`. An own key `__proto__` stays an own key.
+
+- [ ] **RED.** New tests in `canonical-state.test.ts`:
+  - S_C01: for a world of 20 NPCs with worn pieces, `copyData(state)` equals `structuredClone(state)` strictly and serializes to the same string.
+  - S_C02: no object of the copy is an object of the original, at any depth; changing the copy leaves the original alone; a frozen original gives a copy that can be changed.
+  - S_C03: `null`, `undefined`, `-0`, an empty list, a record without a prototype and an own `__proto__` key come out as with `structuredClone`.
+  - In `end-week-checks.test.ts`, "End Week makes no extra copy" counts the `structuredClone` calls that remain. The trial counted 7 for its three NPCs. The number no longer grows with the NPCs, and the test states that with a second town.
+- [ ] **GREEN.** Implement and use it in the three simulation files.
+
+If S_C01 needs a fixture that `core` tests cannot import, put S_C01 into `end-week-checks.test.ts`.
+
+## Task 3: proof
+
+- [ ] Builder: gates 1–7; End Week timing on TUF at the head and at `main`.
+- [ ] Tester (cloud): gates 1–7 and the full smoke; eight alternating timing pairs against `main`; the result hashes of the three timing cases equal those of `main`; old and new key check compared on 400,000 random plain values; 500-seed guard bot in both difficulties.
+- [ ] Codex Cloud review, then evidence under `docs/verification/end-week-speed-pr<N>/`.
+
+**Accepted when:** each of the three cases has a median at least 20 % below `main` over the eight cloud pairs, every case is below 50 ms on TUF, all hashes are equal, and no other existing test changed.
+
+## Review Focus
+
+- A record with the right number of keys but one wrong name is refused, in both modes.
+- A key list with a hole (`Array(1)`) answers as on `main`.
+- No part of the new state is shared with the old one after End Week.
+- A loaded save, whose outside map has records without a prototype, plays the same next week as before.
+- A failure in the middle of End Week still returns the old session.
+
+## Trial (2026-12-25, cloud, thrown away afterwards)
+
+Median in ms, 100 NPCs, 100 samples per case, runs in turn on one host:
+
+| Version | ordinary | all neglected | 14 worn pieces |
+|---|---|---|---|
+| `main`, three runs | 54.9 / 59.0 / 55.1 | 51.1 / 62.5 / 51.1 | 81.9 / 76.1 / 71.1 |
+| this plan, two runs | 39.8 / 38.4 | 35.8 / 41.1 | 50.9 / 54.0 |
+| copies only, key check untouched, two runs | 46.3 / 42.2 | 50.2 / 48.7 | 61.7 / 70.6 |
+
+All runs gave the same result hashes as `main`. With this plan's version 5,732 of 5,735 unit tests passed; the three others are the ones named above. Typecheck and lint passed.
+
+**Not chosen:** "copies only" keeps C3_F02 and C3_F09 as they are, but gains about half as much.
