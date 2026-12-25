@@ -15,8 +15,8 @@ export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unk
     if (!result.success) return fail(result.error.code, result.error.message);
     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
-    const npcs = copyData(session.npcs), bonds = copyData(session.bonds);
+    const npcs = copyData(session.npcs), bonds = structuredClone(session.bonds);
     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
-    return { success: true, next: { city, outside: copyData(session.outside), npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+    return { success: true, next: { city, outside: structuredClone(session.outside), npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
 }

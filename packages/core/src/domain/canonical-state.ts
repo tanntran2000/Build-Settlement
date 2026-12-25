@@ -23,7 +23,8 @@ function dataRecordKeys(value: unknown): string[] | null {
   const prototype = Object.getPrototypeOf(value);
   if (prototype !== Object.prototype && prototype !== null) return null;
   const keys = Reflect.ownKeys(value);
-  for (const key of keys) {
+  for (let index = 0; index < keys.length; index++) {
+    const key = keys[index];
     const descriptor = Object.getOwnPropertyDescriptor(value, key);
     if (typeof key !== "string" || !descriptor?.enumerable || !("value" in descriptor)) return null;
   }
@@ -38,19 +39,39 @@ function isDataRecord(value: unknown): value is Record<string, unknown> {
 export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
   try {
     const ownKeys = dataRecordKeys(value);
-    return ownKeys !== null && ownKeys.length === keys.length && (ordered
-      ? ownKeys.every((key, index) => key === keys[index])
-      : keys.every(key => ownKeys.includes(key)));
+    if (ownKeys === null || ownKeys.length !== keys.length) return false;
+    for (let index = 0; index < keys.length; index++) {
+      const key = keys[index];
+      if (ownKeys[index] === key) continue;
+      if (ordered) return false;
+      // Array#every skipped holes in the unordered expected-key list.
+      if (!(index in keys)) continue;
+      if (!ownKeys.includes(key)) return false;
+    }
+    return true;
   } catch { return false; }
 }
 
 // Copies validated, acyclic game data: plain records, dense arrays and simple values.
 export function copyData<T>(value: T): T {
   if (value === null || typeof value !== "object") return value;
-  if (Array.isArray(value)) return value.map(item => copyData(item)) as T;
+  if (Array.isArray(value)) {
+    const length = Object.getOwnPropertyDescriptor(value, "length")?.value;
+    if (!Number.isSafeInteger(length) || length < 0 || length > 0xffffffff) throw Error("Invalid data array length.");
+    const copy = new Array<unknown>(length);
+    for (let index = 0; index < length; index++) {
+      const descriptor = Object.getOwnPropertyDescriptor(value, String(index));
+      if (!descriptor?.enumerable || !("value" in descriptor)) throw Error("Expected a dense data array entry.");
+      copy[index] = copyData(descriptor.value);
+    }
+    return copy as T;
+  }
   const copy: Record<string, unknown> = {};
-  for (const key of Object.keys(value)) {
-    const item = copyData((value as Record<string, unknown>)[key]);
+  const keys = Reflect.ownKeys(value);
+  for (let index = 0; index < keys.length; index++) {
+    const key = keys[index], descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (typeof key !== "string" || !descriptor?.enumerable || !("value" in descriptor)) throw Error("Expected an own data record entry.");
+    const item = copyData(descriptor.value);
     if (key === "__proto__") Object.defineProperty(copy, key, { value: item, enumerable: true, writable: true, configurable: true });
     else copy[key] = item;
   }

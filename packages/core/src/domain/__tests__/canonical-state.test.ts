@@ -175,7 +175,7 @@ describe("plain game data copy", () => {
     const value = new Proxy(target, { get() { reads++; throw Error("input property read"); } });
     const copy = copyData(value);
     expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } });
-    expect(copy).not.toBe(value);
+    expect(copy === value).toBe(false);
     expect(reads).toBe(0);
   });
   it.each(["record", "array"])("S_C05 throws for an accessor in a %s without calling it", kind => {

@@ -179,7 +179,7 @@ it.each(['END_WEEK', 'SET_WORKERS'])('S_F02 %s detaches NPC hobbies whose map re
   if (!result.success) throw Error(JSON.stringify(result.error));
   for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
   expect(result.next.npcs[0].life.hobbies).not.toBe(life.hobbies);
-  result.next.npcs[0].life.hobbies.length = 0;
+  result.next.npcs[0].life.hobbies.reverse();
   expect(JSON.stringify(state)).toBe(before);
 });
 
