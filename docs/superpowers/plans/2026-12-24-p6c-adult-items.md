@@ -345,3 +345,11 @@ Codex Cloud reviewed `d0071a2d` and answered FAIL: five P2 and one P3, all in ho
 6. **Finding 4.** The refusal is always the game's own text. The held Money note stands beside it, in the same description.
 7. **Finding 5.** The shell listens for Escape on the window in the capture phase and closes a visible Actions tip, by focus or by hover, but not while a dialog is open. The body map leaves its card open while any tooltip is visible.
 8. **Finding 6.** At wear 74 or more (`gear.wearCap`) the warning of the third week is "From next week this part will not rest until it comes off." Below that the approved text stays.
+
+### Correction 12 (2026-12-25): two findings of TASK-47 (PR #163)
+
+TASK-47 at `0af216d5` answered FAIL with one P2 and one P3. Both belong to subjects of TASK-46 (the chance of removal, the shelf), so work stopped under AGENTS §4 and the owner was asked. Owner (Tân), 2026-12-25, verbatim: "Duyệt sửa lượt 2 C4", in answer to: "Anh cho Codex sửa lượt 2 hai chỗ này, kèm cập nhật các test mới của C4 chứ?"; the two places were named as (1) "about 25%" on the card in place of "25%" and (2) the shelf no longer shows "Sold" of an old save after another save is loaded.
+
+1. **The chance is an estimate and says so.** Texts: `may take it off (about 25%)` and `may take one piece off (about 25%)`. The number stays `takeOffPercent` at her obedience now. Reason: End Week rolls after wages, home, outfit, gear and boredom have moved her obedience, so no screen can promise the last point. This replaces the two texts of Correction 11.3 and 11.4 and the example "(25%)" of spec section 10. No rule changes.
+2. **The shelf rows remember their world:** `DrugShelfRows` also holds `session.city.world.worldMetadata.worldSeed`; other rows are read again. Seed and week decide the whole shelf of a week, so the same seed, week and unsold offers also mean the same sold offers. No new product file, no key in another component.
+3. Files: `items-view.ts`, `npc-gift-view.ts`, and the three test files that C4 added.
