@@ -157,6 +157,20 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
     await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription('Not enough Money. 4 Money is held until the robbery is answered.');
     await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(s);
   });
+  test('C4_E16 a sold shelf offer omits the held Money note while an unaffordable offer keeps it', async ({ page }) => {
+    const s = await openNtr(page, fixture(state => {
+      state.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
+      state.player.purse.moneyMilli = 23_000; state.player.purse.robbery = { id: `home-robbery-w${state.city.world.week}`, week: state.city.world.week, excessMilli: 4_000 };
+    })), offers = s.city.society!.items.drugShelf, offerIndex = offers.findIndex(offer => core.ITEM_CATALOG[offer.defId].name === 'Maiden Pearl'), expensive = offers.find(offer => offer.priceMilli === 40_000);
+    expect(offers[offerIndex]?.priceMilli).toBe(15_000); expect(expensive).toBeDefined();
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
+    const shelf = page.getByRole('region', { name: 'Weekly shelf', exact: true }), bought = shelf.getByRole('button', { name: 'Buy Maiden Pearl', exact: true }), refused = shelf.getByRole('button', { name: 'Buy ' + core.ITEM_CATALOG[expensive!.defId].name, exact: true });
+    await keyActivate(page, bought); await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${offers.length - 1} remaining`);
+    await expect(bought).toHaveAttribute('aria-disabled', 'true'); await expect(bought).toHaveAccessibleDescription('Sold');
+    await expect(refused).toHaveAttribute('aria-disabled', 'true'); await expect(refused).toHaveAccessibleDescription('Not enough Money. 4 Money is held until the robbery is answered.');
+    const exported = await exportLife(page); expect(exported.player.purse.moneyMilli).toBe(8_000); expect(exported.player.purse.robbery?.excessMilli).toBe(4_000);
+    expect(exported).toStrictEqual(ntrAct(s, 'BUY_SHELF', { tileId: 'slum-1', offerIndex }).next);
+  });
 });
 test.describe('C4 worn items by touch at 375px', () => {
   test.use({ viewport: { width: 375, height: 812 }, hasTouch: true });
