@@ -2275,3 +2275,28 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt file và test C3", "Duyệt thêm 3 file", "ok" (fix-2 under AGENTS §4), "Lấy TUF làm chuẩn", "Sửa tận gốc C3", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** Claude wrote the product code, the tests and the three fixes; Codex Cloud was the independent check. End Week with 100 NPCs who each wear 14 pieces is 42.8 and 42.4 ms on TUF, where the 50 ms limit counts since Correction 8. In the cloud it is above 50 ms, and so is `main`; eight alternating pairs gave `main` 68.2 and the head 64.1 ms on a slow host. That comparison was missing when the PR was first called ready and was added before the merge. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** P6-C C4 (screens), then a small PR that makes End Week faster, then the lipstick package.
+
+---
+
+## P6-C C4 adult items on the screens — PR #163 G6 (2026-12-25 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `49a2940`. P6-C (C1 to C4) is complete.
+
+- **What changed.** Plan Tasks of PR C4 with Corrections 10 to 12. The screens show and use what C1 to C3 added: gifts and gear, the Drug Store shelf with sold rows, potions, books, condoms and an NPC's condition. Escape closes one layer at a time. No simulation rule changed.
+- **Merge.** PR #163 (`feat/p6c-c4`) merged under G5 at 2026-12-25T09:15:20Z (GitHub account `tanntran2000`), as a merge commit, after the owner's "Để dot merge".
+  - Merge commit: `49a294090c3bef92bfc2778b3f812ea4ab4c9601`, with parents `c2611a7` and `d3641ba`.
+  - Accepted head: `d3641ba290030cecdfddf97a5fba1d52d68b29f4`.
+- **Trees.** The merge tree `1d913236875ef593be7821d8c810b280a533e94a` is identical to the accepted head tree `1d913236875ef593be7821d8c810b280a533e94a`.
+- **Main CI.** Quality Gate run [51761371235](https://github.com/tanntran2000/Build-Settlement/actions/runs/51761371235) (push, at the merge SHA). SUCCESS:
+  - unit: 5,735 tests;
+  - smoke: 668 passed (23.0 min).
+- **Pre-merge.**
+  - Tester (cloud) at `d3641ba2`: gates 1–7 exit 0, unit 5,735; full `CI=1` smoke 668/668, no retry (15.5 min, Chromium override, 3 workers); first download 232,369 B gzip.
+  - Builder (TUF): gates 7/7 at `d3641ba2`, unit 5,735.
+  - PR CI: run 51753280197 success (unit 5,735, smoke 668); claude-review success.
+  - The guard bot and the End Week timing were not run: the PR changes no simulation file.
+  - Review: Codex Cloud, thread `6b2df1ea-cfcc-83ee-95cf-bbcfc28210b8`. TASK-46 and TASK-47 **FAIL**, TASK-48 **PASS** at the final head (reports `aef6ca50`, `df699462`, `1c270ceb`).
+- **Evidence.** [`docs/verification/p6c-c4-pr163/`](https://github.com/tanntran2000/Build-Settlement/tree/b5b48f3fc7fe3e0f74794e9374b5f1c4713dd64c/docs/verification/p6c-c4-pr163) on `docs/p7-npc-design` (`b5b48f3`).
+- **Owner instructions** (verbatim): "Duyệt thêm 1 file", "Duyệt thêm 4 file", "Duyệt sửa 9 file test", "Duyệt sửa 6 lỗi C4", "Duyệt sửa lượt 2 C4" (under AGENTS §4), "Duyệt sửa test C4_E17", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** Claude drafted the product code and tests of parts 1 and 2, and the Builder reviewed and changed them; the Builder wrote the three fixes. Codex Cloud was the independent check. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** A small PR that makes End Week faster (plan `docs/superpowers/plans/2026-12-25-end-week-speed.md` on `docs/p7-npc-design`, waiting for the owner), then the lipstick package.
