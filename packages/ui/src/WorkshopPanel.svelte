@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { canSpendMoney, CRAFT_TRIAL, ITEM_CATALOG, RECIPES, TRIAL_BUILDINGS, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
-  import { craftingRecipes, workshopForecast } from './items-view.js';
+  import { craftingRecipes, npcItemLine, workshopForecast } from './items-view.js';
   import { heldMoneyNotice } from './purse-view.js';
   import { formatMilli } from './milli-format.js';
   import ItemCard from './ItemCard.svelte';
@@ -48,7 +48,7 @@
         {#if holdNotice}<p id="workshop-robbery-hold">{holdNotice}</p>{/if}
         {#if orders.length>=CRAFT_TRIAL.queueCap}<p>The workshop queue is full. Cancel an order to make room.</p>{/if}
         {#if !recipes.length}<p>No recipes can be placed now. Check owned inputs, Money and queue space.</p>{/if}
-        {#each ['Refine','Upgrade','Brew'] as group}
+        {#each ['Refine','Upgrade','Make','Brew'] as group}
           {#if recipes.some(recipe=>recipe.group===group)}<section class="recipe-group" aria-label={`${group} recipes`}><h5>{group}</h5>
             {#each recipes.filter(recipe=>recipe.group===group) as recipe (recipe.recipeId)}
               {@const held=!!holdNotice&&!canSpendMoney(purse,recipe.feeMilli)}
@@ -57,7 +57,7 @@
                 <p>Inputs: {recipe.inputs.map(input=>`${input.count} ${ITEM_CATALOG[input.defId].name}`).join(' + ')}</p>
                 <p>Fee: {formatMilli(recipe.feeMilli)} Money</p>
                 {#if recipe.before}<p class="comparison">Before → After</p><div class="upgrade-cards"><ItemCard definition={ITEM_CATALOG[recipe.before]} /><ItemCard definition={ITEM_CATALOG[recipe.output]} /></div>
-                {:else}<ItemCard definition={ITEM_CATALOG[recipe.output]} />{/if}
+                {:else}<ItemCard definition={ITEM_CATALOG[recipe.output]} effect={npcItemLine(recipe.output)} />{/if}
                 <button disabled={locked} aria-disabled={held?true:undefined} aria-describedby={held?'workshop-robbery-hold':undefined}
                   onclick={event=>{if(!held)void run('PLACE_CRAFT_ORDER',recipe.fields,event.currentTarget);}}>Place {ITEM_CATALOG[recipe.output].name}</button>
               </div>

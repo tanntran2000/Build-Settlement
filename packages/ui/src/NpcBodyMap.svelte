@@ -33,8 +33,12 @@
     pinned = region; await tick(); cardElement?.focus();
   }
   // The pointer can show a card while the focus is anywhere on the page, so Escape is heard everywhere, but not in a dialog or on a hidden view.
-  function onkeydown(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
+  // The shell closes its tip first, including a hover tip while focus stays in this card.
+  function tipOpen() {
+    return [...document.querySelectorAll<HTMLElement>('[role="tooltip"]')].some(tip => tip.getClientRects().length > 0 && getComputedStyle(tip).visibility !== 'hidden');
+  }
+  function onkeydowncapture(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || event.defaultPrevented || tipOpen() || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
     const region = shown, inside = cardElement?.contains(document.activeElement);
     dismiss(); if (inside) focusDot(region);
   }
@@ -57,7 +61,7 @@
   {/each}
 {/snippet}
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydowncapture} />
 
 {#if details}
   <NpcBodyHistory {npc} part={details} onback={back} onpart={part => { details = part; }} />
@@ -80,7 +84,9 @@
           <h4>{card.name}</h4>
           <div class="slot" role="img" aria-label={card.id === 'vagina' ? 'Cover image slot' : card.name + ' image slot'}>No image</div>
           {#if card.level}<p>{card.level.label} · Wear {card.level.wear} / 100</p>{/if}
+          {#if card.worn}<p>Worn here: {card.worn}</p>{/if}
           {#if card.warning}<p class="warning">{card.warning}</p>{/if}
+          {#if card.gearWarning}<p class="warning">{card.gearWarning}</p>{/if}
           <p>{card.text}</p>
           {#if card.marks.length}<ul aria-label="Marks">{#each card.marks as mark, index (index)}<li>{mark}</li>{/each}</ul>{/if}
           {#if !pinned}<p>Select the mark to keep this card open.</p>{/if}

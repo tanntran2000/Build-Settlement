@@ -233,7 +233,7 @@ for (const width of [1280, 1600]) test.describe('E4b Body details and Date at ' 
     await expect.soft(part, 'E4B_FIX1_RESET: Intimacy returns to Hand after a revision').toHaveValue('hand');
     await keyActivate(page, intimacy.getByRole('button', { name: 'Cancel intimacy', exact: true }));
     const gift = actions.getByRole('group', { name: 'Choose a gift', exact: true });
-    const item = gift.getByLabel('Storage item', { exact: true });
+    const item = gift.getByLabel('Gift item', { exact: true });
     await keyActivate(page, actions.getByRole('button', { name: 'Gift (1 action)', exact: true }));
     await expect(gift).toBeVisible(); await expect(item).toHaveValue('1');
     await item.selectOption('2'); await expect(item).toHaveValue('2');

@@ -1,27 +1,34 @@
 <script lang="ts">
   import type { CharacterLifeSessionState, SexPart, TileTrialState, WorldNpc } from '@haven/core';
   import { departureReason } from './acquisition-view.js';
+  import { requestAnswerAvailability } from '../../simulation/src/household-week.js';
+  import { condomChoices } from './npc-gift-view.js';
   import { requestActionsView } from './npc-request-view.js';
 
   let { city, session, npc, locked, onanswer, onanswered }: {
     city: TileTrialState; session: CharacterLifeSessionState; npc: WorldNpc; locked: boolean;
-    onanswer: (choice: string, part?: SexPart) => boolean; onanswered: (choice: string) => void;
+    onanswer: (choice: string, part?: SexPart, condom?: number) => boolean; onanswered: (choice: string) => void;
   } = $props();
   const id = $props.id();
   let part: SexPart = $state('hand');
+  let condom = $state('');
   const notice = $derived(npc.household.notice);
   const request = $derived(requestActionsView(session, npc.character.id));
+  const condoms = $derived(notice === 'request' ? condomChoices(session) : []);
+  // A used or sold condom falls back to the first choice.
+  const chosen = $derived(condoms.some(row => row.value === condom) ? condom : '');
   const choices = $derived(notice === 'request' ? [] : notice === 'renewal'
     ? [{ value: 'renew', label: 'Renew contract' }, { value: 'release', label: 'Let her go' }]
     : [{ value: 'accept', label: 'Accept lifelong service' }, { value: 'decline', label: 'Decline lifelong service' }]);
   const phaseReason = $derived(locked ? 'Plan next week to answer notices.' : '');
   const releaseReason = $derived(departureReason(city, npc, false, false));
   const acceptReason = $derived(phaseReason || request.accept.reason);
+  const partReason = $derived(acceptReason || (notice === 'request' ? requestAnswerAvailability(session, npc.character.id, 'accept', part, true, chosen ? Number(chosen) : undefined)?.message ?? null : null));
   const declineReason = $derived(phaseReason || request.decline.reason);
 
   function answer(choice: string, reason: string | null, selectedPart?: SexPart) {
     const previousFocus = document.activeElement;
-    if (reason || !onanswer(choice, selectedPart)) return;
+    if (reason || !onanswer(choice, selectedPart, choice === 'accept' && chosen ? Number(chosen) : undefined)) return;
     // Focus a stable parent control before Svelte removes this notice.
     if (document.activeElement === previousFocus) onanswered(choice);
   }
@@ -32,8 +39,11 @@
     <p><strong>{notice === 'request' ? 'Request notice' : notice === 'renewal' ? 'Renewal notice' : 'Lifelong service offer'}</strong></p>
     {#if notice === 'request'}
       <label for={id + '-part'}>Part</label><select id={id + '-part'} value={part} aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onchange={event => { if (!acceptReason) part = event.currentTarget.value as SexPart; event.currentTarget.value = part; }}>{#each request.parts as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
-      <button type="button" aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onclick={() => answer('accept', acceptReason, part)}>Accept (1 action)</button>
-      {#if acceptReason}<p id={id + '-accept'}>{acceptReason}</p>{/if}
+      {#if condoms.length > 1}
+        <label for={id + '-condom'}>Condom</label><select id={id + '-condom'} value={chosen} aria-disabled={!!acceptReason} aria-describedby={acceptReason ? id + '-accept' : undefined} onchange={event => { if (!acceptReason) condom = event.currentTarget.value; event.currentTarget.value = chosen; }}>{#each condoms as row (row.value)}<option value={row.value}>{row.label}</option>{/each}</select>
+      {/if}
+      <button type="button" aria-disabled={!!partReason} aria-describedby={partReason ? id + '-accept' : undefined} onclick={() => answer('accept', partReason, part)}>Accept (1 action)</button>
+      {#if partReason}<p id={id + '-accept'}>{partReason}</p>{/if}
       <button type="button" aria-disabled={!!declineReason} aria-describedby={declineReason ? id + '-decline' : undefined} onclick={() => answer('decline', declineReason)}>Refuse</button>
       {#if declineReason}<p id={id + '-decline'}>{declineReason}</p>{/if}
     {/if}

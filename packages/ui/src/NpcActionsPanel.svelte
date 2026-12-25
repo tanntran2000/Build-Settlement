@@ -1,7 +1,8 @@
 <script lang="ts">
-  import { ITEM_CATALOG, type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc } from '@haven/core';
-  import { refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
+  import { type CharacterLifeSessionState, type InteractionAction, type SexPart, type WorldNpc } from '@haven/core';
+  import { npcActionAvailability, refusalAnswerAvailability } from '../../simulation/src/npc-interaction-command.js';
   import { npcActionsView } from './npc-actions-view.js';
+  import { condomChoices, firstGift, giftGroups } from './npc-gift-view.js';
   import { INTERACTION_PARTS } from './npc-request-view.js';
   import { INTERACTION_LABELS } from './report-labels.js';
   export let session: CharacterLifeSessionState;
@@ -10,19 +11,22 @@
   let mode: 'gift' | 'intimacy' | null = null;
   let itemId = '';
   let part: SexPart = 'hand';
+  let condom = '';
   let dateVenue: 'tavern' | 'brothel' = 'tavern';
   let seenNpc: WorldNpc | undefined;
   let seenRevision = -1;
   $: if (seenNpc !== npc || seenRevision !== session.city.revision) {
     seenNpc = npc; seenRevision = session.city.revision;
-    dateVenue = 'tavern'; mode = null; part = 'hand';
-    itemId = String(session.city.society!.items.storage[0]?.item.id ?? '');
+    dateVenue = 'tavern'; mode = null; part = 'hand'; condom = '';
+    itemId = firstGift(session);
   }
   $: hasBrothel = session.city.tiles.some(tile => tile.building?.typeId === 'brothel');
   $: if (!hasBrothel && dateVenue === 'brothel') dateVenue = 'tavern';
   $: view = npcActionsView(session, npc.character.id, dateVenue);
-  $: storage = session.city.society!.items.storage;
-  $: if (!storage.some(row => String(row.item.id) === itemId)) itemId = storage[0] ? String(storage[0].item.id) : '';
+  $: gifts = giftGroups(session);
+  $: condoms = condomChoices(session);
+  // The game answers for the chosen part and condom, for example with a gag on.
+  $: intimacyReason = npcActionAvailability(session, npc.character.id, 'intimacy', undefined, undefined, part, condom ? Number(condom) : undefined)?.message ?? null;
   $: target = session.npcs.find(row => row.character.id === session.player.actions.pending?.npcId);
   $: acceptReason = view.refusal ? refusalAnswerAvailability(session, 'accept')?.message : null;
   $: forceReason = view.refusal ? refusalAnswerAvailability(session, 'force')?.message : null;
@@ -33,7 +37,8 @@
   }
   function confirm() {
     if (!mode || !view.buttons.find(row => row.action === mode)?.enabled) return;
-    if (oncommand('NPC_ACTION', { npcId: npc.character.id, action: mode, ...(mode === 'gift' ? { itemId: Number(itemId) } : { part }) })) mode = null;
+    if (mode === 'intimacy' && intimacyReason) return;
+    if (oncommand('NPC_ACTION', { npcId: npc.character.id, action: mode, ...(mode === 'gift' ? { itemId: Number(itemId) } : { part, ...(condom ? { condom: Number(condom) } : {}) }) })) mode = null;
   }
 </script>
 
@@ -65,8 +70,8 @@
   </div>
   {#if mode === 'gift'}
     <div role="group" aria-label="Choose a gift">
-      <h4>Choose a gift</h4><label for={'gift-' + npc.character.id}>Storage item</label>
-      <select id={'gift-' + npc.character.id} bind:value={itemId}>{#each storage as row}<option value={String(row.item.id)}>{ITEM_CATALOG[row.item.defId].name} · {ITEM_CATALOG[row.item.defId].rarity[0].toUpperCase() + ITEM_CATALOG[row.item.defId].rarity.slice(1)} · Expires week {row.expiresWeek}</option>{/each}</select>
+      <h4>Choose a gift</h4><label for={'gift-' + npc.character.id}>Gift item</label>
+      <select id={'gift-' + npc.character.id} bind:value={itemId}>{#each gifts as group (group.label)}<optgroup label={group.label}>{#each group.items as row (row.id)}<option value={row.id}>{row.label}</option>{/each}</optgroup>{/each}</select>
       <button type="button" aria-disabled={!view.buttons.find(row => row.action === 'gift')?.enabled} aria-describedby={view.buttons.find(row => row.action === 'gift')?.reason ? 'action-' + npc.character.id + '-gift' : undefined} onclick={confirm}>Give gift (1 action)</button>
       <button type="button" onclick={() => { mode = null; }}>Cancel gift</button>
     </div>
@@ -74,7 +79,12 @@
     <div role="group" aria-label="Choose a part">
       <h4>Choose a part</h4><label for={'part-' + npc.character.id}>Intimacy part</label>
       <select id={'part-' + npc.character.id} bind:value={part}>{#each INTERACTION_PARTS as entry}<option value={entry.id}>{entry.label}</option>{/each}</select>
-      <button type="button" aria-disabled={!view.buttons.find(row => row.action === 'intimacy')?.enabled} aria-describedby={view.buttons.find(row => row.action === 'intimacy')?.reason ? 'action-' + npc.character.id + '-intimacy' : undefined} onclick={confirm}>Continue (1 action)</button>
+      {#if condoms.length > 1}
+        <label for={'condom-' + npc.character.id}>Condom</label>
+        <select id={'condom-' + npc.character.id} bind:value={condom}>{#each condoms as row (row.value)}<option value={row.value}>{row.label}</option>{/each}</select>
+      {/if}
+      {#if intimacyReason}<p id={'intimacy-' + npc.character.id}>{intimacyReason}</p>{/if}
+      <button type="button" aria-disabled={!!intimacyReason} aria-describedby={intimacyReason ? 'intimacy-' + npc.character.id : undefined} onclick={confirm}>Continue (1 action)</button>
       <button type="button" onclick={() => { mode = null; }}>Cancel intimacy</button>
     </div>
   {/if}

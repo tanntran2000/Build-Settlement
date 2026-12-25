@@ -38,7 +38,7 @@ test('C1 paper doll, totals, filters and Materials expose real item state',async
   for(const name of ['All','Player','NPC','This slot','Equipment','Accessory','Outfit'])await panel.getByRole('button',{name,exact:true}).click();
   await panel.getByRole('button',{name:'Materials',exact:true}).click();await expect(panel.getByRole('row',{name:'Iron Common 7',exact:true})).toBeVisible();
   panel=await inventory(page,s.npcs[0].character.id);
-  await expect(panel.locator('[data-item-slot]')).toHaveCount(11);await expect(panel.locator('[data-locked="true"]')).toHaveCount(3);
+  await expect(panel.locator('[data-item-slot]')).toHaveCount(14);await expect(panel.getByRole('group',{name:'Intimate',exact:true}).locator('[data-item-slot]')).toHaveCount(6);
   await expect(panel.getByText(/^Regen \+/)).toHaveCount(0);
 });
 
@@ -125,7 +125,7 @@ test('D4 Drug Store sells care items for NPCs, lists them apart and explains a r
   await shop.getByRole('button',{name:'Buy Fresh Perfume',exact:true}).click();s=act(s,'BUY_CARE',{tileId:'slum-1',defId:'fresh-perfume'});
   await expect(care.getByRole('listitem')).toHaveText([/^Ointment I\s*One body part: wear −10$/,/^Fresh Perfume\s*Scent Pleasant for 4 weeks$/]);await expect(care.getByRole('button')).toHaveCount(0);
   await expect(page.getByRole('region',{name:'Potion inventory',exact:true})).toHaveCount(0);
-  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).click();await expect(page.getByText('Not enough Money.',{exact:true})).toBeVisible();
+  await shop.getByRole('button',{name:'Buy Ointment I',exact:true}).click();await expect(page.getByRole('alert').filter({hasText:/^Not enough Money\.$/})).toBeVisible();
   expect(await exportLife(page)).toEqual(s);
 });
 function crowdedReport(){

@@ -136,7 +136,7 @@
                     {#if resident.secret?.revealed && resident.secret.answer === null}<span><span aria-hidden="true">◆</span> <span>Secret unanswered</span></span>{/if}
                     {#if resident.household.notice}
                       <HouseholdNotice {session} city={state} npc={resident} {locked}
-                        onanswer={(choice, part) => oncommand('ANSWER_NOTICE', { npcId: id, choice, ...(part === undefined ? {} : { part }) })}
+                        onanswer={(choice, part, condom) => oncommand('ANSWER_NOTICE', { npcId: id, choice, ...(part === undefined ? {} : { part }), ...(condom === undefined ? {} : { condom }) })}
                         onanswered={() => void focusManage()} />
                     {/if}
                     <label for={`npc-home-destination-${id}`}>Destination for {resident.character.name}</label>

@@ -58,7 +58,8 @@ export function wornOutfitPhrase(session: Pick<CharacterLifeSessionState, 'city'
   const { equipped } = session.city.society!.items, { id } = npc.character;
   const worn: Partial<Record<Slot, { defId: string }>> = Object.hasOwn(equipped, id) ? equipped[id] : {};
   const { rags, bra, panties } = npc.condition.basics, dressed = !!worn.set || (!!worn.top && !!worn.bottom) || rags;
-  const under = { top: bra && 'a bra', bottom: panties && 'panties' };
+  // Sensual underwear lies over the basic piece, so it is what others see.
+  const under = { top: worn.bra ? `the ${ITEM_CATALOG[worn.bra.defId].name}` : bra && 'a bra', bottom: worn.panties ? `the ${ITEM_CATALOG[worn.panties.defId].name}` : panties && 'panties' };
   const names = (['set', 'top', 'bottom', 'shoes'] as const).flatMap(slot => worn[slot] ? [`the ${ITEM_CATALOG[worn[slot].defId].name}`]
     : !dressed && (slot === 'top' || slot === 'bottom') ? under[slot] || [] : []);
   if (rags && !worn.set && !(worn.top && worn.bottom)) names.push('rags');

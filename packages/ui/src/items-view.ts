@@ -1,7 +1,7 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
-import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { BASIC_PIECES, NPC_CONDITION, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
@@ -9,7 +9,30 @@ import { projectMansionWeek } from './mansion-projection.js';
 export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
 const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
 export function equipmentSlots(kind: 'player'|'npc') {
-  return [...everyday,...(kind==='npc'?['nipple','vagina','anus'] as Slot[]:[])].map(id=>({id,label:itemTitle(id),locked:!everyday.includes(id)}));
+  return [...everyday,...(kind==='npc'?NPC_ONLY_SLOTS:[])].map(id=>({id,label:itemTitle(id),intimate:NPC_ONLY_SLOTS.includes(id)}));
+}
+// What an intimate piece is, for any wearer.
+export function intimateLines({intimate,beauty}:ItemDefinition):string[] {
+  if(!intimate)return [];
+  if(intimate.type==='underwear')return [`Sensual underwear · Beauty ${beauty} · Consent +${NPC_CONDITION.gear.underwearConsent} for Intimacy`];
+  return [`${itemTitle(intimate.type)} · Arousal ${intimate.arousal} a week${intimate.max?`, rising to ${intimate.max}`:''}`];
+}
+const gearEffects = (values: ReturnType<typeof gearWeek>) => (['arousal', 'stress', 'obedience'] as const).flatMap(key => values[key] ? [`${itemTitle(key)} +${values[key]} a week`] : []);
+const gearText = (parts: string[]) => parts.length ? parts.join(' · ') : 'no weekly change';
+// A spare piece starts with its own weeks, even when another copy of its definition is worn.
+export function gearLine(s:CharacterLifeSessionState,id:string,item:ItemInstance,chance=true):string|null {
+  const {intimate,slot}=ITEM_CATALOG[item.defId], npc=intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc||!intimate||!slot)return null;
+  const parts=gearEffects(gearWeek(s,npc,[{slot,item,intimate}]));
+  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (about ${takeOffPercent(npc,'takeOff')}%)`);
+  return `Alone on ${npc.character.name}: ${gearText(parts)}`;
+}
+// Rounding, caps and the one removal roll apply to the whole worn group.
+export function allGearLine(s:CharacterLifeSessionState,id:string):string|null {
+  const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
+  const pieces=wornGear(s,npc);if(!pieces.length)return null;
+  const parts=gearEffects(gearWeek(s,npc,pieces));
+  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (about ${takeOffPercent(npc,'takeOff')}%)`);
+  return `All intimate pieces on ${npc.character.name}: ${gearText(parts)}`;
 }
 export function itemPresentation(d: ItemDefinition) {
   const colours:Record<string,string>={makers:'#b78149',luminaries:'#79b8ff',merchants:'#f1ce62',free:'#83c785',slaves:'#c3c3c3',bound:'#c3c3c3'};
@@ -67,6 +90,23 @@ export function careLine(defId:string):string|null {
   const {ointment,perfume,perfumeWeeks,clearsPermanent}=NPC_CONDITION.care;
   if(Object.hasOwn(ointment,defId))return `One body part: wear −${ointment[defId as keyof typeof ointment]}${clearsPermanent.some(id=>id===defId)?', and clears permanent wear':''}`;
   return Object.hasOwn(perfume,defId)?`Scent ${perfume[defId as keyof typeof perfume]==='rose'?'Alluring':'Pleasant'} for ${perfumeWeeks} weeks`:null;
+}
+const signed = (label: string, value: number) => `${label} ${value < 0 ? '−' : '+'}${Math.abs(value)}`;
+const effectList = (effects: Record<string, number>) => Object.entries(effects).map(([key, value]) => signed(itemTitle(key), value)).join(' · ');
+// What a potion, a book, a condom or a gift stone does, in the numbers of the rules. Null for every other item.
+export function npcItemLine(defId: string): string | null {
+  const { potions, books, condoms, stones } = NPC_CONDITION, { 'berserker-potion': berserker, 'love-potion': love } = potions;
+  if (defId === 'lust-potion') return effectList(potions['lust-potion']);
+  if (defId === 'love-potion') return `${signed('Affection', love.affection)} until End Week · ${signed('Consent', love.consent)} for Date and Intimacy this week`;
+  if (defId === 'berserker-potion') return `${signed('Combat', berserker.combat)} for ${berserker.weeks} weeks · ${signed('Stress', berserker.stressAfter)} when it ends`;
+  if (defId === 'mindbreak-potion') return effectList(potions['mindbreak-potion']);
+  if (defId === 'magic-book') return `+${books['magic-book'].skill} to one skill you choose, up to 100`;
+  if (defId === 'lust-book' || defId === 'perverse-book') {
+    const { part, sexExp, ...effects } = books[defId];
+    return `${effectList(effects)} · ${itemTitle(part)} experience +${sexExp} · ${signed('Stress', books.lightStress)} for a Light NPC`;
+  }
+  if (isCondom(defId)) return `One Intimacy without wear${Object.hasOwn(condoms, defId) ? ` · then ${signed('Lust', condoms['magic-condom'].lust)} and Arousal ${condoms['magic-condom'].arousal}` : ''}`;
+  return Object.hasOwn(stones, defId) ? `Gift: ${signed('Mind', stones[defId as keyof typeof stones])}` : null;
 }
 export const CARE_ITEMS=[...Object.keys(NPC_CONDITION.care.ointment),...Object.keys(NPC_CONDITION.care.perfume)];
 export function potionShop(state:TileTrialState,tileId:string):boolean {
@@ -130,7 +170,7 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
     if(!recipe.inputs.every(input=>ITEM_CATALOG[input.defId].category==='material'?(items.materials[input.defId]??0)>=input.count:owned.some(item=>item.defId===input.defId)))return [];
     const itemInput=recipe.inputs.find(input=>ITEM_CATALOG[input.defId].category!=='material');
     const item=itemInput?owned.find(item=>item.defId===itemInput.defId):undefined;
-    return [{recipeId,group:recipe.kind==='refine'?'Refine':recipe.kind==='upgrade'?'Upgrade':'Brew',inputs:recipe.inputs,
+    return [{recipeId,group:recipe.kind==='refine'?'Refine':recipe.kind==='upgrade'?'Upgrade':building.typeId==='smithy'?'Make':'Brew',inputs:recipe.inputs,
       before:itemInput?.defId,output:recipe.output,feeMilli:recipe.feeMilli,fields:{tileId,recipeId,...(item?{itemId:item.id}:{})}}];
   });
 }

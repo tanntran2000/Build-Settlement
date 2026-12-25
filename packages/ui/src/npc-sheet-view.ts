@@ -54,7 +54,8 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
   };
 }
 
-export function buildNpcSheetView({ character, life, household, interaction }: WorldNpc) {
+export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc) {
+  const lustChange = Math.trunc(life.lust) - condition.lustOpen;
   const { quadrantSplit } = P7B_TRIAL.household;
   const affection = character.relationshipToPlayer.affection;
   const obedient = household.obedience >= quadrantSplit;
@@ -85,7 +86,7 @@ export function buildNpcSheetView({ character, life, household, interaction }: W
       notWorking: !life.working,
     },
     mind: { value: life.mind, band: life.mind <= 33 ? 'Light' : life.mind <= 66 ? 'Balanced' : 'Dark' },
-    lust: life.lust,
+    lust: life.lust, lustWeek: lustChange ? `${lustChange > 0 ? 'up' : 'down'} ${Math.abs(lustChange)} this week` : null,
     arousal: life.arousal,
     beauty: life.beauty,
     experience: parts.map(part => {
