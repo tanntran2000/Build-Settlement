@@ -1,0 +1,31 @@
+UTC 2026-12-25T12:50:25.385Z
+Command: vitest run packages/persistence/src/__tests__/upgrade-v20.test.ts -t stored records
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts (19 tests | 1 failed | 18 skipped) 50ms
+   × L1.2 rejects an open scene with a missing NPC or lane through stored records 48ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 skipped (19)
+   Start at  19:50:25
+   Duration  1.21s (transform 737ms, setup 0ms, import 965ms, tests 50ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 rejects an open scene with a missing NPC or lane through stored records
+AssertionError: expected [Function] to throw an error
+ ❯ packages/persistence/src/__tests__/upgrade-v20.test.ts:83:87
+     81|     s.player.scene = { ...scene, ...patch };
+     82|     expect(core.isCharacterLifeSessionState(s)).toBe(false);
+     83|     expect(() => persistence.recordsToSession(persistence.sessionToRec…
+       |                                                                                       ^
+     84|   }
+     85| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
+UTC end 2026-12-25T12:50:27.170Z
