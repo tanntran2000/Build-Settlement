@@ -36,8 +36,14 @@
   let dialog: HTMLDialogElement;
   let optionsOpen = false;
   let actionsDismissed = false;
+  let actionsTip: HTMLDivElement;
   let endWeekClickTime = Number.NEGATIVE_INFINITY;
   let opener: HTMLElement | null = null;
+  function closeActionsTip(event: KeyboardEvent): void {
+    if (event.key !== 'Escape' || document.querySelector('dialog[open]') || !actionsTip?.getClientRects().length || getComputedStyle(actionsTip).visibility === 'hidden') return;
+    actionsDismissed = true;
+    event.preventDefault(); event.stopImmediatePropagation();
+  }
   // Report focus can scroll another control under repeated End Week presses; block focus and activation.
   function guardEndWeekRepeat(event: MouseEvent): void {
     const elapsed = event.timeStamp - endWeekClickTime;
@@ -89,6 +95,8 @@
   ];
 </script>
 
+<svelte:window onkeydowncapture={closeActionsTip} />
+
 {#snippet urgentLetter()}
   <CrisisCard {state} onchoose={chooseCrisis} />
   {#if !state.society?.pendingCard && robbery}
@@ -103,8 +111,8 @@
     <h1 class="ledger-parchment">Character Life</h1>
     <p>{formatLifeWeek(state.world.week)} · {locked ? 'Report' : 'Planning'}</p>
     {#if !locked}<div class="actions-meter" class:dismissed={actionsDismissed}>
-      <button class="ledger-plaque" type="button" aria-describedby="life-actions-tip" onfocus={() => { actionsDismissed = false; }} onmouseenter={() => { actionsDismissed = false; }} onkeydown={event => { if (event.key === 'Escape') actionsDismissed = true; }}>Actions {actionPointsLeft(storageSession)}/{NPC_INTERACTION.actionPointsPerWeek}</button>
-      <div id="life-actions-tip" role="tooltip">
+      <button class="ledger-plaque" type="button" aria-describedby="life-actions-tip" onfocus={() => { actionsDismissed = false; }} onmouseenter={() => { actionsDismissed = false; }}>Actions {actionPointsLeft(storageSession)}/{NPC_INTERACTION.actionPointsPerWeek}</button>
+      <div id="life-actions-tip" role="tooltip" bind:this={actionsTip}>
         {#if storageSession.player.actions.entries.length}<ul>{#each storageSession.player.actions.entries as entry}<li>{INTERACTION_LABELS[entry.action]}{entry.npcId ? ' · ' + (storageSession.npcs.find(npc => npc.character.id === entry.npcId)?.character.name ?? 'Unknown NPC') : ''} · {INTERACTION_OUTCOMES[entry.outcome]}</li>{/each}</ul>{:else}<p>No actions used this week.</p>{/if}
       </div>
     </div>{/if}

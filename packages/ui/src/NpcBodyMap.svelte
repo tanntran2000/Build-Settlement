@@ -33,13 +33,12 @@
     pinned = region; await tick(); cardElement?.focus();
   }
   // The pointer can show a card while the focus is anywhere on the page, so Escape is heard everywhere, but not in a dialog or on a hidden view.
-  // One Escape closes one layer: a tip on the focused control goes first. The capture phase still sees that tip open.
-  function tipOpen({ target }: KeyboardEvent) {
-    const tip = target instanceof Element ? document.getElementById(target.getAttribute('aria-describedby') ?? '') : null;
-    return tip?.getAttribute('role') === 'tooltip' && tip.getClientRects().length > 0;
+  // The shell closes its tip first, including a hover tip while focus stays in this card.
+  function tipOpen() {
+    return [...document.querySelectorAll<HTMLElement>('[role="tooltip"]')].some(tip => tip.getClientRects().length > 0 && getComputedStyle(tip).visibility !== 'hidden');
   }
   function onkeydowncapture(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || tipOpen(event) || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
+    if (event.key !== 'Escape' || event.defaultPrevented || tipOpen() || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
     const region = shown, inside = cardElement?.contains(document.activeElement);
     dismiss(); if (inside) focusDot(region);
   }

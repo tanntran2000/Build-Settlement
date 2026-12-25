@@ -1,7 +1,7 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
-import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { BASIC_PIECES, gearPreview, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
@@ -17,12 +17,22 @@ export function intimateLines({intimate,beauty}:ItemDefinition):string[] {
   if(intimate.type==='underwear')return [`Sensual underwear · Beauty ${beauty} · Consent +${NPC_CONDITION.gear.underwearConsent} for Intimacy`];
   return [`${itemTitle(intimate.type)} · Arousal ${intimate.arousal} a week${intimate.max?`, rising to ${intimate.max}`:''}`];
 }
-// What one piece would do to this very NPC in a week. The numbers come from the rules of End Week.
-export function gearLine(s:CharacterLifeSessionState,id:string,defId:string):string|null {
-  const npc=ITEM_CATALOG[defId].intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc)return null;
-  const {arousal,stress,takeOff}=gearPreview(s,npc,defId);
-  const parts=[...(arousal?[`Arousal +${arousal} a week`]:[]),...(stress?[`Stress +${stress} a week`]:[]),...(takeOff===null?[]:[`may take it off (${takeOff}%)`])];
-  return `On ${npc.character.name}: ${parts.length?parts.join(' · '):'no weekly change'}`;
+const gearEffects = (values: ReturnType<typeof gearWeek>) => (['arousal', 'stress', 'obedience'] as const).flatMap(key => values[key] ? [`${itemTitle(key)} +${values[key]} a week`] : []);
+const gearText = (parts: string[]) => parts.length ? parts.join(' · ') : 'no weekly change';
+// A spare piece starts with its own weeks, even when another copy of its definition is worn.
+export function gearLine(s:CharacterLifeSessionState,id:string,item:ItemInstance,chance=true):string|null {
+  const {intimate,slot}=ITEM_CATALOG[item.defId], npc=intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc||!intimate||!slot)return null;
+  const parts=gearEffects(gearWeek(s,npc,[{slot,item,intimate}]));
+  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (${takeOffPercent(npc,'takeOff')}%)`);
+  return `Alone on ${npc.character.name}: ${gearText(parts)}`;
+}
+// Rounding, caps and the one removal roll apply to the whole worn group.
+export function allGearLine(s:CharacterLifeSessionState,id:string):string|null {
+  const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
+  const pieces=wornGear(s,npc);if(!pieces.length)return null;
+  const parts=gearEffects(gearWeek(s,npc,pieces));
+  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (${takeOffPercent(npc,'takeOff')}%)`);
+  return `All intimate pieces on ${npc.character.name}: ${gearText(parts)}`;
 }
 export function itemPresentation(d: ItemDefinition) {
   const colours:Record<string,string>={makers:'#b78149',luminaries:'#79b8ff',merchants:'#f1ce62',free:'#83c785',slaves:'#c3c3c3',bound:'#c3c3c3'};

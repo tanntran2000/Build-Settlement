@@ -27,16 +27,31 @@ export function giveChoices(session: CharacterLifeSessionState, npcId: string): 
 }
 
 export interface ShopGood { key: string; defId: string; priceMilli: number; line: string | null; reason: string | null; type: 'BUY_DRUG' | 'BUY_SHELF'; fields: Record<string, unknown> }
+export interface DrugShelfRows { week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
+// Keep sold rows only while the remaining rows still describe this week's actual shelf.
+export function drugShelfRows(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null, boughtKey?: string): DrugShelfRows {
+  const week = session.city.world.week, offers = session.city.society!.items.drugShelf;
+  if (previous?.week === week && previous.tileId === tileId) {
+    const rows = previous.rows.map(row => row.key === boughtKey ? { ...row, sold: true } : row), unsold = rows.filter(row => !row.sold);
+    if (unsold.length === offers.length && unsold.every((row, index) => row.defId === offers[index].defId && row.priceMilli === offers[index].priceMilli))
+      return { week, tileId, rows };
+  }
+  return { week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
+}
 // The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
-export function drugGoods(session: CharacterLifeSessionState, tileId: string): { goods: ShopGood[]; shelf: ShopGood[] | null } {
+export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; shelf: ShopGood[] | null } {
   const typeId = session.city.tiles.find(tile => tile.id === tileId)?.building?.typeId, { always, hospital } = NPC_CONDITION.drugStore;
   const good = (type: ShopGood['type'], defId: string, priceMilli: number, fields: Record<string, unknown>, key: string): ShopGood => ({
     key, defId, priceMilli, line: npcItemLine(defId), type, fields,
     reason: giftAvailability(session, { type, expectedRevision: session.city.revision, ...fields })?.message ?? null,
   });
+  let offerIndex = 0;
   return {
     goods: (typeId === 'drug-store' ? always : typeId === 'hospital' ? hospital : []).map(defId => good('BUY_DRUG', defId, ITEM_CATALOG[defId].basePriceMilli, { tileId, defId }, defId)),
-    shelf: typeId === 'drug-store' ? session.city.society!.items.drugShelf.map((offer, offerIndex) => good('BUY_SHELF', offer.defId, offer.priceMilli, { tileId, offerIndex }, `shelf-${offerIndex}`)) : null,
+    shelf: typeId === 'drug-store' ? drugShelfRows(session, tileId, previous).rows.map(row => {
+      const projected = good('BUY_SHELF', row.defId, row.priceMilli, { tileId, offerIndex: row.sold ? -1 : offerIndex++ }, row.key);
+      return row.sold ? { ...projected, reason: 'Sold' } : projected;
+    }) : null,
   };
 }
 
