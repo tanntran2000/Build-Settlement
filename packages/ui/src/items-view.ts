@@ -1,6 +1,6 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
-import { ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
 import { BASIC_PIECES, gearPreview, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
@@ -81,6 +81,23 @@ export function careLine(defId:string):string|null {
   if(Object.hasOwn(ointment,defId))return `One body part: wear −${ointment[defId as keyof typeof ointment]}${clearsPermanent.some(id=>id===defId)?', and clears permanent wear':''}`;
   return Object.hasOwn(perfume,defId)?`Scent ${perfume[defId as keyof typeof perfume]==='rose'?'Alluring':'Pleasant'} for ${perfumeWeeks} weeks`:null;
 }
+const signed = (label: string, value: number) => `${label} ${value < 0 ? '−' : '+'}${Math.abs(value)}`;
+const effectList = (effects: Record<string, number>) => Object.entries(effects).map(([key, value]) => signed(itemTitle(key), value)).join(' · ');
+// What a potion, a book, a condom or a gift stone does, in the numbers of the rules. Null for every other item.
+export function npcItemLine(defId: string): string | null {
+  const { potions, books, condoms, stones } = NPC_CONDITION, { 'berserker-potion': berserker, 'love-potion': love } = potions;
+  if (defId === 'lust-potion') return effectList(potions['lust-potion']);
+  if (defId === 'love-potion') return `${signed('Affection', love.affection)} until End Week · ${signed('Consent', love.consent)} for Date and Intimacy this week`;
+  if (defId === 'berserker-potion') return `${signed('Combat', berserker.combat)} for ${berserker.weeks} weeks · ${signed('Stress', berserker.stressAfter)} when it ends`;
+  if (defId === 'mindbreak-potion') return effectList(potions['mindbreak-potion']);
+  if (defId === 'magic-book') return `+${books['magic-book'].skill} to one skill you choose, up to 100`;
+  if (defId === 'lust-book' || defId === 'perverse-book') {
+    const { part, sexExp, ...effects } = books[defId];
+    return `${effectList(effects)} · ${itemTitle(part)} experience +${sexExp} · ${signed('Stress', books.lightStress)} for a Light NPC`;
+  }
+  if (isCondom(defId)) return `One Intimacy without wear${Object.hasOwn(condoms, defId) ? ` · then ${signed('Lust', condoms['magic-condom'].lust)} and Arousal ${condoms['magic-condom'].arousal}` : ''}`;
+  return Object.hasOwn(stones, defId) ? `Gift: ${signed('Mind', stones[defId as keyof typeof stones])}` : null;
+}
 export const CARE_ITEMS=[...Object.keys(NPC_CONDITION.care.ointment),...Object.keys(NPC_CONDITION.care.perfume)];
 export function potionShop(state:TileTrialState,tileId:string):boolean {
   const b=state.tiles.find(t=>t.id===tileId)?.building;if(!b?.enabled)return false;
@@ -143,7 +160,7 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
     if(!recipe.inputs.every(input=>ITEM_CATALOG[input.defId].category==='material'?(items.materials[input.defId]??0)>=input.count:owned.some(item=>item.defId===input.defId)))return [];
     const itemInput=recipe.inputs.find(input=>ITEM_CATALOG[input.defId].category!=='material');
     const item=itemInput?owned.find(item=>item.defId===itemInput.defId):undefined;
-    return [{recipeId,group:recipe.kind==='refine'?'Refine':recipe.kind==='upgrade'?'Upgrade':'Brew',inputs:recipe.inputs,
+    return [{recipeId,group:recipe.kind==='refine'?'Refine':recipe.kind==='upgrade'?'Upgrade':building.typeId==='smithy'?'Make':'Brew',inputs:recipe.inputs,
       before:itemInput?.defId,output:recipe.output,feeMilli:recipe.feeMilli,fields:{tileId,recipeId,...(item?{itemId:item.id}:{})}}];
   });
 }

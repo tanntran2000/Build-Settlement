@@ -33,8 +33,13 @@
     pinned = region; await tick(); cardElement?.focus();
   }
   // The pointer can show a card while the focus is anywhere on the page, so Escape is heard everywhere, but not in a dialog or on a hidden view.
-  function onkeydown(event: KeyboardEvent) {
-    if (event.key !== 'Escape' || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
+  // One Escape closes one layer: a tip on the focused control goes first. The capture phase still sees that tip open.
+  function tipOpen({ target }: KeyboardEvent) {
+    const tip = target instanceof Element ? document.getElementById(target.getAttribute('aria-describedby') ?? '') : null;
+    return tip?.getAttribute('role') === 'tooltip' && tip.getClientRects().length > 0;
+  }
+  function onkeydowncapture(event: KeyboardEvent) {
+    if (event.key !== 'Escape' || tipOpen(event) || !shown || !mapElement?.getClientRects().length || document.querySelector('dialog[open]')) return;
     const region = shown, inside = cardElement?.contains(document.activeElement);
     dismiss(); if (inside) focusDot(region);
   }
@@ -57,7 +62,7 @@
   {/each}
 {/snippet}
 
-<svelte:window {onkeydown} />
+<svelte:window {onkeydowncapture} />
 
 {#if details}
   <NpcBodyHistory {npc} part={details} onback={back} onpart={part => { details = part; }} />

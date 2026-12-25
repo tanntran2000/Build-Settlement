@@ -74,9 +74,9 @@
     if (result.success) onapply(result.next);
     return result.success;
   }
-  function answer(npcId: string, choice: string, part?: SexPart): boolean {
+  function answer(npcId: string, choice: string, part?: SexPart, condom?: number): boolean {
     const result = executeCharacterLifeCommand(session, {
-      type: 'ANSWER_NOTICE', expectedRevision: session.city.revision, npcId, choice, ...(part === undefined ? {} : { part }),
+      type: 'ANSWER_NOTICE', expectedRevision: session.city.revision, npcId, choice, ...(part === undefined ? {} : { part }), ...(condom === undefined ? {} : { condom }),
     });
     noticeError = result.success ? null : { npcId, message: result.error.message };
     if (!result.success) return false;
@@ -115,7 +115,7 @@
           onclick={() => { requestedCharacterId = person.id; }}>{person.name} · {person.role}</button>
         {#if person.npc?.household.notice}
           <HouseholdNotice {session} city={session.city} npc={person.npc} {locked}
-            onanswer={(choice, part) => answer(person.id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[person.id] ?? playerButton).focus()} />
+            onanswer={(choice, part, condom) => answer(person.id, choice, part, condom)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[person.id] ?? playerButton).focus()} />
           {#if noticeError?.npcId === person.id}<p role="alert">{noticeError.message}</p>{/if}
         {/if}
       </div>
@@ -142,7 +142,7 @@
         {#if npc?.household.notice}
           {@const id = npc.character.id}
           <HouseholdNotice {session} city={session.city} {npc} {locked}
-            onanswer={(choice, part) => answer(id, choice, part)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[id] ?? playerButton).focus()} />
+            onanswer={(choice, part, condom) => answer(id, choice, part, condom)} onanswered={choice => (choice === 'release' ? playerButton : rosterButtons[id] ?? playerButton).focus()} />
         {/if}
       {/snippet}
       {#snippet inventory()}<LazyPanel panel={EquipmentView} {session} characterId={selectedCharacterId} {locked} {onapply} />{/snippet}

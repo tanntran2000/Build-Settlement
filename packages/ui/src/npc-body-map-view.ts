@@ -21,7 +21,7 @@ export function undressedBadges(session: CharacterLifeSessionState, npc: WorldNp
 export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string) {
   const npc = session.npcs.find(row => row.character.id === npcId), profile = session.profiles.find(row => row.id === npcId);
   if (!npc || !profile) return null;
-  const { condition } = npc, outfit = npcOutfit(session, npc), { warning, levels, map } = NPC_TEXTS;
+  const { condition } = npc, outfit = npcOutfit(session, npc), scent = npcScent(npc, outfit.style === 'lewd'), { warning, levels, map } = NPC_TEXTS;
   const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
   const { perfume } = condition, gear = wornGear(session, npc), { longWeek } = NPC_CONDITION.gear;
   const longWear = (id: BodyRegion): string | null => {
@@ -30,7 +30,7 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
   };
   return {
     badges: undressedBadges(session, npc),
-    scent: title(npcScent(npc, outfit.style === 'lewd')) + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
+    scent: title(scent) + (scent === 'alluring' && !perfume && condition.pheromoneUntil !== null ? ': her Lust rose fast' : '') + (perfume ? ` (${title(perfume.kind)} perfume, through week ${perfume.untilWeek})` : ''),
     regions: map.map(({ id: key, x, y }) => {
       const id = key as BodyRegion, part = Object.hasOwn(condition.parts, id) ? condition.parts[id as SexPart] : null;
       const index = part && wearLevel(part.wear);

@@ -7,6 +7,8 @@
   import NpcActionsPanel from './NpcActionsPanel.svelte';
   import NpcBondsPanel from './NpcBondsPanel.svelte';
   import NpcRelationshipTab from './NpcRelationshipTab.svelte';
+  import LazyPanel from './LazyPanel.svelte';
+  import { NpcGiftPanel } from './lazy-panel.js';
   import NpcBodyMap from './NpcBodyMap.svelte';
   import { undressedBadges } from './npc-body-map-view.js';
   import { describeSections } from './npc-descriptions.js';
@@ -136,7 +138,7 @@
           </div>
           <div class="mind-ends"><span>Light</span><span>Dark</span></div>
           <dl class="rows">
-            <div><dt>Lust</dt><dd>{sheet.lust}</dd></div>
+            <div><dt>Lust</dt><dd>{sheet.lust}{#if sheet.lustWeek}, {sheet.lustWeek}{/if}</dd></div>
             <div><dt>Arousal</dt><dd>{sheet.arousal}</dd></div>
             <div><dt>Beauty</dt><dd>{sheet.beauty}</dd></div>
           </dl>
@@ -157,7 +159,9 @@
           {#if session}<NpcRelationshipTab {session} npcId={npc.character.id} context={ntrContext} {oncommand} />
           {:else}<p>Relationship data unavailable.</p>{/if}
         {:else if name === 'Body'}
-          {#if session}<NpcBodyMap {npc} {session} {oncommand} />{:else}<p>Body data unavailable.</p>{/if}
+          {#if session}<NpcBodyMap {npc} {session} {oncommand} />
+            {#if oncommand}<LazyPanel panel={NpcGiftPanel} {npc} {session} {oncommand} />{/if}
+          {:else}<p>Body data unavailable.</p>{/if}
         {:else}
           <div class="history-groups">
             {#each sheet.history.groups as group}

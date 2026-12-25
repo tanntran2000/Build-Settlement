@@ -37,4 +37,6 @@ export const NpcSheet = lazyPanel('NpcSheet', () => import('./NpcSheet.svelte'))
 export const EquipmentView = lazyPanel('EquipmentView', () => import('./EquipmentView.svelte'));
 export const RolePicker = lazyPanel('RolePicker', () => import('./RolePicker.svelte'));
 export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./AcquisitionPanel.svelte'));
+export const DrugStorePanel = lazyPanel('DrugStorePanel', () => import('./DrugStorePanel.svelte'));
+export const NpcGiftPanel = lazyPanel('NpcGiftPanel', () => import('./NpcGiftPanel.svelte'));
 export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
