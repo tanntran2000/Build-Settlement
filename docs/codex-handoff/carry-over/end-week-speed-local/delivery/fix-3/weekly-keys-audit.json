@@ -1,0 +1,1684 @@
+{
+  "verdict": "HOLD",
+  "head": "d92716669556efa19f679caec40ef5899620df2c",
+  "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+  "graph": {
+    "project": "end-week-speed",
+    "generation": "2026-12-25T13:14:15Z",
+    "directProductionFunctions": 94,
+    "traceComplete": true,
+    "tier": "Tier 2",
+    "reviewedPathCoverage": "No recorded issues for the 14 production evidence paths queried; test fixture excluded and read directly."
+  },
+  "trackedReferenceLines": 209,
+  "trackedFiles": 45,
+  "completedExhaustiveAudit": false,
+  "stopReason": "Release step 3 requires HOLD on a real case outside the allowed files.",
+  "realCasesOutsideAllowedFiles": [
+    {
+      "id": "FIX3_AUDIT_F01",
+      "outsideAllowedFiles": true,
+      "files": [
+        "packages/core/src/character/validate.ts:125",
+        "packages/core/src/character/validate.ts:138",
+        "packages/simulation/src/character-life-command.ts:32",
+        "packages/simulation/src/character-life-command.ts:118"
+      ],
+      "command": "SET_WORKERS field-1 workers=1 expectedRevision=0",
+      "main": {
+        "success": true,
+        "error": null,
+        "playerDescriptors": 2,
+        "ownKeyReads": 2,
+        "expectedMoneyMilli": 0,
+        "alternateMoneyMilli": 1000,
+        "nextMoneyMilli": 0,
+        "targetUnchanged": true,
+        "nextWorkers": 1,
+        "nextRevision": 1,
+        "keysAndDescriptors": "ownKeys and descriptors always return Reflect answers unchanged; only the later player get differs with descriptor count"
+      },
+      "head": {
+        "success": true,
+        "error": null,
+        "playerDescriptors": 1,
+        "ownKeyReads": 1,
+        "expectedMoneyMilli": 0,
+        "alternateMoneyMilli": 1000,
+        "nextMoneyMilli": 1000,
+        "targetUnchanged": true,
+        "nextWorkers": 1,
+        "nextRevision": 1,
+        "keysAndDescriptors": "ownKeys and descriptors always return Reflect answers unchanged; only the later player get differs with descriptor count"
+      },
+      "reason": "A top-level session Proxy returns the alternate plain player only after one player descriptor read; main performs two. Both revisions succeed but the new key check changes the Money carried into the output. Stable own keys and unchanged data descriptors distinguish this from the approved changing-key-list case.",
+      "scopeAction": "No fix outside allowed files. No further product edits or timing after confirmation. Orchestrator/owner decision required."
+    }
+  ],
+  "reviewed": [
+    {
+      "file": "packages/core/src/character/validate.ts",
+      "lines": [
+        30,
+        125,
+        137,
+        138
+      ],
+      "function": "keysOf → isLiveCharacterLifeSessionState → hasCharacterLifeProfiles",
+      "result": "HOLD",
+      "reason": "The session key check reads player descriptor once at head, twice on main. Later raw.player property reads can return a different valid player based on that count. Keys and descriptors themselves stay identical."
+    },
+    {
+      "file": "packages/simulation/src/character-life-command.ts",
+      "lines": [
+        32,
+        118
+      ],
+      "function": "executeCharacterLifeCommand",
+      "result": "HOLD",
+      "reason": "After the live check the command constructs next.player by reading session.player again. Paired SET_WORKERS succeeds at both revisions, but returns Money 1000 at head and 0 on main. This file is outside the allowed scope."
+    },
+    {
+      "file": "packages/simulation/src/character-life-command.ts",
+      "lines": [
+        35,
+        68,
+        86
+      ],
+      "function": "executeCharacterLifeCommand command checks",
+      "result": "BOUNDED_COMMAND_PATH_REVIEWED",
+      "reason": "plainFields takes command own data descriptor values into a fresh null-prototype record before the direct command key checks; later command checks use that record. This does not snapshot the session and does not close the HOLD above."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "lines": [
+        15,
+        17,
+        20,
+        24,
+        30,
+        34
+      ],
+      "function": "executeWorldNpcCommand",
+      "result": "CORRECTION_4_REGRESSIONS_PASS",
+      "reason": "After the initial key check, one plain command record supplies type, expected fields, revision and dispatch. S_F07 n=1..8 all refuse without clearing the post. The direct session copy remains structuredClone."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "lines": [
+        68,
+        73
+      ],
+      "function": "executeWorldNpcCityCommand",
+      "result": "SESSION_REREADS_IDENTIFIED_NOT_EXHAUSTIVELY_RESOLVED",
+      "reason": "This exported entry checks the four-field session and later reconstructs those fields. A root Proxy can be read again; the audit stopped on the proven outside-scope Character Life case before completing all related session cases."
+    },
+    {
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "lines": [
+        14,
+        15,
+        26,
+        28
+      ],
+      "function": "applyTileTrialCommand",
+      "result": "BOUNDED_COMMAND_PATH_REVIEWED",
+      "reason": "The initial raw key check precedes a plain c spread; later type/expected-field/dispatch checks use c. State is structuredCloned before the action. No conclusion about every possible nested input is claimed after the required audit stop."
+    },
+    {
+      "file": "packages/simulation/src/item-command.ts",
+      "lines": [
+        20,
+        21,
+        26
+      ],
+      "function": "executeItemCommand",
+      "result": "INTERNAL_REREADS_IDENTIFIED",
+      "reason": "The body reads raw after key checks. The production graph shows executeCharacterLifeCommand as its caller, whose plainFields snapshot supplies raw; this handler is not re-exported by the simulation package index. Arbitrary direct internal-module calls were not classified after the HOLD."
+    },
+    {
+      "file": "packages/simulation/src/mansion-command.ts",
+      "lines": [
+        38,
+        39
+      ],
+      "function": "executeMansionCommand",
+      "result": "INTERNAL_REREADS_IDENTIFIED",
+      "reason": "The body reads raw after its key check. The inspected dispatcher supplies its plainFields result. The broader inbound audit was stopped on the concrete outside-scope case."
+    },
+    {
+      "file": "packages/simulation/src/npc-acquisition.ts",
+      "lines": [
+        118,
+        119
+      ],
+      "function": "executeAcquisitionCommand",
+      "result": "INTERNAL_REREADS_IDENTIFIED",
+      "reason": "The body reads raw after its key check. The inspected dispatcher supplies its plainFields result; other transitive entry classification was not completed after the HOLD."
+    },
+    {
+      "file": "packages/simulation/src/npc-care-command.ts",
+      "lines": [
+        31,
+        83,
+        86,
+        87
+      ],
+      "function": "plainFields / careAvailability",
+      "result": "BOUNDED_COMMAND_PATH_REVIEWED",
+      "reason": "The public availability API first copies own data descriptor values via plainFields and reads only that raw record after its key check. No state mutation occurs in availability."
+    },
+    {
+      "file": "packages/simulation/src/npc-gift-command.ts",
+      "lines": [
+        56,
+        60,
+        62
+      ],
+      "function": "giftAvailability",
+      "result": "BOUNDED_COMMAND_PATH_REVIEWED",
+      "reason": "The public availability API likewise uses plainFields before its key check and later reads that record."
+    },
+    {
+      "file": "packages/core/src/world/npc.ts",
+      "lines": [
+        107,
+        109,
+        110,
+        111
+      ],
+      "function": "isNpcWorldSessionState",
+      "result": "SESSION_REREADS_IDENTIFIED",
+      "reason": "The Boolean validator reads city/outside/npcs/bonds after checking root keys. Its downstream direct NPC command uses structuredClone on the root; all other paths were not exhaustively resolved after the HOLD."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "lines": [
+        39,
+        41
+      ],
+      "function": "isWorldSessionState",
+      "result": "SESSION_REREADS_IDENTIFIED",
+      "reason": "The Boolean validator reads city and outside after checking root keys. It does not snapshot the session. No blanket safety claim is made for callers after the HOLD."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "lines": [
+        14,
+        16,
+        21,
+        82,
+        84
+      ],
+      "function": "isTileTrialState / isTileTrialPlanningState",
+      "result": "SESSION_REREADS_IDENTIFIED",
+      "reason": "These city validators read the checked record and nested records again. Public Tile Trial command subsequently structuredClones the city; the exhaustive transitive audit was stopped on the concrete outside-scope case."
+    }
+  ],
+  "inventory": [
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 15,
+      "source": "        if (!hasWeeklyKeys(raw, ['id', 'week', 'hobby', 'factors']) || !known(raw.id, NPC_BONDS.intents) || !count(raw.week) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 24,
+      "source": "        return hasWeeklyKeys(raw, ['stage', 'stageWeek', 'road']) && count(raw.stage) && raw.stage <= 5 && count(raw.stageWeek) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 31,
+      "source": "        return hasWeeklyKeys(raw, ['id', 'sinceWeek', 'revealed', 'answer']) && known(raw.id, NPC_BONDS.secrets.answers) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 43,
+      "source": "            if (!hasWeeklyKeys(bond, ['a', 'b', 'closeness', 'rivalry', 'lovers', 'since']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 62,
+      "source": "        if (!hasWeeklyKeys(raw, ['light', 'dark', 'trait']) || !count(raw.light) || !count(raw.dark)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/bonds/invariants.ts",
+      "line": 65,
+      "source": "        if (!hasWeeklyKeys(trait, ['road', 'tier']) || !road(trait.road)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/character/validate.ts",
+      "line": 7,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/character/validate.ts",
+      "line": 31,
+      "source": "  hasWeeklyKeys(v, [...required, ...optional.filter(k => typeof v === 'object' && v !== null && Object.hasOwn(v, k))]);",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 10,
+      "source": "    if (!integer(week, 1) || !hasWeeklyKeys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics',",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 12,
+      "source": "        !hasWeeklyKeys(raw.parts, ['hand', 'mouth', 'breast', 'vagina', 'ass']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 13,
+      "source": "        !hasWeeklyKeys(raw.basics, ['rags', 'bra', 'panties']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 14,
+      "source": "        !hasWeeklyKeys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 15,
+      "source": "        !hasWeeklyKeys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 23,
+      "source": "      if (worn !== null && (!hasWeeklyKeys(worn, ['itemId', 'weeks']) || !integer(worn.itemId, 1) || !integer(worn.weeks, 1))) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 25,
+      "source": "      if (!hasWeeklyKeys(part, ['wear', 'worn', 'permanent', 'load', 'careWeek']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 33,
+      "source": "      if (!hasWeeklyKeys(mark, ['region', 'kind', 'untilWeek']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/condition/invariants.ts",
+      "line": 37,
+      "source": "    return raw.perfume === null || hasWeeklyKeys(raw.perfume, ['kind', 'untilWeek']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "line": 21,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "line": 1213,
+      "source": "    if (!hasWeeklyKeys(root, Object.keys(root))) fail(ref, 'entries', 'expected plain data fields');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "line": 1359,
+      "source": "    if (!hasWeeklyKeys(value, Object.keys(value))) return interactionBad(path, 'expected plain data fields');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "line": 1405,
+      "source": "    if (!hasWeeklyKeys(value, Object.keys(value))) return bondsBad(path, 'expected plain data fields');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "line": 1526,
+      "source": "    if (!hasWeeklyKeys(data, Object.keys(data))) fail(ref, field, 'expected plain data fields');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/data/validate.ts",
+      "line": 1531,
+      "source": "    if (!hasWeeklyKeys(data, Object.keys(data))) fail(ref, field, 'expected plain data fields');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "line": 39,
+      "source": "export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "line": 61,
+      "source": "    if (!hasWeeklyKeys(value, [\"week\", \"worldMetadata\", \"settlements\", \"activeSettlementId\"]) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "line": 63,
+      "source": "        !hasWeeklyKeys(value.worldMetadata, [\"worldSeed\", \"gameVersion\"]) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "line": 69,
+      "source": "      if (!hasWeeklyKeys(settlement, [\"id\", \"name\", \"status\", \"inventory\", \"cohorts\", \"foodProcessorOperational\"]) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "line": 73,
+      "source": "          !hasWeeklyKeys(settlement.inventory, WEEKLY_RESOURCE_KEYS) || !Array.isArray(settlement.cohorts)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/domain/canonical-state.ts",
+      "line": 82,
+      "source": "        if (!hasWeeklyKeys(cohort, COHORT_KEYS) || !nonempty(cohort.id) || cohortIds.has(cohort.id) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/interaction/invariants.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/interaction/invariants.ts",
+      "line": 15,
+      "source": "    if (!hasWeeklyKeys(raw, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek', 'lastRefusedWeek']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/interaction/invariants.ts",
+      "line": 19,
+      "source": "    return !!weeks && typeof weeks === 'object' && hasWeeklyKeys(weeks, Object.keys(weeks)) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/interaction/invariants.ts",
+      "line": 26,
+      "source": "    if (!hasWeeklyKeys(raw, ['week', 'entries', 'pending']) || !count(raw.week) || raw.week < 1) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/interaction/invariants.ts",
+      "line": 30,
+      "source": "      if (!hasWeeklyKeys(entry, ['seq', 'action', 'npcId', 'outcome']) || entry.seq !== index || !logAction(entry.action) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/interaction/invariants.ts",
+      "line": 37,
+      "source": "    if (!hasWeeklyKeys(pending, ['seq', 'npcId', 'action', 'part', ...venueKeys]) || !count(pending.seq) || !id(pending.npcId) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/catalog.ts",
+      "line": 3,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/catalog.ts",
+      "line": 55,
+      "source": "  if (typeof value !== 'object' || value === null || !hasWeeklyKeys(value, Object.keys(value))) return bad(path, 'expected a data object');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/catalog.ts",
+      "line": 62,
+      "source": "  if (typeof value !== 'object' || value === null || !hasWeeklyKeys(value, Object.keys(value))) return bad(path, 'expected a definition map');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/invariants.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/invariants.ts",
+      "line": 10,
+      "source": "  return hasWeeklyKeys(raw, ['lust', 'arousal', 'graceEndsWeek', 'trainingSkill']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/invariants.ts",
+      "line": 17,
+      "source": "  if (!hasWeeklyKeys(raw, ['id', 'typeId', 'level', 'furniture']) || typeof raw.id !== 'string' ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/mansion/invariants.ts",
+      "line": 30,
+      "source": "  if (!hasWeeklyKeys(raw, ['rooms', 'nextRoomSeq']) || typeof raw.nextRoomSeq !== 'number' ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 12,
+      "source": "  !!value && typeof value === 'object' && !Array.isArray(value) && hasWeeklyKeys(value, Object.keys(value));",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 15,
+      "source": "const meter = (value: unknown) => hasWeeklyKeys(value, ['live', 'core']) && stat(value.live) && stat(value.core) && value.live >= value.core;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 24,
+      "source": "    if (!count(week) || week < 1 || !hasWeeklyKeys(raw, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView',",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 33,
+      "source": "      if (!hasWeeklyKeys(regular, ['id', 'name', 'socialClass']) || !known(regular.id, laneOrder.slice(1)) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 39,
+      "source": "    if (lanes.length !== ordered.length || lanes.some((lane, i) => !hasWeeklyKeys(lane, ['id', 'live', 'core']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 43,
+      "source": "      if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 55,
+      "source": "      if (!hasWeeklyKeys(card, ['id', 'laneId', 'kind', 'week']) || !text(card.id) || cardIds.has(card.id) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 61,
+      "source": "      hasWeeklyKeys(boundary, ['harassment', 'encounter']) && typeof boundary.harassment === 'boolean' && typeof boundary.encounter === 'boolean');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 69,
+      "source": "      if (!Object.hasOwn(NPC_NTR.body.parts, part) || !hasWeeklyKeys(record, ['acts', 'how']) || !map(record.acts) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/ntr/invariants.ts",
+      "line": 70,
+      "source": "          !hasWeeklyKeys(record.how, ['together', 'cheating', 'shared']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/acquisition.ts",
+      "line": 3,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/acquisition.ts",
+      "line": 82,
+      "source": "  return hasWeeklyKeys(raw, ['source', 'slot', 'nameSalt', 'status']) && isAcquisitionSource(raw.source) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/acquisition.ts",
+      "line": 86,
+      "source": "  if (!hasWeeklyKeys(raw, ['source', 'nameSalt', 'priceMilli', 'leader', 'out', 'status', 'raises']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/acquisition.ts",
+      "line": 99,
+      "source": "    if (!hasWeeklyKeys(raw, ['week', 'stock', 'lots', 'departures']) || !count(raw.week)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/acquisition.ts",
+      "line": 103,
+      "source": "          hasWeeklyKeys(entry, ['kind', 'name', 'id']) && typeof entry.id === 'string' && (entry.kind === 'sold' || entry.kind === 'released' || entry.kind === 'died') &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/crisis.ts",
+      "line": 3,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/crisis.ts",
+      "line": 28,
+      "source": " if(!hasWeeklyKeys(raw,['fallCause','stage','weeksInStage','hungerStreak','calmStreak','promise','lastChoice']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/crisis.ts",
+      "line": 32,
+      "source": " if(raw.promise!==null && (!hasWeeklyKeys(raw.promise,['stage','weeksLeft'])||!kind(raw.promise.stage)||![1,2].includes(raw.promise.weeksLeft as number)))return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/crisis.ts",
+      "line": 33,
+      "source": " if(raw.lastChoice!==null && (!hasWeeklyKeys(raw.lastChoice,['stage','option','goldMilli'])||!kind(raw.lastChoice.stage)||!CARD_OPTIONS.includes(raw.lastChoice.option as CardOption)||!count(raw.lastChoice.goldMilli)||(raw.lastChoice.option!=='pay'&&raw.lastChoice.goldMilli!==0)))return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/event-card.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/event-card.ts",
+      "line": 9,
+      "source": " return hasWeeklyKeys(raw,['id','source','kind','week']) && raw.source==='crisis' &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/items.ts",
+      "line": 7,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/items.ts",
+      "line": 136,
+      "source": "const plain=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&hasWeeklyKeys(v,Object.keys(v));",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/items.ts",
+      "line": 137,
+      "source": "const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys,true);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/items.ts",
+      "line": 184,
+      "source": "    if(!market.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&typeof v.defId==='string'&&Object.hasOwn(ITEM_CATALOG,v.defId)&&isMarketItem(ITEM_CATALOG[v.defId])&&ITEM_CATALOG[v.defId].rarity!=='legendary'&&count(v.priceMilli)))return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/items.ts",
+      "line": 186,
+      "source": "    const tiers=drugShelf.map(v=>hasWeeklyKeys(v,['defId','priceMilli'])?SHELF_RARITIES.findIndex(rarity=>DRUG_SHELF_POOL[rarity].includes(v.defId as string)):-1);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/items.ts",
+      "line": 191,
+      "source": "    if(!hasWeeklyKeys(goals,Object.hasOwn(goals,'pending')?[...goalKeys,'pending']:goalKeys)||!count(goals.authorityStreak)||[...ITEM_GOAL_IDS,'rebellionSeen'].some(k=>typeof goals[k]!=='boolean'))return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/law.ts",
+      "line": 3,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/law.ts",
+      "line": 38,
+      "source": "    if (!hasWeeklyKeys(raw,['active','votedWeek','repealedUntil','promise'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/law.ts",
+      "line": 44,
+      "source": "      !hasWeeklyKeys(raw.repealedUntil,Object.keys(raw.repealedUntil)) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/law.ts",
+      "line": 47,
+      "source": "    return p === null || (hasWeeklyKeys(p,['group','lawId','satisfactionAtVote','weeksLeft']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/law.ts",
+      "line": 94,
+      "source": "  if (!lobby || typeof lobby!=='object' || !hasWeeklyKeys(lobby,Object.keys(lobby))) return refuse('LOBBY_INVALID',LAW_MESSAGES.LOBBY_INVALID);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/order.ts",
+      "line": 5,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/order.ts",
+      "line": 46,
+      "source": " return hasWeeklyKeys(raw,['security','crime','authority']) && Object.values(raw).every(n => Number.isSafeInteger(n) && (n as number) >= 0 && (n as number) <= 100);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/outside.ts",
+      "line": 5,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/outside.ts",
+      "line": 29,
+      "source": " if(!hasWeeklyKeys(raw,OUTSIDE_PLOTS.map(p=>p.id))) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/outside.ts",
+      "line": 32,
+      "source": "  if(!hasWeeklyKeys(o,['wild','clearMilli','clearWorkers','clearPaid','depositMilli','capMilli','deepShaft']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/outside.ts",
+      "line": 45,
+      "source": " if(!hasWeeklyKeys(raw,['topic','progressMilli','paid','completed']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/outside.ts",
+      "line": 46,
+      "source": "  !hasWeeklyKeys(raw.progressMilli,RESEARCH_TOPICS))return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 9,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 68,
+      "source": "    if (!hasWeeklyKeys(raw, ['rulesetId', 'difficulty', 'standing', 'laws', 'crisis', 'pendingCard', 'order', 'classes', 'satisfaction', 'desperation', 'tension', 'debtPressure', 'corruption', 'luxuryStockMilli', 'training', 'wallRing', 'stocksMilli', 'outside', 'research','items','acquisition','mansion']) || (raw.difficulty !== 'normal' && raw.difficulty !== 'easy') || !isAcquisitionState(raw.acquisition) || raw.rulesetId !== SOCIETY_RULESET || !isLawsState(raw.laws) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 69,
+      "source": "        !hasWeeklyKeys(raw.classes, [...classes, 'bound']) || !count(raw.classes.free) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 70,
+      "source": "        !hasWeeklyKeys(raw.classes.bound, classes) || !Object.values(raw.classes.bound).every(count)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 73,
+      "source": "      if (!hasWeeklyKeys(tier, ['common', 'elite']) || !count(tier.common) || !count(tier.elite)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 75,
+      "source": "    return isMansionStructure(raw.mansion) && (hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf']) || hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf','workshops'])) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 77,
+      "source": "      hasWeeklyKeys(raw.stocksMilli,['stone','wool','cloth','herbs']) && Object.values(raw.stocksMilli).every(count) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 79,
+      "source": "      hasWeeklyKeys(raw.satisfaction, [...classes, 'bound']) && Object.values(raw.satisfaction).every(score) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 80,
+      "source": "      hasWeeklyKeys(raw.debtPressure, classes) && Object.values(raw.debtPressure).every(score) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/society.ts",
+      "line": 82,
+      "source": "      hasWeeklyKeys(raw.training, ['target', 'progressMilli']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "line": 4,
+      "source": "import { hasWeeklyKeys,isCanonicalGameState } from \"../domain/canonical-state.js\";",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "line": 18,
+      "source": "        !(hasWeeklyKeys(raw.goodsStock, ['rulesetId', 'amountMilli']) && raw.goodsStock.rulesetId === GOODS_STOCK_RULESET && integer(raw.goodsStock.amountMilli))) return false;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "line": 47,
+      "source": "      if (!hasWeeklyKeys(t, [\"id\", \"terrain\", \"building\"]) || typeof t.id !== \"string\" || !t.id.trim() || ids.has(t.id) || typeof t.terrain !== \"string\" || !t.terrain.trim()) return false;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "line": 57,
+      "source": "      if (!hasWeeklyKeys(b, [\"typeId\", \"level\", \"workers\", \"enabled\"]) || typeof b.typeId !== \"string\") return false;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "line": 91,
+      "source": "      if (!entry?.enumerable || !(\"value\" in entry) || !hasWeeklyKeys(entry.value, [\"id\", \"terrain\", \"building\"]) ||",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/trial/state.ts",
+      "line": 113,
+      "source": "  return hasWeeklyKeys(raw, [...TILE_KEYS, 'goodsStock', 'society']);",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/generate.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/generate.ts",
+      "line": 24,
+      "source": "  return hasWeeklyKeys(captured, keys) ? captured : null;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-household.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-household.ts",
+      "line": 30,
+      "source": "const axis = (value: unknown, ids: readonly string[]) => hasWeeklyKeys(value, ['id', 'strength']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-household.ts",
+      "line": 45,
+      "source": "    if (!hasWeeklyKeys(raw, historical ? keys : [...keys, 'room', 'role', 'training'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-household.ts",
+      "line": 49,
+      "source": "        !stat(raw.obedience) || !positive(raw.boughtWeek) || !hasWeeklyKeys(raw.will, ['preference', 'flaw']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-household.ts",
+      "line": 59,
+      "source": "    return hasWeeklyKeys(contract, ['weeksLeft', 'wageMilli', 'unpaidWeeks', 'stressHits']) && count(contract.weeksLeft) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 3,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 66,
+      "source": "    if (!hasWeeklyKeys(raw, LIFE_KEYS) || !['mind', 'lust', 'lustBase', 'arousal', 'stress', 'beauty'].every(k => stat(raw[k])) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 71,
+      "source": "    if (!hasWeeklyKeys(exp, PARTS)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 74,
+      "source": "      if (!hasWeeklyKeys(value, ['level', 'exp']) || !known(P7A_TRIAL.sexExpCaps, value.level) || !count(value.exp) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 78,
+      "source": "    if (!hasWeeklyKeys(history, ['counters', 'recent']) || !history.counters || typeof history.counters !== 'object' ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 79,
+      "source": "        !hasWeeklyKeys(history.counters, Object.keys(history.counters)) || !Object.values(history.counters).every(count)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc-life.ts",
+      "line": 82,
+      "source": "      hasWeeklyKeys(event, ['week', 'kind']) && count(event.week) && event.week >= 1 && text(event.kind));",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc.ts",
+      "line": 3,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc.ts",
+      "line": 38,
+      "source": "const stats = (v: unknown, keys: readonly string[]) => hasWeeklyKeys(v, keys) && keys.every(k => stat(v[k]));",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc.ts",
+      "line": 48,
+      "source": "    if (!hasWeeklyKeys(c, CHARACTER_KEYS) || !text(c.id) || !text(c.name) || !oneOf(c.gender, GENDERS) ||",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc.ts",
+      "line": 75,
+      "source": "      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']) || !isNpcLife(npc.life)) return false;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/npc.ts",
+      "line": 109,
+      "source": "    return hasWeeklyKeys(raw, ['city', 'outside', 'npcs', 'bonds']) && isWorldSessionState({ city: raw.city, outside: raw.outside }) &&",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys } from '../domain/canonical-state.js';",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "line": 39,
+      "source": "    if (!hasWeeklyKeys(raw, ['city', 'outside']) || !isTileTrialPlanningState(raw.city) ||",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "line": 40,
+      "source": "        !hasWeeklyKeys(raw.outside, ['scenarioId', 'generator', 'seed', 'actors', 'tiles']) || outsideProvenance(raw.outside) !== 'supported') return false;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "line": 48,
+      "source": "      if (!hasWeeklyKeys(tile, ['id', 'owner', 'feature', 'knownBy']) || !id(tile.id) || tile.id !== scenario.tiles[i].id ||",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "line": 55,
+      "source": "      if (hasWeeklyKeys(feature, ['kind', 'resource']) && feature.kind === 'deposit' && scenario.depositResources.includes(feature.resource as 'wheat' | 'wood' | 'iron')) deposits++;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/core/src/world/session.ts",
+      "line": 56,
+      "source": "      else if (hasWeeklyKeys(feature, ['kind', 'claimedBy']) && feature.kind === 'loot' && (feature.claimedBy === null || known.includes(feature.claimedBy))) loot++;",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/character-life-save.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys,isCharacterLifeSessionState,isNtrEventPart,NPC_NTR,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/character-life-save.ts",
+      "line": 28,
+      "source": "    if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/character-life-save.ts",
+      "line": 61,
+      "source": "    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 4,
+      "source": "import { isNpcBondList, createSocietyState, isNamedCharacterRecord, isNpcLife, managerSlotTileIds, npcAge, WORLD_TRAITS, GOODS_STOCK_RULESET, hasWeeklyKeys, isCanonicalGameState, isCharacterProfile, isHistoricalPlayerCharacter, isHistoricalHouseholdNpcList, isPlayerCharacter, isSocietyState, isTileTrialState, isWorldNpcList, isWorldSessionState, SOCIETY_RULESET } from '@haven/core';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 25,
+      "source": "    if (!hasWeeklyKeys(raw, ['world','revision','phase','tiles','happiness','goodsStock','society']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 38,
+      "source": "        !hasWeeklyKeys(raw.goodsStock, ['rulesetId','amountMilli']) || raw.goodsStock.rulesetId !== GOODS_STOCK_RULESET || !count(raw.goodsStock.amountMilli)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 53,
+      "source": "    if (!hasWeeklyKeys(raw.society, keys)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 59,
+      "source": "      if (!hasWeeklyKeys(research, ['topic','progressMilli','paid','completed']) || !hasWeeklyKeys(research.progressMilli, ['deep-mining'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 64,
+      "source": "      if (!hasWeeklyKeys(crisis, ['stage','weeksInStage','hungerStreak','calmStreak','promise','lastChoice'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 75,
+      "source": "      if (!hasWeeklyKeys(tile, ['id','terrain','building']) || typeof tile.id !== 'string' || !tile.id.trim() || ids.has(tile.id) || typeof tile.terrain !== 'string' || !tile.terrain.trim()) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 78,
+      "source": "      if (b !== null && (!hasWeeklyKeys(b, ['typeId','level','workers','enabled']) || typeof b.typeId !== 'string' || !b.typeId.trim() || !count(b.level) || b.level < 1 || !count(b.workers) || typeof b.enabled !== 'boolean')) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 126,
+      "source": "  if (!hasWeeklyKeys(meta, ['saveFormat','rulesetId','revision','phase']) || meta.saveFormat !== CHARACTER_LIFE_SAVE_FORMAT ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 137,
+      "source": "  const detachedItems = hasWeeklyKeys(storedItems,itemKeys) || hasWeeklyKeys(storedItems,[...itemKeys,'workshops']);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 146,
+      "source": "      if(!workshops||typeof workshops!=='object'||!hasWeeklyKeys(workshops,Object.keys(workshops)))throw new StoreRecordError('city:city');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 148,
+      "source": "        if(!hasWeeklyKeys(workshop,['orders','ready'])||!dense(workshop.orders)||!dense(workshop.ready))throw new StoreRecordError('city:city');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 149,
+      "source": "        for(const order of workshop.orders)if(!hasWeeklyKeys(order,['recipeId','items','materials','feeMilli'])||!dense(order.items)||order.items.length)throw new StoreRecordError('city:city');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 150,
+      "source": "        for(const output of workshop.ready)if(!(hasWeeklyKeys(output,['item'])&&output.item===null)&&!hasWeeklyKeys(output,['material','count']))throw new StoreRecordError('city:city');",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 159,
+      "source": "      if(!/^item:[1-9]\\d*$/.test(r.id)||!Number.isSafeInteger(Number(r.id.slice(5)))||!hasWeeklyKeys(value,['defId','place'])||typeof value.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,value.defId)||typeof value.place!=='string')bad(r);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/session-records.ts",
+      "line": 274,
+      "source": "      if (!hasWeeklyKeys(npc, keys)) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v15.ts",
+      "line": 2,
+      "source": "  createPlayerActionLog, hasWeeklyKeys, isPlayerCharacter,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v15.ts",
+      "line": 14,
+      "source": "  return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v15.ts",
+      "line": 25,
+      "source": "    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 2,
+      "source": "  hasWeeklyKeys, isNpcInteraction, isPlayerCharacter, secretFor,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 14,
+      "source": "  return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 25,
+      "source": "    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 26,
+      "source": "        !hasWeeklyKeys(npc.interaction, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 49,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, upgradeV17WorldSession);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 53,
+      "source": "    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs']) || !cityToV17(snapshot.city) || !npcsToV17(snapshot.npcs, snapshot.city)) return null;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v16.ts",
+      "line": 60,
+      "source": "    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'player', 'profiles']) || !isV16PlayerCharacter(snapshot.player) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v17.ts",
+      "line": 2,
+      "source": "  bodyFromCounters, hasWeeklyKeys, type NpcNtr,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v17.ts",
+      "line": 26,
+      "source": "    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v17.ts",
+      "line": 42,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV18(snapshot.city) ? snapshot : null, upgradeV18WorldSession);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v17.ts",
+      "line": 46,
+      "source": "    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) || !cityToV18(snapshot.city) || !npcsToV18(snapshot.npcs)) return null;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v17.ts",
+      "line": 53,
+      "source": "    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) || !cityToV18(snapshot.city) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 2,
+      "source": "  hasWeeklyKeys, type CharacterLifeSessionState, type NpcCondition, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 16,
+      "source": "  if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 24,
+      "source": "    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 25,
+      "source": "        !hasWeeklyKeys(npc.ntr, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView', 'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 41,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV19(snapshot.city), upgradeV19WorldSession);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 44,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v18.ts",
+      "line": 50,
+      "source": "    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v19.ts",
+      "line": 2,
+      "source": "  drawDrugShelf, freshCondition, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isTileTrialState, isWorldSessionState,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v19.ts",
+      "line": 23,
+      "source": "  if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v19.ts",
+      "line": 37,
+      "source": "        !hasWeeklyKeys(npc.condition, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics'])) return false;",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v19.ts",
+      "line": 54,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV20(snapshot.city), isWorldSessionState);",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v19.ts",
+      "line": 57,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/upgrade-v19.ts",
+      "line": 62,
+      "source": "  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/world-session-save.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys,isWorldSessionState,outsideProvenance,SOCIETY_RULESET,type WorldSessionState } from '@haven/core';",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/persistence/src/world-session-save.ts",
+      "line": 68,
+      "source": "    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET && value.cityRulesetId !== V18_RULESET && value.cityRulesetId !== V19_RULESET)) {",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/character-life-command.ts",
+      "line": 1,
+      "source": "import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/character-life-command.ts",
+      "line": 69,
+      "source": "      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/character-life-command.ts",
+      "line": 86,
+      "source": "      hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/household-week.ts",
+      "line": 2,
+      "source": "  actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/household-week.ts",
+      "line": 137,
+      "source": "  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'condom') ? ['condom'] : [])]))",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/item-command.ts",
+      "line": 2,
+      "source": "  canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isItemsState, isOpenItemSlot, isWearable,",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/item-command.ts",
+      "line": 21,
+      "source": "  if(!raw||typeof raw!=='object'||!hasWeeklyKeys(raw,Object.keys(raw)))return fail('FORBIDDEN');",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/item-command.ts",
+      "line": 28,
+      "source": "  if(!hasWeeklyKeys(raw,['type','expectedRevision',...fields[type],...optionalItem]))return fail('FORBIDDEN');",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/mansion-command.ts",
+      "line": 2,
+      "source": "  actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/mansion-command.ts",
+      "line": 38,
+      "source": "  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown Mansion command fields.');",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-acquisition.ts",
+      "line": 3,
+      "source": "  emptyHouseholdReport, generateNpc, hasWeeklyKeys, homeBeds, homeResidents, mansionRecruitment, MANSION_TILE_ID, isAcquisitionSource, isAuctionSource,",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-acquisition.ts",
+      "line": 118,
+      "source": "  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown acquisition fields.');",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-basics-command.ts",
+      "line": 2,
+      "source": "  BASIC_PIECES, hasWeeklyKeys, isLiveCharacterLifeSessionState, type BasicPiece, type CharacterLifeSessionState,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-basics-command.ts",
+      "line": 12,
+      "source": "    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', 'piece', 'on']))",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-care-command.ts",
+      "line": 2,
+      "source": "  buildingWorkerCap, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, ITEM_CATALOG, ITEM_TRIAL, NPC_CONDITION, OUTSIDE_TRIAL,",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-care-command.ts",
+      "line": 86,
+      "source": "    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]]) || raw.type !== type) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-gift-command.ts",
+      "line": 2,
+      "source": "  addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-gift-command.ts",
+      "line": 60,
+      "source": "    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw!, 'skill') ? ['skill'] : [])]))",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-interaction-command.ts",
+      "line": 2,
+      "source": "  actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-interaction-command.ts",
+      "line": 173,
+      "source": "  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'choice']) || !['accept', 'force'].includes(raw.choice as string))",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-interaction-command.ts",
+      "line": 219,
+      "source": "  if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-ntr-command.ts",
+      "line": 2,
+      "source": "  actionPointsLeft, hasWeeklyKeys, isLiveCharacterLifeSessionState, npcLevel, NPC_NTR,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-ntr-command.ts",
+      "line": 17,
+      "source": "  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', ...fields]) || typeof raw.npcId !== 'string' ||",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-secret-command.ts",
+      "line": 2,
+      "source": "  canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_BONDS, P7B_TRIAL,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/npc-secret-command.ts",
+      "line": 13,
+      "source": "    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', 'answer']))",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/purse-command.ts",
+      "line": 2,
+      "source": "  canSpendMoney, donationGoldMilli, hasWeeklyKeys, homeRobberyChaseChanceBps, homeRobberyLossMilli, homeRobberyRoll,",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/purse-command.ts",
+      "line": 21,
+      "source": "  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', fields[type]]))",
+      "status": "NOT_COMPLETED_REQUIRED_HOLD",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 3,
+      "source": "import { RESEARCH_TOPICS,type ResearchTopic,OUTSIDE_TRIAL,RING4_TRIAL,RETAINERS_HALL_TRIAL,outsidePlot,hasWeeklyKeys,isTileTrialPlanningState,isTileTrialState,SOCIETY_BUILDINGS,societyPlot,buildingWorkerCap,trialBuilding,npcBeds,type TileTrialResult,type TileTrialState } from '@haven/core';",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 14,
+      "source": "    if (!raw || typeof raw !== \"object\" || !hasWeeklyKeys(raw, Object.keys(raw))) return fail(\"INVALID_COMMAND\", \"Command must contain plain data fields.\");",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/tile-trial-apply.ts",
+      "line": 26,
+      "source": "    if (typeof c.type !== \"string\" || !Object.hasOwn(keys, c.type) || !hasWeeklyKeys(c, [\"type\", \"expectedRevision\", ...keys[c.type]])) return fail(\"INVALID_COMMAND\", \"Unknown command or fields.\");",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 1,
+      "source": "import { isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 15,
+      "source": "    if (!hasWeeklyKeys(session, [\"city\", \"outside\", \"npcs\", \"bonds\"]) || !isTileTrialState(session.city)) return fail(\"INVALID_STATE\", \"World session is invalid; nothing was changed.\");",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 17,
+      "source": "    if (!raw || typeof raw !== \"object\" || !hasWeeklyKeys(raw, Object.keys(raw))) {",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 24,
+      "source": "    if (!hasWeeklyKeys(command, expected) || typeof command.npcId !== \"string\" ||",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    },
+    {
+      "file": "packages/simulation/src/world-npc.ts",
+      "line": 68,
+      "source": "    if (!hasWeeklyKeys(session, [\"city\", \"outside\", \"npcs\", \"bonds\"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city) ||",
+      "status": "See bounded review entries for this file; not every reference is a command/session check",
+      "reason": "Audit stopped as required after a concrete outside-allowed-files case. Imports, generic record/config validators and persistence paths remain in the complete reference inventory; no exhaustive PASS is claimed."
+    }
+  ],
+  "method": "Fresh graph inbound trace (94 functions), source snippets and coverage checks, exhaustive tracked-reference inventory, then a read-only paired in-memory probe against all three original main product modules. Source and Git objects only; no code fix or checkout mutation."
+}

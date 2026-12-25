@@ -1,0 +1,216 @@
+UTC_START=2026-12-25T13:14:32.120Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["git","grep","-n","-w","hasWeeklyKeys","HEAD","--","packages",":(exclude)**/__tests__/**",":(exclude)**/*.test.*"]
+HEAD:packages/core/src/bonds/invariants.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/bonds/invariants.ts:15:        if (!hasWeeklyKeys(raw, ['id', 'week', 'hobby', 'factors']) || !known(raw.id, NPC_BONDS.intents) || !count(raw.week) ||
+HEAD:packages/core/src/bonds/invariants.ts:24:        return hasWeeklyKeys(raw, ['stage', 'stageWeek', 'road']) && count(raw.stage) && raw.stage <= 5 && count(raw.stageWeek) &&
+HEAD:packages/core/src/bonds/invariants.ts:31:        return hasWeeklyKeys(raw, ['id', 'sinceWeek', 'revealed', 'answer']) && known(raw.id, NPC_BONDS.secrets.answers) &&
+HEAD:packages/core/src/bonds/invariants.ts:43:            if (!hasWeeklyKeys(bond, ['a', 'b', 'closeness', 'rivalry', 'lovers', 'since']) ||
+HEAD:packages/core/src/bonds/invariants.ts:62:        if (!hasWeeklyKeys(raw, ['light', 'dark', 'trait']) || !count(raw.light) || !count(raw.dark)) return false;
+HEAD:packages/core/src/bonds/invariants.ts:65:        if (!hasWeeklyKeys(trait, ['road', 'tier']) || !road(trait.road)) return false;
+HEAD:packages/core/src/character/validate.ts:7:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/character/validate.ts:31:  hasWeeklyKeys(v, [...required, ...optional.filter(k => typeof v === 'object' && v !== null && Object.hasOwn(v, k))]);
+HEAD:packages/core/src/condition/invariants.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/condition/invariants.ts:10:    if (!integer(week, 1) || !hasWeeklyKeys(raw, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics',
+HEAD:packages/core/src/condition/invariants.ts:12:        !hasWeeklyKeys(raw.parts, ['hand', 'mouth', 'breast', 'vagina', 'ass']) ||
+HEAD:packages/core/src/condition/invariants.ts:13:        !hasWeeklyKeys(raw.basics, ['rags', 'bra', 'panties']) ||
+HEAD:packages/core/src/condition/invariants.ts:14:        !hasWeeklyKeys(raw.gear, ['nipple', 'vagina', 'anus', 'mouth']) ||
+HEAD:packages/core/src/condition/invariants.ts:15:        !hasWeeklyKeys(raw.doses, ['lust', 'love', 'berserker', 'mindbreak'])) return false;
+HEAD:packages/core/src/condition/invariants.ts:23:      if (worn !== null && (!hasWeeklyKeys(worn, ['itemId', 'weeks']) || !integer(worn.itemId, 1) || !integer(worn.weeks, 1))) return false;
+HEAD:packages/core/src/condition/invariants.ts:25:      if (!hasWeeklyKeys(part, ['wear', 'worn', 'permanent', 'load', 'careWeek']) ||
+HEAD:packages/core/src/condition/invariants.ts:33:      if (!hasWeeklyKeys(mark, ['region', 'kind', 'untilWeek']) ||
+HEAD:packages/core/src/condition/invariants.ts:37:    return raw.perfume === null || hasWeeklyKeys(raw.perfume, ['kind', 'untilWeek']) &&
+HEAD:packages/core/src/data/validate.ts:21:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/data/validate.ts:1213:    if (!hasWeeklyKeys(root, Object.keys(root))) fail(ref, 'entries', 'expected plain data fields');
+HEAD:packages/core/src/data/validate.ts:1359:    if (!hasWeeklyKeys(value, Object.keys(value))) return interactionBad(path, 'expected plain data fields');
+HEAD:packages/core/src/data/validate.ts:1405:    if (!hasWeeklyKeys(value, Object.keys(value))) return bondsBad(path, 'expected plain data fields');
+HEAD:packages/core/src/data/validate.ts:1526:    if (!hasWeeklyKeys(data, Object.keys(data))) fail(ref, field, 'expected plain data fields');
+HEAD:packages/core/src/data/validate.ts:1531:    if (!hasWeeklyKeys(data, Object.keys(data))) fail(ref, field, 'expected plain data fields');
+HEAD:packages/core/src/domain/canonical-state.ts:39:export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
+HEAD:packages/core/src/domain/canonical-state.ts:61:    if (!hasWeeklyKeys(value, ["week", "worldMetadata", "settlements", "activeSettlementId"]) ||
+HEAD:packages/core/src/domain/canonical-state.ts:63:        !hasWeeklyKeys(value.worldMetadata, ["worldSeed", "gameVersion"]) ||
+HEAD:packages/core/src/domain/canonical-state.ts:69:      if (!hasWeeklyKeys(settlement, ["id", "name", "status", "inventory", "cohorts", "foodProcessorOperational"]) ||
+HEAD:packages/core/src/domain/canonical-state.ts:73:          !hasWeeklyKeys(settlement.inventory, WEEKLY_RESOURCE_KEYS) || !Array.isArray(settlement.cohorts)) return false;
+HEAD:packages/core/src/domain/canonical-state.ts:82:        if (!hasWeeklyKeys(cohort, COHORT_KEYS) || !nonempty(cohort.id) || cohortIds.has(cohort.id) ||
+HEAD:packages/core/src/interaction/invariants.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/interaction/invariants.ts:15:    if (!hasWeeklyKeys(raw, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek', 'lastRefusedWeek']) ||
+HEAD:packages/core/src/interaction/invariants.ts:19:    return !!weeks && typeof weeks === 'object' && hasWeeklyKeys(weeks, Object.keys(weeks)) &&
+HEAD:packages/core/src/interaction/invariants.ts:26:    if (!hasWeeklyKeys(raw, ['week', 'entries', 'pending']) || !count(raw.week) || raw.week < 1) return false;
+HEAD:packages/core/src/interaction/invariants.ts:30:      if (!hasWeeklyKeys(entry, ['seq', 'action', 'npcId', 'outcome']) || entry.seq !== index || !logAction(entry.action) ||
+HEAD:packages/core/src/interaction/invariants.ts:37:    if (!hasWeeklyKeys(pending, ['seq', 'npcId', 'action', 'part', ...venueKeys]) || !count(pending.seq) || !id(pending.npcId) ||
+HEAD:packages/core/src/mansion/catalog.ts:3:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/mansion/catalog.ts:55:  if (typeof value !== 'object' || value === null || !hasWeeklyKeys(value, Object.keys(value))) return bad(path, 'expected a data object');
+HEAD:packages/core/src/mansion/catalog.ts:62:  if (typeof value !== 'object' || value === null || !hasWeeklyKeys(value, Object.keys(value))) return bad(path, 'expected a definition map');
+HEAD:packages/core/src/mansion/invariants.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/mansion/invariants.ts:10:  return hasWeeklyKeys(raw, ['lust', 'arousal', 'graceEndsWeek', 'trainingSkill']) &&
+HEAD:packages/core/src/mansion/invariants.ts:17:  if (!hasWeeklyKeys(raw, ['id', 'typeId', 'level', 'furniture']) || typeof raw.id !== 'string' ||
+HEAD:packages/core/src/mansion/invariants.ts:30:  if (!hasWeeklyKeys(raw, ['rooms', 'nextRoomSeq']) || typeof raw.nextRoomSeq !== 'number' ||
+HEAD:packages/core/src/ntr/invariants.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/ntr/invariants.ts:12:  !!value && typeof value === 'object' && !Array.isArray(value) && hasWeeklyKeys(value, Object.keys(value));
+HEAD:packages/core/src/ntr/invariants.ts:15:const meter = (value: unknown) => hasWeeklyKeys(value, ['live', 'core']) && stat(value.live) && stat(value.core) && value.live >= value.core;
+HEAD:packages/core/src/ntr/invariants.ts:24:    if (!count(week) || week < 1 || !hasWeeklyKeys(raw, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView',
+HEAD:packages/core/src/ntr/invariants.ts:33:      if (!hasWeeklyKeys(regular, ['id', 'name', 'socialClass']) || !known(regular.id, laneOrder.slice(1)) ||
+HEAD:packages/core/src/ntr/invariants.ts:39:    if (lanes.length !== ordered.length || lanes.some((lane, i) => !hasWeeklyKeys(lane, ['id', 'live', 'core']) ||
+HEAD:packages/core/src/ntr/invariants.ts:43:      if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
+HEAD:packages/core/src/ntr/invariants.ts:55:      if (!hasWeeklyKeys(card, ['id', 'laneId', 'kind', 'week']) || !text(card.id) || cardIds.has(card.id) ||
+HEAD:packages/core/src/ntr/invariants.ts:61:      hasWeeklyKeys(boundary, ['harassment', 'encounter']) && typeof boundary.harassment === 'boolean' && typeof boundary.encounter === 'boolean');
+HEAD:packages/core/src/ntr/invariants.ts:69:      if (!Object.hasOwn(NPC_NTR.body.parts, part) || !hasWeeklyKeys(record, ['acts', 'how']) || !map(record.acts) ||
+HEAD:packages/core/src/ntr/invariants.ts:70:          !hasWeeklyKeys(record.how, ['together', 'cheating', 'shared']) ||
+HEAD:packages/core/src/trial/acquisition.ts:3:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/acquisition.ts:82:  return hasWeeklyKeys(raw, ['source', 'slot', 'nameSalt', 'status']) && isAcquisitionSource(raw.source) &&
+HEAD:packages/core/src/trial/acquisition.ts:86:  if (!hasWeeklyKeys(raw, ['source', 'nameSalt', 'priceMilli', 'leader', 'out', 'status', 'raises']) ||
+HEAD:packages/core/src/trial/acquisition.ts:99:    if (!hasWeeklyKeys(raw, ['week', 'stock', 'lots', 'departures']) || !count(raw.week)) return false;
+HEAD:packages/core/src/trial/acquisition.ts:103:          hasWeeklyKeys(entry, ['kind', 'name', 'id']) && typeof entry.id === 'string' && (entry.kind === 'sold' || entry.kind === 'released' || entry.kind === 'died') &&
+HEAD:packages/core/src/trial/crisis.ts:3:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/crisis.ts:28: if(!hasWeeklyKeys(raw,['fallCause','stage','weeksInStage','hungerStreak','calmStreak','promise','lastChoice']) ||
+HEAD:packages/core/src/trial/crisis.ts:32: if(raw.promise!==null && (!hasWeeklyKeys(raw.promise,['stage','weeksLeft'])||!kind(raw.promise.stage)||![1,2].includes(raw.promise.weeksLeft as number)))return false;
+HEAD:packages/core/src/trial/crisis.ts:33: if(raw.lastChoice!==null && (!hasWeeklyKeys(raw.lastChoice,['stage','option','goldMilli'])||!kind(raw.lastChoice.stage)||!CARD_OPTIONS.includes(raw.lastChoice.option as CardOption)||!count(raw.lastChoice.goldMilli)||(raw.lastChoice.option!=='pay'&&raw.lastChoice.goldMilli!==0)))return false;
+HEAD:packages/core/src/trial/event-card.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/event-card.ts:9: return hasWeeklyKeys(raw,['id','source','kind','week']) && raw.source==='crisis' &&
+HEAD:packages/core/src/trial/items.ts:7:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/items.ts:136:const plain=(v:unknown):v is Record<string,unknown>=>!!v&&typeof v==='object'&&hasWeeklyKeys(v,Object.keys(v));
+HEAD:packages/core/src/trial/items.ts:137:const orderedKeys=(v:unknown,keys:readonly string[]):v is Record<string,unknown>=>hasWeeklyKeys(v,keys,true);
+HEAD:packages/core/src/trial/items.ts:184:    if(!market.every(v=>hasWeeklyKeys(v,['defId','priceMilli'])&&typeof v.defId==='string'&&Object.hasOwn(ITEM_CATALOG,v.defId)&&isMarketItem(ITEM_CATALOG[v.defId])&&ITEM_CATALOG[v.defId].rarity!=='legendary'&&count(v.priceMilli)))return false;
+HEAD:packages/core/src/trial/items.ts:186:    const tiers=drugShelf.map(v=>hasWeeklyKeys(v,['defId','priceMilli'])?SHELF_RARITIES.findIndex(rarity=>DRUG_SHELF_POOL[rarity].includes(v.defId as string)):-1);
+HEAD:packages/core/src/trial/items.ts:191:    if(!hasWeeklyKeys(goals,Object.hasOwn(goals,'pending')?[...goalKeys,'pending']:goalKeys)||!count(goals.authorityStreak)||[...ITEM_GOAL_IDS,'rebellionSeen'].some(k=>typeof goals[k]!=='boolean'))return false;
+HEAD:packages/core/src/trial/law.ts:3:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/law.ts:38:    if (!hasWeeklyKeys(raw,['active','votedWeek','repealedUntil','promise'])) return false;
+HEAD:packages/core/src/trial/law.ts:44:      !hasWeeklyKeys(raw.repealedUntil,Object.keys(raw.repealedUntil)) ||
+HEAD:packages/core/src/trial/law.ts:47:    return p === null || (hasWeeklyKeys(p,['group','lawId','satisfactionAtVote','weeksLeft']) &&
+HEAD:packages/core/src/trial/law.ts:94:  if (!lobby || typeof lobby!=='object' || !hasWeeklyKeys(lobby,Object.keys(lobby))) return refuse('LOBBY_INVALID',LAW_MESSAGES.LOBBY_INVALID);
+HEAD:packages/core/src/trial/order.ts:5:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/order.ts:46: return hasWeeklyKeys(raw,['security','crime','authority']) && Object.values(raw).every(n => Number.isSafeInteger(n) && (n as number) >= 0 && (n as number) <= 100);
+HEAD:packages/core/src/trial/outside.ts:5:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/outside.ts:29: if(!hasWeeklyKeys(raw,OUTSIDE_PLOTS.map(p=>p.id))) return false;
+HEAD:packages/core/src/trial/outside.ts:32:  if(!hasWeeklyKeys(o,['wild','clearMilli','clearWorkers','clearPaid','depositMilli','capMilli','deepShaft']) ||
+HEAD:packages/core/src/trial/outside.ts:45: if(!hasWeeklyKeys(raw,['topic','progressMilli','paid','completed']) ||
+HEAD:packages/core/src/trial/outside.ts:46:  !hasWeeklyKeys(raw.progressMilli,RESEARCH_TOPICS))return false;
+HEAD:packages/core/src/trial/society.ts:9:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/trial/society.ts:68:    if (!hasWeeklyKeys(raw, ['rulesetId', 'difficulty', 'standing', 'laws', 'crisis', 'pendingCard', 'order', 'classes', 'satisfaction', 'desperation', 'tension', 'debtPressure', 'corruption', 'luxuryStockMilli', 'training', 'wallRing', 'stocksMilli', 'outside', 'research','items','acquisition','mansion']) || (raw.difficulty !== 'normal' && raw.difficulty !== 'easy') || !isAcquisitionState(raw.acquisition) || raw.rulesetId !== SOCIETY_RULESET || !isLawsState(raw.laws) ||
+HEAD:packages/core/src/trial/society.ts:69:        !hasWeeklyKeys(raw.classes, [...classes, 'bound']) || !count(raw.classes.free) ||
+HEAD:packages/core/src/trial/society.ts:70:        !hasWeeklyKeys(raw.classes.bound, classes) || !Object.values(raw.classes.bound).every(count)) return false;
+HEAD:packages/core/src/trial/society.ts:73:      if (!hasWeeklyKeys(tier, ['common', 'elite']) || !count(tier.common) || !count(tier.elite)) return false;
+HEAD:packages/core/src/trial/society.ts:75:    return isMansionStructure(raw.mansion) && (hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf']) || hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf','workshops'])) &&
+HEAD:packages/core/src/trial/society.ts:77:      hasWeeklyKeys(raw.stocksMilli,['stone','wool','cloth','herbs']) && Object.values(raw.stocksMilli).every(count) &&
+HEAD:packages/core/src/trial/society.ts:79:      hasWeeklyKeys(raw.satisfaction, [...classes, 'bound']) && Object.values(raw.satisfaction).every(score) &&
+HEAD:packages/core/src/trial/society.ts:80:      hasWeeklyKeys(raw.debtPressure, classes) && Object.values(raw.debtPressure).every(score) &&
+HEAD:packages/core/src/trial/society.ts:82:      hasWeeklyKeys(raw.training, ['target', 'progressMilli']) &&
+HEAD:packages/core/src/trial/state.ts:4:import { hasWeeklyKeys,isCanonicalGameState } from "../domain/canonical-state.js";
+HEAD:packages/core/src/trial/state.ts:18:        !(hasWeeklyKeys(raw.goodsStock, ['rulesetId', 'amountMilli']) && raw.goodsStock.rulesetId === GOODS_STOCK_RULESET && integer(raw.goodsStock.amountMilli))) return false;
+HEAD:packages/core/src/trial/state.ts:47:      if (!hasWeeklyKeys(t, ["id", "terrain", "building"]) || typeof t.id !== "string" || !t.id.trim() || ids.has(t.id) || typeof t.terrain !== "string" || !t.terrain.trim()) return false;
+HEAD:packages/core/src/trial/state.ts:57:      if (!hasWeeklyKeys(b, ["typeId", "level", "workers", "enabled"]) || typeof b.typeId !== "string") return false;
+HEAD:packages/core/src/trial/state.ts:91:      if (!entry?.enumerable || !("value" in entry) || !hasWeeklyKeys(entry.value, ["id", "terrain", "building"]) ||
+HEAD:packages/core/src/trial/state.ts:113:  return hasWeeklyKeys(raw, [...TILE_KEYS, 'goodsStock', 'society']);
+HEAD:packages/core/src/world/generate.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/world/generate.ts:24:  return hasWeeklyKeys(captured, keys) ? captured : null;
+HEAD:packages/core/src/world/npc-household.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/world/npc-household.ts:30:const axis = (value: unknown, ids: readonly string[]) => hasWeeklyKeys(value, ['id', 'strength']) &&
+HEAD:packages/core/src/world/npc-household.ts:45:    if (!hasWeeklyKeys(raw, historical ? keys : [...keys, 'room', 'role', 'training'])) return false;
+HEAD:packages/core/src/world/npc-household.ts:49:        !stat(raw.obedience) || !positive(raw.boughtWeek) || !hasWeeklyKeys(raw.will, ['preference', 'flaw']) ||
+HEAD:packages/core/src/world/npc-household.ts:59:    return hasWeeklyKeys(contract, ['weeksLeft', 'wageMilli', 'unpaidWeeks', 'stressHits']) && count(contract.weeksLeft) &&
+HEAD:packages/core/src/world/npc-life.ts:3:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/world/npc-life.ts:66:    if (!hasWeeklyKeys(raw, LIFE_KEYS) || !['mind', 'lust', 'lustBase', 'arousal', 'stress', 'beauty'].every(k => stat(raw[k])) ||
+HEAD:packages/core/src/world/npc-life.ts:71:    if (!hasWeeklyKeys(exp, PARTS)) return false;
+HEAD:packages/core/src/world/npc-life.ts:74:      if (!hasWeeklyKeys(value, ['level', 'exp']) || !known(P7A_TRIAL.sexExpCaps, value.level) || !count(value.exp) ||
+HEAD:packages/core/src/world/npc-life.ts:78:    if (!hasWeeklyKeys(history, ['counters', 'recent']) || !history.counters || typeof history.counters !== 'object' ||
+HEAD:packages/core/src/world/npc-life.ts:79:        !hasWeeklyKeys(history.counters, Object.keys(history.counters)) || !Object.values(history.counters).every(count)) return false;
+HEAD:packages/core/src/world/npc-life.ts:82:      hasWeeklyKeys(event, ['week', 'kind']) && count(event.week) && event.week >= 1 && text(event.kind));
+HEAD:packages/core/src/world/npc.ts:3:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/world/npc.ts:38:const stats = (v: unknown, keys: readonly string[]) => hasWeeklyKeys(v, keys) && keys.every(k => stat(v[k]));
+HEAD:packages/core/src/world/npc.ts:48:    if (!hasWeeklyKeys(c, CHARACTER_KEYS) || !text(c.id) || !text(c.name) || !oneOf(c.gender, GENDERS) ||
+HEAD:packages/core/src/world/npc.ts:75:      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']) || !isNpcLife(npc.life)) return false;
+HEAD:packages/core/src/world/npc.ts:109:    return hasWeeklyKeys(raw, ['city', 'outside', 'npcs', 'bonds']) && isWorldSessionState({ city: raw.city, outside: raw.outside }) &&
+HEAD:packages/core/src/world/session.ts:1:import { hasWeeklyKeys } from '../domain/canonical-state.js';
+HEAD:packages/core/src/world/session.ts:39:    if (!hasWeeklyKeys(raw, ['city', 'outside']) || !isTileTrialPlanningState(raw.city) ||
+HEAD:packages/core/src/world/session.ts:40:        !hasWeeklyKeys(raw.outside, ['scenarioId', 'generator', 'seed', 'actors', 'tiles']) || outsideProvenance(raw.outside) !== 'supported') return false;
+HEAD:packages/core/src/world/session.ts:48:      if (!hasWeeklyKeys(tile, ['id', 'owner', 'feature', 'knownBy']) || !id(tile.id) || tile.id !== scenario.tiles[i].id ||
+HEAD:packages/core/src/world/session.ts:55:      if (hasWeeklyKeys(feature, ['kind', 'resource']) && feature.kind === 'deposit' && scenario.depositResources.includes(feature.resource as 'wheat' | 'wood' | 'iron')) deposits++;
+HEAD:packages/core/src/world/session.ts:56:      else if (hasWeeklyKeys(feature, ['kind', 'claimedBy']) && feature.kind === 'loot' && (feature.claimedBy === null || known.includes(feature.claimedBy))) loot++;
+HEAD:packages/persistence/src/character-life-save.ts:1:import { hasWeeklyKeys,isCharacterLifeSessionState,isNtrEventPart,NPC_NTR,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';
+HEAD:packages/persistence/src/character-life-save.ts:28:    if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
+HEAD:packages/persistence/src/character-life-save.ts:61:    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {
+HEAD:packages/persistence/src/session-records.ts:4:import { isNpcBondList, createSocietyState, isNamedCharacterRecord, isNpcLife, managerSlotTileIds, npcAge, WORLD_TRAITS, GOODS_STOCK_RULESET, hasWeeklyKeys, isCanonicalGameState, isCharacterProfile, isHistoricalPlayerCharacter, isHistoricalHouseholdNpcList, isPlayerCharacter, isSocietyState, isTileTrialState, isWorldNpcList, isWorldSessionState, SOCIETY_RULESET } from '@haven/core';
+HEAD:packages/persistence/src/session-records.ts:25:    if (!hasWeeklyKeys(raw, ['world','revision','phase','tiles','happiness','goodsStock','society']) ||
+HEAD:packages/persistence/src/session-records.ts:38:        !hasWeeklyKeys(raw.goodsStock, ['rulesetId','amountMilli']) || raw.goodsStock.rulesetId !== GOODS_STOCK_RULESET || !count(raw.goodsStock.amountMilli)) return false;
+HEAD:packages/persistence/src/session-records.ts:53:    if (!hasWeeklyKeys(raw.society, keys)) return false;
+HEAD:packages/persistence/src/session-records.ts:59:      if (!hasWeeklyKeys(research, ['topic','progressMilli','paid','completed']) || !hasWeeklyKeys(research.progressMilli, ['deep-mining'])) return false;
+HEAD:packages/persistence/src/session-records.ts:64:      if (!hasWeeklyKeys(crisis, ['stage','weeksInStage','hungerStreak','calmStreak','promise','lastChoice'])) return false;
+HEAD:packages/persistence/src/session-records.ts:75:      if (!hasWeeklyKeys(tile, ['id','terrain','building']) || typeof tile.id !== 'string' || !tile.id.trim() || ids.has(tile.id) || typeof tile.terrain !== 'string' || !tile.terrain.trim()) return false;
+HEAD:packages/persistence/src/session-records.ts:78:      if (b !== null && (!hasWeeklyKeys(b, ['typeId','level','workers','enabled']) || typeof b.typeId !== 'string' || !b.typeId.trim() || !count(b.level) || b.level < 1 || !count(b.workers) || typeof b.enabled !== 'boolean')) return false;
+HEAD:packages/persistence/src/session-records.ts:126:  if (!hasWeeklyKeys(meta, ['saveFormat','rulesetId','revision','phase']) || meta.saveFormat !== CHARACTER_LIFE_SAVE_FORMAT ||
+HEAD:packages/persistence/src/session-records.ts:137:  const detachedItems = hasWeeklyKeys(storedItems,itemKeys) || hasWeeklyKeys(storedItems,[...itemKeys,'workshops']);
+HEAD:packages/persistence/src/session-records.ts:146:      if(!workshops||typeof workshops!=='object'||!hasWeeklyKeys(workshops,Object.keys(workshops)))throw new StoreRecordError('city:city');
+HEAD:packages/persistence/src/session-records.ts:148:        if(!hasWeeklyKeys(workshop,['orders','ready'])||!dense(workshop.orders)||!dense(workshop.ready))throw new StoreRecordError('city:city');
+HEAD:packages/persistence/src/session-records.ts:149:        for(const order of workshop.orders)if(!hasWeeklyKeys(order,['recipeId','items','materials','feeMilli'])||!dense(order.items)||order.items.length)throw new StoreRecordError('city:city');
+HEAD:packages/persistence/src/session-records.ts:150:        for(const output of workshop.ready)if(!(hasWeeklyKeys(output,['item'])&&output.item===null)&&!hasWeeklyKeys(output,['material','count']))throw new StoreRecordError('city:city');
+HEAD:packages/persistence/src/session-records.ts:159:      if(!/^item:[1-9]\d*$/.test(r.id)||!Number.isSafeInteger(Number(r.id.slice(5)))||!hasWeeklyKeys(value,['defId','place'])||typeof value.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,value.defId)||typeof value.place!=='string')bad(r);
+HEAD:packages/persistence/src/session-records.ts:274:      if (!hasWeeklyKeys(npc, keys)) return false;
+HEAD:packages/persistence/src/upgrade-v15.ts:2:  createPlayerActionLog, hasWeeklyKeys, isPlayerCharacter,
+HEAD:packages/persistence/src/upgrade-v15.ts:14:  return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs']) &&
+HEAD:packages/persistence/src/upgrade-v15.ts:25:    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household']) ||
+HEAD:packages/persistence/src/upgrade-v16.ts:2:  hasWeeklyKeys, isNpcInteraction, isPlayerCharacter, secretFor,
+HEAD:packages/persistence/src/upgrade-v16.ts:14:  return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions']) &&
+HEAD:packages/persistence/src/upgrade-v16.ts:25:    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction']) ||
+HEAD:packages/persistence/src/upgrade-v16.ts:26:        !hasWeeklyKeys(npc.interaction, ['weeksNeglected', 'consentLocked', 'forcedThisTerm', 'orderedRest', 'lastActionWeek']) ||
+HEAD:packages/persistence/src/upgrade-v16.ts:49:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV17(snapshot.city) ? snapshot : null, upgradeV17WorldSession);
+HEAD:packages/persistence/src/upgrade-v16.ts:53:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs']) || !cityToV17(snapshot.city) || !npcsToV17(snapshot.npcs, snapshot.city)) return null;
+HEAD:packages/persistence/src/upgrade-v16.ts:60:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'player', 'profiles']) || !isV16PlayerCharacter(snapshot.player) ||
+HEAD:packages/persistence/src/upgrade-v17.ts:2:  bodyFromCounters, hasWeeklyKeys, type NpcNtr,
+HEAD:packages/persistence/src/upgrade-v17.ts:26:    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret']) ||
+HEAD:packages/persistence/src/upgrade-v17.ts:42:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV18(snapshot.city) ? snapshot : null, upgradeV18WorldSession);
+HEAD:packages/persistence/src/upgrade-v17.ts:46:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) || !cityToV18(snapshot.city) || !npcsToV18(snapshot.npcs)) return null;
+HEAD:packages/persistence/src/upgrade-v17.ts:53:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) || !cityToV18(snapshot.city) ||
+HEAD:packages/persistence/src/upgrade-v18.ts:2:  hasWeeklyKeys, type CharacterLifeSessionState, type NpcCondition, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
+HEAD:packages/persistence/src/upgrade-v18.ts:16:  if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||
+HEAD:packages/persistence/src/upgrade-v18.ts:24:    if (!hasWeeklyKeys(npc, ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body']) ||
+HEAD:packages/persistence/src/upgrade-v18.ts:25:        !hasWeeklyKeys(npc.ntr, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView', 'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier'])) return false;
+HEAD:packages/persistence/src/upgrade-v18.ts:41:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV19(snapshot.city), upgradeV19WorldSession);
+HEAD:packages/persistence/src/upgrade-v18.ts:44:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) &&
+HEAD:packages/persistence/src/upgrade-v18.ts:50:    if (!hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) ||
+HEAD:packages/persistence/src/upgrade-v19.ts:2:  drawDrugShelf, freshCondition, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isTileTrialState, isWorldSessionState,
+HEAD:packages/persistence/src/upgrade-v19.ts:23:  if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||
+HEAD:packages/persistence/src/upgrade-v19.ts:37:        !hasWeeklyKeys(npc.condition, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics'])) return false;
+HEAD:packages/persistence/src/upgrade-v19.ts:54:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV20(snapshot.city), isWorldSessionState);
+HEAD:packages/persistence/src/upgrade-v19.ts:57:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) &&
+HEAD:packages/persistence/src/upgrade-v19.ts:62:  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
+HEAD:packages/persistence/src/world-session-save.ts:1:import { hasWeeklyKeys,isWorldSessionState,outsideProvenance,SOCIETY_RULESET,type WorldSessionState } from '@haven/core';
+HEAD:packages/persistence/src/world-session-save.ts:68:    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET && value.cityRulesetId !== V18_RULESET && value.cityRulesetId !== V19_RULESET)) {
+HEAD:packages/simulation/src/character-life-command.ts:1:import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+HEAD:packages/simulation/src/character-life-command.ts:69:      !(type === 'SET_TRAINING' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'target']))) {
+HEAD:packages/simulation/src/character-life-command.ts:86:      hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&
+HEAD:packages/simulation/src/household-week.ts:2:  actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+HEAD:packages/simulation/src/household-week.ts:137:  if (!raw || typeof raw !== 'object' || !hasWeeklyKeys(raw, ['type', 'npcId', 'choice', 'expectedRevision', ...(Object.hasOwn(raw, 'part') ? ['part'] : []), ...(Object.hasOwn(raw, 'condom') ? ['condom'] : [])]))
+HEAD:packages/simulation/src/item-command.ts:2:  canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isItemsState, isOpenItemSlot, isWearable,
+HEAD:packages/simulation/src/item-command.ts:21:  if(!raw||typeof raw!=='object'||!hasWeeklyKeys(raw,Object.keys(raw)))return fail('FORBIDDEN');
+HEAD:packages/simulation/src/item-command.ts:28:  if(!hasWeeklyKeys(raw,['type','expectedRevision',...fields[type],...optionalItem]))return fail('FORBIDDEN');
+HEAD:packages/simulation/src/mansion-command.ts:2:  actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
+HEAD:packages/simulation/src/mansion-command.ts:38:  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown Mansion command fields.');
+HEAD:packages/simulation/src/npc-acquisition.ts:3:  emptyHouseholdReport, generateNpc, hasWeeklyKeys, homeBeds, homeResidents, mansionRecruitment, MANSION_TILE_ID, isAcquisitionSource, isAuctionSource,
+HEAD:packages/simulation/src/npc-acquisition.ts:118:  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...fields[type]])) return fail('INVALID_COMMAND', 'Unknown acquisition fields.');
+HEAD:packages/simulation/src/npc-basics-command.ts:2:  BASIC_PIECES, hasWeeklyKeys, isLiveCharacterLifeSessionState, type BasicPiece, type CharacterLifeSessionState,
+HEAD:packages/simulation/src/npc-basics-command.ts:12:    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', 'piece', 'on']))
+HEAD:packages/simulation/src/npc-care-command.ts:2:  buildingWorkerCap, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, ITEM_CATALOG, ITEM_TRIAL, NPC_CONDITION, OUTSIDE_TRIAL,
+HEAD:packages/simulation/src/npc-care-command.ts:86:    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type]]) || raw.type !== type) return refuse('INVALID_COMMAND', 'Choose the item, the person and the body part.');
+HEAD:packages/simulation/src/npc-gift-command.ts:2:  addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,
+HEAD:packages/simulation/src/npc-gift-command.ts:60:    if (!own(FIELDS, type) || !hasWeeklyKeys(raw, ['type', 'expectedRevision', ...FIELDS[type], ...(type === 'GIVE_ITEM' && Object.hasOwn(raw!, 'skill') ? ['skill'] : [])]))
+HEAD:packages/simulation/src/npc-interaction-command.ts:2:  actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+HEAD:packages/simulation/src/npc-interaction-command.ts:173:  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'choice']) || !['accept', 'force'].includes(raw.choice as string))
+HEAD:packages/simulation/src/npc-interaction-command.ts:219:  if (typeof action !== 'string' || !(INTERACTION_ACTIONS as readonly string[]).includes(action) || !hasWeeklyKeys(raw, keys))
+HEAD:packages/simulation/src/npc-ntr-command.ts:2:  actionPointsLeft, hasWeeklyKeys, isLiveCharacterLifeSessionState, npcLevel, NPC_NTR,
+HEAD:packages/simulation/src/npc-ntr-command.ts:17:  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', ...fields]) || typeof raw.npcId !== 'string' ||
+HEAD:packages/simulation/src/npc-secret-command.ts:2:  canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_BONDS, P7B_TRIAL,
+HEAD:packages/simulation/src/npc-secret-command.ts:13:    if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', 'npcId', 'answer']))
+HEAD:packages/simulation/src/purse-command.ts:2:  canSpendMoney, donationGoldMilli, hasWeeklyKeys, homeRobberyChaseChanceBps, homeRobberyLossMilli, homeRobberyRoll,
+HEAD:packages/simulation/src/purse-command.ts:21:  if (!hasWeeklyKeys(raw, ['type', 'expectedRevision', fields[type]]))
+HEAD:packages/simulation/src/tile-trial-apply.ts:3:import { RESEARCH_TOPICS,type ResearchTopic,OUTSIDE_TRIAL,RING4_TRIAL,RETAINERS_HALL_TRIAL,outsidePlot,hasWeeklyKeys,isTileTrialPlanningState,isTileTrialState,SOCIETY_BUILDINGS,societyPlot,buildingWorkerCap,trialBuilding,npcBeds,type TileTrialResult,type TileTrialState } from '@haven/core';
+HEAD:packages/simulation/src/tile-trial-apply.ts:14:    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw))) return fail("INVALID_COMMAND", "Command must contain plain data fields.");
+HEAD:packages/simulation/src/tile-trial-apply.ts:26:    if (typeof c.type !== "string" || !Object.hasOwn(keys, c.type) || !hasWeeklyKeys(c, ["type", "expectedRevision", ...keys[c.type]])) return fail("INVALID_COMMAND", "Unknown command or fields.");
+HEAD:packages/simulation/src/world-npc.ts:1:import { isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
+HEAD:packages/simulation/src/world-npc.ts:15:    if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+HEAD:packages/simulation/src/world-npc.ts:17:    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw))) {
+HEAD:packages/simulation/src/world-npc.ts:24:    if (!hasWeeklyKeys(command, expected) || typeof command.npcId !== "string" ||
+HEAD:packages/simulation/src/world-npc.ts:68:    if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city) ||
+
+EXIT_CODE=0
+UTC_END=2026-12-25T13:14:32.159Z
+

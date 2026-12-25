@@ -1,0 +1,271 @@
+{
+  "verdict": "HOLD",
+  "pr": "https://github.com/tanntran2000/Build-Settlement/pull/164",
+  "branch": "feat/end-week-speed",
+  "base": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+  "startHead": "5d60c358b847333ffe2fbc00851ba5b1e6974f41",
+  "startTree": "bd36d552a4ab4ccf2e0977bda6fe51d5f605638c",
+  "head": "d92716669556efa19f679caec40ef5899620df2c",
+  "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+  "planCommit": "200b4526aa27f2eef8a56764e858bac2fdbcca14",
+  "authority": "Duyệt sửa PR 164 lượt 3",
+  "commits": [
+    {
+      "head": "dc977375ae0bf049d9789e3a08f0f26ee40d034f",
+      "tree": "ac540cbc0ae7c374d38fe1b5270659555a474a42",
+      "parent": "5d60c358b847333ffe2fbc00851ba5b1e6974f41"
+    },
+    {
+      "head": "d92716669556efa19f679caec40ef5899620df2c",
+      "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+      "testCommit": "dc977375ae0bf049d9789e3a08f0f26ee40d034f",
+      "startHead": "5d60c358b847333ffe2fbc00851ba5b1e6974f41",
+      "testedTreeIdentical": true
+    }
+  ],
+  "tests": {
+    "red": {
+      "failed": 4,
+      "passed": 159,
+      "total": 163,
+      "exitCode": 1,
+      "log": "red.txt"
+    },
+    "focused": {
+      "passed": 154,
+      "total": 154,
+      "exitCode": 0,
+      "log": "focused.txt"
+    },
+    "coreSimulation": {
+      "passed": 4138,
+      "total": 4138,
+      "exitCode": 0,
+      "log": "core-simulation.txt"
+    },
+    "allUnit": {
+      "passed": 5760,
+      "total": 5760,
+      "exitCode": 0,
+      "log": "gate-6.txt"
+    },
+    "architecture": {
+      "passed": 154,
+      "total": 154,
+      "exitCode": 0,
+      "log": "gate-5.txt"
+    }
+  },
+  "gates": {
+    "testedHeadBeforeProductCommit": "dc977375ae0bf049d9789e3a08f0f26ee40d034f",
+    "testedTree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+    "outcomes": [
+      {
+        "gate": 1,
+        "command": [
+          "git",
+          "diff",
+          "--check",
+          "origin/main...HEAD"
+        ],
+        "exitCode": 0
+      },
+      {
+        "gate": 2,
+        "command": [
+          "npm",
+          "run",
+          "lint"
+        ],
+        "exitCode": 0
+      },
+      {
+        "gate": 3,
+        "command": [
+          "npm",
+          "run",
+          "typecheck"
+        ],
+        "exitCode": 0
+      },
+      {
+        "gate": 4,
+        "command": [
+          "npm",
+          "run",
+          "check:architecture"
+        ],
+        "exitCode": 0
+      },
+      {
+        "gate": 5,
+        "command": [
+          "npm",
+          "run",
+          "test:architecture"
+        ],
+        "exitCode": 0
+      },
+      {
+        "gate": 6,
+        "command": [
+          "npm",
+          "test"
+        ],
+        "exitCode": 0
+      },
+      {
+        "gate": 7,
+        "command": [
+          "npm",
+          "run",
+          "build"
+        ],
+        "exitCode": 0
+      }
+    ]
+  },
+  "cloneCount": {
+    "npcCount": 3,
+    "calls": 18,
+    "formula": "15 + NPC count",
+    "mainTestAndConstantRestored": true
+  },
+  "finding": {
+    "id": "FIX3_AUDIT_F01",
+    "outsideAllowedFiles": true,
+    "files": [
+      "packages/core/src/character/validate.ts:125",
+      "packages/core/src/character/validate.ts:138",
+      "packages/simulation/src/character-life-command.ts:32",
+      "packages/simulation/src/character-life-command.ts:118"
+    ],
+    "command": "SET_WORKERS field-1 workers=1 expectedRevision=0",
+    "main": {
+      "success": true,
+      "error": null,
+      "playerDescriptors": 2,
+      "ownKeyReads": 2,
+      "expectedMoneyMilli": 0,
+      "alternateMoneyMilli": 1000,
+      "nextMoneyMilli": 0,
+      "targetUnchanged": true,
+      "nextWorkers": 1,
+      "nextRevision": 1,
+      "keysAndDescriptors": "ownKeys and descriptors always return Reflect answers unchanged; only the later player get differs with descriptor count"
+    },
+    "head": {
+      "success": true,
+      "error": null,
+      "playerDescriptors": 1,
+      "ownKeyReads": 1,
+      "expectedMoneyMilli": 0,
+      "alternateMoneyMilli": 1000,
+      "nextMoneyMilli": 1000,
+      "targetUnchanged": true,
+      "nextWorkers": 1,
+      "nextRevision": 1,
+      "keysAndDescriptors": "ownKeys and descriptors always return Reflect answers unchanged; only the later player get differs with descriptor count"
+    },
+    "reason": "A top-level session Proxy returns the alternate plain player only after one player descriptor read; main performs two. Both revisions succeed but the new key check changes the Money carried into the output. Stable own keys and unchanged data descriptors distinguish this from the approved changing-key-list case.",
+    "scopeAction": "No fix outside allowed files. No further product edits or timing after confirmation. Orchestrator/owner decision required."
+  },
+  "audit": {
+    "verdict": "HOLD",
+    "complete": false,
+    "graphFunctions": 94,
+    "files": 45,
+    "referenceLines": 209,
+    "report": "weekly-keys-audit.md"
+  },
+  "timing": {
+    "status": "NOT_RUN_REQUIRED_AUDIT_HOLD",
+    "requiredReductionPercent": 15,
+    "baselineCases": [
+      {
+        "label": "ordinary",
+        "mainMediansMs": [
+          30.92685000000006,
+          31.53264999999965
+        ],
+        "mainResultSha256": "e1d9a3d7da33d61b76029005fd37534e54d17f8c718809c5f7ec644f8f516ab3",
+        "headMediansMs": null,
+        "headResultSha256": null,
+        "reason": "NOT_RUN_REQUIRED_AUDIT_HOLD"
+      },
+      {
+        "label": "all-horny-neglected",
+        "mainMediansMs": [
+          31.625849999999446,
+          32.217499999999745
+        ],
+        "mainResultSha256": "c661752bdf17093d5adf4773bd36c5a90559dabba11befd1a12e8c6f33759935",
+        "headMediansMs": null,
+        "headResultSha256": null,
+        "reason": "NOT_RUN_REQUIRED_AUDIT_HOLD"
+      },
+      {
+        "label": "fourteen-worn-pieces",
+        "mainMediansMs": [
+          43.825449999998455,
+          43.60464999999931
+        ],
+        "mainResultSha256": "8f9d9668b0946df23ccb04314f40fedcafe25c1bbfc8181202e06d0d568dba66",
+        "headMediansMs": null,
+        "headResultSha256": null,
+        "reason": "NOT_RUN_REQUIRED_AUDIT_HOLD"
+      }
+    ],
+    "headMeasurements": [],
+    "hashEquivalenceAtHeadNotMeasured": true
+  },
+  "scope": {
+    "fixChangedFiles": [
+      "packages/core/src/domain/__tests__/canonical-state.test.ts",
+      "packages/core/src/domain/canonical-state.ts",
+      "packages/simulation/src/__tests__/end-week-checks.test.ts",
+      "packages/simulation/src/npc-life-week.ts",
+      "packages/simulation/src/society-week.ts",
+      "packages/simulation/src/world-npc-apply.ts",
+      "packages/simulation/src/world-npc.ts"
+    ],
+    "totalPrChangedFiles": [
+      "packages/core/src/domain/__tests__/canonical-state.test.ts",
+      "packages/core/src/domain/canonical-state.ts",
+      "packages/simulation/src/__tests__/end-week-checks.test.ts",
+      "packages/simulation/src/world-npc-apply.ts",
+      "packages/simulation/src/world-npc.ts"
+    ],
+    "restoredExactlyToMain": [
+      "packages/simulation/src/npc-life-week.ts",
+      "packages/simulation/src/society-week.ts"
+    ],
+    "noCopyDataReferences": true,
+    "outsideScopeProductEdits": [],
+    "noEditsAfterHOLD": true
+  },
+  "helperCorrections": [
+    {
+      "location": "packages/simulation/src/__tests__/end-week-checks.test.ts",
+      "cause": "green-prep restored the test body but omitted its main constant",
+      "fix": "const POST_TASK1_END_WEEK_CLONES = 15;",
+      "attempts": 1
+    }
+  ],
+  "metadataCorrection": "The probe location range 120-121 was provisional; actual next.player copy is line 118. Raw result data unchanged.",
+  "environment": {
+    "worktree": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+    "clean": true,
+    "retainedL1": "565df14f7002d2c62e9a393f1ce2d3e39f232f63",
+    "createdWorktrees": 0,
+    "removedWorktrees": 0,
+    "reclaimedStorageBytes": 0,
+    "deliveryOnly": "C:\\Users\\ADMIN\\.t3\\local-drafts\\end-week-speed\\fix-3",
+    "otherCheckoutsAndPriorDeliveriesUntouched": true,
+    "productBrowserRun": false,
+    "fullSmoke": "Not run, per release.",
+    "mergeAmendForcePush": false
+  },
+  "nextAction": "Orchestrator: review the outside-scope audit case with Tân before any additional code, audit continuation or timing.",
+  "utc": "2026-12-25T13:18:28.024Z"
+}

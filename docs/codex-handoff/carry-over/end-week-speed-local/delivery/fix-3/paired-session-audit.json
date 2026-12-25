@@ -1,0 +1,42 @@
+{
+  "base": "49a294090c3bef92bfc2778b3f812ea4ab4c9601",
+  "baseTree": "1d913236875ef593be7821d8c810b280a533e94a",
+  "head": "d92716669556efa19f679caec40ef5899620df2c",
+  "tree": "d579bbd75f7343046a8cadaa4b58f6d228c144be",
+  "method": "Read-only paired in-memory bundles: main substitutes all three PR product modules from Git objects; no checkout or product-source mutation. Both runs use the same fresh fixture and Proxy.",
+  "rows": {
+    "main": {
+      "success": true,
+      "error": null,
+      "playerDescriptors": 2,
+      "ownKeyReads": 2,
+      "expectedMoneyMilli": 0,
+      "alternateMoneyMilli": 1000,
+      "nextMoneyMilli": 0,
+      "targetUnchanged": true,
+      "nextWorkers": 1,
+      "nextRevision": 1,
+      "keysAndDescriptors": "ownKeys and descriptors always return Reflect answers unchanged; only the later player get differs with descriptor count"
+    },
+    "head": {
+      "success": true,
+      "error": null,
+      "playerDescriptors": 1,
+      "ownKeyReads": 1,
+      "expectedMoneyMilli": 0,
+      "alternateMoneyMilli": 1000,
+      "nextMoneyMilli": 1000,
+      "targetUnchanged": true,
+      "nextWorkers": 1,
+      "nextRevision": 1,
+      "keysAndDescriptors": "ownKeys and descriptors always return Reflect answers unchanged; only the later player get differs with descriptor count"
+    }
+  },
+  "realCaseOutsideAllowedFiles": true,
+  "location": [
+    "packages/core/src/character/validate.ts:123-134",
+    "packages/core/src/character/validate.ts:137-145",
+    "packages/simulation/src/character-life-command.ts:32",
+    "packages/simulation/src/character-life-command.ts:120-121"
+  ]
+}

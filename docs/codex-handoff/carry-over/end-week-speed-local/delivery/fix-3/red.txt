@@ -1,0 +1,116 @@
+UTC_START=2026-12-25T13:07:12.289Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (37 tests | 4 failed) 301ms
+   × S_F03 End Week refuses a shared debt record without changing the input, as on main 17ms
+   × S_F06 a roster whose map returns the input stays detached (inner Proxy: false) 12ms
+   × S_F06 a roster whose map returns the input stays detached (inner Proxy: true) 8ms
+   × S_F07 ASSIGN_NPC never becomes an unassignment when type hides from descriptor read 4 5ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 159 passed (163)
+   Start at  20:07:12
+   Duration  1.50s (transform 879ms, setup 0ms, import 1.15s, tests 321ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F03 End Week refuses a shared debt record without changing the input, as on main
+AssertionError: expected { success: true, next: { …(6) }, …(1) } to match object { success: false, …(1) }
+(36 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:230:18
+    228|   });
+    229|   const result = run(state), control = run(plain);
+    230|   expect(result).toMatchObject({ success: false, error: { code: 'EXECU…
+       |                  ^
+    231|   expect(control.success).toBe(true);
+    232|   expect(JSON.stringify(state)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F06 a roster whose map returns the input stays detached (inner Proxy: false)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:254:78
+    252|     expect(result.success).toBe(true);
+    253|     if (!result.success) throw Error(JSON.stringify(result.error));
+    254|     for (const object of objects(result.next)) expect(originals.has(ob…
+       |                                                                              ^
+    255|     expect(result.next.npcs[0].household === roster[0].household).toBe…
+    256|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F06 a roster whose map returns the input stays detached (inner Proxy: true)
+AssertionError: expected { success: true, next: { …(6) }, …(1) } to match object { success: false, …(1) }
+(37 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "EXECUTION_ERROR",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:250:34
+    248|     type: 'END_WEEK', expectedRevision: state.city.revision, expectedW…
+    249|   });
+    250|   if (innerProxy) expect(result).toMatchObject({ success: false, error…
+       |                                  ^
+    251|   else {
+    252|     expect(result.success).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_F07 ASSIGN_NPC never becomes an unassignment when type hides from descriptor read 4
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:277:26
+    275|   const before = JSON.stringify(state);
+    276|   const result = executeWorldNpcCommand(world, command);
+    277|   expect(result.success).toBe(false);
+       |                          ^
+    278|   expect(npcs[0].postTileId).toBe('plain-1');
+    279|   expect(JSON.stringify(state)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-25T13:07:14.503Z
+

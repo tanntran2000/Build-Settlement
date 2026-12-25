@@ -1,0 +1,317 @@
+diff --git a/packages/core/src/domain/__tests__/canonical-state.test.ts b/packages/core/src/domain/__tests__/canonical-state.test.ts
+index e8e8fa6c..22b4b71f 100644
+--- a/packages/core/src/domain/__tests__/canonical-state.test.ts
++++ b/packages/core/src/domain/__tests__/canonical-state.test.ts
+@@ -147,14 +147,23 @@ describe("weekly keys", () => {
+     for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
+     expect(read).toBe(0);
+   });
+-  it("C3_F02 looks at a value as often as before, so an answer that changes is refused", () => {
+-    const shifty = (target: object, ...answers: string[][]) => { let turn = 0; return new Proxy(target, { ownKeys: () => answers[Math.min(turn++, answers.length - 1)] }); };
+-    expect(hasWeeklyKeys(shifty({ a: 1 }, ["a"], []), ["a"])).toBe(false);
+-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
+-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
+-  });
+-  it("C3_F09 answers as main did for a key that appears late and for a list with a hole", () => {
+-    let turn = 0; const mark = Symbol("late"), late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
+-    expect(hasWeeklyKeys(late, ["a"])).toBe(false); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  it.each([false, true])("C3_F02 reads the keys once and judges that answer (ordered: %s)", ordered => {
++    let reads = 0;
++    const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; return ["a"]; } });
++    expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
++    expect(reads).toBe(1);
++  });
++  it("C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole", () => {
++    const mark = Symbol("first");
++    expect(hasWeeklyKeys({ a: 1, [mark]: 1 }, ["a"])).toBe(false);
++    let turn = 0;
++    const late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
++    expect(hasWeeklyKeys(late, ["a"])).toBe(true); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  });
++  it.each([false, true])("S_K01 refuses a wrong key with the right key count (ordered: %s)", ordered => {
++    expect(hasWeeklyKeys({ a: 1, c: 2 }, ["a", "b"], ordered)).toBe(false);
++  });
++  it("S_K02 preserves both answers for a key list with a hole", () => {
++    expect([hasWeeklyKeys({ a: 1 }, Array<string>(1)), hasWeeklyKeys({ a: 1 }, Array<string>(1), true)]).toEqual([true, false]);
+   });
+ });
+diff --git a/packages/core/src/domain/canonical-state.ts b/packages/core/src/domain/canonical-state.ts
+index 2b094b29..fdc7641b 100644
+--- a/packages/core/src/domain/canonical-state.ts
++++ b/packages/core/src/domain/canonical-state.ts
+@@ -18,22 +18,40 @@ export interface CanonicalGameState {
+   activeSettlementId: string | null;
+ }
+ 
+-function isDataRecord(value: unknown): value is Record<string, unknown> {
+-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
++function dataRecordKeys(value: unknown): string[] | null {
++  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+   const prototype = Object.getPrototypeOf(value);
+-  return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(value).every(key => {
+-    const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
+-    return typeof key === "string" && descriptor.enumerable && "value" in descriptor;
+-  });
++  if (prototype !== Object.prototype && prototype !== null) return null;
++  const keys = Reflect.ownKeys(value);
++  for (let index = 0; index < keys.length; index++) {
++    const key = keys[index];
++    const descriptor = Object.getOwnPropertyDescriptor(value, key);
++    if (typeof key !== "string" || !descriptor?.enumerable || !("value" in descriptor)) return null;
++  }
++  return keys as string[];
++}
++
++function isDataRecord(value: unknown): value is Record<string, unknown> {
++  return dataRecordKeys(value) !== null;
+ }
+ 
+ // With ordered set the keys must also come in this order.
+ export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
+   try {
+-    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
+-      (!ordered || Object.keys(value).every((key, index) => key === keys[index]));
++    const ownKeys = dataRecordKeys(value);
++    if (ownKeys === null || ownKeys.length !== keys.length) return false;
++    for (let index = 0; index < keys.length; index++) {
++      const key = keys[index];
++      if (ownKeys[index] === key) continue;
++      if (ordered) return false;
++      // Array#every skipped holes in the unordered expected-key list.
++      if (!(index in keys)) continue;
++      if (!ownKeys.includes(key)) return false;
++    }
++    return true;
+   } catch { return false; }
+ }
++
+ const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+ const oneOf = (value: unknown, values: readonly string[]): boolean => typeof value === "string" && values.includes(value);
+ const COHORT_KEYS = ["id", "occupation", "socialClass", "legalStatus", "count", "averageHealth", "morale", "productivity", "resentment", "loyalty", "livingStandard"];
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index 0bde767c..364353d4 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -8,6 +8,7 @@ import { executeTileTrialCommand } from '../tile-trial.js';
+ import { executeWorldNpcCityCommand, executeWorldNpcCommand } from '../world-npc.js';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { runNpcLifeWeek } from '../npc-life-week.js';
++import { populate, town } from './acquisition-fixture.js';
+ 
+ vi.mock('@haven/core', async importOriginal => {
+   const core = await importOriginal<typeof import('@haven/core')>();
+@@ -92,7 +93,6 @@ function life(): CharacterLifeSessionState {
+   return withNpcs(made.value, NPC_TEST_KEYS);
+ }
+ 
+-// Filled from the recorded functional baseline before the Task 2 RED run.
+ const POST_TASK1_END_WEEK_CLONES = 15;
+ 
+ it('End Week makes no extra copy', () => {
+@@ -110,6 +110,151 @@ it('End Week makes no extra copy', () => {
+   expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);
+ });
+ 
++it('S_C04 shares no object with the input after End Week', () => {
++  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
++    ? [value, ...Object.values(value).flatMap(objects)] : [];
++  const state = life(), before = structuredClone(state), originals = new Set(objects(state));
++  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
++  if (!result.success) throw Error(JSON.stringify(result.error));
++  for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
++  result.next.npcs[0].character.relationshipToPlayer.affection = 0;
++  result.next.npcs[0].life.history.recent.push({ week: result.next.city.world.week, kind: 'birthday' });
++  expect(state).toStrictEqual(before);
++});
++
++it.each(['outside actors', 'NPC hobbies'])('S_F01 direct city commands refuse a Proxy in %s', location => {
++  const state = town();
++  populate(state, ['estate-2']);
++  if (location === 'outside actors') state.outside.actors = new Proxy(state.outside.actors, {
++    get(target, key) { return key === '0' ? 'wrong' : Reflect.get(target, key); },
++  });
++  else state.npcs[0].life.hobbies = new Proxy(state.npcs[0].life.hobbies, {});
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const before = JSON.stringify(state);
++  const { city, outside, npcs, bonds } = state;
++  const result = executeWorldNpcCityCommand({ city, outside, npcs, bonds }, {
++    type: 'SET_WORKERS', tileId: 'field-1', workers: 1, expectedRevision: city.revision,
++  });
++  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it.each(['END_WEEK', 'SET_WORKERS'])('S_F02 %s refuses NPC hobbies whose map returns the input', type => {
++  const state = town();
++  populate(state, ['estate-2']);
++  const life = state.npcs[0].life;
++  life.hobbies = new Proxy(life.hobbies, {
++    get(target, key, receiver) { return key === 'map' ? () => receiver : Reflect.get(target, key, receiver); },
++  });
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const before = JSON.stringify(state);
++  const fields = type === 'END_WEEK' ? { expectedWeek: state.city.world.week } : { tileId: 'field-1', workers: 1 };
++  const result = executeCharacterLifeCommand(state, { type, expectedRevision: state.city.revision, ...fields });
++  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it('S_F04 End Week refuses a contract whose Proxy reads a different wage', () => {
++  const state = town();
++  populate(state, ['estate-2']);
++  const household = state.npcs[0].household;
++  if (!household.contract) throw Error('The fixture requires a contract');
++  household.contract = new Proxy(household.contract, {
++    get(target, key) { return key === 'wageMilli' ? 1 : Reflect.get(target, key); },
++  });
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  expect(household.contract.wageMilli).toBe(1);
++  expect(Object.getOwnPropertyDescriptor(household.contract, 'wageMilli')?.value).toBe(2000);
++  const before = JSON.stringify(state);
++  const result = executeCharacterLifeCommand(state, {
++    type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week,
++  });
++  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  expect(JSON.stringify(state)).toBe(before);
++  expect(Object.getOwnPropertyDescriptor(household.contract, 'wageMilli')?.value).toBe(2000);
++});
++
++it.each(['STALE_COMMAND', 'WEEK_MISMATCH', 'FORBIDDEN', 'INVALID_COMMAND'] as const)('S_F05 direct city command keeps %s before copying a proxied NPC', code => {
++  const state = town();
++  populate(state, ['estate-2']);
++  state.npcs[0].life.hobbies = new Proxy(state.npcs[0].life.hobbies, {});
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const { city, outside, npcs, bonds } = state;
++  const commands = {
++    STALE_COMMAND: { type: 'SET_WORKERS', tileId: 'field-1', workers: 1, expectedRevision: city.revision + 1 },
++    WEEK_MISMATCH: { type: 'END_WEEK', expectedRevision: city.revision, expectedWeek: city.world.week - 1 },
++    FORBIDDEN: { type: 'NEXT_WEEK', expectedRevision: city.revision },
++    INVALID_COMMAND: { type: 'LOAD_TRIAL' },
++  };
++  const before = JSON.stringify(state);
++  const result = executeWorldNpcCityCommand({ city, outside, npcs, bonds }, commands[code]);
++  expect(result).toMatchObject({ success: false, error: { code } });
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it('S_F03 End Week refuses a shared debt record without changing the input, as on main', () => {
++  const state = town();
++  state.city.society!.debtPressure = state.city.society!.classes.bound;
++  const plain = JSON.parse(JSON.stringify(state)) as CharacterLifeSessionState;
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  expect(isLiveCharacterLifeSessionState(plain)).toBe(true);
++  const before = JSON.stringify(state);
++  const run = (input: CharacterLifeSessionState) => executeCharacterLifeCommand(input, {
++    type: 'END_WEEK', expectedRevision: input.city.revision, expectedWeek: input.city.world.week,
++  });
++  const result = run(state), control = run(plain);
++  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  expect(control.success).toBe(true);
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it.each([false, true])('S_F06 a roster whose map returns the input stays detached (inner Proxy: %s)', innerProxy => {
++  const state = town();
++  populate(state, ['estate-2']);
++  const roster = state.npcs;
++  if (innerProxy) roster[0].life.hobbies = new Proxy(roster[0].life.hobbies, {});
++  state.npcs = new Proxy(roster, {
++    get(target, key) { return key === 'map' ? () => target : Reflect.get(target, key); },
++  });
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
++    ? [value, ...Object.values(value).flatMap(objects)] : [];
++  const originals = new Set(objects(state)), before = JSON.stringify(state);
++  const result = executeCharacterLifeCommand(state, {
++    type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week,
++  });
++  if (innerProxy) expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  else {
++    expect(result.success).toBe(true);
++    if (!result.success) throw Error(JSON.stringify(result.error));
++    for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
++    expect(result.next.npcs[0].household === roster[0].household).toBe(false);
++  }
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it.each([1, 2, 3, 4, 5, 6, 7, 8])('S_F07 ASSIGN_NPC never becomes an unassignment when type hides from descriptor read %i', hideFrom => {
++  const state = town();
++  populate(state, ['estate-2']);
++  state.npcs[0].postTileId = 'plain-1';
++  const { city, outside, npcs, bonds } = state;
++  const world = { city, outside, npcs, bonds };
++  const raw = { type: 'ASSIGN_NPC', npcId: npcs[0].character.id, tileId: 'field-1', expectedRevision: city.revision };
++  expect(executeWorldNpcCommand(world, raw)).toMatchObject({ success: false, error: { code: 'ALREADY_ASSIGNED' } });
++  let reads = 0;
++  const command = new Proxy(raw, {
++    getOwnPropertyDescriptor(target, key) {
++      const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
++      return key === 'type' && ++reads >= hideFrom ? { ...descriptor, enumerable: false } : descriptor;
++    },
++  });
++  const before = JSON.stringify(state);
++  const result = executeWorldNpcCommand(world, command);
++  expect(result.success).toBe(false);
++  expect(npcs[0].postTileId).toBe('plain-1');
++  expect(JSON.stringify(state)).toBe(before);
++});
++
+ it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
+   const state = life(), before = structuredClone(state);
+   const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week + Number(mismatch) });
+diff --git a/packages/simulation/src/world-npc-apply.ts b/packages/simulation/src/world-npc-apply.ts
+index d62e0418..2be10be7 100644
+--- a/packages/simulation/src/world-npc-apply.ts
++++ b/packages/simulation/src/world-npc-apply.ts
+@@ -10,12 +10,15 @@ export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unk
+   try {
+     const type = raw && typeof raw === "object" ? Object.getOwnPropertyDescriptor(raw, "type")?.value : undefined;
+     if (type === "LOAD_TRIAL") return fail("INVALID_COMMAND", "Load an NPC world checkpoint through Continue or Import.");
+-    const occupiedHomes = new Set((session.npcs as NpcWorldSessionState["npcs"]).map(npc => npc.household.home));
++    const occupiedHomes = new Set<string>();
++    for (let index = 0; index < session.npcs.length; index++) occupiedHomes.add(session.npcs[index].household.home);
+     const result = applyTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion);
+     if (!result.success) return fail(result.error.code, result.error.message);
+     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
+     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
+-    const npcs = session.npcs.map(npc => structuredClone(npc)), bonds = structuredClone(session.bonds);
++    const npcs: NpcWorldSessionState["npcs"] = [];
++    for (let index = 0; index < session.npcs.length; index++) npcs.push(structuredClone(session.npcs[index]));
++    const bonds = structuredClone(session.bonds);
+     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
+     return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
+diff --git a/packages/simulation/src/world-npc.ts b/packages/simulation/src/world-npc.ts
+index b7464bf1..c464ff42 100644
+--- a/packages/simulation/src/world-npc.ts
++++ b/packages/simulation/src/world-npc.ts
+@@ -14,18 +14,20 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
+   try {
+     if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+     const keys: Record<string, string[]> = { ASSIGN_NPC: ["npcId", "tileId"], UNASSIGN_NPC: ["npcId"], MOVE_NPC_HOME: ["npcId", "homeTileId"] };
+-    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw)) || typeof raw.type !== "string" || !Object.hasOwn(keys, raw.type)) {
++    if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw))) {
+       return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
+     }
+-    const mansion = raw.type === "MOVE_NPC_HOME" && raw.homeTileId === MANSION_TILE_ID;
+-    const expected = ["type", "expectedRevision", ...keys[raw.type], ...(mansion ? ["roomId"] : [])];
+-    if (!hasWeeklyKeys(raw, expected) || typeof raw.npcId !== "string" ||
+-        (raw.type === "ASSIGN_NPC" && typeof raw.tileId !== "string") ||
+-        (raw.type === "MOVE_NPC_HOME" && typeof raw.homeTileId !== "string") || (mansion && typeof raw.roomId !== "string")) {
++    const command = { ...raw };
++    if (typeof command.type !== "string" || !Object.hasOwn(keys, command.type)) return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
++    const mansion = command.type === "MOVE_NPC_HOME" && command.homeTileId === MANSION_TILE_ID;
++    const expected = ["type", "expectedRevision", ...keys[command.type], ...(mansion ? ["roomId"] : [])];
++    if (!hasWeeklyKeys(command, expected) || typeof command.npcId !== "string" ||
++        (command.type === "ASSIGN_NPC" && typeof command.tileId !== "string") ||
++        (command.type === "MOVE_NPC_HOME" && typeof command.homeTileId !== "string") || (mansion && typeof command.roomId !== "string")) {
+       return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
+     }
+-    const c = { ...raw } as { type: string; npcId: string; tileId?: string; homeTileId?: string; roomId?: string };
+-    if (raw.expectedRevision !== session.city.revision) return fail("STALE_COMMAND", "The plan changed. Refresh the action before retrying.");
++    const c = command as { type: string; npcId: string; tileId?: string; homeTileId?: string; roomId?: string };
++    if (command.expectedRevision !== session.city.revision) return fail("STALE_COMMAND", "The plan changed. Refresh the action before retrying.");
+     if (session.city.phase === "report") return fail("FORBIDDEN", "Read the report, then choose Plan next week.");
+     if (!isNpcWorldSessionState(session)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+     const next = structuredClone(session) as NpcWorldSessionState;

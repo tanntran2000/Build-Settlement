@@ -1,0 +1,72 @@
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index f56a93db..9e591257 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -216,7 +216,7 @@ it.each(['STALE_COMMAND', 'WEEK_MISMATCH', 'FORBIDDEN', 'INVALID_COMMAND'] as co
+   expect(JSON.stringify(state)).toBe(before);
+ });
+ 
+-it('S_F03 a shared debt record gives the same next as the JSON round-trip state', () => {
++it('S_F03 End Week refuses a shared debt record without changing the input, as on main', () => {
+   const state = town();
+   state.city.society!.debtPressure = state.city.society!.classes.bound;
+   const plain = JSON.parse(JSON.stringify(state)) as CharacterLifeSessionState;
+@@ -227,10 +227,55 @@ it('S_F03 a shared debt record gives the same next as the JSON round-trip state'
+     type: 'END_WEEK', expectedRevision: input.city.revision, expectedWeek: input.city.world.week,
+   });
+   const result = run(state), control = run(plain);
+-  expect(result.success).toBe(true);
++  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
+   expect(control.success).toBe(true);
+-  if (!result.success || !control.success) throw Error('End Week must succeed for both states');
+-  expect(result.next).toStrictEqual(control.next);
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it.each([false, true])('S_F06 a roster whose map returns the input stays detached (inner Proxy: %s)', innerProxy => {
++  const state = town();
++  populate(state, ['estate-2']);
++  const roster = state.npcs;
++  if (innerProxy) roster[0].life.hobbies = new Proxy(roster[0].life.hobbies, {});
++  state.npcs = new Proxy(roster, {
++    get(target, key) { return key === 'map' ? () => target : Reflect.get(target, key); },
++  });
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
++    ? [value, ...Object.values(value).flatMap(objects)] : [];
++  const originals = new Set(objects(state)), before = JSON.stringify(state);
++  const result = executeCharacterLifeCommand(state, {
++    type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week,
++  });
++  if (innerProxy) expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
++  else {
++    expect(result.success).toBe(true);
++    if (!result.success) throw Error(JSON.stringify(result.error));
++    for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
++    expect(result.next.npcs[0].household === roster[0].household).toBe(false);
++  }
++  expect(JSON.stringify(state)).toBe(before);
++});
++
++it.each([1, 2, 3, 4, 5, 6, 7, 8])('S_F07 ASSIGN_NPC never becomes an unassignment when type hides from descriptor read %i', hideFrom => {
++  const state = town();
++  populate(state, ['estate-2']);
++  state.npcs[0].postTileId = 'plain-1';
++  const { city, outside, npcs, bonds } = state;
++  const world = { city, outside, npcs, bonds };
++  const raw = { type: 'ASSIGN_NPC', npcId: npcs[0].character.id, tileId: 'field-1', expectedRevision: city.revision };
++  expect(executeWorldNpcCommand(world, raw)).toMatchObject({ success: false, error: { code: 'ALREADY_ASSIGNED' } });
++  let reads = 0;
++  const command = new Proxy(raw, {
++    getOwnPropertyDescriptor(target, key) {
++      const descriptor = Reflect.getOwnPropertyDescriptor(target, key);
++      return key === 'type' && ++reads >= hideFrom ? { ...descriptor, enumerable: false } : descriptor;
++    },
++  });
++  const before = JSON.stringify(state);
++  const result = executeWorldNpcCommand(world, command);
++  expect(result.success).toBe(false);
++  expect(npcs[0].postTileId).toBe('plain-1');
+   expect(JSON.stringify(state)).toBe(before);
+ });
+ 

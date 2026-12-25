@@ -1,0 +1,14 @@
+it('End Week makes no extra copy', () => {
+  const state = life();
+  expect(state.npcs).toHaveLength(3);
+  const clone = vi.spyOn(globalThis, 'structuredClone');
+  let result;
+  let cloneCount: number;
+  try {
+    result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+    cloneCount = clone.mock.calls.length;
+  } finally { clone.mockRestore(); }
+  expect(result.success).toBe(true);
+  // Correction 21 clones each NPC once.
+  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);
+});
