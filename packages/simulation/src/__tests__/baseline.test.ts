@@ -1,0 +1,32 @@
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import { createSocietyState, createItemsState, drawDrugShelf, drawItemMarket, generateNpc } from '@haven/core';
+import { runTileTrialWeek } from '../tile-trial-week.js';
+
+// Captured before any product change. A shifted draw or changed old NPC field changes its digest.
+const file = new URL('./fixtures/base-v20.json', import.meta.url);
+const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+function oldNpc(value: ReturnType<typeof generateNpc>): unknown {
+  const copy = structuredClone(value);
+  for (const key of ['lipstick', 'prints', 'smearWeek']) Reflect.deleteProperty(copy.npc.condition, key);
+  for (const key of ['tsundere', 'noticed']) Reflect.deleteProperty(copy.npc.interaction, key);
+  for (const key of ['lastSceneWeek', 'doorstep']) Reflect.deleteProperty(copy.npc.ntr, key);
+  return copy;
+}
+it('L1 keeps shelf, market and actual weekly finds for 200 seeds x 10 weeks, and 500 generated NPC keys', () => {
+  const draws: string[] = [], npcs: string[] = [];
+  for (let seed = 0; seed < 200; seed++) {
+    const state = createSocietyState();
+    state.world.worldMetadata.worldSeed = seed;
+    state.society!.items = createItemsState(seed);
+    for (let week = 1; week <= 10; week++) {
+      state.world.week = week;
+      const report = runTileTrialWeek(state);
+      draws.push(hash([drawDrugShelf(seed, week), drawItemMarket(seed, week), report.items?.found]));
+    }
+  }
+  for (let i = 0; i < 500; i++) npcs.push(hash(oldNpc(generateNpc(i, 1 + i % 10, ['guild', 'auction-house', 'slave-market'][i % 3] as 'guild', i % 3))));
+  const actual = { base: '5d60c358b847333ffe2fbc00851ba5b1e6974f41', draws, npcs };
+  expect(actual).toStrictEqual(JSON.parse(readFileSync(file, 'utf8')));
+});
