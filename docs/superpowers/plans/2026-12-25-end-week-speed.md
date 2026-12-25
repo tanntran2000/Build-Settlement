@@ -119,3 +119,7 @@ TASK-50 at `2c8cf904` found one P1 and one P2 (report `23840f20`), both on the s
 4. **Tests.** S_F02 (END_WEEK and SET_WORKERS) now expects `EXECUTION_ERROR` and an unchanged input, as on `main`. New: S_F04, a contract whose `wageMilli` reads 1 through a `Proxy` is refused on END_WEEK; S_F05, the four refusals of the P2 (`STALE_COMMAND`, `WEEK_MISMATCH`, `FORBIDDEN`, `INVALID_COMMAND`) come from the direct command with a `Proxy` in an NPC. S_F01, S_F03 and S_C05 stay. "End Week makes no extra copy": the entry clones each NPC once again, so the number is a constant plus the number of NPCs; expected 9 + 3 and 9 + 20, to be measured.
 5. **Acceptance** stays as in point 6 of Correction 1.
 6. **Measured in a scratch copy** (cloud, five runs in turn, medians, below `main`): fix-1 19 / 21 / 16 %, root fix 17 / 18 / 18 %, equal hashes. All hostile cases of both reports then answer as on `main`; the shared record is the only difference.
+
+## Correction 3 (speed limit, 2026-12-25)
+
+At the root fix `5d60c358` the pooled medians on TUF are 19.9 % (ordinary), 19.0 % (all neglected) and 23.7 % (14 worn pieces) below `main`: 25.0, 25.9 and 33.3 ms. Two of the three miss the limit of 20 % by up to one point. The owner was shown the table and asked whether he accepts 19 to 24 % in place of the limit. He answered, verbatim: **"Nhận mức 19%"**. So point 6 of Correction 1 now reads: on TUF each case at least 19 % below `main` and below 50 ms; the rest of the point stays.
