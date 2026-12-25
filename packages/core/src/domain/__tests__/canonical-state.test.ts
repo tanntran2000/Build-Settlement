@@ -169,6 +169,29 @@ describe("weekly keys", () => {
 });
 
 describe("plain game data copy", () => {
+  it.each(["record", "array"])("S_C05 reads %s entries without input methods, iterators or indexed getters", kind => {
+    let reads = 0;
+    const target = kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } };
+    const value = new Proxy(target, { get() { reads++; throw Error("input property read"); } });
+    const copy = copyData(value);
+    expect(copy).toStrictEqual(kind === "array" ? [{ value: 1 }] : { nested: { value: 1 } });
+    expect(copy).not.toBe(value);
+    expect(reads).toBe(0);
+  });
+  it.each(["record", "array"])("S_C05 throws for an accessor in a %s without calling it", kind => {
+    let reads = 0;
+    const value = kind === "array" ? [1] : { a: 1 };
+    Object.defineProperty(value, kind === "array" ? "0" : "a", { get() { reads++; return 1; }, enumerable: true });
+    expect(() => copyData(value)).toThrow();
+    expect(reads).toBe(0);
+  });
+  it("S_C05 throws for a hole", () => {
+    expect(() => copyData(new Array(1))).toThrow();
+  });
+  it("S_C05 throws for a listed record entry with no own descriptor", () => {
+    const value = new Proxy({}, { ownKeys: () => ["missing"] });
+    expect(() => copyData(value)).toThrow();
+  });
   it("S_C02 detaches every depth and makes a frozen input writable without changing it", () => {
     const objects = (value: unknown): object[] => value !== null && typeof value === "object"
       ? [value, ...Object.values(value).flatMap(objects)] : [];
