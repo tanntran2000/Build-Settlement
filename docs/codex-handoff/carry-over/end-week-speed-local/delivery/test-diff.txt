@@ -1,0 +1,171 @@
+diff --git a/packages/core/src/domain/__tests__/canonical-state.test.ts b/packages/core/src/domain/__tests__/canonical-state.test.ts
+index e8e8fa6c..f8fb91aa 100644
+--- a/packages/core/src/domain/__tests__/canonical-state.test.ts
++++ b/packages/core/src/domain/__tests__/canonical-state.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, expectTypeOf, it } from "vitest";
+-import { hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
++import { copyData, hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+ 
+ import type { PopulationCohort } from "../population.js";
+ 
+@@ -147,14 +147,60 @@ describe("weekly keys", () => {
+     for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
+     expect(read).toBe(0);
+   });
+-  it("C3_F02 looks at a value as often as before, so an answer that changes is refused", () => {
+-    const shifty = (target: object, ...answers: string[][]) => { let turn = 0; return new Proxy(target, { ownKeys: () => answers[Math.min(turn++, answers.length - 1)] }); };
+-    expect(hasWeeklyKeys(shifty({ a: 1 }, ["a"], []), ["a"])).toBe(false);
+-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
+-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
++  it.each([false, true])("C3_F02 reads the keys once and judges that answer (ordered: %s)", ordered => {
++    let reads = 0;
++    const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; return ["a"]; } });
++    expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
++    expect(reads).toBe(1);
+   });
+-  it("C3_F09 answers as main did for a key that appears late and for a list with a hole", () => {
+-    let turn = 0; const mark = Symbol("late"), late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
+-    expect(hasWeeklyKeys(late, ["a"])).toBe(false); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  it("C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole", () => {
++    const mark = Symbol("first");
++    expect(hasWeeklyKeys({ a: 1, [mark]: 1 }, ["a"])).toBe(false);
++    let turn = 0;
++    const late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
++    expect(hasWeeklyKeys(late, ["a"])).toBe(true); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  });
++  it.each([false, true])("S_K01 refuses a wrong key with the right key count (ordered: %s)", ordered => {
++    expect(hasWeeklyKeys({ a: 1, c: 2 }, ["a", "b"], ordered)).toBe(false);
++  });
++  it("S_K02 preserves both answers for a key list with a hole", () => {
++    expect([hasWeeklyKeys({ a: 1 }, Array<string>(1)), hasWeeklyKeys({ a: 1 }, Array<string>(1), true)]).toEqual([true, false]);
++  });
++});
++
++describe("plain game data copy", () => {
++  it("S_C02 detaches every depth and makes a frozen input writable without changing it", () => {
++    const objects = (value: unknown): object[] => value !== null && typeof value === "object"
++      ? [value, ...Object.values(value).flatMap(objects)] : [];
++    const state = world(), before = structuredClone(state), originals = new Set(objects(state));
++    for (const object of originals) Object.freeze(object);
++    const copy = copyData(state), copied = objects(copy);
++    expect(copy).toStrictEqual(before);
++    expect(copied).toHaveLength(originals.size);
++    for (const object of copied) {
++      expect(originals.has(object)).toBe(false);
++      expect(Object.isFrozen(object)).toBe(false);
++    }
++    copy.settlements.haven.inventory.gold = 1;
++    copy.settlements.haven.cohorts[0].count = 2;
++    copy.settlements.haven.cohorts.push({ ...copy.settlements.haven.cohorts[0], id: "new" });
++    expect(copy.settlements.haven.cohorts).toHaveLength(2);
++    expect(state).toStrictEqual(before);
++  });
++
++  it("S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key", () => {
++    const withoutPrototype = Object.assign(Object.create(null) as Record<string, unknown>, { nested: { value: 1 } });
++    const ownProto = Object.defineProperty({}, "__proto__", { value: { nested: [1] }, enumerable: true });
++    for (const value of [null, undefined, -0, [], withoutPrototype, ownProto]) {
++      expect(copyData(value)).toStrictEqual(structuredClone(value));
++    }
++    expect(Object.is(copyData(-0), -0)).toBe(true);
++    expect(Object.getPrototypeOf(copyData(withoutPrototype))).toBe(Object.prototype);
++    const copy = copyData(ownProto);
++    expect(Object.getPrototypeOf(copy)).toBe(Object.prototype);
++    expect(Object.hasOwn(copy, "__proto__")).toBe(true);
++    expect(Object.getOwnPropertyDescriptor(copy, "__proto__")).toEqual({
++      value: { nested: [1] }, enumerable: true, writable: true, configurable: true,
++    });
+   });
+ });
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index 0bde767c..06ac57ad 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -1,6 +1,6 @@
+ import { beforeEach, expect, it, vi } from 'vitest';
+ import {
+-  createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState,
++  copyData, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState, ITEM_CATALOG,
+   isTileTrialState, isWorldNpcList, isWorldSessionState, type CharacterLifeSessionState,
+ } from '@haven/core';
+ import { executeCharacterLifeCommand } from '../character-life-command.js';
+@@ -8,6 +8,8 @@ import { executeTileTrialCommand } from '../tile-trial.js';
+ import { executeWorldNpcCityCommand, executeWorldNpcCommand } from '../world-npc.js';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { runNpcLifeWeek } from '../npc-life-week.js';
++import { populate, town } from './acquisition-fixture.js';
++import { serializeCharacterLifeSave } from '@haven/persistence';
+ 
+ vi.mock('@haven/core', async importOriginal => {
+   const core = await importOriginal<typeof import('@haven/core')>();
+@@ -92,22 +94,56 @@ function life(): CharacterLifeSessionState {
+   return withNpcs(made.value, NPC_TEST_KEYS);
+ }
+ 
+-// Filled from the recorded functional baseline before the Task 2 RED run.
+-const POST_TASK1_END_WEEK_CLONES = 15;
+-
+ it('End Week makes no extra copy', () => {
+   const state = life();
+   expect(state.npcs).toHaveLength(3);
+-  const clone = vi.spyOn(globalThis, 'structuredClone');
+-  let result;
+-  let cloneCount: number;
+-  try {
+-    result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+-    cloneCount = clone.mock.calls.length;
+-  } finally { clone.mockRestore(); }
+-  expect(result.success).toBe(true);
+-  // Correction 21 clones each NPC once.
+-  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);
++  const larger = town();
++  populate(larger, Array<string>(20).fill('estate-2'));
++  expect(larger.npcs).toHaveLength(20);
++  const cloneCounts = [state, larger].map(input => {
++    const clone = vi.spyOn(globalThis, 'structuredClone');
++    let result;
++    let count: number;
++    try {
++      result = executeCharacterLifeCommand(input, { type: 'END_WEEK', expectedRevision: input.city.revision, expectedWeek: input.city.world.week });
++      count = clone.mock.calls.length;
++    } finally { clone.mockRestore(); }
++    expect(result.success).toBe(true);
++    return count;
++  });
++  expect(cloneCounts).toEqual([7, 7]);
++});
++
++it('S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone', () => {
++  const state = town();
++  populate(state, Array<string>(20).fill('estate-2'));
++  const items = state.city.society!.items;
++  const definitions = ['common-weapon-npc', 'common-earrings-npc', 'common-necklace-npc', 'common-ring-npc',
++    'common-hand-npc', 'common-top-npc', 'common-bottom-npc', 'common-shoes-npc',
++    'nipple-barbell', 'bullet-vibrator', 'gem-buttplug', 'mouth-gag', 'satin-panties', 'satin-bra'];
++  for (const npc of state.npcs) {
++    items.equipped[npc.character.id] = Object.fromEntries(definitions.map(defId => [ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
++    expect(Object.keys(items.equipped[npc.character.id])).toHaveLength(14);
++  }
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const expected = structuredClone(state), copy = copyData(state);
++  expect(copy).toStrictEqual(expected);
++  expect(JSON.stringify(copy)).toBe(JSON.stringify(expected));
++  const saved = serializeCharacterLifeSave(expected);
++  expect(saved.success).toBe(true);
++  expect(serializeCharacterLifeSave(copy)).toStrictEqual(saved);
++});
++
++it('S_C04 shares no object with the input after End Week', () => {
++  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
++    ? [value, ...Object.values(value).flatMap(objects)] : [];
++  const state = life(), before = structuredClone(state), originals = new Set(objects(state));
++  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
++  if (!result.success) throw Error(JSON.stringify(result.error));
++  for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
++  result.next.npcs[0].character.relationshipToPlayer.affection = 0;
++  result.next.npcs[0].life.history.recent.push({ week: result.next.city.world.week, kind: 'birthday' });
++  expect(state).toStrictEqual(before);
+ });
+ 
+ it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {

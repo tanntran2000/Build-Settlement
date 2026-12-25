@@ -1,0 +1,305 @@
+diff --git a/packages/core/src/domain/__tests__/canonical-state.test.ts b/packages/core/src/domain/__tests__/canonical-state.test.ts
+index e8e8fa6c..f8fb91aa 100644
+--- a/packages/core/src/domain/__tests__/canonical-state.test.ts
++++ b/packages/core/src/domain/__tests__/canonical-state.test.ts
+@@ -1,5 +1,5 @@
+ import { describe, expect, expectTypeOf, it } from "vitest";
+-import { hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
++import { copyData, hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+ 
+ import type { PopulationCohort } from "../population.js";
+ 
+@@ -147,14 +147,60 @@ describe("weekly keys", () => {
+     for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
+     expect(read).toBe(0);
+   });
+-  it("C3_F02 looks at a value as often as before, so an answer that changes is refused", () => {
+-    const shifty = (target: object, ...answers: string[][]) => { let turn = 0; return new Proxy(target, { ownKeys: () => answers[Math.min(turn++, answers.length - 1)] }); };
+-    expect(hasWeeklyKeys(shifty({ a: 1 }, ["a"], []), ["a"])).toBe(false);
+-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
+-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
++  it.each([false, true])("C3_F02 reads the keys once and judges that answer (ordered: %s)", ordered => {
++    let reads = 0;
++    const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; return ["a"]; } });
++    expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
++    expect(reads).toBe(1);
+   });
+-  it("C3_F09 answers as main did for a key that appears late and for a list with a hole", () => {
+-    let turn = 0; const mark = Symbol("late"), late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
+-    expect(hasWeeklyKeys(late, ["a"])).toBe(false); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  it("C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole", () => {
++    const mark = Symbol("first");
++    expect(hasWeeklyKeys({ a: 1, [mark]: 1 }, ["a"])).toBe(false);
++    let turn = 0;
++    const late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
++    expect(hasWeeklyKeys(late, ["a"])).toBe(true); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
++  });
++  it.each([false, true])("S_K01 refuses a wrong key with the right key count (ordered: %s)", ordered => {
++    expect(hasWeeklyKeys({ a: 1, c: 2 }, ["a", "b"], ordered)).toBe(false);
++  });
++  it("S_K02 preserves both answers for a key list with a hole", () => {
++    expect([hasWeeklyKeys({ a: 1 }, Array<string>(1)), hasWeeklyKeys({ a: 1 }, Array<string>(1), true)]).toEqual([true, false]);
++  });
++});
++
++describe("plain game data copy", () => {
++  it("S_C02 detaches every depth and makes a frozen input writable without changing it", () => {
++    const objects = (value: unknown): object[] => value !== null && typeof value === "object"
++      ? [value, ...Object.values(value).flatMap(objects)] : [];
++    const state = world(), before = structuredClone(state), originals = new Set(objects(state));
++    for (const object of originals) Object.freeze(object);
++    const copy = copyData(state), copied = objects(copy);
++    expect(copy).toStrictEqual(before);
++    expect(copied).toHaveLength(originals.size);
++    for (const object of copied) {
++      expect(originals.has(object)).toBe(false);
++      expect(Object.isFrozen(object)).toBe(false);
++    }
++    copy.settlements.haven.inventory.gold = 1;
++    copy.settlements.haven.cohorts[0].count = 2;
++    copy.settlements.haven.cohorts.push({ ...copy.settlements.haven.cohorts[0], id: "new" });
++    expect(copy.settlements.haven.cohorts).toHaveLength(2);
++    expect(state).toStrictEqual(before);
++  });
++
++  it("S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key", () => {
++    const withoutPrototype = Object.assign(Object.create(null) as Record<string, unknown>, { nested: { value: 1 } });
++    const ownProto = Object.defineProperty({}, "__proto__", { value: { nested: [1] }, enumerable: true });
++    for (const value of [null, undefined, -0, [], withoutPrototype, ownProto]) {
++      expect(copyData(value)).toStrictEqual(structuredClone(value));
++    }
++    expect(Object.is(copyData(-0), -0)).toBe(true);
++    expect(Object.getPrototypeOf(copyData(withoutPrototype))).toBe(Object.prototype);
++    const copy = copyData(ownProto);
++    expect(Object.getPrototypeOf(copy)).toBe(Object.prototype);
++    expect(Object.hasOwn(copy, "__proto__")).toBe(true);
++    expect(Object.getOwnPropertyDescriptor(copy, "__proto__")).toEqual({
++      value: { nested: [1] }, enumerable: true, writable: true, configurable: true,
++    });
+   });
+ });
+diff --git a/packages/core/src/domain/canonical-state.ts b/packages/core/src/domain/canonical-state.ts
+index 2b094b29..6c35dbc0 100644
+--- a/packages/core/src/domain/canonical-state.ts
++++ b/packages/core/src/domain/canonical-state.ts
+@@ -18,22 +18,44 @@ export interface CanonicalGameState {
+   activeSettlementId: string | null;
+ }
+ 
+-function isDataRecord(value: unknown): value is Record<string, unknown> {
+-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
++function dataRecordKeys(value: unknown): string[] | null {
++  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
+   const prototype = Object.getPrototypeOf(value);
+-  return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(value).every(key => {
+-    const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
+-    return typeof key === "string" && descriptor.enumerable && "value" in descriptor;
+-  });
++  if (prototype !== Object.prototype && prototype !== null) return null;
++  const keys = Reflect.ownKeys(value);
++  for (const key of keys) {
++    const descriptor = Object.getOwnPropertyDescriptor(value, key);
++    if (typeof key !== "string" || !descriptor?.enumerable || !("value" in descriptor)) return null;
++  }
++  return keys as string[];
++}
++
++function isDataRecord(value: unknown): value is Record<string, unknown> {
++  return dataRecordKeys(value) !== null;
+ }
+ 
+ // With ordered set the keys must also come in this order.
+ export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
+   try {
+-    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
+-      (!ordered || Object.keys(value).every((key, index) => key === keys[index]));
++    const ownKeys = dataRecordKeys(value);
++    return ownKeys !== null && ownKeys.length === keys.length && (ordered
++      ? ownKeys.every((key, index) => key === keys[index])
++      : keys.every(key => ownKeys.includes(key)));
+   } catch { return false; }
+ }
++
++// Copies validated, acyclic game data: plain records, dense arrays and simple values.
++export function copyData<T>(value: T): T {
++  if (value === null || typeof value !== "object") return value;
++  if (Array.isArray(value)) return value.map(item => copyData(item)) as T;
++  const copy: Record<string, unknown> = {};
++  for (const key of Object.keys(value)) {
++    const item = copyData((value as Record<string, unknown>)[key]);
++    if (key === "__proto__") Object.defineProperty(copy, key, { value: item, enumerable: true, writable: true, configurable: true });
++    else copy[key] = item;
++  }
++  return copy as T;
++}
+ const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+ const oneOf = (value: unknown, values: readonly string[]): boolean => typeof value === "string" && values.includes(value);
+ const COHORT_KEYS = ["id", "occupation", "socialClass", "legalStatus", "count", "averageHealth", "morale", "productivity", "resentment", "loyalty", "livingStandard"];
+diff --git a/packages/simulation/src/__tests__/end-week-checks.test.ts b/packages/simulation/src/__tests__/end-week-checks.test.ts
+index 0bde767c..06ac57ad 100644
+--- a/packages/simulation/src/__tests__/end-week-checks.test.ts
++++ b/packages/simulation/src/__tests__/end-week-checks.test.ts
+@@ -1,6 +1,6 @@
+ import { beforeEach, expect, it, vi } from 'vitest';
+ import {
+-  createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState,
++  copyData, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, isLiveCharacterLifeSessionState, ITEM_CATALOG,
+   isTileTrialState, isWorldNpcList, isWorldSessionState, type CharacterLifeSessionState,
+ } from '@haven/core';
+ import { executeCharacterLifeCommand } from '../character-life-command.js';
+@@ -8,6 +8,8 @@ import { executeTileTrialCommand } from '../tile-trial.js';
+ import { executeWorldNpcCityCommand, executeWorldNpcCommand } from '../world-npc.js';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { runNpcLifeWeek } from '../npc-life-week.js';
++import { populate, town } from './acquisition-fixture.js';
++import { serializeCharacterLifeSave } from '@haven/persistence';
+ 
+ vi.mock('@haven/core', async importOriginal => {
+   const core = await importOriginal<typeof import('@haven/core')>();
+@@ -92,22 +94,56 @@ function life(): CharacterLifeSessionState {
+   return withNpcs(made.value, NPC_TEST_KEYS);
+ }
+ 
+-// Filled from the recorded functional baseline before the Task 2 RED run.
+-const POST_TASK1_END_WEEK_CLONES = 15;
+-
+ it('End Week makes no extra copy', () => {
+   const state = life();
+   expect(state.npcs).toHaveLength(3);
+-  const clone = vi.spyOn(globalThis, 'structuredClone');
+-  let result;
+-  let cloneCount: number;
+-  try {
+-    result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
+-    cloneCount = clone.mock.calls.length;
+-  } finally { clone.mockRestore(); }
+-  expect(result.success).toBe(true);
+-  // Correction 21 clones each NPC once.
+-  expect(cloneCount).toBe(POST_TASK1_END_WEEK_CLONES + state.npcs.length);
++  const larger = town();
++  populate(larger, Array<string>(20).fill('estate-2'));
++  expect(larger.npcs).toHaveLength(20);
++  const cloneCounts = [state, larger].map(input => {
++    const clone = vi.spyOn(globalThis, 'structuredClone');
++    let result;
++    let count: number;
++    try {
++      result = executeCharacterLifeCommand(input, { type: 'END_WEEK', expectedRevision: input.city.revision, expectedWeek: input.city.world.week });
++      count = clone.mock.calls.length;
++    } finally { clone.mockRestore(); }
++    expect(result.success).toBe(true);
++    return count;
++  });
++  expect(cloneCounts).toEqual([7, 7]);
++});
++
++it('S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone', () => {
++  const state = town();
++  populate(state, Array<string>(20).fill('estate-2'));
++  const items = state.city.society!.items;
++  const definitions = ['common-weapon-npc', 'common-earrings-npc', 'common-necklace-npc', 'common-ring-npc',
++    'common-hand-npc', 'common-top-npc', 'common-bottom-npc', 'common-shoes-npc',
++    'nipple-barbell', 'bullet-vibrator', 'gem-buttplug', 'mouth-gag', 'satin-panties', 'satin-bra'];
++  for (const npc of state.npcs) {
++    items.equipped[npc.character.id] = Object.fromEntries(definitions.map(defId => [ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
++    expect(Object.keys(items.equipped[npc.character.id])).toHaveLength(14);
++  }
++  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
++  const expected = structuredClone(state), copy = copyData(state);
++  expect(copy).toStrictEqual(expected);
++  expect(JSON.stringify(copy)).toBe(JSON.stringify(expected));
++  const saved = serializeCharacterLifeSave(expected);
++  expect(saved.success).toBe(true);
++  expect(serializeCharacterLifeSave(copy)).toStrictEqual(saved);
++});
++
++it('S_C04 shares no object with the input after End Week', () => {
++  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
++    ? [value, ...Object.values(value).flatMap(objects)] : [];
++  const state = life(), before = structuredClone(state), originals = new Set(objects(state));
++  const result = executeCharacterLifeCommand(state, { type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week });
++  if (!result.success) throw Error(JSON.stringify(result.error));
++  for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
++  result.next.npcs[0].character.relationshipToPlayer.affection = 0;
++  result.next.npcs[0].life.history.recent.push({ week: result.next.city.world.week, kind: 'birthday' });
++  expect(state).toStrictEqual(before);
+ });
+ 
+ it.each([false, true])('the input session is unchanged after END_WEEK (week mismatch: %s)', mismatch => {
+diff --git a/packages/simulation/src/npc-life-week.ts b/packages/simulation/src/npc-life-week.ts
+index 927ca86e..35860f40 100644
+--- a/packages/simulation/src/npc-life-week.ts
++++ b/packages/simulation/src/npc-life-week.ts
+@@ -1,4 +1,4 @@
+-import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
++import { addRecent, copyData, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+ 
+ export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
+ type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
+@@ -15,7 +15,7 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind,
+ }
+ 
+ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+-  const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
++  const next = npcs.map(npc => ({ ...npc, life: copyData(npc.life) }));
+   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
+   const residents = new Map(npcs.map(npc => [npc.character.id, npc]));
+   for (const npc of next) {
+diff --git a/packages/simulation/src/society-week.ts b/packages/simulation/src/society-week.ts
+index 03c69f3e..b29604e1 100644
+--- a/packages/simulation/src/society-week.ts
++++ b/packages/simulation/src/society-week.ts
+@@ -1,4 +1,4 @@
+-import { type LawTerms, isSocietyState, societyPopulation, type SocietyState } from '@haven/core';
++import { copyData, type LawTerms, isSocietyState, societyPopulation, type SocietyState } from '@haven/core';
+ export type SocietyClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
+ type Group = 'makers' | 'luminaries' | 'merchants';
+ type Citizen = 'free' | Group;
+@@ -118,7 +118,7 @@ export function eliteArrival(s:SocietyState,housing:SocietyFacilities['housing']
+   return s.corruption<T.light?'luminaries':s.corruption>T.dark?'makers':'merchants';
+ }
+ export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:number) {
+-  const society=structuredClone(before), target=society.training.target, notes:SocietyNote[]=[];
++  const society=copyData(before), target=society.training.target, notes:SocietyNote[]=[];
+   if(target===null) return {society,trained:0,goldSpentMilli:0,notes};
+   const capacity=Math.min(society.classes.free,product(f.academyLevels,T.trainingPerLevel));
+   const room=Math.max(0,f.housing[target]-society.classes[target].common);
+@@ -130,7 +130,7 @@ export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:num
+   return {society,trained,goldSpentMilli:product(trained,T.trainingGoldMilli),notes};
+ }
+ export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacilities,e:SocietyEmployment) {
+-  const society=structuredClone(before), notes=record(()=>[] as SocietyNote[]), enslaved=record(()=>0);
++  const society=copyData(before), notes=record(()=>[] as SocietyNote[]), enslaved=record(()=>0);
+   let room=Math.max(0,f.housing.bound-sum(Object.values(society.classes.bound)));
+   for(const id of citizens) {
+     const common=id==='free'?society.classes.free:society.classes[id].common;
+@@ -180,7 +180,7 @@ function validateInput(i:SocietyWeekInput):void {
+ export function resolveSocietyWeek(i:SocietyWeekInput):SocietyWeekResult {
+   validateInput(i);
+   const before=i.society, f=i.facilities, counts=societyCounts(before), allocation=allocateRequirements(i), a=allocation.perClass,terms=i.lawTerms;
+-  let society=structuredClone(before);
++  let society=copyData(before);
+   society.satisfaction=resolveSatisfaction(before.satisfaction,a,f,before.classes);
+   for(const id of citizens)society.satisfaction[id]=clamp(society.satisfaction[id]+terms.satisfaction[id]);
+   // Common housing and Elite Manor are independent pools.
+diff --git a/packages/simulation/src/world-npc-apply.ts b/packages/simulation/src/world-npc-apply.ts
+index d62e0418..97cb606d 100644
+--- a/packages/simulation/src/world-npc-apply.ts
++++ b/packages/simulation/src/world-npc-apply.ts
+@@ -1,4 +1,4 @@
+-import { managerSlotTileIds, type NpcWorldSessionState, type TileTrialState, type ItemWeekContext } from '@haven/core';
++import { copyData, managerSlotTileIds, type NpcWorldSessionState, type TileTrialState, type ItemWeekContext } from '@haven/core';
+ import { applyTileTrialCommand } from './tile-trial-apply.js';
+ import type { MansionWeekCharge } from './mansion-week.js';
+ import type { WorldNpcCityResult } from './world-npc.js';
+@@ -15,8 +15,8 @@ export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unk
+     if (!result.success) return fail(result.error.code, result.error.message);
+     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
+     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
+-    const npcs = session.npcs.map(npc => structuredClone(npc)), bonds = structuredClone(session.bonds);
++    const npcs = copyData(session.npcs), bonds = copyData(session.bonds);
+     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
+-    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
++    return { success: true, next: { city, outside: copyData(session.outside), npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
+ }

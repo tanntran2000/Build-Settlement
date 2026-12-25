@@ -1,0 +1,316 @@
+UTC_START=2026-12-25T09:56:03.245Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts (117 tests | 5 failed) 27ms
+     × C3_F02 reads the keys once and judges that answer (ordered: false) 6ms
+     × C3_F02 reads the keys once and judges that answer (ordered: true) 1ms
+     × C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole 1ms
+     × S_C02 detaches every depth and makes a frozen input writable without changing it 1ms
+     × S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key 0ms
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (16 tests | 2 failed) 174ms
+   × End Week makes no extra copy 41ms
+   × S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone 10ms
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 126 passed (133)
+   Start at  16:56:03
+   Duration  1.40s (transform 920ms, setup 0ms, import 1.18s, tests 201ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > End Week makes no extra copy
+AssertionError: expected [ 18, 52 ] to deeply equal [ 7, 7 ]
+
+- Expected
++ Received
+
+  [
+-   7,
+-   7,
++   18,
++   52,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:114:23
+    112|     return count;
+    113|   });
+    114|   expect(cloneCounts).toEqual([7, 7]);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone
+Error: [vitest] No "copyData" export is defined on the "@haven/core" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@haven/core"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:129:51
+    127|   }
+    128|   expect(isLiveCharacterLifeSessionState(state)).toBe(true);
+    129|   const expected = structuredClone(state), copy = copyData(state);
+       |                                                   ^
+    130|   expect(copy).toStrictEqual(expected);
+    131|   expect(JSON.stringify(copy)).toBe(JSON.stringify(expected));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F02 reads the keys once and judges that answer (ordered: false)
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:154:19
+    152|     const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; retu…
+    153|     expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
+    154|     expect(reads).toBe(1);
+       |                   ^
+    155|   });
+    156|   it("C3_F09 refuses a symbol in the first key read and keeps the answ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F02 reads the keys once and judges that answer (ordered: true)
+AssertionError: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:154:19
+    152|     const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; retu…
+    153|     expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
+    154|     expect(reads).toBe(1);
+       |                   ^
+    155|   });
+    156|   it("C3_F09 refuses a symbol in the first key read and keeps the answ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:161:40
+    159|     let turn = 0;
+    160|     const late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn+…
+    161|     expect(hasWeeklyKeys(late, ["a"])).toBe(true); expect(hasWeeklyKey…
+       |                                        ^
+    162|   });
+    163| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C02 detaches every depth and makes a frozen input writable without changing it
+TypeError: copyData is not a function
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:171:18
+    169|     const state = world(), before = structuredClone(state), originals …
+    170|     for (const object of originals) Object.freeze(object);
+    171|     const copy = copyData(state), copied = objects(copy);
+       |                  ^
+    172|     expect(copy).toStrictEqual(before);
+    173|     expect(copied).toHaveLength(originals.size);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key
+TypeError: copyData is not a function
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:189:14
+    187|     const ownProto = Object.defineProperty({}, "__proto__", { value: {…
+    188|     for (const value of [null, undefined, -0, [], withoutPrototype, ow…
+    189|       expect(copyData(value)).toStrictEqual(structuredClone(value));
+       |              ^
+    190|     }
+    191|     expect(Object.is(copyData(-0), -0)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-25T09:56:05.352Z
+
+UTC_START=2026-12-25T09:56:43.268Z
+CWD=C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+COMMAND=["C:\\Program Files\\nodejs\\node.exe","C:\\Program Files\\nodejs\\node_modules\\npm\\bin\\npm-cli.js","test","--","packages/core/src/domain/__tests__/canonical-state.test.ts","packages/simulation/src/__tests__/end-week-checks.test.ts"]
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/domain/__tests__/canonical-state.test.ts packages/simulation/src/__tests__/end-week-checks.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts (120 tests | 5 failed) 23ms
+     × C3_F02 reads the keys once and judges that answer (ordered: false) 5ms
+     × C3_F02 reads the keys once and judges that answer (ordered: true) 1ms
+     × C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole 1ms
+     × S_C02 detaches every depth and makes a frozen input writable without changing it 1ms
+     × S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key 0ms
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts (17 tests | 2 failed) 187ms
+   × End Week makes no extra copy 39ms
+   × S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone 10ms
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 130 passed (137)
+   Start at  16:56:43
+   Duration  1.41s (transform 918ms, setup 0ms, import 1.18s, tests 211ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > End Week makes no extra copy
+AssertionError: expected [ 18, 52 ] to deeply equal [ 7, 7 ]
+
+- Expected
++ Received
+
+  [
+-   7,
+-   7,
++   18,
++   52,
+  ]
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:114:23
+    112|     return count;
+    113|   });
+    114|   expect(cloneCounts).toEqual([7, 7]);
+       |                       ^
+    115| });
+    116|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone
+Error: [vitest] No "copyData" export is defined on the "@haven/core" mock. Did you forget to return it from "vi.mock"?
+If you need to partially mock a module, you can use "importOriginal" helper inside:
+
+vi.mock(import("@haven/core"), async (importOriginal) => {
+  const actual = await importOriginal()
+  return {
+    ...actual,
+    // your mocked methods
+  }
+})
+
+ ❯ packages/simulation/src/__tests__/end-week-checks.test.ts:129:51
+    127|   }
+    128|   expect(isLiveCharacterLifeSessionState(state)).toBe(true);
+    129|   const expected = structuredClone(state), copy = copyData(state);
+       |                                                   ^
+    130|   expect(copy).toStrictEqual(expected);
+    131|   expect(JSON.stringify(copy)).toBe(JSON.stringify(expected));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F02 reads the keys once and judges that answer (ordered: false)
+AssertionError: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:154:19
+    152|     const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; retu…
+    153|     expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
+    154|     expect(reads).toBe(1);
+       |                   ^
+    155|   });
+    156|   it("C3_F09 refuses a symbol in the first key read and keeps the answ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F02 reads the keys once and judges that answer (ordered: true)
+AssertionError: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:154:19
+    152|     const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; retu…
+    153|     expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
+    154|     expect(reads).toBe(1);
+       |                   ^
+    155|   });
+    156|   it("C3_F09 refuses a symbol in the first key read and keeps the answ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > weekly keys > C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:161:40
+    159|     let turn = 0;
+    160|     const late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn+…
+    161|     expect(hasWeeklyKeys(late, ["a"])).toBe(true); expect(hasWeeklyKey…
+       |                                        ^
+    162|   });
+    163|   it.each([false, true])("S_K01 refuses a wrong key with the right key…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C02 detaches every depth and makes a frozen input writable without changing it
+TypeError: copyData is not a function
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:177:18
+    175|     const state = world(), before = structuredClone(state), originals …
+    176|     for (const object of originals) Object.freeze(object);
+    177|     const copy = copyData(state), copied = objects(copy);
+       |                  ^
+    178|     expect(copy).toStrictEqual(before);
+    179|     expect(copied).toHaveLength(originals.size);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  packages/core/src/domain/__tests__/canonical-state.test.ts > plain game data copy > S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key
+TypeError: copyData is not a function
+ ❯ packages/core/src/domain/__tests__/canonical-state.test.ts:195:14
+    193|     const ownProto = Object.defineProperty({}, "__proto__", { value: {…
+    194|     for (const value of [null, undefined, -0, [], withoutPrototype, ow…
+    195|       expect(copyData(value)).toStrictEqual(structuredClone(value));
+       |              ^
+    196|     }
+    197|     expect(Object.is(copyData(-0), -0)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+EXIT_CODE=1
+UTC_END=2026-12-25T09:56:45.368Z
+
