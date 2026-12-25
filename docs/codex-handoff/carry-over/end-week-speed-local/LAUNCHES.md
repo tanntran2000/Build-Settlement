@@ -1,0 +1,5 @@
+# End Week speed: Codex Cloud launches (relay Claude on TUF)
+
+| Task | Kind | Launch UTC | End UTC | Thread | Exit | Verdict | Report commit |
+|---|---|---|---|---|---|---|---|
+| TASK-49 | new thread, `exec --cloud`, gpt-6.3-astra, task at 9ded91df; PR #164 head 9bdf30d2, tree a02bd4b8 | 2026-12-25 10:33:33Z | 2026-12-25 10:38:37Z | 6b2e4687-791c-83ee-bfe3-48251112208d | 0 | FAIL (2 P1, 1 P2) | c2087675 |
