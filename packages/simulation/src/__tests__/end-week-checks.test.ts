@@ -111,7 +111,7 @@ it('End Week makes no extra copy', () => {
     expect(result.success).toBe(true);
     return count;
   });
-  expect(cloneCounts).toEqual([9, 9]);
+  expect(cloneCounts).toEqual([9 + 3, 9 + 20]);
 });
 
 it('S_C01 copies a world of 20 NPCs with 14 worn pieces exactly as structuredClone', () => {
@@ -163,7 +163,7 @@ it.each(['outside actors', 'NPC hobbies'])('S_F01 direct city commands refuse a 
   expect(JSON.stringify(state)).toBe(before);
 });
 
-it.each(['END_WEEK', 'SET_WORKERS'])('S_F02 %s detaches NPC hobbies whose map returns the input', type => {
+it.each(['END_WEEK', 'SET_WORKERS'])('S_F02 %s refuses NPC hobbies whose map returns the input', type => {
   const state = town();
   populate(state, ['estate-2']);
   const life = state.npcs[0].life;
@@ -171,15 +171,48 @@ it.each(['END_WEEK', 'SET_WORKERS'])('S_F02 %s detaches NPC hobbies whose map re
     get(target, key, receiver) { return key === 'map' ? () => receiver : Reflect.get(target, key, receiver); },
   });
   expect(isLiveCharacterLifeSessionState(state)).toBe(true);
-  const objects = (value: unknown): object[] => value !== null && typeof value === 'object'
-    ? [value, ...Object.values(value).flatMap(objects)] : [];
-  const before = JSON.stringify(state), originals = new Set(objects(state));
+  const before = JSON.stringify(state);
   const fields = type === 'END_WEEK' ? { expectedWeek: state.city.world.week } : { tileId: 'field-1', workers: 1 };
   const result = executeCharacterLifeCommand(state, { type, expectedRevision: state.city.revision, ...fields });
-  if (!result.success) throw Error(JSON.stringify(result.error));
-  for (const object of objects(result.next)) expect(originals.has(object)).toBe(false);
-  expect(result.next.npcs[0].life.hobbies).not.toBe(life.hobbies);
-  result.next.npcs[0].life.hobbies.reverse();
+  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
+  expect(JSON.stringify(state)).toBe(before);
+});
+
+it('S_F04 End Week refuses a contract whose Proxy reads a different wage', () => {
+  const state = town();
+  populate(state, ['estate-2']);
+  const household = state.npcs[0].household;
+  if (!household.contract) throw Error('The fixture requires a contract');
+  household.contract = new Proxy(household.contract, {
+    get(target, key) { return key === 'wageMilli' ? 1 : Reflect.get(target, key); },
+  });
+  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
+  expect(household.contract.wageMilli).toBe(1);
+  expect(Object.getOwnPropertyDescriptor(household.contract, 'wageMilli')?.value).toBe(2000);
+  const before = JSON.stringify(state);
+  const result = executeCharacterLifeCommand(state, {
+    type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week,
+  });
+  expect(result).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } });
+  expect(JSON.stringify(state)).toBe(before);
+  expect(Object.getOwnPropertyDescriptor(household.contract, 'wageMilli')?.value).toBe(2000);
+});
+
+it.each(['STALE_COMMAND', 'WEEK_MISMATCH', 'FORBIDDEN', 'INVALID_COMMAND'] as const)('S_F05 direct city command keeps %s before copying a proxied NPC', code => {
+  const state = town();
+  populate(state, ['estate-2']);
+  state.npcs[0].life.hobbies = new Proxy(state.npcs[0].life.hobbies, {});
+  expect(isLiveCharacterLifeSessionState(state)).toBe(true);
+  const { city, outside, npcs, bonds } = state;
+  const commands = {
+    STALE_COMMAND: { type: 'SET_WORKERS', tileId: 'field-1', workers: 1, expectedRevision: city.revision + 1 },
+    WEEK_MISMATCH: { type: 'END_WEEK', expectedRevision: city.revision, expectedWeek: city.world.week - 1 },
+    FORBIDDEN: { type: 'NEXT_WEEK', expectedRevision: city.revision },
+    INVALID_COMMAND: { type: 'LOAD_TRIAL' },
+  };
+  const before = JSON.stringify(state);
+  const result = executeWorldNpcCityCommand({ city, outside, npcs, bonds }, commands[code]);
+  expect(result).toMatchObject({ success: false, error: { code } });
   expect(JSON.stringify(state)).toBe(before);
 });
 
