@@ -1,0 +1,47 @@
+{
+  "utc": "2026-12-25T05:19:36.046Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "typecheck"
+  ],
+  "head": "6c422bcf5048a983af7bab8eab5f6e3f5446008f",
+  "tree": "4931f97869b988a4dc4716f5641c3e3798a12e83",
+  "indexTree": "81c1c26251317edb4ceb01d0a7105c86363f14a0"
+}
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: c:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+{"utc":"2026-12-25T05:19:57.109Z","exitCode":0}

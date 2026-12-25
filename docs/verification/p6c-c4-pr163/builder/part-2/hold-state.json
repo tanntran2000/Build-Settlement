@@ -1,0 +1,24 @@
+{
+  "status": "HOLD",
+  "utc": "2026-12-25T03:58:43.049Z",
+  "branch": "feat/p6c-c4",
+  "localHead": "1a6a81187dab0f9a8bb6dd379f5ec5bb5860a18f",
+  "localHeadTree": "7196c284be4c44de3cb2e905133e432c06b0936e",
+  "candidateTree": "04260c2161b7f070d75f8014af836bb58f700506",
+  "remoteHead": "6583db364652b08d4a851ba24da07dfc4f9381d7",
+  "statusPorcelain": "M  packages/ui/src/CharacterLifeCharacters.svelte\nM  packages/ui/src/CharacterLifeCity.svelte\nA  packages/ui/src/DrugStorePanel.svelte\nM  packages/ui/src/HouseholdNotice.svelte\nM  packages/ui/src/NpcActionsPanel.svelte\nM  packages/ui/src/NpcBodyMap.svelte\nA  packages/ui/src/NpcGiftPanel.svelte\nM  packages/ui/src/NpcSheet.svelte\nM  packages/ui/src/PotionPanel.svelte\nM  packages/ui/src/TileManagement.svelte\nM  packages/ui/src/WorkshopPanel.svelte\nM  packages/ui/src/items-view.ts\nM  packages/ui/src/lazy-panel.ts\nM  packages/ui/src/npc-actions-view.ts\nM  packages/ui/src/npc-body-map-view.ts\nA  packages/ui/src/npc-gift-view.ts\nM  packages/ui/src/npc-sheet-view.ts",
+  "browser": {
+    "exitCode": 1,
+    "passed": 61,
+    "failed": 2,
+    "tests": [
+      "C4_E11 at 1280px",
+      "C4_E11 at 1600px"
+    ],
+    "location": "tests/e2e/npc-items.spec.ts:104",
+    "expected": "",
+    "received": "1"
+  },
+  "doubtfulAssumption": "The new test assumes Continue completed Intimacy and consumed a condom; it does not first assert the consent outcome. The failure snapshot still lists Condom (2) and a disabled request selector. This is consistent with a pending refusal, but no new diagnostic or product fix is authorized at HOLD.",
+  "preserved": "Part 2 tests are committed locally; 17 product files remain staged. No product commit, part-2 push, retry, reset, stash, clean, deletion or PR action after the browser failure."
+}

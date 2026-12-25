@@ -1,0 +1,159 @@
+{
+  "start": "2026-12-25T03:42:34.103Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "test",
+    "--",
+    "packages/ui/src/__tests__/items-view.test.ts",
+    "packages/ui/src/__tests__/npc-gear-view.test.ts",
+    "packages/ui/src/__tests__/npc-body-map-view.test.ts",
+    "packages/ui/src/__tests__/npc-descriptions.test.ts",
+    "packages/ui/src/__tests__/care-items.test.ts"
+  ],
+  "head": "c2611a75fe41a795b359fbc83963e7454a068d58",
+  "tree": "cfd0fd1a3561db192dc678c1dc7c854ad5846f9d",
+  "indexTree": "22e497652b4b5b21c941f5a9b9a760e979f19876"
+}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/items-view.test.ts packages/ui/src/__tests__/npc-gear-view.test.ts packages/ui/src/__tests__/npc-body-map-view.test.ts packages/ui/src/__tests__/npc-descriptions.test.ts packages/ui/src/__tests__/care-items.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts (6 tests | 6 failed) 71ms
+   × C4_V01 says what a piece would do to this NPC in a week 27ms
+   × C4_V02 a piercing she already wears shows its risen value 8ms
+   × C4_V03 names the kind of every intimate item and of no other item 1ms
+   × C4_V04 the region card names what she wears there 13ms
+   × C4_V05 warns in the third week and tells from the fourth that the part does not rest 11ms
+   × C4_V06 the outfit text names sensual underwear only when it shows 10ms
+ ❯ packages/ui/src/__tests__/items-view.test.ts (18 tests | 1 failed) 134ms
+     × has eight everyday slots and six open slots for NPCs only 11ms
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  7 failed | 38 passed (45)
+   Start at  10:42:34
+   Duration  2.70s (transform 3.14s, setup 0ms, import 5.61s, tests 1.99s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/items-view.test.ts > C1 item views > has eight everyday slots and six open slots for NPCs only
+AssertionError: expected [] to deeply equal [ 'Nipple', 'Vagina', 'Anus', …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "Nipple",
+-   "Vagina",
+-   "Anus",
+-   "Mouth",
+-   "Bra",
+-   "Panties",
+- ]
++ []
+
+ ❯ packages/ui/src/__tests__/items-view.test.ts:22:79
+     20|     expect(v.equipmentSlots('player').map(s => s.id)).toEqual(['earrin…
+     21|     expect(v.equipmentSlots('player').some(s => s.intimate)).toBe(fals…
+     22|     expect(v.equipmentSlots('npc').filter(s => s.intimate).map(s => s.…
+       |                                                                               ^
+     23|   });
+     24|   it('previews replacement and full sets without mutating base skills …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V01 says what a piece would do to this NPC in a week
+TypeError: gearLine is not a function
+ ❯ line packages/ui/src/__tests__/npc-gear-view.test.ts:19:39
+     17|   items.equipped[id] = { ...items.equipped[id], [slot]: { id: itemId, …
+     18| };
+     19| const line = (s: S, defId: string) => gearLine(s, s.npcs[0].character.…
+       |                                       ^
+     20|
+     21| it('C4_V01 says what a piece would do to this NPC in a week', () => {
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:23:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V02 a piercing she already wears shows its risen value
+TypeError: gearLine is not a function
+ ❯ line packages/ui/src/__tests__/npc-gear-view.test.ts:19:39
+     17|   items.equipped[id] = { ...items.equipped[id], [slot]: { id: itemId, …
+     18| };
+     19| const line = (s: S, defId: string) => gearLine(s, s.npcs[0].character.…
+       |                                       ^
+     20|
+     21| it('C4_V01 says what a piece would do to this NPC in a week', () => {
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:29:86
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V03 names the kind of every intimate item and of no other item
+TypeError: intimateLines is not a function
+ ❯ lines packages/ui/src/__tests__/npc-gear-view.test.ts:33:33
+     31| });
+     32| it('C4_V03 names the kind of every intimate item and of no other item'…
+     33|   const lines = (id: string) => intimateLines(core.ITEM_CATALOG[id]);
+       |                                 ^
+     34|   expect(lines('gem-barbell')).toStrictEqual(['Piercing · Arousal 1 a …
+     35|   expect(lines('silk-panties')).toStrictEqual(['Sensual underwear · Be…
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:34:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V04 the region card names what she wears there
+AssertionError: breast: expected undefined to be null
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:39:122
+     37| });
+     38| it('C4_V04 the region card names what she wears there', () => {
+     39|   const s = game(); for (const id of ['breast', 'vagina', 'ass', 'mout…
+       |                                                                                                                          ^
+     40|   wear(s, 'nipple', 'nipple-ring'); wear(s, 'vagina', 'dildo'); wear(s…
+     41|   expect(['breast', 'vagina', 'ass', 'mouth', 'hand', 'leg'].map(id =>…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V05 warns in the third week and tells from the fourth that the part does not rest
+AssertionError: 0 closed weeks: expected undefined to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:46:123
+     44|   const soon = 'Another week will start to wear this part.', long = (c…
+     45|   for (const [closed, text] of [[0, null], [1, null], [2, soon], [3, l…
+     46|     const s = game(); wear(s, 'anus', 'buttplug', closed); expect(regi…
+       |                                                                                                                           ^
+     47|   }
+     48|   const s = game(); wear(s, 'panties', 'lace-panties'); s.npcs[0].cond…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V06 the outfit text names sensual underwear only when it shows
+AssertionError: expected 'only a bra and panties' to be 'only the Lace Bra and panties' // Object.is equality
+
+Expected: "only the Lace Bra and panties"
+Received: "only a bra and panties"
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:53:100
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+{"end":"2026-12-25T03:42:37.625Z","exitCode":1}
