@@ -1,5 +1,5 @@
 import { describe, expect, expectTypeOf, it } from "vitest";
-import { hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
+import { copyData, hasWeeklyKeys, isCanonicalGameState, type CanonicalGameState, type CanonicalSettlement } from "../canonical-state.js";
 
 import type { PopulationCohort } from "../population.js";
 
@@ -147,14 +147,60 @@ describe("weekly keys", () => {
     for (const [index, value] of odd.entries()) for (const ordered of [false, true]) expect(hasWeeklyKeys(value, ["a"], ordered), String(index)).toBe(false);
     expect(read).toBe(0);
   });
-  it("C3_F02 looks at a value as often as before, so an answer that changes is refused", () => {
-    const shifty = (target: object, ...answers: string[][]) => { let turn = 0; return new Proxy(target, { ownKeys: () => answers[Math.min(turn++, answers.length - 1)] }); };
-    expect(hasWeeklyKeys(shifty({ a: 1 }, ["a"], []), ["a"])).toBe(false);
-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"], ["a", "b"], ["b", "a"]), ["a", "b"], true)).toBe(false);
-    expect(hasWeeklyKeys(shifty({ a: 1, b: 2 }, ["a", "b"]), ["a", "b"], true)).toBe(true);
+  it.each([false, true])("C3_F02 reads the keys once and judges that answer (ordered: %s)", ordered => {
+    let reads = 0;
+    const value = new Proxy({ a: 1 }, { ownKeys: () => { reads++; return ["a"]; } });
+    expect(hasWeeklyKeys(value, ["a"], ordered)).toBe(true);
+    expect(reads).toBe(1);
   });
-  it("C3_F09 answers as main did for a key that appears late and for a list with a hole", () => {
-    let turn = 0; const mark = Symbol("late"), late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
-    expect(hasWeeklyKeys(late, ["a"])).toBe(false); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
+  it("C3_F09 refuses a symbol in the first key read and keeps the answer for a list with a hole", () => {
+    const mark = Symbol("first");
+    expect(hasWeeklyKeys({ a: 1, [mark]: 1 }, ["a"])).toBe(false);
+    let turn = 0;
+    const late = new Proxy({ a: 1, [mark]: 1 }, { ownKeys: () => turn++ ? ["a", mark] : ["a"] });
+    expect(hasWeeklyKeys(late, ["a"])).toBe(true); expect(hasWeeklyKeys({ a: 1 }, Array<string>(1))).toBe(true);
+  });
+  it.each([false, true])("S_K01 refuses a wrong key with the right key count (ordered: %s)", ordered => {
+    expect(hasWeeklyKeys({ a: 1, c: 2 }, ["a", "b"], ordered)).toBe(false);
+  });
+  it("S_K02 preserves both answers for a key list with a hole", () => {
+    expect([hasWeeklyKeys({ a: 1 }, Array<string>(1)), hasWeeklyKeys({ a: 1 }, Array<string>(1), true)]).toEqual([true, false]);
+  });
+});
+
+describe("plain game data copy", () => {
+  it("S_C02 detaches every depth and makes a frozen input writable without changing it", () => {
+    const objects = (value: unknown): object[] => value !== null && typeof value === "object"
+      ? [value, ...Object.values(value).flatMap(objects)] : [];
+    const state = world(), before = structuredClone(state), originals = new Set(objects(state));
+    for (const object of originals) Object.freeze(object);
+    const copy = copyData(state), copied = objects(copy);
+    expect(copy).toStrictEqual(before);
+    expect(copied).toHaveLength(originals.size);
+    for (const object of copied) {
+      expect(originals.has(object)).toBe(false);
+      expect(Object.isFrozen(object)).toBe(false);
+    }
+    copy.settlements.haven.inventory.gold = 1;
+    copy.settlements.haven.cohorts[0].count = 2;
+    copy.settlements.haven.cohorts.push({ ...copy.settlements.haven.cohorts[0], id: "new" });
+    expect(copy.settlements.haven.cohorts).toHaveLength(2);
+    expect(state).toStrictEqual(before);
+  });
+
+  it("S_C03 matches structuredClone for simple values, null prototypes and an own __proto__ key", () => {
+    const withoutPrototype = Object.assign(Object.create(null) as Record<string, unknown>, { nested: { value: 1 } });
+    const ownProto = Object.defineProperty({}, "__proto__", { value: { nested: [1] }, enumerable: true });
+    for (const value of [null, undefined, -0, [], withoutPrototype, ownProto]) {
+      expect(copyData(value)).toStrictEqual(structuredClone(value));
+    }
+    expect(Object.is(copyData(-0), -0)).toBe(true);
+    expect(Object.getPrototypeOf(copyData(withoutPrototype))).toBe(Object.prototype);
+    const copy = copyData(ownProto);
+    expect(Object.getPrototypeOf(copy)).toBe(Object.prototype);
+    expect(Object.hasOwn(copy, "__proto__")).toBe(true);
+    expect(Object.getOwnPropertyDescriptor(copy, "__proto__")).toEqual({
+      value: { nested: [1] }, enumerable: true, writable: true, configurable: true,
+    });
   });
 });
