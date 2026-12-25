@@ -1,10 +1,19 @@
 import { expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { compile } from 'svelte/compiler';
+import { transpileModule, ModuleKind, ScriptTarget } from 'typescript';
+import type { Component } from 'svelte';
 import * as core from '@haven/core';
 import { executeCharacterLifeCommand, giftAvailability } from '@haven/simulation';
 import { populate, stock, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
 import { npcItemLine } from '../items-view.js';
 import { npcBodyMapView } from '../npc-body-map-view.js';
-import { condomChoices, drugGoods, firstGift, giftGroups, giveChoices, giveReason } from '../npc-gift-view.js';
+import { condomChoices, drugGoods, drugShelfRows, firstGift, giftGroups, giveChoices, giveReason } from '../npc-gift-view.js';
+import * as giftView from '../npc-gift-view.js';
+import * as itemsView from '../items-view.js';
+import * as purseView from '../purse-view.js';
+import * as milliFormat from '../milli-format.js';
 import { buildNpcSheetView } from '../npc-sheet-view.js';
 import { interactionReportGroups } from '../report-letters.js';
 
@@ -17,6 +26,15 @@ function game(...defIds: string[]) {
   s.player.actions = core.createPlayerActionLog(s.city.world.week, false); expect(core.isLiveCharacterLifeSessionState(s)).toBe(true); return s;
 }
 const id = (s: S) => s.npcs[0].character.id, choice = (s: S, defId: string) => giveChoices(s, id(s)).find(row => row.defId === defId)!;
+const nativeRequire = createRequire(import.meta.url), render = nativeRequire('svelte/server').render as typeof import('svelte/server').render;
+const plainText = (html: string) => html.replace(/<!--.*?-->/gs, '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+function shopHtml(s: S) {
+  const { js } = compile(readFileSync(new URL('../DrugStorePanel.svelte', import.meta.url), 'utf8'), { filename: 'DrugStorePanel.svelte', generate: 'server' });
+  const compiled = transpileModule(js.code, { compilerOptions: { module: ModuleKind.CommonJS, target: ScriptTarget.ES2022 } }), module = { exports: {} as { default: Component<Record<string, unknown>> } };
+  const known: Record<string, unknown> = { '@haven/core': core, './npc-gift-view.js': giftView, './items-view.js': itemsView, './purse-view.js': purseView, './milli-format.js': milliFormat };
+  new Function('require', 'module', 'exports', compiled.outputText)((name: string) => known[name] ?? nativeRequire(name), module, module.exports);
+  return render(module.exports.default, { props: { session: s, tileId: 'slum-1', purse: s.player.purse, locked: false, oncommand: () => true } }).body;
+}
 
 it('C4_V07 names every effect in numbers', () => {
   expect(['lust-potion', 'love-potion', 'berserker-potion', 'mindbreak-potion', 'magic-book', 'lust-book', 'perverse-book', 'condom', 'magic-condom', 'rose-quartz', 'maiden-pearl', 'heal-potion-1', 'ointment-1', 'used-condom', 'toString'].map(npcItemLine)).toEqual([
@@ -81,4 +99,40 @@ it('C4_V15 a sold condom disappears from choices without selecting the next inst
   expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message);
   expect(condomChoices(result.next)).toEqual([{ value: '', label: 'No condom' }, { value: String(remaining.id), label: 'Condom (1)' }]);
   expect(condomChoices(result.next).some(row => row.value === String(sold.id))).toBe(false);
+});
+it('C4_V19 bought shelf rows stay Sold and remaining rows send their current game index', () => {
+  let s = game(), shelf = drugShelfRows(s, 'slum-1'); const original = s.city.society!.items.drugShelf.map(row => ({ ...row }));
+  expect(original).toHaveLength(4);
+  for (const position of [2, 0, 3]) {
+    const rows = drugGoods(s, 'slum-1', shelf).shelf!, row = rows[position], offerIndex = Number(row.fields.offerIndex), before = s.city.society!.items.drugShelf, money = s.player.purse.moneyMilli;
+    expect(row.reason).toBeNull(); expect(before[offerIndex]).toEqual(original[position]);
+    const result = executeCharacterLifeCommand(s, { type: row.type, expectedRevision: s.city.revision, ...row.fields });
+    expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message); s = result.next;
+    expect(s.player.purse.moneyMilli).toBe(money - original[position].priceMilli);
+    expect(s.city.society!.items.drugShelf).toEqual(before.filter((_, index) => index !== offerIndex));
+    shelf = drugShelfRows(s, 'slum-1', shelf, row.key);
+    const after = drugGoods(s, 'slum-1', shelf).shelf!;
+    expect(after.map(good => good.defId)).toEqual(original.map(offer => offer.defId)); expect(after[position].reason).toBe('Sold');
+    expect(after[position].key).toBe(row.key);
+    expect(after.filter(good => good.reason !== 'Sold').map(good => good.fields.offerIndex)).toEqual(s.city.society!.items.drugShelf.map((_, index) => index));
+  }
+  expect(drugGoods(s, 'slum-1', shelf).shelf!.map(row => row.reason)).toEqual(['Sold', null, 'Sold', 'Sold']);
+  const another = structuredClone(s); another.city.society!.items.drugShelf = core.drawDrugShelf(777, another.city.world.week);
+  const reread = drugShelfRows(another, 'slum-1', shelf); expect(reread.rows.every(row => !row.sold)).toBe(true);
+  expect(drugGoods(another, 'slum-1', reread).shelf!.map(row => row.defId)).toEqual(another.city.society!.items.drugShelf.map(row => row.defId));
+  const ended = executeCharacterLifeCommand(s, { type: 'END_WEEK', expectedRevision: s.city.revision, expectedWeek: s.city.world.week });
+  expect(ended.success).toBe(true); if (!ended.success) throw Error(ended.error.message);
+  const nextWeek = drugShelfRows(ended.next, 'slum-1', shelf);
+  expect(nextWeek.week).toBe(ended.next.city.world.week); expect(nextWeek.rows.every(row => !row.sold)).toBe(true);
+  expect(nextWeek.rows.map(row => row.defId)).toEqual(ended.next.city.society!.items.drugShelf.map(row => row.defId));
+});
+it('C4_V20 held Money supplements rather than replaces the game refusal', () => {
+  const s = game(); s.player.purse.moneyMilli = 4_000; s.player.purse.robbery = { id: `home-robbery-w${s.city.world.week}`, week: s.city.world.week, excessMilli: 4_000 };
+  const good = drugGoods(s, 'slum-1').goods.find(row => row.defId === 'condom')!, raw = { type: good.type, expectedRevision: s.city.revision, ...good.fields }, refusal = giftAvailability(s, raw)!;
+  expect(refusal.message).toBe('Not enough Money.'); expect(good.reason).toBe(refusal.message);
+  expect(executeCharacterLifeCommand(s, raw)).toEqual({ success: false, error: refusal });
+  const html = shopHtml(s), button = [...html.matchAll(/<button\b([^>]*)>(.*?)<\/button>/gs)].find(match => plainText(match[2]) === 'Buy Condom')!;
+  expect(button).toBeDefined(); const described = button[1].match(/aria-describedby="([^"]+)"/)![1].split(' ');
+  const description = described.map(key => plainText(html.match(new RegExp(`<p[^>]*id="${key}"[^>]*>(.*?)</p>`, 's'))![1])).join(' ');
+  expect(description).toContain(refusal.message); expect(description).toContain('4 Money is held until the robbery is answered.');
 });

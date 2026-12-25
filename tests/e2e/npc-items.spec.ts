@@ -20,10 +20,12 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
     const group = panel.getByRole('group', { name: 'Intimate', exact: true }); await expect(group.getByRole('button')).toHaveCount(6);
     for (const slot of SLOTS) await tabTo(page, group.getByRole('button', { name: slot + ' Empty', exact: true }));
     await keyActivate(page, group.getByRole('button', { name: 'Anus Empty', exact: true })); await expect(panel.getByRole('article')).toHaveCount(1);
-    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `On ${name}: Arousal +1 a week · Stress +2 a week · may take it off (25%)`;
+    const card = panel.getByRole('article', { name: 'Buttplug', exact: true }), effect = `Alone on ${name}: Arousal +1 a week · Stress +2 a week · may take it off (25%)`;
     await expect(card).toContainText('Toy · Arousal 2 a week'); await expect(card.getByText(effect, { exact: true })).toBeVisible(); await expect(card).not.toContainText('Before → After');
     await keyActivate(page, card.getByRole('button', { name: 'Equip', exact: true })); await expect(group.getByRole('button', { name: 'Anus Buttplug', exact: true })).toBeVisible();
-    await expect(panel.getByRole('region', { name: 'Effective skills', exact: true }).getByText(effect, { exact: true })).toBeVisible();
+    const worn = panel.getByRole('region', { name: 'Effective skills', exact: true });
+    await expect(worn.getByText(`Alone on ${name}: Arousal +1 a week · Stress +2 a week`, { exact: true })).toBeVisible();
+    await expect(worn.getByText(`All intimate pieces on ${name}: Arousal +1 a week · Stress +2 a week · may take one piece off (25%)`, { exact: true })).toBeVisible();
     const itemId = s.city.society!.items.inventory[0].id; expect(await exportLife(page)).toStrictEqual(ntrAct(s, 'EQUIP_ITEM', { characterId: id, itemId }).next);
   });
   test('C4_E02 the Player has no intimate slots', async ({ page }) => {
@@ -121,6 +123,38 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
     const panel = page.getByRole('region', { name: 'Potions and books for ' + s.npcs[0].character.name, exact: true }), button = panel.getByRole('button', { name: 'Give Magic Book', exact: true });
     await expect(button).toHaveAttribute('aria-disabled', 'true');
     await expect(button).toHaveAccessibleDescription(/She already read a book this week\.$/);
+    await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(s);
+  });
+  test('C4_E13 a shelf double click buys exactly one offer and leaves a Sold row', async ({ page }) => {
+    const s = await openNtr(page, fixture(state => {
+      state.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true }; state.player.purse.moneyMilli = 100_000;
+    })), offers = s.city.society!.items.drugShelf;
+    expect(offers.length).toBeGreaterThan(1); expect(s.player.purse.moneyMilli).toBeGreaterThan(offers.reduce((sum, offer) => sum + offer.priceMilli, 0));
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
+    const shelf = page.getByRole('region', { name: 'Weekly shelf', exact: true }), first = shelf.getByRole('listitem').first(), button = first.getByRole('button', { name: 'Buy ' + core.ITEM_CATALOG[offers[0].defId].name, exact: true });
+    await button.dblclick();
+    await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${offers.length - 1} remaining`);
+    await expect(shelf.getByRole('listitem')).toHaveCount(offers.length); await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription('Sold');
+    await expect(shelf.getByRole('heading')).toBeFocused();
+    const exported = await exportLife(page), expected = ntrAct(s, 'BUY_SHELF', { tileId: 'slum-1', offerIndex: 0 }).next;
+    expect(exported.city.society!.items.drugShelf).toHaveLength(offers.length - 1); expect(exported.player.purse.moneyMilli).toBe(s.player.purse.moneyMilli - offers[0].priceMilli);
+    expect(exported).toStrictEqual(expected);
+  });
+  test('C4_E14 hovered Actions tip closes before the pinned body card with focus inside', async ({ page }) => {
+    await openNtr(page, fixture()); await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));
+    const card = bodyCard(page, 'Hand'), counter = page.getByRole('button', { name: 'Actions 5/5', exact: true }), tip = page.getByRole('tooltip');
+    await card.focus(); await counter.hover(); await expect(card).toBeFocused(); await expect(tip).toBeVisible();
+    await page.keyboard.press('Escape'); await expect(tip).toBeHidden(); await expect(card).toBeVisible(); await expect(card).toBeFocused();
+    await page.keyboard.press('Escape'); await expect(card).toHaveCount(0); await expect(tip).toBeHidden();
+  });
+  test('C4_E15 a refused Buy describes both the game refusal and held Money', async ({ page }) => {
+    const s = await openNtr(page, fixture(state => {
+      state.city.tiles.find(tile => tile.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
+      state.player.purse.moneyMilli = 4_000; state.player.purse.robbery = { id: `home-robbery-w${state.city.world.week}`, week: state.city.world.week, excessMilli: 4_000 };
+    }));
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
+    const button = page.getByRole('region', { name: 'Goods for NPCs', exact: true }).getByRole('button', { name: 'Buy Condom', exact: true });
+    await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription('Not enough Money. 4 Money is held until the robbery is answered.');
     await keyActivate(page, button); expect(await exportLife(page)).toStrictEqual(s);
   });
 });
