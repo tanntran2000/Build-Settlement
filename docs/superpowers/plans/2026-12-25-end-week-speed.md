@@ -145,3 +145,15 @@ The fast copy brings nothing that can be measured. The owner was shown the findi
 7. **Behaviour that differs from `main`,** complete list, replaces all earlier ones: (a) `hasWeeklyKeys` judges an object whose key list changes between reads by the first answer; (b) the two cases of points 3 and 4, where `main` accepted a damaged command or changed its input.
 8. **Acceptance on TUF:** pooled median of each case at least **15 %** below `main` and below 50 ms (replaces 19 %; approved in the same answer). In the cloud each case below `main`. Equal result hashes. Guard bot summaries equal to the run of C3.
 9. If the next review fails on this subject again, Claude recommends closing the PR.
+
+## Correction 5 (after the HOLD of fix-3, 2026-12-25)
+
+Fix-3 (`d92716669556efa19f679caec40ef5899620df2c`, tree `d579bbd75f7343046a8cadaa4b58f6d228c144be`) holds Correction 4 and passes gates 1 to 7. Its audit found one more case outside the allowed files and stopped: a session `Proxy` that counts the reads of its `player` descriptor and then returns another player.
+
+Claude ran the case on `main` and on fix-3, with SET_WORKERS and END_WEEK and the switch after read 0 to 6. On each version and for each command exactly **one** of the seven positions lets the other player into the result: read 2 (SET_WORKERS) and 3 (END_WEEK) on `main`, read 1 and 2 on fix-3. Fewer reads move the position; they do not add one. The only general cure is one copy of the whole session at the entry of a command. Claude tried it: it refuses every case, `main`'s included, and costs the whole gain (0 to 5 % slower than `main` in the cloud, while fix-3 is 15 to 17 % faster).
+
+The owner was shown this, the choice to close the PR, and the consequence of point 3 below, and answered, verbatim: **"Chấp nhận, làm tiếp"**.
+
+1. **Accepted, added to the list of Correction 4 point 7:** (c) an object handed to a command in memory whose answers change between two reads of the same command may be judged by one answer and used with another, as on `main`, though at another read. A save file cannot do this: it is parsed into plain data. Not accepted: a changed input, an object shared between input and result, or any difference for plain data.
+2. **No further product or test change.** What remains: timing on TUF (Correction 4 point 8), the full Tester pass, one review.
+3. If that review fails on this subject, the PR is closed and not fixed again.
